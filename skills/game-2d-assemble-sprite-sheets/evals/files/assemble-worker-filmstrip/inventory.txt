@@ -1,0 +1,1 @@
+Spec inventory (frozen): cell 32x48; roles in order: census, build, gate, records; states: working; frames per role: 8; all frames drawn and palette-gated; background transparent; padding none.

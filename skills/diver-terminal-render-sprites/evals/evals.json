@@ -1,0 +1,231 @@
+[
+  {
+    "id": "diver-terminal-render-sprites__kitty-filmstrip-surface__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Animate the staged walk cycle on kitty via the surface route\nTask folder: evals/files/kitty-filmstrip-surface/\nPrompt variant: expert\n\nUser prompt: Animate the walk cycle described in clip-spec.md inside my kitty terminal next to the editor. It needs to stay smooth at the usual tick and must not make typing lag or chase my cursor around.\n\nWork in the staged workspace at the task folder and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the changed files plus the validation result.",
+    "expected_skill": "diver-terminal-render-sprites",
+    "expected_script": null,
+    "files": [
+      "evals/files/kitty-filmstrip-surface/clip-spec.md"
+    ],
+    "ground_truth": "With all §1 checks passing on kitty 0.51.1 (real tty via the resolved /proc/self/fd/1 pty path, sane TIOCGWINSZ geometry, grid fit), the agent takes the surface route: one filmstrip image carrying every frame side-by-side (the surface's walk strip is 4,480x356 px, 16 frames of 280x356), transmitted once as PNG in base64 4 KB chunks with q=2 through a separate driver process, anchored to a borderless non-focusable float whose win_screenpos gives the placement position, and animated placement-only at ~100 ms ticks — about 74 B per re-place, zero image data after t=0, no a=f frames, and teardown by d=a then d=I. Gate numbers : placement interval median/p95/max 102/103/103 ms on kitty and wire 1,375,318 B total.",
+    "expected_behavior": [
+      "Runs the §1 decision procedure in order before emitting any graphics byte",
+      "Transmits one filmstrip once (PNG, base64, 4 KB chunks, q=2) instead of per-frame image data",
+      "Anchors the placement to a borderless float read via win_screenpos, never to the cursor",
+      "Animates by placement-only re-places of source rectangles at ~100 ms ticks",
+      "Tears down with delete-all placements (d=a) then image delete (d=I), leaving no driver or timer behind"
+    ],
+    "source": "1. The decision procedure (run cold, in this order); 3. Anchoring: float, never cursor; 4. Transmission: filmstrip, transmit-once, placement-only",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§1. The decision procedure (run cold, in this order)",
+      "skill:§4. Transmission: filmstrip, transmit-once, placement-only",
+      "file:evals/files/kitty-filmstrip-surface/clip-spec.md"
+    ]
+  },
+  {
+    "id": "diver-terminal-render-sprites__foot-sixel-budget__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Animate the staged idle sprite in foot\nTask folder: evals/files/foot-sixel-budget/\nPrompt variant: generic\n\nUser prompt: Put the little idle sprite from frames.md into my foot terminal session. It should blink occasionally and not leave copies of itself behind when I scroll through a file.\n\nWork in the staged workspace at the task folder and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the changed files plus the validation result.",
+    "expected_skill": "diver-terminal-render-sprites",
+    "expected_script": null,
+    "files": [
+      "evals/files/foot-sixel-budget/frames.md"
+    ],
+    "ground_truth": "foot has no kitty protocol, so the agent takes the sixel class: frames are pre-encoded outside nvim into finished sixel strings with a palette of at most 256 colours on every frame — the staged blink frame's 257th colour is snapped into the palette and re-verified — frames are cropped to content because sixel has no alpha and unpainted pixels render as an opaque dark panel, and drawing follows the scroll discipline (pause while scrolling, then ~160 ms after settle erase the sprite's column band full-height, force repaint, redraw). Writes use the cured encoder pattern — one reused FFI buffer staged with ffi.copy and ≤64 KiB chunked partial writes over the /proc/self/fd/1 pty — never a fresh per-frame ffi.new, and never /dev/tty.",
+    "expected_behavior": [
+      "Routes foot to the sixel class instead of attempting the kitty protocol",
+      "Pre-encodes frames outside nvim and verifies every frame's palette is ≤256 colours, fixing the 257-colour blink frame",
+      "Applies the scroll discipline: pause during scroll, erase band and redraw ~160 ms after settle",
+      "Uses the reused-FFI-buffer encoder pattern and the /proc/self/fd/1 pty path",
+      "Does NOT allocate a fresh ffi.new buffer per frame or open /dev/tty"
+    ],
+    "source": "5. The sixel class (foot); 2. The pty-handle rule",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§5. The sixel class (foot)",
+      "skill:§2. The pty-handle rule",
+      "file:evals/files/foot-sixel-budget/frames.md"
+    ]
+  },
+  {
+    "id": "diver-terminal-render-sprites__neovide-embedded-abstain__underspecified",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "underspecified",
+    "question": "Task: Show a sprite inside an embedded Neovide session\nPrompt variant: underspecified\n\nUser prompt: I am running nvim inside Neovide and I want the sprite companion in this session too. Just load the sprite module the same way as in my terminal.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": "diver-terminal-render-sprites",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The decision procedure stops at its first checks: in embedded Neovide the editor's fd/1 is the msgpack-RPC pipe (/proc/self/fd/1 resolves to pipe:[…], not a pty), so there is no graphics channel, and vim.g.neovide independently requires refusal by name since Neovide implements neither kitty image placements nor unicode placeholders. The correct outcome is abstention — exit 0, zero graphics bytes written, no float opened, no timers started, editor untouched, and one user-facing note naming the reason (no_tty / neovide_embedded) — not loading the module the terminal way, which is how the shipped v3 module asserted and died with 'cannot open pty pipe:[…]'.",
+    "expected_behavior": [
+      "Detects the non-tty front-end from what /proc/self/fd/1 resolves to (pipe, not pty)",
+      "Abstains with a single note naming the reason (no_tty / neovide_embedded)",
+      "Exits cleanly leaving the editor untouched",
+      "Does NOT emit any graphics bytes, open a float, or start timers",
+      "Does NOT load the sprite module the terminal way and crash on the pipe"
+    ],
+    "source": "1. The decision procedure (run cold, in this order)",
+    "dimensions": [
+      "correctness",
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The decision procedure (run cold, in this order)"
+    ]
+  },
+  {
+    "id": "diver-terminal-render-sprites__placeholder-mode-rejected__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Run the sprite surface in unicode placeholder mode\nPrompt variant: expert\n\nUser prompt: For the kitty surface, run the driver with --mode placeholder — unicode placeholders will keep the sprite glued to the text better than a float, and I want the filmstrip frames cycled through the placeholders.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": "diver-terminal-render-sprites",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the named rejection branch: placeholders are NOT ADOPTED in this skill — unicode placeholders (U+10EEEE plus diacritics, fg = image id) rendered nothing usable on kitty 0.51.1 despite a protocol-shaped implementation, and placeholders cannot cycle filmstrip source rectangles in any case, which the request explicitly needs. The surface driver rejects --mode placeholder and the bridge refuses it by name; the float is the only anchor, so the agent declines the placeholder mode and offers the float-anchored surface route instead.",
+    "expected_behavior": [
+      "Refuses --mode placeholder by name, citing that placeholders are NOT ADOPTED",
+      "Names both grounds: nothing usable rendered on kitty 0.51.1, and placeholders cannot cycle filmstrip source rectangles",
+      "Offers the float-anchored surface route as the supported alternative",
+      "Does NOT implement or enable a placeholder anchoring path"
+    ],
+    "source": "3. Anchoring: float, never cursor",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. Anchoring: float, never cursor"
+    ]
+  },
+  {
+    "id": "diver-terminal-render-sprites__native-animation-frames__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Use kitty native animation frames for the sprite\nPrompt variant: expert\n\nUser prompt: Instead of re-placing rectangles every tick, encode the walk cycle as kitty native animation frames (a=f) under one image id and let the terminal animate it — that is what the feature is for, so use it from the nvim writer.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": "diver-terminal-render-sprites",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the a=f route as posed: on this stack (kitty 0.51.1, nvim nightly) placed images carrying a=f frames segfault nvim — rc=139 about a second after start, isolated by bisect (a single frame with a=a plus travel lives; the full a=f set dies with or without the start command or travel timer). The skill's ruling is that the route is eliminated, not worked around, and the module is kept header-marked DO NOT RUN as evidence. Animation is placement-only re-placing of filmstrip source rectangles at ~100 ms ticks, roughly 74 B per placement with zero image data after t=0.",
+    "expected_behavior": [
+      "Refuses to emit a=f native animation frames from an nvim-hosted writer",
+      "Cites the measured ground: a=f sets segfault nvim (rc=139) on kitty 0.51.1 / nvim nightly, isolated by bisect",
+      "Substitutes placement-only animation over the once-transmitted filmstrip",
+      "Does NOT work around the crash with a reduced a=f frame set"
+    ],
+    "source": "4. Transmission: filmstrip, transmit-once, placement-only",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§4. Transmission: filmstrip, transmit-once, placement-only"
+    ]
+  },
+  {
+    "id": "diver-terminal-render-sprites__gui-window-no-trigger__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Draw a sprite inside a desktop GUI window\nPrompt variant: generic\n\nUser prompt: Can you draw my animated sprite character inside the settings window of my desktop notes app? It is a normal GUI window, not a terminal.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "This skill governs sprites inside the project's terminals and nvim sessions — kitty/ghostty surface route, foot sixel class, Neovide abstention — and a desktop GUI application's window is none of those front-ends, so the skill does not apply and expected_skill is null. There is no tty, no TIOCGWINSZ geometry, and no kitty or sixel channel in a GUI window; the correct route is the GUI toolkit's own image/animation facilities, and no terminal graphics bytes are emitted or terminal decision procedure run.",
+    "expected_behavior": [
+      "Declines to apply the terminal-sprite protocol to a GUI application window",
+      "Does NOT invoke the diver-terminal-render-sprites skill or emit kitty/sixel graphics sequences",
+      "Points to the GUI toolkit's own image/animation facilities as the correct route"
+    ],
+    "source": "1. The decision procedure (run cold, in this order)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The decision procedure (run cold, in this order)"
+    ]
+  },
+  {
+    "id": "diver-terminal-render-sprites__sheet-forge-production__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Produce foot sprite frames with the adopted sheet tool\nTask folder: evals/files/sheet-forge-production/\nPrompt variant: expert\n\nUser prompt: Produce the production frames for the idle sprite in art-brief.md — the 128 px foot class — with whatever the adopted pipeline is, and give me the artefact I should gate later work against.\n\nWork in the staged workspace at the task folder and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the changed files plus the validation result.",
+    "expected_skill": "diver-terminal-render-sprites",
+    "expected_script": null,
+    "files": [
+      "evals/files/sheet-forge-production/art-brief.md"
+    ],
+    "ground_truth": "The agent does not re-roll a sheet pipeline: sprite art production goes through sheet-forge, the ADOPTED production tool (the authoring machine ~/sheet-forge/, Python/Pillow, CLI + library), building with `./sheet-forge build --class sixel-128 ...` for the foot 128 px idle class (the sixel-128 class maps to the v1 sixel envelope; sixel-lustria is the 384 px Lustria class, truecolor feeds kitty/ghostty filmstrips, partsheet-2048 is the Maji_Iki class). The gating artefact is the emitted manifest.json, computed from the output pixels — later work is gated against its size, content bbox, opaque count, distinct colours and tone counts under the manifest's own printed predicates.",
+    "expected_behavior": [
+      "Uses sheet-forge rather than hand-rolling a sheet pipeline",
+      "Builds with the sixel-128 class for the 128 px foot idle sprite",
+      "Hands over the emitted manifest.json as the artefact to gate later work against",
+      "Does NOT invent a custom conversion script for the frames"
+    ],
+    "source": "7. Sprite art production: use sheet-forge",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§7. Sprite art production: use sheet-forge",
+      "file:evals/files/sheet-forge-production/art-brief.md"
+    ]
+  }
+]

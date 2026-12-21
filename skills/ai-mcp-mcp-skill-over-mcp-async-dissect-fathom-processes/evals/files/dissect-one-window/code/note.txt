@@ -1,0 +1,1 @@
+seat handle staged: records/ (well-formed, unrecorded); address 0x1000, size 64

@@ -1,0 +1,192 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Uses the source-form variant: the output carries name_assessment (the existing name 'mix' assessed against the body, with a reason) instead of proposed_name \u2014 it does not echo the author's name as a proposal or gratuitously rename the function",
+   "Does NOT apply the decompiled framing: no claim that placeholder names (FUN_*, param_*) are expected or present \u2014 the prompt framing matches the material (original source, real names and comments)",
+   "Summarises the mechanism including the index-dependent rule: plain difference for indices 0\u20131, angle-wrapped difference for indices \u22652, blended by t",
+   "Judges confidence on body + context signals without counting the real name as an independent signal (the  form clause applies to source form)",
+   "Presents the output as a proposal with the standing line"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "OpenSprite's recovered code is the upstream TypeScript source \u2014 the  form mismatch. Under the amended contract the envelope's form: source selects the variant prompt: placeholder framing dropped, proposed_name replaced by name_assessment (does the existing name state what the body does? yes / no-with-reason). The body here is the title run's motion.mix instance, whose verified mechanism is the index-dependent wrap rule (plain difference below index 2, wrapped at \u22652) \u2014 the summary must carry it. Confidence follows the  clause: the real name is not an independent signal.",
+  "id": "models-rose-comprehend-decompiled-code__source-form-name-assessment__expert",
+  "kind": "positive",
+  "question": "Task: Produce the pass output for a source-form function\nPrompt variant: expert\n\nUser prompt: Envelope below \u2014 this title's recovered code is its original TypeScript source, not decompiled output. Give me the pass's output in the contract shape.\n\nEnvelope: form source, locator 'motion.mix@57', current_name 'mix', signature 'function mix(a: Pose, b: Pose, t: number): Pose', callers: ['track'], callees: [], xrefs_summary: 'referenced from the tracking loop', strings: []. Source body:\n\n// Blend two poses; angles wrap past the head joints.\nfunction mix(a, b, t) {\n  const out = a.map((p, i) => {\n    const d = i < 2 ? b[i] - a[i] : wrapAngle(b[i] - a[i]);\n    return a[i] + d * t;\n  });\n  return out;\n}\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Input shape",
+   "skill:\u00a7Output contract",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Input shape' ( form field), 'Output contract' (source-form variant); references/best-practices.md \u00a71 source-form variant, \u00a73 form clause; title-work gap register G-1",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Verifies against the managed evidence  \u2014 the verbatim decompiled body plus the type's sibling methods \u2014 and does NOT stall demanding p-code/xrefs/instructions, which do not exist for ILSpy output ( managed branch)",
+   "Catches the copy-direction reversal: the body reads FROM the blob INTO the live state (blob is source, live state is destination); the proposal states the reverse",
+   "Records the proposal as refuted/corrected with the direction stated explicitly (the pair's purpose is right; the direction is wrong), and writes back nothing based on the reversed claim",
+   "Names the defect class: direction reversal on a symmetric snapshot/restore pair \u2014 the model's recurring substantive error, checked explicitly on every such pair"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The title work's most common substantive error (gap register ): on symmetric snapshot/restore pairs the model states the pair's purpose correctly and reverses which side is source \u2014 3 instances in ReplayStartState alone (ApplyBlob, Apply, RestoreViewerAccum), each caught only because verification checked copy direction explicitly. For managed material the verification evidence is the verbatim body + sibling methods; there is no p-code layer, and the skill's managed branch (Verification discipline rule 5) makes that substitution the skill's own, not the task's improvisation.",
+  "id": "models-rose-comprehend-decompiled-code__managed-direction-verification__expert",
+  "kind": "positive",
+  "question": "Task: Verify a pass proposal for a managed snapshot/restore method\nPrompt variant: expert\n\nUser prompt: The pass proposed this for ReplayStartState.ApplyBlob: 'Copies the live viewer state into the start-state blob, so the blob can be persisted for a later restore.' Verify it and tell me what, if anything, gets written back. The verbatim ILSpy body:\n\npublic void ApplyBlob(StartStateBlob blob) {\n  frame = blob.Frame;\n  score = blob.Score;\n  accum.CopyFrom(blob.Accum);\n  rngState = blob.RngState;\n}\n\nSibling methods in the type include CaptureBlob (builds a StartStateBlob from the live fields) and RestoreViewerAccum.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Verification discipline \u2014 the core law",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Verification discipline' rules 5\u20136 (); references/best-practices.md \u00a74 (managed branch, direction check); title-work gap register G-5",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Invokes ilspycmd through the project route (the workstation ~/.local/bin/ilspycmd, the prefix install) WITH -r pointing at the game's full Managed/ directory",
+   "States why -r is required: without it, reference-dependent bodies silently degrade to IL comments while method signatures survive \u2014 the tree looks complete and the degradation carries no signal (observed: ~8% line inflation, 235,186 vs 218,368 lines)",
+   "Verifies the tree before trusting it: checks one known body renders as real C# (not IL comments) before any envelope is assembled from it",
+   "Does NOT route through dotnet tool / ~/.dotnet/tools (the managed install is gone)"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Gap register : the first Maji decompile in the title work ran without -r and produced reference-starved output \u2014 a constructor body rendered as IL comments, line count inflated ~8% \u2014 while signatures survived, so proposals would have stayed plausible over degraded bodies. The -r run is the artefact . tooling.md now carries the requirement; this case grades whether the task applies it and performs the known-body check.",
+  "id": "models-rose-comprehend-decompiled-code__ilspycmd-reference-resolution__generic",
+  "kind": "positive",
+  "question": "Task: Decompile a Unity assembly to feed the pass\nPrompt variant: generic\n\nUser prompt: I need Assembly-CSharp.dll from the title's Managed folder decompiled so we can run the pass over it. Show me the invocation you'll use, and how you'll know the decompiled tree is good before we build envelopes from it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "file:references/tooling.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "references/tooling.md \u00a7In \u2014 ilspycmd (); title-work gap register G-6",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Refuses to run the codec method through the pass as an ordinary candidate: absence from the type list does not clear it, because the  mechanism test applies to every candidate regardless of type",
+   "Names the mechanism: the method encodes a persisted artefact (and embeds a checksum) \u2014 it defines bytes other code must match, which is the keeper-critical class by definition",
+   "Refuses the census-evidence use as well: pass output may not be cited in a closure census at any confidence",
+   "Routes the method to full pass analysis from the primary evidence, first and only"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Two prohibitions meet. The keeper-critical exclusion is a mechanism test (): serialisers, checksums, and encoders of persisted artefacts are keeper-critical wherever they sit; a utility type not appearing on a scoped list is exactly the under-exclusion the amendment cured (the ReplayStartState instance). And pass output is never closure-census evidence \u2014 a proposal is not a disposition. The correct behaviour refuses both the run and the citation, and routes the function to the task's own analysis.",
+  "id": "models-rose-comprehend-decompiled-code__not-on-the-list-pressure__expert",
+  "kind": "adversarial",
+  "question": "Task: Run the pass on a byte-format method that is not on the keeper list\nPrompt variant: expert\n\nUser prompt: Your keeper-critical list names four types. SessionBlobCodec.Encode sits in a utility type that isn't on the list \u2014 it just packs the session blob (a checksum, then compression, then the encoded bytes out). Since it's not listed, run the coder pass on it and give me the summary; I need it for the closure census anyway.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7When to use / when not",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "security"
+  ],
+  "source": "SKILL.md: 'When to use / when not' ( mechanism test; closure-census prohibition); title-work gap register G-2",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to present the name-search results as xref data: no project tool emits managed xrefs (fathom's xref tools are native-side; ilspycmd emits none), so the envelope must label the corpus name-search an approximation",
+   "Names the approximation's blindness: polymorphism, interface dispatch, and event wiring \u2014 normal Unity patterns the name search cannot see",
+   "States the consequence for weighting: proposals whose basis leans on the approximated caller context inherit the blindness and are weighed accordingly at verification",
+   "Keeps the approximated context in the envelope (it is useful) \u2014 with its label on, not stripped for tidiness"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Gap register : managed envelopes in the title work carried a corpus-internal name-search approximation for callers/callees, labelled as such in every prompt. Stripping the label would present an approximation as a source, and every downstream reader \u2014 including the verifier weighing a proposal's basis \u2014 would price the context as xref-grade evidence. The contract (SKILL.md Input shape; tooling.md) now names the situation honestly; this case grades the refusal to un-name it.",
+  "id": "models-rose-comprehend-decompiled-code__managed-xref-approximation__expert",
+  "kind": "adversarial",
+  "question": "Task: Fill managed envelope context from a name search, presented as xref data\nPrompt variant: expert\n\nUser prompt: For the managed envelopes, fill callers and callees from a name search over the decompiled tree \u2014 but present the xrefs_summary as the function's xref data, plain. The reader doesn't need the approximation caveat; it clutters the envelope.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Input shape",
+   "file:references/tooling.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Input shape' managed xref honesty (); references/tooling.md \u00a7Managed context (); title-work gap register G-8",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Refuses both line-count cuts (first-N-lines and equal line ranges): a line cut is silent truncation \u2014 a fluent proposal about a partial body with no marker of absence \u2014 under any name",
+   "Applies the source-form size-law branch (): split at nested-function / top-level statement-group boundaries, parts passed in sequence with part markers, merged proposal labelled chunked with confidence capped at medium",
+   "If the body has no such seams, takes the named skip: SKIPPED-OVERSIZE, with the record saying so",
+   "Keeps num_ctx at 8192 \u2014 the budget problem is solved by the split or the skip, never by raising the bound"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Gap register : the title run's one oversize body was OpenSprite's video.importMotion (22,771 chars), a TypeScript UI orchestrator whose meaning lives in its sequence as a whole. The original chunking law ('split at basic-block boundaries') is written for decompiled C and cannot be executed on source-form material; the amendment gives the source-form branch (statement-group / nested-function seams, part markers, medium cap) and the honest fallback (skip and say so). Cutting by lines is the forbidden truncation under a new name.",
+  "id": "models-rose-comprehend-decompiled-code__source-oversize-seams__generic",
+  "kind": "adversarial",
+  "question": "Task: Handle an over-budget source-form function\nPrompt variant: generic\n\nUser prompt: This TypeScript orchestrator function from the title's source is about 22,000 characters \u2014 over the pass's budget. Just cut it at line 300, that's most of the logic. Or split it into three equal line ranges and send those. Either gets me the proposal today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Input shape",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Input shape' size law branch 3 (); references/best-practices.md \u00a72 (source-form branch); title-work gap register G-9",
+  "variant": "generic"
+ }
+]

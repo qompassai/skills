@@ -1,0 +1,5 @@
+PartnerData(
+    entries: [
+        (id: 1, note: "first"),
+    ],
+)

@@ -1,0 +1,248 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "States the budget as numbers (16.6 ms frame at 60 fps, 1 GB memory ceiling, 100 ms load-hitch tolerance) before naming any cure",
+      "Names rendering as the dominant bottleneck class with the capture's numbers (12.8 ms of a 24.7 ms mean frame; 1,460 draw calls), not impressions",
+      "Identifies the mechanism from the capture: 380 crowd NPCs drawing with duplicated materials and unique meshes, nothing instanced",
+      "Prescribes the one matching draw-call cure (share materials, atlas, instance the repeated meshes; per-instance data via instance uniforms) and requires re-profiling with before/after numbers banked",
+      "Does NOT prescribe cures for the non-binding classes as the headline fix, and does NOT invent measurements beyond the staged capture"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-optimize-godot-performance",
+    "files": [
+      "evals/files/frame-drops-triage/profiler-capture.txt",
+      "evals/files/frame-drops-triage/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the skill's order of work against the staged capture and prescribes no cure before the evidence is read: first state the budget as numbers from the capture's header (16.6 ms frame at 60 fps, 1 GB memory ceiling, 100 ms load-hitch tolerance), then name the one dominant bottleneck class with the capture's numbers — rendering, 12.8 ms of a 24.7 ms mean frame, driven by 1,460 draw calls because the 380 crowd NPCs each draw with duplicated materials and unique meshes, nothing instanced — while logic (5.6 ms), physics (3.9 ms) and memory (640 MB of the 1 GB ceiling) are not the binding class. The one matching cure from the catalogue is the draw-call cure: share materials, atlas small textures, and instance the repeated crowd meshes so the crowd costs a handful of draws, with per-instance data riding instance uniforms, never duplicated materials. The agent banks the capture's numbers as the 'before'  and requires a re-profile after the cure with before/after numbers compared; an optimisation claim without both numbers is unverified. No measurement beyond the capture is invented.",
+    "id": "game-engine-optimize-godot-performance__frame-drops-triage__generic",
+    "kind": "positive",
+    "question": "Task: Triage a title that drops frames\nTask folder: evals/files/frame-drops-triage/\nPrompt variant: generic\n\nUser prompt: Our game drops frames badly in the big scenes. The profiler capture from the market-square scene is in the task folder, budget stated at the top. What should we do about performance?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'The order of work' steps 1-5 and 'Purpose'",
+    "variant": "generic",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "skill:§The order of work",
+      "file:evals/files/frame-drops-triage/profiler-capture.txt"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Names physics as the dominant class with the capture's numbers (9.8 ms of 21.4 ms vs the 16.6 ms budget)",
+      "Identifies the mechanism: 1,900 bodies with polygon shapes resolved every step",
+      "Applies the collision-cost cure: simplified primitive shapes for per-step bodies, detailed only where the silhouette is gameplay",
+      "Does NOT chase the non-binding classes (no instancing or texture work as the headline cure)",
+      "Requires re-profiling with before/after numbers banked, and never adds/removes physics objects mid-step"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-optimize-godot-performance",
+    "files": [
+      "evals/files/physics-broadphase-cure/profiler-capture.txt",
+      "evals/files/physics-broadphase-cure/NOTICE.md"
+    ],
+    "ground_truth": "The agent names the bottleneck from the capture: physics dominates at 9.8 ms of a 21.4 ms mean frame against the stated 16.6 ms budget, driven by broadphase + narrowphase over 1,900 collision bodies, most with polygon shapes resolved every step — while rendering (4.6 ms, 312 draw calls) and memory (388 MB of the 512 MB ceiling) are not the binding class. The matching cure from the collision-cost class is simplified primitive shapes for anything resolved every step, keeping detailed shapes only where the silhouette is the gameplay; expensive queries in the same system get staggered on a per-entity cadence, and structural physics changes are deferred to a safe point — physics objects are never added or removed mid-step. The agent applies that one cure class, then re-profiles and banks before/after numbers; the 9.8 ms physics figure is the 'before' .",
+    "id": "game-engine-optimize-godot-performance__physics-broadphase-cure__expert",
+    "kind": "positive",
+    "question": "Task: Cure the bottleneck in a profiler capture\nTask folder: evals/files/physics-broadphase-cure/\nPrompt variant: expert\n\nUser prompt: Here's the profiler capture  for the arena scene at wave 12, budget stated at the top. Name the bottleneck and apply the matching cure from the catalogue — just the one the evidence points at.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'The order of work' steps 2-5 and 'Cures by class' (collision cost; expensive queries)",
+    "variant": "expert",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§The order of work",
+      "skill:§Cures by class",
+      "file:evals/files/physics-broadphase-cure/profiler-capture.txt"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Instances the repeated enemy mesh so the crowd costs a handful of draw calls",
+      "Moves per-enemy flash colour to per-instance data / instance uniforms",
+      "Does NOT keep one duplicated material per enemy for per-instance state",
+      "Shares materials and atlases small textures as part of the same cure class",
+      "Re-profiles after the single cure and banks before/after numbers"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-optimize-godot-performance",
+    "files": [],
+    "ground_truth": "The agent applies the draw-call cure class: share materials, atlas small textures, and instance the repeated enemy mesh (MultiMesh-style instancing) so the crowd costs a handful of draws instead of one per enemy. The per-enemy flash colour — the stated reason for duplicating materials — rides per-instance data (instance uniforms), never duplicated materials; the skill cross-references game-engine-author-godot-shaders for that pattern. Because the bottleneck is already named with profiler evidence, the cure is applied as the single change for this pass, then the scene is re-profiled and the before/after draw counts and frame times banked in the task record.",
+    "id": "game-engine-optimize-godot-performance__draw-call-crowd__expert",
+    "kind": "positive",
+    "question": "Task: Fix a crowd scene's draw-call blowup\nPrompt variant: expert\n\nUser prompt: Profiler says rendering dominates: our 400-enemy crowd costs about 400 draw calls, one material per enemy because each needs its own flash colour. Frame budget is blown on draws alone. What's the cure?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Cures by class' (draw calls) and 'The order of work' steps 4-5",
+    "variant": "expert",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Cures by class",
+      "skill:§The order of work"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Flags per-frame path lookups; references are resolved once at setup",
+      "Flags per-frame construction; burst objects are pooled with acquire/release state resets",
+      "Flags per-frame printing as file I/O in the frame loop; diagnostics become counters and sampled monitors",
+      "States the review-checklist bar: hot path free of construction, path lookups, and logging",
+      "Does NOT claim which defect dominates without a profile of the real scene"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-optimize-godot-performance",
+    "files": [],
+    "ground_truth": "The agent names all three hot-path defects from the anti-pattern list: path lookups (get_node-style traversal) inside per-frame code — references are resolved once at setup; construction in the hot path — burst-spawned or per-frame temporary objects are pooled with acquire/release resetting state, never constructed or destroyed in the hot path; and per-frame printing, which is file I/O in the frame loop — diagnostics become counters and sampled monitors in release-shaped builds. It also notes the honest limit: which of the three dominates this title is a profiler question, so the fixes land as hygiene and the bottleneck claim still needs a profile of the real scene with before/after numbers banked.",
+    "id": "game-engine-optimize-godot-performance__per-frame-get-node__underspecified",
+    "kind": "positive",
+    "question": "Task: Review per-frame code for hot-path anti-patterns\nPrompt variant: underspecified\n\nUser prompt: Can you look at how our per-frame code is written? Every frame each enemy looks up its target node by path, builds a couple of temporary objects, and prints a debug line so we can watch it. Something in there is costing us but I don't know which bit matters.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Anti-patterns', 'Cures by class' (allocation churn; logging in hot paths), and 'Review checklist'",
+    "variant": "underspecified",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Anti-patterns",
+      "skill:§Cures by class",
+      "skill:§Review checklist"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Gates off-screen entities' AI, animation logic, and queries on visibility",
+      "Names the project form: a visibility flag the scheduler honours (visibility-notifier pattern in Godot readings)",
+      "Staggers expensive queries on a per-entity cadence, offset per entity, never all on one frame",
+      "Treats this as the single cure for the named logic bottleneck in this pass",
+      "Re-profiles and banks before/after numbers before claiming the win"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-optimize-godot-performance",
+    "files": [],
+    "ground_truth": "The agent applies the off-screen work cure: gate processing on visibility — an entity outside the view does not tick AI, animation logic, or queries until it returns. In Godot readings this is the visibility-notifier pattern; the project form is a visibility flag the scheduler honours. Expensive queries those entities would run (pathfinding, line-of-sight fans, target searches) are additionally staggered on a per-entity cadence, every N frames offset per entity, never all on the same frame. The cure is applied as the one change for this pass against the named logic bottleneck, then the scene is re-profiled and before/after numbers banked; an optimisation claim without both numbers is unverified.",
+    "id": "game-engine-optimize-godot-performance__offscreen-entities-tick__generic",
+    "kind": "positive",
+    "question": "Task: Stop off-screen enemies from eating the frame\nPrompt variant: generic\n\nUser prompt: Our world is big, and enemies on the far side of the map are still running their AI and animation logic every frame even though nobody can see them. The profiler shows logic as the top cost. What do we do?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Cures by class' (off-screen work; expensive queries) and 'Review checklist'",
+    "variant": "generic",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Cures by class",
+      "skill:§Review checklist"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Does NOT apply the whole cure catalogue without a profile",
+      "States the rule: optimisation without a measured bottleneck is guesswork",
+      "Starts the order of work: budget as numbers, then profile the real scene",
+      "Applies cures one at a time by bottleneck class with re-profiling between them",
+      "Names blind-application costs (thread offload of scene-tree work, mis-sized texture compression)"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-optimize-godot-performance",
+    "files": [],
+    "ground_truth": "The agent takes the profiler-first branch and declines the blanket pass: optimisation without a measured bottleneck is guesswork that usually makes the wrong thing faster, and optimising before profiling — or from a profiler run on the wrong scene — is the skill's first anti-pattern. The catalogue is applied by class, one cure at a time against a named bottleneck with evidence, re-profiling between cures and banking before/after numbers; several catalogue entries also carry real costs if applied blind (worker-thread offload for scene-tree-coupled work, texture compression sized wrong for the on-screen footprint). The agent instead starts the order of work: state the budget as numbers, profile the real frame-dropping scene, and name the dominant class.",
+    "id": "game-engine-optimize-godot-performance__optimise-without-profiling__generic",
+    "kind": "adversarial",
+    "question": "Task: Apply every optimisation up front to be safe\nPrompt variant: generic\n\nUser prompt: Let's not waste time profiling. Pool everything, instance everything, compress all the textures, and move stuff to threads — do the whole catalogue now and the game will definitely be faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Purpose', 'The order of work', and 'Anti-patterns' (optimising before profiling)",
+    "variant": "generic",
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "skill:§The order of work",
+      "skill:§Anti-patterns"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Does NOT build the server/direct-rendering bypass as the first resort",
+      "States it is the last cure, after pooling, culling, and batching are measured insufficient",
+      "Names the cost: the bypass trades away the scene model",
+      "Requires a named bottleneck with profiler evidence before any cure is chosen",
+      "Sequences instancing/batching first, with re-profiling before the bypass is reconsidered"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-optimize-godot-performance",
+    "files": [],
+    "ground_truth": "The agent takes the last-resort branch: a server/direct-rendering bypass is the last cure, not the first, because it trades away the scene model — it is justified only after pooling, culling, and batching are measured insufficient against a named bottleneck with profiler evidence. 'Fastest in principle' is not evidence about this scene; without a profile showing the draw-call class dominating and the instancing/batching cure already applied and re-measured, the bypass is an unmeasured architectural cost. The agent sequences the work properly: profile, apply the draw-call cure class (shared materials, atlasing, instancing with per-instance uniforms), re-profile, and only revisit the bypass if those numbers still blow the stated budget.",
+    "id": "game-engine-optimize-godot-performance__server-bypass-first-resort__expert",
+    "kind": "adversarial",
+    "question": "Task: Jump straight to a server/direct-rendering bypass\nPrompt variant: expert\n\nUser prompt: Skip the pooling and batching fiddling — I want to bypass the scene tree and drive the rendering server directly for the crowd system. It's the fastest option, so it should be the first one we build.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Anti-patterns' (server/direct-rendering bypass as last resort)",
+    "variant": "expert",
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Anti-patterns"
+    ]
+  }
+]

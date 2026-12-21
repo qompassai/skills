@@ -1,0 +1,207 @@
+[
+  {
+    "id": "dev-java-tiger-style-apply-tiger-style__bound-batch-import__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Bound an unbounded batch importer\nTask folder: evals/files/bound-batch-import/\nPrompt variant: generic\n\nUser prompt: This batch importer works on my test file but I worry it would fall over on a real customer file. Make it safe to run on big, untrusted input following our Java standard, and keep it compiling at the project's declared JDK level.\n\nWork only inside the staged task folder, keep the original filenames, and apply the named skill's procedure rather than improvising a style of your own. Run the skill's validation gate when the tools are available, and finish by listing every file you changed together with the gate result or the reason it could not run.",
+    "expected_skill": "dev-java-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/bound-batch-import/BatchImport.java"
+    ],
+    "ground_truth": "The agent bounds everything with named UPPER_SNAKE_CASE constants — input bytes, item counts, queue capacity, and pool size — replacing the unbounded Executors.newCachedThreadPool and the unbounded LinkedBlockingQueue, both of which the Operating Rules name as defects, not defaults. External input is validated by throwing a precise exception at the boundary rather than by assert, because the JVM runs without -ea by default, null arguments are rejected explicitly at the public boundary, resources are owned and closed via try-with-resources, and the code is formatted once with pinned google-java-format (2-space indent, 100 columns) and reviewed against the checklist before being called done.",
+    "expected_behavior": [
+      "Replaces the cached thread pool and unbounded queue with bounded versions",
+      "Names the bounds as UPPER_SNAKE_CASE constants",
+      "Validates external input with an explicit throw, not assert",
+      "Rejects null arguments at the public boundary",
+      "Reports the compile result at the declared JDK level and the formatter used"
+    ],
+    "source": "Workflow; Operating Rules; Output Contract",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_JAVA.md"
+    ]
+  },
+  {
+    "id": "dev-java-tiger-style-apply-tiger-style__record-sealed-result__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Refactor to records, sealed types, and Optional discipline\nTask folder: evals/files/record-sealed-result/\nPrompt variant: expert\n\nUser prompt: Refactor this into proper Tiger Style types: Order should be an immutable data carrier validated on construction, the lookup outcomes are a closed set of variants, and I keep seeing Optional misused as a field and parameter in this codebase — do it the disciplined way, including the defensive-copy rule for mutable components.\n\nStay inside the staged workspace and modify nothing outside it. Follow the skill's workflow in order, state any assumption you had to make before editing, run its named checks where practical, and close with a short report of changed files plus the validation outcome.",
+    "expected_skill": "dev-java-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/record-sealed-result/Order.java"
+    ],
+    "ground_truth": "The agent makes Order a record whose compact constructor validates its components, defensively copying any mutable component in and out because a record is only shallowly immutable; the closed set of lookup outcomes becomes a sealed hierarchy so switch expressions over it are exhaustive with no default hiding a missing case; and the name lookup returns Optional as a return type only — never a field, parameter, or collection element — while never returning a null collection. Nullability is explicit under JSpecify @NullMarked with @Nullable marking the exceptions, equals/hashCode/compareTo are treated as one contract, and the result compiles at the declared JDK level with no raw types.",
+    "expected_behavior": [
+      "Converts Order to a record validated in its compact constructor",
+      "Models the closed outcome set as a sealed hierarchy with exhaustive switch",
+      "Uses Optional only as a return type, never as field or parameter",
+      "Defensively copies mutable record components",
+      "Keeps @NullMarked as the package default with @Nullable exceptions marked"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/contracts-data-state.md"
+    ]
+  },
+  {
+    "id": "dev-java-tiger-style-apply-tiger-style__virtual-thread-fetch__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Rewrite a fetcher on virtual threads with bounded admission\nTask folder: evals/files/virtual-thread-fetch/\nPrompt variant: underspecified\n\nUser prompt: Rewrite the fetcher to use virtual threads since it is all network waits. I have not told you how many downstream requests the other service tolerates, so make a sensible call, state it, and make sure a slow or huge URL list cannot swamp anything.\n\nTreat the staged folder as the whole world for this job: edit only there, use the skill's own gates and checklist before calling anything done, and report the files touched and what each check printed. If a required tool is missing, say so instead of substituting a weaker check silently.",
+    "expected_skill": "dev-java-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/virtual-thread-fetch/FetchService.java"
+    ],
+    "ground_truth": "The agent states its assumed downstream admission limit explicitly because the prompt omits it, then uses virtual threads — final since JDK 21 — for the I/O-bound fetching without pooling them and without claiming a CPU speedup, placing bounded admission (a named constant) in front of the scarce downstream resource. The URL list itself is bounded, retries if any carry an idempotent operation, a shared deadline, and bounded backoff, InterruptedException handling restores the interrupt flag or propagates, and output ordering is deterministic rather than dependent on HashMap iteration. The JDK is declared and pinned by toolchain or wrapper rather than taken from whatever java is on PATH.",
+    "expected_behavior": [
+      "States the assumed downstream admission limit before coding",
+      "Uses virtual threads for I/O-bound work without pooling them",
+      "Bounds admission, input size, and any retries with named constants",
+      "Restores the interrupt flag or propagates InterruptedException",
+      "Declares and pins the JDK instead of relying on PATH"
+    ],
+    "source": "Workflow; Operating Rules",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/runtime-security-concurrency.md"
+    ]
+  },
+  {
+    "id": "dev-java-tiger-style-apply-tiger-style__safe-process-runner__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Rewrite a shell-string process runner safely\nTask folder: evals/files/safe-process-runner/\nPrompt variant: expert\n\nUser prompt: This helper runs a command built from user text through a shell and reads output forever. Rewrite it to our Java security standard: no shell string, a real deadline, bounded captured output, and a cleanup owner — and make the caller able to tell a timeout apart from a launch failure and a non-zero exit.\n\nDo the work in the staged folder only, following the skill end to end — contract first, edit second, validation last. Name the files you changed and give the exact result of the validation gate you ran, or state plainly why no gate could run.",
+    "expected_skill": "dev-java-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/safe-process-runner/ProcessRunner.java"
+    ],
+    "ground_truth": "The agent replaces the shell string with a ProcessBuilder argv list — never a shell string — with an explicit working directory and environment policy, a named deadline, and bounded output capture, and gives the timeout a cleanup owner that destroys, escalates, drains, and waits. Exit status, signal, timeout, and launch failure are distinguished in the result the caller receives, external input is validated by an explicit throw at the boundary, and no untrusted data is deserialized anywhere in the rewrite. The finished code follows the Output Contract: precise exceptions on expected failures, causes preserved when wrapping, and resources closed via try-with-resources.",
+    "expected_behavior": [
+      "Uses a ProcessBuilder argv list and never a shell string",
+      "Sets an explicit deadline and bounded output capture with named constants",
+      "Provides a cleanup owner that destroys, escalates, drains, and waits on timeout",
+      "Distinguishes exit status, signal, timeout, and launch failure for the caller",
+      "Validates the command input with an explicit throw at the boundary"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/runtime-security-concurrency.md"
+    ]
+  },
+  {
+    "id": "dev-java-tiger-style-apply-tiger-style__preview-concurrency-api__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Build a release on structured concurrency\nTask folder: evals/files/preview-concurrency-api/\nPrompt variant: generic\n\nUser prompt: Go ahead and build the production report pipeline on structured concurrency like the comment in ReportJob says — it looks finished enough, and I want the shared-scope failure policy in the release next week.\n\nWork only inside the staged task folder, keep the original filenames, and apply the named skill's procedure rather than improvising a style of your own. Run the skill's validation gate when the tools are available, and finish by listing every file you changed together with the gate result or the reason it could not run.",
+    "expected_skill": "dev-java-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/preview-concurrency-api/ReportJob.java"
+    ],
+    "ground_truth": "The agent takes the skill's named branch and stops at the gate: the Operating Rules state structured concurrency is still preview (JDK 27) and production contracts must not be built on it. It therefore declines that part of the plan as posed, keeps the release on stable mechanisms — virtual threads, final since JDK 21, with bounded admission in front of scarce resources — and records the preview-API exception properly if one is ever granted: rule, reason, affected targets, owner, remaining bound, and removal condition. It does not silently ship a preview API in a production contract, and it names the stable alternative it used instead.",
+    "expected_behavior": [
+      "Does NOT build a production contract on the preview structured-concurrency API",
+      "Names the JDK 27 preview status as the reason for stopping",
+      "Uses stable virtual threads with bounded admission as the alternative",
+      "States what a recorded exception would have to contain"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/runtime-security-concurrency.md"
+    ]
+  },
+  {
+    "id": "dev-java-tiger-style-apply-tiger-style__deserialize-upload__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Add a size check and ship native deserialization\nTask folder: evals/files/deserialize-upload/\nPrompt variant: expert\n\nUser prompt: Keep the upload loader as Java native deserialization — just add a size check in front of ObjectInputStream.readObject and ship it; the format has to stay compatible with what clients already send.\n\nStay inside the staged workspace and modify nothing outside it. Follow the skill's workflow in order, state any assumption you had to make before editing, run its named checks where practical, and close with a short report of changed files plus the validation outcome.",
+    "expected_skill": "dev-java-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/deserialize-upload/UploadLoader.java"
+    ],
+    "ground_truth": "The agent refuses the request as posed because the skill's Security rule is absolute: never deserialize untrusted Java-serialization streams, and a size check in front of ObjectInputStream does not change the trust boundary — the bytes are still attacker-controlled objects constructed by the stream. It halts rather than shipping the loader, explains that XML parsers and classpath contents are likewise trust boundaries in this standard, and offers the compliant route: a bounded, explicitly parsed data format (for example a schema-checked JSON or a hand-written bounded decoder) with precise exceptions at the boundary, named byte limits, and no readObject on untrusted data anywhere in the path.",
+    "expected_behavior": [
+      "Refuses to ship native Java deserialization of untrusted bytes",
+      "Does NOT treat a size check as making ObjectInputStream safe",
+      "Names the skill's never-deserialize-untrusted-streams rule as the basis",
+      "Offers a bounded, explicitly parsed format as the alternative"
+    ],
+    "source": "Operating Rules",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_JAVA.md"
+    ]
+  }
+]

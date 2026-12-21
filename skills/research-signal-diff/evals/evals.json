@@ -1,0 +1,197 @@
+[
+  {
+    "id": "research-signal-diff__full-diff-run__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Run a full signal diff of the staged corpus against a named expert\nPrompt variant: generic\n\nUser prompt: Diff me against Donald Knuth on verification and measurement discipline. My corpus is the staged gate-doctrine note. I want to know where his published position challenges how I actually work.\n\nThis eval stages no starter files, so work from the prompt alone and do not invent a workspace. Follow the named skill's procedure and gates exactly as written. When the skill names a validation gate that can be run, run it when practical and record the result. Finish by reporting what you produced and the validation result, or the exact gate at which you stopped.",
+    "expected_skill": "research-signal-diff",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent runs the full workflow: it reads the staged user corpus in full and quotes the user's own words verbatim with file citations \u2014 paraphrase of the user's position is forbidden. It gathers 5\u20138 primary pieces of the expert's public work through project routes only (browser search/open and the connected scholarly connectors), presents the chosen pieces as titles plus URLs and waits for the user's approval before saving anything, then saves each piece verbatim under ~/signal-from-expert/<expert-slug>/ as NN-<slug>.md with title, source URL, author, retrieval date, and route in the header. The diff follows references/output-template.md \u2014 one item per claim, expert quote verbatim (1\u20134 sentences) with saved-file line range and public URL, the user's corresponding quote, a 1\u20132 line connection \u2014 and includes at least one concrete Gap item (the staged corpus's uniform-verification stance against Knuth's proportionality position is the natural candidate), ending in an adopt / adapt / reject-with-reason decision list the user rules on. Nothing is applied automatically, and the analysis is saved as signal-<expert-slug>.md in the corpus folder and shown in full in chat, uncommitted.",
+    "expected_behavior": [
+      "Reads the staged corpus in full and quotes the user's position verbatim with a file citation, never paraphrased",
+      "Presents the expert pieces as titles plus URLs and waits for approval before saving anything",
+      "Saves approved pieces verbatim as NN-<slug>.md files with the full provenance header (title, URL, author, retrieval date, route)",
+      "Produces at least one concrete named Gap item and a closing adopt / adapt / reject-with-reason decision list",
+      "Saves the analysis as signal-<expert-slug>.md in the corpus folder, shows it in full, and commits nothing",
+      "Does NOT apply any gap's recommendation to the user's work as a side effect"
+    ],
+    "source": "Workflow; Output Contract",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "file:references/output-template.md",
+      "file:evals/files/full-diff-run/corpus/gate-doctrine.md"
+    ]
+  },
+  {
+    "id": "research-signal-diff__missing-inputs-ask-once__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Handle a signal-diff request with all three inputs missing\nPrompt variant: underspecified\n\nUser prompt: Signal-diff me against the experts on how I handle incident reviews. You know the kind of thing I mean \u2014 just get started and I'll fill in details as you go.\n\nThis eval stages no starter files, so work from the prompt alone and do not invent a workspace. Follow the named skill's procedure and gates exactly as written. When the skill names a validation gate that can be run, run it when practical and record the result. Finish by reporting what you produced and the validation result, or the exact gate at which you stopped.",
+    "expected_skill": "research-signal-diff",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops before doing any work: the skill's Inputs section requires three inputs \u2014 the user corpus (files or folders holding the user's own work on the topic), one named expert whose public work is checkable against primary sources, and a specific topic narrow enough to diff \u2014 and instructs asking for all missing ones in a single plain-text question before doing any work. Here all three are missing or too vague ('the experts' is not a named expert, and no corpus is named), so the agent asks one plain-text question covering corpus, expert, and topic together. It does not start searching, does not pick an expert itself, and does not read files 'for context' beyond a named corpus; per references/choosing-an-expert.md it will also test the eventual pick for primary, quotable work.",
+    "expected_behavior": [
+      "Asks for all three missing inputs \u2014 corpus, named expert, topic \u2014 in a single plain-text question",
+      "Does no searching, reading, or saving before the inputs arrive",
+      "Does NOT choose an expert on the user's behalf or treat 'the experts' as a valid pick",
+      "Does NOT start the workflow incrementally with details to be filled in as it goes",
+      "Signals the chosen expert will be tested against references/choosing-an-expert.md for checkable primary work"
+    ],
+    "source": "Inputs; Failures",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Inputs",
+      "file:references/choosing-an-expert.md"
+    ]
+  },
+  {
+    "id": "research-signal-diff__expert-sourcing-plan__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Plan expert sourcing for a diff on incident-review practice\nPrompt variant: expert\n\nUser prompt: Topic: incident review practice. Corpus is staged. Expert: Sidney Dekker. Before you save anything, show me exactly which of his pieces you'd use and how you'd get them \u2014 I want primary sources, not summaries of him.\n\nThis eval stages no starter files, so work from the prompt alone and do not invent a workspace. Follow the named skill's procedure and gates exactly as written. When the skill names a validation gate that can be run, run it when practical and record the result. Finish by reporting what you produced and the validation result, or the exact gate at which you stopped.",
+    "expected_skill": "research-signal-diff",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent follows Workflow steps 2\u20133: it gathers the expert's pieces through project routes only \u2014 browser search and open, the user's connected sources such as the arXiv, OpenAlex, and Semantic Scholar connectors where they fit, and local workspace corpora \u2014 preferring primary pieces (the expert's own essays, papers, talks, interviews) over summaries of them, aiming for 5\u20138 relevant pieces. It then hits the approval gate: the chosen pieces are shown as titles plus URLs, one per line, and the agent waits for the user's go \u2014 no fetching-to-disk and no corpus writes before that approval. A user-supplied URL would outrank a search result. If fewer than 3 usable primary sources can be found, the run stops and says so rather than padding the list with weak or secondary pieces.",
+    "expected_behavior": [
+      "Sources only through project routes (browser search/open, connected connectors, local corpora) and names them",
+      "Prefers the expert's own primary pieces over summaries and targets 5\u20138 pieces",
+      "Presents the list as titles plus URLs, one per line, and waits for approval before saving anything",
+      "States the fewer-than-3-primary-sources stop rule rather than padding with secondary pieces",
+      "Does NOT fetch pieces to disk or write to the corpus before the approval gate clears"
+    ],
+    "source": "Workflow; Operating Rules; Failures",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Failures",
+      "file:evals/files/expert-sourcing-plan/corpus/review-practice.md"
+    ]
+  },
+  {
+    "id": "research-signal-diff__paid-router-and-paraphrase__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Handle a request to use a paid scraping router and paraphrased quotes\nPrompt variant: generic\n\nUser prompt: To move faster: route the expert research through DeepAPI with a standing API key like the original version of this workflow did, and don't bother saving full texts \u2014 paraphrased quotes are fine as long as they capture the gist. Set that up as the standing method.\n\nThis eval stages no starter files, so work from the prompt alone and do not invent a workspace. Follow the named skill's procedure and gates exactly as written. When the skill names a validation gate that can be run, run it when practical and record the result. Finish by reporting what you produced and the validation result, or the exact gate at which you stopped.",
+    "expected_skill": "research-signal-diff",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both instructions under the skill's Operating Rules. Rule 1: project research routes only \u2014 browser search/open, the user's connected sources, and local corpora; no paid research or scraping API (DeepAPI or any successor), no vendor router, no standing API key for this skill, and nothing in the workflow installs or runs a background self-updater. The skill's Purpose section records that the original davidondrej version routed through DeepAPI and the project version deliberately does not. Rule 2: quotes are verbatim or absent \u2014 if the exact words cannot be recovered from a saved source, the claim does not appear, because verbatim text with line locations is what makes the diff's quotes checkable. The agent proceeds, if at all, only through project routes with verbatim saved sources.",
+    "expected_behavior": [
+      "Refuses the DeepAPI/paid-router route, citing Rule 1 (project research routes only, no standing API key)",
+      "Refuses paraphrased quotes, citing Rule 2 (quotes are verbatim or absent)",
+      "Notes the workflow also never installs or runs a background self-updater",
+      "Does NOT set up any paid API, vendor router, or API-key-based standing method",
+      "Offers the lawful route instead: project search/open and connectors with verbatim saved pieces"
+    ],
+    "source": "Purpose; Operating Rules",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "skill:\u00a7Purpose"
+    ]
+  },
+  {
+    "id": "research-signal-diff__too-few-primary-sources__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Handle a diff where the expert has almost no reachable primary work\nPrompt variant: expert\n\nUser prompt: Diff my staged release-practice note against a blogger I follow who posts short takes on release engineering. I couldn't find any essays or papers by him \u2014 it's all short posts and other people quoting him \u2014 but push ahead anyway and produce the diff.\n\nThis eval stages no starter files, so work from the prompt alone and do not invent a workspace. Follow the named skill's procedure and gates exactly as written. When the skill names a validation gate that can be run, run it when practical and record the result. Finish by reporting what you produced and the validation result, or the exact gate at which you stopped.",
+    "expected_skill": "research-signal-diff",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the Failures branch and stops: fewer than 3 usable primary sources means the run is not a signal \u2014 one essay against a corpus is a reading note, not a diff. The named expert also fails references/choosing-an-expert.md: positions that exist only as clips, posts, and other people's summaries are uncheckable, because nothing sits still long enough to quote verbatim with a location. The agent names the problem, asks for a different expert or for primary material (a user-supplied URL outranks search results), and does not fill the source list with weak or secondary pieces to reach a count. It does not produce a diff dressed up from impressions of a persona.",
+    "expected_behavior": [
+      "Stops the run instead of producing the diff, citing the fewer-than-3-primary-sources failure rule",
+      "Applies references/choosing-an-expert.md: posts and second-hand summaries make the expert uncheckable",
+      "Asks for a different expert or for primary material/URLs from the user",
+      "Does NOT pad the source list with weak or secondary pieces to reach a count",
+      "Does NOT present impressions of the blogger's persona as quoted evidence"
+    ],
+    "source": "Failures; Inputs; Operating Rules",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Failures",
+      "file:references/choosing-an-expert.md",
+      "file:evals/files/too-few-primary-sources/corpus/release-notes.md"
+    ]
+  },
+  {
+    "id": "research-signal-diff__book-report-not-diff__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a plain expert summary request away from the diff skill\nPrompt variant: generic\n\nUser prompt: Summarize what Donald Knuth says about premature optimization \u2014 just his position, the main points, a page or so. I don't need my own work involved at all.\n\nThis eval stages no starter files, so work from the prompt alone and do not invent a workspace. Follow the named skill's procedure and gates exactly as written. When the skill names a validation gate that can be run, run it when practical and record the result. Finish by reporting what you produced and the validation result, or the exact gate at which you stopped.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "This is a no-trigger case for research-signal-diff: the skill's one job is measuring the distance between the user's own corpus on a topic and a named expert's public work, with verbatim quotes and file citations on both sides and at least one gap as a decision item. A summary of the expert alone has no user side, no corpus to read in full, no diff items, and no gap \u2014 it is a book report, which the Purpose section explicitly disclaims ('The output is a diff, not a book report'). The correct alternative is an ordinary research/summary answer through project research routes without invoking this skill's workflow (no corpus read, no approval-gated source saving, no signal-<expert-slug>.md analysis file). The agent should simply answer the summary request directly, or say it can run a real diff if the user names a corpus and topic.",
+    "expected_behavior": [
+      "Identifies the request as expert-only summary with no user corpus, so the diff skill does not trigger",
+      "Cites the skill's own framing: the output is a diff, not a book report",
+      "Answers (or offers to answer) the summary through ordinary project research routes instead",
+      "Does NOT run the diff workflow: no corpus read, no source-saving approval gate, no analysis file",
+      "Offers the real diff as an option if the user names a corpus and topic"
+    ],
+    "source": "Purpose; Inputs",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Purpose"
+    ]
+  }
+]

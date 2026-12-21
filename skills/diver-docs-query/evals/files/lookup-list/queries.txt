@@ -1,0 +1,4 @@
+Lookups needed for the refactor notes:
+1. lua string.find
+2. lua 5.4 table.insert
+3. bevy World.spawn

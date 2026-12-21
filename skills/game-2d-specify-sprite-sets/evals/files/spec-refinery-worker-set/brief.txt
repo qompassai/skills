@@ -1,0 +1,1 @@
+the tool refinery workers: chibi workers at their stations. Stations: census, build, gate, records. Each worker works a loop at her station. Station signage will need text. Placeholder art is acceptable for this round; the set feeds the terminal stage and the web stage.

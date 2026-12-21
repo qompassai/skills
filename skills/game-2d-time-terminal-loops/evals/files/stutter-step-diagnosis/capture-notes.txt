@@ -1,0 +1,1 @@
+Capture, ghostty kitty arm, delivery size, two periods. Specced holds: flat 6 ticks per frame, 8 frames. Displayed holds measured: 6,6,12,6,6,12,6,6 (period 1 repeats). Anchor (baseline centroid) deltas per transition: median 1 px; last-to-first transition: 3 px. Sheet-side checks: all pass.

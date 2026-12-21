@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cheatengine": {
+      "command": "python3",
+      "args": ["mcp_cheatengine.py"],
+      "env": {}
+    }
+  }
+}

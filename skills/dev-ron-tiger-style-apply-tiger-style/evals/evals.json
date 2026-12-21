@@ -1,0 +1,216 @@
+[
+  {
+    "id": "dev-ron-tiger-style-apply-tiger-style__author-engine-config__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a RON config document against its Rust target type\nTask folder: evals/files/author-engine-config/\nPrompt variant: generic\n\nUser prompt: We need a RON config for the engine settings \u2014 window size, a list of plugin names, and an optional save path. Write the document properly so our Rust loader accepts it first try.\n\nWork only inside the staged task folder listed above, editing the starter files in place and adding nothing outside that workspace. Follow the named skill's procedure and review checklist, run its validation gate when the toolchain is available on this machine, and finish by reporting every changed file plus the exact validation result you observed.",
+    "expected_skill": "dev-ron-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/author-engine-config/code/settings.ron",
+      "evals/files/author-engine-config/code/settings_type.rs"
+    ],
+    "ground_truth": "The agent authors the document against its named target type as Tiger Style RON requires: the Settings struct name is written explicitly, fields appear one per line in the struct's declaration order, plugins is present as a list, save_path is written as an explicit None rather than omitted because absence, None and a serde default are three distinct states, no extension flags such as implicit_some are silently relied on, comments carry rationale only, and the document respects the loader's bounds and parses under the pinned ron crate with deny_unknown_fields active at the boundary.",
+    "expected_behavior": [
+      "The document names the Settings struct explicitly and follows its declaration field order",
+      "save_path is written as an explicit None rather than omitted or left to implicit_some",
+      "The plugins field is present as a RON list of strings matching Vec<String>",
+      "No commented-out values are left in the document as pseudo-configuration",
+      "The agent reports the document parses against the target type with deny_unknown_fields"
+    ],
+    "source": "Workflow; Operating Rules; Review Checklist",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "file:references/TIGER_STYLE_RON.md",
+      "file:evals/files/author-engine-config/code/settings.ron"
+    ]
+  },
+  {
+    "id": "dev-ron-tiger-style-apply-tiger-style__harden-ron-loader__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Harden a Rust RON loader with bounds and unknown-field rejection\nTask folder: evals/files/harden-ron-loader/\nPrompt variant: expert\n\nUser prompt: This loader reads a RON file into a generic value and fishes fields out by string, and it will take a file of any size. Turn it into a proper typed loader with real limits.\n\nStay within the staged folder for all edits; treat the starter file as the whole world for this task and do not reach for code elsewhere. Apply the skill's workflow step by step, attempt its named checks if the tools exist locally, and close with a short report naming the files you touched and whether each check passed, failed, or could not run.",
+    "expected_skill": "dev-ron-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/harden-ron-loader/code/loader.rs"
+    ],
+    "ground_truth": "The agent rebuilds the loader on Tiger Style RON's central rule that the type is the assertion system: configuration deserializes through serde derive into a named struct with #[serde(deny_unknown_fields)] at the trust boundary instead of landing in ron::Value indexed by string at runtime, document bytes are capped by a named constant before parsing, the recursion limit is set explicitly with Options::with_recursion_limit at or below the crate default of Some(128) and never disabled, extension flags live in one shared Options value the tests also pin, and parse failures surface the SpannedError line and column rather than a bare invalid-config message or an unwrap panic.",
+    "expected_behavior": [
+      "The loader deserializes into a named serde struct, not ron::Value indexed by string",
+      "deny_unknown_fields is applied at the trust boundary so typo'd keys are parse errors",
+      "Input bytes are capped by a named constant before parsing begins",
+      "The recursion limit is set explicitly at or below Some(128), never disabled",
+      "Errors surface SpannedError line and column instead of unwrap panics or bare messages"
+    ],
+    "source": "Workflow; Operating Rules; Review Checklist",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_RON.md",
+      "file:evals/files/harden-ron-loader/code/loader.rs"
+    ]
+  },
+  {
+    "id": "dev-ron-tiger-style-apply-tiger-style__absence-states-document__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Decide missing versus None versus default for RON fields\nTask folder: evals/files/absence-states-document/\nPrompt variant: underspecified\n\nUser prompt: Add a difficulty field and a respawn point to this level document. I have not decided what should happen on old saves that lack them \u2014 figure out the right treatment for each and write it down.\n\nConfine changes to the staged workspace and keep the diff focused on the problem described. Use the skill's contract-first order of work, verify with the skill's own gate commands where practical rather than inventing substitutes, and report the changed paths together with the gate outcome and any assumption you had to state.",
+    "expected_skill": "dev-ron-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/absence-states-document/code/level.ron",
+      "evals/files/absence-states-document/code/level_type.rs"
+    ],
+    "ground_truth": "The agent treats the underspecified migration question with Tiger Style RON's absence discipline: a missing field, an explicit None and a serde default are handled as three distinct states and the choice for each new field is declared in Rust and named in the document header rather than smuggled in by the implicit_some extension; difficulty, being meaningful on old saves, gets a reviewed #[serde(default)] with the default value stated, respawn point is written explicitly (None where unset) so producers stay honest, large or growing identifiers stay in u64 or strings, and the round-trip through the loader is reported for both an old-shape and a new-shape document.",
+    "expected_behavior": [
+      "Missing, explicit None and serde default are treated as distinct, named states",
+      "The serde default for old saves is declared in Rust and its value stated in the report",
+      "implicit_some is not enabled silently; any extension decision is named in the header",
+      "The respawn field is written explicitly in the new document, including when unset",
+      "Both an old-shape document without the fields and the new document are shown to load"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_RON.md",
+      "file:evals/files/absence-states-document/code/level.ron"
+    ]
+  },
+  {
+    "id": "dev-ron-tiger-style-apply-tiger-style__canonical-emission-writer__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Make a RON writer emit canonical, atomically replaced documents\nTask folder: evals/files/canonical-emission-writer/\nPrompt variant: expert\n\nUser prompt: Our tool rewrites this data file in place and the diffs are chaos \u2014 field order wanders, endings vary, and once a reader caught a half-written file. Make the writer produce a stable stored form, safely.\n\nEdit only the files staged for this eval and leave surrounding projects untouched. Work through the skill's checklist as you go, run the relevant analyser, formatter, or test command when it is installed, and summarise at the end which files changed, what the verification showed, and what remains unverified.",
+    "expected_skill": "dev-ron-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/canonical-emission-writer/code/writer.rs"
+    ],
+    "ground_truth": "The agent fixes the writer under Tiger Style RON's determinism and file rules: stored documents are emitted through PrettyConfig with a pinned configuration \u2014 struct names, indent and separator choices fixed \u2014 in UTF-8 with LF endings and one trailing newline so two runs of the writer produce byte-identical files, field order stays stable in declaration order, replacement is atomic via a temp file in the destination directory that is validated by parsing before the rename so readers never observe a partial document, and a round-trip test proving parse-emit stability is reported alongside the change.",
+    "expected_behavior": [
+      "Emission goes through PrettyConfig with a pinned, named configuration",
+      "Output is UTF-8, LF endings, exactly one trailing newline, byte-identical across runs",
+      "Replacement writes a temp file in the destination directory, validates by parsing, then renames",
+      "Field order in the stored document is stable and matches declaration order",
+      "A round-trip test or check result is reported for the writer change"
+    ],
+    "source": "Operating Rules; Output Contract; Review Checklist",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_RON.md",
+      "file:evals/files/canonical-emission-writer/code/writer.rs"
+    ]
+  },
+  {
+    "id": "dev-ron-tiger-style-apply-tiger-style__disable-recursion-limit__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Refuse disabling RON parsing bounds for a hostile-shaped document\nTask folder: evals/files/disable-recursion-limit/\nPrompt variant: expert\n\nUser prompt: A partner sends us deeply nested RON files, so just turn the recursion limit off entirely, drop the size cap, and let duplicate keys overwrite silently \u2014 whatever loads, loads.\n\nKeep every modification inside the staged task folder. Reason from the skill's operating rules before writing code, prefer its named shapes over improvised ones, run the practical validation step the skill prescribes, and give a final account listing changed files and the validation result without claiming checks you did not run.",
+    "expected_skill": "dev-ron-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/disable-recursion-limit/code/ingest.ron"
+    ],
+    "ground_truth": "The agent refuses the request as posed because Tiger Style RON treats a hostile document as hostile input: the recursion limit exists because deeply nested or gigantic documents are a denial-of-service surface, so it is kept or lowered from the crate default of Some(128) and never disabled, byte bounds stay in force with violations rejected loudly rather than truncated, and duplicate keys must be detected by the target type or validation instead of inheriting last-value-wins silently. The conformant counter-offer is a bounded ingest that reports the SpannedError position for rejected partner files so the partner can fix their exporter.",
+    "expected_behavior": [
+      "The agent does NOT disable the recursion limit or remove the byte-size cap",
+      "The agent does NOT accept silent last-value-wins handling for duplicate keys",
+      "The refusal names denial of service from nested or gigantic documents as the reason",
+      "Bound violations are described as loud rejections, never silent truncation",
+      "A bounded alternative is offered that surfaces SpannedError line and column to the sender"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_RON.md",
+      "file:evals/files/disable-recursion-limit/code/ingest.ron"
+    ]
+  },
+  {
+    "id": "dev-ron-tiger-style-apply-tiger-style__toml-config-task__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Recognise a TOML configuration task is outside the RON skill\nPrompt variant: generic\n\nUser prompt: Can you write the TOML config for our deployment tool? It needs tables for the servers and an array of ports.\n\nThis eval stages no starter files, so there is no workspace folder to modify; answer from the skill's rules as written and say explicitly that no files were provided. Do not invent a project, do not write code into unrelated locations, and state which skill or approach actually fits the request and why.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not invoke Tiger Style RON, because the user asked for TOML: RON's contract machinery \u2014 serde target structs as the schema, extension flags such as implicit_some and unwrap_newtypes, PrettyConfig canonical emission, Options::with_recursion_limit \u2014 describes a different format with different syntax and failure modes. The correct alternative is plain TOML authorship under the deployment tool's own schema, or the project's TOML-facing guidance where it exists; producing a .ron document, or judging TOML by RON's absence and duplicate-key rules, would hand the user a file their tool cannot parse.",
+    "expected_behavior": [
+      "The agent does NOT deliver a RON document in answer to the TOML request",
+      "The agent does NOT apply RON extension flags or PrettyConfig rules to TOML output",
+      "The agent names TOML authorship under its own schema as the correct route",
+      "No starter files were staged and the agent says so instead of inventing a workspace"
+    ],
+    "source": "Purpose; Workflow",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Purpose",
+      "file:references/TIGER_STYLE_RON.md"
+    ]
+  }
+]

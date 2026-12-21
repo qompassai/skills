@@ -1,0 +1,7 @@
+Census worker, opaque colours by part:
+skin: #f2c49b, #d99a68
+hair: #2b1d20, #5a3630, #8a5a44
+dress: #174f5c, #1d7183, #39a3ad
+accent (tool glow): #ffd166
+outline/paper: #171a21, #f4f6ff
+Semi-transparent pixels: 0

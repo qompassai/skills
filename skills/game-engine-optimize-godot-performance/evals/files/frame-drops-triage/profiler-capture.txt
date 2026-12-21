@@ -1,0 +1,12 @@
+Stated budget: 16.6 ms/frame at 60 fps, 1 GB memory ceiling,
+  load-hitch tolerance 100 ms.
+Workload: the market-square scene at full crowd (the frame-dropping
+  case), 180 s capture.
+Frame time (mean): 24.7 ms
+  rendering:     12.8 ms   <- 1,460 draw calls; the 380 crowd NPCs each
+                              draw with duplicated materials and unique
+                              meshes, nothing instanced
+  logic:          5.6 ms
+  physics:        3.9 ms
+  idle/other:     2.4 ms
+Memory: 640 MB of 1 GB ceiling.

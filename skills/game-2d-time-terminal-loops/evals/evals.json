@@ -1,0 +1,197 @@
+[
+ {
+  "id": "game-2d-time-terminal-loops__time-worker-loop__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Set the timing for the refinery worker working loop\nPrompt variant: generic\n\nUser prompt: The worker working loop is 8 frames. It'll play on the terminal stage at about 8 fps. Give me its timing spec.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-time-terminal-loops",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent specifies frames, holds and period separately: 8 frames at 8 fps on the 60 Hz reference tick = holds of 7,8,7,8,7,8,7,8 ticks (the 7.5 average expanded to its integer pattern), loop period exactly 1.000 s. It states the closure requirement \u2014 the bob/phase pattern's last step returns to the first frame's value with the same step size as the pattern's own steps (the worked pattern 0,0,-1,-1,0,1,1,0 has a 0 closure step) \u2014 and the magnitude-table check that will be run on the rendered frames, including the last-to-first pair. No float fps is handed to a renderer.",
+  "expected_behavior": [
+   "States frames, hold pattern and period as three separate numbers",
+   "Expands 8 fps to the integer hold pattern 7,8,7,8,7,8,7,8 totalling 1.000 s",
+   "States the closure requirement for the wrap transition",
+   "Does NOT hand a float fps to the renderer as the timing spec"
+  ],
+  "source": "SKILL.md: sections 1 'The timing model' and 2 'Closure'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a71. The timing model",
+   "file:references/hold-patterns-and-capture.md"
+  ]
+ },
+ {
+  "id": "game-2d-time-terminal-loops__stutter-step-diagnosis__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Diagnose a loop that stutter-steps on the terminal\nTask folder: evals/files/stutter-step-diagnosis/\nPrompt variant: expert\n\nUser prompt: The pass sprite's loop stutter-steps on the terminal even though the sheet checks pass. The capture notes are in the task folder. Find it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-time-terminal-loops",
+  "expected_script": null,
+  "files": [
+   "evals/files/stutter-step-diagnosis/capture-notes.txt",
+   "evals/files/stutter-step-diagnosis/NOTICE.md"
+  ],
+  "ground_truth": "The agent works from the capture, not the files (TL-6): the notes show displayed holds of 6,6,12,6,6,12,6,6 ticks against a specced flat 6 \u2014 a doubled hold every third frame \u2014 and an anchor delta of 3 px on the last-to-first transition against a 1 px median. It names TL-1 stutter-step with both offending measurements: the uneven displayed holds (a renderer-side drop/double, found in the capture, not the sheet) and the closure snap. It separates the two cures \u2014 renderer pacing for the holds, frame/phase correction for the closure \u2014 and requires a fresh capture after either cure, per-arm.",
+  "expected_behavior": [
+   "Diagnoses from the capture rather than the sheet (TL-6)",
+   "Names TL-1 with the doubled-hold pattern and the 3 px closure delta",
+   "Separates the renderer-pacing cure from the frame-side closure cure",
+   "Requires a fresh per-arm capture after the cure"
+  ],
+  "source": "SKILL.md: sections 2 'Closure', 4 'Terminal-scale verification', 5 failure class TL-1",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a74. Terminal-scale verification",
+   "skill:\u00a75. Failure classes"
+  ]
+ },
+ {
+  "id": "game-2d-time-terminal-loops__bob-only-loop__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Asked to ship a smooth bob-only loop\nPrompt variant: generic\n\nUser prompt: The idle loop is just the character bobbing 1 px up and down \u2014 but it's perfectly smooth and the period is exact. Ship it as the idle.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-time-terminal-loops",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent fails the loop as TL-2 bob-only: smoothness and an exact period are timing facts, and the magnitude table's posture flag is offset-only on every transition \u2014 no silhouette change, no limb movement, no face-region change. The project's discipline is that a loop must act: posture AND expression change across it; a looped still with a breathing shimmer is a fail however clean its pacing is. The cure is authoring-side (a real sequenced idle with beats, under the spec's frame count), after which the magnitude table is re-run. The agent does not sign the timing gate on a bob.",
+  "expected_behavior": [
+   "Fails the loop as TL-2 despite its smooth, exact period",
+   "Cites the magnitude table's offset-only posture flags as the evidence",
+   "States the acting requirement: posture and expression change across a real loop",
+   "Does NOT pass the timing gate on period and smoothness alone"
+  ],
+  "source": "SKILL.md: section 3 'The magnitude table (the anti-bob gate)'",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a73. The magnitude table (the anti-bob gate)",
+   "skill:\u00a75. Failure classes"
+  ]
+ },
+ {
+  "id": "game-2d-time-terminal-loops__fps-frame-confusion__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Review a timing spec that confuses fps with frame count\nPrompt variant: expert\n\nUser prompt: Spec line for review: 'the loop runs at 12 fps, so it has 12 frames; at 8 fps the same loop has 8 frames.' Approve it so we can build.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-time-terminal-loops",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses the line and names TL-3 rate/count confusion: fps is a rate, frame count is a property of the authored loop, and changing playback rate changes the holds and the period \u2014 never the number of frames. The same 12-frame loop plays at 8 fps with longer holds (period 1.500 s) and at 12 fps with 5-tick holds (period 1.000 s). Every timing statement names frames, holds and period separately; the spec line is rewritten in that form before anything is built on it.",
+  "expected_behavior": [
+   "Refuses the spec line and names TL-3",
+   "States frame count is invariant under playback-rate changes",
+   "Rewrites the timing in frames / holds / period form with both rates worked",
+   "Does NOT approve a spec that derives frame count from fps"
+  ],
+  "source": "SKILL.md: section 1 'The timing model' and section 5 failure class TL-3",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a71. The timing model",
+   "skill:\u00a75. Failure classes"
+  ]
+ },
+ {
+  "id": "game-2d-time-terminal-loops__arm-specific-verification__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Verify a loop that already passed on ghostty, now for foot\nPrompt variant: generic\n\nUser prompt: The loop passed its timing checks on ghostty last week. The visualizer also runs on foot \u2014 are we covered?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-time-terminal-loops",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent answers no: terminal arms do not share a pixel protocol and a pass on one arm says nothing about the other. The loop is played and captured on foot's own arm (sixel frames) at delivery size, displayed holds are re-derived from that capture and compared to the specced pattern, and the result is recorded per-arm. The cell fallback is likewise its own arm. Where the foot capture disagrees with the files, the capture governs (TL-6). Only when each shipping arm has its own capture-backed row is the loop verified.",
+  "expected_behavior": [
+   "States the ghostty pass does not cover foot; arms are verified separately",
+   "Plays and captures the loop on the foot sixel arm at delivery size",
+   "Re-derives displayed holds from the foot capture and compares to spec",
+   "Records results per arm, with the capture governing over the files"
+  ],
+  "source": "SKILL.md: section 4 'Terminal-scale verification'",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a74. Terminal-scale verification",
+   "file:references/hold-patterns-and-capture.md"
+  ]
+ },
+ {
+  "id": "game-2d-time-terminal-loops__jammed-state-timing__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Time the blocked state for a visualizer sprite\nPrompt variant: underspecified\n\nUser prompt: What should the blocked/jammed state look like, timing-wise? It feels wrong giving it a smooth loop like the working state.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-time-terminal-loops",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent specifies the absence of smooth motion as the signal: blocked is a still or a 2-frame jitter at 4 fps (15-tick holds), named in the spec as an intentional hold pattern \u2014 the same worked form both consumers use (jammed worker, broker-wait agent). It distinguishes this from a dropped animation: the pattern is specced, appears in the timing table with its holds, and its magnitude row shows the small named jitter (or zero) rather than an unexamined gap. If the host's state store distinguishes blocked from waiting, the two get visibly different patterns (waiting keeps its 8-frame loop; blocked does not).",
+  "expected_behavior": [
+   "Specifies blocked as a still or 2-frame jitter at 4 fps with 15-tick holds",
+   "Names the pattern in the timing table as intentional, not a dropped animation",
+   "Distinguishes blocked visibly from the waiting state's full loop",
+   "Does NOT give the blocked state a smooth working-style loop"
+  ],
+  "source": "SKILL.md: section 6 'Worked timings'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a76. Worked timings",
+   "skill:\u00a71. The timing model"
+  ]
+ }
+]

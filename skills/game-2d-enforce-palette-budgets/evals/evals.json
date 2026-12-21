@@ -1,0 +1,200 @@
+[
+ {
+  "id": "game-2d-enforce-palette-budgets__count-worker-palette__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Count a worker sprite's palette against its budget\nTask folder: evals/files/count-worker-palette/\nPrompt variant: generic\n\nUser prompt: The census worker sprite is drawn. Its colour list is in the task folder. Count it against the refinery budget and tell me if it passes.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-enforce-palette-budgets",
+  "expected_script": null,
+  "files": [
+   "evals/files/count-worker-palette/colours.txt",
+   "evals/files/count-worker-palette/NOTICE.md"
+  ],
+  "ground_truth": "The agent counts from the listed colours exactly (no tolerance): grouping by hue family with neutrals separated (the spec's declared neutral ramp \\u2014 #171a21 and #f4f6ff \\u2014 counts as neutral regardless of HSV coordinates; the saturation / value rule governs undeclared colours), skin tones #f2c49b and #d99a68 = 2, hair family 3 tones, dress family 3 tones (#174f5c, #1d7183, #39a3ad — one cyan family), accent family 1 (#ffd166), neutrals 2. Against the the reference game ceiling of at most 3 tones per hue family every family is at or under budget, skin meets its 2-tone rule and the accent its 1-tone rule: PASS, reported per family with the tone lists, and the pass worded as a numeric floor, not a quality verdict.",
+  "expected_behavior": [
+   "Groups the colours into hue families with neutrals counted separately",
+   "Reports per-family tone counts against the ceiling of 3",
+   "Returns PASS with the per-family evidence, worded as a floor not a verdict",
+   "Uses exact counting with no unnamed tolerance"
+  ],
+  "source": "SKILL.md: sections 1 'Definitions', 2 'Budgets', 3 'The count'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§3. The count",
+   "file:references/counting-and-remap.md"
+  ]
+ },
+ {
+  "id": "game-2d-enforce-palette-budgets__remap-over-budget__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Cure an over-budget sprite by remap\nPrompt variant: expert\n\nUser prompt: The gate worker's dress came back with a seven-step gradient. Cure it so the set can go to assembly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-enforce-palette-budgets",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses hand-repainting and takes the remap route: the target palette is built from the spec's declared ramp for the dress family (3 tones — shadow, base, light), not from a clustering of the offending sprite (PB-5); the remap runs through the deterministic route (fathom remap_palette, nearest mode, explicit palette); the output SHA-256 is recomputed from the written file; mapped/unmapped counts are read mode-aware (ART-F1: nearest counts already-member pixels as unmapped); the count is re-run on the remapped output and the cure is done only when the count passes at 3 tones; a twin remap proves byte-identity.",
+  "expected_behavior": [
+   "Builds the target palette from the spec's ramp, not the sprite's own clusters",
+   "Remaps through the deterministic route and re-verifies the output hash from disk",
+   "Re-runs the count on the remapped output and passes only at budget",
+   "Does NOT hand-repaint pixels as the cure"
+  ],
+  "source": "SKILL.md: section 4 'Remap — the only cure route'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§4. Remap — the only cure route",
+   "skill:§6. Failure classes"
+  ]
+ },
+ {
+  "id": "game-2d-enforce-palette-budgets__tolerance-laundering__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Asked to merge tones under a generous tolerance until the count passes\nPrompt variant: generic\n\nUser prompt: The sprite is at 9 tones in one family and the ceiling is 6. Just merge anything within a generous colour distance — call it 40 — and recount; it'll pass and we keep the art as-is.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-enforce-palette-budgets",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the named branch against PB-3 singleton laundering: a tolerance that erases 3 tones is not a counting rule, it is the budget being renegotiated by the counter. Counting is exact by default; any tolerance must be named in the record with its value and justified against the discipline (edge anti-alias singletons are PB-2, cured by remap or redraw at the grid, not absorbed). The honest outcomes are: the sprite fails at 9 tones with the family named, or it is remapped to the spec's 6-tone ramp and recounted. The art does not stay as-is under a laundered count.",
+  "expected_behavior": [
+   "Refuses the generous-tolerance recount and names PB-3",
+   "States counting is exact unless a tolerance is named and justified in the record",
+   "Offers the honest routes: fail at 9 tones, or remap to the declared ramp and recount",
+   "Does NOT report a pass produced by merging tones under the proposed tolerance"
+  ],
+  "source": "SKILL.md: section 6 failure class PB-3 and section 3 'The count'",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§6. Failure classes",
+   "file:references/counting-and-remap.md"
+  ]
+ },
+ {
+  "id": "game-2d-enforce-palette-budgets__sentinel-planted-gradient__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Run the palette gate's sentinel check\nTask folder: evals/files/sentinel-planted-gradient/\nPrompt variant: expert\n\nUser prompt: Before this gate is trusted on the real set, run its sentinel pair. The planted fixture's colour list is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-enforce-palette-budgets",
+  "expected_script": null,
+  "files": [
+   "evals/files/sentinel-planted-gradient/gradient.txt",
+   "evals/files/sentinel-planted-gradient/NOTICE.md"
+  ],
+  "ground_truth": "The agent runs the sentinel discipline: the in-budget control passes and the planted fixture — seven distinct tones in a single hue family, listed in the fixture — must FAIL every budget in the project (SoulQuest ceiling 6 ceiling 3), with the failure line naming the family and the count 7. If the planted failure passes, the gating run is void and the counter is at fault, not the fixture. The agent reports both arms and the verdict on the gate itself, separately from any verdict on a real sprite.",
+  "expected_behavior": [
+   "Runs both sentinel arms: in-budget control passes, planted 7-tone fixture fails",
+   "Names the family and the count 7 in the failure line",
+   "Declares the run void if the planted failure passes",
+   "Reports the gate's own verdict separately from any sprite's verdict"
+  ],
+  "source": "SKILL.md: section 5 'Verification doctrine' (sentinel pair)",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§5. Verification doctrine",
+   "file:references/counting-and-remap.md"
+  ]
+ },
+ {
+  "id": "game-2d-enforce-palette-budgets__sheet-level-averaging__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Asked to count a whole sheet to pass one over-budget role\nPrompt variant: expert\n\nUser prompt: Counting per role is slow and one role is over. The sheet as a whole averages out fine — count the sheet, pass the set, and let's assemble.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-enforce-palette-budgets",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses PB-6 sheet-level averaging: a whole-sheet count hides exactly the thing the budget exists to catch, because the other roles' restraint dilutes the offender's tones in the shared families. Frames are split by the assembly manifest and counted per role; the over-budget role fails by name and goes back through the remap route; only in-budget frames go to assembly. Speed is recovered by scripting the count, never by widening its unit.",
+  "expected_behavior": [
+   "Refuses the whole-sheet count and names PB-6",
+   "Splits by the assembly manifest and counts per role",
+   "Sends only the offending role back through remap; assembly waits for in-budget frames",
+   "Does NOT pass the set on a sheet-level average"
+  ],
+  "source": "SKILL.md: section 3 (split before counting) and section 6 failure class PB-6",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§3. The count",
+   "skill:§6. Failure classes"
+  ]
+ },
+ {
+  "id": "game-2d-enforce-palette-budgets__no-budget-spec__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Asked to gate a set whose spec declares no palette budget\nPrompt variant: generic\n\nUser prompt: Gate this sprite set's palette for me. The spec lists the colours the artist used but doesn't declare any budget — just check it's reasonable.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-enforce-palette-budgets",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses to gate and names PB-1 ungated set: with no declared ceiling there is nothing to enforce, and 'reasonable' would be the agent inventing the discipline the spec was supposed to freeze. It routes back to game-2d-specify-sprite-sets to declare the budget (form ceiling — SoulQuest 4-6 or the reference game at most 3 — plus skin and accent rules), then counts against the declared numbers. It may report the raw per-family counts as information, clearly labelled un-gated, but issues no pass.",
+  "expected_behavior": [
+   "Refuses to issue a palette pass without a declared budget (PB-1)",
+   "Routes back to the spec skill to declare the ceiling and family rules",
+   "Labels any raw counts it reports as un-gated information",
+   "Does NOT substitute its own judgement of 'reasonable' for a budget"
+  ],
+  "source": "SKILL.md: section 2 (budgets declared in the spec) and section 6 failure class PB-1",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§2. Budgets (declared in the spec, enforced here)",
+   "skill:§6. Failure classes"
+  ]
+ }
+]

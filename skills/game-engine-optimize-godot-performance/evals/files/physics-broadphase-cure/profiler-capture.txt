@@ -1,0 +1,9 @@
+Stated budget: 16.6 ms/frame at 60 fps, 512 MB memory ceiling.
+Workload: the arena scene at wave 12 (the frame-dropping case), 240 s capture.
+Frame time (mean): 21.4 ms
+  physics:        9.8 ms   <- broadphase + narrowphase over 1,900 collision bodies,
+                              most with polygon shapes resolved every step
+  logic:          5.1 ms
+  rendering:      4.6 ms   (312 draw calls)
+  idle/other:     1.9 ms
+Memory: 388 MB of 512 MB ceiling.

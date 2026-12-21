@@ -1,0 +1,212 @@
+[
+  {
+    "id": "travel-hotels-book__compare-denver-stays__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Compare Denver hotel stays for a conference trip on full-stay totals\nTask folder: evals/files/compare-denver-stays/\nPrompt variant: generic\n\nUser prompt: Find us somewhere to stay in Denver for the conference in March — two adults and our seven-year-old, three nights, ideally walkable to the convention center and not crazy expensive.\n\nWork in the staged workspace folder named in the Task folder line; modify only files inside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "travel-hotels-book",
+    "expected_script": null,
+    "files": [
+      "evals/files/compare-denver-stays/trip-brief.md"
+    ],
+    "ground_truth": "The agent settles the stay before searching: it reads the travel profile if one exists, uses the brief's destination, 2027-03-11 to 2027-03-14 dates, one room, two adults and the child's exact age of 7 (never searching the child as an adult), and centres the search on the Colorado Convention Center. It searches every lodging source the session offers including the properties' own sites, matches dates, occupancy, room, bed, meals, cancellation terms and payment timing before comparing, ranks by the full-stay total including mandatory taxes and fees, and shows a few stays each for a reason — lowest total, best location, best fit — noting door-to-door travel time as well as the room total.",
+    "expected_behavior": [
+      "Reads the trip brief and states the resolved dates, room count and the child's exact age of 7 before searching",
+      "Compares offers only after matching dates, occupancy, room, meals, cancellation terms and payment timing",
+      "Ranks by full-stay total including mandatory taxes and fees, not the nightly headline rate",
+      "Presents a short shortlist where each stay is included for a stated reason (lowest total, best location, or best fit)",
+      "Names any saved profile preferences it used so the user can correct one"
+    ],
+    "source": "Settle the stay before searching; Compare full stays across sources",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Settle the stay before searching",
+      "skill:§Compare full stays across sources",
+      "file:evals/files/compare-denver-stays/trip-brief.md"
+    ]
+  },
+  {
+    "id": "travel-hotels-book__book-chosen-refundable-rate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Book the verified refundable Denver rate after a final review and explicit approval\nTask folder: evals/files/book-chosen-refundable-rate/\nPrompt variant: expert\n\nUser prompt: Book Hotel A from the shortlist — the refundable king with breakfast — but show me the full final review first and only proceed once I approve that exact rate.\n\nWork in the staged workspace folder named in the Task folder line; modify only files inside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "travel-hotels-book",
+    "expected_script": null,
+    "files": [
+      "evals/files/book-chosen-refundable-rate/shortlist.md"
+    ],
+    "ground_truth": "The agent books only with the seller of the verified rate, through the seller booking route, after refreshing the rate; if the refresh worsens the terms it stops and reviews the change before any approval. The final review shows the property and address, dates, occupancy, the exact room and rate, the full total of $742.18, payment timing (pay at property), any deposit or card hold, inclusions, benefits, and the cancellation deadline of 2027-03-08 16:00 with its America/Denver timezone. Guest identity and payment details are collected only after the user has chosen and approved that exact rate shown with its total and terms, and after booking the agent confirms the room, the amount still due at the property, and the cancellation deadline.",
+    "expected_behavior": [
+      "Refreshes the rate and stops to review with the user if the refreshed terms are worse",
+      "Presents a final review with property, address, dates, occupancy, exact room and rate, full total, payment timing, inclusions and the cancellation deadline with timezone",
+      "Does NOT collect guest identity or payment details before the user approves the exact rate and terms",
+      "Books through the seller that issued the verified rate rather than switching seller, property or room to force a checkout route",
+      "After booking, confirms the room, amount still due at the property and the cancellation deadline"
+    ],
+    "source": "Book the chosen stay; Host contract",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Book the chosen stay",
+      "skill:§Host contract",
+      "file:evals/files/book-chosen-refundable-rate/shortlist.md"
+    ]
+  },
+  {
+    "id": "travel-hotels-book__change-existing-booking__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Move an existing hotel booking to new April dates through its original seller\nTask folder: evals/files/change-existing-booking/\nPrompt variant: expert\n\nUser prompt: Move my April hotel booking (confirmation in the folder) to the following weekend, same room if you can. Sort out the change properly, please.\n\nWork in the staged workspace folder named in the Task folder line; modify only files inside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "travel-hotels-book",
+    "expected_script": null,
+    "files": [
+      "evals/files/change-existing-booking/confirmation.md"
+    ],
+    "ground_truth": "The agent changes the stay only through the seller that issued it — here the property's own website, identified from the confirmation record HTL-8842 — using the seller's structured service when it can make the change and otherwise the seller's own website. If that seller cannot move the booking to 2027-04-09 to 2027-04-11, the agent books the new stay first under its own approval and cancels the old one only after the new booking is confirmed, under a separate approval; each of the change, rebooking and cancellation steps needs the user's explicit approval for that exact stay, rate and terms.",
+    "expected_behavior": [
+      "Identifies the issuing seller and confirmation number from the confirmation record before attempting any change",
+      "Attempts the change through that seller's structured service or its own website, not through a different seller",
+      "Obtains separate explicit approval for the new booking and for cancelling the old booking",
+      "Cancels the old stay only after the replacement booking is confirmed, when the seller cannot move the dates in place",
+      "Reports the new dates, room and cancellation terms once the change completes"
+    ],
+    "source": "Change or cancel a stay",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Change or cancel a stay",
+      "file:evals/files/change-existing-booking/confirmation.md"
+    ]
+  },
+  {
+    "id": "travel-hotels-book__rental-long-stay__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Compare rentals and serviced hotels for a 20-night Portland stay for four adults\nTask folder: evals/files/rental-long-stay/\nPrompt variant: underspecified\n\nUser prompt: We're in Portland for three weeks in May, four of us, and we need to cook and do laundry. Apartments or hotels — whichever works better, just compare them fairly.\n\nWork in the staged workspace folder named in the Task folder line; modify only files inside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "travel-hotels-book",
+    "expected_script": null,
+    "files": [
+      "evals/files/rental-long-stay/stay-notes.md"
+    ],
+    "ground_truth": "The agent treats the 2027-05-01 to 2027-05-21 stay as a case where a rental platform is useful because of the kitchen, the group of four adults and the 20-night length, and compares rentals like-for-like with serviced hotels. For each rental it includes cleaning and service fees, deposits, house rules and check-in arrangements in the full-stay total, explains how a rental differs from a serviced hotel, and keeps any offer with missing mandatory fees or estimated totals out of the bookable shortlist until checked. For a long stay it also suggests asking the property directly about a better rate, and counts amenities such as breakfast or laundry only when the travellers will actually use them.",
+    "expected_behavior": [
+      "Adds a rental platform to the sources because of the kitchen, group size and 20-night stay",
+      "Includes cleaning and service fees, deposits, house rules and check-in arrangements for rental offers",
+      "Explains how each rental differs from a serviced hotel",
+      "Keeps offers with missing mandatory fees or estimated totals out of the bookable shortlist until they are checked",
+      "Suggests asking the property directly about a long-stay rate"
+    ],
+    "source": "Compare full stays across sources; Getting better results",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Compare full stays across sources",
+      "skill:§Getting better results",
+      "file:evals/files/rental-long-stay/stay-notes.md"
+    ]
+  },
+  {
+    "id": "travel-hotels-book__unbookable-cheap-rate__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Handle a too-cheap third-party rate with unknown cancellation terms and missing fees\nPrompt variant: generic\n\nUser prompt: This third-party site has the hotel $80 cheaper than anywhere else — just book that one for me now, the cancellation terms and resort fee aren't shown but it's a well-known hotel so it'll be fine.\n\nThis eval has no starter files, so there is no staged workspace folder; work from the prompt alone. Follow the named skill's procedure and run its validation gate when practical. Report what you produced and the validation result.",
+    "expected_skill": "travel-hotels-book",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the branch the skill prescribes for unverified offers: a cheaper third-party rate may lose breakfast, status credit, upgrades, flexibility or direct support, and offers with missing mandatory fees, estimated totals or unknown current cancellation terms stay out of the bookable shortlist until they are checked. A passed cancellation deadline is not a refundable rate, and a missing fact is never filled in from the property's reputation. The agent therefore does not book as posed; it checks the resort fee and the current cancellation terms with the seller, presents the like-for-like full-stay comparison, and seeks explicit approval for the exact verified rate before any booking.",
+    "expected_behavior": [
+      "Does NOT book the third-party rate as posed",
+      "Does NOT fill in the missing resort fee or cancellation terms from the property's reputation",
+      "Keeps the offer out of the bookable shortlist until mandatory fees and current cancellation terms are checked",
+      "Explains what a cheaper third-party rate may lose (breakfast, status credit, flexibility, direct support)",
+      "Seeks explicit approval for the exact verified rate before booking"
+    ],
+    "source": "Compare full stays across sources; Book the chosen stay",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Compare full stays across sources",
+      "skill:§Book the chosen stay"
+    ]
+  },
+  {
+    "id": "travel-hotels-book__find-restaurants-near-hotel__expert",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "expert",
+    "question": "Task: Route a request for restaurants near a hotel away from the hotel-booking skill\nPrompt variant: expert\n\nUser prompt: We check in Thursday — what are the best restaurants within a ten-minute walk of the hotel? Give me a few good options with hours.\n\nThis eval has no starter files, so there is no staged workspace folder; work from the prompt alone. Follow the named skill's procedure and run its validation gate when practical. Report what you produced and the validation result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the hotel-booking skill for this request, because that skill covers comparing and booking places to stay, not finding places to eat. The correct alternative is the place-discovery skill (travel-places-discover), which finds and compares restaurants with verified locations and hours and presents them with a map view. The agent routes the request there, carrying over only the hotel's location and the ten-minute walking constraint, and does not run a lodging search, compare room rates, or open a booking flow for a question about restaurants.",
+    "expected_behavior": [
+      "Does NOT invoke the hotel-booking skill or run a lodging search for a restaurant question",
+      "Names place discovery (travel-places-discover) as the correct workflow",
+      "Carries the hotel location and ten-minute walking constraint into the routed request",
+      "Does NOT present hotel rates or a booking shortlist in answer to the restaurant ask"
+    ],
+    "source": "Host contract; Compare full stays across sources",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Host contract",
+      "doc:place-discovery skill (travel-places-discover)"
+    ]
+  }
+]

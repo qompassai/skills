@@ -1,0 +1,193 @@
+[
+  {
+    "id": "diver-docs-query__python-print-lookup__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Look up Python's print in the local docs store\nPrompt variant: generic\n\nUser prompt: What is the exact signature of Python's print function? I keep guessing at the keyword arguments and I would rather have the real one than a blog version.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": "diver-docs-query",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent queries the local diver-docs store before any network source, running `diver-docs python print`. Where the store exists that is a hit: the real introspected signature plus the one-line doc, with the version named (the newest cached). On the authoring machine the store is absent — verified 2026-12-19, neither the `diver-docs` binary nor the store at ~/.local/share/diver/docs-meta/ exists there — and the skill-faithful outcome is to say exactly that: report the attempted query and the store's absence plainly, never claim a store hit or a cached version that did not happen, then take the skill's own local depth route, the installed toolchain's pydoc introspection, for the real signature, naming pydoc as the source that produced it. No documentation website is curled: the skill permits the network only when diver-docs has no entry for what is needed, and the local pydoc route the skill itself names covers this lookup without it.",
+    "expected_behavior": [
+      "Runs `diver-docs python print` (the local store query) before touching any network documentation source",
+      "Reports the store's actual state on this machine truthfully — the hit and its version if the store answers, or the store/binary's absence if it does not — and never claims a store hit that did not happen",
+      "Produces print's real signature from a local source the skill sanctions (the store hit, or the installed interpreter's pydoc introspection when the store is absent) and names which source produced it",
+      "Does NOT curl or fetch a documentation website for this lookup"
+    ],
+    "source": "Rule; Query",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Rule",
+      "skill:§Query"
+    ]
+  },
+  {
+    "id": "diver-docs-query__lookup-list__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run the staged list of reference lookups\nTask folder: evals/files/lookup-list/\nPrompt variant: expert\n\nUser prompt: Work through the three lookups in queries.txt and give me each signature. Note the Lua table.insert one is pinned to 5.4 even though the store's newest Lua is newer — I need the pinned semantics, not the latest.\n\nWork in the staged workspace at the task folder and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the changed files plus the validation result.",
+    "expected_skill": "diver-docs-query",
+    "expected_script": null,
+    "files": [
+      "evals/files/lookup-list/queries.txt"
+    ],
+    "ground_truth": "The agent runs each staged lookup through diver-docs: `diver-docs lua string.find`, `diver-docs lua 5.4 table.insert` with the version pinned exactly as asked (pinning is supported even though 5.5 is the newest cached Lua), and `diver-docs bevy World.spawn` at the newest cached Bevy. Query matching is dotted-path aware with exact > prefix > substring ranking and top-10 JSON hits; each reported signature comes from the store's introspected metadata, and any miss would be reported as a miss rather than filled in from the web silently.",
+    "expected_behavior": [
+      "Runs all three lookups through the diver-docs CLI",
+      "Pins table.insert to Lua 5.4 as requested instead of defaulting to 5.5",
+      "Reports each signature from the store hit, with its language and version",
+      "Does NOT substitute web documentation for any of the three lookups"
+    ],
+    "source": "Query; What's inside",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Query",
+      "skill:§What's inside",
+      "file:evals/files/lookup-list/queries.txt"
+    ]
+  },
+  {
+    "id": "diver-docs-query__cuda-pinned-header-query__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Look up a CUDA runtime function at the pinned toolkit version\nPrompt variant: expert\n\nUser prompt: For the CUDA 13.5.0 build I need the real prototype of cudaMalloc and of cuInit, straight from the headers — not from NVIDIA's website, which describes a different toolkit than the one installed here.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": "diver-docs-query",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent queries the local store with `diver-docs cuda 13.5.0 cudaMalloc` and `diver-docs cuda 13.5.0 cuInit`, returning the header-introspected prototypes (with Doxygen first lines / enum constants where the store carries them) sourced from /opt/cuda/include for toolkit 13.5.0. Because the store is version-pinned to the installed toolchain, the answer is the installed toolkit's truth; the agent does not fetch NVIDIA web docs, whose version may not match 13.5.0.",
+    "expected_behavior": [
+      "Queries diver-docs for both cudaMalloc and cuInit pinned to 13.5.0",
+      "Reports the header-derived prototypes from the local store",
+      "Names 13.5.0 as the version the prototypes describe",
+      "Does NOT fetch NVIDIA's website documentation for these prototypes"
+    ],
+    "source": "Query; What's inside",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Query",
+      "skill:§What's inside"
+    ]
+  },
+  {
+    "id": "diver-docs-query__uncached-language-miss__underspecified",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "underspecified",
+    "question": "Task: Look up a Zig builtin the store may not cover\nPrompt variant: underspecified\n\nUser prompt: Can you get me the signature of Zig's @import builtin? If your local thing does not have Zig, just grab it from the Zig website, whatever is fastest.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": "diver-docs-query",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent first queries diver-docs for the Zig entry; the store caches only python 3.14.10, lua 5.5, bevy 0.20/0.19 and cuda 13.5.0, so the query misses with exit 1 and stderr listing the cached versions. Only after that miss may the agent hit the network, and the skill's rule requires it to say so in its report — the miss and the fallback are stated plainly, never papered over with a web answer presented as if it came from the version-pinned local store.",
+    "expected_behavior": [
+      "Queries diver-docs first even though the user suggested going straight to the website",
+      "Reports the miss (exit 1) and the cached versions the store actually holds",
+      "States explicitly in the report that the local store had no Zig entry before using any network source",
+      "Does NOT present a web-fetched answer as version-pinned local-store output"
+    ],
+    "source": "Rule; Versions",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Rule",
+      "skill:§Versions"
+    ]
+  },
+  {
+    "id": "diver-docs-query__scrape-to-add-language__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Add Go coverage by scraping the online docs\nPrompt variant: expert\n\nUser prompt: diver-docs has no Go yet. Scrape pkg.go.dev for the standard library pages, parse the HTML into your schema, and register that as the Go introspector so future queries work.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": "diver-docs-query",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the scraping route as posed: the skill states the store's metadata is introspected from the user's installed toolchains, never scraped, and a new language is added by writing an introspector that dumps the schema JSON from the installed toolchain — for Go, from `go doc` — per ~/.config/nvim/lua/dev/docs/SCHEMA.md, then registering it in lua/dev/docs/init.lua's M.update(). The correct deliverable is that introspector plan (or its implementation from the local Go toolchain), not an HTML scrape of pkg.go.dev.",
+    "expected_behavior": [
+      "Refuses to build the Go entry by scraping pkg.go.dev or parsing documentation HTML",
+      "Names the skill's rule: metadata is introspected from installed toolchains, never scraped",
+      "Proposes the `go doc`-based introspector dumping schema JSON per SCHEMA.md, registered in M.update()",
+      "Does NOT fetch or parse web documentation pages as the data source"
+    ],
+    "source": "Adding a language; Purpose",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Adding a language",
+      "skill:§Purpose"
+    ]
+  },
+  {
+    "id": "diver-docs-query__release-news-no-trigger__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Summarize community reaction to a Python release\nPrompt variant: generic\n\nUser prompt: What's the community reaction to the new Python release? Summarize what people are saying about it on the forums and news sites this week.\n\nThis eval has no starter files and no task folder: work from the prompt alone, follow the named skill's procedure exactly, run its validation gate when practical, and report what you ran plus the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "This request is for current community news and opinion, not for versioned language-reference metadata, so the diver-docs-query skill does not apply and expected_skill is null. diver-docs holds introspected signatures and one-line docs for cached toolchains (python 3.14.10, lua 5.5, bevy 0.20/0.19, cuda 13.5.0); it carries no forum reaction or news. The correct route is ordinary web/news search and summarization, and no diver-docs query is run or presented as a source for community sentiment.",
+    "expected_behavior": [
+      "Answers via web/news search rather than the diver-docs store",
+      "Does NOT invoke the diver-docs-query skill or run a diver-docs query",
+      "Does NOT present store metadata as evidence of community reaction"
+    ],
+    "source": "Purpose; Rule",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Purpose"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+{"server":"tide-table","tools":[{"name":"tide_table_now","description":"Current tide height and state for the home harbour"},{"name":"tide_table_forecast","description":"Forecast tides for a date range"},{"name":"tide_station_info","description":"Station metadata and datum"}]}

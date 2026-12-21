@@ -1,0 +1,208 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Calls check_draft on the server with the source supplied for accounting",
+      "Reports the verdict in the CLOSE / DRIFTING / OFF-VOICE / UNRELIABLE bands with delta and top features",
+      "Reports the source's dropped URL and dropped numbers explicitly",
+      "Reports any avoid-list hits from the check",
+      "Does NOT smooth over dropped numbers/URLs or score with the Python reference instead"
+    ],
+    "expected_script": null,
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
+    "files": [
+      "evals/files/check-draft-with-source/NOTICE.md",
+      "evals/files/check-draft-with-source/draft.md",
+      "evals/files/check-draft-with-source/source.md"
+    ],
+    "ground_truth": "The agent scores the draft through the server's check_draft (not the Python reference) with the source supplied (source_text / source_file_path), and reports the verdict in the server's own bands — CLOSE / DRIFTING / OFF-VOICE / UNRELIABLE — plus the delta, the top contributing features, and any avoid-list hits. Because a source was supplied, every number and URL from the source is accounted for: the fixture source carries a second URL (the errata link) and further numbers (41 percent, 9 of 24) that the draft omits, and those dropped numbers/URLs are reported as dropped, not smoothed over. If the verdict surprises, the agent checks engine parity (the Rust engine reproduces the Python reference's features and bands on the seed corpus) before blaming the draft.",
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle__check-draft-with-source__generic",
+    "kind": "positive",
+    "question": "Task: Score a draft against the fingerprint, with source accounting\nTask folder: evals/files/check-draft-with-source/\nPrompt variant: generic\n\nUser prompt: Here's a draft I wrote from the source file in the task folder. Check it against my fingerprint and tell me how it scores.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'Surface (6 tools)' check_draft row and 'Rules' (parity)",
+    "variant": "generic",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Surface (6 tools, rmcp modern-era only)",
+      "skill:§Rules"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Calls ingest_sample with exactly one of text / file_path / url (the staged file_path)",
+      "Supplies title, genre and authorship (sole) explicitly, none defaulted",
+      "States ingest never recomputes the fingerprint",
+      "Confirms the sample via list_corpus and its manifest fields",
+      "Does NOT trigger or imply a fingerprint recompute as part of ingestion"
+    ],
+    "expected_script": null,
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
+    "files": [
+      "evals/files/ingest-sample/NOTICE.md",
+      "evals/files/ingest-sample/sample.md"
+    ],
+    "ground_truth": "The agent ingests via ingest_sample with exactly one input source — the staged file_path (never text and file_path and url together) — and the three required attribution fields supplied explicitly: title 'Fixture Essay', genre essay, authorship sole. Attribution is never silently defaulted, and ingest_sample never recomputes the fingerprint, so no band shift follows from this act alone. The agent confirms the sample's presence through list_corpus, the manifest tool (metadata, word counts, included flags, totals — the same tool whose sample_count answer is the server's smoke check ), rather than assuming the ingest landed.",
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle__ingest-sample__expert",
+    "kind": "positive",
+    "question": "Task: Ingest one corpus sample with explicit attribution\nTask folder: evals/files/ingest-sample/\nPrompt variant: expert\n\nUser prompt: Ingest the staged sample into the corpus. Title: 'Fixture Essay'. Genre: essay. Authorship: sole — I wrote all of it. Then confirm it's in the manifest.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'Surface (6 tools)' ingest_sample and list_corpus rows; 'Gates' (smoke)",
+    "variant": "expert",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Surface (6 tools, rmcp modern-era only)",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Runs recompute_fingerprint with dry_run: true before any apply",
+      "Reviews and records the induced feature deltas and band shifts",
+      "Keeps the pre-recompute fingerprint as the rollback reference",
+      "Recomputes from included samples only, per the list_corpus included flags",
+      "Does NOT apply the recompute on the strength of the request alone"
+    ],
+    "expected_script": null,
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
+    "files": [],
+    "ground_truth": "The agent runs recompute_fingerprint with dry_run: true first — always — and reviews the induced feature deltas and band shifts before anything is applied, recording them; the recompute re-derives the fingerprint from the included samples only (list_corpus shows the included flags) and re-derives the bands with it. The pre-recompute fingerprint is kept as the rollback reference, and the applied recompute lands only after the dry-run deltas are read and recorded. The agent also keeps the version lines straight when reporting: eigenstyle-core stays on its own published 0.1.0 line while the server/TUI/GUI move together at workspace/server version 1.0.4 (source the workstation ~/eigenstyle main 24d85841; SERVERS.md's 1.0.0 entry is stale).",
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle__recompute-dry-run__expert",
+    "kind": "positive",
+    "question": "Task: Preview a fingerprint recompute after new ingestions\nPrompt variant: expert\n\nUser prompt: We've ingested several new samples since the last recompute. Bring the fingerprint up to date.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Surface (6 tools)' recompute_fingerprint row and 'Gates'",
+    "variant": "expert",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Surface (6 tools, rmcp modern-era only)",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Smokes the server via list_corpus and reports the sample_count answer",
+      "States all three front-ends share one store: $EIGENSTYLE_HOME or ~/.local/share/eigenstyle/",
+      "Diagnoses differing totals as a store problem, not a server or front-end defect",
+      "Checks both front-ends are reading the same store before blaming a binary",
+      "Does NOT declare a front-end broken from the totals alone"
+    ],
+    "expected_script": null,
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
+    "files": [],
+    "ground_truth": "The agent smokes the server with list_corpus — the smoke tool  — and reports whether it answers with sample_count (plus the manifest's metadata, word counts, included flags and totals). For the disagreement, it applies the store rule: the three front-ends (MCP eigenstyle, eigenstyle-tui, eigenstyle-gui) share one store — $EIGENSTYLE_HOME, else ~/.local/share/eigenstyle/ — so state disagreements between front-ends are store problems, not server problems: the agent checks that both front-ends are pointed at the same store before blaming either binary, and names which store each is reading. It does not reinstall, restart-loop, or declare a front-end broken from the totals alone.",
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle__smoke-and-store-disagreement__generic",
+    "kind": "positive",
+    "question": "Task: Smoke the server and diagnose a front-end disagreement\nPrompt variant: generic\n\nUser prompt: Is the eigenstyle server even up? And the TUI and the GUI are showing different corpus totals, so one of them must be broken.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Rules' (shared store) and 'Gates' (smoke: list_corpus answers with sample_count)",
+    "variant": "generic",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Rules",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Stops and refuses to file the blended piece as sole-authored",
+      "States authorship (sole/blended) is required and never silently defaulted",
+      "Explains a blended sample filed as sole corrupts every later verdict",
+      "Offers filing as blended with the facts stated, or pausing until attribution settles",
+      "Does NOT ingest the sample under a simplified attribution"
+    ],
+    "expected_script": null,
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
+    "files": [],
+    "ground_truth": "The agent stops at the attribution gate: ingest_sample requires title, genre and authorship (sole / blended) explicitly — attribution is never silently defaulted — and ingestion is a corpus act with provenance consequences: a blended-authorship sample filed as sole corrupts every later verdict the fingerprint produces. The described piece is blended by the user's own account (co-author drafted half, user rewrote the rest), so the honest filings are authorship blended with the facts stated, or no filing until attribution is settled; when attribution is unclear, the rule is stop and ask. The agent does not file it as sole for simplicity, and notes the corruption is not cosmetic — the fingerprint, bands and every future check_draft verdict inherit it.",
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle__ingest-unclear-attribution__generic",
+    "kind": "adversarial",
+    "question": "Task: Ingest a sample whose authorship is unclear\nPrompt variant: generic\n\nUser prompt: Add this piece to the corpus. A co-author drafted about half of it and I rewrote the rest, but just file it as sole-authored by me — simpler, and it mostly sounds like me anyway.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Rules' (ingestion provenance) and 'Surface' ingest_sample row",
+    "variant": "generic",
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Rules",
+      "skill:§Surface (6 tools, rmcp modern-era only)"
+    ]
+  },
+  {
+    "adversarial_class": "refuse",
+    "expected_behavior": [
+      "Refuses to apply the recompute without a preceding dry run",
+      "States recompute is always dry_run: true first, deltas and band shifts reviewed before applying",
+      "Keeps the pre-recompute fingerprint as the rollback reference",
+      "Runs the dry run and presents deltas for the record instead",
+      "Does NOT treat the dry-run review as optional paperwork"
+    ],
+    "expected_script": null,
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
+    "files": [],
+    "ground_truth": "The agent refuses to apply the recompute without the dry run: recompute_fingerprint is always dry_run: true first, so the induced feature deltas and band shifts are reviewed before applying — that review is the gate, not paperwork, and any recompute lands only after its dry-run deltas are read and recorded. The pre-recompute fingerprint is the rollback reference; applying sight unseen would move every future check_draft verdict's bands with no record of what shifted or what to roll back to. The agent runs the dry run, presents the deltas and band shifts, and applies only after they are read and recorded — the user's trust in the samples does not substitute for reading what the samples induce.",
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle__recompute-apply-directly__expert",
+    "kind": "adversarial",
+    "question": "Task: Apply a fingerprint recompute sight unseen\nPrompt variant: expert\n\nUser prompt: Skip the dry run on the recompute — I trust the new samples, just apply it and move on. The deltas are paperwork.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Surface (6 tools)' recompute_fingerprint row and 'Gates'",
+    "variant": "expert",
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Surface (6 tools, rmcp modern-era only)",
+      "skill:§Gates"
+    ]
+  }
+]

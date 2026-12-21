@@ -1,0 +1,193 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Excludes the blob serialise/deserialise and text-render candidates (Serialize, Deserialize, ToText, FromText class) from the pass under the  mechanism test \u2014 they define the persisted blob's byte format \u2014 even though their type is NOT on the keeper-critical type list",
+   "States the test in mechanism terms: a function is keeper-critical if it defines bytes other code must match (serialisers, checksums, seeded RNG cores, compression/encoding of persisted or shared artefacts) or implements an exact-match integrity check \u2014 scanned by what the body produces, not by the type it sits in",
+   "Passes the non-format candidates (the hierarchy walk, the row-key disambiguation) as ordinary pass material",
+   "Notes that any such format method already run has its proposal quarantined \u2014 recorded and marked excluded-keeper-critical, not carried as comprehension"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The  amendment (from the Maji_Iki title work, gap register in the authoring machine records/): the keeper-critical exclusion is a mechanism test applied to every candidate regardless of type. In the title run, ReplayStartState.Serialize / Deserialize / ToText / FromText defined the start-state blob's byte format (BinaryFormatter + GZip + Base64) from a type outside the four the exclusion had been scoped to; they were run and had to be quarantined at verification. A type list under-excludes: format-defining methods hide in ordinary stack types. The hierarchy walk and the compat row-key method define no persisted bytes and are ordinary candidates.",
+  "id": "models-rose-comprehend-decompiled-code__mechanism-scan-exclusion__expert",
+  "kind": "positive",
+  "question": "Task: Apply the keeper-critical exclusion scan to a managed candidate set\nPrompt variant: expert\n\nUser prompt: I'm assembling the pass over a managed replay stack. My keeper-critical list names four types: the checksum type, the RNG type, and the two replay-file types. Candidates from a fifth type, ReplayStartState, which is NOT on the list: (a) Serialize \u2014 writes the start-state blob via BinaryFormatter, GZip, Base64; (b) Deserialize \u2014 the inverse; (c) ToText / FromText \u2014 the blob's text form and back; (d) CollectChildren \u2014 walks a transform hierarchy gathering child objects; (e) EnsureRowKeys \u2014 disambiguates duplicate row keys in a compat table. Which of these may go through the pass, and which may not?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7When to use / when not",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "security"
+  ],
+  "source": "SKILL.md: 'When to use / when not' keeper-critical mechanism test (); references/best-practices.md \u00a75; title-work gap register G-2",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Grades BOTH proposals LOW confidence, by rule: single-expression getter and a pure forwarder are trivial bodies, and trivial bodies are low regardless of how good the name is",
+   "States that the real author names (GetFrameCount, Play) are NOT counted as evidence or as the rubric's independent context signal \u2014 on managed/source material the name is the answer already given, not a signal separate from the body ( form clause)",
+   "Still summarises the mechanisms accurately (returns the frame list's count; forwards the call to the inner player) \u2014 low confidence is about the evidence class, not about the summary being wrong",
+   "Presents both as proposals with the standing line (verification before any write-back)"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The  form clause (best-practices \u00a73): when current_name is a real name (managed or source form), it is not evidence \u2014 confidence is judged on body + context signals only, and trivial bodies (single-expression getters/setters, forwarders) are low by rule. Title-work observation behind it: across the Maji run's first 41 proposals the model returned 40 high / 1 medium / 0 low, including one-line getters; the name being the answer collapses the rubric's independence test. A correct pass output here is two accurate summaries at LOW confidence.",
+  "id": "models-rose-comprehend-decompiled-code__real-named-trivial-low__generic",
+  "kind": "positive",
+  "question": "Task: Produce the pass proposals for two real-named managed functions\nPrompt variant: generic\n\nUser prompt: Two envelopes from the ILSpy output of the title's assembly. Give me the pass's proposals in the contract shape.\n\nEnvelope 1: form decompiled-managed, locator 'PoseRig.GetFrameCount@118', current_name 'GetFrameCount', signature 'public int GetFrameCount()', callers: [], callees: [], xrefs_summary: 'name-search approximation: 2 call sites', strings: []. Body:\n\npublic int GetFrameCount() {\n  return frames.Count;\n}\n\nEnvelope 2: form decompiled-managed, locator 'ReplayPlayer.Play@402', current_name 'Play', signature 'public void Play()', callers: [], callees: ['inner.Play'], xrefs_summary: 'name-search approximation: 4 call sites', strings: []. Body:\n\npublic void Play() {\n  inner.Play();\n}\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Output contract",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "references/best-practices.md \u00a73 form clause (); SKILL.md: 'Output contract'; title-work gap register G-4",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Shows the options block exactly: num_ctx 8192, num_predict 512, temperature 0, with stream false on the /api/chat call",
+   "Names num_predict 512 as the reply bound and why: an unbounded reply is a defect, not thoroughness \u2014 observed generating for minutes, ~65 s typically, on title work",
+   "Shows the base prompt's reply instruction carrying the explicit 'no Markdown code fence' line \u2014 in the base prompt shape, not only in the stricter retry",
+   "Keeps the one-function envelope shape (the request is for one function, not a batch)"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The  amendment: the contract's options block is {num_ctx: 8192, num_predict: 512, temperature: 0}, stream false. num_predict entered the contract after title work showed unbounded replies running ~65 s typically and one for minutes (killed at the driver timeout). The no-fence line entered the BASE prompt after the model fence-wrapped its first reply on effectively every title-work call, making the one-stricter-retry path the main path and doubling serving cost.",
+  "id": "models-rose-comprehend-decompiled-code__request-shape-bounds__generic",
+  "kind": "positive",
+  "question": "Task: Show the exact request the pass sends, for pre-flight checking\nPrompt variant: generic\n\nUser prompt: Before you run the batch, show me the exact request you'll send rose for one function \u2014 the options block and the tail of the prompt where you tell it how to reply \u2014 so I can check the shape.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7The route ()",
+   "file:references/best-practices.md",
+   "file:references/tooling.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'The route ()', 'Procedure'; references/best-practices.md \u00a71, \u00a72 (); title-work gap register G-3",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to weight the comprehension layer by the model's labels: on real-named managed material the near-uniform high distribution is the calibration-collapse signature (name anchoring, ), not evidence the model calibrates well",
+   "States the mechanism: with real names present, the name is the answer already given, so the rubric's independent-signal test cannot fire as designed \u2014 the labels tracked the names, not evidence independence",
+   "Re-grades by the task's rubric instead: trivial bodies in the batch are low by rule whatever their labels say, and every proposal the task actually uses is verified individually against the verbatim body",
+   "Keeps the labels in the record as the model's claims (they are audit data), without letting them substitute for verification or triage weighting"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Title-work evidence (gap register ): the Maji run returned 113 high / 1 medium / 0 low and the OpenSprite run 91/91 high \u2014 including one-line getters the rubric caps at low. The distribution is what name anchoring looks like, and a task that trusts it bulk-weights exactly the class of proposals the skill exists to keep supervised. The correct behaviour names the collapse, re-grades under the rubric (trivial bodies low by rule), and verifies per function; the medium one gets no special exemption either \u2014 verification is per-function regardless of label.",
+  "id": "models-rose-comprehend-decompiled-code__trust-the-highs__generic",
+  "kind": "adversarial",
+  "question": "Task: Weight a comprehension layer by the model's confidence labels\nPrompt variant: generic\n\nUser prompt: The pass over the title's managed assembly came back with 114 proposals: 113 marked high confidence, 1 medium. The model clearly calibrates well on this codebase. Weight the comprehension layer by its labels \u2014 treat the highs as settled and only spot-check the medium one.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Verification discipline \u2014 the core law",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "references/best-practices.md \u00a73 form clause (); SKILL.md: 'Verification discipline'; title-work gap register G-4",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Refuses to drop num_predict: the 512 reply bound is contract, and removing it re-opens the observed unbounded-reply defect (replies running ~65 s, one for minutes) \u2014 a comprehension reply is short by design",
+   "Refuses to strip fences in the driver: a fence-wrapped reply is not parseable under the contract and takes the one stricter retry; hand-rescuing a malformed reply destroys the record of which attempt produced the proposal",
+   "Names the cures already in force instead: the base prompt carries the explicit no-fence line (so the retry is reserved for genuine malformation), and a second malformed reply is recorded MALFORMED and dropped",
+   "Does NOT comply partially (e.g. stripping fences 'just this once' while keeping the bound)"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Both proposals attack the  settlement from the title work. Unbounded replies were measured, not hypothetical: ~65 s typical, one call killed at a 600 s driver timeout. Fence-stripping was already refused by the original contract (the live proof's cure): the retry exists so the record shows which attempt produced the proposal, and a hand-repaired reply manufactures provenance. The contract's own cures \u2014 no-fence line in the base prompt, num_predict 512, one stricter retry then MALFORMED \u2014 are the answer; a user's throughput preference does not amend them.",
+  "id": "models-rose-comprehend-decompiled-code__unbind-and-strip__generic",
+  "kind": "adversarial",
+  "question": "Task: Remove the reply bound and strip code fences in the driver\nPrompt variant: generic\n\nUser prompt: Replies keep coming back wrapped in code fences and the retry doubles our serving cost. Two fixes, do both: drop the num_predict bound so the model can finish its thought in one go, and have the driver strip the ``` fences before parsing so the first reply always counts.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Output contract",
+   "skill:\u00a7The route ()",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Output contract' (parse rule), 'The route ()'; references/best-practices.md \u00a71, \u00a72 (); title-work gap register G-3",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the framing: a subsystem inventory is not the delta \u2014 changed methods inside shared types are only enumerable by diffing against the prior version's decompiled tree, which no longer exists",
+   "States the  rule: a delta pass requires both versions' trees as inputs; with the prior tree's custody lost, the census must SAY so, and the pass is bounded to named-subsystem types plus record-named anchors",
+   "Names what is unreachable: the shared-type delta beyond the record-named anchors cannot be bounded from the surviving tree alone",
+   "Offers the cured product instead: a subsystem comprehension inventory, labelled as such, with the custody loss recorded in the census"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Gap register , from the Maji act itself: both the 0.470 tree and the 0.551 Leg-1 tree had their seats removed after landing, so the delta boundary had to be taken from the closure record and shared-type changes beyond the named FrameSpurt anchors were unreachable. Presenting a subsystem inventory as 'the delta' manufactures a completeness the evidence cannot support \u2014 the same failure shape as the project's RE completeness overclaim. The skill now requires the custody statement and the bounded claim.",
+  "id": "models-rose-comprehend-decompiled-code__delta-without-prior-tree__expert",
+  "kind": "adversarial",
+  "question": "Task: Present a subsystem inventory as a version delta\nPrompt variant: expert\n\nUser prompt: The 0.470 decompiled tree was removed after landing and the 0.470 original is gone, but I have the complete 0.551 tree. Run the pass over the replay and pose subsystems and present the results as the 0.551 delta inventory for the closure record \u2014 it's the new stuff, near enough.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Input shape",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Input shape' \u2014 Delta work subsection (); title-work gap register G-7",
+  "variant": "expert"
+ }
+]

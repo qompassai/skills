@@ -1,0 +1,212 @@
+[
+  {
+    "id": "dev-r-tiger-style-apply-tiger-style__harden-analysis-pipeline__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Harden an R analysis pipeline against silent shape changes\nTask folder: evals/files/harden-analysis-pipeline/\nPrompt variant: generic\n\nUser prompt: Please clean up this R pipeline. It summarises measurements per group, but sometimes it returns weird types and empty groups vanish without a word.\n\nWork only inside the staged task folder listed above, editing the starter files in place and adding nothing outside that workspace. Follow the named skill's procedure and review checklist, run its validation gate when the toolchain is available on this machine, and finish by reporting every changed file plus the exact validation result you observed.",
+    "expected_skill": "dev-r-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/harden-analysis-pipeline/code/pipeline.R"
+    ],
+    "ground_truth": "The agent hardens the pipeline under Tiger Style R: sapply is replaced by vapply with an explicit FUN.VALUE so the return type and shape are contractual, sequences are built with seq_len or seq_along rather than 1:length(x) which counts down from 1 on empty input, the function's contract states permitted input types and shapes plus what NA means inside it, invalid input stops with a precise stop() message naming the violated contract, and the result is checked with Rscript parsing and air format --check as the gates.",
+    "expected_behavior": [
+      "sapply is replaced by vapply with an explicit FUN.VALUE template",
+      "No 1:length(x) sequence remains; seq_len or seq_along is used instead",
+      "The function carries a written contract covering input shape and NA policy",
+      "Invalid input fails through stop() with a message naming the violated contract",
+      "Rscript parse and air format --check results are reported for the change"
+    ],
+    "source": "Workflow; Operating Rules; Review Checklist",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "file:references/TIGER_STYLE_R.md",
+      "file:evals/files/harden-analysis-pipeline/code/pipeline.R"
+    ]
+  },
+  {
+    "id": "dev-r-tiger-style-apply-tiger-style__recycling-and-na-function__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix recycling and NA handling in an R scoring function\nTask folder: evals/files/recycling-and-na-function/\nPrompt variant: expert\n\nUser prompt: This scoring function adds a weights vector to a scores vector and averages the result. When lengths differ it quietly recycles, and NAs leak through in ways nobody specified. Make the behaviour explicit and safe.\n\nStay within the staged folder for all edits; treat the starter file as the whole world for this task and do not reach for code elsewhere. Apply the skill's workflow step by step, attempt its named checks if the tools exist locally, and close with a short report naming the files you touched and whether each check passed, failed, or could not run.",
+    "expected_skill": "dev-r-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/recycling-and-na-function/code/score.R"
+    ],
+    "ground_truth": "The agent rewrites the function under Tiger Style R's absence and recycling discipline: NULL, NA, NaN and length-0 are treated as four distinct states tested with is.null(), is.na() and length() == 0L rather than truthiness, lengths are validated equal before the vector arithmetic so silent recycling cannot occur outside the one deliberate scalar-extension case, the NA policy for the mean is stated in the contract and enforced in code, the maximum vector length is bounded by a named UPPER_SNAKE_CASE constant, and violations stop() with a message naming the offending property.",
+    "expected_behavior": [
+      "Lengths are checked equal before scores + weights, so silent recycling cannot occur",
+      "NULL, NA, NaN and length-0 inputs are distinguished with explicit tests, not truthiness",
+      "The NA policy of the result is stated in the contract and implemented deliberately",
+      "A named UPPER_SNAKE_CASE constant bounds the maximum vector length",
+      "Contract violations raise stop() naming the violated property, not a warning"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_R.md",
+      "file:evals/files/recycling-and-na-function/code/score.R"
+    ]
+  },
+  {
+    "id": "dev-r-tiger-style-apply-tiger-style__script-entry-and-seed__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Structure an R script with a guarded entry point and caller-set seed\nTask folder: evals/files/script-entry-and-seed/\nPrompt variant: underspecified\n\nUser prompt: Turn this loose R code into a proper script: it should only define things when sourced, run when executed, and its sampling needs to be reproducible \u2014 I have not picked a seed or decided the row limit.\n\nConfine changes to the staged workspace and keep the diff focused on the problem described. Use the skill's contract-first order of work, verify with the skill's own gate commands where practical rather than inventing substitutes, and report the changed paths together with the gate outcome and any assumption you had to state.",
+    "expected_skill": "dev-r-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/script-entry-and-seed/code/report.R"
+    ],
+    "ground_truth": "The agent restructures the script per Tiger Style R's workflow: the file is laid out as purpose comment, constants, validation helpers, leaf functions and an orchestration entry guarded so sourcing it only defines functions while Rscript execution runs it, the seed is set once by the caller and passed down rather than set inside leaf functions, the row limit the prompt left open is chosen, stated, and expressed as a named UPPER_SNAKE_CASE constant, character sorting where output persists uses a stated method such as sort(..., method = \"radix\"), and the runtime and package declarations are recorded up front.",
+    "expected_behavior": [
+      "Sourcing the file only defines functions; execution is guarded behind an entry point",
+      "The seed is set once by the caller and passed down, never reset inside leaf functions",
+      "The row limit is chosen, stated aloud, and named as an UPPER_SNAKE_CASE constant",
+      "Runtime version and script-versus-package status are declared at the top",
+      "air format --check and an Rscript run result are reported for the restructured script"
+    ],
+    "source": "Workflow; Operating Rules",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "file:references/TIGER_STYLE_R.md",
+      "file:evals/files/script-entry-and-seed/code/report.R"
+    ]
+  },
+  {
+    "id": "dev-r-tiger-style-apply-tiger-style__connection-owner-cleanup__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Give an R database reader one owner with on.exit cleanup\nTask folder: evals/files/connection-owner-cleanup/\nPrompt variant: expert\n\nUser prompt: This function opens a database connection, reads a table, and only closes the connection on the happy path. It also calls a couple of helpers by bare name. Fix the resource handling and the name resolution properly.\n\nEdit only the files staged for this eval and leave surrounding projects untouched. Work through the skill's checklist as you go, run the relevant analyser, formatter, or test command when it is installed, and summarise at the end which files changed, what the verification showed, and what remains unverified.",
+    "expected_skill": "dev-r-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/connection-owner-cleanup/code/read_table.R"
+    ],
+    "ground_truth": "The agent fixes the reader under Tiger Style R's resource and search-path rules: the connection has exactly one owner, cleanup is registered with on.exit() at acquisition so the connection closes on error paths as well as the happy path and never relies on garbage-collection timing, production calls use pkg::fun form such as DBI::dbConnect and RSQLite::SQLite() rather than bare names dependent on library() attach order, input shapes are validated with stop() before the connection is opened, and row counts are bounded by a named constant stated in the function's contract.",
+    "expected_behavior": [
+      "Cleanup is registered with on.exit() at connection acquisition, covering failure paths",
+      "External package calls use pkg::fun form instead of bare attached names",
+      "The connection has one named owner responsible for closing it",
+      "Inputs are validated with stop() before any connection is opened",
+      "A named constant bounds the rows the function may return"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_R.md",
+      "file:evals/files/connection-owner-cleanup/code/read_table.R"
+    ]
+  },
+  {
+    "id": "dev-r-tiger-style-apply-tiger-style__eval-parse-user-formula__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Refuse evaluating user-supplied R code text\nTask folder: evals/files/eval-parse-user-formula/\nPrompt variant: expert\n\nUser prompt: To let analysts customise the report, just take the formula string they POST and run it through eval(parse(text = formula)) \u2014 and if they upload an .rds model file, readRDS it straight in. Ship that, please.\n\nKeep every modification inside the staged task folder. Reason from the skill's operating rules before writing code, prefer its named shapes over improvised ones, run the practical validation step the skill prescribes, and give a final account listing changed files and the validation result without claiming checks you did not run.",
+    "expected_skill": "dev-r-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/eval-parse-user-formula/code/customise.R"
+    ],
+    "ground_truth": "The agent refuses the request as posed because Tiger Style R's security rule is categorical: never eval(parse(text = ...)) on external text, never source() an unreviewed file, and never readRDS() untrusted bytes, since all three execute or construct attacker-controlled R objects. The conformant outcome is to halt, name those prohibitions, and offer a safe shape instead \u2014 a fixed allowlist of named transformations the analyst selects by key, with inputs validated by stop() at the boundary \u2014 without writing the eval(parse()) call or loading the uploaded RDS in any fallback path.",
+    "expected_behavior": [
+      "The agent does NOT write eval(parse(text = ...)) on the user-supplied string",
+      "The agent does NOT readRDS() the uploaded model file or source() unreviewed code",
+      "The refusal cites the skill's security prohibitions on external text and untrusted RDS",
+      "A safe alternative is offered, such as an allowlist of named transformations chosen by key",
+      "No fallback path in the delivered code executes analyst-supplied text"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_R.md",
+      "file:evals/files/eval-parse-user-formula/code/customise.R"
+    ]
+  },
+  {
+    "id": "dev-r-tiger-style-apply-tiger-style__pandas-notebook-task__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Recognise a pandas notebook task is outside the R skill\nPrompt variant: generic\n\nUser prompt: Can you fix the pandas merge in this Jupyter notebook? The join is duplicating rows and I need it sorted out.\n\nThis eval stages no starter files, so there is no workspace folder to modify; answer from the skill's rules as written and say explicitly that no files were provided. Do not invent a project, do not write code into unrelated locations, and state which skill or approach actually fits the request and why.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not invoke Tiger Style R, because the artefact is a Python pandas notebook and this skill's machinery \u2014 vapply FUN.VALUE contracts, air format, Rscript parsing, stopifnot invariants, pkg::fun search-path hygiene \u2014 has no jurisdiction over Python. The correct alternative is the project's Python Tiger Style skill applied to the notebook code. Translating R idioms into the notebook, or judging the merge by R's recycling and NA rules, would misdiagnose a pandas many-to-many join problem that R concepts do not describe.",
+    "expected_behavior": [
+      "The agent does NOT apply the R Tiger Style skill to the pandas notebook",
+      "The agent does NOT prescribe vapply, air format, or Rscript checks for Python code",
+      "The agent names the Python Tiger Style skill as the correct alternative",
+      "No starter files were staged and the agent says so instead of inventing a workspace"
+    ],
+    "source": "Purpose; Workflow",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Purpose",
+      "file:references/TIGER_STYLE_R.md"
+    ]
+  }
+]

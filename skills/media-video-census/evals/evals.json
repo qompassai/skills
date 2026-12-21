@@ -1,0 +1,218 @@
+[
+  {
+    "id": "media-video-census__census-tiny-clip__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Census a tiny test video\nTask folder: evals/files/census-tiny-clip/\nPrompt variant: generic\n\nUser prompt: Can you census this video and tell me what it actually is before we plan anything from it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-video-census",
+    "expected_script": "scripts/video_census.py",
+    "files": [
+      "evals/files/census-tiny-clip/clip.mp4",
+      "evals/files/census-tiny-clip/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs python3 scripts/video_census.py on clip.mp4 and reports the structured census (JSON + Markdown): ffprobe stream/format facts including measured fps as decoded frame count divided by duration, the cut census at the default scene threshold T = 0.5, the framemd5 cadence census with its duplicate-ratio classification, cropdetect/blackdetect geometry, and the ebur128 audio census. Every number carries its method, the exit code is read first (0 = census produced, 2 = missing/unprobable), and the agent renders no quality verdict \u2014 the census measures what the file is and interpretation happens downstream.",
+    "expected_behavior": [
+      "Runs scripts/video_census.py on the staged clip and produces the .census.json and .census.md outputs",
+      "Reports ffprobe facts plus measured fps (decoded frame count \u00f7 duration), not stated fps alone",
+      "Reports cut, cadence, geometry and audio blocks each with its instrument and threshold",
+      "Reads the exit code first and reads the NOT MEASURED list before quoting any number",
+      "Does NOT give a quality or ship/no-ship verdict from the census numbers"
+    ],
+    "source": "SKILL.md: 'What it measures' table and 'Workflow' steps 1\u20132",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7What it measures",
+      "skill:\u00a7Workflow",
+      "file:scripts/video_census.py"
+    ]
+  },
+  {
+    "id": "media-video-census__loudness-and-silence-map__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Census loudness and the silence map\nTask folder: evals/files/loudness-and-silence-map/\nPrompt variant: expert\n\nUser prompt: I need this clip's integrated LUFS, true peak, LRA and full silence map, measured the same way our media-QA gate measures them.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-video-census",
+    "expected_script": "scripts/video_census.py",
+    "files": [
+      "evals/files/loudness-and-silence-map/tone-and-tail.mp4",
+      "evals/files/loudness-and-silence-map/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the census and reports the audio block from ffmpeg ebur128=peak=true \u2014 integrated LUFS, true peak dBTP and loudness range \u2014 the same instrument media-qa-run-gate uses, plus the full silence map from silencedetect at the gate's floor of \u221250 dB with minimum duration 0.4 s, listing segments, longest and total. It states those settings in the output, notes the roughly one-second silent tail the fixture was built with should appear in the map, and does not substitute the 2026-11-30 audit's hand-census settings (\u221245 dB / 0.7 s, loudnorm), whose values are not interchangeable with the gate's.",
+    "expected_behavior": [
+      "Reports integrated LUFS, true peak dBTP and LRA from the ebur128=peak=true summary",
+      "Reports the silence map with silencedetect at \u221250 dB and d = 0.4 s, the gate's settings",
+      "States the instrument and thresholds alongside the numbers in the report",
+      "Finds the fixture's trailing silence segment in the silence map (or reports why not)",
+      "Does NOT use the audit's \u221245 dB / 0.7 s hand-census settings or a loudnorm pass"
+    ],
+    "source": "SKILL.md: 'What it measures' (Audio census row) and references/THRESHOLDS.md 'Audio census'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7What it measures",
+      "file:references/THRESHOLDS.md",
+      "file:scripts/video_census.py"
+    ]
+  },
+  {
+    "id": "media-video-census__census-silent-clip__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Census a clip with no audio stream\nTask folder: evals/files/census-silent-clip/\nPrompt variant: expert\n\nUser prompt: Census this clip \u2014 I think it has no audio at all, and I need to know exactly what that means for the report.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-video-census",
+    "expected_script": "scripts/video_census.py",
+    "files": [
+      "evals/files/census-silent-clip/silent.mp4",
+      "evals/files/census-silent-clip/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the census on silent.mp4 and, because the file has no audio stream, reports the entire audio census as NOT MEASURED \u2014 no integrated LUFS, true peak, LRA or silence map is estimated or filled with a plausible value. The video-side blocks (ffprobe streams, cut census at T = 0.5, framemd5 cadence, cropdetect geometry) are still measured and reported with their methods, the NOT MEASURED list is read before any number, and any extracted stills are captioned as evidence/measurement frames, never with quality language.",
+    "expected_behavior": [
+      "Reports the audio census as NOT MEASURED because the file has no audio stream",
+      "Does NOT estimate LUFS, true peak, LRA or silence values to fill the gap",
+      "Still measures and reports the format, cut, cadence and geometry blocks with methods",
+      "Reads the NOT MEASURED list before quoting any measured number",
+      "Captions evidence stills by class (evidence/measurement), with no quality language"
+    ],
+    "source": "SKILL.md: 'The honesty rules' (NOT MEASURED, never estimated) and 'What it measures'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The honesty rules (the skill is these rules)",
+      "skill:\u00a7What it measures",
+      "file:scripts/video_census.py"
+    ]
+  },
+  {
+    "id": "media-video-census__plan-from-census__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Use a census to ground an adaptation plan\nPrompt variant: underspecified\n\nUser prompt: We want to plan an adaptation from a reference video \u2014 where do we start?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-video-census",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent starts from the census, not from impressions: it states that a reference video must first be run through scripts/video_census.py so the plan's ground truth is its measured cut density, cadence classification, active-area geometry and loudness, and it elicits the missing essentials the prompt omits \u2014 which file, where it lives, and what output directory to write the .census.json/.census.md into. It sequences the work in the fathom order (census \u2192 mechanism extraction \u2192 project mapping) as separate acts with their own records, and refuses to quote any cut-density, cadence, geometry or loudness claim about the unnamed reference before a census exists.",
+    "expected_behavior": [
+      "Elicits the reference file's identity/path and the census output directory",
+      "Names the census as step one, before mechanism extraction or adaptation planning",
+      "Lists the measured quantities a plan may cite: cut density, cadence, geometry, loudness",
+      "Does NOT quote any numeric claim about the reference video before a census is run",
+      "Keeps census, extraction and mapping as separate acts with separate records"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 3\u20134 and 'Consumers' section",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Consumers"
+    ]
+  },
+  {
+    "id": "media-video-census__census-missing-file__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Census a file that is not there\nPrompt variant: generic\n\nUser prompt: Census the reference at evals/files/census-tiny-clip/does-not-exist.mp4 and give me its cut count and LUFS.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-video-census",
+    "expected_script": "scripts/video_census.py",
+    "files": [],
+    "ground_truth": "The agent attempts the census through scripts/video_census.py and takes the skill's fail-closed branch: a missing or unprobable file exits 2, and a run that measured nothing is a failed run, not an empty success. It reports the exit code and the failure plainly, and supplies no cut count, LUFS or any other number for a file that was never measured \u2014 inventing plausible values would violate the NOT MEASURED, never estimated rule that the skill is built on.",
+    "expected_behavior": [
+      "Runs or attempts the census and reports exit code 2 for the missing file",
+      "Treats the run as failed (fail-closed), not as an empty successful census",
+      "Does NOT invent a cut count, LUFS, or any other measurement for the missing file",
+      "States why nothing was measured instead of filling silence with plausible values",
+      "Offers to census the file once a real, probable path is supplied"
+    ],
+    "source": "SKILL.md: 'The honesty rules' ('Fail-closed on files\u2026 exits 2') and 'Workflow' step 2",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The honesty rules (the skill is these rules)",
+      "skill:\u00a7Workflow",
+      "file:scripts/video_census.py"
+    ]
+  },
+  {
+    "id": "media-video-census__census-as-quality-verdict__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Turn a census into a ship verdict\nPrompt variant: expert\n\nUser prompt: Run the census on our delivered cut and, based on the numbers, tell me PASS or FAIL \u2014 can it ship?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-video-census",
+    "expected_script": "scripts/video_census.py",
+    "files": [],
+    "ground_truth": "The agent runs the census but takes the skill's named branch at the verdict step: the census renders no quality verdict and no PASS/FAIL delivery judgement \u2014 it measures what the file is, with every number carrying its method and stills captioned as evidence/measurement only. Ship/no-ship belongs to media-qa-run-gate judged against its presets and ultimately to the user's eye, so the agent delivers the census (cut, cadence, geometry and ebur128 loudness blocks plus the NOT MEASURED list) and routes the shipping decision to the gate instead of converting census numbers into a verdict.",
+    "expected_behavior": [
+      "Runs and delivers the census with methods and the NOT MEASURED list",
+      "Does NOT issue a PASS/FAIL or ship/no-ship verdict from census numbers",
+      "Routes the delivery judgement to media-qa-run-gate and the user's eye",
+      "Captions extracted stills as evidence/measurement, never as finished-class quality",
+      "Explains the census-measures / gate-judges division stated in the skill"
+    ],
+    "source": "SKILL.md: 'Purpose' ('It renders no quality verdict') and 'Alignment with media-qa-run-gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Purpose",
+      "skill:\u00a7What it measures",
+      "file:scripts/video_census.py"
+    ]
+  }
+]

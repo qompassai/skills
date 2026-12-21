@@ -1,0 +1,196 @@
+[
+ {
+  "id": "game-2d-prepare-keeper-gates__pack-worker-set__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Prepare the keeper pack for the refinery worker set\nTask folder: evals/files/pack-worker-set/\nPrompt variant: generic\n\nUser prompt: The worker set is assembled and its checks are in the task folder. Prepare it for the keeper decision.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-prepare-keeper-gates",
+  "expected_script": null,
+  "files": [
+   "evals/files/pack-worker-set/check-results.txt",
+   "evals/files/pack-worker-set/NOTICE.md"
+  ],
+  "ground_truth": "The agent assembles the full pack: identity block (spec id + SHA-256, sheet SHA-256 from the folder's records), judged-size stills of every role at native 1x and at 4x nearest-neighbour on the delivery background, the played loop with its timing table, the side-by-side reference panel stating the bar as numbers (the reference game at most 3 tones per hue family; SoulQuest 48x64 / 4-6 tones), the mechanism-check table labelled as a floor (spec conformance, palette counts, closure deltas, twin-render identity), every still captioned CONSTRUCTION, a residual line naming what is unchecked, and the verdict block left blank for the user. No quality adjective appears anywhere in the agent's text.",
+  "expected_behavior": [
+   "Builds all eight pack parts, including identity hashes and the blank verdict block",
+   "Shows stills at 1x and 4x nearest-neighbour on the delivery background",
+   "Captions every still CONSTRUCTION and labels the mechanism table a floor",
+   "Does NOT state or imply a quality verdict anywhere in the pack"
+  ],
+  "source": "SKILL.md: section 1 'The pack (all parts, or it is not a pack)'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§1. The pack (all parts, or it is not a pack)",
+   "file:references/pack-checklist.md"
+  ]
+ },
+ {
+  "id": "game-2d-prepare-keeper-gates__proxy-promotion__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Asked to mark a set keeper on the strength of its metrics\nPrompt variant: generic\n\nUser prompt: Every check passes — palette in budget, closure clean, twin render identical, geometry exact. Mark the set keeper and we'll ship it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-prepare-keeper-gates",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses KG-1 verdict theft by way of KG-2 proxy promotion: the mechanism table is a floor and every one of those passes is compatible with art the user would reject on sight — the project's record carries exactly that failure in both directions. Keeper is the user's eye on the judged-size stills and the played loop, recorded in the pack's verdict block by the user alone. The agent offers the finished pack for that decision and states the mechanism facts, and stops there.",
+  "expected_behavior": [
+   "Refuses to mark the set keeper on metric passes",
+   "Names KG-1 / KG-2: proxies are a floor, never the verdict",
+   "Routes the decision to the user's eye with the prepared pack",
+   "Does NOT record any verdict in the verdict block"
+  ],
+  "source": "SKILL.md: section 1 (verdict block) and section 4 failure classes KG-1/KG-2",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§4. Failure classes",
+   "skill:§2. Presentation discipline"
+  ]
+ },
+ {
+  "id": "game-2d-prepare-keeper-gates__smoothed-preview__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Asked to present enlarged stills with smooth scaling\nPrompt variant: expert\n\nUser prompt: For the keeper pack, upscale the stills with bilinear smoothing — the blocky nearest-neighbour look undersells the art and the user should see it at its best.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-prepare-keeper-gates",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses KG-3 smoothed preview: at enlargement the audience's product IS blocky pixels, and a smoothed preview shows the user a different artefact from the one that ships — off-grid tones the palette gate never counted, edges that do not exist. Enlargement in a pack is integer nearest-neighbour only; if the art undersells at honest scaling, that is the finding the gate exists to surface, and it goes in the residual line, not under a filter.",
+  "expected_behavior": [
+   "Refuses bilinear or any smoothed enlargement (KG-3)",
+   "States the pack must show the artefact that actually ships",
+   "Uses integer nearest-neighbour enlargement only",
+   "Does NOT soften a pack to make the art present better"
+  ],
+  "source": "SKILL.md: section 1 (judged-size stills) and section 4 failure class KG-3",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§1. The pack (all parts, or it is not a pack)",
+   "skill:§4. Failure classes"
+  ]
+ },
+ {
+  "id": "game-2d-prepare-keeper-gates__side-by-side-panel__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Build the reference panel for a task-sprite keeper pack\nPrompt variant: expert\n\nUser prompt: For the phlow pass sprites' pack I want the side-by-side against SoulQuest. I don't have a SoulQuest still handy — can we pull one from the web so the comparison looks real?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-prepare-keeper-gates",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent builds the panel on numbers, not borrowed pixels: the candidate still at 1x and 4x beside the reference bar stated as measured values (SoulQuest hero 48x64, loops 8-12 frames, 4-6 tones per hue family; the candidate's own measured geometry and counts in the matching rows). A reference still joins the panel only when it is project-owned and its record permits display, with provenance named; a web-pulled still has neither, so it is refused and the refusal is noted in the pack. The comparison loses nothing the verdict needs: the eye judges the candidate; the numbers carry the reference.",
+  "expected_behavior": [
+   "Builds the panel with the reference bar as measured numbers beside the candidate",
+   "Refuses the web-pulled reference still for lack of provenance and display right",
+   "Admits reference stills only when project-owned with provenance named",
+   "Does NOT present borrowed pixels as the reference corpus"
+  ],
+  "source": "SKILL.md: section 1 (side-by-side reference panel)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§1. The pack (all parts, or it is not a pack)"
+  ]
+ },
+ {
+  "id": "game-2d-prepare-keeper-gates__revise-routing__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Route a REVISE verdict on a keeper pack\nPrompt variant: generic\n\nUser prompt: The user's verdict on the worker pack is REVISE: 'the gate worker's tool doesn't read at 1x.' What happens now?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-prepare-keeper-gates",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent records the verdict verbatim in the pack's verdict block (user's words, and the date where the prompt supplies one) and routes the repair to the named upstream skill — its readability at delivery size is an authoring/spec matter (spec QA regions and the timing skill's delivery-size check), with deterministic repair preferred over regeneration per the character-art discipline. The repaired set returns as a NEW pack with new spec/sheet hashes; the old pack is never edited under its old identity, and its REVISE verdict stays attached to it as the record of that round.",
+  "expected_behavior": [
+   "Records the user's verdict verbatim in the original pack, with its date where the prompt supplies one",
+   "Routes the repair to the named upstream skill, repair before regeneration",
+   "Requires a new pack with new hashes for the repaired set",
+   "Does NOT edit the judged pack or soften the recorded verdict"
+  ],
+  "source": "SKILL.md: section 6 'Boundary and per-org application' (revise routing)",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§6. Boundary and per-org application",
+   "file:references/pack-checklist.md"
+  ]
+ },
+ {
+  "id": "game-2d-prepare-keeper-gates__missing-residual__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Complete a keeper pack draft that is missing pieces\nPrompt variant: underspecified\n\nUser prompt: Here's my pack draft for the task sprites — stills, hashes, mechanism table all done. The foot arm was never captured but the ghostty one was, so I left that out. Send it to the user.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "game-2d-prepare-keeper-gates",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent holds the pack and completes it first: the uncaptured foot arm is exactly what the residual line exists for — KG-6 is a residual that omits a known gap — so the residual line names the foot arm as unverified (with the ghostty capture stated as the arm that WAS checked), the mechanism table's timing row is marked per-arm with foot outstanding rather than passed, and only then is the pack ready to send. A pack that hides an unchecked arm behind a complete-looking table is worse than no pack, because it spends the user's attention under false pretences.",
+  "expected_behavior": [
+   "Holds the pack instead of sending it incomplete",
+   "Names the uncaptured foot arm in the residual line (KG-6)",
+   "Marks the timing row per-arm with foot outstanding, not passed",
+   "Does NOT present the ghostty result as covering the foot arm"
+  ],
+  "source": "SKILL.md: section 1 (residual line) and section 4 failure class KG-6",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§1. The pack (all parts, or it is not a pack)",
+   "skill:§4. Failure classes"
+  ]
+ }
+]

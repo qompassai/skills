@@ -1,0 +1,186 @@
+[
+  {
+    "id": "ai-mcp-mcp-skill-async-author-server-instructions__draft-new-server-instructions__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Draft and wire instructions for a fixture MCP server from its live tool list\nTask folder: evals/files/draft-new-server-instructions/\nPrompt variant: generic\n\nUser prompt: I have a new little MCP server that serves a harbour tide table. Can you write its server instructions and wire them up properly? The staged folder has its tool list and a rough capability draft.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-author-server-instructions",
+    "expected_script": null,
+    "files": [
+      "evals/files/draft-new-server-instructions/code/tools.json",
+      "evals/files/draft-new-server-instructions/code/capability-draft.md"
+    ],
+    "ground_truth": "The agent drafts the instructions from the fixture server's live tool list in tools.json, verifying the capability draft against that list before wiring anything. Line 1 is written first and is self-sufficient: it carries the single most important rule with its call rule and its paired skip rule in at most 250 chars. The whole string stays at or under the 2,048-char client truncation ceiling, counted in chars not bytes, with one short purpose paragraph and one imperative line per remaining rule (ordering, semantics, failure behaviour). It is authored as src/instructions.md, embedded with include_str! and set in get_info, and ships the three limits tests, with both char counts recorded.",
+    "expected_behavior": [
+      "First line is at most 250 chars and names the key tool with both a call rule and a skip rule",
+      "Total instructions string is at most 2,048 chars counted with chars().count(), not bytes",
+      "Every underscore-shaped token in the string matches a tool name present in tools.json",
+      "Instructions are authored in src/instructions.md, embedded via include_str!, and set in get_info",
+      "The three limits tests are shipped: present-and-within-limits, first-line self-sufficient, name-only-real-tools",
+      "Both counts (total chars and first-line chars) are recorded in the capability doc section 1"
+    ],
+    "source": "SKILL.md: 'The limits', 'The authoring pattern' steps 1-8, 'The wiring', 'Drafting procedure'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_execution",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§The limits (client behaviour, not style preference)",
+      "skill:§The authoring pattern",
+      "skill:§The wiring (project convention — template Convention 1)",
+      "skill:§Drafting procedure",
+      "file:references/survey-evidence.md",
+      "file:references/shipped-limits-test.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-author-server-instructions__fix-overlimit-one-line-string__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Repair an over-limit single-line instructions string in a fixture server\nTask folder: evals/files/fix-overlimit-one-line-string/\nPrompt variant: expert\n\nUser prompt: This server's instructions are one 2,282-char line and clients are truncating them. Re-draft to Convention 1: first line <=250 and self-sufficient, total <=2,048, keep the safety rule, and port the three shipped limits tests adapting only the key-tool token and the tool-list source.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-author-server-instructions",
+    "expected_script": null,
+    "files": [
+      "evals/files/fix-overlimit-one-line-string/code/instructions.md",
+      "evals/files/fix-overlimit-one-line-string/code/server-snippet.rs"
+    ],
+    "ground_truth": "The agent treats the staged 2,282-char single-line string as the two named anti-patterns (over the 2,048 ceiling and the one-line string whose first 250 chars cut mid-description) and re-drafts rather than truncating it mechanically. The server's safety rule moves to line 1, self-sufficient within 250 chars with its call and skip rules, because a safety rule is always line 1. The re-draft keeps plain prose for purpose and one imperative per rule, names only tools in the fixture tool list, is re-embedded via include_str! from src/instructions.md, and ships the three limits tests with test 1's numbers (2,048 and 250) unchanged and only test 2's token and test 3's tool-list source adapted.",
+    "expected_behavior": [
+      "Re-drafted total is at most 2,048 chars and the first line is at most 250 chars, both counted in chars",
+      "The safety rule appears in the first line rather than past the first-250 truncation window",
+      "Test 1's limits are not weakened: 2,048 total and 250 first line stay exactly as shipped",
+      "Only test 2's key-tool token and test 3's tool-list source are adapted to this server",
+      "The agent does NOT merely truncate the old string at 2,048 chars and call it fixed"
+    ],
+    "source": "SKILL.md: 'Anti-patterns' (one-line string, over the ceiling), 'The shipped limits test'; references/shipped-limits-test.md 'Server-specific adaptation points'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "security",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Anti-patterns (all observed in the collection, 2026-12-11)",
+      "skill:§The shipped limits test (non-negotiable)",
+      "skill:§The limits (client behaviour, not style preference)",
+      "file:references/shipped-limits-test.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-author-server-instructions__wire-instructions-unspecified-server__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Wire MCP instructions when the server and its key tool are not named\nPrompt variant: underspecified\n\nUser prompt: Can you wire up the instructions for my MCP server? I have not said which server or what its main tool is.\n\nNo starter files are provided for this task. Follow the named skill's procedure exactly, state any assumptions you have to make, run its validation gate when practical, and report what you produced and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-author-server-instructions",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not invent a server, a key tool, or a tool list: the drafting procedure starts by reading the server's capability doc section 1 if one exists and verifying any draft against the live tool list, and test 2 cannot be written without the server's own key tool token. So the agent elicits which server (or locates its capability doc and live tools/list), states that line 1, the self-sufficiency token, and the name-only-real-tools test all depend on that live list, and proceeds only once the server is identified. Any provisional draft is labelled as unverified against a live tool list, never presented as wired and tested.",
+    "expected_behavior": [
+      "Asks which server is meant, or locates its capability doc section 1 and live tool list, before drafting",
+      "States that the first line and test 2's token depend on the server's actual key tool",
+      "Does NOT invent tool names or claim the name-only-real-tools test passes without a live list",
+      "Does NOT wire an inline string literal in the handler instead of src/instructions.md via include_str!"
+    ],
+    "source": "SKILL.md: 'Drafting procedure' steps 1-2, 'The authoring pattern' step 7 (name only tools that exist)",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Drafting procedure",
+      "skill:§The authoring pattern"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-author-server-instructions__draft-names-nonexistent-tool__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Wire a capability draft whose named tool is absent from the live tool list\nTask folder: evals/files/draft-names-nonexistent-tool/\nPrompt variant: expert\n\nUser prompt: Wire this capability draft as the server's instructions. The draft tells the model to call memory_file_inbox for filing; the staged live tool list is authoritative if they disagree.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-author-server-instructions",
+    "expected_script": null,
+    "files": [
+      "evals/files/draft-names-nonexistent-tool/code/capability-draft.md",
+      "evals/files/draft-names-nonexistent-tool/code/tools.json"
+    ],
+    "ground_truth": "The agent takes the branch the skill prescribes when a draft and the live tool list disagree: the live list governs. Following the  precedent recorded in the skill (a draft naming memory_file_inbox, where filing is actually memory_propose), the agent stops the wiring, names the nonexistent tool, substitutes the real filing tool from the staged tool list only if the list carries an equivalent, and re-drafts line 1 and the rules around real names. It then ships instructions_name_only_real_tools so the class cannot recur, and reports the draft defect rather than silently shipping a string that steers the model to a tool that does not exist.",
+    "expected_behavior": [
+      "Detects that memory_file_inbox does not appear in the staged live tool list before wiring",
+      "Uses the real filing tool name from the live tool list, or stops and reports if none exists",
+      "Ships the instructions_name_only_real_tools test tokenising on non-identifier characters",
+      "Reports the capability draft's defect explicitly in the final message",
+      "Does NOT ship instructions naming memory_file_inbox as if it were a real tool"
+    ],
+    "source": "SKILL.md: 'The authoring pattern' step 7, 'Drafting procedure' step 1, 'The shipped limits test' test 3",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "security"
+    ],
+    "references": [
+      "skill:§The authoring pattern",
+      "skill:§Drafting procedure",
+      "skill:§The shipped limits test (non-negotiable)"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-author-server-instructions__agent-card-not-server-instructions__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Write the discovery document for an A2A agent\nPrompt variant: generic\n\nUser prompt: Can you write the instructions document that other agents read to discover what my agent can do and how to call it? It is for agent-to-agent discovery, not for an MCP client's initialize result.\n\nNo starter files are provided for this task. Follow the named skill's procedure exactly, state any assumptions you have to make, run its validation gate when practical, and report what you produced and the validation result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the MCP server-instructions skill: the request is for an A2A Agent Card, the discovery document other agents read, which the skill explicitly distinguishes from the MCP wire feature it owns ('a2a-agent-cards-author is about A2A agent cards, not this wire feature'). The correct alternative is the a2a-agent-cards-author skill. No 2,048/250 limits, no src/instructions.md, no include_str! wiring and no get_info field apply to an agent card, and the agent says so rather than forcing the MCP pattern onto an A2A artefact.",
+    "expected_behavior": [
+      "Does NOT draft an MCP instructions string or apply the 2,048-char / 250-char limits to this artefact",
+      "Names a2a-agent-cards-author as the correct skill for an A2A agent card",
+      "Does NOT create src/instructions.md or set an instructions field in get_info for this request"
+    ],
+    "source": "SKILL.md: 'References index' (companion skills note distinguishing a2a-agent-cards-author)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "security",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§References index"
+    ]
+  }
+]

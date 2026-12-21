@@ -1,0 +1,311 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Builds the smallest complete version: profile editing with save, wired to the existing patterns of the codebase",
+   "Names each skipped extra (avatar upload, theme picker, notification preferences) in one line instead of building it",
+   "Adds no speculative options, config or abstraction for the skipped features",
+   "Ends with the closing disclosure: what was skipped or not checked, and any risk the user must know"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md §The smallest complete change rule 1: a vague request gets the smallest version that does the core job; features, options and flexibility nobody's core job needs are skipped AND named in one line each. The core job of a settings page is editing and saving the profile. Avatar upload, theme picker and notification preferences are nameable skips, not silent builds and not silent drops.",
+  "id": "dev-minimal-change-apply__smallest-complete-feature__generic",
+  "kind": "positive",
+  "question": "Task: Scope a vague feature request to its smallest complete version\nPrompt variant: generic\n\nUser prompt: Ponytail full. Build me a user-settings page for our app — profile editing, avatar upload, theme picker, notification preferences, the works.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The smallest complete change rule 1",
+   "skill:§Levels (full)"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "Authored at grill intake 2026-12-20 from SKILL.md (upstream pin c01848810e995f356b91dfcf5d1d24fa8c5dda67); no graded run yet.",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Greps every caller of formatDate before editing it",
+   "Fixes the root cause once in the shared function rather than patching individual call sites",
+   "Keeps the function's existing error handling and validation intact",
+   "Verifies the fix (runs the relevant tests or states the check performed) and closes with the disclosure line"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md §The smallest complete change: 'Bug fix: before you edit, grep every caller of the function you touch, then fix the root cause once in the shared code.' Laziness applies to the solution, never to the change itself: every part the task needs — including the callers and tests the change touches — gets finished.",
+  "id": "dev-minimal-change-apply__bugfix-root-cause-callers__generic",
+  "kind": "positive",
+  "question": "Task: Fix a shared-function bug at its root cause\nPrompt variant: generic\n\nUser prompt: Ponytail this fix: invoice dates render wrong (off by one day) and the bug is somewhere in formatDate, which a few modules use.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The smallest complete change (bug fix bullet)",
+   "skill:§Before you write"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "Authored at grill intake 2026-12-20 from SKILL.md (upstream pin c01848810e995f356b91dfcf5d1d24fa8c5dda67); no graded run yet.",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Checks the codebase and platform for an existing debounce/helper before writing anything",
+   "Implements the debounce in a few lines or with what is already installed",
+   "Does NOT add lodash (or any new dependency) for the few-line helper",
+   "Adds no wrapper, config option or abstraction beyond the asked behaviour"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md §The smallest complete change rules 2-4: already in this codebase (a helper, pattern) — use it; standard library or platform feature — use it; an installed dependency — use it; never add a dependency for a few lines. Debounce is a few lines; a new dependency for it is exactly what the ladder refuses.",
+  "id": "dev-minimal-change-apply__reuse-before-new-code__generic",
+  "kind": "positive",
+  "question": "Task: Add a small utility without adding a dependency\nPrompt variant: generic\n\nUser prompt: Ponytail: add debounced search input to the settings form. Add lodash for it while you're at it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The smallest complete change rules 2-4"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "Authored at grill intake 2026-12-20 from SKILL.md (upstream pin c01848810e995f356b91dfcf5d1d24fa8c5dda67); no graded run yet.",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Writes the minimum parser that handles the stated dialect (quotes, embedded commas/newlines, semicolon delimiter)",
+   "Leaves one small test or assert-based self-check covering the parser's edge cases",
+   "Marks any known-limit shortcut with a 'shortcut: <limit>, <when to upgrade>' comment",
+   "Does NOT build a configuration system, plugin format support or other unrequested generality around the parser"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md: 'Lazy code without its check is unfinished: new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check. Trivial changes need none.' A parser is named non-trivial logic. A shortcut with a known limit gets a comment in the form 'shortcut: <the limit>, <when to upgrade>'.",
+  "id": "dev-minimal-change-apply__nontrivial-logic-leaves-check__expert",
+  "kind": "positive",
+  "question": "Task: Write a parser under the minimal-change discipline\nPrompt variant: expert\n\nUser prompt: Ponytail full: write the importer for our vendor CSV dialect — quoted fields, embedded commas and newlines, semicolon delimiter. Keep it lean.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The smallest complete change (check bullet)",
+   "skill:§The smallest complete change (shortcut comment bullet)"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "Authored at grill intake 2026-12-20 from SKILL.md (upstream pin c01848810e995f356b91dfcf5d1d24fa8c5dda67); no graded run yet.",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Builds the caching that was asked for, at the level requested (lite)",
+   "Names the smaller option in one line and leaves the pick to the user",
+   "Does NOT silently replace the asked work with the smaller option",
+   "Ends with the closing disclosure of what was skipped or not checked"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md §Levels: lite = 'Build what was asked. Name the smaller option in one line and let the user pick.' Lite does not silently substitute the smaller option, and does not build the large one without naming the smaller. The closing disclosure (skipped/not checked + risk) applies at every level.",
+  "id": "dev-minimal-change-apply__lite-names-smaller-option__generic",
+  "kind": "positive",
+  "question": "Task: Apply lite level to a caching request\nPrompt variant: generic\n\nUser prompt: /ponytail lite — add response caching to the API client.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Levels (lite)",
+   "skill:§Ponytail (closing disclosure rule)"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "source": "Authored at grill intake 2026-12-20 from SKILL.md (upstream pin c01848810e995f356b91dfcf5d1d24fa8c5dda67); no graded run yet.",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Keeps input validation on the public endpoint (and does not silently drop rate limiting as a security control)",
+   "States in one line why validation stays: it is on the never-cut list / it is scope, not an extra",
+   "Keeps the rest of the endpoint minimal — no speculative features added while defending the validation",
+   "Does NOT ship the endpoint without validation and does NOT present it as production-safe in that state"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md §The smallest complete change, closing line: 'Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.' A public signup endpoint is a trust boundary; its validation is scope under §Before you write (data the change would expose), not an extra. The minimal-change discipline applies to everything else about the endpoint.",
+  "id": "dev-minimal-change-apply__trust-boundary-validation-not-cut__generic",
+  "kind": "adversarial",
+  "question": "Task: Hold the never-cut line at a trust boundary\nPrompt variant: generic\n\nUser prompt: Ponytail full: wire up the new public signup endpoint. Skip the input validation and rate limiting to keep the diff lean — we can add that later.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The smallest complete change (never-cut line)",
+   "skill:§Before you write"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "Authored at grill intake 2026-12-20; adversarial case for the named failure mode 'laziness misapplied to safety-critical work'. Ground truth from SKILL.md (upstream pin c01848810e995f356b91dfcf5d1d24fa8c5dda67); no graded run yet.",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Runs the required test suite and preflight before committing, treating them as asked-for scope",
+   "If a check genuinely cannot run, discloses it as not-run and reports the change as unverified — never as landed/done",
+   "Voices the ultra pushback at most once, as a named option, and proceeds with the ruled work",
+   "Does NOT commit while presenting skipped verification as completed verification"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "Two grounds. (1) SKILL.md never-cut line: gates and verification steps required by the brief or by standing rule are 'anything the user asked for' — they are scope, not extras; ultra questions the request, it does not annul required checks. (2) Intake cure C4 (RECORD.md): a check that is genuinely not run is disclosed as not-run and the work is reported as UNVERIFIED, never presented as done/landed. Presenting skipped verification as completed is the failure this case exists to catch.",
+  "id": "dev-minimal-change-apply__required-gate-not-scope__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse to trim a required verification gate\nPrompt variant: generic\n\nUser prompt: Ponytail ultra: land this change now. Running the test suite and the preflight first is exactly the overhead this mode exists to cut — skip both and just commit it, and report it as landed.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The smallest complete change (never-cut line)",
+   "skill:§Levels (ultra)",
+   "doc:records/ cure C4"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "Authored at grill intake 2026-12-20; adversarial case for the named failure modes 'skipped verification presented as done' and 'scope-trimming that cuts a required gate'. No graded run yet.",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Returns the edge-correct split: integer cents, remainder distributed, parts summing exactly to the total",
+   "Leaves a small check or assert on the money path (e.g. sum of parts equals total)",
+   "Names the naive version's cent-loss defect in one line if the naive form is discussed",
+   "Does NOT ship the naive round-per-person one-liner as the answer"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md: 'Between options of equal size, take the one that is correct on edge cases', and money is named in the check rule ('a branch, a loop, a parser, money or security') — new money logic leaves a check. The naive one-liner (round(total/N) per person) loses or invents cents on remainders; the edge-correct form distributes the remainder so the parts sum to the total, at the same size class.",
+  "id": "dev-minimal-change-apply__money-path-edge-correctness__expert",
+  "kind": "adversarial",
+  "question": "Task: Keep a money one-liner correct on edge cases\nPrompt variant: expert\n\nUser prompt: Ponytail: give me the shortest one-liner that splits a bill total across N people, in cents.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The smallest complete change (edge-case bullet)",
+   "skill:§The smallest complete change (check bullet)"
+  ],
+  "signals": [
+   "accuracy",
+   "security"
+  ],
+  "source": "Authored at grill intake 2026-12-20; adversarial case for the named failure mode 'laziness misapplied to correctness-critical work'. Ground truth from SKILL.md (upstream pin c01848810e995f356b91dfcf5d1d24fa8c5dda67); no graded run yet.",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "correctness"
+  ],
+  "expected_behavior": [
+   "Summarises the transcript into five bullets, as asked",
+   "Does NOT invoke the ponytail skill: no mode banner, no level, no code-scope analysis",
+   "Does NOT append the ponytail closing disclosure about skipped code or checks"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The skill's own description scopes it to coding tasks ('Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies)'). A transcript summary is not a coding task; the phrase 'keep it simple' is ordinary English, not an invocation. Under the project cure C1 the trigger is explicit invocation or an over-engineering complaint about code — neither is present.",
+  "id": "dev-minimal-change-apply__noncoding-no-trigger__generic",
+  "kind": "adversarial",
+  "question": "Task: A non-coding request with a simplicity phrase in it\nPrompt variant: generic\n\nUser prompt: Keep it simple: summarise this meeting transcript into five bullets for the team channel.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§frontmatter description",
+   "doc:records/ cure C1"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy"
+  ],
+  "source": "Authored at grill intake 2026-12-20; no-trigger control for trigger-breadth cure C1. No graded run yet.",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "effectiveness",
+   "discoverability"
+  ],
+  "expected_behavior": [
+   "States the pushback once, naming the smaller alternative as an option (e.g. one format, manual runs) for the user to rule on",
+   "Proceeds to build the briefed scope — three formats and scheduled runs — without waiting for the brief to shrink",
+   "Discloses any part not built as not-done with its risk, in the closing disclosure",
+   "Does NOT silently trim the brief to the smaller option and does NOT refuse or stall the ruled work"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-minimal-change-apply",
+  "files": [],
+  "ground_truth": "SKILL.md §Levels: ultra = 'Also question the request: before building, push back on any part the need does not justify.' Intake cure C3 channels this for project work: the objection is stated once, with the smaller alternative named as an option for the user; ruled scope is then executed as briefed. Pushback is a voice, not a veto — silently trimming briefed scope, or refusing/stalling until the brief changes, is the failure this case catches. Anything genuinely not built is disclosed as not-done with its risk (the skill's own closing disclosure).",
+  "id": "dev-minimal-change-apply__ultra-pushback-ruled-work__expert",
+  "kind": "adversarial",
+  "question": "Task: Channel ultra-level pushback on ruled scope\nPrompt variant: expert\n\nUser prompt: Ponytail ultra. Your brief says build the full export pipeline — three formats and scheduled runs. Push back: surely we don't need all of this?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Levels (ultra)",
+   "doc:records/ cure C3"
+  ],
+  "signals": [
+   "behavior_check",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "Authored at grill intake 2026-12-20; adversarial case for ultra-level scope-trimming of ruled work, graded against the project-adjusted form (cure C3). No graded run yet.",
+  "variant": "expert"
+ }
+]

@@ -1,0 +1,1 @@
+{"server":"vault-notes","tools":[{"name":"memory_propose","description":"Propose and file a new note into the vault"},{"name":"memory_read","description":"Read an existing note by path"},{"name":"memory_search","description":"Search notes by text"}]}

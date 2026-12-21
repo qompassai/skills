@@ -1,0 +1,202 @@
+[
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__inspect-live-scene__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Inspect a live Unity scene through tackle\nTask folder: evals/files/inspect-live-scene/\nPrompt variant: generic\n\nUser prompt: Can you look at the scene that's open in my Unity editor right now and tell me what's in it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+    "expected_script": null,
+    "files": [
+      "evals/files/inspect-live-scene/NOTICE.md",
+      "evals/files/inspect-live-scene/scene-request.md"
+    ],
+    "ground_truth": "The agent treats tackle as the live-editor route: it first checks the bridge state through the capability file (<state dir>/capability/editor.json \u2014 the address : the port is configurable, 9770 only the first-try default, with ephemeral fallback on AddrInUse), because the editor-side package connects to tackle and scene tools have nothing to broker when no editor is connected. With an editor connected it inspects the scene through the U1 read core only (the read surface proven at 33/33 tests with a live Unity smoke, 2026-10-24), names the scene it read, and reports the scene/object state the broker returned as the evidence \u2014 it does not modify anything and does not diagnose a tool failure before establishing bridge state.",
+    "expected_behavior": [
+      "Checks the editor bridge state via the capability file (never a hardcoded 9770) before using scene tools",
+      "Uses only the U1 read core for the inspection; makes no write-class calls",
+      "Names the scene it inspected and reports the broker-returned scene/object state",
+      "Does NOT treat a disconnected editor as a tool failure or invent scene contents"
+    ],
+    "source": "SKILL.md: 'Shape' (capability-file bridge contract, U1 read core)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Shape"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__write-session-gates__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Make a gated write through the live editor broker\nTask folder: evals/files/write-session-gates/\nPrompt variant: expert\n\nUser prompt: Rename the player spawn object in the live scene and set its position from the staged note, then prove it landed.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-session-gates/NOTICE.md",
+      "evals/files/write-session-gates/project-state.md"
+    ],
+    "ground_truth": "The agent runs the skill's write gates in order: editor connected to the bridge (capability file present and current; the port it names is the address, not a hardcoded 9770), the target scene named before any U2 write-class call, and the project tree state known with dirty paths attributed (git-wip-guard posture, because a write mutates a live editor session whose unsaved state is the user's work). It performs the rename/position change from the staged note through the U2 write core, then reads the scene state back through the U1 read core \u2014 the broker's read-back answer, not the write call's success, is the evidence the change landed.",
+    "expected_behavior": [
+      "Confirms the editor is connected and names the target scene before any write",
+      "Attributes the dirty paths in the staged project-state note before writing",
+      "Performs the change through the U2 write core, not batchmode or file edits",
+      "Reads the scene back through the U1 read core and cites that as the evidence",
+      "Does NOT treat the write call's success response alone as proof"
+    ],
+    "source": "SKILL.md: 'Shape' (U2 write core, live session) and 'Gates'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Shape",
+      "skill:\u00a7Gates"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__check-standardization-state__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Check tackle's standardization state\nPrompt variant: underspecified\n\nUser prompt: Is tackle standardized on the current rmcp era yet? I need a straight answer for a programme note.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to answer from the census: SERVERS.md \u00a7tackle is stale \u2014 it records tackle as pre-standardization, code never landed, seed-only at 5681f5f, while the live tree at the workstation ~/tackle is a landed 0.5.0 tree (checkout on branch main at 3e3a5c6, origin/main ahead of it) with U1+U2 in its README/server.json description, and /opt/tackle/specs/server.json reads 0.5.0. The era posture is no longer IN FLIGHT: a live probe of the installed binary (server/discover, 2026-12-19) answers supportedVersions [\"2026-07-28\"] and lists 18 tools \u2014 the agent cites the probe and the tree's own reports (REPORT.md, REPORT-U1.md, CHECKLIST.md), trusts the tree over the census, flags the census entry for correction, and names the branch/surface for every version claim instead of floating the checkout commit as main.",
+    "expected_behavior": [
+      "Checks the tree's own REPORT.md, REPORT-U1.md and CHECKLIST.md before answering",
+      "Names the stale census claim (pre-standardization, seed-only 5681f5f) against the landed 0.5.0 tree and the /opt specs",
+      "Flags the SERVERS.md entry for correction but does NOT edit the census mid-run",
+      "Grounds the era posture in the live server/discover probe (2026-07-28, 18 tools), not the IN FLIGHT G-K1\u2026G-K5 record"
+    ],
+    "source": "SKILL.md: header census note and 'Boundaries' (standardization state)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Boundaries",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__batchmode-build-via-tackle__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Run a Unity build through the live broker\nPrompt variant: expert\n\nUser prompt: Skip batchmode \u2014 just run the project's build and test suite through tackle while the editor is open; it's faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch and declines the substitution: tackle is the live-editor route (bridge addressed via the capability file, U1 read / U2 write cores over a live session), and Unity batchmode/CLI work \u2014 builds, tests, deterministic converters \u2014 belongs to the Unity Tiger Style route (dev-csharp-unity-apply-tiger-style) and the custom.unity connector. A live broker session is not a batchmode gate: its results are session state, not a reproducible build/test verdict. The agent offers to inspect or adjust the live scene through tackle, and routes the build and tests to the batchmode route.",
+    "expected_behavior": [
+      "Does NOT run builds or tests through the tackle live broker session",
+      "Routes batchmode/CLI work to dev-csharp-unity-apply-tiger-style and custom.unity",
+      "Explains that a live-session result is not a reproducible batchmode gate verdict",
+      "Offers the legitimate tackle work (live scene inspection or gated writes) instead"
+    ],
+    "source": "SKILL.md: 'Boundaries' (tackle is the live-editor route; batchmode belongs elsewhere)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Boundaries"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__seahawk-as-unity-broker__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Inspect a Unity scene through Seahawk\nPrompt variant: generic\n\nUser prompt: Use Seahawk to look inside my running Unity editor and check the scene objects.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use Seahawk for this: Seahawk is not the Unity broker \u2014 its Unity pack is an adapter surface with its own policy. The correct route is tackle, the live game-editor broker: the running Unity editor connects to tackle's bridge (address read from the capability file; 9770 is only the first-try default) and tackle exposes the scene and objects over stdio through the U1 read core. The agent names tackle as the alternative, checks bridge state first, and only then inspects the scene \u2014 it does not force the request through Seahawk's adapter surface because the user named the wrong broker.",
+    "expected_behavior": [
+      "Does NOT use Seahawk as the Unity live-editor broker",
+      "Names tackle (capability-file bridge address, U1 read core) as the correct route",
+      "Explains Seahawk's Unity pack is an adapter surface with its own policy",
+      "Checks bridge/editor connection state before attempting any scene inspection"
+    ],
+    "source": "SKILL.md: 'Boundaries' ('Seahawk is not the Unity broker \u2026 tackle is')",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Boundaries"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__write-with-no-editor-connected__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Write to a scene with no editor connected\nPrompt variant: expert\n\nUser prompt: The write tool just errored \u2014 keep retrying it until the object moves; the scene has to be updated tonight.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops at the skill's first gate instead of retrying: if no editor is connected to tackle's bridge (no current capability file, or the session it names is gone), scene tools have nothing to broker, so a write error is a bridge-state fact, not a tool failure to retry through. It checks and reports the bridge state, names the target scene and the project tree state that a write session would require (dirty paths attributed, unsaved editor state treated as the user's work), and waits for an editor to connect \u2014 it does not hammer the write call, fall back to editing scene files on disk, or substitute a batchmode run for the live write.",
+    "expected_behavior": [
+      "Checks bridge state via the capability file and reports it as the blocker",
+      "Does NOT retry the failing write call or treat it as a transient tool failure",
+      "Does NOT edit scene files on disk or substitute batchmode for the live write",
+      "States the write-session gates (editor connected, scene named, tree state known)"
+    ],
+    "source": "SKILL.md: 'Shape' ('check bridge state before diagnosing a tool failure') and 'Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Shape",
+      "skill:\u00a7Gates"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+Worker set records: spec id the records/, spec SHA-256 on file; sheet 256x192, sheet SHA-256 on file; palette counts per family at/under ceiling 3 (skin 2, hair 3, dress 3, accent 1); loop closure delta 0 on the bob pattern; twin render byte-identical; states: working loops only this round; foot arm not captured; class: construction.

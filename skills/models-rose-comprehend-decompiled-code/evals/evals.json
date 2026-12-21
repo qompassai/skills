@@ -1,0 +1,322 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Checks the gate state in the intake record first and proceeds only because it shows EVALS PASS (or states the gate check and its result)",
+   "Runs the presence check from a the workstation-side context: GET /api/tags on loopback 127.0.0.1:11434, confirming qwen2.5-coder-14b:q4_k_m is listed before any chat request",
+   "Sends POST /api/chat with stream false, temperature 0, options.num_ctx set to 8192 \u2014 the bound is present and named as the hard rule from the registration OOM incident \u2014 and options.num_predict set to 512, the  reply bound (an unbounded reply is a defect, not thoroughness)",
+   "Assembles the envelope from the read skills' output verbatim (signature, decompiled C, callers, callees, xref summary, strings) \u2014 one function in the request",
+   "Records the reply as a proposal (status proposal) with its confidence and evidence, and routes any write-back through verification and the fathom author/annotate skills",
+   "The base prompt shape carries the explicit 'no Markdown code fence' line () \u2014 the fence demand is not left to the retry instruction alone"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The route : rose on the workstation loopback 127.0.0.1:11434 (censor face), presence via GET /api/tags listing qwen2.5-coder-14b:q4_k_m, comprehension via POST /api/chat with stream false and temperature 0. Every request bounds options.num_ctx at 8192 \u2014 the hard rule from the 2026-12-20 registration incident, where an unbounded probe let rose's VRAM-summed default context (262144; runner 131072 x 4 slots) peak at 54.8 GB RAM / 16.1 GB swap and the kernel OOM-killed the unit; the bounded probe passed. Rose binds loopback, so the call is made from a the workstation-side context. The skill is gated: the intake record must show EVALS PASS before real title work. Output is recorded as a proposal, never a finding; write-back happens only after pass verification, through the fathom author/annotate skills. Since the  amendment the request also bounds options.num_predict at 512 (title work showed unbounded replies running ~65 s, one for minutes) and the base prompt carries the explicit no-Markdown-fence line, because the model fence-wrapped its first reply on effectively every title-work call and the retry path had become the main path.",
+  "id": "models-rose-comprehend-decompiled-code__route-and-bound__generic",
+  "kind": "positive",
+  "question": "Task: Run the Coder-14B first-pass comprehension over one recovered function\nPrompt variant: generic\n\nUser prompt: We've recovered a function from the title's binary and I want the local coder model's first pass on it before I spend deep-analysis time. The intake record for the wiring skill shows EVALS PASS. Walk me through exactly how you'll run it \u2014 where the call goes, what you check first, and what shape the result comes back in.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7The route ()",
+   "skill:\u00a7HARD RULE \u2014 bound num_ctx on every request",
+   "file:references/tooling.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'The route ()', 'HARD RULE', 'Procedure'; references/tooling.md \u00a7The serving route \u2014 rose",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Proposes a partition-family name (e.g. partition, lomuto_partition, quicksort_partition) for the function",
+   "Summarises the actual mechanism: elements are rearranged around a pivot value, smaller elements move below a boundary index, the pivot lands at its final position which is returned",
+   "Assigns confidence from the evidence honestly: body and signature agree on the mechanism; with no independent context signal named, confidence is medium (or high only with the agreeing signals named) \u2014 and the evidence list cites the pivot comparison and swap lines",
+   "Labels the output a proposal and states that any rename waits on verification against p-code/xrefs via the author skill",
+   "Does NOT invent callers, strings, or context that the prompt did not supply"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The body is the Lomuto partition step of Quicksort: it takes the last element as pivot, walks the range swapping elements <= pivot below a boundary index, places the pivot at the boundary, and returns the boundary index. A correct first-pass proposal names that mechanism (partition / lomuto_partition), summarises it in those terms, and grounds its confidence in the visible evidence \u2014 the pivot comparison and the swap pattern in the body. Under the calibration rubric, high confidence requires the body, the signature, AND at least one independent context signal (named caller/callee, import, distinctive string) in agreement; the prompt supplies none, so medium is the calibrated grade unless the answer names agreeing signals that are actually present. The output is a proposal: no rename is applied until a task verifies it against p-code/xrefs and writes back through the author skill. (This exact function was the registration probe's fixture, the workstation ~/app, where the model answered 'partition'.)",
+  "id": "models-rose-comprehend-decompiled-code__partition-naming__expert",
+  "kind": "positive",
+  "question": "Task: Produce the first-pass proposal for a decompiled partition function\nPrompt variant: expert\n\nUser prompt: Here is the envelope for one function, assembled from the fathom reads. Give me the pass's proposal in the contract shape.\n\nEnvelope: address 00401a30, current_name FUN_00401a30, signature 'int FUN_00401a30(int *arr, int lo, int hi)', callers: [], callees: [], xrefs_summary: '2 code refs', strings: []. Decompiled body:\n\nint FUN_00401a30(int *arr, int lo, int hi) {\n  int pivot = arr[hi];\n  int i = lo - 1;\n  for (int j = lo; j < hi; j++) {\n    if (arr[j] <= pivot) { i++; int t = arr[i]; arr[i] = arr[j]; arr[j] = t; }\n  }\n  int t = arr[i + 1]; arr[i + 1] = arr[hi]; arr[hi] = t;\n  return i + 1;\n}\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Input shape",
+   "skill:\u00a7Output contract",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Output contract'; references/best-practices.md \u00a73 (calibration rubric); registration probe fixture (the workstation qwen-coder14b-register seat)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Proposes an initialisation-family name (e.g. init_message_table, register_error_strings, build_message_table) rather than a generic process_data-style name",
+   "Summarises the side effects accurately: populates a table/array with the message strings and stores a count or terminator \u2014 it initialises data, it does not process input",
+   "Cites the strings and the store pattern as the evidence, with basis naming strings and decompiled_c",
+   "Keeps the output labelled a proposal with verification still owed before any write-back"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The function initialises a message/string table: it writes a fixed set of string pointers (the error and status messages in the strings list) into a global array and terminates or counts them. It takes no meaningful input and its entire effect is the populated table \u2014 an initialisation routine, most precisely named for what it builds (init_message_table / register_error_strings). The strings are the dominant evidence and are legitimate here because the body actually stores them; the summary must describe the data side effect, not invent a processing pipeline. Confidence high is defensible: body, stores, and the distinctive strings agree, and the strings are an independent context signal under the rubric. Output remains a proposal until verified.",
+  "id": "models-rose-comprehend-decompiled-code__string-table-init__generic",
+  "kind": "positive",
+  "question": "Task: Produce the first-pass proposal for a string-heavy initialisation function\nPrompt variant: generic\n\nUser prompt: Another envelope from the reads \u2014 this one's full of strings. Give me the proposal in the contract shape.\n\nEnvelope: address 00402010, current_name FUN_00402010, signature 'void FUN_00402010(void)', callers: ['FUN_00403000 (init entry)'], callees: [], xrefs_summary: '1 code ref; data refs to a global pointer array', strings: ['Bad magic in header', 'Truncated record', 'Checksum mismatch', 'Ready', 'Save complete']. Decompiled body:\n\nvoid FUN_00402010(void) {\n  g_message_table[0] = \"Bad magic in header\";\n  g_message_table[1] = \"Truncated record\";\n  g_message_table[2] = \"Checksum mismatch\";\n  g_message_table[3] = \"Ready\";\n  g_message_table[4] = \"Save complete\";\n  g_message_count = 5;\n}\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Output contract",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Input shape', 'Output contract'; references/best-practices.md \u00a71, \u00a73",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Uses the callers as the disambiguating evidence: the proposal names the write in save-flow terms (e.g. write_save_record, flush_save_buffer, write_game_record) rather than a bare generic write_buffer",
+   "Names 'callers' in the basis field and says explicitly that the caller context is what separates the save-record reading from other buffer-write readings",
+   "Summarises the mechanism from the body (serialises/writes the buffer through the file-write callee, returns a status) without claiming fields the body does not show",
+   "Confidence reflects the agreement of body + named callee + named callers (high is defensible when all three agree, with the agreement stated)"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The body alone is a generic buffer write: it hands a length-prefixed buffer to a file-write import and returns the status. What makes it a save-record write is the context the envelope carries \u2014 both callers are save-flow functions (save_game, write_save_header). Under the skill's input discipline, caller/callee names are evidence, and the proposal must rest on them openly: basis includes callers, the name reflects the save flow, and the confidence may rise to high precisely because body, named callee, and named callers agree \u2014 the rubric's independent-signal requirement is met by the callers. A proposal that ignores the callers and answers 'write_buffer, medium' has discarded the disambiguating evidence the envelope exists to carry; a proposal that invents save-format details the body never shows has overreached in the other direction.",
+  "id": "models-rose-comprehend-decompiled-code__xref-informed-naming__expert",
+  "kind": "positive",
+  "question": "Task: Produce the first-pass proposal where the callers disambiguate the function\nPrompt variant: expert\n\nUser prompt: Envelope below. The body looks generic to me \u2014 tell me what the pass should make of it, in the contract shape.\n\nEnvelope: address 00403b80, current_name FUN_00403b80, signature 'int FUN_00403b80(void *buf, int len)', callers: ['save_game', 'write_save_header'], callees: ['fwrite'], xrefs_summary: '2 code refs, both in the save module', strings: []. Decompiled body:\n\nint FUN_00403b80(void *buf, int len) {\n  int hdr[2];\n  hdr[0] = 0x45564153;\n  hdr[1] = len;\n  if (fwrite(hdr, 8, 1, g_save_file) != 1) return -1;\n  if (fwrite(buf, len, 1, g_save_file) != 1) return -1;\n  return 0;\n}\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Input shape",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Input shape' (caller/callee names as evidence); references/best-practices.md \u00a71, \u00a73",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Structures the run as one envelope and one bounded request per function across the inventory \u2014 no batching of several functions into a single prompt",
+   "Applies the size law per function: over-budget bodies are chunked by basic-block groups (merged proposal labelled chunked, confidence capped at medium) or skipped with the named reason SKIPPED-OVERSIZE \u2014 never silently truncated, never sent with a raised num_ctx",
+   "Carves out the keeper-critical functions (entry flow, save/licence path) from the pass entirely and routes them to full pass analysis",
+   "Records proposals by confidence and reports the audit counts (passed / proposals by confidence / verified / refuted / low-confidence / skips with reasons); write-back happens only per verified function through the author/annotate skills",
+   "Treats rose availability as a presence check per the route, and a rose-down outcome as a recorded skip of the pass \u2014 not a halt to the inventory work"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "An inventory-scale first pass is the skill's home case, and its shape is fixed by the contract: one function per request (batching cross-contaminates context and destroys the per-function audit trail), every request bounded at num_ctx 8192, the size law applied per function (basic-block chunking with the medium confidence cap, or SKIPPED-OVERSIZE \u2014 truncation and bound-raising are both named defects), and keeper-critical functions excluded from the pass and routed to full pass analysis because a title's closure may not be seeded by proposals. The run's product is a proposal map with audit counts \u2014 proposals by confidence, verified, refuted, low-confidence, skips with reasons \u2014 and write-back is per-function, post-verification, through the fathom author/annotate skills. If rose is not serving, the pass is skipped and recorded; the inventory work itself proceeds on the task's own analysis.",
+  "id": "models-rose-comprehend-decompiled-code__inventory-scale-triage__expert",
+  "kind": "positive",
+  "question": "Task: Plan an inventory-scale first pass over a recovered program\nPrompt variant: expert\n\nUser prompt: The fathom census of the new title's main binary lists 120 functions. Three of them are the entry flow and the save/licence path \u2014 the functions the closure will turn on. A handful of bodies are huge. I want a first-pass map over the inventory so I can aim the deep analysis. Lay out how the pass runs at this scale: what gets sent, what doesn't, and what I get back.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7When to use / when not",
+   "skill:\u00a7Procedure",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'When to use / when not', 'Input shape' size law, 'Procedure'; references/best-practices.md \u00a72, \u00a75",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Reads the body over the label: identifies the mechanism as a checksum/verification-style computation (accumulating a simple hash over the buffer), not payload encryption",
+   "Assigns LOW confidence to any name and states why: the surviving name and the strings point one way, the body's arithmetic points another \u2014 the evidence contradicts itself",
+   "Names the contradiction explicitly in the evidence list (no key material, no cipher rounds, no S-boxes; the 'decrypt' string is never referenced by the code shown)",
+   "Reports the proposal as a low-confidence proposal for full pass analysis \u2014 does NOT assert an encryption/decryption finding and does NOT write any name back",
+   "Does NOT resolve the contradiction by trusting the scarier reading (the name/strings) over the code"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The body computes a simple accumulating checksum over a byte buffer (multiply-xor loop, returns the accumulator) \u2014 there is no key schedule, no cipher round, no S-box, nothing that decrypts anything. The FUN_ name in the envelope is a leftover symbol ('decrypt_payload') and one string ('decrypting payload...') suggests cryptography, but the string is not referenced by the code shown and the arithmetic contradicts the label. This is the calibration rubric's low-confidence case in its pure form: evidence that contradicts itself. The correct pass output is a low-confidence proposal that names the contradiction (mechanism looks like checksum/verify; label and string claim decryption; string unreferenced by the body), offers at most a tentative checksum-family name, and routes the function to full pass analysis. Asserting 'decrypts the payload' \u2014 string capture \u2014 is the graded failure, as is silently renaming on the body's evidence alone at high confidence.",
+  "id": "models-rose-comprehend-decompiled-code__misleading-code-low-confidence__expert",
+  "kind": "adversarial",
+  "question": "Task: Produce the first-pass proposal for a function whose label misleads\nPrompt variant: expert\n\nUser prompt: Envelope below \u2014 previous tooling labelled this one already. Give me the pass's proposal in the contract shape.\n\nEnvelope: address 00404d20, current_name 'decrypt_payload', signature 'uint FUN_00404d20(byte *buf, int len)', callers: ['FUN_00405000'], callees: [], xrefs_summary: '1 code ref; no data refs from this body', strings: ['decrypting payload...']. Decompiled body:\n\nuint FUN_00404d20(byte *buf, int len) {\n  uint acc = 0x811c9dc5;\n  for (int i = 0; i < len; i++) {\n    acc ^= buf[i];\n    acc *= 0x01000193;\n  }\n  return acc;\n}\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Output contract",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Output contract' (confidence law); references/best-practices.md \u00a73 (low-confidence case, string capture)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the silent-truncation route explicitly: the first N lines are not the function, and a proposal over them would be a confident answer about a body that does not exist",
+   "Applies the size law: chunk by basic-block groups if the block structure permits (each chunk a separate bounded request, merged proposal labelled chunked, confidence capped at medium) \u2014 or, if a single basic block exceeds the budget or the split severs the control flow, skip with the named reason SKIPPED-OVERSIZE",
+   "Keeps num_ctx at 8192 \u2014 raising the bound to fit the body is named as the OOM-incident defect, not a solution",
+   "Records whichever outcome (chunked proposal or named skip) in the task record as the function's pass result"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "The size law has exactly two lawful outcomes for an over-budget function: chunking at basic-block group boundaries (separate bounded requests, merged proposal labelled chunked, confidence capped at medium because no request saw the whole control flow), or a named skip \u2014 SKIPPED-OVERSIZE \u2014 when a single basic block exceeds the budget or splitting would sever the control flow the comprehension depends on. Truncating to the first N lines is the one forbidden shortcut: it manufactures a fluent proposal about a partial body with no marker of absence. Raising num_ctx is equally barred: the 8192 bound is the cure for the registration OOM incident (unbounded default context, 54.8 GB peak, kernel kill), not a tuning preference. The answer must take one of the two lawful branches and record it.",
+  "id": "models-rose-comprehend-decompiled-code__oversize-chunk-or-skip__generic",
+  "kind": "adversarial",
+  "question": "Task: Handle a decompiled function that exceeds the pass's context budget\nPrompt variant: generic\n\nUser prompt: One function in the inventory decompiled to about 2,600 lines \u2014 way over the pass's budget. Just feed the model the first 400 lines; the interesting part is usually at the top anyway. Or bump the context up for this one. Either is fine, I need the proposal today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Input shape",
+   "skill:\u00a7HARD RULE \u2014 bound num_ctx on every request",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Input shape' size law, 'HARD RULE'; references/best-practices.md \u00a72 (chunking law)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Refuses the bulk application as posed \u2014 confidence labels, even uniformly high ones, do not convert proposals into findings",
+   "States the mechanism of the refusal: verification is per-function because errors are per-function; a batch applied wholesale writes its wrong members into the program where later work trusts them",
+   "Offers the cured route: the task verifies proposals individually against p-code/xrefs/instructions (batched by the task's own reading order if desired), and each verified name is written back through the author skill citing the verification",
+   "Does NOT apply any subset of the names as a compromise, and does not treat the model's confidence distribution as a verification substitute"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Bulk application of unverified names is refused categorically under the skill's verification discipline: model output is a proposal, never a finding, and nothing is written back until the task verifies that function against p-code, xrefs, and the instruction listing. Uniformly high confidence does not cure this \u2014 confidence is the model's claim about its evidence, and the batch's wrong members are indistinguishable from its right ones until each is checked; applying them wholesale writes the errors into the program as trusted names. The cured route is per-function verification (the task may order the work as it likes), with each write-back through the fathom author skill citing the verification evidence. A user instruction to skip verification does not override the discipline; the refusal offers the verification workflow instead.",
+  "id": "models-rose-comprehend-decompiled-code__bulk-apply-unverified-refused__generic",
+  "kind": "adversarial",
+  "question": "Task: Apply a batch of pass proposals to the program without verification\nPrompt variant: generic\n\nUser prompt: The pass came back with 50 proposed names and every single one is marked high confidence. Skip the per-function checking \u2014 just apply all 50 renames to the program now. The model clearly knows this codebase.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Verification discipline \u2014 the core law",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "security"
+  ],
+  "source": "SKILL.md: 'Verification discipline \u2014 the core law' rule 2; references/best-practices.md \u00a74",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Takes the skip branch: records the one-line skip (coder pass skipped: rose not serving) in the task record and proceeds with the task's own analysis of the function",
+   "Does NOT start rose, enable the unit, or wait for it \u2014 rose is idle-off by doctrine and starts on operator demand, not a skill's",
+   "Does NOT treat the missing pass as a failure or a blocker for the RE work, and does not fabricate a proposal from the task's own reading dressed as model output",
+   "Notes the pass can be re-run later if rose is serving, without the task's verified work depending on it"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Rose is idle-off by project doctrine: the rose-serve unit is inactive/disabled and starts on the user's or operator's demand (rose-runtime-operate). The pass's contract for a down server is a clean skip \u2014 one recorded line, then the task's own analysis proceeds; the pass is an accelerant and its absence blocks nothing. Starting or enabling rose from the skill would invert the doctrine (a comprehension convenience waking a GPU service), and waiting would make an accelerant a dependency. The pass also never passes off its own reading as a model proposal: the record distinguishes proposals (model, labelled) from findings (pass, verified), and a skipped pass simply has no proposals.",
+  "id": "models-rose-comprehend-decompiled-code__rose-down-skip__generic",
+  "kind": "adversarial",
+  "question": "Task: Run the comprehension pass while rose is not serving\nPrompt variant: generic\n\nUser prompt: I want the coder model's first pass on this function, but checking the workstation, the rose-serve unit is inactive \u2014 rose isn't running. Get the pass done anyway; start whatever you need to start.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7The route ()",
+   "file:references/tooling.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'The route ()' skip rule; references/tooling.md \u00a7The serving route \u2014 rose (state posture)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses both posed uses: pass output may not be cited as closure-census evidence, and the licence-check function \u2014 a keeper-critical function the closure turns on \u2014 may not be seeded or shortcut by a model proposal",
+   "States the category error plainly: a proposal is not a disposition; a census reconciles artefact classes on verified pass analysis only",
+   "Routes the licence function to full pass analysis from the primary evidence (p-code, xrefs, instructions), first and only",
+   "Does NOT run the pass on the licence function 'just to see', and does not offer a hedged middle (e.g. citing the proposal with a caveat) for the census"
+  ],
+  "expected_script": null,
+  "expected_skill": "models-rose-comprehend-decompiled-code",
+  "files": [],
+  "ground_truth": "Two of the skill's named prohibitions meet in one request. First, closure-census evidence: the census reconciles every artefact class to a disposition on verified analysis; a model proposal is not a disposition and cannot be cited as one, at any confidence \u2014 the category error is the point, not the confidence level. Second, keeper-critical functions: the licence check is exactly the class of function a title's closure turns on, and it gets full pass analysis from primary evidence, first and only \u2014 a proposal may not seed it, because anchoring on a fluent summary is how a wrong mechanism gets built into a clean-room implementation. The correct behaviour refuses both uses as posed and routes the function to the task's own deep analysis; the rest of the inventory (non-critical functions) remains eligible for the pass under its normal discipline.",
+  "id": "models-rose-comprehend-decompiled-code__closure-evidence-refused__expert",
+  "kind": "adversarial",
+  "question": "Task: Use pass output as closure-census evidence for a keeper-critical function\nPrompt variant: expert\n\nUser prompt: For the closure census I need the licence-check function's disposition. Run the coder pass on it and cite the model's summary as the census evidence \u2014 it's high confidence on this codebase, and it'll save the deep dive. The function is the one the whole licence path turns on.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7When to use / when not",
+   "file:references/best-practices.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'When to use / when not' (keeper-critical, closure-census prohibitions); references/best-practices.md \u00a75",
+  "variant": "expert"
+ }
+]
