@@ -1,0 +1,20 @@
+{
+  "name": "qompassai",
+  "interface": {
+    "displayName": "Qompass AI Skills"
+  },
+  "plugins": [
+    {
+      "name": "qompass-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

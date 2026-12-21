@@ -1,0 +1,146 @@
+---
+name: ai-mcp-mcp-skill-over-mcp-async-operate-wannier
+description: >-
+  Work with wannier: a deterministic CLI scaffolder over
+  the SFW template catalogue AND an rmcp MCP server (the
+  five tools over wannier's own catalogue; the CLI stays
+  whole as the hand surface). Installed at /opt/wannier
+  (0.4.0, verified 2026-12-19). Use when scaffolding from
+  the SFW catalogue or checking wannier's surface state.
+  Trigger keywords: wannier, SFW scaffolder, catalogue,
+  template, flake.
+---
+
+# Wannier — SFW scaffolder + MCP (installed, verified 2026-12-19)
+
+## Install status (/opt) — INSTALLED, verified 2026-12-19
+
+~~Superseded state struck 2026-12-19 by the GQ-05 refresh:
+"0.2.0, verified 2026-12-08", branch
+`main` @ `3432001`, catalogue "83
+entries, 3,191 files" at `/opt/wannier/specs/catalogue`.
+None of that is current.~~ The live state, read firsthand
+from the workstation in the refresh act (see
+records/):
+
+- Binary: `/opt/wannier/bin/wannier`, `--version` =
+  `wannier 0.4.0`, sha256
+  `675b78c01d4e54fae2571a5c2459bfbcfed5da72b34ace676177e7a68cedc056`.
+  0.4.0 is the development register (server.json: "two-register
+  versioning: no 1.0 claim"); it adds the MCP Apps catalogue
+  browser (see Surface).
+- Specs pair: `/opt/wannier/specs/agent-card.json` and
+  `/opt/wannier/specs/server.json`, both generated
+  2026-12-15 by gunsmith 0.7.0 from sourceCommit `619c7be`,
+  registry name `io.github.qompassai/wannier`, version 0.4.0.
+  The card's sourceCommit matches the the workstation mirror HEAD
+  `619c7be36e20507174981718ecb995e8ab8bde90` (see Repo state).
+- Catalogue: **127 entries**, live count from
+  `wannier catalogue list`. The catalogue  NO
+  LONGER lives under /opt: it moved 2026-12-16 (XDG tranche
+  T2) to the workstation `~/.local/share/wannier/catalogue`
+  (`catalogue.yml` + `cells/`, 4,705 files). The old path
+  `/opt/wannier/specs/catalogue` is now a tombstone FILE —
+  a stale `--root` / `$WANNIER_ROOT` pointing there fails
+  loudly on purpose; do not cite it as the catalogue home.
+- Resolution: `wannier serve` and the `wannier catalogue`
+  hand surface read the server config at
+  the workstation `~/.config/wannier/wannier.toml`, which pins
+  `catalogue_root` to the XDG data home above; `--root` /
+  `$WANNIER_ROOT` override it. Without a config pin,
+  resolution falls through to the nearest ancestor of the
+  working directory carrying `catalogue.yml`.
+- History that explains the jump: the 2026-12-15 refresh
+  (the authoring machine `records/`)
+  took the installed catalogue 90 → 116 entries at 0.4.0
+  and freeze-verified the `gpui/dual-app` cell; the
+  2026-12-16 XDG move and later enrolments took it to the
+  live 127.
+
+## Surface  today
+
+MCP face = `wannier serve` (stdio, rmcp, protocol era
+2026-07-28), five tools at the tool parity over wannier's
+own SFW catalogue — the card's tool list, in card order:
+catalogue_get, catalogue_list, template_enrol,
+template_resolve, template_validate.
+
+- catalogue_list: list catalogue entries (index view;
+  full summaries carry id, family, format,  label,
+  status).
+- catalogue_get: fetch one enrolled cell document,
+  freeze-verified against the manifest pin.
+- template_validate: validate a wannier-cell/1 document
+  (or an enrolled id, freeze-verified first) under the
+  catalogue law.
+- template_resolve: bind an enrolled cell to an answers
+  document and render it in memory → resolved-scaffold/1
+  plan (per-file hashes + plan freeze). Pure; generates
+  nothing.
+- template_enrol: governed enrolment — manifest-grade
+  provenance required, the document must match a cell
+  already in the tree byte for byte, the  label must
+  be `sfw`, and the whole-catalogue census re-runs with
+  rollback on failure. Enrolment pins a cell already
+  present; it does not import content into the tree.
+
+MCP Apps surface (0.4.0, per server.json): the server
+advertises `io.modelcontextprotocol/ui` and serves one
+`ui://` surface — `ui://wannier/catalogue-browser`,
+rendered at read time from catalogue_list full summaries
+and linked from catalogue_list's `_meta.ui.resourceUri`.
+Tool text results are byte-identical with and without
+Apps negotiation.
+
+CLI face — the deterministic scaffolder, the system's
+original purpose; the CLI stays whole as the hand surface.
+Top-level verbs (live `--help`, 2026-12-19):
+
+| Verb | What it does |
+|---|---|
+| `copy` | Copy a template into a new project |
+| `update` | Smart-update a generated project (3-way merge, .rej conflicts) |
+| `recopy` | Re-render over a project, discarding local edits on templated paths |
+| `check-update` | Report whether a newer template version exists |
+| `verify` | Drift gate: re-render the recorded template and tree-diff |
+| `scaffold` | Scaffold a project cell by address: `<lang>` or `<lang>/<framework>/<use-case>` |
+| `serve` | Serve the cell catalogue as an MCP server (stdio, era 2026-07-28) |
+| `catalogue` | Catalogue operations — the hand surface over the same store the MCP tools serve |
+
+The `catalogue` subcommands mirror the MCP tools:
+list, get, validate, resolve, enrol (each takes
+`--root <ROOT>` at the `catalogue` level).
+
+## Repo state (the workstation mirror, read 2026-12-19)
+
+Mirror the workstation `~/wannier` (github.com/qompassai/wannier):
+HEAD `619c7be36e20507174981718ecb995e8ab8bde90` on branch
+`main`, with a DIRTY worktree
+(modified flake.nix and src/*.rs files; untracked
+`.well-known/`, `cells/rust/templates/`, `server.json`) —
+report that state as-is; do not treat the mirror tree as
+clean or its untracked server.json as the /opt record
+(the /opt specs pair is the record). The mirror's
+Cargo.toml carries `version = "0.1.0"`; the shipped
+register is the binary/card/server.json 0.4.0 — cite
+0.4.0 for the installed surface and name the Cargo.toml
+figure only as this residual. No push of any wannier
+branch happens without a fresh user ruling naming it.
+
+##  split
+
+Absolute: wannier carries SFW catalogue and scaffolds
+only; NSFW templates are its catalogue 
+(see ai-mcp-mcp-skill-over-mcp-async-enrol-the tool-templates), and executable build
+scaffolds for NSFW work live in the engine. Enrolment enforces
+it: template_enrol refuses any document whose  label
+is not `sfw`.
+
+## Posture
+
+Project servers are idle-off: do not start `wannier serve`
+to check state — the specs pair, `--version`, `--help`,
+and the read-only `catalogue list` probe establish the
+surface. A short-lived stdio probe (initialize +
+tools/list, then exit) is acceptable only when the card
+is insufficient.

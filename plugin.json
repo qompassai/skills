@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qompass-skills",
+  "version": "1.0.0",
+  "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 511 skills in the Agent Skills format.",
+  "author": {
+    "name": "Qompass AI"
+  },
+  "homepage": "https://github.com/qompassai/skills",
+  "repository": "https://github.com/qompassai/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "mcp",
+    "model-context-protocol",
+    "rust",
+    "game-development",
+    "skills"
+  ]
+}
