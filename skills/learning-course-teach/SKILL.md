@@ -10,7 +10,7 @@ Adapted for the project from `teach` in mattpocock/skills @ 6634aff3
 (MIT) — see
 [references/upstream-provenance.md](references/upstream-provenance.md).
 The name is this build's recorded choice: upstream ships two skills
-both called `teach` (the user Pocock's and backnotprop/pstack's); the
+both called `teach` (Matt Pocock's and backnotprop/pstack's); the
 project names them by function — this one `learning-course-teach`
 (a course on a topic), its sibling `learning-codebase-teach`
 (understanding one codebase).

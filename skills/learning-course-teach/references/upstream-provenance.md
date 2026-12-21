@@ -3,7 +3,7 @@
 - **Source:** github.com/mattpocock/skills, path `skills/teach/`
   (the staged copy carries the skill directory only), commit
   `6634aff3416b6cd9cc6ac825ab68349096ff35eb`.
-- **Licence:** MIT (repo licence; © 2026 the user Pocock). No licence
+- **Licence:** MIT (repo licence; © 2026 Matt Pocock). No licence
   file was inside the staged skill directory; the `LICENSE` in this
   bundle is the MIT text with the upstream author's copyright line,
   matching the licence  for the same repository carried by
@@ -42,3 +42,18 @@ discipline.
 4. **Delivery re-formed.** The assumed HTML-lesson artefact and its
    auto-open step are dropped for project delivery forms
    (conversation; documents on request).
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so the licence line read "Copyright (c) 2026 the
+user Pocock" (LICENSE), "© 2026 the user Pocock" (this file),
+and "the user Pocock's" (SKILL.md). All three now read "Matt
+Pocock" / "Matt Pocock's", matching the upstream licence of
+record. The upstream author is Matt Pocock (github.com/
+mattpocock/skills); he is not the user of this skill. Other
+"the user" occurrences in the bundle refer to the learner and
+were not attribution. Correction ruled by the Owner
+2026-12-21 (Decision 17).
