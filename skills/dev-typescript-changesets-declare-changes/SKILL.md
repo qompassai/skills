@@ -381,7 +381,7 @@ it:
 
 ## Pocock's practice, and where the project differs
 
-the user Pocock's skills repo (github.com/mattpocock/skills) runs this
+Matt Pocock's skills repo (github.com/mattpocock/skills) runs this
 same convention on a single private package, and its `.changeset/`
 is the worked example this skill was re-checked against on
 2026-12-20 (full census: references/pocock-practice.md). The repo

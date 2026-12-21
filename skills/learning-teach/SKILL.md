@@ -10,7 +10,7 @@ structure. The structure comes from three mechanisms instead: a mission
 that grounds every lesson, learning records that track what he actually
 retains, and quizzes built so formatting can never cue the answer.
 
-Adapted from the `teach` skill originally created by the user Pocock — see
+Adapted from the `teach` skill originally created by Matt Pocock — see
 the Credit section at the bottom and `references/ATTRIBUTION.md`.
 
 ## The learner
@@ -141,7 +141,7 @@ records live in `references/`; read them before writing either.
 
 ## Credit
 
-Original version created by [the user Pocock](https://github.com/mattpocock/skills).
+Original version created by [Matt Pocock](https://github.com/mattpocock/skills).
 Project adaptation (2026-11-10, ): mission and record discipline
 kept, quiz anti-leak rule kept and expanded, workspace re-homed to the
 goal tree, lessons in markdown for the Neovim-first workflow. Full

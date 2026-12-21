@@ -4,11 +4,11 @@ Project-authored file. It is NOT part of the upstream skill; the upstream `SKILL
 
 ## Provenance
 
-- Upstream repository: github.com/mattpocock/skills (the user Pocock).
+- Upstream repository: github.com/mattpocock/skills (Matt Pocock).
 - Upstream path: `skills/productivity/grill-me/` (SKILL.md + agents/openai.yaml).
 - Version intaken: repo HEAD `6634aff3416b6cd9cc6ac825ab68349096ff35eb`.
 - skills.sh listing: https://skills.sh/mattpocock/skills/grill-me
-- Licence: MIT (repo LICENSE, Copyright (c) 2026 the user Pocock). A copy of the repo LICENSE is banked in this directory as `LICENSE`.
+- Licence: MIT (repo LICENSE, Copyright (c) 2026 Matt Pocock). A copy of the repo LICENSE is banked in this directory as `LICENSE`.
 - Intake: Part A of the skills.sh intake, 2026-12-19 (the authoring machine).
 
 ## FLAG — delegation wrapper; method substrate NOT intaken (read first) — RESOLVED 2026-12-19, see the Resolution section at the end of this file
@@ -32,3 +32,16 @@ See `card-inputs/grill-me.json` in the skill-evals programme record: missing `gr
 ## Resolution — loop queue item Q2 (2026-12-19)
 
 Ruled by the user 2026-12-19 18:26 PT and executed the same day: the `grilling` skill was intaken from the same upstream repo at the same pin (`6634aff3416b6cd9cc6ac825ab68349096ff35eb`, path `skills/productivity/grilling/`) and registered as ****. The wrapper's delegation — a Skill tool call with "grilling" — now resolves to a project skill of that exact name, in the flat project tree where name = directory. **grill-me is therefore functional**: invoking it delegates to the intaken grilling skill, which conducts the interview. The delegate-absent adversarial eval remains in the set as a scenario test (an environment where grilling is not installed) and its ground truth was corrected on this date to speak of that posited environment rather than asserting the project's state. The fabrication prohibition stands unchanged for any environment where the delegate is genuinely absent.
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so the licence line read "Copyright (c) 2026 the
+user Pocock" (LICENSE) and this file named the upstream author
+as "(the user Pocock)" and quoted the same falsified licence
+line. All now read "Matt Pocock", matching the upstream licence
+of record. The upstream author is Matt Pocock (github.com/
+mattpocock/skills); he is not the user of this skill.
+Correction ruled by the Owner 2026-12-21 (Decision 19).

@@ -6,7 +6,7 @@ description: Run test-driven development in any language — the red → green l
 
 # Test-Driven Development (project)
 
-Adapted for the project from the user Pocock's `tdd` skill
+Adapted for the project from Matt Pocock's `tdd` skill
 (github.com/mattpocock/skills @ 6634aff3, MIT) — see
 [references/upstream-provenance.md](references/upstream-provenance.md)
 for what was kept and the three project changes (adversarial half,

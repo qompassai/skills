@@ -6,7 +6,7 @@ from here, not from parametric guesses. Wisdom — where the user can test
 the skill against the real world — comes from the communities listed
 here.
 
-Adapted from the format in the user Pocock's `teach` skill (see
+Adapted from the format in Matt Pocock's `teach` skill (see
 `ATTRIBUTION.md` in this directory), tightened to the project's
 standing rule: verify every claim against primary sources.
 

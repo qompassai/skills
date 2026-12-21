@@ -4,11 +4,11 @@ Project-authored file. It is NOT part of the upstream skill. At intake the upstr
 
 ## Provenance
 
-- Upstream repository: github.com/mattpocock/skills (the user Pocock).
+- Upstream repository: github.com/mattpocock/skills (Matt Pocock).
 - Upstream path: `skills/productivity/writing-great-skills/` (SKILL.md + GLOSSARY.md + agents/openai.yaml).
 - Version intaken: commit `6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64` — the **last version of the skill under this name** (see flag 1).
 - skills.sh listing: https://skills.sh/mattpocock/skills/writing-great-skills
-- Licence: MIT (repo LICENSE, Copyright (c) 2026 the user Pocock). A copy of the repo LICENSE is banked in this directory as `LICENSE`.
+- Licence: MIT (repo LICENSE, Copyright (c) 2026 Matt Pocock). A copy of the repo LICENSE is banked in this directory as `LICENSE`.
 - Intake: loop queue item Q1, ruled by the user 2026-12-19 18:26 PT (the authoring machine). The user named this skill again in the same ruling's follow-on message, for the same intake workflow.
 
 ## Lineage (read first)
@@ -51,3 +51,16 @@ Frontmatter: name `writing-for-agents`, description "Reference for writing and e
 ## Overlap with project capabilities (noted only)
 
 Direct predecessor relation to `write-a-skill` ( marked SUPERSEDED-BY this skill). Subject-matter overlap with the project's skill-authoring skills and the eval standards; noted only, no fold executed or proposed by this intake.
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so the licence line read "Copyright (c) 2026 the
+user Pocock" (LICENSE) and this file named the upstream author
+as "(the user Pocock)" and quoted the same falsified licence
+line. All now read "Matt Pocock", matching the upstream licence
+of record. The upstream author is Matt Pocock (github.com/
+mattpocock/skills); he is not the user of this skill.
+Correction ruled by the Owner 2026-12-21 (Decision 19).

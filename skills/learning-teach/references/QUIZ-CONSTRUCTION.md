@@ -7,7 +7,7 @@ its content does neither. This file is the project's construction
 standard for every quiz, flashcard set, and self-check the teach
 workflow produces.
 
-The anti-leak rule originates in the user Pocock's `teach` skill (see
+The anti-leak rule originates in Matt Pocock's `teach` skill (see
 `ATTRIBUTION.md` in this directory); the rest is project practice.
 
 ## The anti-leak rule (absolute)

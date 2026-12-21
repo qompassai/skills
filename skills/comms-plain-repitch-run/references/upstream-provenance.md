@@ -3,7 +3,7 @@
 - **Source:** `wait-what`, github.com/mattpocock/skills,
   path `skills/productivity/wait-what/`, pin
   `6634aff3416b6cd9cc6ac825ab68349096ff35eb`.
-- **Licence:** MIT (repo-root LICENSE, © 2026 the user Pocock); the
+- **Licence:** MIT (repo-root LICENSE, © 2026 Matt Pocock); the
   LICENSE file is carried in this bundle.
 - **Staged source:** the authoring machine
   `records/`
@@ -39,3 +39,16 @@
    being pitched; a genuine correction is labelled a correction.
    Upstream implies this; the project version makes it the one hard
    rule, and the eval set grades it.
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so the licence line read "Copyright (c) 2026 the
+user Pocock" (LICENSE), "© 2026 the user Pocock" (this file),
+and "the user Pocock's" (SKILL.md). All three now read "Matt
+Pocock" / "Matt Pocock's", matching the upstream licence of
+record. The upstream author is Matt Pocock (github.com/
+mattpocock/skills); he is not the user of this skill.
+Correction ruled by the Owner 2026-12-21 (Decision 19).

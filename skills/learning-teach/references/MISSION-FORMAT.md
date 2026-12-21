@@ -6,7 +6,7 @@ The user is learning this topic. Every teaching decision — what to teach
 next, which resources to surface, which exercises to design — traces
 back to this document.
 
-Adapted from the format in the user Pocock's `teach` skill (see
+Adapted from the format in Matt Pocock's `teach` skill (see
 `ATTRIBUTION.md` in this directory), with a project addition: the
 current-level section. The user is an expert in adjacent domains learning
 as a beginner in this one; a mission that does not state both halves

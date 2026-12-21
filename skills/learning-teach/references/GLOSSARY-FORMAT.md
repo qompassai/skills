@@ -6,7 +6,7 @@ adhere to its terminology once a term lands here. Building it is
 itself part of learning: compressing a concept into a tight definition
 is evidence the learner understands it.
 
-Adapted from the format in the user Pocock's `teach` skill (see
+Adapted from the format in Matt Pocock's `teach` skill (see
 `ATTRIBUTION.md` in this directory).
 
 ## Structure

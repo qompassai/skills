@@ -2,11 +2,11 @@
 
 `learning-teach` is a project adaptation of the `teach` skill.
 
-**Original author: the user Pocock.**
-Original version created by [the user Pocock](https://github.com/mattpocock/skills),
+**Original author: Matt Pocock.**
+Original version created by [Matt Pocock](https://github.com/mattpocock/skills),
 as credited in the footer of the source skill itself:
 
-> Credit — Original version created by the user Pocock
+> Credit — Original version created by Matt Pocock
 > (https://github.com/mattpocock/skills).
 
 The source was read from the vendored copy in `davidondrej/skills`
@@ -43,3 +43,18 @@ day under user ruling .
 
 This credit is part of the skill. Any future revision of `learning-teach`
 keeps it.
+
+## Correction — 2026-12-21
+
+This bundle's published copy carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so this file read "Original author: the user
+Pocock" and "Original version created by the user Pocock",
+the skill body read "created by the user Pocock" (SKILL.md),
+and the format references read "the user Pocock's `teach`
+skill". All now read "Matt Pocock" / "Matt Pocock's", matching
+the upstream licence of record. The upstream author is Matt
+Pocock (github.com/mattpocock/skills); he is not the user of
+this skill. Correction ruled by the Owner 2026-12-21
+(Decision 19).

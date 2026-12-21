@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Plain Re-Pitch
 
-Adapted for the project from the user Pocock's `wait-what`
+Adapted for the project from Matt Pocock's `wait-what`
 (github.com/mattpocock/skills @ 6634aff3, MIT) — see
 [references/upstream-provenance.md](references/upstream-provenance.md)
 for what was kept and what the adaptation changed.

@@ -4,11 +4,11 @@ Project-authored file. It is NOT part of the upstream skill; the upstream `SKILL
 
 ## Provenance
 
-- Upstream repository: github.com/mattpocock/skills (the user Pocock).
+- Upstream repository: github.com/mattpocock/skills (Matt Pocock).
 - Upstream path: `skills/productivity/write-a-skill/SKILL.md`.
 - Version intaken: the last upstream version of this skill, commit `221ffca96736afefdc08ca7cf0b3965e9ea83f41`. Single file; no bundled resources upstream.
 - skills.sh listing: https://skills.sh/mattpocock/skills/write-a-skill
-- Licence: MIT (repo LICENSE, Copyright (c) 2026 the user Pocock). A copy of the repo LICENSE is banked in this directory as `LICENSE`.
+- Licence: MIT (repo LICENSE, Copyright (c) 2026 Matt Pocock). A copy of the repo LICENSE is banked in this directory as `LICENSE`.
 - Intake: Part A of the skills.sh intake, 2026-12-19 (the authoring machine).
 
 ## FLAG — superseded upstream
@@ -30,3 +30,16 @@ This skill overlaps the project's own skill-authoring practice: the project bund
 ## Risks
 
 See `card-inputs/write-a-skill.json` in the skill-evals programme record: superseded-upstream status, and divergence risk between this skill's authoring rules and the project bundle standard.
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so the licence line read "Copyright (c) 2026 the
+user Pocock" (LICENSE) and this file named the upstream author
+as "(the user Pocock)" and quoted the same falsified licence
+line. All now read "Matt Pocock", matching the upstream licence
+of record. The upstream author is Matt Pocock (github.com/
+mattpocock/skills); he is not the user of this skill.
+Correction ruled by the Owner 2026-12-21 (Decision 19).

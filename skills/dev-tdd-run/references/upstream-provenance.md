@@ -5,7 +5,7 @@
 - Upstream: **mattpocock/skills**, skill `tdd`, path
   `skills/engineering/tdd/`, pinned commit
   `6634aff3416b6cd9cc6ac825ab68349096ff35eb`.
-- Licence: **MIT**, © 2026 the user Pocock (repo-root LICENSE; a copy is
+- Licence: **MIT**, © 2026 Matt Pocock (repo-root LICENSE; a copy is
   staged with the upstream artefact and carried in this bundle as
   `LICENSE`).
 - Upstream artefact  (verbatim): the authoring machine
@@ -67,3 +67,16 @@ project function and is not carried.
 The upstream pin above is the version . Re-intake on an
 upstream move is a loop proposal (skill-improvement loop, update leg),
 never a silent refresh.
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so the licence line read "Copyright (c) 2026 the
+user Pocock" (LICENSE), "© 2026 the user Pocock" (this file),
+and "the user Pocock's" (SKILL.md). All three now read "Matt
+Pocock" / "Matt Pocock's", matching the upstream licence of
+record. The upstream author is Matt Pocock (github.com/
+mattpocock/skills); he is not the user of this skill.
+Correction ruled by the Owner 2026-12-21 (Decision 19).

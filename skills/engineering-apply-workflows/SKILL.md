@@ -1,7 +1,7 @@
 ---
 name: engineering-apply-workflows
 description: >-
-  Engineering method skills adapted from the user Pocock's MIT-licensed
+  Engineering method skills adapted from Matt Pocock's MIT-licensed
   skills set into project idiom: the diagnosing-bugs feedback-loop
   discipline, TDD at pre-agreed seams, codebase-design vocabulary
   (module/interface/depth/seam), deepening by dependency category,

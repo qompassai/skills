@@ -92,3 +92,14 @@ default stays the plain generator; a GitHub-PR-flow repo may adopt
 it deliberately); the single-package private-repo shape (project
 repos span three versioning registers and include Rust ledger
 repos, which his repo never models).
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced, so
+the skill body read "the user Pocock's skills repo" (SKILL.md).
+It now reads "Matt Pocock's skills repo", matching the upstream
+licence of record. The upstream author is Matt Pocock
+(github.com/mattpocock/skills); he is not the user of this
+skill. Correction ruled by the Owner 2026-12-21 (Decision 19).

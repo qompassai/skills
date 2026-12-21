@@ -11,7 +11,7 @@ steer future sessions. They are how the zone of proximal development
 is calculated — a session that cannot point at the records is guessing
 at the learner's floor.
 
-Adapted from the format in the user Pocock's `teach` skill (see
+Adapted from the format in Matt Pocock's `teach` skill (see
 `ATTRIBUTION.md` in this directory).
 
 ## Template

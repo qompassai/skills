@@ -1,8 +1,8 @@
 # Provenance — engineering-apply-workflows ()
 
-- **Source:** adapted from the user Pocock's `skills/engineering/` set
+- **Source:** adapted from Matt Pocock's `skills/engineering/` set
   (github.com/mattpocock/skills, **MIT licence** — repo-root
-  LICENSE, "Copyright (c) 2026 the user Pocock"). Original adaptation:
+  LICENSE, "Copyright (c) 2026 Matt Pocock"). Original adaptation:
   pass `records/`, recasting the method in project
   idiom (pass briefs as tickets, gate numbers as evidence, the
   Tiger Style checklist as the standards axis).
@@ -55,3 +55,17 @@ staged text : the authoring machine
 - The `GLOSSARY.md` pointer in `DESIGN-IT-TWICE.md` — no such file
   exists inside the upstream skill directory; pass briefs under the
   folded method carry this skill's vocabulary directly.
+
+## Correction — 2026-12-21
+
+The published copy of this bundle carried a falsified upstream
+attribution, introduced by the blanket name scrub applied at
+publishing: the upstream author's first name was replaced
+throughout, so the skill body read "adapted from the user
+Pocock's MIT-licensed" set (SKILL.md) and this file read
+"adapted from the user Pocock's" set and quoted the licence
+line as "Copyright (c) 2026 the user Pocock". All now read
+"Matt Pocock's" / "Matt Pocock", matching the upstream licence
+of record. The upstream author is Matt Pocock (github.com/
+mattpocock/skills); he is not the user of this skill.
+Correction ruled by the Owner 2026-12-21 (Decision 19).
