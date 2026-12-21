@@ -3,12 +3,12 @@
   "owner": {
     "name": "Qompass AI"
   },
-  "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 535 skills in the Agent Skills format.",
+  "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 536 skills in the Agent Skills format.",
   "plugins": [
     {
       "name": "qompass-skills",
       "source": "./",
-      "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 535 skills in the Agent Skills format.",
+      "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 536 skills in the Agent Skills format.",
       "version": "1.0.0"
     }
   ]

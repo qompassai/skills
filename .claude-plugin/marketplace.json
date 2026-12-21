@@ -4,14 +4,14 @@
     "name": "Qompass AI"
   },
   "metadata": {
-    "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 535 skills in the Agent Skills format.",
+    "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 536 skills in the Agent Skills format.",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "qompass-skills",
       "source": "./",
-      "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 535 skills in the Agent Skills format.",
+      "description": "Agent skills from Qompass AI: MCP engineering, language and framework standards, game development, media and document production, security and research workflows. 536 skills in the Agent Skills format.",
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": [
@@ -144,6 +144,7 @@
         "./skills/compliance-calendar-run",
         "./skills/compliance-entra-build-baseline",
         "./skills/compliance-hipaa-run-risk-assessment",
+        "./skills/compliance-overlays-apply",
         "./skills/compliance-pentest-run-programme",
         "./skills/compliance-scoping-determine",
         "./skills/connector-leads-query",
