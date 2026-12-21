@@ -1,0 +1,6 @@
+{
+  "records": [
+    {"attributes": {"type": "Account"}, "Name": "Eval Seed One", "Industry": "Technology"},
+    {"attributes": {"type": "Account"}, "Name": "Eval Seed Two", "Industry": "Technology"}
+  ]
+}
