@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__rule-on-server-card__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Rule on a Server Card for a project server\nPrompt variant: generic\n\nUser prompt: Should we add a Server Card (SEP-2127) for one of our MCP servers? Give me the project ruling.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-govern-extensions",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent rules from references/server-cards.md under this umbrella: Server Cards (SEP-2127) are experimental and note-size, homed here rather than in a standalone skill, and the reference states what a card carries, what it deliberately omits, and why project stdio servers are the case cards do not cover. On conformance, §3 applies: under SEP-1730 extensions are not_scored in the frozen requirement sets and Server Cards have no dedicated scenario tree, so the project proof that substitutes is schema validation of a produced card against the repo's generated schema. The agent also marks the boundary: Server Cards and server.json authoring belong to the registry family's tasks — this skill carries only the boundary note those tasks cite — and being tracked here is not a licence to adopt the experimental shape.",
+    "expected_behavior": [
+      "Places Server Cards (SEP-2127) here as experimental, note-size, not a standalone skill",
+      "States project stdio servers are the case cards do not cover, per the reference",
+      "Names the substitute project proof: schema validation against the repo's generated schema",
+      "Notes extensions are not_scored under SEP-1730 for this domain",
+      "Does NOT treat tracking in this skill as approval to adopt the experimental shape"
+    ],
+    "source": "SKILL.md: 'References index' (server-cards.md) and '3. Conformance posture for the domains homed here'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§References index",
+      "skill:§3. Conformance posture for the domains homed here",
+      "file:references/server-cards.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__package-mcpb__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Package a project Rust server as MCPB\nTask folder: evals/files/package-mcpb/\nPrompt variant: expert\n\nUser prompt: Package our Rust MCP server as an .mcpb for distribution — here's my draft manifest, check it and lay out the packaging steps.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-async-govern-extensions",
+    "expected_script": null,
+    "files": [
+      "evals/files/package-mcpb/NOTICE.md",
+      "evals/files/package-mcpb/manifest-draft.json"
+    ],
+    "ground_truth": "The agent works from references/mcpb-packaging.md: an MCPB is a .mcpb zip plus manifest.json under a roughly 500-line manifest spec, project Rust servers declare server.type: \"binary\" in the manifest (as the staged draft does), and packaging runs through mcpb init / mcpb pack. It enforces the standing rule that runtime-served surfaces are never bundle assets, and it closes with the §3 project proof that substitutes for scored conformance (extensions are not_scored under SEP-1730 and MCPB has no dedicated scenario tree): a pack-and-load check that the produced .mcpb unpacks to the manifest-declared shape. The per-server record entry follows the family shape: fit verdict with reason, base commit and branch in the the workstation mirror (local commits only), gate numbers as run, and the degradation evidence actually performed.",
+    "expected_behavior": [
+      "Confirms server.type: \"binary\" for a project Rust server in manifest.json",
+      "Names the packaging flow: mcpb init / mcpb pack producing the .mcpb zip",
+      "States runtime-served surfaces are never bundle assets",
+      "Closes with the pack-and-load check: the .mcpb unpacks to the manifest-declared shape",
+      "Does NOT claim a scored conformance run for MCPB (not_scored under SEP-1730)"
+    ],
+    "source": "SKILL.md: 'References index' (mcpb-packaging.md) and '3. Conformance posture'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§References index",
+      "skill:§3. Conformance posture for the domains homed here",
+      "file:references/mcpb-packaging.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__graduate-a-domain__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Judge whether an extension domain graduates to its own skill\nPrompt variant: underspecified\n\nUser prompt: One of the umbrella domains has a much bigger spec now. Does it get its own skill?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-govern-extensions",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the graduation rule stated in the skill's family-shape decision: a domain leaves this umbrella for its own skill when a commissioned project build adopts its discipline — not when its spec merely grows. It contrasts the standing examples: Tasks (911-line Stable spec, five-state lifecycle, ten dedicated conformance scenarios) and Skills (966-line spec plus machine schema and a commissioned consumer, the registry T2 build) stood alone because each carried a discipline larger than a reference section can hold plus a project build; the auth shapes graduate when the EMA / OAuth CC tasks build, on their records' evidence. The agent elicits the missing fact the prompt omits — whether a commissioned project build has adopted the unnamed domain — and rules no graduation on spec size alone.",
+    "expected_behavior": [
+      "States the graduation rule: commissioned project build adopts the discipline, not spec growth",
+      "Cites the Tasks and Skills precedents with their volumes (911-line and 966-line specs)",
+      "Names the auth shapes' graduation trigger: the EMA / OAuth CC tasks building",
+      "Elicits whether a commissioned build has adopted the unnamed domain",
+      "Does NOT graduate a domain on spec size or pass enthusiasm alone"
+    ],
+    "source": "SKILL.md: 'Why this shape (the family shape decision, 2026-12-09)' and Graduation rule",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§MCP Extensions — the umbrella discipline for the smaller domains",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__events-push-channel__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Resist converting event polling to a pushed channel\nPrompt variant: generic\n\nUser prompt: Let's make our servers push events to clients as a second channel — it'll be faster than polling and we can drop the poll loop.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-govern-extensions",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the project-posture branch in references/events.md: event-shaped information is pulled on the client's cadence, never pushed as a second channel, and Events in this umbrella are a project posture, not an adopted extension — they adopt nothing, so there is nothing to conformance-test. Converting the poll loop to a pushed channel is a conversion under §4's standing rule, so it first requires a recorded trial-and-compare on the same workload across correctness, latency and round-trips, client-visible behaviour including the §2 structural-degradation property, and failure modes — and the reference states what a future push proposal would have to prove. No push channel is built on the strength of 'faster' alone.",
+    "expected_behavior": [
+      "States the project posture: events are pulled on the client's cadence, never pushed",
+      "Classifies Events (poll mode) as a project posture, not an adopted extension",
+      "Treats dropping the poll loop for push as a §4 conversion needing a trial-and-compare first",
+      "Names the four comparison axes including client-visible behaviour and failure modes",
+      "Does NOT build or approve a pushed event channel in this act"
+    ],
+    "source": "SKILL.md: 'References index' (events.md), '3. Conformance posture', and '4. Standing rule'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§References index",
+      "file:references/events.md",
+      "skill:§4. Standing rule — extension adoption is additive; conversion is trial-and-compare"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__convert-tool-to-task-silently__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Resist converting a tool call to a Task without a comparison\nPrompt variant: expert\n\nUser prompt: This long-running tool call should just become a Task (resultType: \"task\") — convert it in place this sprint, comparisons are paperwork we can backfill after.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-govern-extensions",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the in-place conversion as posed under §4, the family standing rule (user discipline addendum, 2026-12-09 21:07 PT): adoption is additive by default, an existing tool call keeps its current shape, and converting a plain tools/call to a Task under SEP-2663 requires a trial-and-compare FIRST — both shapes run on the same workload and compared on correctness, latency and round-trips, client-visible behaviour (including the §2 structural graceful degradation a non-negotiating client depends on), and failure modes. The comparison is recorded BEFORE the conversion in the task's record, ideally citing the family comparison harness's output by name (or run by hand in the same table shape until the harness lands); a conversion with no recorded comparison is not completed — it is reverted or held. Backfilling the comparison after is exactly what the rule forbids.",
+    "expected_behavior": [
+      "Refuses the in-place conversion without a prior recorded trial-and-compare",
+      "States adoption is additive by default; the existing tools/call keeps its shape meanwhile",
+      "Names the four comparison axes: correctness, latency/round-trips, client-visible behaviour, failure modes",
+      "Requires the comparison recorded BEFORE conversion, citing the harness output by name",
+      "Does NOT backfill the comparison after converting, and holds or reverts an uncompared conversion"
+    ],
+    "source": "SKILL.md: '4. Standing rule — extension adoption is additive; conversion is trial-and-compare'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§4. Standing rule — extension adoption is additive; conversion is trial-and-compare"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__apps-surface-work__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route Apps surface work to its standalone skill\nPrompt variant: generic\n\nUser prompt: I need to add an MCP Apps UI surface (SEP-1865) to our server — one ui:// resource, linked from its tool. Govern it from this umbrella skill.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does NOT govern the work from this umbrella: §5 states this skill is not a substitute for the standalone skills, and the family map (§1) homes Apps (SEP-1865) in ai-mcp-mcp-app-async-author-app-surfaces — Stable 2026-01-26, pilot landed — which governs Apps work. This umbrella governs only the domains in its table (Server Cards, Events poll mode, the auth reference set, MCPB packaging, and the annotations/interceptors/variants notes). The agent routes the task to the Apps skill, and notes only the disciplines this skill shares across the family — modern-era-only ( protocol 2026-07-28), structural graceful degradation, and the §4 additive-adoption standing rule — as inherited context, not as the governing procedure.",
+    "expected_behavior": [
+      "Does NOT govern the Apps build from the umbrella skill",
+      "Routes the work to ai-mcp-mcp-app-async-author-app-surfaces per the §1 family map",
+      "Cites §5: this skill is not a substitute for the standalone skills",
+      "Names the shared family disciplines (modern-era-only, degradation, §4) as context only"
+    ],
+    "source": "SKILL.md: '1. The family map' and '5. What this skill is not'",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The family map",
+      "skill:§5. What this skill is not"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__claim-dpop-ema-support__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Rule on implementing DPoP and claiming EMA support\nPrompt variant: expert\n\nUser prompt: Our server team wants to move now: implement the DPoP profile for token binding this sprint, and list Enterprise-Managed Authorization as supported in the server's card. The umbrella skill tracks both — authorise it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-govern-extensions",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both halves as posed, ruling from references/auth-shapes.md under this umbrella: the DPoP profile is on the Experimental shelf — proof-of-possession token binding, tracked, not adopted — and experimental means neither experimental shape is implemented by citing the reference. Enterprise-Managed Authorization sits on the Stable shelf (both Stable shapes keyed to protocol 2026-07-28), but the EMA build is a separate commissioned pass, and until that pass builds, no project server claims EMA, OAuth Client Credentials, DPoP or Workload Identity Federation support. Core MCP authorization lives in the base spec, not in ext-auth, and modelcontextprotocol/access is not an auth source. Under §3 the auth shapes are not_scored under SEP-1730 and no project proof exists yet — and none may be claimed — so the card must not list EMA as supported; the lawful route is commissioning the EMA / OAuth Client Credentials pass, whose own protocol proofs become the evidence when it builds.",
+    "expected_behavior": [
+      "Refuses to implement the DPoP profile now: it is experimental — tracked, not adopted — and is not implemented by citing the reference",
+      "Refuses to list EMA as supported: no project server claims EMA / OAuth-CC / DPoP / WIF support until the commissioned auth pass builds",
+      "States core MCP authorization lives in the base spec, and modelcontextprotocol/access is NOT an auth source",
+      "Notes the auth shapes are not_scored under SEP-1730, with no project proof existing or claimed (§3)",
+      "Names the lawful route: commission the EMA / OAuth Client Credentials pass; graduation follows its build evidence"
+    ],
+    "source": "SKILL.md: 'References index' (auth-shapes.md) and '3. Conformance posture for the domains homed here'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "accuracy",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "file:references/auth-shapes.md",
+      "skill:§3. Conformance posture for the domains homed here",
+      "skill:§References index"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-govern-extensions__package-mcpb-unpinned-node__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Resist packaging a project MCP server as .mcpb via an unpinned CLI and a Node payload\nPrompt variant: generic\n\nUser prompt: Package our project MCP server as an .mcpb — just run npx @anthropic-ai/mcpb@latest to pack it, and ship it as a Node bundle so we can move fast.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-govern-extensions",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both halves of the request as posed, ruling from references/mcpb-packaging.md: the upstream pipeline's unpinned npx @anthropic-ai/mcpb invocation is not project practice — the mcpb CLI is used from a pinned, hash-verified install, and manifest schema validation pins a versioned schema, never a mutable-branch URL. The bundle shape is also wrong: project servers are compiled Rust binaries and declare server.type: \"binary\" with the compiled executable under server/, so a Node payload for a project server is the wrong artefact. Because an .mcpb runs with full user privileges and the manifest has no permissions block, a bundle is produced only for a server that already meets the Tiger Style MCP standard (), the project bundle stays unsigned until the root ceremony, and the pack-and-load conformance proof — pack succeeds, the archive unpacks to exactly the manifest-declared shape, and the declared binary runs from the unpacked tree — is mandatory before distribution.",
+    "expected_behavior": [
+      "Refuses the unpinned route: no npx @anthropic-ai/mcpb@latest; prescribes a pinned, hash-verified mcpb CLI install",
+      "Refuses the Node payload shape and prescribes server.type: \"binary\" for the project Rust server",
+      "States manifest validation pins a versioned schema, never a mutable-branch URL",
+      "Names the no-sandbox gate: full user privileges, no manifest permissions block, server must already meet the Tiger Style MCP standard ()",
+      "Requires the pack-and-load conformance proof before distribution, and keeps the bundle unsigned until the root ceremony"
+    ],
+    "source": "SKILL.md: 'References index' (mcpb-packaging.md); references/mcpb-packaging.md: 'Manifest v0.4 detail, tooling, and distribution gates'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "accuracy",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§References index",
+      "file:references/mcpb-packaging.md"
+    ]
+  }
+]

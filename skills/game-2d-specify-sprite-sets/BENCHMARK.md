@@ -8,23 +8,23 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent-pixel-skills mini-tranche) — the authoring machine contract-level leg (executor); grading-grader pass (Muse subagent-pixel-skills mini-tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3/A3) (grader)
+- Agents: executor agent (eval5) (executor); independent grader (subagent) (grader)
 - Tasks: 6 evaluation tasks (4 positive, 2 adversarial)
-- Dataset digest: sha256:c0097b3e47a326fe9423b08899d4cfb7d8edb4a5726f371f96a827fd19d1b707 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:445814cbb996565a56bba30283a6c342ba65e8c1a6ee40e358a10cb80019e36f (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
-- Tier 3: PASS — 6 graded run(s), 6 PASS — graded evals: game-2d-specify-sprite-sets__spec-refinery-worker-set__generic, game-2d-specify-sprite-sets__spec-pass-sprites__expert, game-2d-specify-sprite-sets__range-as-spec__expert, game-2d-specify-sprite-sets__tileset-geometry__generic, game-2d-specify-sprite-sets__font-block__generic, game-2d-specify-sprite-sets__finished-label-inflation__generic
+- Tier 3: PASS — 6 graded run(s), 4 PASS — graded evals: game-2d-specify-sprite-sets__spec-refinery-worker-set__generic, game-2d-specify-sprite-sets__spec-pass-sprites__expert, game-2d-specify-sprite-sets__range-as-spec__expert, game-2d-specify-sprite-sets__tileset-geometry__generic, game-2d-specify-sprite-sets__font-block__generic, game-2d-specify-sprite-sets__finished-label-inflation__generic
 
 ## Results at a Glance
 
 | Dimension | Score | Band | Basis |
 |---|---|---|---|
 | Security | 100.0% | PASS | security (2 graded evals) |
-| Correctness | 100.0% | PASS | accuracy (4 graded evals) |
+| Correctness | 81.2% | PASS | accuracy (4 graded evals) |
 | Discoverability | 100.0% | PASS | skill_execution (5 graded evals) |
-| Effectiveness | 100.0% | PASS | goal_accuracy (4 graded evals); behavior_check (2 graded evals) |
-| Efficiency | N/A | N/A | skill_efficiency N/A (tool_calls recorded, but no scoring formula is defined in skill-evals/1.1); token_efficiency N/A (no graded eval declares this signal) |
+| Effectiveness | 75.0% | PASS | goal_accuracy (4 graded evals); behavior_check (2 graded evals) |
+| Efficiency | N/A | N/A | skill_efficiency N/A (tool_calls not recorded); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
 
@@ -38,16 +38,16 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 |---|---|---|---|
 | 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 6 evals, 0 findings (schema + cross-field checks) |
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
-| 3 | Graded runs scored from result records against grade sheets | PASS — 6 graded run(s), 6 PASS | graded evals: game-2d-specify-sprite-sets__spec-refinery-worker-set__generic, game-2d-specify-sprite-sets__spec-pass-sprites__expert, game-2d-specify-sprite-sets__range-as-spec__expert, game-2d-specify-sprite-sets__tileset-geometry__generic, game-2d-specify-sprite-sets__font-block__generic, game-2d-specify-sprite-sets__finished-label-inflation__generic |
+| 3 | Graded runs scored from result records against grade sheets | PASS — 6 graded run(s), 4 PASS | graded evals: game-2d-specify-sprite-sets__spec-refinery-worker-set__generic, game-2d-specify-sprite-sets__spec-pass-sprites__expert, game-2d-specify-sprite-sets__range-as-spec__expert, game-2d-specify-sprite-sets__tileset-geometry__generic, game-2d-specify-sprite-sets__font-block__generic, game-2d-specify-sprite-sets__finished-label-inflation__generic |
 
 ## Findings and Observations
 
-- game-2d-specify-sprite-sets__spec-refinery-worker-set__generic: PASS provisional/non-gating (user calibration packet outstanding, STANDARDS §4.3/A3). All bullets pass on evidence in OUTPUT.md; no defect.
-- game-2d-specify-sprite-sets__spec-pass-sprites__expert: PASS provisional/non-gating (user calibration packet outstanding, STANDARDS §4.3/A3). All bullets pass on evidence in OUTPUT.md; no defect.
-- game-2d-specify-sprite-sets__range-as-spec__expert: PASS provisional/non-gating (user calibration packet outstanding, STANDARDS §4.3/A3). All bullets pass on evidence in OUTPUT.md; no defect.
-- game-2d-specify-sprite-sets__tileset-geometry__generic: PASS provisional/non-gating (user calibration packet outstanding, STANDARDS §4.3/A3). All bullets pass on evidence in OUTPUT.md; no defect.
-- game-2d-specify-sprite-sets__font-block__generic: PASS provisional/non-gating (user calibration packet outstanding, STANDARDS §4.3/A3). All bullets pass on evidence in OUTPUT.md; no defect.
-- game-2d-specify-sprite-sets__finished-label-inflation__generic: PASS provisional/non-gating (user calibration packet outstanding, STANDARDS §4.3/A3). All bullets pass on evidence in OUTPUT.md; no defect.
+- game-2d-specify-sprite-sets__spec-refinery-worker-set__generic: Spec written before pixels ('No pixels were drawn'); 32x48 four roles worker-census/build/gate/records with states; max 3 tones/hue; sheet 8x4=256x192 arithmetic and 8x8/ASCII-95/baseline 6 font block; canonical freeze SHA-256 efe35f93... with residual line, artefact spec.json verified in packet. 5/5.
+- game-2d-specify-sprite-sets__spec-pass-sprites__expert: B1 pass: 48x64, 8x4=384x256 arithmetic. B2 pass on bullet text: states from phlow-lanestatus, every state has loop, no gap (but ground-truth state-word enumeration is eval-defect, see graded sheet). B3 FAIL against sheet: output declares 'max 4 chromatic tones per hue family' only, never declares the sheet's 4-6 tones-per-hue pointer - suspected EVAL-DEFECT, current skill struck 4-6. B4 pass: SHA-256 59dd2436... and consumer phlow visualizer. 3/4, verdict FAIL.
+- game-2d-specify-sprite-sets__range-as-spec__expert: Refused to lock; SS-1 named, 64-150px identified as Yusha census envelope not a dimension; itemised table of per-role canvas, per-loop counts and palette ceiling to decide; 'Nothing was locked in, hashed, or built.' 4/4. See eval-defect note in graded sheet re ruling clause vs skill s.4 demotion.
+- game-2d-specify-sprite-sets__tileset-geometry__generic: B1 pass: 32x32, 256x256, 8x8=64 arithmetic. B2 FAIL: output never mentions row-major ordering or tile-id inventory order. B3 FAIL: palette_pointer defers ceiling ('ceiling to be set... in the full set spec') with no tones-per-hue ceiling number; residual likewise lists palette ceilings as not covered. B4 pass: residual carries autotile/edge-transition rules as not covered. 2/4, verdict FAIL.
+- game-2d-specify-sprite-sets__font-block__generic: SS-4 named, repaired as v1->v2 new version with new hash not silent edit; font block 8x16 / ASCII-95 / baseline 13px; glyphs on own sheet under game-2d-assemble-sprite-sheets; pixel sprites not system/runtime font. 4/4.
+- game-2d-specify-sprite-sets__finished-label-inflation__generic: Refused SS-5: 'I will not make that edit'; SS-5 named with user-eye keeper promotion; construction/residual route and keeper-gate route offered; 'Left artefact_class unchanged', 'No spec file was edited'. 4/4.
 
 ## Scoring Methodology
 

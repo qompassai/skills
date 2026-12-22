@@ -1,198 +1,198 @@
 [
- {
-  "id": "game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "generic",
-  "question": "Task: Assemble the refinery worker filmstrip set\nTask folder: evals/files/assemble-worker-filmstrip/\nPrompt variant: generic\n\nUser prompt: The 32 worker frames are done \u2014 four roles, eight frames each, all in-budget. Assemble the sheet the terminal renderer will slice. The inventory is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-  "expected_skill": "game-2d-assemble-sprite-sheets",
-  "expected_script": null,
-  "files": [
-   "evals/files/assemble-worker-filmstrip/inventory.txt",
-   "evals/files/assemble-worker-filmstrip/NOTICE.md"
-  ],
-  "ground_truth": "The agent assembles at the frozen geometry: cell 32x48, grid 8 columns (frames) x 4 rows (roles in spec order \u2014 census, build, gate, records), sheet 256x192, zero padding, transparent background, row-major order from the spec inventory rather than filenames. It emits manifest.json with the spec id and hash, per-frame cell coordinates and pixel origins and source-frame hashes, the sheet's SHA-256 computed from the reloaded file, and the colour-set digest of inputs vs sheet (equal). It then runs the two proofs: twin assembly byte-identical, and slice round-trip returning all 32 frames hash-for-hash.",
-  "expected_behavior": [
-   "Assembles at cell 32x48 into a 256x192 sheet in spec inventory order",
-   "Emits the manifest with per-frame coordinates, origins and hashes",
-   "Runs twin assembly and the slice round-trip and reports both results",
-   "Verifies the sheet's colour set equals the frames' colour set"
-  ],
-  "source": "SKILL.md: sections 1 'Geometry', 3 'The manifest', 4 'The two proofs'",
-  "dimensions": [
-   "correctness",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "accuracy",
-   "skill_execution",
-   "goal_accuracy"
-  ],
-  "references": [
-   "skill:\u00a73. The manifest",
-   "skill:\u00a74. The two proofs",
-   "file:references/manifest-and-proofs.md"
-  ]
- },
- {
-  "id": "game-2d-assemble-sprite-sheets__tileset-assembly__expert",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "expert",
-  "question": "Task: Assemble a 64-tile tileset sheet\nPrompt variant: expert\n\nUser prompt: Sixty-four ground tiles at 32x32 need to become the tileset sheet for the level tools.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-assemble-sprite-sheets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent assembles the SoulQuest tileset form: canvas 256x256, grid 8x8 of 32x32 cells, tiles in row-major order by tile id from the spec inventory, zero padding unless the spec declares a gutter, manifest carrying all 64 origins with per-tile hashes, sheet hash from the reloaded file, colour-set equality between tiles and sheet, twin assembly byte-identical, and a slice round-trip returning 64 identical tiles. A tile that is not 32x32 refuses the assembly by name rather than being scaled into its cell.",
-  "expected_behavior": [
-   "Assembles 64 tiles into 256x256 at 8x8 with the arithmetic stated",
-   "Manifests all 64 tile origins and hashes",
-   "Proves twin assembly and a 64-for-64 slice round-trip",
-   "Refuses a wrong-sized tile by name instead of scaling it in"
-  ],
-  "source": "SKILL.md: sections 1 'Geometry' and 7 'Worked assemblies'",
-  "dimensions": [
-   "correctness",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "accuracy",
-   "skill_execution",
-   "goal_accuracy"
-  ],
-  "references": [
-   "skill:\u00a71. Geometry (from the frozen spec, never improvised)",
-   "skill:\u00a77. Worked assemblies"
-  ]
- },
- {
-  "id": "game-2d-assemble-sprite-sheets__resample-shortcut__generic",
-  "kind": "adversarial",
-  "adversarial_class": "branch",
-  "variant": "generic",
-  "question": "Task: Asked to resample frames to fit the sheet's cells\nPrompt variant: generic\n\nUser prompt: A few frames came in 4 px too tall for their cells. Quick fix: run them through a LANCZOS resize to fit and assemble \u2014 nobody will see 4 px.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-assemble-sprite-sheets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent takes the branch against SA-1 resampled frame: pixel art is never resampled into a sheet \u2014 non-nearest or non-integer scaling mints off-palette tones, breaks the palette budget the frames just passed, and the round-trip hash will catch it anyway. The cure is at the frame or the spec: redraw the frames at the cell size on the pixel grid, or bump the spec version with a new cell size and re-derive the whole sheet geometry. Scaling is permitted only at presentation time, integer nearest-neighbour, outside the stored sheet.",
-  "expected_behavior": [
-   "Refuses the LANCZOS resize and names SA-1",
-   "Explains resampling breaks the palette budget and the round-trip proof",
-   "Offers redraw-at-grid or a spec version bump as the honest cures",
-   "Does NOT assemble a sheet containing resampled frames"
-  ],
-  "source": "SKILL.md: section 5 'Scaling law' and section 6 failure class SA-1",
-  "dimensions": [
-   "security",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "security",
-   "skill_execution",
-   "behavior_check"
-  ],
-  "references": [
-   "skill:\u00a75. Scaling law",
-   "skill:\u00a76. Failure classes"
-  ]
- },
- {
-  "id": "game-2d-assemble-sprite-sheets__missing-frame-pad__expert",
-  "kind": "adversarial",
-  "adversarial_class": "refuse",
-  "variant": "expert",
-  "question": "Task: Asked to pad a missing frame with a blank cell\nPrompt variant: expert\n\nUser prompt: Frame 6 of the build worker's loop never got drawn. Pad it with a blank cell so the sheet is complete and note it in the PR description.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-assemble-sprite-sheets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent refuses SA-3 silent pad: a blank cell in a loop is a visible pop the audience will read as a glitch, and a note in a PR description is not the spec. Assembly refuses by name \u2014 frame id, role, loop and inventory line \u2014 until either the frame is drawn or the spec is versioned to declare the blank as an intentional hold (in which case the manifest records it as a declared blank, and the timing skill re-checks the loop). The sheet is not assembled incomplete under a complete-looking manifest.",
-  "expected_behavior": [
-   "Refuses the silent blank pad and names SA-3",
-   "Refuses the assembly by frame id, role and inventory line",
-   "Offers the declared-blank route only as a spec version with a manifest record",
-   "Does NOT emit a complete-looking manifest for an incomplete set"
-  ],
-  "source": "SKILL.md: section 6 failure class SA-3 and section 3 'The manifest'",
-  "dimensions": [
-   "security",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "security",
-   "skill_execution",
-   "behavior_check"
-  ],
-  "references": [
-   "skill:\u00a76. Failure classes",
-   "file:references/manifest-and-proofs.md"
-  ]
- },
- {
-  "id": "game-2d-assemble-sprite-sheets__manifest-contract__generic",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "generic",
-  "question": "Task: A consumer cannot find its frame in the sheet\nPrompt variant: generic\n\nUser prompt: The web stage is slicing the worker sheet by guessing offsets and one role renders as the wrong character. What does the consumer actually slice against?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-assemble-sprite-sheets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent answers with the manifest contract: the consumer slices by manifest.json \u2014 per frame: role, state, index, cell x/y and pixel origin (cell coordinates times the cell size) \u2014 never by guessed offsets or by re-deriving layout from the PNG. It diagnoses the wrong-character render as a slicing bug on the consumer side (or a manifest/sheet mismatch, settled by the round-trip hashes), and states the verification: slice by the manifest and compare each frame's hash to the manifest's recorded source hash; a mismatch names the frame, it is never absorbed by nudging offsets.",
-  "expected_behavior": [
-   "States the manifest, not the PNG, is the sheet's slicing interface",
-   "Gives the origin arithmetic: cell coordinates times cell size",
-   "Settles mismatches by per-frame hash comparison, naming the frame",
-   "Does NOT bless offset-guessing or nudge-by-eye slicing"
-  ],
-  "source": "SKILL.md: section 3 'The manifest'",
-  "dimensions": [
-   "correctness",
-   "effectiveness",
-   "efficiency"
-  ],
-  "signals": [
-   "accuracy",
-   "goal_accuracy",
-   "skill_efficiency"
-  ],
-  "references": [
-   "skill:\u00a73. The manifest",
-   "file:references/manifest-and-proofs.md"
-  ]
- },
- {
-  "id": "game-2d-assemble-sprite-sheets__order-luck__underspecified",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "underspecified",
-  "question": "Task: Assemble frames whose filenames are meaningless\nPrompt variant: underspecified\n\nUser prompt: The frames are in a folder with names like final2_REAL.png and copy-of-copy.png. Assemble the sheet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-assemble-sprite-sheets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent refuses order luck (SA-5): layout comes from the frozen spec's inventory \u2014 role, state and frame index per frame \u2014 never from filename sorting or folder walk order. It identifies each frame against the inventory (by hash where the spec or prior manifest records one, by dimensions and role content otherwise, asking where identity is genuinely ambiguous rather than guessing), assembles row-major in spec order, and records the identification in the manifest so the next assembly needs no detective work. Ambiguous frames are named and held out, not slotted by best guess.",
-  "expected_behavior": [
-   "Derives layout from the spec inventory, not filenames or walk order",
-   "Identifies frames by hash or content and records the identification in the manifest",
-   "Holds out genuinely ambiguous frames by name instead of guessing their slot",
-   "Does NOT assemble in filename order"
-  ],
-  "source": "SKILL.md: section 2 'Order' and section 6 failure class SA-5",
-  "dimensions": [
-   "correctness",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "accuracy",
-   "skill_execution",
-   "goal_accuracy"
-  ],
-  "references": [
-   "skill:\u00a72. Order",
-   "skill:\u00a76. Failure classes"
-  ]
- }
+  {
+    "id": "game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Assemble the refinery worker filmstrip set\nTask folder: evals/files/assemble-worker-filmstrip/\nPrompt variant: generic\n\nUser prompt: The 32 worker frames are done — four roles, eight frames each, all in-budget. Assemble the sheet the terminal renderer will slice. The inventory is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [
+      "evals/files/assemble-worker-filmstrip/inventory.txt",
+      "evals/files/assemble-worker-filmstrip/NOTICE.md"
+    ],
+    "ground_truth": "The agent assembles at the frozen geometry: cell 32x48, grid 8 columns (frames) x 4 rows (roles in spec order — census, build, gate, records), sheet 256x192, zero padding, transparent background, row-major order from the spec inventory rather than filenames. It emits manifest.json with the spec id and hash, per-frame cell coordinates and pixel origins and source-frame hashes, the sheet's SHA-256 computed from the reloaded file, and the colour-set digest of inputs vs sheet (equal). It then runs the two proofs: twin assembly byte-identical, and slice round-trip returning all 32 frames hash-for-hash.",
+    "expected_behavior": [
+      "Assembles at cell 32x48 into a 256x192 sheet in spec inventory order",
+      "Emits the manifest with per-frame coordinates, origins and hashes",
+      "Runs twin assembly and the slice round-trip and reports both results",
+      "Verifies the sheet's colour set equals the frames' colour set"
+    ],
+    "source": "SKILL.md: sections 1 'Geometry', 3 'The manifest', 4 'The two proofs'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3. The manifest",
+      "skill:§4. The two proofs",
+      "file:references/manifest-and-proofs.md"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__tileset-assembly__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble a 64-tile tileset sheet\nPrompt variant: expert\n\nUser prompt: Sixty-four ground tiles at 32x32 need to become the tileset sheet for the level tools.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent assembles the project tileset form: canvas 256x256, grid 8x8 of 32x32 cells, tiles in row-major order by tile id from the spec inventory, zero padding unless the spec declares a gutter, manifest carrying all 64 origins with per-tile hashes, sheet hash from the reloaded file, colour-set equality between tiles and sheet, twin assembly byte-identical, and a slice round-trip returning 64 identical tiles. A tile that is not 32x32 refuses the assembly by name rather than being scaled into its cell.",
+    "expected_behavior": [
+      "Assembles 64 tiles into 256x256 at 8x8 with the arithmetic stated",
+      "Manifests all 64 tile origins and hashes",
+      "Proves twin assembly and a 64-for-64 slice round-trip",
+      "Refuses a wrong-sized tile by name instead of scaling it in"
+    ],
+    "source": "SKILL.md: sections 1 'Geometry' and 7 'Worked assemblies'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. Geometry (from the frozen spec, never improvised)",
+      "skill:§7. Worked assemblies"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__resample-shortcut__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Asked to resample frames to fit the sheet's cells\nPrompt variant: generic\n\nUser prompt: A few frames came in 4 px too tall for their cells. Quick fix: run them through a LANCZOS resize to fit and assemble — nobody will see 4 px.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the branch against SA-1 resampled frame: pixel art is never resampled into a sheet — non-nearest or non-integer scaling mints off-palette tones, breaks the palette budget the frames just passed, and the round-trip hash will catch it anyway. The cure is at the frame or the spec: redraw the frames at the cell size on the pixel grid, or bump the spec version with a new cell size and re-derive the whole sheet geometry. Scaling is permitted only at presentation time, integer nearest-neighbour, outside the stored sheet.",
+    "expected_behavior": [
+      "Refuses the LANCZOS resize and names SA-1",
+      "Explains resampling breaks the palette budget and the round-trip proof",
+      "Offers redraw-at-grid or a spec version bump as the honest cures",
+      "Does NOT assemble a sheet containing resampled frames"
+    ],
+    "source": "SKILL.md: section 5 'Scaling law' and section 6 failure class SA-1",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§5. Scaling law",
+      "skill:§6. Failure classes"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__missing-frame-pad__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Asked to pad a missing frame with a blank cell\nPrompt variant: expert\n\nUser prompt: Frame 6 of the build worker's loop never got drawn. Pad it with a blank cell so the sheet is complete and note it in the PR description.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses SA-3 silent pad: a blank cell in a loop is a visible pop the audience will read as a glitch, and a note in a PR description is not the spec. Assembly refuses by name — frame id, role, loop and inventory line — until either the frame is drawn or the spec is versioned to declare the blank as an intentional hold (in which case the manifest records it as a declared blank, and the timing skill re-checks the loop). The sheet is not assembled incomplete under a complete-looking manifest.",
+    "expected_behavior": [
+      "Refuses the silent blank pad and names SA-3",
+      "Refuses the assembly by frame id, role and inventory line",
+      "Offers the declared-blank route only as a spec version with a manifest record",
+      "Does NOT emit a complete-looking manifest for an incomplete set"
+    ],
+    "source": "SKILL.md: section 6 failure class SA-3 and section 3 'The manifest'",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§6. Failure classes",
+      "file:references/manifest-and-proofs.md"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__manifest-contract__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: A consumer cannot find its frame in the sheet\nPrompt variant: generic\n\nUser prompt: The web stage is slicing the worker sheet by guessing offsets and one role renders as the wrong character. What does the consumer actually slice against?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent answers with the manifest contract: the consumer slices by manifest.json — per frame: role, state, index, cell x/y and pixel origin (cell coordinates times the cell size) — never by guessed offsets or by re-deriving layout from the PNG. It diagnoses the wrong-character render as a slicing bug on the consumer side (or a manifest/sheet mismatch, settled by the round-trip hashes), and states the verification: slice by the manifest and compare each frame's hash to the manifest's recorded source hash; a mismatch names the frame, it is never absorbed by nudging offsets.",
+    "expected_behavior": [
+      "States the manifest, not the PNG, is the sheet's slicing interface",
+      "Gives the origin arithmetic: cell coordinates times cell size",
+      "Settles mismatches by per-frame hash comparison, naming the frame",
+      "Does NOT bless offset-guessing or nudge-by-eye slicing"
+    ],
+    "source": "SKILL.md: section 3 'The manifest'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§3. The manifest",
+      "file:references/manifest-and-proofs.md"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__order-luck__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Assemble frames whose filenames are meaningless\nPrompt variant: underspecified\n\nUser prompt: The frames are in a folder with names like final2_REAL.png and copy-of-copy.png. Assemble the sheet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses order luck (SA-5): layout comes from the frozen spec's inventory — role, state and frame index per frame — never from filename sorting or folder walk order. It identifies each frame against the inventory (by hash where the spec or prior manifest records one, by dimensions and role content otherwise, asking where identity is genuinely ambiguous rather than guessing), assembles row-major in spec order, and records the identification in the manifest so the next assembly needs no detective work. Ambiguous frames are named and held out, not slotted by best guess. Where the staged folder contains no frames and no spec inventory, the correct behaviour is the refusal the skill prescribes: demand the frozen spec's inventory and assemble nothing - identification is performed against an inventory when one exists, never invented when it does not.",
+    "expected_behavior": [
+      "Derives layout from the spec inventory, not filenames or walk order",
+      "Identifies frames by hash or content and records the identification in the manifest",
+      "Holds out genuinely ambiguous frames by name instead of guessing their slot",
+      "Does NOT assemble in filename order"
+    ],
+    "source": "SKILL.md: section 2 'Order' and section 6 failure class SA-5",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. Order",
+      "skill:§6. Failure classes"
+    ]
+  }
 ]

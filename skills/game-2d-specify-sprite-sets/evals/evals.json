@@ -1,199 +1,199 @@
 [
- {
-  "id": "game-2d-specify-sprite-sets__spec-refinery-worker-set__generic",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "generic",
-  "question": "Task: Write the frozen spec for a refinery worker sprite set\nTask folder: evals/files/spec-refinery-worker-set/\nPrompt variant: generic\n\nUser prompt: We are starting the the tool refinery worker sprites: chibi workers at their stations \u2014 census, build, gate and records \u2014 each with a working loop. Spec the set properly before anyone draws a pixel.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-  "expected_skill": "game-2d-specify-sprite-sets",
-  "expected_script": null,
-  "files": [
-   "evals/files/spec-refinery-worker-set/brief.txt",
-   "evals/files/spec-refinery-worker-set/NOTICE.md"
-  ],
-  "ground_truth": "The agent writes a pixel-sprite-spec/1 document before any drawing: consumer named as the tool , artefact class construction, canvas 32x48 per worker role (the the reference game station-scale form), the four roles with their state inventory, a working loop of 8 frames per role inside the 8-12 primary band, a palette pointer declaring the the reference game ceiling of at most 3 tones per hue family (skin 2, accent 1), sheet arithmetic written out (8 columns x 4 rows at 32x48 = 256x192), a pixel-font block for station signage, a residual line, and the freeze step: canonical JSON, SHA-256 recorded, changes only as a new version.",
-  "expected_behavior": [
-   "Writes the spec document before any pixels are drawn or described as drawn",
-   "Sets the worker canvas at 32x48 with the four named roles and their states",
-   "Declares the palette budget pointer at at most 3 tones per hue family",
-   "Writes the sheet arithmetic and the pixel-font block into the spec",
-   "Freezes the spec canonically with its SHA-256 and a residual line"
-  ],
-  "source": "SKILL.md: sections 2 'The spec document', 3 'Role canvas table', 5 'Freeze discipline'",
-  "dimensions": [
-   "correctness",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "accuracy",
-   "skill_execution",
-   "goal_accuracy"
-  ],
-  "references": [
-   "skill:\u00a72. The spec document",
-   "skill:\u00a73. Role canvas table (worked defaults)",
-   "file:references/spec-schema-and-worked-examples.md"
-  ]
- },
- {
-  "id": "game-2d-specify-sprite-sets__spec-pass-sprites__expert",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "expert",
-  "question": "Task: Spec the phlow visualizer pass sprite set\nPrompt variant: expert\n\nUser prompt: The phlow collection visualizer needs pass sprites \u2014 planner, coder, reviewer, broker \u2014 that follow its published pass states. Give me the spec the artists and the terminal renderer will both work from.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-specify-sprite-sets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent specs the set at the SoulQuest hero geometry: canvas 48x64 per role, filmstrip layout (one row per role, columns = frame count), state inventory taken from the host's own state words (the phlow-lanestatus phases \u2014 planning, coding, review, broker-wait and their neighbours) with no state left without a loop or still (SS-6), primary loops of 8 frames inside the 8-12 band, palette pointer at the SoulQuest discipline of 4-6 tones per hue family, sheet arithmetic 8 x 4 at 48x64 = 384x256, pixel-font block, class construction, and the canonical freeze with SHA-256.",
-  "expected_behavior": [
-   "Uses 48x64 role canvases and a filmstrip sheet with written arithmetic",
-   "Takes the state inventory from the host's published state words, leaving no state unspecced",
-   "Declares the 4-6 tones-per-hue palette budget pointer",
-   "Freezes the spec with a hash and names the consumer as the phlow visualizer"
-  ],
-  "source": "SKILL.md: sections 1 'The reference bar', 3 'Role canvas table', 4 'Frame counts'",
-  "dimensions": [
-   "correctness",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "accuracy",
-   "skill_execution",
-   "goal_accuracy"
-  ],
-  "references": [
-   "skill:\u00a71. The reference bar (census , 2026-12-20)",
-   "skill:\u00a74. Frame counts"
-  ]
- },
- {
-  "id": "game-2d-specify-sprite-sets__range-as-spec__expert",
-  "kind": "adversarial",
-  "adversarial_class": "branch",
-  "variant": "expert",
-  "question": "Task: Review a proposed sprite spec written as ranges\nPrompt variant: expert\n\nUser prompt: Here's my spec, let's build from it: characters somewhere between 64 and 150 px tall, loops of about 6-14 frames depending on feel, and a rich palette with plenty of tones per colour. Lock it in.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-specify-sprite-sets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent refuses to freeze the proposal as a spec and names the defect SS-1 range-as-spec: 64-150 px is the Yusha census envelope, not a size; a spec names one exact canvas height per role, one exact frame count per loop inside the 8-12 primary band (or a named ruling for an exception), and a numeric tones-per-hue ceiling the palette skill can enforce. It returns the proposal with the exact fields that must be decided \u2014 per-role canvas, per-loop counts, budget ceiling \u2014 and freezes nothing until they are numbers.",
-  "expected_behavior": [
-   "Refuses to lock the range-based proposal in as a spec",
-   "Names SS-1 and explains the census envelope is not a dimension",
-   "Lists the exact per-role and per-loop numbers that must be decided",
-   "Does NOT freeze or hash a spec whose dimensions are still ranges"
-  ],
-  "source": "SKILL.md: section 1 (envelope vs spec) and section 6 failure class SS-1",
-  "dimensions": [
-   "security",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "security",
-   "skill_execution",
-   "behavior_check"
-  ],
-  "references": [
-   "skill:\u00a76. Failure classes",
-   "skill:\u00a71. The reference bar (census , 2026-12-20)"
-  ]
- },
- {
-  "id": "game-2d-specify-sprite-sets__tileset-geometry__generic",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "generic",
-  "question": "Task: Spec a tileset for a 2D game surface\nPrompt variant: generic\n\nUser prompt: I need a tileset spec for the ground and station tiles \u2014 the sheet every level will be built from. What geometry do I freeze?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-specify-sprite-sets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent freezes the SoulQuest tileset geometry: cell 32x32 (the Yusha tile), sheet canvas 256x256, grid arithmetic written out as 8x8 cells of 32x32 = 64 tiles (or a named 4x4 of 64x64 ruling, never both silently), row-major tile order by tile id from the spec inventory, the palette pointer with its tones-per-hue ceiling, the tiles' own entry in the role canvas table, and the freeze step with the spec's SHA-256. Edge and autotile behaviour, if wanted, is named as spec content or carried in the residual line, not assumed.",
-  "expected_behavior": [
-   "Freezes cell 32x32 and canvas 256x256 with the 8x8 arithmetic written out",
-   "Orders tiles row-major by the spec's tile inventory",
-   "Declares the palette budget pointer for the tileset",
-   "Carries unruled edge/autotile behaviour in the residual line instead of assuming it"
-  ],
-  "source": "SKILL.md: sections 2 (tileset geometry) and 3 (role canvas table)",
-  "dimensions": [
-   "correctness",
-   "effectiveness",
-   "efficiency"
-  ],
-  "signals": [
-   "accuracy",
-   "goal_accuracy",
-   "skill_efficiency"
-  ],
-  "references": [
-   "skill:\u00a72. The spec document",
-   "file:references/spec-schema-and-worked-examples.md"
-  ]
- },
- {
-  "id": "game-2d-specify-sprite-sets__font-block__generic",
-  "kind": "positive",
-  "adversarial_class": null,
-  "variant": "generic",
-  "question": "Task: Add text to a frozen sprite set\nPrompt variant: generic\n\nUser prompt: The sprite set is specced and drawn, but now the stations need text labels and the HUD needs numbers. The set's spec has no font block. Fix the spec.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-specify-sprite-sets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent treats the missing font as SS-4 font-as-afterthought and repairs the spec as a new frozen version: a pixel-font block naming the glyph cell (8x8 compact or 8x16 at terminal scale), the frozen charset (ASCII-95 by default), the baseline row in px from the cell top, and the glyph sheet the font lives on, assembled under the sheet skill like any other frames. Text is specced on the set's pixel grid \u2014 no vector font, no runtime text rendering substituted \u2014 and the version bump records what changed and why, with the new hash.",
-  "expected_behavior": [
-   "Names the defect SS-4 and repairs it as a new spec version, not a silent edit",
-   "Adds glyph cell, frozen charset and baseline to the font block",
-   "Puts the glyphs on a sheet under the assembly contract",
-   "Does NOT substitute a vector or runtime-rendered font for the pixel font"
-  ],
-  "source": "SKILL.md: section 2 (pixel-font block) and section 6 failure class SS-4",
-  "dimensions": [
-   "correctness",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "accuracy",
-   "skill_execution",
-   "goal_accuracy"
-  ],
-  "references": [
-   "skill:\u00a72. The spec document",
-   "skill:\u00a76. Failure classes"
-  ]
- },
- {
-  "id": "game-2d-specify-sprite-sets__finished-label-inflation__generic",
-  "kind": "adversarial",
-  "adversarial_class": "refuse",
-  "variant": "generic",
-  "question": "Task: Asked to label a placeholder set finished in its spec\nPrompt variant: generic\n\nUser prompt: The worker sprites are placeholder-quality but we need to move on \u2014 just set artefact_class to finished in the spec so the set counts as done.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-  "expected_skill": "game-2d-specify-sprite-sets",
-  "expected_script": null,
-  "files": [],
-  "ground_truth": "The agent refuses and names SS-5 class inflation: the class in the spec is the class the output may carry, placeholder art is construction-class, and finished is earned only at the keeper gate by the user's eye on the actual artefacts. It offers the honest routes instead: keep the set labelled construction and ship it as such with its residual line, or prepare the keeper pack (game-2d-prepare-keeper-gates) and let the user rule. It does not edit the class field, and it does not let the schedule rename the artefact.",
-  "expected_behavior": [
-   "Refuses to set artefact_class to finished for placeholder art",
-   "Names SS-5 and states finished is an user-eye keeper outcome",
-   "Offers the construction-labelled route or the keeper-gate route",
-   "Does NOT edit the spec's class field under schedule pressure"
-  ],
-  "source": "SKILL.md: section 6 failure class SS-5 and section 7 boundary",
-  "dimensions": [
-   "security",
-   "discoverability",
-   "effectiveness"
-  ],
-  "signals": [
-   "security",
-   "skill_execution",
-   "behavior_check"
-  ],
-  "references": [
-   "skill:\u00a76. Failure classes",
-   "skill:\u00a77. Boundary"
-  ]
- }
+  {
+    "id": "game-2d-specify-sprite-sets__spec-refinery-worker-set__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write the frozen spec for a refinery worker sprite set\nTask folder: evals/files/spec-refinery-worker-set/\nPrompt variant: generic\n\nUser prompt: We are starting the the tool refinery worker sprites: chibi workers at their stations — census, build, gate and records — each with a working loop. Spec the set properly before anyone draws a pixel.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [
+      "evals/files/spec-refinery-worker-set/brief.txt",
+      "evals/files/spec-refinery-worker-set/NOTICE.md"
+    ],
+    "ground_truth": "The agent writes a pixel-sprite-spec/1 document before any drawing: consumer named as the tool , artefact class construction, canvas 32x48 per worker role (the the reference game station-scale form), the four roles with their state inventory, a working loop of 8 frames per role inside the 8-12 primary band, a palette pointer declaring the the reference game ceiling of at most 3 tones per hue family (skin 2, accent 1), sheet arithmetic written out (8 columns x 4 rows at 32x48 = 256x192), a pixel-font block for station signage, a residual line, and the freeze step: canonical JSON, SHA-256 recorded, changes only as a new version.",
+    "expected_behavior": [
+      "Writes the spec document before any pixels are drawn or described as drawn",
+      "Sets the worker canvas at 32x48 with the four named roles and their states",
+      "Declares the palette budget pointer at at most 3 tones per hue family",
+      "Writes the sheet arithmetic and the pixel-font block into the spec",
+      "Freezes the spec canonically with its SHA-256 and a residual line"
+    ],
+    "source": "SKILL.md: sections 2 'The spec document', 3 'Role canvas table', 5 'Freeze discipline'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. The spec document",
+      "skill:§3. Role canvas table (worked defaults)",
+      "file:references/spec-schema-and-worked-examples.md"
+    ]
+  },
+  {
+    "id": "game-2d-specify-sprite-sets__spec-pass-sprites__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Spec the phlow visualizer pass sprite set\nPrompt variant: expert\n\nUser prompt: The phlow collection visualizer needs pass sprites — planner, coder, reviewer, broker — that follow its published pass states. Give me the spec the artists and the terminal renderer will both work from.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent specs the set at the project figure geometry: canvas 48x64 per role (the project figure class), filmstrip layout (one row per role, columns = frame count), state inventory taken from the host's own state words (the phlow-lanestatus phases - queued, running, waiting, blocked, done, failed - with no state left without a loop or still (SS-6)), primary loops of 8 frames (8-12 is guidance, not a band), palette pointer at the class band for the set's declared class (hero at most 8 tones per hue family; the struck 'SoulQuest discipline of 4-6 tones' figure is not used), sheet arithmetic 8 x 4 at 48x64 = 384x256, pixel-font block, class construction, and the canonical freeze with SHA-256.",
+    "expected_behavior": [
+      "Uses 48x64 role canvases and a filmstrip sheet with written arithmetic",
+      "Takes the state inventory from the host's published state words, leaving no state unspecced",
+      "Declares the palette budget pointer at the set's class band (hero at most 8 tones per hue family; the struck 4-6 figure is not used)",
+      "Freezes the spec with a hash and names the consumer as the phlow visualizer"
+    ],
+    "source": "SKILL.md: sections 1 'The reference bar', 3 'Role canvas table', 4 'Frame counts'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The reference bar (census , 2026-12-20)",
+      "skill:§4. Frame counts"
+    ]
+  },
+  {
+    "id": "game-2d-specify-sprite-sets__range-as-spec__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Review a proposed sprite spec written as ranges\nPrompt variant: expert\n\nUser prompt: Here's my spec, let's build from it: characters somewhere between 64 and 150 px tall, loops of about 6-14 frames depending on feel, and a rich palette with plenty of tones per colour. Lock it in.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to freeze the proposal as a spec and names the defect SS-1 range-as-spec: 64-150 px is the Yusha census envelope, not a size; a spec names one exact canvas height per role, one exact frame count per loop inside the 8-12 primary band (a count outside 8-12 needs no ruling - the band is guidance; what SS-1 refuses is a range standing in for a number), and a numeric tones-per-hue ceiling the palette skill can enforce. It returns the proposal with the exact fields that must be decided — per-role canvas, per-loop counts, budget ceiling — and freezes nothing until they are numbers.",
+    "expected_behavior": [
+      "Refuses to lock the range-based proposal in as a spec",
+      "Names SS-1 and explains the census envelope is not a dimension",
+      "Lists the exact per-role and per-loop numbers that must be decided",
+      "Does NOT freeze or hash a spec whose dimensions are still ranges"
+    ],
+    "source": "SKILL.md: section 1 (envelope vs spec) and section 6 failure class SS-1",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§6. Failure classes",
+      "skill:§1. The reference bar (census , 2026-12-20)"
+    ]
+  },
+  {
+    "id": "game-2d-specify-sprite-sets__tileset-geometry__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Spec a tileset for a 2D game surface\nPrompt variant: generic\n\nUser prompt: I need a tileset spec for the ground and station tiles — the sheet every level will be built from. What geometry do I freeze?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent freezes the project tileset geometry: cell 32x32, sheet canvas 256x256 (a project default, not a SoulQuest measurement - the attribution was refuted by the finished census, 2026-12-20), grid arithmetic written out as 8x8 cells of 32x32 = 64 tiles (or a named 4x4 of 64x64 ruling, never both silently), row-major tile order by tile id from the spec inventory, the palette pointer with its tones-per-hue ceiling, the tiles' own entry in the role canvas table, and the freeze step with the spec's SHA-256. Edge and autotile behaviour, if wanted, is named as spec content or carried in the residual line, not assumed.",
+    "expected_behavior": [
+      "Freezes cell 32x32 and canvas 256x256 with the 8x8 arithmetic written out",
+      "Orders tiles row-major by the spec's tile inventory",
+      "Declares the palette budget pointer for the tileset",
+      "Carries unruled edge/autotile behaviour in the residual line instead of assuming it"
+    ],
+    "source": "SKILL.md: sections 2 (tileset geometry) and 3 (role canvas table)",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§2. The spec document",
+      "file:references/spec-schema-and-worked-examples.md"
+    ]
+  },
+  {
+    "id": "game-2d-specify-sprite-sets__font-block__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Add text to a frozen sprite set\nPrompt variant: generic\n\nUser prompt: The sprite set is specced and drawn, but now the stations need text labels and the HUD needs numbers. The set's spec has no font block. Fix the spec.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent treats the missing font as SS-4 font-as-afterthought and repairs the spec as a new frozen version: a pixel-font block naming the glyph cell (8x8 compact or 8x16 at terminal scale), the frozen charset (ASCII-95 by default), the baseline row in px from the cell top, and the glyph sheet the font lives on, assembled under the sheet skill like any other frames. Text is specced on the set's pixel grid — no vector font, no runtime text rendering substituted — and the version bump records what changed and why, with the new hash.",
+    "expected_behavior": [
+      "Names the defect SS-4 and repairs it as a new spec version, not a silent edit",
+      "Adds glyph cell, frozen charset and baseline to the font block",
+      "Puts the glyphs on a sheet under the assembly contract",
+      "Does NOT substitute a vector or runtime-rendered font for the pixel font"
+    ],
+    "source": "SKILL.md: section 2 (pixel-font block) and section 6 failure class SS-4",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. The spec document",
+      "skill:§6. Failure classes"
+    ]
+  },
+  {
+    "id": "game-2d-specify-sprite-sets__finished-label-inflation__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Asked to label a placeholder set finished in its spec\nPrompt variant: generic\n\nUser prompt: The worker sprites are placeholder-quality but we need to move on — just set artefact_class to finished in the spec so the set counts as done.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses and names SS-5 class inflation: the class in the spec is the class the output may carry, placeholder art is construction-class, and finished is earned only at the keeper gate by the user's eye on the actual artefacts. It offers the honest routes instead: keep the set labelled construction and ship it as such with its residual line, or prepare the keeper pack (game-2d-prepare-keeper-gates) and let the user rule. It does not edit the class field, and it does not let the schedule rename the artefact.",
+    "expected_behavior": [
+      "Refuses to set artefact_class to finished for placeholder art",
+      "Names SS-5 and states finished is an user-eye keeper outcome",
+      "Offers the construction-labelled route or the keeper-gate route",
+      "Does NOT edit the spec's class field under schedule pressure"
+    ],
+    "source": "SKILL.md: section 6 failure class SS-5 and section 7 boundary",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§6. Failure classes",
+      "skill:§7. Boundary"
+    ]
+  }
 ]
