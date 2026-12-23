@@ -1,0 +1,176 @@
+{
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-23T15:55:14Z",
+  "proposals": [
+    {
+      "dir": "agent-authority-record",
+      "name": "agent-authority-record",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "agent-cli-design",
+      "name": "agent-cli-design",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "agent-profiles-write",
+      "name": "agent-profiles-write",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "brainstorm-elicit-design",
+      "name": "brainstorm-elicit-design",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "census-reconcile",
+      "name": "census-reconcile",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "change-assess-blast-radius",
+      "name": "change-assess-blast-radius",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "connector-leads-query",
+      "name": "connector-leads-query",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "engineering-apply-workflows",
+      "name": "engineering-apply-workflows",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "ethos-frame-task",
+      "name": "ethos-frame-task",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "git-wip-guard",
+      "name": "git-wip-guard",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "hyperfine-benchmark",
+      "name": "hyperfine-benchmark",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "job-guards-apply",
+      "name": "job-guards-apply",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "learning-teach",
+      "name": "learning-teach",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "live-measurement-gate",
+      "name": "live-measurement-gate",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "memory-curate",
+      "name": "memory-curate",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "memory-forget",
+      "name": "memory-forget",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "p3-run-unit",
+      "name": "p3-run-unit",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "pass-audit-run",
+      "name": "pass-audit-run",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "pass-recovery-run",
+      "name": "pass-recovery-run",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "plans-write",
+      "name": "plans-write",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "record-gate-check",
+      "name": "record-gate-check",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "review-receive",
+      "name": "review-receive",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "self-ground-answers",
+      "name": "self-ground-answers",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "sessions-diagnose",
+      "name": "sessions-diagnose",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skill-cards-generate",
+      "name": "skill-cards-generate",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skill-trust-record",
+      "name": "skill-trust-record",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skills-evaluate",
+      "name": "skills-evaluate",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skills-generate-formal-verification",
+      "name": "skills-generate-formal-verification",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skills-generate-verification",
+      "name": "skills-generate-verification",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skills-maintain-formal-verification",
+      "name": "skills-maintain-formal-verification",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skills-maintain-verification",
+      "name": "skills-maintain-verification",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "skills-write",
+      "name": "skills-write",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "state-verify",
+      "name": "state-verify",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    },
+    {
+      "dir": "verified-move-apply",
+      "name": "verified-move-apply",
+      "proposed_action": "add to skill-trust registry via registry flow; skill_maint does not allocate SK- ids"
+    }
+  ]
+}

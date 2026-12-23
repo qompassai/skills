@@ -1,0 +1,19 @@
+{
+  "skill": "agent-browser",
+  "repo": "qompassai/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-23T15:54:27Z",
+  "functions": {
+    "check": {
+      "status": "FINDINGS",
+      "findings": [
+        {
+          "code": "UNKNOWN_FRONTMATTER_KEY",
+          "detail": "non-spec top-level key 'hidden'",
+          "location": "SKILL.md",
+          "severity": "finding"
+        }
+      ]
+    }
+  }
+}

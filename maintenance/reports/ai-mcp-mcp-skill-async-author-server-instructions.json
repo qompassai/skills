@@ -1,0 +1,19 @@
+{
+  "skill": "ai-mcp-mcp-skill-async-author-server-instructions",
+  "repo": "qompassai/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-23T15:55:08Z",
+  "functions": {
+    "eval": {
+      "status": "PASS",
+      "findings": [
+        {
+          "code": "EVAL_COUNTS",
+          "detail": "evals: total=5 positive=3 adversarial=2 other=0",
+          "location": "evals/evals.json",
+          "severity": "info"
+        }
+      ]
+    }
+  }
+}

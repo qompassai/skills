@@ -1,0 +1,20 @@
+{
+  "skills": {
+    "dev-lua-neovim-write-config": [
+      {
+        "note": "Neovim upstream release-0.11 news doc, the documented surface the skill teaches against (skill states 0.14 news is still a todo placeholder and current stable was checked against upstream). Baseline recorded with docs --record during pilot.",
+        "recorded_at": "2026-12-23",
+        "recorded_sha256": "5dab049b08190904d1043648bc14ebf68ef47e2e857fae270db378138322cd74",
+        "url": "https://raw.githubusercontent.com/neovim/neovim/release-0.11/runtime/doc/news.txt"
+      }
+    ],
+    "diver-lsp-regenerate-configs": [
+      {
+        "note": "Language Server Protocol 3.17 specification source, the upstream LSP spec diver LSP configs implement code-action kinds from. Baseline recorded with docs --record during pilot.",
+        "recorded_at": "2026-12-23",
+        "recorded_sha256": "6553187ee72c18eb71d583ed25323843f66d70695097d2e0c1b1f0dad00e4363",
+        "url": "https://raw.githubusercontent.com/microsoft/language-server-protocol/gh-pages/_specifications/lsp/3.17/specification.md"
+      }
+    ]
+  }
+}

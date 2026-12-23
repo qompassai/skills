@@ -1,0 +1,12 @@
+{
+  "skill": "dev-lua-neovim-write-config",
+  "repo": "qompassai/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-23T15:55:12Z",
+  "functions": {
+    "docs": {
+      "status": "PASS",
+      "findings": []
+    }
+  }
+}

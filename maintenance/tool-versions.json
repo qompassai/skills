@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "mcp-spec": {
+      "checked_at": "2026-12-23",
+      "current_version": "2026-07-28",
+      "notes": "MCP specification date version cited by ai-mcp-mcp-skill-async-apply-tiger-style (TIGER_STYLE_MCP.md: 'MCP specification, 2025-06-18'). Refresh probes the specification repo's latest GitHub release tag (a date version). A newer spec release existing does not by itself mean the estate pin is wrong; tools findings say 'differs, verify'.",
+      "patterns": [
+        "MCP specification"
+      ],
+      "released": "2026-07-28T16:47:49Z",
+      "source_url": "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases/latest"
+    },
+    "modelcontextprotocol-sdk": {
+      "checked_at": "2026-12-23",
+      "current_version": "1.32.3",
+      "notes": "TypeScript MCP SDK from the npm registry; current_version is filled in by tools --refresh.",
+      "patterns": [
+        "@modelcontextprotocol/sdk"
+      ],
+      "released": "",
+      "source_url": "https://registry.npmjs.org/@modelcontextprotocol/sdk/latest"
+    },
+    "neovim": {
+      "checked_at": "2026-12-23",
+      "current_version": "0.13.0",
+      "notes": "Latest stable from GitHub releases (tag v0.13.0 fetched from primo during pilot). dev-lua-neovim-write-config teaches the 0.14-dev line against the documented 0.11-0.13 surface; mentions of other versions in that skill are historical surface, not pins.",
+      "patterns": [
+        "Neovim v",
+        "current stable is"
+      ],
+      "released": "2026-12-09T17:42:01Z",
+      "source_url": "https://api.github.com/repos/neovim/neovim/releases/latest"
+    },
+    "rmcp": {
+      "checked_at": "2026-12-23",
+      "current_version": "3.17.0",
+      "notes": "Rust MCP SDK used by estate servers, from crates.io; current_version is filled in by tools --refresh.",
+      "patterns": [
+        "rmcp"
+      ],
+      "released": "",
+      "source_url": "https://crates.io/api/v1/crates/rmcp"
+    }
+  }
+}

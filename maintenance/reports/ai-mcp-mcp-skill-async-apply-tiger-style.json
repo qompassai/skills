@@ -1,0 +1,25 @@
+{
+  "skill": "ai-mcp-mcp-skill-async-apply-tiger-style",
+  "repo": "qompassai/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-23T15:55:10Z",
+  "functions": {
+    "tools": {
+      "status": "FINDINGS",
+      "findings": [
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "mcp-spec mention 2025-06-18 at SKILL.md:44 differs from manifest current 2026-07-28 (verify whether this mention is a pin for that tool)",
+          "location": "SKILL.md:44",
+          "severity": "finding"
+        },
+        {
+          "code": "TOOL_VERSION_MENTION_DIFFERS",
+          "detail": "mcp-spec mention 2025-06-18 at references/TIGER_STYLE_MCP.md:301 differs from manifest current 2026-07-28 (verify whether this mention is a pin for that tool)",
+          "location": "references/TIGER_STYLE_MCP.md:301",
+          "severity": "finding"
+        }
+      ]
+    }
+  }
+}
