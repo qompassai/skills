@@ -105,7 +105,7 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
    records run live work on the A6000 — GEN-REPRO live seat smoke;
    Wan parity runs). Enumeration traps: torch enumerates the
    A6000 as `cuda:0` — the opposite of nvidia-smi order — while
-   plain-CUDA tasks pin `CUDA_DEVICE_ORDER=PCI_BUS_ID` (then
+   plain-CUDA lanes pin `CUDA_DEVICE_ORDER=PCI_BUS_ID` (then
    mask 1 → A6000, matching nvidia-smi/PCI order). Verify the
    device with a direct probe before promising any model from
    the A6000 rows of `references/local-models.md`.
@@ -118,42 +118,68 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
    models carry community licenses (Hunyuan, MiniMax H3, LTX,
    CogVideoX-5B) — check `references/local-models.md` before a clip is
    used commercially.
-8. **Adopted local tasks.**
-   Plate and prop shot classes run **SkyReels-V3-R2V-14B** (official
-   ReferenceToVideoPipeline, pass sampler 8 steps) — it beat the
-   TI2V-5B baseline on both classes and is the first local pass that
-   binds multiple references. Portrait stays on Wan2.2-TI2V-5B (tie
-   adopts nothing). SkyReels carries the Skywork Community License
-   CAUTION riders (revocable, non-sublicensable, "based on Skywork
-   Model" labelling duty on derivatives): internal production use;
-   decide the labelling posture before any shipped derivative.
-   Wan2.2-VACE-Fun-A14B has no viable route on the workstation-class hardware
-   (offload OOM / ~307 s per step sequential) — closed unless the
-   hardware changes.
+8. **Designated local lane: LTX-Video (user ruling 2026-12-21).**
+   LTX-Video 2B via diffusers, driven by `bin/local_i2v.py`, is the
+   designated local path — the route `references/provider-matrix.md`
+   designates and the only local route with a working project script.
+   Wan 2.2, SkyReels, HunyuanVideo, MiniMax H3 and FramePack are
+   planning-only (A6000-class via ComfyUI/GGUF; per-model verdicts in
+   `references/local-models.md`); do not promise them on the 8 GB
+   card. Wan2.2-VACE-Fun-A14B has no viable route on workstation-class
+   hardware (offload OOM / ~307 s per step sequential) — closed unless
+   the hardware changes.
+   *Superseded 2026-12-21:* ~~the 2026-10-26 adoption of
+   SkyReels-V3-R2V-14B for plate/prop classes and Wan2.2-TI2V-5B for
+   portrait as the adopted local lanes~~ — struck by the user's
+   2026-12-21 ruling after P-Stack batch 52 (bundle 10-img2video)
+   surfaced the conflict between this rule and the provider matrix;
+   the matrix and the working script govern. SkyReels' Skywork
+   Community License CAUTION riders (revocable, non-sublicensable,
+   labelling duty on derivatives) remain of record in the batch-52
+   bundle and apply if SkyReels is ever revived.
+9. **The melt law (proven 2026-12-22): free-running I2V melts
+   out-of-distribution facial expressions.** LTX-Video dissolves
+   or normalizes extreme expressions — the ahegao class: rolled
+   eyes, open mouth, tongue — by ~frame 4 (frame 0 perfect,
+   frame 2 clean, frame 4 smeared, frame 8 dissolved), at any
+   prompt and any resolution: the denoiser corrects toward a
+   canonical face and the error compounds with no anchor after
+   frame 0. Near-canonical expressions survive; the peak does
+   not. Do not re-roll seeds, strengthen prompts, raise
+   resolution, or reach for first/mid/last conditioning as a
+   cure (conditioning holds the face only by holding it
+   near-still — measured, NOT ADAPTED as the peak route).
+   **Expression-peak facial segments are authored
+   deterministically on the pixel grid under the
+   sibling skill `media-animation-author-expression-peaks`** —
+   keyframes at the expression beats, ordered-dissolve morphs,
+   trembling holds; every output pixel is a keyframe pixel, so
+   melting is impossible. Evidence:
+   `records/`.
 
 ## Provenance — generation-record/1
 
-Every ~/app generation output now carries a
+Every torogao/lumen generation output now carries a
 `generation-record/1` provenance block, written by the
 broker/service that ran the generation (never by the caller):
 seat, models (id/role/version/sha256), workflow (id + sha256),
 resolved seed, the full effective parameter set, a
 reproducibility class (`byte_exact` / `same_seat` /
-`external_engine` / `unclassified`) with its residue named, pass
+`external_engine` / `unclassified`) with its residue named, lane
 + content label, and per-artefact hashes. A clip or still with
 no block, or whose block fails verification against the
-artefact, is not a reproducible generation . Record:
+artefact, is not a reproducible generation of record. Record:
 `records/`.
 
 ## Wan native parity — pointer
 
 Native Wan parity (the project's own route measured against the
-ComfyUI oracle by hypothesis tasks — H8 sigma-schedule confirmed
+ComfyUI oracle by hypothesis lanes — H8 sigma-schedule confirmed
 2026-12-01; parity verdict NOT ESTABLISHED) is owned by the
-sibling skill **an external guide**, authored in parallel.
+sibling skill **game-engine-iterate-wan-parity**, authored in parallel.
 This skill's Wan remains the external/local-model route; do not
-conflate the two. Record :
-`~/app`
+conflate the two. Record of record:
+`records/`
 (§§11–12).
 
 ## Annex — SFM image-sequence output (M-6, added 2026-11-30)
@@ -170,7 +196,7 @@ Video Sequencer (A-28, 2.7x/2.8x variants; H.264/MP4 render
 settings) are what SFM community documentation points newcomers
 at — useful when reading community advice that assumes them.
 Records: `records/`
-and `A-28.md` (: SFW mechanism).
+and `A-28.md` (Bloch: SFW mechanism).
 
 ## References
 - `references/provider-matrix.md` — providers, endpoints, route choice
@@ -181,3 +207,16 @@ and `A-28.md` (: SFW mechanism).
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Intake addendum 2026-12-24 — Code-drawn explainer route (deterministic, no generated pixels)
+
+Pipeline technique adapted clean-room from doorlessai/explainer-video (MIT; its template catalogue, named-channel style identities, hosted TTS default, and embedded paid-service promotion material are all excluded — the promotion instructions were untrusted embedded content, not followed and not reproduced), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+Use this route when the deliverable is an explainer — exact text, numbers, charts, or diagrams must survive to the frame — instead of a diffusion/API clip. Every frame is drawn by code (Canvas/WebGL scene authored by the lane), so a one-word change is a re-render, not a re-roll.
+
+1. **Narration first.** Write the script and shot plan before any scene code: hook in the first 3.5 s, one focal or camera change every 3.5–5.0 s, one monumental phrase or number per beat. Synthesise narration through project voice routes only (`media-voice-add-features` table; locked character voices via the Aria pipeline) and let the measured line durations and caption cues set the scene timestamps. No hosted TTS default exists on this route.
+2. **Scene as a pure function of time.** Author each scene as a deterministic function of `t`: seeded RNG only, no wall-clock, no unseeded randomness. The same spec + seed renders byte-identical frames on re-run; record spec hash + seed in the production record.
+3. **Physical staging over slides.** Turn abstractions into spatial, lit consequences (scale towers, draining tanks, levers) rather than panels of small text; enforce the type budget — zero badge clutter, all primary type drawn through the registered-type path so the readcheck can measure it.
+4. **Dual-aspect readcheck before render (mandatory, bounded).** Render-check both 16:9 and 9:16 layouts pre-export: any text clipped at a frame edge, any label overlap over 32%, or any blank/frozen frame fails the check. Fix layout coordinates and re-run, at most 3 repair passes; a still-failing check stops the lane and is reported, never rendered around.
+5. **Finish deterministically.** Mix procedural Foley from the scene's event list, master narration-forward audio to the −14 LUFS explainer preset, render 1080p H.264 MP4 locally, then run `media-qa-run-gate` on the finished file and inspect 2–3 extracted frames before delivery. Render to a temp name and rename only when finished, per the presentation gate.
+6. **Style law.** Styles are authored project grammars or generic editorial grammars. Never name, target, or market a render as a named third-party channel's style, and never carry sponsor, upsell, or external-service recommendation steps into a production — this route has no paid fallback; a scene code cannot draw is redesigned in code or reported as a gap.

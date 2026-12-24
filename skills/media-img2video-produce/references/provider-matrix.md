@@ -36,7 +36,7 @@ for Grok Imagine — the aggregators in Sky's orbit resell it.
 </details>
 
 <details>
-<summary>Class C — local Hugging Face models (the workstation)</summary>
+<summary>Class C — local Hugging Face models (workstation)</summary>
 
 | Route | Script | Verdict |
 | --- | --- | --- |

@@ -27,7 +27,7 @@ normally CPU-offloaded in low-VRAM runs.
 
 | Model | Card facts | Feasibility |
 | --- | --- | --- |
-| **Wan-AI/Wan2.2-TI2V-5B** | 5B-class; Apache-2.0; one model does T2V + I2V at 720p | **RUNS on the A6000 — MEASURED 2026-10-12** (head-to-head vs LTX, `~/wan22-headtohead/`): use the `-Diffusers` repo (32 GB download). I2V at 704×1280, 49 frames, 50 steps, guidance 5.0, bf16 + VAE fp32: 267 s generation (4:52 wall), torch peak 22.15 GiB with **model CPU offload — required**: fully resident OOM'd the 46 GB card (43.7 GiB in use; the UMT5-XXL encoder + fp32 VAE ride along). Loader wrinkle: diffusers 0.41.0's `WanPipeline` is T2V-only (no `image` arg) despite `model_index.json` naming it — load via `WanImageToVideoPipeline`; needs `ftfy` + an export backend (opencv) in the venv. Quality: performs a real two-handed action with push-in at native 720p-class while holding character identity — a clear tier above LTX; narrows but does not close the Hailuo gap (no distinct tool/squeeze beat, 2 s takes). 8 GB: not attempted; GGUF Q8 + offload remains unproven |
+| **Wan-AI/Wan2.2-TI2V-5B** | 5B-class; Apache-2.0; one model does T2V + I2V at 720p | **RUNS on the A6000 — MEASURED 2026-10-12** (head-to-head vs LTX, `wan22-headtohead/`): use the `-Diffusers` repo (32 GB download). I2V at 704×1280, 49 frames, 50 steps, guidance 5.0, bf16 + VAE fp32: 267 s generation (4:52 wall), torch peak 22.15 GiB with **model CPU offload — required**: fully resident OOM'd the 46 GB card (43.7 GiB in use; the UMT5-XXL encoder + fp32 VAE ride along). Loader wrinkle: diffusers 0.41.0's `WanPipeline` is T2V-only (no `image` arg) despite `model_index.json` naming it — load via `WanImageToVideoPipeline`; needs `ftfy` + an export backend (opencv) in the venv. Quality: performs a real two-handed action with push-in at native 720p-class while holding character identity — a clear tier above LTX; narrows but does not close the Hailuo gap (no distinct tool/squeeze beat, 2 s takes). 8 GB: not attempted; GGUF Q8 + offload remains unproven |
 | **Wan-AI/Wan2.2-I2V-A14B** | MoE 2×14B experts; Apache-2.0 | GGUF Q4 ≈ 17 GB → A6000 yes. 8 GB: no practical route |
 | **Wan-AI/Wan2.1-I2V-14B-480P** | 16.39B params; Apache-2.0 | bf16 ~33 GB → fits 48 GB. Superseded by 2.2 for new work |
 | **tencent/HunyuanVideo** | ~13B class; Tencent Hunyuan Community License ("other" — check its territory and use clauses before commercial use) | A6000 with FP8/offload is the standard community setup. 8 GB: not practical |
@@ -69,10 +69,50 @@ terms). The lawful H3 route is the MiniMax API (see
 <details>
 <summary>How local runs are executed here</summary>
 
-- Proven interpreter on the workstation: `~/img2video-smoke/.venv/bin/python`
-  (uv venv, `--system-site-packages`: system torch 2.14.1 + diffusers
-  0.41.0, verified 2026-10-12). System python3 has torch but **no**
-  diffusers — do not use it bare.
+- Proven interpreter on the workstation: `~/img2video-smoke/.venv/bin/python`.
+  ~~(uv venv, `--system-site-packages`: system torch 2.14.1 + diffusers
+  0.41.0, verified 2026-10-12)~~ — superseded 2026-12-22: the seat was
+  restored 2026-12-22 as a standalone venv, CPython 3.13.18, and
+  the LTX confirmation run that night (run_rc=0, 49 frames, sequential
+  offload on the 4070; record
+  `records/`) proved this
+  dependency set — a restore must install **all** of it, not just
+  torch + diffusers (the dry-run smoke set failed three successive
+  missing-module legs: transformers, then tiktoken):
+  ~~torch 2.15.0+cu132, diffusers 0.41.0, huggingface_hub, safetensors,
+  transformers 5.27.1, accelerate 1.16.0, tokenizers 0.23.3,
+  tiktoken 0.14.0, sentencepiece 0.2.3, imageio + imageio-ffmpeg,
+  protobuf 7.37.1~~ — **superseded 2026-12-22 by the cu135 adoption
+  below** (user ruling 2026-12-22 07:29 PT). That environment is
+  preserved untouched as the fallback of record at the workstation
+  `records/`.
+  **Route of record (adopted 2026-12-22): torch 2.16.0+cu135** from
+  https://download.pytorch.org/whl/cu135, with the same companion set:
+  diffusers 0.41.0, transformers 5.27.1, accelerate 1.16.0,
+  tokenizers 0.23.3, tiktoken 0.14.0, sentencepiece 0.2.3,
+  imageio[ffmpeg] (imageio 2.39.0 + imageio-ffmpeg 0.8.2),
+  protobuf 7.37.1; huggingface_hub ends at 2.8.0, safetensors 0.8.0,
+  triton 3.9.0. Adoption evidence: the dual-arm trial
+  (`records/` — Arm P
+  ADOPT-candidate) plus the post-swap confirmation run on the live
+  venv (broker job, gpu-4070,
+  run_rc=0; clip sha256 `d99d4a99…`, byte-identical to the trial's
+  Arm P clip; ffprobe h264 512×768 24 fps 49 frames).
+  **The companion set is NOT jointly resolvable — install it LAYERED,
+  in this order** (uv pip into the venv; the venv has no pip):
+  (1) `uv pip install --index-url https://download.pytorch.org/whl/cu135 torch==2.16.0`;
+  (2) `uv pip install diffusers==0.41.0` — diffusers 0.41.0 declares
+  huggingface_hub<2.0, so this pass lands hub 1.33.0;
+  (3) `uv pip install transformers==5.27.1 accelerate==1.16.0 tokenizers==0.23.3 tiktoken==0.14.0 sentencepiece==0.2.3 "imageio[ffmpeg]" protobuf==7.37.1`
+  — transformers 5.27.1 requires huggingface_hub>=2.4, so this pass
+  raises hub to 2.8.0, past diffusers' declared <2.0 bound. The
+  hub-range conflict is real in the package metadata and harmless in
+  the proven runs; a single-pass resolve fails, which is why the
+  layering is the procedure, not a preference.
+  Pre-flight before a run: `LTXImageToVideoPipeline` imports, the
+  snapshot tokenizer loads offline as T5Tokenizer, `export_to_video`
+  imports. System python3 has torch but **no** diffusers — do not use
+  it bare.
 - `bin/local_i2v.py` defaults: bf16, `--offload-mode sequential`
   (layer streaming — the mode that survives 8 GB; `model` offload
   OOM'd in the 2026-10-12 smoke, see the LTX row above), VAE tiling,
@@ -81,15 +121,17 @@ terms). The lawful H3 route is the MiniMax API (see
   twice over: the 2026-10-12 smoke (rc=0, 49 frames) and the
   2026-12-01 cure run (rc=0, 49 frames, 30 steps in 74 s on the 4070;
   record `records/`).
-  Cache gotcha (proven 2026-12-01): the the workstation HF cache held the complete
+  Cache gotcha (proven 2026-12-01): the workstation HF cache held the complete
   LTX snapshot (27 G, no `.incomplete` blobs) but an empty `refs/` dir,
   so offline loading failed with "not fully cached locally" — the cure
   is writing the snapshot hash into
-  `models--Lightricks--LTX-Video/refs/main`. Export-backend note: the
-  smoke venv has no `imageio`/`imageio-ffmpeg`, so diffusers exports
-  the raw clip via its legacy OpenCV backend as **mpeg4**/yuv420p;
-  the documented h264/yuv420p phone-playable shape is produced by the
-  FINISH stage (`assemble_clips.py`), as the workflow intends.
+  `models--Lightricks--LTX-Video/refs/main`. Export-backend note:
+  ~~the smoke venv has no `imageio`/`imageio-ffmpeg`, so diffusers
+  exports the raw clip via its legacy OpenCV backend as
+  **mpeg4**/yuv420p~~ — superseded 2026-12-22: imageio[ffmpeg] is
+  installed (see the dependency set above) and the confirmation
+  clip exported directly as h264/yuv420p; the FINISH stage
+  (`assemble_clips.py`) still owns the final phone-playable shape.
 - Weights land in the standard HF cache on first use (LTX ≈ 5 GB
   download). Nothing about a local run phones home after that.
 - Vulkan note: these are CUDA workloads; the VK_ICD pinning rule for
