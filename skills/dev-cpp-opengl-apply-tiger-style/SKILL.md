@@ -18,14 +18,12 @@ description: >
   apitrace, renderdoc.
 license: Apache-2.0
 compatibility: >
-  Requires an OpenGL 3.3+ core-profile or GLES 3.x context and a host
-  toolchain per the C/C++ guides. Verified on the workstation 2026-11-26:
-  NVIDIA driver 620.73.04 (RTX 4070 Laptop GPU + RTX A6000), EGL 1.5,
-  OpenGL core profile 4.6.0 / GLSL 4.60 via headless eglinfo,
-  apitrace + qapitrace and renderdoccmd 1.47 on PATH; glxinfo is
-  installed but returns nothing in a display-less SSH session, so
-  X/Wayland-session GL facts are unverified. Usable by any coding
-  agent that can read the guide and invoke the toolchain.
+  Requires an OpenGL 3.3+ core-profile or GLES 3.x context and a host toolchain per the C/C++
+  guides. Verified on the workstation 2026-11-26: NVIDIA driver 620.73.04 (RTX 4070 Laptop + RTX
+  A6000), EGL 1.5, OpenGL core profile 4.6.0 / GLSL 4.60 via headless eglinfo, apitrace +
+  qapitrace and renderdoccmd 1.47 on PATH; glxinfo returns nothing in a display-less SSH
+  session, so X/Wayland GL facts are unverified. Usable by any coding agent that can read the
+  guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
 ---
 

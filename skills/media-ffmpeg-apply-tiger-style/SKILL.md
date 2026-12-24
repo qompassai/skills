@@ -17,7 +17,12 @@ description: >
   stream copy, CRF, pix_fmt, converter contract.
 license: Apache-2.0
 compatibility: >
-  Requires ffmpeg and ffprobe on PATH (verified 2026-11-26: the authoring machine ffmpeg/ffprobe 8.1.2; the workstation ffmpeg/ffprobe n9.1 - the two machines run different major lines, so every command is probed on the machine that will run it). Wrapper scripts require Bash 4.4+ per tiger-style-bash. Built for the project's study, animation, and publishing pipelines; usable by any coding agent that can invoke ffmpeg/ffprobe and record hashes. Guide sections 22-26 and the reference scripts under references/scripts/ adapt disciplines from kajisho5/ffmpeg-skill (MIT; see references/UPSTREAM.md).
+  Requires ffmpeg and ffprobe on PATH (verified 2026-11-26: authoring machine 8.1.2; workstation
+  n9.1 — different major lines, so commands are probed on the machine that runs them). Wrapper
+  scripts require Bash 4.4+ per tiger-style-bash. Built for the project's study, animation, and
+  publishing pipelines; usable by any coding agent that can invoke ffmpeg/ffprobe. Sections
+  22-26 and references/scripts/ adapt disciplines from kajisho5/ffmpeg-skill (MIT; see
+  references/UPSTREAM.md).
 allowed-tools: Read Edit Bash
 ---
 

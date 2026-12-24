@@ -17,7 +17,12 @@ description: >
   sourcekit-lsp, swift-format, ARC.
 license: Apache-2.0
 compatibility: >
-  Requires a Swift 6.2 toolchain (swift.org / swiftly) with swift-format and sourcekit-lsp. Recorded house state: no Swift toolchain is installed on the workstation or the sandbox as of 2026-10-17 (probed: paru packages, SDK directories, login-shell commands all absent) - the guide's validation record states this plainly rather than claiming gates it did not run. Built for Neovim with the user's diver config (lsp/sourcekit-lsp); usable by any coding agent that can read the guide and invoke the toolchain where one exists.
+  Requires a Swift 6.2 toolchain (swift.org / swiftly) with swift-format and sourcekit-lsp.
+  House state: no Swift toolchain is installed on the workstation or the sandbox as of
+  2026-10-17 (packages, SDKs, login-shell commands all probed absent) — the guide's validation
+  record states this plainly rather than claiming unrun gates. Built for Neovim with the user's
+  diver config (lsp/sourcekit-lsp); usable by any coding agent that can read the guide and
+  invoke the toolchain where one exists.
 allowed-tools: Read Edit Bash
 ---
 

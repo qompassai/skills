@@ -17,7 +17,12 @@ description: >
   [require], IDifferentiable, target_switch, SV_DispatchThreadID, numthreads.
 license: Apache-2.0
 compatibility: >
-  Requires a Slang release tree with slangc and slangd (house toolchain: Slang 2026.18.3) and clang-format for formatting. PRIMO PRESENCE — CORRECTED 2026-12-01 (A-TS3 drift D1): the release tree is NOT present on the workstation at the locations this skill previously named — the A-TS3 probe found no slang* entry under ~/tools/ (and no ~/tools/slang-2026.18.3/ tree), no slangc/slangd on PATH, and no Vulkan SDK bin glob matched. Caveat carried honestly: that probe was light-read only (find / -maxdepth 4), so a tree deeper than depth 4 or under another home cannot be excluded — but an agent following this skill's named locations on the workstation fails at step 1 today. Locate or install the release tree before invoking the toolchain; it is not on PATH by default. Built for Neovim with the user's diver config (lsp/slangd_ls); usable by any coding agent that can read the guide and invoke the toolchain.
+  Requires a Slang release tree with slangc and slangd (Slang 2026.18.3) and clang-format.
+  PRESENCE — CORRECTED 2026-12-01 (A-TS3 drift D1): the release tree is NOT present on the
+  workstation at the locations this skill names (no slangc/slangd on PATH; probe reached depth 4
+  only, so a deeper tree cannot be excluded) — locate or install it before invoking the
+  toolchain. Built for Neovim with the user's diver config (lsp/slangd_ls); usable by any coding
+  agent that can invoke the toolchain.
 allowed-tools: Read Edit Bash
 ---
 
