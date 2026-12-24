@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unreal
 description: >-
-  Census Unreal Engine artefacts with fathom's read-side Unreal tools: one .uasset package's summary map and its export property payloads, one Zen (IoStore) package through the shared export core, one .utoc container's chunk directory, one .pak archive's SHA-1-verified index, and recovery of a .usmap Zen schema from a shipping executable's own reflection data. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_uasset`, `census_zen_package`, `inspect_iostore_container`, `inspect_uasset_package`, `inspect_unreal_pak`, `recover_zen_schema`. Use when an Unreal title's packages, Zen/IoStore containers, or paks must be censused before extraction — a package's map or property payloads read, a Zen package walked with or without a schema, a container's chunk directory read, a pak's index verified, or a .usmap schema recovered from the shipping executable. Trigger keywords: census_uasset, census_zen_package, inspect_iostore_container, inspect_uasset_package, inspect_unreal_pak, recover_zen_schema, uasset, Zen package, IoStore, utoc, unreal pak, usmap, schema recovery.
+  Census Unreal Engine artefacts with fathom's read-side Unreal tools: one
+  .uasset package's summary map and export property payloads, one Zen
+  (IoStore) package through the shared export core, one .utoc container's
+  chunk directory, one .pak archive's SHA-1-verified index, and recovery of a
+  .usmap Zen schema from a shipping executable's reflection data. Covers 6
+  fathom tools, each with a full section (call shape, worked example,
+  verification, near-miss neighbours, failure modes). Use when an Unreal
+  title's packages, Zen/IoStore containers, or paks must be censused — a
+  package's map or property payloads read, a Zen package walked with or
+  without a schema, a container's chunk directory read, a pak's index
+  verified, or a .usmap schema recovered from the shipping executable. Trigger
+  keywords: census_uasset, census_zen_package, inspect_iostore_container,
+  inspect_uasset_package, inspect_unreal_pak, recover_zen_schema, uasset, Zen
+  package, IoStore, utoc, unreal pak, usmap, schema recovery.
 ---
 
 # Fathom Unreal census — uasset packages, Zen packages, IoStore containers, paks, schema recovery
