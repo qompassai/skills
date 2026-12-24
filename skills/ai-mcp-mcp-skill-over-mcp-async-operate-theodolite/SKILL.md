@@ -1,22 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-theodolite
 description: >-
-  Use theodolite, the project's headless LSP bridge MCP: pinned
-  language-server sessions exposed as 15 read tools
-  (session_status, diagnostics, hover, definition, declaration,
-  type_definition, implementation, references,
-  document_symbols, workspace_symbols, completion, formatting,
-  code_actions listing-only, rename_preview, session_restart),
-  plus two apply tools that exist in the tree but register only
-  under the mutation gate — the deployed bridge.toml carries
-  mutation = "off" and exactly one server (bacon-ls, Rust
-  only), so the deployed surface is read-only by config, not
-  by construction. Use when a task needs real LSP diagnostics
-  or semantics without an editor, when choosing between
-  theodolite and periscope, or when a zero-diagnostics result
-  must be verified. Trigger keywords: theodolite, LSP bridge,
-  bridge.toml, headless diagnostics, bacon-ls locations,
-  copy-route, session_status, mutation gate.
+  Use theodolite, the project's headless LSP bridge MCP — 15 read tools over
+  pinned LSP sessions (session_status, diagnostics, hover, definition,
+  declaration, type_definition, implementation, references, document_symbols,
+  workspace_symbols, completion, formatting, code_actions listing-only,
+  rename_preview, session_restart), plus two apply tools under the mutation
+  gate (deployed bridge.toml: mutation = "off" — read-only by config, not by
+  construction). The deployed config is the estate config (byte-identical to
+  the repo fixture `tests/fixtures/deployed-bridge.toml`): 75 servers / 23
+  checkers at the 2026-11-30 merge, extended 2026-12-22 with the diver-spec
+  Python set (basedpyright, ty, pyrefly, ruff, jedi, ruff-check) and 20
+  languages (Nix and Markdown first). Use when a task needs LSP diagnostics or
+  semantics without an editor, when choosing theodolite vs periscope, or when
+  a zero-diagnostics result must be verified. Trigger keywords: theodolite,
+  bridge.toml, mutation gate.
 ---
 
 # Theodolite — headless LSP bridge
