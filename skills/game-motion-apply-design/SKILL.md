@@ -97,7 +97,7 @@ Duration scales with travel distance. Reference distance 0.1 stage units = 1.0×
 
 - **Entrances are longer than exits**: entrance = 100%, exit = 65–75% of
   entrance. Viewers care about what arrives.
-- Interactive latency ceilings (for ~/app surfaces): hover response
+- Interactive latency ceilings (for ardor/interactive surfaces): hover response
   <100 ms, press/tap <150 ms, release/settle 200–300 ms, error shake 300–400 ms
   (2–3 oscillations), long-press 500–800 ms, drag start <50 ms.
   (Source: reference/timing-easing-tables.md.)
@@ -193,7 +193,7 @@ source's stiffness/damping bands, in its own parameterisation:
 
 Caution: the source mixes absolute damping values (this table) with damping-
 *ratio* language elsewhere ("<1 oscillates, 1 = critical"). Do not carry a
-number across parameterisations — see the task record's UNVERIFIED list.
+number across parameterisations — see the lane record's UNVERIFIED list.
 
 ### 2.5 Overshoot budgets (source: reference/timing-easing-tables.md)
 
@@ -235,7 +235,7 @@ narrative frame (§5) it is Act 1, scaled by total duration.
 enters 100–200 ms after its supporting elements so the eye is already parked.
 
 **4. Straight ahead vs pose to pose.** Pose-to-pose is the project default —
-shipped animation is a frozen spec of keys (). Straight-ahead is for
+shipped animation is a frozen spec of keys. Straight-ahead is for
 candidate-stage and generative work, particles, and ambient life, where the
 unplanned feel is the point. Never ship straight-ahead output unreviewed.
 
@@ -353,7 +353,7 @@ Resolution ends with **100–200 ms of stillness** before the next beat — even
   Directions: reading order (lists), centre-out (hero), reverse (exits),
   random (organic fields). **Hard cap: total stagger <500 ms** — note the
   source's own dramatic row (600 ms) exceeds its stated cap; the cap governs
-  (see pass record). Optional punctuation: the last element lands with slight
+  (see lane record). Optional punctuation: the last element lands with slight
   overshoot.
 - **Shared triggers.** Elements reacting to one event all *start* within 50 ms
   of each other; they may *land* staggered. Motion originates from the trigger
@@ -374,7 +374,7 @@ Adapted from reference/quality-checklist.md. Severity is a gate decision:
 CRITICAL blocks the beat; HIGH blocks unless the record names why; MEDIUM is a
 named note. Items tied to web rendering (layout-property animation, viewport
 element counts, transform/opacity compositing) are re-expressed as their
-project equivalents or dropped — see the task record for the mapping.
+project equivalents or dropped — see the lane record for the mapping.
 
 **CRITICAL — never ship:**
 - [ ] Linear easing on spatial movement (rotation/progress/timers excepted).
@@ -393,7 +393,7 @@ project equivalents or dropped — see the task record for the mapping.
       accelerating).
 - [ ] Personality inconsistent with the title's archetype (§4).
 - [ ] No follow-through on attached/child elements (§3.5 offsets).
-- [ ] No reduced-motion alternative on interactive surfaces (the engine UI):
+- [ ] No reduced-motion alternative on interactive surfaces (ardor UI):
       the beat must have a low-motion variant or a duration-0 form.
 
 **MEDIUM — name it in the record:**
@@ -458,3 +458,9 @@ primitives, carry no rig or format machinery, and the project's benches own
 that surface. The folded numbers are fluidity *priors* — authoring starting
 points in the quantities the project's fluidity tiers measure — never
 evidence about any shipped clip.
+
+## Intake addendum 2026-12-24 — Stagger distribution (for §6, Choreography)
+
+Technique adapted clean-room from anime.js's stagger primitive (MIT; the rule is engine-independent — no web runtime is adopted), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+**Stagger distribution.** When N similar elements move as one gesture, do not key them individually and do not move them in unison. (1) Name the origin: first, last, centre, or a named index — the origin is a choreography decision (centre-out reads as bloom/impact; end-in reads as gathering) and is recorded with the beat. (2) Distribute one parameter — delay, or a value such as rotation or scale — evenly across the set from the origin; the per-step increment is derived from the beat's total duration budget, never picked per element. (3) Every element keeps the same easing curve; varying the curve per element dissolves the gesture into noise. (4) Gate it: play the beat at half speed — if the eye cannot name the origin and direction of travel, the increment is too small or the set is too large; fix the distribution, not the elements.
