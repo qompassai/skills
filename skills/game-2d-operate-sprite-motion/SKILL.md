@@ -1,29 +1,20 @@
 ---
 name: game-2d-operate-sprite-motion
 description: >-
-  Operate the project's sprite-motion family — the clean-room
-  Rust build of the OpenSprite motion system: Human19 /
-  Animal23 FK rigs posed as dense per-frame pose vectors,
-  frozen losslessly into sprite-motion/1, in the workspace
-  crates sprite-motion-core, sprite-motion-intake,
-  sprite-motion-cli (the sprite-motion binary),
-  sprite-motion-mcp and the per-engine host adapters. Covers
-  the intake contract (live-capture discipline and file-video
-  extraction timing constants), motion-guide validation,
-  the freeze / thaw / register workflow, the
-  independent-reference differential check, and the
-  meister registration spine. Use when tracking, freezing,
-  sampling, guide-checking, exporting or registering
-  sprite-motion clips, when wiring sprite-motion into lumen
-  or or when a task names OpenSprite, Human19,
-  Animal23 or sprite-motion/1. Trigger keywords:
-  sprite-motion, OpenSprite, sprite-motion/1, Human19,
-  Animal23, freeze-spec, thaw-spec, guide-eval, guide-check,
-  dump-preset, register, motion guide, curves-1, optical
-  flow intake. Not PartRig — named parts on a UV-cell sheet
-  with sparse keys are an external guide
-  (sprite-part/1); the two families' clips are not valid
-  input to each other's compiler.
+  Operate the project's sprite-motion family — the clean-room Rust build of
+  the OpenSprite motion system: Human19 / Animal23 FK rigs posed as dense
+  per-frame pose vectors, frozen losslessly into sprite-motion/1, in the
+  sprite-motion core/intake/cli/mcp crates and host adapters. Covers the
+  intake contract (live-capture discipline, file-video timing constants),
+  motion-guide validation, the freeze/thaw/register workflow, the
+  independent-reference differential check, and the meister registration
+  spine. Use when tracking, freezing, sampling, guide-checking, exporting or
+  registering clips, wiring sprite-motion into lumen, or when a task names
+  OpenSprite, Human19, Animal23 or sprite-motion/1. Trigger keywords:
+  sprite-motion, OpenSprite, sprite-motion/1, Human19, Animal23, freeze-spec,
+  thaw-spec, guide-eval, guide-check, dump-preset, register, optical flow
+  intake. Not PartRig: named parts on a UV-cell sheet with sparse keys are an
+  external guide (sprite-part/1); the clip families are not interchangeable.
 ---
 
 # Sprite-motion — operate the OpenSprite family
