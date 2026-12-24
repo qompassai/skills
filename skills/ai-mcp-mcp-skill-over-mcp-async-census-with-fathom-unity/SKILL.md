@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity
 description: >-
-  Census the Unity artefacts the first games tranche did not reach: an Addressables catalog's address map, one IL2CPP global-metadata.dat's header and section table, the typetree-independent MonoBehaviour census of a *_Data directory and its expansion into named field values, and the AnimationClip census of every SerializedFile under a Unity data directory. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_addressables`, `census_il2cpp_metadata`, `census_unity_monobehaviours`, `census_unityfs_clips`, `expand_unity_monobehaviours`. Use when a Unity title's Addressables catalog, IL2CPP metadata, MonoBehaviour population (headers or expanded field values), or AnimationClip population must be censused — after the games census has fingerprinted the title and located its *_Data directories. Trigger keywords: census_addressables, census_il2cpp_metadata, census_unity_monobehaviours, census_unityfs_clips, expand_unity_monobehaviours, Addressables catalog, global-metadata.dat, IL2CPP metadata census, MonoBehaviour census, MonoBehaviour expansion, UnityFS clips, AnimationClip census.
+  Census the Unity artefacts the first games tranche did not reach: an
+  Addressables catalog's address map, an IL2CPP global-metadata.dat's header
+  and section table, the typetree-independent MonoBehaviour census of a *_Data
+  directory and its expansion into named field values, and the AnimationClip
+  census of every SerializedFile under a Unity data directory. Covers 5 fathom
+  tools, each with a full section (call shape, worked example, verification,
+  near-miss neighbours, failure modes). Use when a Unity title's Addressables
+  catalog, IL2CPP metadata, MonoBehaviour population (headers or expanded
+  field values), or AnimationClip population must be censused — after the
+  games census has fingerprinted the title and located its *_Data directories.
+  Trigger keywords: census_addressables, census_il2cpp_metadata,
+  census_unity_monobehaviours, census_unityfs_clips,
+  expand_unity_monobehaviours, Addressables catalog, global-metadata.dat,
+  MonoBehaviour census, UnityFS clips, AnimationClip census.
 ---
 
 # Fathom Unity census — Addressables, IL2CPP metadata, MonoBehaviours, UnityFS clips
