@@ -4,12 +4,12 @@
 
 Reference material enters through an intake record, never by
 being dropped in a folder. The worked example is
-`~/app`
+`records/`
 — read it before writing one. The pattern:
 
 - **Copy byte-identical** beside the record and verify the copy's
   SHA-256 against the source chain record. The intake copy is
-  the reference ; the source stays where its own chain
+  the reference of record; the source stays where its own chain
   lives.
 
 - **Register per frame:** source path; full SHA-256; the user
@@ -29,8 +29,7 @@ being dropped in a folder. The worked example is
   existing-but-not-included. Inclusion of any further frame is
   the user's word, per frame.
 
-- **Reference only.** No pixel of an intake frame ships
-  (). What consumes it is posing work: pose records and
+- **Reference only.** No pixel of an intake frame ships. What consumes it is posing work: pose records and
   keys authored against it cite the intake record as provenance.
   If the character has no rig yet, the frames wait — intake
   does not create a rig, it queues intent for one.
@@ -41,10 +40,10 @@ harvest records — never frames, never assets: Night School
 and the hentai video corpus via the atlas (§§12 and 14),
 the doujin corpus's mechanism staging grammar via the
 atlas (§15), the face taxonomy's corpus extensions
-(F-13…F-18) via `an external guide`
+(F-13…F-18) via `game-nsfw-face-specify-nsfw-face-states`
 (`references/EXPRESSIONS-CENSUS.md`), and the
 mechanism→format mapping via the doujin corpus's
-MECHANISM-the engine-CROSSWALK. All of it is Tier A analysis
+MECHANISM-TOROGAO-CROSSWALK. All of it is Tier A analysis
 material: it informs staging, arcs, and state vocabulary;
 per-frame intake above remains the only route by which
 reference *images* enter, and each still needs its own

@@ -13,8 +13,7 @@ identity drifts mid-clip, loops do not close, an occluded
 partner vanishes. Evidence: the Kama bake-off — every
 generative route failed the bar; an estimator route could not
 see an occluded partner at all. Cure: hand-author the motion
-into spec data. Generation is reference and intake only
-(). There is no prompt-side fix; do not re-roll hoping.
+into spec data. Generation is reference and intake only. There is no prompt-side fix; do not re-roll hoping.
 
 **Poses inferred from drawings automatically.** Symptom: a
 pipeline quietly converts a drawn pose into rig values with no
@@ -79,7 +78,7 @@ export. Cure: A10.1 per derived rig before animation verdicts;
 unbatteried work is captioned construction-class.
 
 **The wrong Blender build.** Symptom: headless segfault opening
-any IK-carrying file. Cause: the workstation's Arch build crashed on
+any IK-carrying file. Cause: workstation's Arch build crashed on
 active IK pose-bone constraints during load-time depsgraph
 evaluation. Cure: IK work only on a proven IK-clean build —
 currently the project full build at `/opt/Blender` on the workstation
@@ -108,7 +107,7 @@ discovers a dropped channel the exporter never named. Cure:
 gate failure by definition. Audit reports against DESIGN.md
 §6's named losses per target before the artefact ships.
 
-**FBX treated as a format .** Symptom: sampled data
+**FBX treated as a format of record.** Symptom: sampled data
 with axis and scale conversions, no tangents, no face channels,
 and no specification to appeal to. Cure: FBX is transport
 through Blender's exporter under named settings only; glTF is
@@ -173,7 +172,7 @@ against an independent derivation, and label degenerate-source
 derivations non-transferable at first recording.
 
 **Numeric proxy carrying a verdict.** Symptom: a green metric
-beside a frame the user's eye rejects. Cure:  — numbers
+beside a frame the user's eye rejects. Cure: the SHOULD statement — numbers
 support, the rubric-scored judged-size comparison against the
 SHOULD statement carries, and the user's eye overrules any
 agent PASS.

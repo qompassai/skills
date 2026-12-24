@@ -3,7 +3,7 @@
 Route B assumes a batteried canonical rig exists. This reference
 owns how a mesh that did **not** come from the template — a lumen
 output, a new cast member, a studied-game-derived mesh — acquires
-one. Survey and spike : `records/`
+one. Survey and spike: `records/`
 (SURVEY.md, SPIKE.md, 2026-11-27). Read them before re-litigating
 the route choice.
 
@@ -32,12 +32,12 @@ A deterministic tool, built in rungs F0–F3 (scope in SPIKE.md):
    own torso-front weight — the A10.1 named failure made
    impossible structurally, not tuned away), sharpened until the
    battery's under-rotation is ≤2°.
-4. **The A10.1 battery runs as its own gate.** A fitted rig
+4. **The A10.1 battery runs as the tool's own gate.** A fitted rig
    that fails the battery is a starting rig, labelled as such;
    it does not advance to an animation verdict.
 
 Spike evidence (Kaisa, unrigged, 110,594 verts): end-to-end 32 s
-on a loaded the workstation; battery FAIL on v0 weights (achieved angles
+on a loaded workstation; battery FAIL on v0 weights (achieved angles
 −4.6°…−8.8° under target; arm→belly leak 2.65%) — the failure that
 defines rung F1's work, measured instead of asserted.
 
@@ -45,8 +45,8 @@ defines rung F1's work, measured instead of asserted.
 
 MIA (MIT, CVPR 2025) predicts joints + weights for the fixed
 Mixamo skeleton — the canonical core's own topology — in <1 s.
-It is the quality-ceiling candidate and is **not adopted**: per
- it earns adoption only through a behavioural probe (its
+It is the quality-ceiling candidate and is **not adopted**: per the standing ruling
+it earns adoption only through a behavioural probe (its
 own venv — the pinned torch/bpy stack must not touch the Blender
 5.3 bench; same mesh, same battery, plus one true ~6.7-head mesh;
 its numbers against canonical-fit's decide). Provenance note of

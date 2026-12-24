@@ -3,33 +3,33 @@
 ## Which sibling skill, when
 
 - **Measure or score reference motion, or build a grammar
-  atlas:** `an external guide`. Grammar first, then
+  atlas:** `game-motion-extract-grammar-atlas`. Grammar first, then
   authoring — a recreation is gated against the atlas's battery.
 
 - **Author in a measured cadence grammar:** the family skills,
   chosen by the piece's construction, not its look —
-  `an external guide` (one micro-cycle, closed by
-  construction), `an external guide` (holds are the
-  default, motion interrupts), `an external guide`
-  (discrete drawing substitution), `an external guide`
-  (one drawing, small cycles only), `an external guide`
-  (exposure table is the timing), `an external guide`
-  and `an external guide` (the frame never parks, on
-  a 3-frame or a seconds-long cycle), `an external guide`
-  (one slow cycle stated briefly), `an external guide`
-  (a narrative span returning frame-exact), `an external guide`
-  (pixel idle loops), `an external guide` (rigged 2D
-  puppets), `an external guide` (the same medium's
+  `game-nsfw-grammar-author-seamless-micro-loops` (one micro-cycle, closed by
+  construction), `game-nsfw-grammar-author-held-cel-animation` (holds are the
+  default, motion interrupts), `game-nsfw-grammar-author-drawn-pose-cadence`
+  (discrete drawing substitution), `game-nsfw-grammar-author-held-composition-2d`
+  (one drawing, small cycles only), `game-nsfw-grammar-author-image-chain-sequences`
+  (exposure table is the timing), `game-nsfw-grammar-author-full-cadence-scenes`
+  and `game-nsfw-grammar-author-long-cycle-full-cadence` (the frame never parks, on
+  a 3-frame or a seconds-long cycle), `game-nsfw-grammar-author-short-cycle-vignettes`
+  (one slow cycle stated briefly), `game-nsfw-grammar-author-frame-exact-long-loop`
+  (a narrative span returning frame-exact), `game-nsfw-grammar-author-pixel-art-micro-loops`
+  (pixel idle loops), `game-nsfw-grammar-author-tweened-puppet-loops` (rigged 2D
+  puppets), `game-2d-author-weighted-mesh-puppet` (the same medium's
   construction grammar — part-set faces, baked-blink idles,
   reactions over a shared body cycle),
-  `an external guide` (tweened foreground
-  under an independent graphic layer), `an external guide`
+  `game-nsfw-grammar-author-tweened-panel-motion` (tweened foreground
+  under an independent graphic layer), `game-nsfw-grammar-author-smooth-3d-interpolation`
   (phrases and offset secondary cycles in real-time 3D),
-  `an external guide` (locked camera, tempo carries the
-  beats), `an external guide` (moving light isolated by
-  darkness), `an external guide` and
-  `an external guide` (set discipline across hands),
-  `an external guide` (reaction timing carries
+  `game-nsfw-grammar-author-cinematic-locked-3d` (locked camera, tempo carries the
+  beats), `game-nsfw-grammar-author-emissive-3d` (moving light isolated by
+  darkness), `game-nsfw-grammar-author-house-style-3d-ensemble` and
+  `game-nsfw-grammar-author-multi-animator-3d-set` (set discipline across hands),
+  `game-nsfw-grammar-author-dialogue-ensemble-scenes` (reaction timing carries
   dialogue).
 
 - **Direct 2D performance** (layered primary, secondary, ambient
@@ -46,7 +46,7 @@
   pose constraints and is gone). Sprite tooling discipline:
   `dev-lua-aseprite-apply-tiger-style`.
 
-- **Specify or measure a face:** `an external guide` for
+- **Specify or measure a face:** `game-nsfw-face-specify-nsfw-face-states` for
   the state taxonomy and target bands, `game-face-measure-face-state`
   for the deterministic gate, `game-face-plausibility-gate` for
   whether a face could exist at all. These are Rule 10's
@@ -63,6 +63,6 @@
 
 - **Upstream of animation:** character identity, anchors, and
   art governance live in `game-character-produce-character-art`;
-  mature sprite variants in `an external guide`.
+  mature sprite variants in `game-nsfw-character-build-mature-avatars`.
   Animation consumes their admitted outputs and never
   re-derives them.

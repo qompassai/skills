@@ -2,11 +2,11 @@
 name: game-authoring-animate-a-character
 description: >-
   Take a character from "animate this" to a gated, shippable result: route
-  selection across code-authored motion clips ~/app the
+  selection across code-authored motion clips (torogao-motion-clip/2), the
   model workflow (canonical-base rig, Blender bench, A10.1 bend battery,
   A10.2 export census), the sprite/2D route, and hybrids; the
   reference-frame intake pattern (provenance, never shipped pixels);
-  per-route procedures with their gates (identity lock Step 0, 
+  per-route procedures with their gates (identity lock Step 0, code-as-animation
   determinism, Rule 10 expression proof, source-realisation comparison
   before any finished-class label, realised-playback proof,
   verdict-pack discipline); and the
@@ -31,33 +31,33 @@ artefact: a hand writes poses and curves into a frozen, hashed
 spec, the compiler and renderer turn it into motion, and the
 gates judge the exported artefact, not the editor view.
 
-The design  is the the engine hand-animation programme:
-`~/app` (DESIGN.md,
+The design of record is the Torogao hand-animation programme:
+`records/` (DESIGN.md,
 PLAN.md, STANDARDS.md, TOOLING.md). The programme goal it serves
-is `~/goals/solve-the-cross-medium-animation-pipeline/`
+is `goals/solve-the-cross-medium-animation-pipeline/`
 — one pipeline across 2D rig, sprites, pixel art, 3D skeletal,
-cel and composite, at Laplace3D parity or better ().
+cel and composite, at Laplace3D parity or better.
 
 ## Doctrine — the non-negotiables
 
-- **Shipped animation is code ().** A frozen, hashed scene
+- **Shipped animation is code.** A frozen, hashed scene
   spec or motion clip goes through the timeline compiler to
-  rig/curve data, rendered by ~/app Diffusion image-to-
+  rig/curve data, rendered by torogao/lumen. Diffusion image-to-
   video is reference only and never ships. The Kama bake-off
   closed this question: every generative route failed contact,
   identity, or loop closure; hand-authored pose sequences were
   exact and loop-closed because they ARE spec data.
 
-- **Identity lock is Step 0 ().** No animation work on a
+- **Identity lock is Step 0.** No animation work on a
   character whose identity is not locked against canonical
   references (silhouette, palette, face/body proportions).
   Thumbnail recognizability is ruled by the user's eye.
-  **Keeper-portrait precedence:**
-  for characteristics in body/animation specs , the
+  **Keeper-portrait precedence (user ruling, 2026-12-01):**
+  for characteristics in body/animation specs of record, the
   keeper portrait governs over pin measurements — pins are
   artefact evidence; conflicts are reported and the portrait
   governs the canon entry. This includes cross-keeper rulings
-  (e.g. Alma's hair is governed by the  keeper, not the
+  (e.g. Alma's hair is governed by the keeper of record, not the
   cow-maid keeper). Record:
   `records/`.
 
@@ -102,7 +102,7 @@ cel and composite, at Laplace3D parity or better ().
   baked, approximated, or dropped. A loss found in the artefact
   but absent from its report fails the gate.
 
-- **Terms follow the project register ()** at
+- **Terms follow the project register** at
   `records/`:
   project-neutral text in glTF terms (animation, skin, joints,
   morph targets); platform sentences in the platform's own
@@ -110,16 +110,17 @@ cel and composite, at Laplace3D parity or better ().
 
 ## The rig lessons ledger — read at start, append at close
 
-Cross-rig lessons are passed along as found: the living ledger is
+Cross-rig lessons are passed along as found (user ruling,
+2026-11-27): the living ledger is
 `records/`, binding every
-rig, autorig, mocap, toon, and clip pass. At pass start, read
-it and name in the brief or plan which entries the task
-applies. At pass close, append any transferable lesson in the
+rig, autorig, mocap, toon, and clip lane. At lane start, read
+it and name in the brief or plan which entries the lane
+applies. At lane close, append any transferable lesson in the
 ledger's entry shape (mechanism, evidence with record path and
 numbers, applies-to, status); append-only, corrections as dated
 addenda, never silent edits (Rule 13). Per-girl register facts
 stay labelled with applies-to naming that girl only and are
-never generalised to the collection without their own evidence and
+never generalised to the fleet without their own evidence and
 dated entry.
 
 ## Route selection
@@ -127,10 +128,10 @@ dated entry.
 Pick the route before touching anything. Most real work is one
 primary route plus named sub-routes.
 
-| Route | Artefact  | Choose when |
+| Route | Artefact of record | Choose when |
 |---|---|---|
-| A. Code-authored clips | `~/app` document written directly as data | The motion is pose-sequence shaped; loops and production batches (the Kama pattern); no batteried rig exists yet or none is needed; determinism is paramount |
-| B. Model workflow | Frozen clip frozen from a Blender action on a canonical-base rig, **or a rig arriving as a parametric build** | The character has (or is getting) a canonical rig; nuanced 3D performance; cast-wide reuse matters — one bone hierarchy serves the cast, so one pose library serves everyone. A rig may also arrive as a parametric build: the project builder authors skeleton + weights + panel from the spec in one pass (ledger L-159) — there is no transfer step; the fit-pass gates become the verification surface |
+| A. Code-authored clips | `torogao-motion-clip/2` document written directly as data | The motion is pose-sequence shaped; loops and production batches (the Kama pattern); no batteried rig exists yet or none is needed; determinism is paramount |
+| B. Model workflow | Frozen clip frozen from a Blender action on a canonical-base rig, **or a rig arriving as a parametric build** | The character has (or is getting) a canonical rig; nuanced 3D performance; cast-wide reuse matters — one bone hierarchy serves the cast, so one pose library serves everyone. A rig may also arrive as a parametric build: the project builder authors skeleton + weights + panel from the spec in one pass (ledger L-159) — there is no transfer step; the fit-lane gates become the verification surface |
 | C. Sprite / 2D | Scene spec plus sprite/puppet/cel assets | The character lives in 2D: sprite sheets, pixel art, rigged puppets, held cels, image chains |
 | D. Hybrid | A named chain of A/B/C artefacts | Drawn intent must become 3D poses; a sprite must become a 3D character; keyed motion needs shader secondary life; a 2D reference set drives any of the above |
 | E. SFM session | SFM session + its image-sequence render, over a compiled MDL set | A Source-format cast and a hand-keyed performance in Source Filmmaker are the destination — **entry-gated destination, not a bench today** (see routes.md Route E for the entry criteria and their status) |
@@ -143,7 +144,7 @@ primary route plus named sub-routes.
   points back to `game-character-produce-character-art` — animation
   never precedes identity.
 
-- **What ships where?** An engine target (Unity, Unreal,
+- **What ships where?** An engine target (Torogao, Unity, Unreal,
   Godot, Bevy) needs the clip form and its exporter, so A or B.
   A sprite game or companion surface needs C's asset forms. A
   loop must close mechanically, which every route can prove, but
@@ -161,7 +162,7 @@ primary route plus named sub-routes.
   admission: `motion-clip-check --freeze` with per-clip freeze
   hashes recorded, an admitted-clips list gating playback, and
   non-admitted clips refused by name; admission re-derives the
-  canon pin (practice : Solenne FOLLOWON §3;
+  canon pin (practice of record: Solenne FOLLOWON §3;
   EMULATION-RESTAGE-RECORD §§2–3, admission 12 → 14 clips).
   Spec freeze alone (gate 4) is not admission.
 
@@ -191,7 +192,7 @@ Pose library, drawn pose sheets, retargeting, Motion Matching, shader animation,
 1. **Identity lock (Step 0).** Locked references on file; the
    work names them. Unlocked character, no work.
 
-2. **SHOULD statement ().** Before authoring, write what
+2. **SHOULD statement.** Before authoring, write what
    should be seen: poses, beats, expression, loop behaviour.
    The verdict compares seen against this statement, at judging
    size, under a written rubric. Numeric proxies support a
@@ -201,7 +202,7 @@ Pose library, drawn pose sheets, retargeting, Motion Matching, shader animation,
    derived character — elbow, knee, shoulder, hip, spine at the
    battery angles, rendered at judging size and measured —
    before any animation verdict. The gating measurement is
-   **rotation-from-rest**; the
+   **rotation-from-rest** (user ruling, 2026-11-30); the
    absolute anatomical read is recorded as a diagnostic only,
    never a verdict input (ledger L-101). The elbow/knee
    application rotates about each joint's **measured flexion
@@ -227,7 +228,7 @@ Pose library, drawn pose sheets, retargeting, Motion Matching, shader animation,
    mismatch against the blend.
 
 5a. **Panel completion (panelbar).** The face panel is complete
-   against the base panel  — 56/56 `Fac_` keys
+   against the base panel of record — 56/56 `Fac_` keys
    (panelbar 56/56) — measured on the artefact, not assumed
    from the build (`records/`).
 
@@ -246,7 +247,7 @@ Pose library, drawn pose sheets, retargeting, Motion Matching, shader animation,
    materially), with rig preservation byte-identical
    (`records/` §1).
 
-6. **Twin criterion ().** Double-render byte-identical on
+6. **Twin criterion.** Double-render byte-identical on
    the same target, judged after stripping Blender Date and
    RenderTime PNG chunks, with a measured last-bit GPU noise
    floor accepted per take when recorded. The instrument is full
@@ -263,7 +264,7 @@ Pose library, drawn pose sheets, retargeting, Motion Matching, shader animation,
 8. **Expression proof (Rule 10).** Judged-size stills; the
    mechanism named from the channel list; face claims measured
    with `game-face-measure-face-state` against the state spec in
-   `an external guide` where that taxonomy applies.
+   `game-nsfw-face-specify-nsfw-face-states` where that taxonomy applies.
 
 8a. **Source-realisation comparison — before any finished-class
    label.** When the SHOULD statement derives from a source clip
@@ -299,12 +300,12 @@ Pose library, drawn pose sheets, retargeting, Motion Matching, shader animation,
    authored cadence, interpolation, renderer, or presenting
    surface — so a surface limit is never re-diagnosed as an
    authoring defect, or the reverse. Playback proof runs in an
-   isolated instance the task owns, never attached to the
+   isolated instance the lane owns, never attached to the
    user's live editor or terminal session, and the driver is
    stopped and verified gone at proof end; a proof that needs
    the user's own session is requested, never assumed.
 
-9. **Verdict pack ().** Annotated frames, an honest FAIL
+9. **Verdict pack.** Annotated frames, an honest FAIL
    exemplar beside each item where one exists (never
    fabricated), a one-sentence stakes line, the decision region
    cropped large. Scored on the bake-off rubric: contact
@@ -333,8 +334,8 @@ pressure in written and implicit modes (Vase Test design,
 re-run in full on any change to the persona prompt, the card,
 or the serving model, with results in the verdict pack. Card
 authoring, revision, and the form gate live in
-`an external guide`; this skill carries the gate's place in
-the stack only. Roadmap items the engine R-901 and the engine R-901
+`game-design-author-boundary-card`; this skill carries the gate's place in
+the stack only. Roadmap items ardor R-901 and torogao R-901
 were filed unchecked 2026-12-12 and the gate had not yet run
 for any persona at that date.
 
@@ -343,7 +344,7 @@ Per-route procedures with their route-specific gates are in
 
 ## Intake — reference frames as provenance
 
-Reference material enters through an intake record, never by being dropped in a folder, and no pixel of an intake frame ships (). The register fields, carried-defect and not-included rules, corpus grammar feedstock, and worked example are in [references/intake.md](references/intake.md); open it before writing an intake record.
+Reference material enters through an intake record, never by being dropped in a folder, and no pixel of an intake frame ships. The register fields, carried-defect and not-included rules, corpus grammar feedstock, and worked example are in [references/intake.md](references/intake.md); open it before writing an intake record.
 
 ## Failure modes
 
@@ -361,7 +362,7 @@ The routing catalogue - grammar family, 2D performance, sprite-to-3D, face instr
 
 ## Available connectors
 
-- [Blender](~/custom-connectors/custom.blender/CONNECTOR.md) for driving Blender on the workstation: census, embedded-image extraction, headless single-frame renders. The model-workflow bench runs through it and the workstation directly.
+- [Blender](custom-connectors/custom.blender/CONNECTOR.md) for driving Blender on the workstation: census, embedded-image extraction, headless single-frame renders. The model-workflow bench runs through it and the workstation directly.
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 
@@ -376,3 +377,9 @@ The routing catalogue - grammar family, 2D performance, sprite-to-3D, face instr
 - [references/failure-modes.md](references/failure-modes.md) — the proven failure catalogue and cures; open it when a run fails or a gate result looks wrong.
 - [references/sibling-skills.md](references/sibling-skills.md) — craft-skill routing; open it when routing work to a sibling.
 - [references/autorig.md](references/autorig.md) — getting a foreign mesh onto the canonical hierarchy by canonical-fit; open it when a character has no template-derived rig.
+
+## Intake addendum 2026-12-24 — Three-pass verdict packs
+
+Method adapted clean-room from astra-3d-studio's review discipline (repo unlicensed — method only, restated), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+Every visual verdict pack carries three passes of the same frame at the same timestamp: **final** (materials and light as shipped), **clay** (single neutral material, same light — form judged alone), and **wire** (topology over shaded form — edge flow judged alone). Each pass is captioned with its class (fixture / construction / finished, hero-review rule 9); only the final pass may carry quality language. The frame address (timestamp + pass) must reproduce the identical image on re-render — a pack whose address does not reproduce is evidence of nothing and is re-run, not debated.

@@ -21,7 +21,7 @@
   name-matching is forbidden.
 
 - **Motion Matching / pose search** (B, H7; proven as a
-  mechanism 2026-12-04, industry-methods pass 6): locomotion
+  mechanism 2026-12-04, industry-methods lane 6): locomotion
   assembled from a pose-search database over frozen clips on
   ONE characterisation — every frame a candidate, indexed by
   future root trajectory (+10/+20/+30 f, root-local) + FK foot
@@ -64,10 +64,10 @@
   (tooled: `puppet_draw_order_derive`), and correction rounds
   recorded as original/delta/final adjustment records
   (validated by `puppet_adjustment_validate`) — under the
-  construction grammar of `an external guide` §2A.
+  construction grammar of `game-2d-author-weighted-mesh-puppet` §2A.
   Proposals are gated like any other route's output; a part
   that matches nowhere is a named failure, never a guess.
 
 - **Reference video** (any route): img2video and studied clips
   feed timing and grammar study only (`media-img2video-produce`,
-  `an external guide`). Their pixels never ship.
+  `game-motion-extract-grammar-atlas`). Their pixels never ship.

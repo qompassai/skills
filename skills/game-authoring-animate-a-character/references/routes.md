@@ -3,12 +3,12 @@
 Companion to SKILL.md. The gate stack in SKILL.md applies to
 every route in order; this file carries each route's procedure
 end to end and the gates that are specific to it. Design
-citations are to `~/app`
+citations are to `records/`
 (DESIGN.md, PLAN.md, STANDARDS.md, TOOLING.md).
 
 ## Route A — Code-authored motion clips
 
-The artefact is a `~/app` document written
+The artefact is a `torogao-motion-clip/2` document written
 directly as data: header (rig identity by hierarchy hash,
 rational rate, integer frame range, loop range), channels in
 glTF terms (joint TRS, morph-target weights under Fac_ names,
@@ -72,9 +72,9 @@ bench is Blender 5.3 (the project full build at `/opt/Blender`
 on the workstation, proven IK-clean) plus the adopted minimal
 stack (TOOLING.md DECISION): core pose library and NLA, Copy
 Global Transform, AnimAll, Commotion, and the one project
-extension (the H2 converter wearing the the engine bench panel,
+extension (the H2 converter wearing the Torogao bench panel,
 including its thin NLA layer front). No paid add-ons; Animation
-Layers is NOT ADOPTED.
+Layers is NOT ADOPTED (user ruling 2026-11-27).
 
 ### Procedure
 
@@ -120,7 +120,7 @@ Layers is NOT ADOPTED.
 
 - Poses: elbow 110°, knee 100°, shoulder overhead, hip, spine —
   the canonical-base BRIEF Amendment A10 set.
-- **Measurement convention:** the gate
+- **Measurement convention (user ruling, 2026-11-30):** the gate
   reads **rotation-from-rest** — for elbow/knee, the skeletal
   rest-included minus posed-included angle against the applied
   angle ±2°; hip/shoulder/spine skeletal reads are rest-vs-posed
@@ -128,11 +128,12 @@ Layers is NOT ADOPTED.
   (180° − posed included) is recorded in every battery record as
   a **diagnostic only, never a verdict input** — a rest bend
   carried into the anatomical figure both masked real rotation
-  shortfalls (Collection-A template: ~7° elbow / ~12° knee) and
-  fabricated one (Prima's elbow). The instrument 
+  shortfalls (Fleet-A template: ~7° elbow / ~12° knee) and
+  fabricated one (Prima's elbow). The instrument of record
   (`measure_battery.py`) emits the from-rest read and computes
   the verdict itself; ledger L-101.
-- **Application axis:** the elbow/knee rotation is applied about the
+- **Application axis (user ruling, 2026-11-30, axis
+  amendment):** the elbow/knee rotation is applied about the
   joint's **measured flexion axis** — the segment-plane normal
   from rest joint positions on the battery's own triples, sign
   probed by closure at 10° — never bone local X. On the
@@ -215,34 +216,34 @@ Layers is NOT ADOPTED.
   retargets die. The unmapped-joint refusal is demonstrated in
   the open, not just coded.
 
-### MMD intake — pmx-import/1 + vmd-import/1 (landed 2026-12-04, Pass R8)
+### MMD intake — pmx-import/1 + vmd-import/1 (landed 2026-12-04, Lane R8)
 
 - **Models:** `pmx_census` / `pmx_convert` (lumen-factory) take a
-  PMX to a census record or a GLB on the the engine basis (LH→RH:
+  PMX to a census record or a GLB on the torogao basis (LH→RH:
   negate Z, quaternion x/y negated, scale profile data 0.08);
-  `gltf_ingest` lowers the GLB to a `~/app`
-  record and its `mmd-ingest-check` validates it. Mapping
+  `gltf_ingest` lowers the GLB to a `torogao-mmd-ingest/1`
+  record and torogao's `mmd-ingest-check` validates it. Mapping
   is the committed profile `mmd-profile/1.ron` — data, never
   code. Zero-silent-drop law: anything unmapped is ledgered by
   name in the record (unmapped bones/morphs, IK bones, joint
   limits/springs, collision, unclaimed rigids).
 - **Motion:** `vmd_convert <in.vmd> <out.json>` (lumen-factory)
-  emits a registry-shaped `~/app`: 30→60 Hz
+  emits a registry-shaped `torogao-motion-clip/1`: 30→60 Hz
   retime, frame map `take = source * 2`, per-channel bezier
   bake (position eased lerp, rotation slerp, morph linear),
-  source SHA-256 in provenance. its `vmd-clip-check`
+  source SHA-256 in provenance. Torogao's `vmd-clip-check`
   validates the clip against the profile before any consumer
   loads it. IK on/off toggles and camera/light/shadow tracks
   are provenance/ledger material, never silently dropped;
   unmapped bones/morphs are ledgered by name (unknown SJIS
   names as hex, never lossy-decoded).
 - **Branches:** `main` in both lumen
-  (99ee0e2) and the engine (71390514), unpushed. Gates :
+  (99ee0e2) and torogao (71390514), unpushed. Gates of record:
   successor-corpus census 138/138, ingest round-trip 29/29,
   fixture clip cross-repo PASS, planted corrupt-PMX control
   refused by name, GLB twin-run byte-identical. Record:
   `records/`.
-- **Licence fence ():** MMD corpora are RE material —
+- **Licence fence (Bloch):** MMD corpora are RE material —
   census and knowledge only. No corpus asset ever enters a
   landed tree; repo fixtures are project-authored synthetics.
   The gate corpus holds no VMD files, so VMD is gated against
@@ -280,7 +281,7 @@ Layers is NOT ADOPTED.
 
 ## Route C — Sprite / 2D
 
-The character lives in drawn or pixel form.  still
+The character lives in drawn or pixel form. The code-as-animation doctrine still
 governs what ships in a game: motion is authored into the
 scene spec or the sprite asset set deterministically; the
 grammar skills own the constructions.
@@ -360,7 +361,7 @@ event, not a shortcut.
   character is built on the canonical rigged base, exported
   through thin per-engine adapters. From the first batteried
   rig onward it is Route B work; the sprite remains the
-  identity reference .
+  identity reference of record.
 
 - **Reference frames → any route (intake).** The Umbra pattern
   (SKILL.md): frames registered as provenance, posed against,
@@ -373,7 +374,7 @@ event, not a shortcut.
   the profile revision it rendered against.
 
 - **Reference video → timing study → authored clips.**
-  `an external guide` measures the reference
+  `game-motion-extract-grammar-atlas` measures the reference
   (motion series, cycle, camera class, face-state beats); the
   authored clip is then gated against the atlas battery. The
   reference's pixels and motion data never enter the artefact —
@@ -386,10 +387,11 @@ event, not a shortcut.
 The destination route for a Source-format cast: the character
 is performed by hand inside Source Filmmaker — pose-to-pose
 keying in the graph editor over an animation set — and SFM's
-image-sequence render is the artefact . This is the
+image-sequence render is the artefact of record. This is the
 "human-animated" core of the PteJack/SFM study programme
 (`records/`, MAPPING.md M-1;
-: SFW mechanism — SFM hosting of adult scenes is out of scope for
+Bloch: SFW mechanism — SFM hosting of adult scenes is the
+consuming NTRanch lane's business and is never written into
 this skill). SFM output reads as human-animated because it is:
 every channel is hand-keyed spline work, with no generative
 step anywhere in the chain.
@@ -466,7 +468,7 @@ Banked in the programme tree's `extractions/`, pointed to
 from here, used as lookup reference only: **A-12** (SFM
 console CVarList, ~2,915 commands — index of coverage in the
 record), **A-15** (SFM Python reference — the session API
-surface; the project's  code-as-animation doctrine has
+surface; the project's code-as-animation doctrine has
 its direct analogue here, and any future scripted-session
 work starts from this record, not from memory), **A-14**
 (particle systems lookup across ~40 Source titles, index
@@ -489,7 +491,7 @@ reference model beside the build — same scene, lighting, camera,
 pose/expression, at judging size (ZZZ Yanagi primary; Evelyn where
 the panel lacks the feature). At motion rungs the reference
 animates through the same action; Laplace3D demo material is the
-motion reference . An item the panel cannot support is
+motion reference of record. An item the panel cannot support is
 named item-by-item, never substituted silently.
 
 **Census the morph panel before choreography (per model).** The
@@ -506,10 +508,10 @@ Read the record, not the headline.)
 
 **Anime-nyan tutorial techniques — project dispositions.** The 14
 screened Blender/Houdini adult-animation tutorials (determinations
-, `records/`;
+of record, `records/`;
 extraction records on the workstation) teach: two-body sex-loop authoring
 with contact constraints and cyclic closure; anatomy animation via
-shape keys (vertex morph targets,  terms) with drivers;
+shape keys (vertex morph targets, project-register terms) with drivers;
 NLA retiming of authored loops; cloth-sim breast physics; FLIP
 fluid effects (Houdini → Blender); MMD/XPS garment attachment;
 porn-lighting and colour grading. Dispositions: contact-constraint
@@ -517,18 +519,18 @@ loop authoring, shape-key anatomy channels, and NLA retiming are
 ADOPTED SHAPE for Routes A/B (they are how authored loops are
 built and retimed here). Cloth-sim physics and FLIP fluids are
 STUDY/REFERENCE ONLY — shipped secondary motion in this project is
-authored (springs / keyed follow-through under ), never a
+authored (springs / keyed follow-through under the code-as-animation doctrine), never a
 simulation bake; a sim may inform a SHOULD statement, never the
 artefact.
 
 **Amendment (user commission 2026-12-04, Full Incorporation
-programme Pass R3 — the P9 disposition review answered):** a
+programme Lane R3 — the P9 disposition review answered):** a
 bounded sim-bake route now exists alongside the disposition above.
 A Blender cloth / Mantaflow FLIP simulation may be baked at
 authoring time and sampled onto a rig ONLY through the
-sim-to-freeze pipeline (`tools/sim-to-freeze/` on the engine branch
+sim-to-freeze pipeline (`tools/sim-to-freeze/` on torogao branch
 `main`): pinned class presets, twin-run
-byte-identical bake, freeze into `~/app`, admission
+byte-identical bake, freeze into `torogao-motion-clip/2`, admission
 by freeze hash, replay by the clip evaluator alone (replay never
 re-simulates). What ships is the frozen clip, never the solver and
 never a cache. The authored-springs route remains the default for
@@ -546,11 +548,11 @@ artefact by any other path.
 
 Pure record-keeping of verified facts; no gate or standard is
 changed by this section. Full table: goal notes
-`~/goals/solve-the-cross-medium-animation-pipeline/agent_notes/2026-11-29/`.
+`goals/solve-the-cross-medium-animation-pipeline/agent_notes/2026-11-29/`.
 
 - **Route A** is proven offline (~100 frozen clips, 10 characters;
   MoonDeep tranche-1 28 clips, user admissions 27/28) but the /2
-  validator+compiler is NOT on the engine main — it lives on branch
+  validator+compiler is NOT on torogao main — it lives on branch
   `main` (commit `d00f9b5`); the
   H0/H1/H2 hand-animation branch (`30dd0f0`) is local-only. Merges
   need user rulings. Known sampler defect L-45: Blender proof
@@ -571,14 +573,14 @@ changed by this section. Full table: goal notes
   `records/`.
 - **A10.1 has run on the canonical base (Prima) for the first
   time** (2026-11-29): originally 4/5 PASS, leak 0.0%, elbow FAIL
-  under the Collection-A rest-carry convention (skeletal 113.87° vs
+  under the Fleet-A rest-carry convention (skeletal 113.87° vs
   110±2) while rotation-from-rest reads 108.76° (in band).
   **Convention RULED by the user 2026-11-30: rotation-from-rest
   gates; the anatomical read is diagnostic only.** Prima's record
   was re-issued under the ruling (Rule 13): still 4/5 — the elbow
   now PASSes and the **knee FAILs** (from-rest 87.74° vs 100±2;
   its anatomical PASS was carried by her 11.64° knee rest bend).
-  The same re-derivation flips the Collection-A template rigs' elbow
+  The same re-derivation flips the Fleet-A template rigs' elbow
   and knee (from-rest ≈102.5–103.0° / ≈87.8–88.7°): Lana's and
   Sloane's records are re-issued FAIL (3/5); the seven MoonDeep
   verdicts are computed in the execution record and their record
@@ -587,7 +589,7 @@ changed by this section. Full table: goal notes
   back; ledger L-37, L-101. Records:
   `records/`;
   execution: `records/`.
-  **Axis amendment:**
+  **Axis amendment (user ruling 2026-11-30, same morning):**
   the from-rest shortfalls were then proven to be the local-X
   application's geometry, not the rigs — re-derived battery
   rotating about the measured flexion axis re-issues **all ten
@@ -606,14 +608,15 @@ changed by this section. Full table: goal notes
   proven in production but their README deployment has never run
   (user-verdict gate), and their generated-halves construction
   sits in unresolved tension with this file's "no generated
-  frames" gate — classification is an user ruling, pending.
+  frames" gate — classification is a user ruling, pending.
 - **Sprite → 3D (Route D chain):** the lumen factory is P0–P6
   complete (2026-10-18) and Séraphine sprite→GLB is proven; the
   Route B leg (battery + clip on a factory rig) has never run.
-  Lumen is the project SFW engine and its SFW sibling; the shared animation core is the
-  bridge between them under  law.
+  Lumen is the project SFW engine and torogao's SFW sibling
+  (user ruling 2026-11-29); the shared animation core is the
+  bridge between them under Bloch law.
 - **Delivery (H4) is the pipeline's last-mile gap:** no engine
-  exporter exists; the the engine trial viewer (on main) is the one
+  exporter exists; the torogao trial viewer (on main) is the one
   proven playback surface; zero game builds have ever played a
   pipeline clip. H3 (pose library) not started; H5 paper only;
   H6 partial at the H0 validator (Naga never invoked); VAT paper
@@ -626,19 +629,19 @@ changed by this section. Full table: goal notes
 
 ---
 
-## Voice/SFX attachment rung (landed 2026-12-04, programme pass R13)
+## Voice/SFX attachment rung (landed 2026-12-04, programme lane R13)
 
 A frozen motion clip gains its voice/SFX track as frozen spec
-content through the `~/app` crate (the engine tree,
+content through the `torogao-audio-attach` crate (torogao tree,
 branch `main`): a hand-authored
-`~/app` names the clip, an optional rendered
+`torogao-audio-attach-spec/1` names the clip, an optional rendered
 video of it, and tracks (role `voice`|`sfx`, source asset,
 frame offset, gain, `trim`|`tile` fit). `attach` produces a
 bundle — the clip copied in, each track prepared sample-exactly
 at 48 kHz (exact silence before its offset, cut/tiled at the
 clip's exact sample length), an in-process integer mix
 (byte-identical on twin runs), an attached MP4 when a render is
-supplied, and the manifest `~/app` binding
+supplied, and the manifest `torogao-audio-attachment/1` binding
 clip SHA-256 ↔ per-track source/prepared SHA-256 ↔ frame/sample
 timing, with the tolerance stated in the manifest. `verify` is
 fail-closed and mechanical: hashes recomputed (a mismatch is
@@ -649,16 +652,16 @@ must carry an audio stream whose start/duration agree with the
 clip within tolerance. A silent mix is refused at attach time —
 the silent-loop defect cannot be re-created through this rung.
 
-Reuse, never parallel stacks: voice assets are the tool voice-lock
+Reuse, never parallel stacks: voice assets are torori voice-lock
 WAVs and the manifest cites the voice record (identity, lock
 state, freeze hash — Sloane's is `anchored`, not ear-admitted;
 the citation carries the state, it does not upgrade it); SFX
-assets are WAV renders of `~/app` recipes via
-the the engine-cli `audio-render` tool (`sfx/` index );
+assets are WAV renders of `torogao-audio-recipe/1` recipes via
+the torogao-cli `audio-render` tool (`sfx/` index of record);
 stage labels use the vocalization S0→S4 vocabulary
-(`~/app`); finished bundles still pass
+(`records/`); finished bundles still pass
 the media-QA gate before delivery. Files only — nothing is
-played (audio-silence rule). Gate demonstration :
+played (audio-silence rule). Gate demonstration of record:
 Sloane `sloane/kama/VI-compass-S2S3` (motion-clip/2, 61 frames
 @ 24 fps; its render's stock AAC track measured −91 dB, i.e.
 digital silence) attached with her anchored voice line +
@@ -668,5 +671,5 @@ identical, planted hash corruption refused by name. One honest
 media-QA finding stands: `truncation` FAIL on the attached MP4
 because a loop attachment is cut mid-sound at the loop boundary
 by construction — a boundary-fade option is the named follow-on,
-not yet built. Pass record:
+not yet built. Lane record:
 `records/`.

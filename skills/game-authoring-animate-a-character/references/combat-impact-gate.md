@@ -9,7 +9,7 @@
     docstring was corrected to the enforced 0.5 px (it previously
     said 2 px, the divergence noted at adoption), changing the
     hash from `b8a19678…`; behaviour unchanged, gate numbers
-    reproduced byte-for-byte in build-out pass V2,
+    reproduced byte-for-byte in build-out lane V2,
     `records/` §2 F-2), run on
     the rendered artefact at its native rate, fixed decode
     160 px wide grayscale, first 30 s. The gate requires exit 0 (PASS); exit 1 (FAIL) blocks
