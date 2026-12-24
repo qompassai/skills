@@ -1,23 +1,20 @@
 ---
 name: ai-mcp-mcp-tool-async-profile-annotations
 description: >-
-  Profile and cure MCP tool annotations on project MCP servers: the
-  four hints (readOnlyHint, destructiveHint, idempotentHint,
-  openWorldHint) with their spec meanings and defaults when omitted
-  (readOnly false, destructive true, idempotent false, openWorld
-  true — so an unannotated pure read presents as a destructive
-  open-world write), deriving each tool's true profile from its
-  handler (filesystem writes and overwrites, network reach,
-  repeat-call effects), the collection failure shapes (blanket write
-  profiles marking deletes non-destructive, posture formulas whose
-  idempotent rule degenerates, read-only tools that write), and the
-  standing caveat that annotations are hints, never guarantees.
-  Use when annotating MCP tools, auditing or curing a server's
-  annotation profile, writing a capability doc's §3 table, or
-  reviewing tools/list annotation output. Trigger keywords:
-  annotate MCP tools, tool annotations, readOnlyHint,
-  destructiveHint, idempotentHint, openWorldHint, ToolAnnotations,
-  annotation profile, spec defaults.
+  Profile and cure MCP tool annotations on project MCP servers: the four hints
+  (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with spec
+  meanings and omitted-defaults (readOnly false, destructive true, idempotent
+  false, openWorld true — so an unannotated pure read presents as a
+  destructive open-world write), deriving each tool's true profile from its
+  handler (filesystem writes and overwrites, network reach, repeat-call
+  effects), the collection failure shapes (blanket write profiles marking
+  deletes non-destructive, posture formulas whose idempotent rule degenerates,
+  read-only tools that write), and the caveat that annotations are hints,
+  never guarantees. Use when annotating MCP tools, auditing or curing a
+  server's annotation profile, writing a capability doc's §3 table, or
+  reviewing tools/list annotation output. Trigger keywords: annotate MCP
+  tools, tool annotations, readOnlyHint, destructiveHint, idempotentHint,
+  openWorldHint, ToolAnnotations, annotation profile, spec defaults.
 license: Apache-2.0
 ---
 
