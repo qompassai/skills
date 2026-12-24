@@ -38,4 +38,4 @@ authority stays with the repo and the user.
   pass record named above.
 - Not done: no agent has been observed with and without this skill, so
   it is unrated under `skill-trust-record` and untested in the
-  sense of `skills-write`.
+  sense of `fleet-skills-write`.

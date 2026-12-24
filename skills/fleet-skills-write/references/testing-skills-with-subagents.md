@@ -1,6 +1,6 @@
 # Testing Skills With Subagents — project reference
 
-Part of `skills-write`. Load this when creating or editing a
+Part of `fleet-skills-write`. Load this when creating or editing a
 skill, before deployment, to verify it works under pressure and resists
 rationalisation. This is the bulky methodology behind the RED / GREEN /
 REFACTOR cycle in `SKILL.md`; the main file carries the operative rules.

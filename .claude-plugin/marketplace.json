@@ -535,7 +535,7 @@
         "./skills/skills-generate-verification",
         "./skills/skills-maintain-formal-verification",
         "./skills/skills-maintain-verification",
-        "./skills/skills-write",
+        "./skills/fleet-skills-write",
         "./skills/spina-transcoder-drive",
         "./skills/state-verify",
         "./skills/tao-artifacts-keep",

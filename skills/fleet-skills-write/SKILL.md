@@ -1,5 +1,5 @@
 ---
-name: skills-write
+name: fleet-skills-write
 description: >-
   Writing, creating, or editing a project skill — a new custom skill under
   skills/, a material revision to an existing one, or a
@@ -28,7 +28,7 @@ not replace the mechanics around it:
 - **Homes** — custom skills live in `skills/` with the
   `local-` prefix, in a flat searchable namespace. Verify a landed skill
   resolves with `muse.skill_search`.
-- **Outcome recording** — `skill-trust-record` and
+- **Outcome recording** — `fleet-skill-trust-record` and
   `~/bin/skill-trust.py`: what happened when the skill was used,
   labelled by verification strength.
 
@@ -230,7 +230,7 @@ untested code.
 
 - [ ] Name uses only letters, numbers, hyphens, with the project
       `local-` prefix; frontmatter carries `name`, `description`, and
-      the `skill-trust-record` evidence block
+      the `fleet-skill-trust-record` evidence block
 - [ ] Description states triggering conditions only — no workflow
       summary — in third person, with searchable keywords
 - [ ] Skill addresses the specific baseline failures, and nothing
@@ -277,9 +277,9 @@ At authoring time the author records its own outcome as bookkeeping:
   --family <task-family-id>
 ```
 
-Per the tightened  rule (2026-11-22): rated weight comes only
-from `reviewer` or `independent` records. the assistant records outcomes at gate
-time as the default path; a task recording its own work labels it
+Per the tightened rule (2026-11-22): rated weight comes only
+from `reviewer` or `independent` records. The assistant records outcomes at gate
+time as the default path; a lane recording its own work labels it
 `self-reported` at recording time, and that label is never presented as
 rated evidence. The frontmatter evidence block starts at
 `strength: self-reported`, `supporting-families: 0`,
@@ -300,7 +300,7 @@ a human (the assistant / user) promotion after an audit — never automatically.
 - **Deployment is local.** A skill deploys by landing in
   `skills/` and resolving in `muse.skill_search`.
   There is no push-to-fork, commit, or contribute-back step in this
-  procedure:  governs all pushes, and any later publication is a
+  procedure: the standing ruling governs all pushes, and any later publication is a
   separate user-authorised act naming its exact scope.
 - **Testing never expands authorisation.** Pressure scenarios are
   prompts to subagents, not real work: a scenario that tempts an agent
@@ -365,14 +365,14 @@ testing stage is wired into project authoring — skills live in
 the `skill_creator` skill, and are verified with `muse.skill_search`;
 outcomes are recorded via `~/bin/skill-trust.py` as
 `self-reported` at authoring time, with rated weight only from
-reviewer/independently-verified records per the tightened  rule
+reviewer/independently-verified records per the tightened rule
 (the assistant records at gate time as the default path). The upstream
 delete-untested-changes absolutism ("delete means delete", for new
 skills and edits alike) is dropped under the project surgical-changes
 doctrine — untested work is held from deployment and labelled, never
 destroyed for process purity — and the deployment checklist's
 commit/push-to-fork and contribute-back steps are dropped: skills land
-in the local tree only, and  governs all pushes. Upstream's
+in the local tree only, and the standing ruling governs all pushes. Upstream's
 required-background dependency on its own TDD skill and its
 cross-runtime personal-skills paths are replaced by the project's
 verifier clause and the homes above. The full upstream testing
@@ -390,4 +390,16 @@ there are none, so an authored block is unbacked by construction — the
 2026-12-02 batch shipped seven `provisional / 0, self-reported` blocks
 that two consecutive review cycles had to dispose of. Evidence blocks
 are added later, by the gate (the assistant/user), from computed scores — see
-skill-trust-record. Unrated is a legitimate state, not a defect.
+fleet-skill-trust-record. Unrated is a legitimate state, not a defect.
+
+## Intake addendum 2026-12-24 — Provenance-by-artefact
+
+Convention adapted clean-room from MengTo/Skills (MIT), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+Provenance-by-artefact: when a skill is distilled from finished project work, its provenance line names the artefact it was extracted from (the shipped page, game, film, or run record) and where that artefact lives. A skill whose source artefact cannot be pointed at is marked as authored-from-principle, not extracted. Registry/index counts are reconciled against the tree (the directory listing is the source of truth), never carried from a README claim.
+
+## Intake addendum 2026-12-24 — Repo README shape
+
+Convention adapted clean-room from Mindrally/skills `readme-best-practices` (Apache-2.0), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+Repo README shape (human-facing, distinct from agent-consumed docs): line one states what the thing does and why anyone cares, in one sentence. The first worked example is copy-pasteable and appears before install instructions. Sections appear only when they carry real information, in this order: what it is → example → install/quick start (target: running in under a minute, no placeholder values) → features (table over bullet prose) → limits. No badges for pipelines that do not exist: a badge is a claim about a live system, and project repos run local gates, not CI — name the local gate command instead.

@@ -96,7 +96,7 @@ fix. Committing follows the repo's and the user's rules, not this skill.
   pass record named below.
 - Not done: no agent has been observed with and without this skill, so
   it is unrated under `skill-trust-record` and untested in the sense of
-  `skills-write`.
+  `fleet-skills-write`.
 
 ## Provenance
 
