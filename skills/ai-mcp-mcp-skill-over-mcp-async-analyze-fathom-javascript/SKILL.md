@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-javascript
 description: >-
-  Analyse JavaScript with fathom's js pack: static analysis of a JS/Electron application (modules, require graph, IPC channel pairing), the built-bundle census (inventory, entry points, source-map pairing, recoverability unknowns), ASAR archive inspection and packed-entry extraction with slip-safe skips, source-map v3 parsing with position mapping, verbatim embedded-source recovery, and V8-coverage line matching against a static file. Covers 7 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `analyze_javascript_application`, `census_js_bundle`, `extract_asar`, `inspect_asar`, `inspect_source_map`, `match_js_runtime_code`, `recover_source_map_sources`. Use when a JS/Electron application's structure or IPC surface must be analysed, a built web bundle must be censused (entry points, map pairing, recoverable sources), an ASAR archive must be inventoried or its packed entries extracted, a source map must be parsed, position-mapped, or have its embedded sources recovered, or runtime coverage must be matched to a static JS file line by line. Trigger keywords: analyze_javascript_application, census_js_bundle, extract_asar, inspect_asar, inspect_source_map, match_js_runtime_code, recover_source_map_sources, Electron analysis, IPC channels, bundle census, ASAR, source map, VLQ, V8 coverage.
+  Analyse JavaScript with fathom's js pack: static analysis of a JS/Electron
+  application (modules, require graph, IPC channels), the built-bundle census
+  (entry points, map pairing, recoverability), ASAR archive inspection and
+  packed-entry extraction with slip-safe skips, source-map v3 parsing with
+  position mapping, embedded-source recovery, and V8-coverage line matching
+  against a static file. Covers 7 fathom tools (full section each). Use when a
+  JS/Electron application's structure or IPC surface must be analysed, a built
+  web bundle censused, an ASAR archive inventoried or its packed entries
+  extracted, a source map parsed, position-mapped or its embedded sources
+  recovered, or runtime coverage matched line by line to a static file.
+  Trigger keywords: analyze_javascript_application, census_js_bundle,
+  extract_asar, inspect_asar, inspect_source_map, match_js_runtime_code,
+  recover_source_map_sources, Electron analysis, IPC channels, bundle census,
+  ASAR, source map, VLQ, V8 coverage.
 ---
 
 # Fathom JavaScript analysis — app analysis, bundle census, ASAR, source maps, runtime matching
