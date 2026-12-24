@@ -1,25 +1,20 @@
 ---
 name: models-rose-comprehend-decompiled-code
-description: >
-  First-pass comprehension of decompiled code through the project's
-  local coder model in rose: given one decompiled function (Ghidra C
-  from the fathom read skills, or ILSpy C#/IL from ilspycmd) plus its
-  signature, caller/callee names, and xref summary, the model
-  proposes a name, a one-paragraph behaviour summary, and a
-  confidence with its evidence. Original source recovered with a
-  title is in scope for the summary half of the pass (the envelope's
-  `form` field selects the variant; the naming proposal becomes a
-  name assessment). Output is a PROPOSAL, never a
-  finding: nothing is written back to a program until the task
-  verifies the proposal against p-code / xrefs / instruction
-  evidence. Use for inventory-scale first passes over recovered
-  functions during reverse-engineering work. Do NOT use for
-  keeper-critical functions a title's closure turns on, do NOT cite
-  pass output as closure-census evidence, and do NOT bulk-apply
-  unverified names. Rose not serving means the pass is SKIPPED,
-  never a blocker. Trigger keywords: comprehend decompiled,
-  first-pass naming, rose coder pass, qwen2.5-coder-14b, propose
-  function name, decompiled function summary, FUN_ naming pass.
+description: >-
+  First-pass comprehension of decompiled code through the project's local
+  coder model in rose: given one decompiled function (Ghidra C via the fathom
+  read skills, or ILSpy C#/IL) plus signature, caller/callee names and xref
+  summary, the model proposes a name, a one-paragraph behaviour summary, and a
+  confidence with evidence. Original source recovered with a title is in scope
+  for the summary half (the envelope's `form` field selects the variant).
+  Output is a PROPOSAL, never a finding: nothing is written back until the
+  task verifies it against p-code / xrefs / instruction evidence. Use for
+  inventory-scale first passes over recovered functions in reverse-engineering
+  work. Do NOT use for keeper-critical functions a title's closure turns on,
+  do NOT cite pass output as closure-census evidence, and do NOT bulk-apply
+  unverified names. Rose not serving means the pass is SKIPPED, never a
+  blocker. Trigger keywords: comprehend decompiled, rose coder pass,
+  qwen2.5-coder-14b, FUN_ naming pass.
 ---
 
 # Rose Coder-14B comprehension pass — project skill
