@@ -1,7 +1,21 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-annotate-fathom-ghidra
 description: >-
-  Annotate a Ghidra program through fathom: labels (single and batch), comments of every kind (EOL, plate, decompiler, disassembly; single, batch, and function-wide clear), and bookmarks — with the comment reads that prove what is actually stored. Covers 17 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `batch_create_labels`, `batch_delete_labels`, `batch_set_comments`, `clear_function_comments`, `create_label`, `delete_bookmark`, `delete_label`, `get_comment`, `get_plate_comment`, `list_bookmarks`, `rename_data`, `rename_label`, `set_bookmark`, `set_comment`, `set_decompiler_comment`, `set_disassembly_comment`, `set_plate_comment`. Use when a Ghidra program needs labels created, renamed or deleted (singly or in batch), comments set or cleared on any surface, a plate comment read or written, or bookmarks set, listed or deleted through fathom. Trigger keywords: create_label, batch_create_labels, set_comment, set_plate_comment, get_comment, list_bookmarks, set_bookmark, rename_label, ghidra annotation, plate comment, bookmark.
+  Annotate a Ghidra program through fathom: labels (single and batch),
+  comments of every kind (EOL, plate, decompiler, disassembly; single, batch,
+  and function-wide clear), and bookmarks — with comment reads proving what is
+  stored. Covers 17 fathom tools (full section each): `batch_create_labels`,
+  `batch_delete_labels`, `batch_set_comments`, `clear_function_comments`,
+  `create_label`, `delete_bookmark`, `delete_label`, `get_comment`,
+  `get_plate_comment`, `list_bookmarks`, `rename_data`, `rename_label`,
+  `set_bookmark`, `set_comment`, `set_decompiler_comment`,
+  `set_disassembly_comment`, `set_plate_comment`. Use when a Ghidra program
+  needs labels created, renamed or deleted (singly or in batch), comments set
+  or cleared on any surface, a plate comment read or written, or bookmarks
+  set, listed or deleted through fathom. Trigger keywords: create_label,
+  batch_create_labels, set_comment, set_plate_comment, get_comment,
+  list_bookmarks, set_bookmark, rename_label, ghidra annotation, plate
+  comment, bookmark.
 ---
 
 # Fathom ghidra annotation — labels, comments, bookmarks
