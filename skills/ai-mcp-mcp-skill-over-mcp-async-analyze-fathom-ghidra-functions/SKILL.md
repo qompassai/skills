@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-ghidra-functions
 description: >-
-  Read functions in a Ghidra program: the inventory, per-function summary, signature, variables, labels, p-code, jump targets, xrefs, call graphs, instruction-byte hashes, diff and similarity — the survey-to-target read flow. Covers 16 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `analyze_function`, `diff_functions`, `find_similar_functions`, `get_bulk_function_hashes`, `get_bulk_xrefs`, `get_entry_points`, `get_function_call_graph`, `get_function_hash`, `get_function_jump_targets`, `get_function_labels`, `get_function_pcode`, `get_function_signature`, `get_function_variables`, `get_function_xrefs`, `get_full_call_graph`, `list_functions`. Use when a program's functions must be inventoried, one function must be understood (signature, variables, p-code, references), call relationships must be mapped, or functions must be identified, diffed, or matched across programs by their instruction-byte hashes. Trigger keywords: fathom ghidra functions, list_functions, analyze_function, get_function_hash, p-code, call graph, function xrefs, diff_functions, find_similar_functions, entry points.
+  Read functions in a Ghidra program: the inventory, per-function summary,
+  signature, variables, labels, p-code, jump targets, xrefs, call graphs,
+  instruction-byte hashes, diff and similarity. Covers 16 fathom tools (full
+  section each): `analyze_function`, `diff_functions`,
+  `find_similar_functions`, `get_bulk_function_hashes`, `get_bulk_xrefs`,
+  `get_entry_points`, `get_function_call_graph`, `get_function_hash`,
+  `get_function_jump_targets`, `get_function_labels`, `get_function_pcode`,
+  `get_function_signature`, `get_function_variables`, `get_function_xrefs`,
+  `get_full_call_graph`, `list_functions`. Use when a program's functions must
+  be inventoried, one function understood (signature, variables, p-code,
+  references), call relationships mapped, or functions identified, diffed, or
+  matched across programs by instruction-byte hashes. Trigger keywords: fathom
+  ghidra functions, list_functions, analyze_function, get_function_hash,
+  p-code, call graph, diff_functions, find_similar_functions, entry points.
 ---
 
 # Fathom Ghidra functions — per-function analysis reads
