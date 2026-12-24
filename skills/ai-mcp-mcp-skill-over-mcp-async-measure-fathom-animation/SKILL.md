@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-measure-fathom-animation
 description: >-
-  Measure and plan from reference video with fathom's video-analysis family: census a clip's animation techniques into a retained digest-bound census, measure region motion into a method-stated measure document, compare a measure against an authored motion bar quantity by quantity, and build the artefacts the census feeds — the clean-room original brief, the rebuild brief, and procedure guides over retained ingests. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `build_animation_original_brief`, `build_animation_rebuild_brief`, `build_video_guide`, `census_animation_techniques`, `compare_motion_to_bar`, `measure_reference_motion`. Use when a reference video's animation techniques must be censused, its motion measured in named regions, a measure checked against a motion bar, a clean-room original or rebuild brief built over a census, or a procedure guide composed, revised, or read over a retained ingest. Trigger keywords: census_animation_techniques, measure_reference_motion, compare_motion_to_bar, build_animation_original_brief, build_animation_rebuild_brief, build_video_guide, animation census, motion measure, motion bar, rebuild brief, original brief, video guide, span_cluster_v1.
+  Measure and plan from reference video with fathom's video-analysis family:
+  census a clip's animation techniques into a retained digest-bound census,
+  measure region motion into a method-stated measure document, compare a
+  measure against an authored motion bar quantity by quantity, and build the
+  census-fed artefacts: clean-room original briefs, rebuild briefs, procedure
+  guides over retained ingests. Covers 6 fathom tools (full section each). Use
+  when a reference video's animation techniques must be censused, its motion
+  measured in named regions, a measure checked against a motion bar, a
+  clean-room original or rebuild brief built over a census, or a procedure
+  guide composed or read over a retained ingest. Trigger keywords:
+  census_animation_techniques, measure_reference_motion,
+  compare_motion_to_bar, build_animation_original_brief,
+  build_animation_rebuild_brief, build_video_guide, animation census, motion
+  bar, rebuild brief, original brief, video guide, span_cluster_v1.
 ---
 
 # Fathom animation measurement — technique census, motion measure, bar comparison, briefs and guides
