@@ -1,10 +1,10 @@
 # Primary-source reconciliation — the twelve MCP repositories
 
-Review performed firsthand 2026-12-09 (pass B2): each repo was
+Review performed firsthand 2026-12-09 (lane B2): each repo was
 cloned shallowly and its README, `specification/` tree, and
 reference implementations/templates read in the tree. This file
 is the evidence base for the extensions-skill family: the
-follow-on family pass (B3) builds the sibling skills from
+follow-on family lane (B3) builds the sibling skills from
 these findings, and **every family skill carries the §8
 standing rule of the skill body (extension adoption is
 additive; conversion of an existing tool call to an
@@ -17,7 +17,7 @@ identifiers, method names, and field names (facts, not
 expression). Where a repo is mid-transition MIT → Apache-2.0,
 that is recorded as found.
 
-## 1. `modelcontextprotocol/ext-apps` — MCP Apps (the spec )
+## 1. `modelcontextprotocol/ext-apps` — MCP Apps (the spec of record)
 
 - **Licence:** transition licence in `LICENSE` — new code and
   specification contributions Apache-2.0, documentation
@@ -57,7 +57,7 @@ that is recorded as found.
   `ui/download-file`, `ui/update-model-context`) — draft only,
   host/View-facing; tracked, not adopted.
 - **Drift found:** (a) **In the skill, not the pilot** — the
-  skill said the `_meta.ui.resourceUri` link rides its
+  skill said the `_meta.ui.resourceUri` link rides the tool's
   results; pilot code (`tool.meta` in the spec builder), the
   proof (asserts on `tools/list`), and the spec (Resource
   Discovery) all put it on the tool DEFINITION. Skill and both
@@ -88,12 +88,12 @@ that is recorded as found.
   (`sha256:{hex}`) and verbatim-frontmatter manifest entries;
   the identity rule (a served skill's identity is the pair
   server-identity + URI, never the URI alone) as the fact a
-  future serving pass must honour. Also the structural point
+  future serving lane must honour. Also the structural point
   that this extension rides the same Resources primitive and
   therefore the same era-guard fix as Apps.
 - **Not taken:** the full serving discipline itself — no project
   server serves skills yet; building one is the registry T2
-  pass's work, and this repo's findings are its evidence base
+  lane's work, and this repo's findings are its evidence base
   (see volume). Host-side consent rules (per-skill approval,
   nested-skill fresh consent) — host behaviour, no project host.
 - **Drift:** none against this skill (the pilot-derived draft
@@ -176,10 +176,10 @@ that is recorded as found.
   for the registry RATINGS ruling's reserved
   `verification.tool_classes`.
 - **Not taken:** any annotation on project tools today —
-  draft-skeleton status, and adoption is a registry-pass act.
+  draft-skeleton status, and adoption is a registry-lane act.
   `maliciousActivityHint` and propagation rules — the repo
   itself keeps them out of scope (structural reviewer
-  concerns), recorded so no project pass reinvents them.
+  concerns), recorded so no project lane reinvents them.
 - **Drift:** none against this skill; the convergence is a
   naming alignment, recorded before either side hardens.
 - **Volume:** two draft spec skeletons + schemes folder +
@@ -210,7 +210,7 @@ that is recorded as found.
   task-shape is the addendum's canonical trial-and-compare
   case.
 - **Not taken:** the implementation discipline itself — no
-  project server is task-shaped yet; that is the family pass's
+  project server is task-shaped yet; that is the family lane's
   build (see volume).
 - **Drift:** none against the Apps pattern (the two compose;
   nothing in Tasks changes the read-only surface, its CSP, or
@@ -238,14 +238,14 @@ that is recorded as found.
 - **Licence:** Apache-2.0. Status: experimental, tracks
   SEP-2127.
 - **Taken:** the §9 note only (per the brief): Server Cards are
-  the registry family's discovery format  — a static
+  the registry family's discovery format of record — a static
   JSON document (recommended at `GET <http-url>/server-card`)
   carrying identity, remote endpoints, and server-level
   extension information, deliberately omitting primitive
   listings and local-install metadata (which belong to the
   registry's `server.json`).
 - **Not taken:** card authoring discipline — registry T1's
-  pass, and project servers are local/stdio, the case cards
+  lane, and project servers are local/stdio, the case cards
   explicitly do not cover.
 - **Drift:** none.
 - **Volume:** one `schema.ts` source of truth + generated
@@ -259,7 +259,7 @@ that is recorded as found.
 - **Taken:** the §9 vocabulary note only (per the brief) —
   "interceptors" is the upstream name for protocol middleware;
   phlowgard is the project's neighbouring mechanism and a
-  separate pass.
+  separate lane.
 - **Not taken:** everything else — no project adoption, and the
   reference implementations are pre-1.0 in every language.
 - **Drift:** none.
@@ -275,10 +275,10 @@ that is recorded as found.
   Cloudflare Access policy, applied with Pulumi. It contains
   no protocol authorization material at all.
 - **Taken:** only the disambiguation note in §9, so no future
-  pass mistakes it for an auth source.
+  lane mistakes it for an auth source.
 - **Not taken:** everything else — it is another project's
   org administration, not a specification.
-- **Drift:** the task brief grouped it with ext-auth as an
+- **Drift:** the lane brief grouped it with ext-auth as an
   auth source; firsthand reading corrects that grouping.
 - **Volume:** n/a for the family (no skill content).
 
@@ -294,12 +294,12 @@ that is recorded as found.
   lives in the host's sandbox under the host's session).
 - **Not taken:** the authorization disciplines themselves —
   the EMA lab and OAuth CC builds are separate commissioned
-  tasks, and core MCP authorization lives in the base spec,
+  lanes, and core MCP authorization lives in the base spec,
   not this repo.
 - **Drift:** none against this skill.
 - **Volume:** four extension specs (2 stable with dated +
   draft copies, 2 experimental). Family-sized as a reference
-  set for the auth tasks; the Apps skill needs only the note
+  set for the auth lanes; the Apps skill needs only the note
   recorded here.
 
 ## 11. `modelcontextprotocol/servers` — reference servers

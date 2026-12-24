@@ -3,11 +3,11 @@ name: ai-mcp-mcp-app-async-author-app-surfaces
 description: >-
   Author MCP Apps surfaces (the io.modelcontextprotocol/ui
   extension, SEP-1865) on project MCP servers, following the
-  gunsmith pilot pattern : advertise the extension with
+  gunsmith pilot pattern of record: advertise the extension with
   mimeTypes ["text/html;profile=mcp-app"], enable resources,
   serve ONE ui:// surface per server rendered at read time from
   live data, link it from the backing tool's _meta.ui.resourceUri,
-  keep its text result byte-identical with or without the
+  keep the tool's text result byte-identical with or without the
   extension (structural degradation), CSP with no external
   origins and no host permissions, the modern-era guard fix for
   resources methods, and the two-session protocol proof as the
@@ -15,8 +15,8 @@ description: >-
   sources (ext-apps Stable specification 2026-01-26 and the
   eleven sibling MCP repositories); see
   references/primary-sources.md. Use when adding, reviewing, or ruling fit for
-  an Apps surface on any collection MCP server, or when running a
-  Phase-2 rollout pass. Trigger keywords: MCP Apps, SEP-1865,
+  an Apps surface on any fleet MCP server, or when running a
+  Phase-2 rollout lane. Trigger keywords: MCP Apps, SEP-1865,
   io.modelcontextprotocol/ui, ui://, mcp-app, census dashboard.
 ---
 
@@ -31,23 +31,24 @@ done.
 
 **Stated plainly: no project client renders Apps yet.** Diver and
 the agent runtimes display nothing from this extension today.
-This is build-ahead conformance work: the
+This is build-ahead conformance work (user ruling 2026-12-09
+20:37 PT, overruling the audit's DEFER recommendation): the
 surfaces are built now and proven by scripted protocol tests, so
-the collection is conformant and evidenced the day a project client —
+the fleet is conformant and evidenced the day a project client —
 or a third-party host — can render them. Never present an Apps
 surface as usable UI for the user; its value until a renderer
 exists is the conformance evidence. An Apps surface is an
 addition to a server's existing surfaces (Slint apps, files,
 plain tool text), never a replacement for any of them.
 
-Sources : the extensions audit's Apps section
+Sources of record: the extensions audit's Apps section
 (`records/` §3 and its
 §10 addendum for item 5) and the pilot implementation itself —
 branch `main` (gunsmith 0.4.0,
-commit `250f4a0`) in the the workstation mirror `~/gunsmith`,
+commit `250f4a0`) in the workstation mirror `~/gunsmith`,
 chiefly `src/app.rs` (the surface), `src/server.rs` (the
 wiring), `src/guard.rs` (the era-guard fix), and `tests/apps.rs`
-(the protocol proof). The collection rollout record is
+(the protocol proof). The fleet rollout record is
 `records/`. Where this
 skill and the pilot code ever disagree, the pilot code plus its
 passing proof govern, and the disagreement is named, not
@@ -63,7 +64,7 @@ Load this body first; open references on demand.
   embedding escape, the bridge script's behaviour, and the
   era-guard code, each traced to its file in the gunsmith tree.
 - `references/protocol-proof.md` — the acceptance proof in
-  depth: how `tests/apps.rs` builds its fixture collection and
+  depth: how `tests/apps.rs` builds its fixture fleet and
   scripted stdio client, what each of the five tests asserts,
   the guard's own unit cases, and the battery numbers the pilot
   banked (53/53, clippy/fmt clean).
@@ -84,7 +85,7 @@ An Apps surface is warranted when **all** of these hold:
 1. The server holds **view-worthy live state**: data a human
    would rather look at than read as a tool answer — a census,
    a set of verdicts, a workflow/queue state, a catalogue. The
-   pilot's case: gunsmith's collection census + drift roll.
+   pilot's case: gunsmith's fleet census + drift roll.
 2. That state is **already served by a tool** whose text result
    is complete without the App (the degradation rule, §3, needs
    a real text path to degrade *to*).
@@ -111,8 +112,7 @@ Build in this order; each step is small and each is checkable.
    insert `io.modelcontextprotocol/ui` into the extensions map
    with settings `{"mimeTypes": ["text/html;profile=mcp-app"]}`
    — exactly the MIME types this server can serve as Apps.
-   Modern-era negotiation only: the collection is modern-era-only
-   ( protocol 2026-07-28); never implement the pre-2026
+   Modern-era negotiation only: the fleet is modern-era-only; never implement the pre-2026
    initialize-handshake shape.
 2. **Enable the resources capability** alongside tools
    (`ServerCapabilities::builder().enable_tools()
@@ -146,7 +146,7 @@ Build in this order; each step is small and each is checkable.
    skill's error, corrected 2026-12-09 against the pilot code
    and its proof (the proof asserts the link on the
    `tools/list` entry), per the sources-of-record rule above.
-   Two neighbouring spec facts, recorded so rollout tasks do
+   Two neighbouring spec facts, recorded so rollout lanes do
    not rediscover them: (a) the tool `_meta.ui` may also carry
    `visibility` (`["model", "app"]` by default; `["app"]`
    hides a tool from the model while keeping it callable by
@@ -170,7 +170,7 @@ Build in this order; each step is small and each is checkable.
    MUST NOT send the View any message before the `initialized`
    notification; the pilot's bridge never sends it. No project
    host exists to observe this yet, so it does not block the
-   server-side pattern — but the first pass that builds or
+   server-side pattern — but the first lane that builds or
    tests against a real host fixes the bridge to send it, and
    names the fix in its record.
 
@@ -182,7 +182,7 @@ not "the same information": byte-identical, proven by the
 two-session test (§6) diffing session A's text against session
 B's.
 
-This is structural, not a fallback path: its handler does
+This is structural, not a fallback path: the tool's handler does
 not branch on the client's capabilities at all. The App is an
 enhancement layered beside the tool, never the only path to the
 data — a client that declares nothing receives the complete
@@ -205,7 +205,7 @@ merits.
   OAuth callbacks, CORS, or API-key allowlists, none of which a
   read-only project surface has) and `prefersBorder` (the host
   decides the border). Setting either needs its own reason in
-  the task's record. The pilot carries `_meta.ui` on both the
+  the lane's record. The pilot carries `_meta.ui` on both the
   `resources/list` entry and the `resources/read` content item;
   keep both — the draft spec's precedence rule (content item
   wins over listing entry) only matters if the two ever
@@ -236,7 +236,7 @@ guard answered `resources/list` and `resources/read` with
 the SDK** — an Apps (or any resources) build on a guarded server
 fails silently at this layer, not in the handler.
 
-The fix,  in the pilot's `src/guard.rs`:
+The fix, of record in the pilot's `src/guard.rs`:
 
 - `resources/list` joins the forward list (with params
   normalization, like the other forwarded reads).
@@ -247,10 +247,10 @@ The fix,  in the pilot's `src/guard.rs`:
   is forwarded to the server handler, which owns the
   unknown-URI refusal (§6).
 
-Rule for rollout tasks: when adding resources to a guarded
+Rule for rollout lanes: when adding resources to a guarded
 server, audit the guard's forward list *first*. If it refuses
 resources methods wholesale, the enabling fix is part of the
-pass's scope — and wholesale refusal is never the correct end
+lane's scope — and wholesale refusal is never the correct end
 state for a server that serves resources.
 
 ## 6. The acceptance gate
@@ -295,7 +295,7 @@ extensions are `not_scored` in the frozen requirement sets
 for any tier"), so the two-session proof above remains the
 Apps acceptance gate; it is not replaced by the suite. What
 the suite does supply is the scored core scenarios the proof
-rides on, and a rollout pass's record names them where they
+rides on, and a rollout lane's record names them where they
 map: `resources-list` and `resources-read-text` (the surface's
 list/read shape), `sep-2164-resource-not-found` (the
 unknown-URI refusal — it standardises on `-32602`, matching
@@ -310,23 +310,23 @@ modern-era lifecycle the guard enforces), and the synthetic
 `wire-schema-valid` check every scenario emits. The suite's
 own harness speaks HTTP to a URL endpoint, while project
 servers are stdio and era-guarded; running the official suite
-against a collection server is therefore a separate harness act,
+against a fleet server is therefore a separate harness act,
 not part of this gate — the mapping above is the discipline,
 claimed as mapping, not as a suite run.
 
 ## 7. The per-server record shape
 
-Every rollout pass — fit or no-fit — lands one entry in the
+Every rollout lane — fit or no-fit — lands one entry in the
 rollout record (`records/`;
-tasks report their entry to the rollout's coordinator, they do
+lanes report their entry to the rollout's coordinator, they do
 not improvise the record's shape) carrying:
 
 - **Fit verdict** — FIT or NO-FIT, with the §1 reason either
   way.
 - **Surface name / URI** — the surface's resource name and its
   `ui://` URI (FIT only).
-- **Base commit** — the commit the task's branch stacks on.
-- **Branch** — the task's branch in the server's the workstation mirror
+- **Base commit** — the commit the lane's branch stacks on.
+- **Branch** — the lane's branch in the server's workstation mirror
   (local commits only; no pushes, no /opt refreshes — those are
   separate acts).
 - **Gate numbers** — the §6 battery counts and the clippy/fmt
@@ -334,9 +334,9 @@ not improvise the record's shape) carrying:
 - **Degradation proof** — the two-session result: negotiated
   session's checks passed, unnegotiated text byte-identical
   (the comparison actually performed, not asserted by design).
-- The **template/skill state built from** — Phase-2 tasks build
+- The **template/skill state built from** — Phase-2 lanes build
   from the landed wannier MCP Apps template and this skill; a
-  pass dispatched before they landed says so and names the
+  lane dispatched before they landed says so and names the
   pilot as its pattern instead (per the rollout record's
   dependency note).
 
@@ -367,7 +367,7 @@ family skill carries it.)
   includes the `-32021` missing-capability path and task TTL /
   polling behaviour).
 - **The comparison is recorded BEFORE the conversion**, in the
-  pass's record, and the conversion happens only where the
+  lane's record, and the conversion happens only where the
   comparison favours it. A conversion with no recorded
   comparison is not a completed conversion; it is reverted or
   held until the comparison exists.
@@ -388,7 +388,7 @@ This skill governs Apps only. The sibling domains below were
 reviewed firsthand on 2026-12-09; the full per-repo findings
 (licence / taken / not-taken / drift / volume) are in
 `references/primary-sources.md`, which is the evidence base
-the family tasks build from.
+the family lanes build from.
 
 - **Tasks** (`io.modelcontextprotocol/tasks`, SEP-2663, Stable
   2026-07-28): a server whose surface is task-shaped (long
@@ -406,7 +406,7 @@ the family tasks build from.
   SEP-2640, Beta): skills are served as resources (`skill://`
   URIs, `skills/list` / `skills/get`, per-file SHA-256
   digests). This bears on how THIS skill may one day be
-  consumed — served by a collection server rather than read from
+  consumed — served by a fleet server rather than read from
   disk — and it reuses the same resources primitive and era
   guard as Apps. It does not change Apps authoring.
 - **Tool annotations vocabulary**: the experimental
@@ -418,7 +418,7 @@ the family tasks build from.
   (schemes such as FIDES `ifc.fides.v1`), never baked into the
   wire. Named here so Apps authors do not invent a parallel
   vocabulary on tool definitions; adopting any of it is a
-  registry-pass act, and a §8 conversion where it changes an
+  registry-lane act, and a §8 conversion where it changes an
   existing tool's shape.
 - **Packaging (MCPB)**: an Apps-carrying server is packaged
   like any local server — an `.mcpb` zip with a `manifest.json`
@@ -429,7 +429,7 @@ the family tasks build from.
   server inside the bundle, never shipped as a bundle asset.
   This is the bundle path the registry install story cites.
 - **Server Cards** (`ext-server-card`, SEP-2127, experimental):
-  the registry family's format  for remote-server
+  the registry family's format of record for remote-server
   discovery metadata — a note here only; cards intentionally
   omit tool/resource listings, so an Apps surface never appears
   in a card beyond server-level extension information.
@@ -447,9 +447,19 @@ the family tasks build from.
   bears on protocol authorization.)
 - **Interceptors** (SEP-2624, experimental): vocabulary note
   only — middleware interception of MCP traffic is phlowgard's
-  neighbouring concept, a separate pass; nothing here adopts
+  neighbouring concept, a separate lane; nothing here adopts
   it.
 - **Variants** (SEP-2053, experimental): track-only, confirmed
   2026-12-09 — every SDK implementation in the repo is still
   "Planned"; nothing is adopted, and per-variant tool surfaces
   would in any case be a §8 conversion question, not a default.
+
+## Intake addendum 2026-12-24 — Agent-state & streaming presentation
+
+Clean-room technique notes; evidence: OrbUI (primary), BoardUI agent blocks, Cult UI AI prompt inputs, Transitions.dev thinking-states — link intake 2026-12-24. Record: link intake 2026-12-24.
+
+1. Stream normalisation: adapt any model stream into three part types — text, reasoning, tool-call — and render parts with dumb components; the surface never parses raw provider streams in the view layer.
+2. Thinking display: name the current step + elapsed time while running; on completion collapse to a one-line duration summary. A bare spinner is a defect where the step is knowable.
+3. Agent-state vocabulary: maintain an explicit state enum (idle, searching, planning, writing, tool-running, awaiting-approval, done, failed) and render from the enum only — no ad-hoc loading flags.
+4. Streaming text: reveal per word with a short fade/soft-blur; never re-layout completed text; keep reveal under the surface's motion budget and honour reduced-motion with instant plain text.
+5. Cost law: pause animated visuals off-screen; release WebGL contexts when scrolled away; interface transitions <300 ms (fleet motion standards apply unchanged).

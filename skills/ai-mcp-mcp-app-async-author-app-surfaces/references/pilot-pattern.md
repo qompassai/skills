@@ -1,7 +1,7 @@
 # The pilot pattern in depth — gunsmith 0.4.0
 
 Source: branch `main` (commit
-`250f4a0`) in the the workstation mirror `~/gunsmith`. All
+`250f4a0`) in the workstation mirror `~/gunsmith`. All
 shapes below are traced to that tree; re-read the tree before
 reusing a shape, since the pilot is a pattern, not a library —
 rollout servers re-implement these few dozen lines in their own
@@ -92,14 +92,14 @@ Resource level — CSP with no external origins, no permissions:
 ```
 
 Tool level — the link, on the backing tool's definition
-(`app.rs::tool_ui_meta`, set as its `meta` in the spec
+(`app.rs::tool_ui_meta`, set as the tool's `meta` in the spec
 builder; hosts read it from `tools/list`):
 
 ```json
 {"ui": {"resourceUri": "ui://gunsmith/census-dashboard"}}
 ```
 
-That is the entire tool-side surface. Nothing about its
+That is the entire tool-side surface. Nothing about the tool's
 results changes at all — which is what makes the degradation
 rule (§3 of the skill body) structural rather than a promise:
 the handler never inspects whether the client declared the
@@ -113,7 +113,7 @@ extension. The spec's optional `visibility` field is not set
   with `ErrorData::invalid_params` (`-32602`,
   `unknown resource: <uri>`).
 - The render runs on `spawn_blocking` (it does file IO over the
-  collection tree) and returns one `TextResourceContents` carrying
+  fleet tree) and returns one `TextResourceContents` carrying
   the URI, the Apps MIME type, the HTML, and the resource
   `_meta` again on the content.
 - A render failure is an internal error (`-32603` class), never
@@ -198,4 +198,4 @@ that message), plus well-shaped `resources/list` /
 `resources/read` frames forwarding untouched. Before this fix
 the guard answered both resources methods `-32601`, and no
 resource could reach the SDK at all — the failure mode a
-rollout pass on a guarded server should check for first.
+rollout lane on a guarded server should check for first.

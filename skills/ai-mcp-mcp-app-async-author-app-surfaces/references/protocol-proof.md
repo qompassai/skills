@@ -2,9 +2,9 @@
 
 Source: `tests/apps.rs` on branch
 `main` (gunsmith 0.4.0, commit
-`250f4a0`) in the the workstation mirror `~/gunsmith`, plus
+`250f4a0`) in the workstation mirror `~/gunsmith`, plus
 the era-guard unit tests in `src/guard.rs` and the surface unit
-tests in `src/app.rs`. This is the shape every rollout pass's
+tests in `src/app.rs`. This is the shape every rollout lane's
 protocol proof follows (§6 of the skill body).
 
 ## How the proof is built
@@ -14,7 +14,7 @@ protocol proof follows (§6 of the skill body).
   newline-delimited JSON-RPC to it, with a 60 s timeout. Nothing
   is mocked at the protocol layer: the era guard, the SDK, and
   the handlers all run.
-- **A fixture collection, not the live one.** `build_fleet` writes a
+- **A fixture fleet, not the live one.** `build_fleet` writes a
   temp tree containing exactly one installed member (`alpha`,
   with a minimal valid agent card and a MANIFEST naming it
   INSTALLED) and empty mirror / skills / catalogue roots, so
@@ -92,7 +92,7 @@ Run on the workstation against the merged pilot tree, 2026-12-09:
 - `cargo clippy` with `-D warnings`: clean.
 - `cargo fmt --check`: clean.
 
-A rollout pass reports its own numbers in the same shape
+A rollout lane reports its own numbers in the same shape
 (battery total with its per-suite split, clippy verdict, fmt
 verdict) in its rollout-record entry; where a tree carries a
 documented pre-existing failure baseline, the entry names the
