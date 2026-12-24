@@ -6,7 +6,8 @@ description: >-
 
 # Fathom meshes — glTF/VRM/FBX inspection and geometry
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (user ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +45,7 @@ Pack-level GLB rig census over a directory of glTF 2.0 binary models: per GLB, s
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_glb_rigpack({
@@ -74,7 +75,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_glb_rigpack 4/4 PASS: the directory rigpack census exact on the fixture (status complete, glb_rigpack_census finding), the not-a-directory refusal, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_glb_rigpack 4/4 PASS: the directory rigpack census exact on the fixture (status complete, glb_rigpack_census finding), the not-a-directory refusal, and the missing/malformed legs.
 
 ---
 ## `census_gltf_geometry`
@@ -97,7 +98,7 @@ Geometry census of one glTF model (.gltf JSON or .glb):              decode POSI
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_gltf_geometry({
@@ -127,7 +128,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_gltf_geometry 4/4 PASS: the GLB geometry census exact on the fixture (status complete, gltf_geometry finding, subject hash/size matched), and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_gltf_geometry 4/4 PASS: the GLB geometry census exact on the fixture (status complete, gltf_geometry finding, subject hash/size matched), and the missing/malformed legs.
 
 ---
 ## `census_vrm`
@@ -150,7 +151,7 @@ Full census of one VRM model file (0.x VRM and 1.0 VRMC_vrm extensions over glTF
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_vrm({
@@ -180,7 +181,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_vrm 4/4 PASS: the GLB census leg on the fixture (status complete, vrm_census finding), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_vrm 4/4 PASS: the GLB census leg on the fixture (status complete, vrm_census finding), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `inspect_fbx_binary`
@@ -200,7 +201,7 @@ Census one FBX binary file: header version and the node-tree name census (geomet
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_fbx_binary({
@@ -230,7 +231,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_fbx_binary 4/4 PASS: the contract magic refusal (unsupported_target naming the Kaydara FBX Binary magic), plus the missing-target and malformed-args legs. Contract-only coverage: no FBX binary fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_fbx_binary 4/4 PASS: the contract magic refusal (unsupported_target naming the Kaydara FBX Binary magic), plus the missing-target and malformed-args legs. Contract-only coverage: no FBX binary fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_gltf_model`
@@ -250,7 +251,7 @@ Census one glTF model (.gltf JSON or .glb): nodes, meshes with per-primitive mor
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_gltf_model({
@@ -280,7 +281,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_gltf_model 4/4 PASS: the GLB model census exact on the fixture (status complete, gltf_model finding), the wrong-format refusal, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_gltf_model 4/4 PASS: the GLB model census exact on the fixture (status complete, gltf_model finding), the wrong-format refusal, and the missing/malformed legs.
 
 ---
 ## `verify_vrm_humanoid`
@@ -300,7 +301,7 @@ Verify one VRM model's humanoid mapping claims against its own node names (VRM 0
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 verify_vrm_humanoid({
@@ -330,4 +331,10 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). verify_vrm_humanoid 4/4 PASS: the GLB verification leg on the fixture (status complete, vrm_humanoid_verification finding), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). verify_vrm_humanoid 4/4 PASS: the GLB verification leg on the fixture (status complete, vrm_humanoid_verification finding), the honest wrong-format answer, and the missing/malformed legs.
+
+## Intake addendum 2026-12-24 — VRM runtime proof (viewer oracle)
+
+Technique adapted clean-room from pixiv/three-vrm practice (MIT; the viewer is an external oracle only — never a build dependency — and WebGPU viewer variants are out of scope: the project render path is Vulkan/GLSL), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+A census says what a VRM claims; a runtime proof says what it does. After `census_vrm` + `verify_vrm_humanoid` pass, load the artefact in a reference VRM viewer (three-vrm-class, external oracle only — never a build dependency) and record, in the run record: (1) load with zero errors; (2) facing normalisation applied for 0.x exports before any measurement; (3) scripted expression sweep — blink, each viseme, each preset — with the geometry delta measured per expression (a morph that moves <1 px at proof framing is a named defect, per the Prima Fac_Mth_ finding, not a pass); (4) spring-bone displacement measured in pixels under a standard sway, per chain; (5) one VRMA/humanoid clip retargeted and played, joints checked against the humanoid map. Skeleton-merge / draw-call optimisations in the viewer are viewer-local and never feed back into the artefact.
