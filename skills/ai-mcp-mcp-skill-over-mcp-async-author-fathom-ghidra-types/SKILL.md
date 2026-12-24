@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types
 description: >-
-  Author Ghidra data types through fathom: structs, unions, enums, typedefs, pointers, arrays and categories — create, clone, rename, move, delete, field-level struct editing, and applying types at addresses, under the program-DTM resolution rule (GHIDRA-F1). Covers 15 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `add_struct_field`, `apply_data_type`, `clone_data_type`, `create_array_type`, `create_data_type_category`, `create_enum`, `create_pointer_type`, `create_struct`, `create_typedef`, `create_union`, `delete_data_type`, `modify_struct_field`, `move_data_type_to_category`, `remove_struct_field`, `rename_data_type`. Use when a Ghidra program needs a struct, union, enum, typedef, pointer or array type created, a type cloned/renamed/moved/deleted, a struct field added, re-typed or removed, a category created, or a program type applied at an address. Trigger keywords: create_struct, create_typedef, create_enum, create_union, add_struct_field, modify_struct_field, apply_data_type, ghidra data types, GHIDRA-F1, data type manager.
+  Author Ghidra data types through fathom: structs, unions, enums, typedefs,
+  pointers, arrays and categories — create, clone, rename, move, delete,
+  field-level struct editing, and applying types at addresses, under the
+  program-DTM resolution rule (GHIDRA-F1). Covers 15 fathom tools (full
+  section each): `add_struct_field`, `apply_data_type`, `clone_data_type`,
+  `create_array_type`, `create_data_type_category`, `create_enum`,
+  `create_pointer_type`, `create_struct`, `create_typedef`, `create_union`,
+  `delete_data_type`, `modify_struct_field`, `move_data_type_to_category`,
+  `remove_struct_field`, `rename_data_type`. Use when a Ghidra program needs a
+  type created, cloned/renamed/moved/deleted, a struct field added, re-typed
+  or removed, a category created, or a type applied at an address. Trigger
+  keywords: create_struct, create_typedef, create_enum, create_union,
+  add_struct_field, modify_struct_field, apply_data_type, ghidra data types,
+  GHIDRA-F1, data type manager.
 ---
 
 # Fathom ghidra authoring — data types
