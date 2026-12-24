@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code
 description: >-
-  Inspect managed binaries with fathom's managed pack: decode the packed (MHY) IL2CPP metadata class into decoded.json + manifest.json with every structural identity checked before any output, and inventory stock .NET assemblies (identity, types, methods, P/Invoke, signature digests, #US strings) — including the honest managed:false finding for a native PE. Covers 2 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `decode_packed_il2cpp_metadata`, `inspect_managed_assembly`. Use when a .NET assembly must be inventoried (what types, methods, P/Invokes, and user strings it declares), a PE must be classified managed vs native (with the NativeAOT screen), or a packed IL2CPP title's global/startup metadata must be decoded into image/assembly/method tables. Trigger keywords: decode_packed_il2cpp_metadata, inspect_managed_assembly, packed IL2CPP, MHY metadata, GameAssembly, global-metadata.dat, ECMA-335, TypeDef, MethodDef, ImplMap, NativeAOT screen, managed assembly inventory.
+  Inspect managed binaries with fathom's managed pack: decode the packed (MHY)
+  IL2CPP metadata class into decoded.json + manifest.json with every
+  structural identity checked before any output, and inventory stock .NET
+  assemblies (identity, types, methods, P/Invoke, signature digests, #US
+  strings) — including the honest managed:false finding for a native PE.
+  Covers 2 fathom tools, each with a full section (call shape, worked example,
+  verification, near-miss neighbours, failure modes). Use when a .NET assembly
+  must be inventoried (what types, methods, P/Invokes, and user strings it
+  declares), a PE must be classified managed vs native (with the NativeAOT
+  screen), or a packed IL2CPP title's global/startup metadata must be decoded
+  into image/assembly/method tables. Trigger keywords:
+  decode_packed_il2cpp_metadata, inspect_managed_assembly, packed IL2CPP, MHY
+  metadata, GameAssembly, global-metadata.dat, ECMA-335, TypeDef, MethodDef,
+  ImplMap, NativeAOT screen, managed assembly inventory.
 ---
 
 # Fathom managed code — packed IL2CPP metadata decode and .NET assembly inventory
