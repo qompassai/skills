@@ -1,21 +1,20 @@
 ---
 name: game-2d-author-cel-character-animation
 description: >-
-  Author TV-anime-style 2D animation with drawn, code-specified characters:
-  a parametric character rig (a design spec of proportions, hair locks, and
-  clothes branches — never ad-hoc drawing inside a scene), the cel model
-  (tapered weighted line, flat base + one hard shadow laid by the light-shift
-  rule, rim band), an expression system where faces are data (eye/brow/mouth
-  components + marks) changed on a drawing, never crossfaded, poses as angle
-  data on a skeleton, animation on twos with snap-and-hold timing, and anime
-  staging (establish, react, impact, focus-line emotional beats). Every frame
-  is a pure function of the shot spec — the estate's code-as-animation law.
-  The shading law itself is shared with game-3d-blender-cel-shading; this
-  skill is the 2D drawn-character discipline. Use when building or animating
-  a 2D cel character in an estate renderer, adding a character or expression
-  to a drawn rig, or staging a drawn-anime shot. Trigger keywords: 2D cel
-  character, drawn anime rig, character design spec, expression system,
-  on twos, cel shadow crescent, anime staging, code-drawn anime.
+  Author TV-anime-style 2D animation with drawn, code-specified characters: a
+  parametric rig (design spec of proportions, hair locks, clothes branches —
+  never ad-hoc scene drawing), the cel model (tapered weighted line, flat base
+  + one hard shadow by the light-shift rule, rim band), an expression system
+  where faces are data (eye/brow/mouth components + marks) changed on a
+  drawing, never crossfaded, poses as angle data on a skeleton, animation on
+  twos with snap-and-hold timing, and anime staging (establish, react, impact,
+  focus-line emotional beats). Every frame is a pure function of the shot spec
+  — the estate's code-as-animation law. The shading law is shared with
+  game-3d-blender-cel-shading. Use when building or animating a 2D cel
+  character in an estate renderer, adding a character or expression to a rig,
+  or staging a drawn-anime shot. Trigger keywords: 2D cel character, drawn
+  anime rig, character design spec, expression system, on twos, cel shadow
+  crescent, anime staging, code-drawn anime.
 metadata:
   category: animation-2d
   content_label: sfw
