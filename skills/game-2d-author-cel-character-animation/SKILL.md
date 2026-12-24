@@ -194,3 +194,15 @@ hand; motion on twos with anticipation → snap → overshoot → hold; no
 arm twinning; the read clear at phone width; every seam transitioned.
 Known weak angles (profile especially) are used for travel, not for
 acting, unless the rig has been proven there.
+
+## Intake addendum 2026-12-24 — Reference-locked colour across poses (for §3)
+
+Technique adapted clean-room from AniDoc (Apache-2.0), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
+
+**Reference-locked colour across poses.** When a sequence is drawn as sketches first and coloured second, colour is a correspondence problem, not a painting problem. (1) Name, per sketch, which reference region each closed sketch region corresponds to; a region with no named correspondence stays uncoloured and is reported, never guessed. (2) Assign colour only from the character's measured signature palette, keyed by the correspondence, so the same garment carries the same ramp at every pose and scale. (3) Gate the coloured sequence on drift: re-measure signature distance per region per frame; any frame whose distance exceeds the still-frame tolerance fails the sequence, not just that frame. (4) Pose change is never an excuse for palette change — if the drawing cannot hold the correspondence, redraw the sketch; do not re-derive the colours.
+
+## Intake addendum 2026-12-24 — Learned in-betweens, Route C component (for the timing section)
+
+Technique adapted clean-room from ToonCrafter (Apache-2.0), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
+
+**Learned in-betweens (Route C component).** A learned interpolator may generate frames between two authored keyframes only under these rules. (1) Both endpoint keyframes are authored and frozen first; the interpolator never authors an endpoint. (2) Where the move matters, supply a sparse authored guide sketch for the middle of the move; an unguided interpolation of a story beat is not admissible. (3) Grade every generated span with the motion legs: mean luminance jump of changed pixels ≤0.20, coherent-motion fraction ≥0.20 on every frame pair, transition purity ≤0.98. A span failing any leg is rejected whole — never pick the good frames out of a failed span. (4) Identity is re-measured on generated frames (signature distance, face-region edge density); drift past the still tolerance rejects the span. (5) Record model, checkpoint hash, seed, and guide sketches in the clip's provenance; an unrecorded span is not performable. Determinism here means the recorded artefact is the artefact — regeneration is a new take, not a re-render.
