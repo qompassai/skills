@@ -1,9 +1,9 @@
 # Hydration bugs — catalogue and the project's contract
 
 Sources: The Leptos Book, *Hydration Bugs*, as ingested by the
-Leptos review (`records/`,
+Leptos review (`leptos-review/REVIEW.md`,
 finding F6), and the project's own contract in
-`~/qompass-ai-site-src/src/lib.rs`.
+`qompass-ai-site-src/src/lib.rs`.
 
 ## The mechanism underneath most of them
 

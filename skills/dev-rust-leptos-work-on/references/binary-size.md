@@ -2,19 +2,19 @@
 
 Sources: The Leptos Book, *Deployment → Optimizing WASM Binary
 Size* (including its *Code Splitting* section), as ingested by
-the Leptos review (`records/`,
+the Leptos review (`leptos-review/REVIEW.md`,
 findings F2–F5, plan S1–S4). Project numbers measured 2026-12-09.
 
 ## Measurement protocol
 
-- The number  is **raw bytes** of the built bundle:
+- The number of record is **raw bytes** of the built bundle:
   `dist/pkg/qompass-ai.wasm` (site) or the cell demo's bundle.
-- Compression ratios are measured, not assumed: on the the authoring machine
+- Compression ratios are measured, not assumed: on the authoring-machine
   copy of the site bundle, gzip = 0.368× raw, brotli = 0.263×
   raw. A compressed figure quoted without its raw base is not
   a measurement.
 - Build-time claims (profile split) are measured on the workstation —
-  the build  — as the median of 3 runs of
+  the build of record — as the median of 3 runs of
   `cargo leptos build --release`. No honest baseline exists on
   the authoring machine, where the tree carries no `target/`.
 
@@ -22,9 +22,9 @@ findings F2–F5, plan S1–S4). Project numbers measured 2026-12-09.
 
 | Measure | Value |
 |---|---|
-| Site WASM, the authoring machine `dist/` | 3,829,997 B raw |
+| Site WASM, authoring-machine `dist/` | 3,829,997 B raw |
 | Site WASM, live build | 4,380,676 B, **no Content-Encoding** |
-| gzip / brotli of the the authoring machine copy | 1,408,766 B / 1,005,612 B |
+| gzip / brotli of the authoring-machine copy | 1,408,766 B / 1,005,612 B |
 | First load of `/` (live) | ≈ 4.41 MB, 99.4% of it the WASM |
 | Cell demo gate (user-ruled) | ≤ 250 KB raw |
 | Site islands-adoption gate (S2) | ≤ 800 KB raw + e2e green |
@@ -50,7 +50,7 @@ findings F2–F5, plan S1–S4). Project numbers measured 2026-12-09.
    `[profile.release]` (`opt-level = 'z'`, fat LTO) covers both
    artefacts; the `recursion_limit = "256"` workarounds in
    `main.rs`/`lib.rs` blame the fat-LTO server build. Site
-   adoption is S3, gated on the the workstation build-time protocol
+   adoption is S3, gated on the workstation build-time protocol
    above; expected (a) server build time improves, (b) WASM
    neutral-to-slightly-better, (c) workaround retirement
    plausible but unproven until a build without them passes.

@@ -25,11 +25,11 @@ here, so a page-add, a Leptos upgrade, or a size regression is a
 checked drill instead of rediscovered knowledge.
 
 Authored 2026-12-09 as the companion to the Rust × Leptos SSG
-wannier cell (branch `main` in the the workstation
-wannier mirror). Sources : the Leptos review
-(`records/` — measured baseline,
+wannier cell (branch `main` in the workstation
+wannier mirror). Sources of record: the Leptos review
+(`leptos-review/REVIEW.md` — measured baseline,
 findings F1–F6, candidates C1/C2) and the live site tree
-(`~/qompass-ai-site-src/`). Where the cell's pattern and
+(`qompass-ai-site-src/`). Where the cell's pattern and
 this skill ever disagree, the review plus live site evidence
 govern, and the disagreement is named, not silently resolved.
 
@@ -51,14 +51,14 @@ Load this body first; open references on demand.
   came back clean.
 - `references/docs-digest.md` — the version-pinned (0.8.23)
   digest of the official Leptos docs added by the Rust framework
-  templates programme (W2 Leptos pass, 2026-12-12): core
+  templates programme (W2 Leptos lane, 2026-12-12): core
   types/traits and entry points, the idiomatic bootstrap, the
   component/render model, the error model, the documented
   headless SSR test route (`RenderHtml::to_html`), the full
   feature graph, and the core/surface split notes — every claim
   cited to its official page (URL + section).
 
-## 1. The shape 
+## 1. The shape of record
 
 - Versions: leptos **0.8.22** / leptos_router 0.8.17
   (Cargo.lock), cargo-leptos **0.3.11**, toolchain
@@ -108,7 +108,7 @@ Named consequence of islands mode: `<A>` client-side routing
 becomes full-page navigation between routes. For a prerendered
 SSG that is arguably its correct shape, but it is a behaviour
 change — on the live site it rides the S2 adoption ruling
-(DECISION-OWED `leptos-site-islands-adoption`), not a task's
+(DECISION-OWED `leptos-site-islands-adoption`), not a lane's
 unilateral call.
 
 ## 3. The page-add procedure — one checked drill
@@ -221,7 +221,7 @@ need on every deploy.
 - New Leptos SSG work (the wannier cell) carries the split from
   the start.
 - On the live site the split is improvement item S3, gated on a
-  the workstation build-time measurement (DECISION-OWED
+  workstation build-time measurement (DECISION-OWED
   `leptos-profile-split`). Do not claim the site has the split
   until S3 lands and is measured, and do not retire the
   `recursion_limit` workarounds until a build without them
@@ -248,7 +248,7 @@ need on every deploy.
   at the edge, the WASM is not — 4,380,676 B on the wire where
   ≈1.15–1.61 MB would do. That fix is S1, a vongola config act
   and user-gated (DECISION-OWED `leptos-wasm-edge-compression`):
-  a task surfaces the measurement; it does not unilaterally
+  a lane surfaces the measurement; it does not unilaterally
   change serving config.
 - **build-std + `panic=immediate-abort`**: the preconditions are
   met (nightly pin, `rust-src` installed) and the book gives no
@@ -321,7 +321,7 @@ Rules:
   unready page is deliberately unpublished, not broken.
 - `dist/` readability is enforced in the script (chmod `a+rX`
   normalization + a refusal to ship an unreadable dist).
-  Lesson , 2026-10-12: agent-copied assets arrived
+  Lesson of record, 2026-10-12: agent-copied assets arrived
   with owner-only modes and the edge answered 403 for every
   project mark while the pages served fine. Never bypass the
   normalization to save a minute.
@@ -345,15 +345,15 @@ Project practice already matches the book on these; do not
 - Testing is wasm-bindgen-test plus the Playwright suite;
   metadata is `MetaTags` in the shell plus `<Title>` per page.
 
-## 11. The framework template set (W2 pass, 2026-12-12)
+## 11. The framework template set (W2 lane, 2026-12-12)
 
 Added by the Rust framework templates programme, wave W2 (record:
-`records/`).
-Census : CENSUS.md row 9 — Leptos, crate `leptos`,
-version  **0.8.23** (`"max_stable_version": "0.8.23"`,
+`rust-framework-templates/W2-Leptos-RECORD.md`).
+Census of record: CENSUS.md row 9 — Leptos, crate `leptos`,
+version of record **0.8.23** (`"max_stable_version": "0.8.23"`,
 crates.io API), licence `"license": "MIT"`. This skill predates
 the programme (it is the ANATOMY §(a) shape precedent, authored
-for the qompass.ai SSG shape above); the W2 pass extends it with
+for the qompass.ai SSG shape above); the W2 lane extends it with
 the template set below rather than replacing it — the two shapes
 coexist: §1–§10 govern the qompass.ai SSG site; this section
 governs the generic core/surface web-app template.
@@ -366,13 +366,13 @@ governs the generic core/surface web-app template.
   feature (`ssr` in the template; never two modes in one target),
   builds the component tree with `#[component]` + `view!`, and is
   tested headlessly via the documented SSR route
-  (`RenderHtml::to_html` under `user::new().with(...)`) with
+  (`RenderHtml::to_html` under `Owner::new().with(...)`) with
   assertions on the rendered HTML, including an escaping test for
   markup-bearing core data. Edition 2024, `license =
   "Apache-2.0"` in every project package, toolchain pin
   nightly-2026-09-25. Full digest: `references/docs-digest.md`.
-- **Artefacts:** the engine scaffold `~/app`;
-  wannier cell `cells/rust/templates/leptos/web-app`; the tool
+- **Artefacts:** ardor scaffold `ardor/scaffolds/leptos-web-app/`;
+  wannier cell `cells/rust/templates/leptos/web-app`; boudoir
   link-record `fw-leptos` (`catalogue/templates/fw-leptos.json`).
 - **Procedures:** create-from-scaffold, add-a-component, and
   upgrade-the-version follow the digest §7–§8 discipline: state
@@ -387,3 +387,12 @@ governs the generic core/surface web-app template.
   owner; `nightly`-only signal call syntax in portable code;
   raw-HTML injection of core data (the renderer's interpolation
   escaping is the contract).
+
+## Intake addendum 2026-12-24 — Web shader backgrounds (evaluation technique)
+
+Clean-room technique note; evidence: Paper Shaders (Apache-2.0), link intake 2026-12-24. No shader code is vendored under this intake; adopting the package itself is a separate user-gated dependency act. Record: link intake 2026-12-24.
+
+1. Effect taxonomy for site use: atmosphere (mesh gradient, grain, noise fields, god rays), image treatment (dithering, halftone, fluted glass, lens distortion), logo treatment (liquid metal, heatmap). Pick the class first; spectacle for its own sake fails the justified-motion standard.
+2. Cost contract: zero-dependency single-canvas WebGL only; pause off-screen; static poster frame as the reduced-motion and no-WebGL fallback; never a shader under body text at contrast risk.
+3. SSG mount discipline: a shader subtree is a plain-JS subtree under this skill's hydration-complete contract (§8) — mount only after the hydration signal; CSP unchanged (no 'unsafe-inline' shortcuts; external script hashes pinned like any other script).
+4. Version caution: the 0.0.x line — pin exact versions, re-measure WASM/JS weight against the skill's size budgets before adoption.

@@ -1,6 +1,6 @@
 # Docs digest — Leptos 0.8.23 (official sources only)
 
-Digested 2026-12-12 by the W2 Leptos pass of the Rust framework templates
+Digested 2026-12-12 by the W2 Leptos lane of the Rust framework templates
 programme. Every claim cites the official page it was digested from
 (URL + section). Sources: the leptos API documentation on docs.rs at
 the census version (0.8.23), the framework's official site
@@ -64,7 +64,7 @@ No secondary source is used for any claim.
 - Routing lives in the companion crate `leptos_router` ("Routing:
   the `leptos_router` crate"); head management in `leptos_meta`.
   (https://docs.rs/leptos/0.8.23/leptos/ — "Quick Links: Routing")
-- Module map : `attr`, `callback`, `children`, `config`,
+- Module map of record: `attr`, `callback`, `children`, `config`,
   `context`, `control_flow`, `either`, `error`, `form`, `html`,
   `hydration`, `leptos_dom`, `logging`, `math`, `mount`, `nonce`,
   `oco`, `portal`, `prelude`, `reactive`, `server`, `server_fn`,
@@ -145,7 +145,7 @@ No secondary source is used for any claim.
   on the server)" (feature list, §7). The rendering trait is
   tachys's `RenderHtml` (`leptos::tachys::view::RenderHtml`):
   `view! { <App/> }.to_html()` produces the HTML string, inside a
-  reactive owner (`user::new().with(...)`) so signals created by
+  reactive owner (`Owner::new().with(...)`) so signals created by
   the components have a live runtime. This is the route the
   template's surface tests use: render the real component tree
   in-process and assert on the HTML — no browser, no server, no
@@ -210,7 +210,7 @@ a rendering mode must be chosen explicitly:
   keeping the domain out of the framework means a mode flip or a
   Leptos upgrade touches one crate.
 
-## 9. Companion versions 
+## 9. Companion versions of record
 
 Fetched 2026-12-12 by the census method (crates.io API
 `max_stable_version`): `leptos_meta` **0.8.7**, `leptos_router`
@@ -228,7 +228,7 @@ component tree is in `leptos` + `tachys` (re-exported) alone.
   exist in 0.8 (§6); code copied from old examples fails at the
   import. The 0.8 route is `RenderHtml::to_html`.
 - **Rendering without an owner** — signals need a reactive owner;
-  rendering a component tree outside `user::new().with(...)`
+  rendering a component tree outside `Owner::new().with(...)`
   (or a server integration that installs one) panics or drops
   reactivity.
 - **`nightly` syntax on stable mental models** — `value()` call

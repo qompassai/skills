@@ -2,7 +2,7 @@
 
 Source: The Leptos Book, *Guide: Islands* (`islands.md` in
 leptos-rs/book), as ingested by the Leptos review
-(`records/`, finding F1).
+(`leptos-review/REVIEW.md`, finding F1).
 Site facts are from the same review's measured baseline
 (2026-12-09).
 
@@ -44,7 +44,7 @@ inverts exactly that cost.
 - **Navigation**: `<A>` client-side routing becomes full-page
   loads between routes. For a prerendered SSG this is arguably
   the correct shape, but it is a visible behaviour change; on
-  the live site it rides the S2 adoption ruling, not a task's
+  the live site it rides the S2 adoption ruling, not a lane's
   call.
 - **Island boundaries are serialization boundaries**: an island
   is hydrated independently from its props, so what crosses
