@@ -1,7 +1,21 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-functions
 description: >-
-  Author functions in a Ghidra program through fathom: create and delete functions, set prototypes and no-return, rename functions/globals/variables, and type parameters, locals and decompiler variables — every write transactional, verified by read-back. Covers 14 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `create_function`, `create_function_signature`, `delete_function`, `find_next_undefined_function`, `rename_function`, `rename_function_by_address`, `rename_global_variable`, `rename_variable`, `set_decompiler_variable_type`, `set_function_no_return`, `set_function_prototype`, `set_local_variable_type`, `set_parameter_type`, `validate_function_prototype`. Use when a Ghidra program needs functions created or deleted, a prototype set or validated, a function marked no-return, or functions, globals, parameters, locals or decompiler variables renamed or re-typed through fathom. Trigger keywords: create_function, set_function_prototype, validate_function_prototype, rename_function, rename_variable, set_parameter_type, set_function_no_return, ghidra function authoring, prototype, GHIDRA-F1.
+  Author functions in a Ghidra program through fathom: create and delete
+  functions, set prototypes and no-return, rename functions/globals/variables,
+  and type parameters, locals and decompiler variables — every write
+  transactional, verified by read-back. Covers 14 fathom tools (full section
+  each): `create_function`, `create_function_signature`, `delete_function`,
+  `find_next_undefined_function`, `rename_function`,
+  `rename_function_by_address`, `rename_global_variable`, `rename_variable`,
+  `set_decompiler_variable_type`, `set_function_no_return`,
+  `set_function_prototype`, `set_local_variable_type`, `set_parameter_type`,
+  `validate_function_prototype`. Use when a Ghidra program needs functions
+  created or deleted, a prototype set or validated, a function marked
+  no-return, or any of them renamed or re-typed. Trigger keywords:
+  create_function, set_function_prototype, validate_function_prototype,
+  rename_function, rename_variable, set_function_no_return, ghidra function
+  authoring, GHIDRA-F1.
 ---
 
 # Fathom ghidra authoring — functions, prototypes, variables
