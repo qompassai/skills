@@ -142,132 +142,7 @@ This means the first firestore.rules file you generate must never have any
 
 1. **Include comprehensive helper functions to avoid repetition:**
 
-```javascript
-// ===============================================================
-// Helper Functions
-// ===============================================================
-//
-// Check if the user is authenticated
-function isAuthenticated() {
-   return request.auth != null;
-}
-//
-// Check if user owns the resource (for user-owned documents)
-function isOwner(userId) {
-   return isAuthenticated() && request.auth.uid == userId;
-}
-//
-// Check if user is owner based on document's uid field
-function isDocOwner() {
-   return isAuthenticated() && request.auth.uid == resource.data.uid;
-}
-//
-// Verify UID hasn't been tampered with on create
-function uidUnchanged() {
-   return !('uid' in request.resource.data) ||
-     request.resource.data.uid == request.auth.uid;
-}
-//
-// Ensure uid field is not modified on update
-function uidNotModified() {
-   return !('uid' in request.resource.data) ||
-     request.resource.data.uid == resource.data.uid;
-}
-//
-// Validate required fields exist
-function hasRequiredFields(fields) {
-   return request.resource.data.keys().hasAll(fields);
-}
-//
-// Validate string length
-function validStringLength(field, minLen, maxLen) {
-   return request.resource.data[field] is string &&
-     request.resource.data[field].size() >= minLen &&
-     request.resource.data[field].size() <= maxLen;
-}
-//
-// Validate URL format (must start with https:// or http://)
-function isValidUrl(url) {
-   return url is string &&
-     (url.matches("^https://.*") || url.matches("^http://.*"));
-}
-//
-// Validate email format
-function isValidEmail(email) {
-   return email is string &&
-     email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
-}
-
-//
-// Validate ISO 8601 date string format (YYYY-MM-DDTHH:MM:SS)
-// CRITICAL: This validates format ONLY, not logical date values (e.g., month 13).
-// Use the 'timestamp' type for documents where logical date validation is required.
-function isValidDateString(dateStr) {
-  return dateStr is string &&
-    dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
-}
-
-//
-// Validate that a string path is correctly scoped to the user's ID
-function isScopedPath(path) {
-  return path is string && path.matches("^users/" + request.auth.uid + "/.*");
-}
-//
-// Validate that a value is positive
-function isPositive(field) {
-  return request.resource.data[field] is number && request.resource.data[field] > 0;
-}
-//
-// Validate that a list is a list and enforces size limits
-function isValidList(list, maxSize) {
-  return list is list && list.size() <= maxSize;
-}
-//
-// Validate optional string (if present, must be string and within length)
-function isValidOptionalString(field, minLen, maxLen) {
-  return !(field in request.resource.data) ||
-         (request.resource.data[field] is string &&
-          request.resource.data[field].size() >= minLen &&
-          request.resource.data[field].size() <= maxLen);
-}
-//
-// Validate that a map contains only allowed keys
-function isValidMap(mapData, allowedKeys) {
-  return mapData is map && mapData.keys().hasOnly(allowedKeys);
-}
-//
-// Validate that the document contains only the allowed fields
-function hasOnlyAllowedFields(fields) {
-  return request.resource.data.keys().hasOnly(fields);
-}
-//
-// Validate that the document hasn't changed in the fields that are not allowed to be changed
-function areImmutableFieldsUnchanged(fields) {
-  return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
-}
-//
-// Validate that a timestamp is recent (within the last 5 minutes)
-function isRecent(time) {
-  return time is timestamp &&
-         time > request.time - duration.value(5, 'm') &&
-         time <= request.time;
-}
-//
-// [Add more helper functions as needed for the data validation like the example below]
-//
-// ===============================================================
-//
-// Domain Validators (CRITICAL: Use these in both create and update)
-//
-// function isValidUser(data) {
-//   // Only allow admin to create admin roles
-//   return hasOnlyAllowedFields(['name', 'email', 'age', 'role']) &&
-//          data.name is string && data.name.size() > 0 && data.name.size() < 50 &&
-//          data.email is string && isValidEmail(data.email) &&
-//          data.age is number && data.age >= 18 &&
-//          data.role in ['admin', 'user', 'guest'];
-// }
-```
+The helper-function library of record stands in `references/helper-functions.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; include the functions the data model needs, verbatim in shape. It defines: `areImmutableFieldsUnchanged`, `hasOnlyAllowedFields`, `hasRequiredFields`, `isAuthenticated`, `isDocOwner`, `isOwner`, `isPositive`, `isRecent`, `isScopedPath`, `isValidDateString`, `isValidEmail`, `isValidList`, `isValidMap`, `isValidOptionalString`, `isValidUrl`, `isValidUser`, `uidNotModified`, `uidUnchanged`, `validStringLength` — plus the worked domain-validator pattern (`isValidUser`) the Critical Directives mandate for both `create` and `update`.
 
 #### Mandatory: User Data Separation (The "No Mixed Content" Rule)
 
@@ -306,27 +181,7 @@ follow these rules will result in catastrophic security vulnerabilities.
 - **ALWAYS** validate that the user is not attempting to access data they do not
   have permission to access.
 
-Here's a **bad** example of what **NOT** to do:
-
-```javascript
-match /users/{userId} {
-  // BAD: Allows users to create their own roles because a user can create a new user document with a role of 'admin' and the isAdmin() function will return true
-  allow create: if (isOwner(userId) && isValidUser(request.resource.data)) || isAdmin();
-  // BAD: Allows users to update their own roles because a user can update their own user document with a role of 'admin' and the isAdmin() function will return true
-  allow update: if (isOwner(userId) && isValidUser(request.resource.data)) || isAdmin();
-}
-```
-
-Here's a **good** example of what **TO** do:
-
-```javascript
-match /users/{userId} {
-  // GOOD: Does NOT allow users to create their own roles unless they are an admin or the user is updating their own role to a less privileged role
-  allow create: if isAuthenticated() && isValidUser(request.resource.data) && ((isOwner(userId) && request.resource.data.role == 'client') || isAdmin());
-  // GOOD: Does NOT allow users to update their own roles unless they are an admin
-  allow update: if isAuthenticated() && isValidUser(request.resource.data) && ((isOwner(userId) && request.resource.data.role == resource.data.role) || isAdmin());
-}
-```
+The canonical bad/good example pair for these guidelines stands in `references/rbac-examples.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide: the bad pair lets a user create or update their own document with an `admin` role; the good pair pins creation to a `client` role and updates to an unchanged role, admins excepted.
 
 #### Critical Directives for Secure Generation
 
@@ -415,17 +270,8 @@ and when fields can change.
 If a field should only contain specific values (e.g., a status), validate
 against a list.
 
-**Example:**
+**Example:** `references/advanced-validation-examples.md`, §1 (1. Enforce Enum Values) — moved there 2026-12-24 to keep this file under the spec's 500-line guide.
 
-```javascript
- // A 'task' document's status can only be one of three values
- function isValidStatus() {
-   let validStatuses = ['pending', 'in-progress', 'completed'];
-   return request.resource.data.status in validStatuses;
- }
-
- allow create: if isValidStatus() && ...
-```
 
 #### 2. Validate State Transitions
 
@@ -433,20 +279,8 @@ For `update` operations, you **MUST** validate that a field is changing from a
 valid previous state to a valid new state. This prevents users from bypassing
 workflows (e.g., marking a task as 'completed' from 'archived').
 
-**Example:**
+**Example:** `references/advanced-validation-examples.md`, §2 (2. Validate State Transitions) — moved there 2026-12-24 to keep this file under the spec's 500-line guide.
 
-```javascript
- // A task can only be marked 'completed' if it was 'in-progress'
- function validStatusTransition() {
-   let previousStatus = resource.data.status;
-   let newStatus = request.resource.data.status;
-
-   return (previousStatus == 'in-progress' && newStatus == 'completed') ||
-          (previousStatus == 'pending' && newStatus == 'in-progress');
- }
-
- allow update: if validStatusTransition() && ...
-```
 
 #### 3. Strict Path and Relationship Scoping
 
@@ -454,12 +288,8 @@ For any field that references another resource (like an image path or a parent
 document ID), you **MUST** ensure it is correctly scoped to the user or valid
 within the context.
 
-**Example:**
+**Example:** `references/advanced-validation-examples.md`, §3 (3. Strict Path and Relationship Scoping) — moved there 2026-12-24 to keep this file under the spec's 500-line guide.
 
-```javascript
-// Ensure image path is within the user's own storage folder
-allow create: if isScopedPath(request.resource.data.imageBucket) && ...
-```
 
 #### 4. Secure Counter Updates
 
@@ -475,29 +305,8 @@ has not already performed the action (e.g., by checking for the existence of a
 the document and loop the increment. * **SOLUTION:** Use `getAfter()` to verify
 that the corresponding tracking document *will exist* after the batch completes.
 
-**Example:**
+**Example:** `references/advanced-validation-examples.md`, §4 (4. Secure Counter Updates) — moved there 2026-12-24 to keep this file under the spec's 500-line guide.
 
-```javascript
-function isValidCounterUpdate(docId) {
-  // Allow update only if 'voteCount' is the ONLY field changing
-  return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['voteCount']) &&
-         // And the change is exactly +1 or -1
-         math.abs(request.resource.data.voteCount - resource.data.voteCount) == 1 &&
-         // Verify consistency:
-         (
-           // Increment: Vote must NOT exist before, but MUST exist after
-           (request.resource.data.voteCount > resource.data.voteCount &&
-            !exists(/databases/$(database)/documents/votes/$(request.auth.uid + '_' + docId)) &&
-            getAfter(/databases/$(database)/documents/votes/$(request.auth.uid + '_' + docId)) != null) ||
-           // Decrement: Vote MUST exist before, but must NOT exist after
-           (request.resource.data.voteCount < resource.data.voteCount &&
-            exists(/databases/$(database)/documents/votes/$(request.auth.uid + '_' + docId)) &&
-            getAfter(/databases/$(database)/documents/votes/$(request.auth.uid + '_' + docId)) == null)
-         );
-}
-
-allow update: if isValidCounterUpdate(docId) && ...
-```
 
 #### 5. **CRITICAL** Ensure Application Validity
 

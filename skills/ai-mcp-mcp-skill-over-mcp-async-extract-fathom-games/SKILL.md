@@ -116,25 +116,9 @@ Full delivered tool list (all default-deny): `census_audio_tree`, `census_bepine
 
 ## Sprite class — `parse_sprite` (landed fathom 0.9.0, 2026-12-18)
 
-Fathom 0.9.0 added the Sprite-class surface. Before it,
-fathom recovered **zero** sprites — every payload was
-refused and the class was oracle-only (extraction
-closeout T1, the highest-value gap of the Maji_Iki
-extraction).
+The `parse_sprite` surface description (landed fathom 0.9.0, 2026-12-18) lives in `references/sprite-class.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load it when a sprite-class census or extraction is the task.
 
-The Unity 6000 lesson: Unity 6000 serializes one extra
-field, `m_ScriptableObjects` — a counted PPtr array
-after `m_Bones`. `parse_sprite` races the classic
-layout against the 6000-era tail variant, and a
-variant wins only by closing the payload exactly; no
-variant is preferred by version sniffing.
 
-Proof  (Maji_Iki, Unity 6000.2.8f1):
-**5,201/5,201 sprites** recovered, field agreement
-**434/434** against the oracle, total extraction
-**6,649 → 11,850** entries. A future Unity title's
-sprites are a fathom-first surface now, not an
-oracle route.
 
 ## Managed (Mono) code recovery — the ILSpy route 
 
@@ -158,107 +142,15 @@ errors, no obfuscation, no failed methods.
 
 ## Hypnosis Master blocks (2026-12-19 fold-back)
 
-**(a) XOR-obfuscated UnityFS bundles (`.je` family).**
-Census asset paths from the title's FileLogs/DependLogs;
-**never call `env.container`** on this family. Decrypt
-with fathom's `decrypt_xor_unityfs_set` (known-plaintext
-recovery; supply `key_hex` only when a key 
-exists). Non-bundle files in the target tree are refused
-by name — that refusal is the classifier working, not a
-failure. Reconcile on two numbers and do not conflate
-them: the rung's UnityFS declared-size verification per
-file, and the parse-side object count from the extraction
-driver (Hypnosis Master: 7,608/7,608 decrypted; 120,783
-objects/holding by driver parse).
+The Hypnosis Master fold-back blocks (2026-12-19) live in `references/hypnosis-master-blocks.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load them when a Hypnosis Master title is the subject.
 
-**(b) Typetree export naming.** Name typetree exports
-(bundle + serialized-file index + path_id). A bundle may
-carry multiple SerializedFiles whose path_id spaces
-overlap; (bundle + path_id) filenames collide and
-silently overwrite. Proven on Hypnosis Master: exactly 9
-duplicate path_ids in 1 bundle cost 9 of 11,687 typetree
-JSONs — files lost, objects and bundle grain intact.
-Verify a shortfall's cause before re-running anything:
-the count delta was filename collision, not parse loss.
-
-**(c) Holdings re-census + archive-carrier rule.**
-Re-census the holdings at stage start; an archive is a
-source only after hash-equivalence. Holdings change
-between screen and extraction. If a loose tree is gone
-and an archive carrier survives, sift-list it and prove
-it file-for-file hash-identical to a surviving holding
-before extracting from it (Hypnosis Master A267: 3,835
-common, 0 diffs vs B510). Files that existed only in the
-lost tree are named shortfalls in the stage record —
-never silently dropped, never reconstructed by guess.
-(Hypnosis Master shortfall : the A267-only
-player saves `Slot1.es3` / `BaseConf.es3`, in no surviving
-carrier, unrecoverable; nil consequence for game data.)
-
-**(d) Dependency-closure caution.** A dependency list
-proves closure, not binding. Shared-pool controller
-templates make dependency lists identical across
-characters and inclusive of other characters' assets
-(Hypnosis Master: the four Student controllers' closures
-include other characters' SX animations). Participation,
-binding, or §3-relevant claims require direct field/graph
-evidence; a closure line is never that evidence.
-
-**(e) TextAsset payloads are exported verbatim — never
-through a text decode.** The extraction driver's `.txt`
-export of `m_Script` as UTF-8 with replacement is lossy
-for binary TextAssets and it bit twice on this title:
-the `HotUpdateScripts` hot-update blob (1,518,096 B) had
-to be re-dumped raw from the bundles before it could be
-decrypted and decompiled, and the S5 Localization table
-(1,371 rows) had to be rebuilt from raw bundle bytes
-because the seat's `.txt` export was byte-corrupt. Cure
- for every future driver: export binary
-`m_Script` / TextAsset payloads verbatim (raw bytes, or a
-`.bin` beside any text rendering); a payload that is not
-provably text is never written through a lossy decode.
-This cure is also filed as a scoped brief in the
-Hypnosis Master consolidation manifest.
+Tools and names the annex uses that this body does not otherwise repeat: `decrypt_xor_unityfs_set`, `key_hex`.
 
 ## Cubism model recovery — `recover_cubism_models` (landed 2026-12-07)
 
-Observe-class; name it in `allow_tools`. Recovers complete Live2D Cubism model
-sets — moc3, textures decoded to PNG, model3/cdi3, motion3 clips — from Unity
-bundles, loose trees, and ZIP archives, under the same output confinement law
-below. Landed on fathom main `c698e32` (registry 252 → 253) as the composed
-train's follow-up; gate record
-`records/`, landing record
-`records/`.
+The `recover_cubism_models` procedure (landed 2026-12-07) lives in `references/cubism-model-recovery.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load it when a Cubism model recovery is the task.
 
-Proof : aria-succubism 57/57 models recovered from Unity bundles
-(1,053 clips reconciled: 990 Cubism-bound + 24 not-bound + 39 parse-failed,
-each listed); Yukie ZIP 5/5 models, 214/214 motion3; loose-path recoveries
-sha256-identical to the source moc3s; determinism twin-run 2,524 files
-byte-identical.
-
-Named limits (from the gate report — limits of the tool, not defects to route
-around):
-
-- **F1 — mid-payload moc3 corruption is undetectable on the loose/ZIP path.**
-  The moc3 is an opaque blob by design; the loose path checks magic + version +
-  the bytes present, and with no external hash a flipped payload byte is
-  indistinguishable from a valid model. The Unity path is unaffected (exact
-  array consumption).
-- **F3 — verdicts are manifest-status; files are still written.** A model
-  demoted to `status:"review"` has its (partial) set written under the output
-  dir. A consumer that ignores manifest `status` receives defective bytes —
-  always read the manifest verdict, never treat file presence as recovery.
-- **cdi3 Groups do not survive Unity import.** Recovered model3 Groups are
-  empty for Unity-sourced models — a declared conversion loss in the manifest,
-  matching the source data, not a recovery defect.
-- **Structural validation is v5-scoped.** Truncation / dangling-offset
-  detection (`cubism::check_moc3_structure`, the F2 cure) applies to moc3 v5;
-  other versions proceed on magic+version with a manifest note that the
-  structural check is unavailable — no false declines.
-- **Census cross-check limit (G-B):** `census_cubism_model` reads moc3 v5
-  only. Recovered v3 moc3s are valid recovery output, but the census refuses
-  them (`unsupported_target`) — do not read a census refusal as a recovery
-  failure.
+Tools and names the annex uses that this body does not otherwise repeat: `unsupported_target`.
 
 ## Output confinement law
 
@@ -277,19 +169,9 @@ around:
 
 ## Proof numbers (the credibility anchors)
 
-- **Census vs hand-made ground truth: 113/113 checks MATCH** across 9 Live2D models —
-  moc3 sha256 / version / bytes, ordered parameter ids + ranges (min/max/default,
-  cross-checked by an independent struct-level probe), drawables, parts, and model3
-  groups, including honestly-empty EyeBlink/LipSync Ids.
-- **Extraction vs UnityPy 1.25.2:** SerializedFile per-class object counts agree on all 8
-  containers; **114/114 Texture2D metadata records agree on every field** (name, width,
-  height, format, mip count, complete image size).
-- **moc3 carving: 8/8 byte-identical.** The proof titles' moc3s are not TextAssets — they
-  are byte arrays inside MonoBehaviour payloads, recovered by MOC3 magic scan + int32
-  length-prefix carving, sha256-matching ground truth.
-- Corpus-scale rung proofs exist per rung (RPA 88,394 entries / 0 refused; RGSS 15,726
-  entries agreeing exactly with an independent Python walk; pak and dialogue counts in
-  the gate report). Quote the gate report, not this summary, for those.
+The proof numbers live in `references/proof-numbers.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load them when a credibility figure needs its source.
+
+
 
 ## UE5 Zen/IoStore titles — the Ikisaw procedure
 
@@ -319,65 +201,15 @@ named mechanism to cure, never a number to average away.
 
 ## Recorded format & route notes — clean-room programme trio (2026-12-19)
 
-- **Mono IL census route.** For Mono-backend Unity titles, monodis
-  typedef/field/method tables recover the whole state model in
-  minutes (Magic Coin: 82 typedefs) and ilspycmd gives full source;
-  take the census before any decompile decision.
-- **NovelScr CSV.** A minimal VN scenario format exists outside
-  Ren'Py: the whole TextAsset is concatenated, split on `#` into
-  records, each record split on commas (image / text / SE /
-  voice). `census_dialogue_tree` is Ren'Py-shaped and returns an
-  empty graph on it — census from source + TextAsset extraction
-  instead. Companion warning: `%P######` codes show stat effects
-  can travel *inside* dialogue strings, parsed positionally;
-  project formats keep effects out-of-band.
-- **IL2CPP expansion refusal is correct behaviour.** On an IL2CPP
-  holding, `expand_unity_monobehaviours` refusing every object
-  ("class not found in Managed metadata" — Heroin's Battle Arena,
-  2,295/2,295) is the rung working as designed; the layout source
-  is the il2cpp-index slice, not Managed metadata. Do not file it
-  as a tooling gap.
-- **One-off proprietary archives: parse in-pass, with controls.**
-  Where fathom has no rung for a one-off format family (Inmin
-  `.pac`/`.idx` + `.dat`: UTF-16LE names, `0xFF00FF00` markers,
-  `:DATA` i32 cell streams in `0xFFFF`-padded slots), a purpose-
-  built in-pass parser closes the layer; its positive controls are
-  per-entry bounds checks and sequence contiguity/gaplessness
-  (772/772 entries, 9/9 non-empty archives). A general rung is a
-  separate commission decision, not the default.
+The recorded format & route notes (clean-room programme trio, Godot PCK format 4, UnityPy and IL2CPP routes — 2026-12-19 fold-backs) live in `references/format-and-route-notes.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load them when a format or route question is the task.
 
-### Godot PCK format 4 — directory offsets are file_base-relative
-
-For PCK format 4 (Godot 4.7.1, Modification App, proven
-2026-12-12): directory entry offsets are relative to
-`file_base` — absolute offset = entry offset + file_base
-(112 in the title ). The naive absolute reading
-MD5-mismatches every entry; under the corrected rule all
-18,828 entries MD5-verify. Path lengths include NUL
-padding to 4 B. Verify any new PCK title with a sampled
-MD5 check under the corrected rule before trusting a
-census built on the naive one.
+Tools and names the annex uses that this body does not otherwise repeat: `expand_unity_monobehaviours`, `file_base`.
 
 ## UnityPy and IL2CPP route notes (2026-12-19 fold-back)
 
-> **UnityPy container trap (Hypnosis Master 2026-12-11; Hypnosis2 2026-12-01):**
-> `env.container` can spin indefinitely on some titles' bundles while loads
-> are instant. Route: `env.objects` + `read_typetree()`; take the asset-path
-> census from the title's own logs/catalog where present. Never call
-> `env.container` unguarded on an uncensused title.
+The UnityPy and IL2CPP route notes (2026-12-19 fold-back) stand with the format & route notes in `references/format-and-route-notes.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide.
 
-> **Protected-metadata family (Hypnosis2, rung 2026-12-15):** a repacked
-> v29.1 metadata (128 B inserted head block, per-section counter-XOR
-> `ks[i]=(i+φ)&0xFF`, 36 B→32 B method repack, heap inserted byte) is fully
-> invertible statically; reference implementation `assemble2.py` beside
-> records/ A bad-magic metadata is a
-> transform question, not a dead end — and Il2CppDumper/Cpp2IL fail at the
-> same gate, so do not report the title unrecoverable from their failure.
 
-> **Surrogate-mangled extractions (Hypnosis2 FATHOM §4.3):** UnityPy string
-> round-trips can replace invalid bytes with U+DC80–DCFF surrogates; such
-> `.bytes` copies are corrupt as bytes. De-mangle before any binary parse
-> and mark mangled copies in the evidence tree.
 
 ## Named gaps — refusals, not workarounds
 
@@ -563,43 +395,9 @@ Two corollaries, both proven on Maji_Iki:
 
 ## Addendum — media-discernment tools (2026-11-27)
 
-user commission, 2026-11-27: fathom can now discern how to
-hand-animate an individual media file. Two Read-class tools in
-the **art provider** (`crates/fathom-art`, SPEC §9.5) — these
-are media tools, NOT R11 game-extract rungs, and the "Pending,
-do not invent" note above is untouched by them:
+The media-discernment addendum (2026-11-27) lives in `references/media-discernment-addendum.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load it when the media-discernment tools are the task.
 
-- `census_media_file` — one image file (PNG/JPEG/GIF; format
-  sniffed from bytes, never the name; WebP and anything else
-  refuses by name) → structured census: dimensions, sha-256,
-  unique colours + mean gradient at the Sloane determination's
-  standard 256 px box downscale, median-cut palette anchors,
-  tonal steps (shadow/highlight), colour-zone register
-  evidence. Deterministic: same bytes in, byte-identical
-  envelope out.
-- `discern_hand_animation` — a census envelope (or a file,
-  chaining the census) → the four-state register reading
-  (neutral_warm / flustered / overwhelmed / spent, or
-  undetermined with the gap named), implied accent tracks
-  (blink / breath / hair_strands / expression_travel /
-  specular_tear, each basis measured or doctrine), the
-  reproduction shading depth against the determination's G3
-  family floor (≥ 12,000 colours, gradient ≥ 6.0), and the
-  motion-only gaps as named unknowns. It discerns and reports;
-  it generates nothing.
-
-Landed on branch `main` @ a5f8e88
-(catalog census  193 → 195), pushed byte-identical
-via the Git Data API. Witness run over the Sloane banked
-references + pass-1 frame:
-`records/` — the
-tool reproduces the determination's rich-vs-flat gap from the
-files alone (references 32.7k–41.0k colours, all reading
-overwhelmed; pass 1 at 2,572 colours, register undetermined).
-Thresholds are the determination's own numbers, encoded once
-in `crates/fathom-art/src/census.rs`; the witness set is the
-calibration set  until a wider corpus re-derives
-them.
+Tools and names the annex uses that this body does not otherwise repeat: `census_media_file`, `discern_hand_animation`.
 
 ## BepInEx mod layer — package census + chainloader planner (2026-12-19)
 
