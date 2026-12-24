@@ -2,23 +2,20 @@
 name: dev-typescript-changesets-declare-changes
 license: MIT
 description: >-
-  Declare change intent the changesets way: one small markdown file
-  per change in .changeset/, naming the packages it touches, the bump
-  each deserves, and a user-facing message that becomes the CHANGELOG
-  entry. Covers authoring a changeset, bump semantics against the
-  project's versioning registers (development SemVer 0.x, production
-  SemVer ≥1.0, CalVer apps), the version-packages release flow, and
-  config.json anatomy — plus the honest split: @changesets/cli is the
-  real release mechanism in JS/TS repos, and a change-intent ledger
-  the collection's own release discipline reads in Rust repos. Also
-  covers amending a pending entry versus adding a second one, and
-  the landing check that a user-visible change is never declared
-  complete without its entry. Use when a change needs a changeset, a
-  changelog entry, or a version bump, when a pending changeset needs
-  amending, when checking a landing's release paperwork, or when
-  setting up .changeset/ in a repo. Trigger keywords:
-  changeset, .changeset, add a changeset, amend a changeset,
-  changelog entry, version bump, version packages, @changesets/cli.
+  Declare change intent the changesets way: one markdown file per change in
+  .changeset/, naming the packages touched, the bump each deserves, and the
+  user-facing CHANGELOG message. Covers authoring a changeset, bump semantics
+  against the project's versioning registers (dev SemVer 0.x, production
+  SemVer ≥1.0, CalVer apps), the version-packages flow, and config anatomy —
+  plus the honest split: @changesets/cli is the real release mechanism in
+  JS/TS repos; in Rust repos the artefact is a change-intent ledger the
+  collection's release discipline reads. Also covers amending a pending entry
+  versus adding a second, and the landing check: no user-visible change is
+  complete without its entry. Use when a change needs a changeset, changelog
+  entry or version bump, a pending changeset needs amending, a landing's
+  release paperwork needs checking, or .changeset/ is being set up in a repo.
+  Trigger keywords: changeset, .changeset, amend a changeset, changelog entry,
+  version bump, version packages, @changesets/cli.
 ---
 
 # Changesets — change intent, declared once, at the change
