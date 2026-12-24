@@ -2,19 +2,19 @@
 name: design-ui-motion-review
 description: >-
   Block/Approve gate for application-UI motion in Slint: review .slint diffs
-  (menus, panels, sheets, toasts, drawers, in the engine apps, MoonDeep mobile,
+  (menus, panels, sheets, toasts, drawers — the engine apps, MoonDeep mobile,
   the rig editor, the desktop workbench) against ten motion standards with
   exact Slint values — frequency gate (never animate keyboard-initiated
   actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens,
   no ease-in on UI, no transform-scale from 0%, trigger-anchored
   transform-origin, interruptible animate blocks over Timer loops, render-only
   properties, reduced-motion honoured, OE-1b flicker safety. Also judges
-  realised-motion evidence when supplied: frame-burst contact sheets compared
-  against the motion the diff declares (realised duration, dropped frames,
-  drift tails, luminance swings). Trigger when the user asks to review UI
-  animation, check a Slint transition or easing, gate motion in an app screen,
-  or audit durations in a diff. NOT character animation — that is
-  game-authoring-animate-a-character; NOT animated text — that is game-motion-animate-kinetic-ui.
+  supplied realised-motion evidence: frame-burst contact sheets against the
+  declared motion (realised duration, dropped frames, drift tails, luminance
+  swings). Trigger when the user asks to review UI animation, check a Slint
+  transition or easing, or gate motion in an app screen. NOT character
+  animation — that is game-authoring-animate-a-character; NOT animated text —
+  that is game-motion-animate-kinetic-ui.
 ---
 # Review UI Motion
 
