@@ -241,10 +241,13 @@ checker not found, bad target), that is also a stop: a gate that
 cannot run never passes.
 
 **What it enforces.** The full finding set of `skill_maint check` (the
-maintenance suite of record, skill_maint 0.1.0; spec:
+maintenance suite of record, skill_maint 0.2.0; spec:
 agentskills.io/specification) — required frontmatter keys only (`name`,
 `description`, `license`, `compatibility`, `metadata`,
-`allowed-tools`), the name rules (≤64 chars, lowercase
+`allowed-tools`) plus the estate frontmatter-key allowlist ruled by
+the Owner 2026-12-24 (`disable-model-invocation`, `argument-hint`,
+`hidden` — well-formed values only; a malformed value flags, and any
+other non-spec key still blocks), the name rules (≤64 chars, lowercase
 letters/numbers/hyphens, no edge or consecutive hyphens, name ==
 directory), description present, `compatibility` ≤500 chars,
 `metadata` a string→string map, `allowed-tools` a string, and the

@@ -9,7 +9,10 @@ or deployable until this gate exits 0.
 Enforced:
   * skill_maint check's full finding set (spec: https://agentskills.io/
     specification): required frontmatter keys only (name, description,
-    license, compatibility, metadata, allowed-tools); name rules (present,
+    license, compatibility, metadata, allowed-tools), plus the estate
+    frontmatter-key allowlist (Owner ruling 2026-12-24:
+    disable-model-invocation, argument-hint, hidden — well-formed values
+    only; any other non-spec key still blocks); name rules (present,
     <=64 chars, lowercase letters/numbers/hyphens, no edge or consecutive
     hyphens, name == directory); description present; compatibility <=500
     chars; metadata a string->string map; allowed-tools a string; SKILL.md
