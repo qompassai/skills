@@ -1,7 +1,19 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games
 description: >-
-  Census shipped game trees and Unity artefacts with fathom's read-side games tools: whole-tree engine fingerprinting with its evidence, per-file asset classification that names what a standard bundle load skips, the Unity media-object census, and single-bundle inspection. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_game_tree`, `census_asset_tree`, `census_unity_media_objects`, `inspect_unity_bundle`, `route_intake_artifact`. Use when a game title or Unity artefact must be censused before extraction — its engine fingerprinted, its asset tree classed, its media objects counted, or one bundle's layout inspected — and the census claims will be the record later legs verify against. Trigger keywords: census_game_tree, census_asset_tree, census_unity_media_objects, inspect_unity_bundle, game tree census, engine fingerprint, asset classification, UnityFS inspect, media objects census, route_intake_artifact, intake routing, signature routing.
+  Census shipped game trees and Unity artefacts with fathom's read-side games
+  tools: whole-tree engine fingerprinting with its evidence, per-file asset
+  classification that names what a standard bundle load skips, the Unity
+  media-object census, and single-bundle inspection. Covers 5 fathom tools,
+  each with a full section (call shape, worked example, verification,
+  near-miss neighbours, failure modes). Use when a game title or Unity
+  artefact must be censused before extraction — its engine fingerprinted, its
+  asset tree classed, its media objects counted, or one bundle's layout
+  inspected — and the census claims will be the record later legs verify
+  against. Trigger keywords: census_game_tree, census_asset_tree,
+  census_unity_media_objects, inspect_unity_bundle, game tree census, engine
+  fingerprint, asset classification, UnityFS inspect, media objects census,
+  route_intake_artifact, intake routing, signature routing.
 ---
 
 # Fathom games census — game trees, asset trees, Unity media objects, bundle inspection
