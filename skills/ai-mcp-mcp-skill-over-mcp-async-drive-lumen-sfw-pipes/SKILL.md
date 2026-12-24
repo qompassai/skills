@@ -197,6 +197,8 @@ as a new MCP server without an user ruling.
 
 The engine-era lumen surface (version of record, installed-binary state, and the engine-side history) lives in `references/engine-era-lumen.md` — moved there 2026-12-24 to keep this file under the spec’s 500-line guide; load it when working the engine side rather than the content pipes above.
 
+Tools and surfaces the annex covers: `bevy_call`, `bevy_discover`, `bevy_status`, `engine_capture`, `engine_clip_load`, `engine_deliver_asset`, `engine_face_state`, `engine_pose`, `engine_seek`, `engine_session_close`, `engine_session_freeze`, `engine_session_open`, `engine_session_replay`, `engine_session_status`, `engine_step`, `gltf_ingest`, `gltf_rig`, `new_sprite`, `pmx_census`, `pmx_convert`, `sprite_info`, `style_apply`, `style_list`, `validate_atlas`, `verify_manifest`, `vrm_grade`, `vrm_inspect` — plus its recorded fields and states (`byte_exact`, `calls_skipped`, `external_engine`, `final_state`, `record_sha256`, `same_seat`).
+
 ## 2026-12-19 surfaces (branch state, verified 2026-12-19)
 
 Five surfaces landed in lumen today. **None is on main and

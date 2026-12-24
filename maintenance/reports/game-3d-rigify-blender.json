@@ -1,0 +1,19 @@
+{
+  "skill": "game-3d-rigify-blender",
+  "repo": "qompassai/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-24T16:09:30Z",
+  "functions": {
+    "eval": {
+      "status": "NOT-APPLICABLE",
+      "findings": [
+        {
+          "code": "NO_EVALS",
+          "detail": "skill has no evals/ (coverage: only a minority of published skills carry evals); status is NOT-APPLICABLE for eval-case checks",
+          "location": "evals/",
+          "severity": "finding"
+        }
+      ]
+    }
+  }
+}

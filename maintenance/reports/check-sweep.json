@@ -1,13 +1,12 @@
 {
   "tool": "skill_maint 0.1.0",
-  "run_at": "2026-12-24T16:01:10Z",
+  "run_at": "2026-12-24T16:08:51Z",
   "repo": "qompassai/skills",
   "total_skills": 540,
-  "skills_with_findings": 29,
+  "skills_with_findings": 21,
   "finding_counts_by_code": {
     "UNKNOWN_FRONTMATTER_KEY": 8,
-    "SKILL_TOO_LONG": 15,
-    "COMPATIBILITY_TOO_LONG": 6
+    "SKILL_TOO_LONG": 13
   },
   "findings": {
     "agent-browser": [
@@ -54,14 +53,6 @@
       {
         "code": "SKILL_TOO_LONG",
         "detail": "SKILL.md is 646 lines, spec recommends under 500",
-        "location": "SKILL.md",
-        "severity": "advisory"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes": [
-      {
-        "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 516 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
       }
@@ -122,14 +113,6 @@
         "severity": "finding"
       }
     ],
-    "dev-cpp-opengl-apply-tiger-style": [
-      {
-        "code": "COMPATIBILITY_TOO_LONG",
-        "detail": "compatibility is 514 chars, max 500",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "dev-firestore-rules-firebase-author-rules": [
       {
         "code": "SKILL_TOO_LONG",
@@ -138,52 +121,12 @@
         "severity": "advisory"
       }
     ],
-    "dev-hcl-terraform-apply-tiger-style": [
-      {
-        "code": "COMPATIBILITY_TOO_LONG",
-        "detail": "compatibility is 546 chars, max 500",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "dev-minimal-change-apply": [
       {
         "code": "UNKNOWN_FRONTMATTER_KEY",
         "detail": "non-spec top-level key 'argument-hint'",
         "location": "SKILL.md",
         "severity": "finding"
-      }
-    ],
-    "dev-slang-tiger-style-apply-tiger-style": [
-      {
-        "code": "COMPATIBILITY_TOO_LONG",
-        "detail": "compatibility is 910 chars, max 500",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "dev-swift-tiger-style-apply-tiger-style": [
-      {
-        "code": "COMPATIBILITY_TOO_LONG",
-        "detail": "compatibility is 524 chars, max 500",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "dev-zig-tiger-style-apply-tiger-style": [
-      {
-        "code": "COMPATIBILITY_TOO_LONG",
-        "detail": "compatibility is 800 chars, max 500",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "game-3d-rigify-blender": [
-      {
-        "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 656 lines, spec recommends under 500",
-        "location": "SKILL.md",
-        "severity": "advisory"
       }
     ],
     "grill-me": [
@@ -198,14 +141,6 @@
       {
         "code": "UNKNOWN_FRONTMATTER_KEY",
         "detail": "non-spec top-level key 'disable-model-invocation'",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "media-ffmpeg-apply-tiger-style": [
-      {
-        "code": "COMPATIBILITY_TOO_LONG",
-        "detail": "compatibility is 598 chars, max 500",
         "location": "SKILL.md",
         "severity": "finding"
       }

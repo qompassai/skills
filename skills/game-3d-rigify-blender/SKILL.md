@@ -136,6 +136,8 @@ Primary sources, in order of authority:
 
 The legacy/special-case Rigify workflow (meta-rig setup through Generate, in tutorial chapter order) lives in `references/rigify-legacy-workflow.md` — moved there 2026-12-24 to keep this file under the spec’s 500-line guide; load it when a character actually takes the Rigify route. Fleet characters do not enter this workflow (see Doctrine).
 
+The annex names the `rigify_type` values for each meta-rig part; the pointer summary here keeps the workflow’s stage order in the section above.
+
 ## Retopology bench (named configuration)
 
 Retopology is not a session habit; it is a declared bench. A shell
