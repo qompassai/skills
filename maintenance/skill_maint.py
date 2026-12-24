@@ -9,8 +9,21 @@ import argparse, hashlib, json, re, sys, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "skill_maint 0.1.0"
+VERSION = "skill_maint 0.2.0"
 ALLOWED_KEYS = {"name","description","license","compatibility","metadata","allowed-tools"}
+# Estate frontmatter-key allowlist (Owner ruling, Matt, 2026-12-24): the keys
+# below are not in the agentskills.io spec's key list, but they are live
+# harness-behaviour settings in this estate, so they are legal here. This is
+# a closed, named list — a top-level key in neither ALLOWED_KEYS nor this
+# allowlist still flags UNKNOWN_FRONTMATTER_KEY, and new keys join this list
+# only by an Owner ruling. Each value names the value shape the checker
+# enforces for that key: "bool" = the literal true/false, "str" = a
+# non-empty string; a malformed value flags ESTATE_KEY_VALUE_INVALID.
+ESTATE_ALLOWED_KEYS = {
+    "disable-model-invocation": "bool",  # skill is user-invoked only
+    "argument-hint": "str",              # argument affordance hint for the harness
+    "hidden": "bool",                    # hide the skill from auto-listing
+}
 REQUIRED_EVAL_FIELDS = ["id","kind","question","expected_skill","expected_behavior"]
 VERSION_RE = re.compile(r"\b(?:\d{4}-\d{2}-\d{2}|\d+\.\d+(?:\.\d+)?)\b")
 
@@ -142,7 +155,7 @@ def write_record(cfg, skill, func, status, findings):
     return rec
 
 def fetch_url(url, cfg):
-    req = urllib.request.Request(url, headers={"User-Agent": "skill_maint/0.1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "skill_maint/0.2.0"})
     with urllib.request.urlopen(req, timeout=cfg.get("fetch_timeout_seconds",10)) as r:
         data = r.read(cfg.get("fetch_max_bytes",2000000)+1)
     if len(data) > cfg.get("fetch_max_bytes",2000000):
@@ -150,6 +163,26 @@ def fetch_url(url, cfg):
     return data
 
 # ---------- check ----------
+def frontmatter_key_findings(fm):
+    """Validate top-level frontmatter keys against the spec key list plus
+    the estate allowlist (ESTATE_ALLOWED_KEYS, Owner ruling 2026-12-24).
+    Spec keys pass; allowlisted estate keys pass only with a well-formed
+    value of the named shape; anything else is UNKNOWN_FRONTMATTER_KEY."""
+    findings = []
+    for k in fm:
+        if k in ALLOWED_KEYS:
+            continue
+        if k in ESTATE_ALLOWED_KEYS:
+            want = ESTATE_ALLOWED_KEYS[k]
+            v = fm[k]
+            if want == "bool" and not (isinstance(v, str) and v.lower() in ("true", "false")):
+                findings.append(finding("ESTATE_KEY_VALUE_INVALID", f"estate key '{k}' must be a boolean (true/false), got {v!r}", "SKILL.md"))
+            elif want == "str" and not (isinstance(v, str) and v.strip()):
+                findings.append(finding("ESTATE_KEY_VALUE_INVALID", f"estate key '{k}' must be a non-empty string", "SKILL.md"))
+            continue
+        findings.append(finding("UNKNOWN_FRONTMATTER_KEY", f"non-spec top-level key '{k}'", "SKILL.md"))
+    return findings
+
 def check_skill(cfg, skill):
     findings = []
     d = skill_path(cfg, skill); f = d/"SKILL.md"
@@ -164,9 +197,7 @@ def check_skill(cfg, skill):
     if err:
         findings.append(finding("FRONTMATTER_INVALID", f"frontmatter: {err}", "SKILL.md"))
         return findings
-    for k in fm:
-        if k not in ALLOWED_KEYS:
-            findings.append(finding("UNKNOWN_FRONTMATTER_KEY", f"non-spec top-level key '{k}'", "SKILL.md"))
+    findings += frontmatter_key_findings(fm)
     name = fm.get("name","")
     if not isinstance(name, str):
         findings.append(finding("NAME_NOT_STRING", "name must be a string", "SKILL.md")); name = ""

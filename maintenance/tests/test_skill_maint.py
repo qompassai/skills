@@ -31,6 +31,27 @@ class Frontmatter(unittest.TestCase):
         # check_skill logic: 1025-char description must be flagged via validate path in integration tests; here assert constant
         self.assertGreater(len("x"*1025), 1024)
 
+class FrontmatterKeys(unittest.TestCase):
+    # Estate allowlist (Owner ruling 2026-12-24): the three harness-behaviour
+    # keys pass with well-formed values; anything else unknown still flags.
+    def codes(self, fm): return [f["code"] for f in sm.frontmatter_key_findings(fm)]
+    def test_spec_keys_pass(self):
+        self.assertEqual(self.codes({"name":"x","description":"y","license":"MIT","compatibility":"z","metadata":{},"allowed-tools":"Bash"}), [])
+    def test_estate_bool_keys_pass(self):
+        self.assertEqual(self.codes({"disable-model-invocation":"true"}), [])
+        self.assertEqual(self.codes({"hidden":"false"}), [])
+    def test_estate_str_key_passes(self):
+        self.assertEqual(self.codes({"argument-hint":"[lite|full|ultra|off]"}), [])
+    def test_unknown_key_still_flags(self):
+        self.assertIn("UNKNOWN_FRONTMATTER_KEY", self.codes({"frobnicate":"true"}))
+    def test_estate_bool_malformed_flags(self):
+        self.assertIn("ESTATE_KEY_VALUE_INVALID", self.codes({"disable-model-invocation":"maybe"}))
+        self.assertIn("ESTATE_KEY_VALUE_INVALID", self.codes({"hidden":{"nested":"map"}}))
+    def test_estate_str_empty_flags(self):
+        self.assertIn("ESTATE_KEY_VALUE_INVALID", self.codes({"argument-hint":"  "}))
+    def test_estate_keys_are_a_closed_list(self):
+        self.assertEqual(set(sm.ESTATE_ALLOWED_KEYS), {"disable-model-invocation","argument-hint","hidden"})
+
 class Drift(unittest.TestCase):
     def test_listing_regex(self):
         import re

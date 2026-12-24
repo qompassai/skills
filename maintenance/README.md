@@ -1,4 +1,4 @@
-# Skill maintenance suite — skill_maint 0.1.0
+# Skill maintenance suite — skill_maint 0.2.0
 
 Per-skill maintenance for this Agent Skills repository, aligned to the
 Agent Skills specification at https://agentskills.io/specification
@@ -11,7 +11,7 @@ uv run python maintenance/skill_maint.py [--json] <subcommand> ...
 ```
 
 Exit codes: `0` clean, `1` findings (including BLOCKED), `2` usage/IO error.
-Every report carries the suite version string `skill_maint 0.1.0`.
+Every report carries the suite version string `skill_maint 0.2.0`.
 Dry-run / drift-report is the DEFAULT everywhere. Write mode is an
 explicit flag (`--write`, `--refresh`, `--record`) and each write mode
 below names exactly what it may change.
@@ -35,7 +35,11 @@ consecutive hyphens, and it must match the parent directory name;
 `description` required, non-empty, max 1024 chars; `compatibility`
 max 500 chars; `metadata` must be a string→string map; `allowed-tools`
 must be a string; any other top-level frontmatter key is a FINDING
-(non-spec key); a `SKILL.md` over 500 lines is an advisory FINDING;
+(non-spec key), except the estate allowlist ruled by the Owner
+2026-12-24 — `disable-model-invocation` (bool), `argument-hint`
+(string), `hidden` (bool) — which pass with a well-formed value and
+flag `ESTATE_KEY_VALUE_INVALID` with a malformed one; a `SKILL.md`
+over 500 lines is an advisory FINDING;
 a missing `SKILL.md` is a hard finding. The sweep writes
 `reports/check-sweep.json` (summary counts + full findings).
 
@@ -118,7 +122,7 @@ current docs as the new baseline (updates recorded hashes).
 Per skill per run: `reports/<skill>.json`:
 
 ```json
-{"skill": "...", "repo": "qompassai/skills", "tool": "skill_maint 0.1.0",
+{"skill": "...", "repo": "qompassai/skills", "tool": "skill_maint 0.2.0",
  "run_at": "...", "functions": {"check": {"status": "PASS|FINDINGS|BLOCKED|NOT-APPLICABLE",
  "findings": [{"code": "...", "detail": "...", "location": "..."}]}}}
 ```
