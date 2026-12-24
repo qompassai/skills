@@ -49,18 +49,35 @@ the procedure, the parameters, and the gate.
 ## 0.1 Route of record (fold-in, 2026-12-24)
 
 - **Designated native route: lumen** (the SFW engine of record,
-  qompassai side). Lumen's cel capability is NOT yet built — the
-  gap is recorded as the residual in hatch
+  qompassai side). ~~Lumen's cel capability is NOT yet built —
+  the gap is recorded as the residual in hatch
   `~/workspace/cel-capability-torogao-ardor-20261223/RECORD.md`
   (fold-in chapter). Until it lands, **Blender remains this
   skill's route of record** and the procedure below is the
-  working route.
+  working route.~~ **Struck 2026-12-24 — the lumen cel
+  capability LANDED**: lumen 0.6.0 (qompassai/lumen main
+  `30571d4`), cel core `vendor/lumen-cel` (workspace crate
+  `crates/lumen-cel`), MCP tools `cel_render` / `cel_census`
+  (Full profile), CLI faces `lumen cel render|census`, and the
+  `lumen-cel-still` binary, all deployed at primo
+  `/opt/lumen/bin/`. The §9 census gate passes on lumen's own
+  committed fixture (exactly 10 distinct subject values —
+  3 materials × 3 bands + outline ink; top-8 share 0.9793; all
+  bands in every material; twin renders byte-identical), and
+  the fold-in loop was probed end-to-end on the deployed
+  server (render → census PASS, census over the written frame
+  PASS). Build record: hatch
+  `~/workspace/lumen-cel-capability-20261224/RECORD.md`. The
+  Blender procedure below remains the working route for
+  Blender-side work; lumen is the native route for estate cel
+  stills.
 - The NSFW sibling's native route (torogao cel mode, authored
   through ardor) sits on the other side of the engine-separation
   doctrine; it is not an SFW route and is not named here as one.
   The cel law itself (thresholds, ratios, gain discipline, §9
-  gate) is the shared spec the lumen build will implement when
-  commissioned.
+  gate) is the shared spec ~~the lumen build will implement
+  when commissioned~~ the lumen build implemented on
+  2026-12-24 (see the struck note above).
 
 ## 1. The five tenets (non-negotiable)
 
