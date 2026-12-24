@@ -1,7 +1,21 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-decode-fathom-protected-unity
 description: >-
-  Work Unity's protected formats with fathom: inspect and decode miHoYo mhy1 (.blk) containers by either decoder route, census MPAB1/MPSC1 protected bundles without ever decrypting them, invert the vendor-protected IL2CPP metadata repack, and extract a *_Data directory's media objects with their per-class dispositions. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `decode_mhy1_container`, `decode_mhy1_payload`, `decode_protected_metadata`, `extract_unity_media_objects`, `inspect_mhy1_container`, `inspect_protected_bundle`. Use when a Unity title ships protected artefacts — an mhy1 .blk container to inspect or decode, an MPAB1/MPSC1 protected bundle to census, a repacked IL2CPP metadata file to invert — or a *_Data directory's media objects must be extracted with verbatim/disposition discipline. Trigger keywords: decode_mhy1_container, decode_mhy1_payload, decode_protected_metadata, extract_unity_media_objects, inspect_mhy1_container, inspect_protected_bundle, mhy1, .blk, MPAB1, MPSC1, protected bundle, protected metadata, repacked metadata, media object extraction.
+  Work Unity's protected formats with fathom: inspect and decode miHoYo mhy1
+  (.blk) containers by either decoder route, census MPAB1/MPSC1 protected
+  bundles without ever decrypting them, invert the vendor-protected IL2CPP
+  metadata repack, and extract a *_Data directory's media objects with their
+  per-class dispositions. Covers 6 fathom tools, each with a full section
+  (call shape, worked example, verification, near-miss neighbours, failure
+  modes). Use when a Unity title ships protected artefacts — an mhy1 .blk
+  container to inspect or decode, an MPAB1/MPSC1 protected bundle to census, a
+  repacked IL2CPP metadata file to invert — or a *_Data directory's media
+  objects must be extracted with verbatim/disposition discipline. Trigger
+  keywords: decode_mhy1_container, decode_mhy1_payload,
+  decode_protected_metadata, extract_unity_media_objects,
+  inspect_mhy1_container, inspect_protected_bundle, mhy1, .blk, MPAB1, MPSC1,
+  protected bundle, protected metadata, repacked metadata, media object
+  extraction.
 ---
 
 # Fathom protected Unity — mhy1 containers, protected bundles, protected metadata, media extraction
