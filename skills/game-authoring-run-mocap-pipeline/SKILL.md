@@ -3,7 +3,7 @@ name: game-authoring-run-mocap-pipeline
 description: >-
   End-to-end project character pipeline from an admitted concept to a gated,
   mocap-animated GLB: concept confirmation gate, mesh intake and clean-up,
-  binding to the 66-bone humanoid rig , Mixamo-class FBX retargeting
+  binding to the 66-bone humanoid rig of record, Mixamo-class FBX retargeting
   with T-pose to A-pose compensation, weapon-hand mirroring, off-axis yaw
   re-zeroing, per-clip loop/death handling and size-scaled walk tuning, Verlet
   secondary-motion baking for cloth and tails, a socket-transform tuner
@@ -41,16 +41,16 @@ at project benches; no upstream script, template, or text is carried.
   is not locked against its keeper references (`game-authoring-animate-a-character`).
   The upstream pipeline's human confirmation gate before any 3D spend is
   the same instinct, kept here as a hard gate, not a courtesy pause.
-- **Shipped animation is code ().** Retargeted and baked motion is
+- **Shipped animation is code.** Retargeted and baked motion is
   frozen into the clip/spec record with its hash; the GLB is an export of
   that record, judged on the artefact (export census), never in the editor.
-- **Project Blender .** The upstream pipeline targets Blender 4.2;
+- **Project Blender of record.** The upstream pipeline targets Blender 4.2;
   the project build is 5.3 (official build, IK rule — see
   `game-3d-drive-blender-authoring-loop`). Every recipe below must be re-proven on
   5.3 on its first project run and the result recorded; version drift is a
   named risk, never an assumption.
 - **No silent substitution.** If a mesh source or a clip fails, stop, name
-  the failure, and let the task choose the next source. Never fall back to
+  the failure, and let the lane choose the next source. Never fall back to
   procedural primitive blockouts and present them as the character.
 
 ## The chain
@@ -92,7 +92,7 @@ at project benches; no upstream script, template, or text is carried.
 
 ### Stage 2 — Bind to the humanoid rig
 
-- Bind to the project humanoid rig : a 66-bone humanoid skeleton
+- Bind to the project humanoid rig of record: a 66-bone humanoid skeleton
   (pelvis, spine, chest, neck, head; upper arm / forearm / hand and thigh /
   shin / foot chains per side, plus fingers and secondary bones per the
   rig's own record). Rig construction, weight discipline, and the bend
@@ -148,8 +148,7 @@ clip configuration.
   secondary-motion bake in headless Blender: settle the simulation for
   several frames at the clip's first pose before recording, bake the
   simulated rotations to keyframes, and set quaternion rotation mode on
-  every baked bone. Live simulation never ships; the bake is frozen data
-  () and is re-derived when the clip changes.
+  every baked bone. Live simulation never ships; the bake is frozen data and is re-derived when the clip changes.
 - This bake is the project's authored secondary layer for mocap-sourced
   motion: captured curves carry no spring life of their own, so the layer
   is added deliberately here, with named bones and named parameters —
@@ -209,10 +208,10 @@ the sheet is read by eye, and frames are captioned by class (Rule 9).
 
 - The upstream runner scripts, its socket-tuner HTML template, and its
   validator implementation: mechanisms and contracts only; project tooling
-  re-implements them natively when a task commissions that work.
+  re-implements them natively when a lane commissions that work.
 - The upstream hosted and token-gated mesh-generation routes, and its
   third-party web mesh services: not adopted in any form. Project mesh
-  intake is the local route  (see Stage 1); no account, token,
+  intake is the local route of record (see Stage 1); no account, token,
   or hosted quota is load-bearing anywhere in this chain.
 - The upstream Blender 4.2 pin: superseded by the project 5.3 build of
   record, with re-proof required (Doctrine bindings).
@@ -235,3 +234,9 @@ the sheet is read by eye, and frames are captioned by class (Rule 9).
   motion source that feeds Stage 3 instead of FBX clips.
 - `game-motion-apply-design` — the timing and easing judgement applied when a
   retargeted clip is re-timed or blended into a title's motion identity.
+
+## Intake addendum 2026-12-24 — 2D avatar driving channels
+
+Technique adapted clean-room from EasyVtuber's input-channel design (MIT; its learned warp model is NOT adapted — non-deterministic, Windows-only, external weights), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+A 2D avatar (mesh avatar, Live2D-class, or learned-warp) is driven by one normalised channel vector, independent of capture source: head pitch/yaw/roll, eye openness L/R, gaze X/Y, mouth open, mouth form, brow L/R. Sources form a fallback ladder, highest fidelity first: structured-light phone face capture (52-coefficient class) → webcam landmark tracking → audio amplitude (mouth only) → pointer control. Switching source never changes the channel names, ranges, or the downstream rig/spec mapping — only the estimator. Record the source used in every run record; a performance captured on one source must replay identically from the recorded channel stream on any other (determinism lives in the channel stream, not the tracker).
