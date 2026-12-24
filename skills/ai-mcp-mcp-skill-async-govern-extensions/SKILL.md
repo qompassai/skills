@@ -1,23 +1,21 @@
 ---
 name: ai-mcp-mcp-skill-async-govern-extensions
 description: >-
-  The umbrella discipline for the MCP extension domains that do
-  not stand alone as skills: Server Cards (SEP-2127,
-  experimental), Events in poll mode, the ext-auth shapes
-  (Enterprise-Managed Authorization and OAuth Client Credentials
-  with JWT-assertion shape, Stable 2026-07-28; experimental DPoP
-  and Workload Identity Federation), MCPB packaging (.mcpb zip +
-  manifest.json, server.type "binary" for project Rust servers),
-  and the experimental vocabulary notes (trust/action annotations
-  converging with verification.tool_classes, interceptors
-  SEP-2624, variants SEP-2053 track-only). Carries the family
-  standing rule (adoption additive; conversion only after a
-  recorded trial-and-compare) and the family map across
-  ai-mcp-mcp-app-async-author-app-surfaces, ai-mcp-mcp-task-async-author-task-surfaces and ai-mcp-mcp-skill-async-serve-skills. Use when
-  a task meets one of these domains or rules whether a domain
-  graduates to its own skill. Trigger keywords: MCP extensions,
-  Server Card, SEP-2127, MCPB, ext-auth, tool annotations,
-  interceptors, variants, events poll mode.
+  The umbrella discipline for the MCP extension domains that do not stand
+  alone as skills: Server Cards (SEP-2127, experimental), Events in poll mode,
+  the ext-auth shapes (Enterprise-Managed Authorization, OAuth Client
+  Credentials/JWT assertion, Stable 2026-07-28; experimental DPoP, Workload
+  Identity Federation), MCPB packaging (.mcpb zip + manifest.json, server.type
+  "binary"), and experimental vocabulary notes (trust/action annotations
+  converging with verification.tool_classes, interceptors SEP-2624, variants
+  SEP-2053). Carries the family standing rule (adoption additive; conversion
+  only after a recorded trial-and-compare) and the family map:
+  ai-mcp-mcp-app-async-author-app-surfaces,
+  ai-mcp-mcp-task-async-author-task-surfaces and
+  ai-mcp-mcp-skill-async-serve-skills. Use when a task meets one of these
+  domains or rules whether a domain graduates to its own skill. Trigger
+  keywords: MCP extensions, Server Card, SEP-2127, MCPB, ext-auth, tool
+  annotations, interceptors, variants, events poll mode.
 ---
 
 # MCP Extensions — the umbrella discipline for the smaller domains
