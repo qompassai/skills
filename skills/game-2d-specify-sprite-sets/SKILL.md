@@ -1,22 +1,20 @@
 ---
 name: game-2d-specify-sprite-sets
 description: >-
-  Freeze a role-indexed sprite-set specification before any pixels
-  are drawn: canvas size per role, state and loop inventory with
-  frame counts, palette-budget pointer, tileset geometry and the
-  pixel-font block, all canonicalised and hash-frozen so the set can
-  be rendered, assembled and re-rendered byte-identically. Calibrated
-  on the project's reference census — SoulQuest (hero 48x64, loops
-  8-12 frames, tilesets 256x256, flat shading 4-6 tones per hue),
-  Yusha Prototype (characters 64-150 px, tiles 32x32, filmstrip
-  sheets, pixel fonts) and the the reference game refinery form (chibi
-  workers at station scale, at most 3 tones per hue family). Use
-  when starting a sprite set for a game, visualizer or terminal
-  surface, when a set's sizes or frame counts are being chosen in
-  prose, or when reviewing a set that was drawn before it was
-  specified. Trigger keywords: sprite spec, sprite-set specification,
-  role canvas, frame count, pixel-sprite-spec, freeze the spec,
-  tileset geometry, pixel font block.
+  Freeze a role-indexed sprite-set specification before any pixels are drawn:
+  canvas size per role, state and loop inventory with frame counts,
+  palette-budget pointer, tileset geometry and the pixel-font block,
+  canonicalised and hash-frozen so the set renders and re-renders
+  byte-identically. Calibrated on the project's reference census — SoulQuest
+  (2,218 sprites; canvas figure-class-dependent, figures ~31-47 px; loops
+  class-dependent, idles 4-8 frames; shading class-banded per hue), Yusha
+  Prototype (characters 64-150 px, tiles 32x32, filmstrip sheets, pixel fonts)
+  and the reference game refinery form (chibi workers at station scale, at
+  most 3 tones per hue family). Use when starting a sprite set for a game,
+  visualizer or terminal surface, when a set's sizes or frame counts are being
+  chosen in prose, or when reviewing a set that was drawn before it was
+  specified. Trigger keywords: sprite spec, role canvas, frame count,
+  pixel-sprite-spec, freeze the spec, tileset geometry, pixel font block.
 ---
 
 # Specify sprite sets — the frozen spec before the first pixel
