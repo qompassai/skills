@@ -1,7 +1,17 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types
 description: >-
-  Inspect a Ghidra program's data types: the program inventory and categories, the wider valid-type census, search, sizes, struct layouts, enum values, and the two validators — with the program-vs-archive distinction (GHIDRA-F1) stated wherever it bites. Covers 10 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `get_data_type_size`, `get_enum_values`, `get_struct_layout`, `get_type_size`, `get_valid_data_types`, `list_data_type_categories`, `list_data_types`, `search_data_types`, `validate_data_type`, `validate_data_type_exists`. Use when a program's data types must be inventoried or searched, a type's size or a structure's layout or an enum's values must be read, or a type name/expression must be validated before it is used in a prototype, a report, or an authoring-side call. Trigger keywords: fathom ghidra data types, list_data_types, validate_data_type, get_type_size, struct layout, enum values, valid data types, GHIDRA-F1, program types vs builtins.
+  Inspect a Ghidra program's data types: the program inventory and categories,
+  the wider valid-type census, search, sizes, struct layouts, enum values, and
+  the two validators — with the program-vs-archive distinction (GHIDRA-F1)
+  stated wherever it bites. Covers 10 fathom tools, each with a full section
+  (call shape, worked example, verification, near-miss neighbours, failure
+  modes). Use when a program's data types must be inventoried or searched, a
+  type's size or a structure's layout or an enum's values must be read, or a
+  type name/expression must be validated before it is used in a prototype, a
+  report, or an authoring-side call. Trigger keywords: fathom ghidra data
+  types, list_data_types, validate_data_type, get_type_size, struct layout,
+  enum values, valid data types, GHIDRA-F1, program types vs builtins.
 ---
 
 # Fathom Ghidra types — inspect and validate data types
