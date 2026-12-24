@@ -2,21 +2,19 @@
 name: media-animation-produce-anime
 description: >-
   Produce anime and stylised 2D animation as a craft discipline on
-  estate-local routes: the cel visual grammar (flat colour, hard-edged
-  shadow, weighted line), limited animation and framerate modulation
-  (on ones/twos/threes, enforced by frame stepping in post, not by prompt
-  hope), sakuga/impact/smear vocabulary, genre-demographic styling,
-  prompting vocabulary that controls the look, model-sheet consistency
-  workflow, anime shot grammar and audio pairing, and anime-specific QC.
-  Generative output is candidate material only — what ships is frozen
-  into a deterministic spec under game-authoring-author-animation.
-  Generation routes are estate-local (wai stills, the local LTX video
-  stack on primo, rose-served local models for text); no hosted video or
-  image API is a route. Use when a deliverable should read as anime —
-  cel-shaded, limited-animation, sakuga — and not for photoreal, 3D-CG,
-  or Western-cartoon traditions. Trigger keywords: anime production,
-  limited animation, on twos, on threes, sakuga, impact frame, cel look,
-  framerate modulation, anime shot planning, model sheet consistency.
+  estate-local routes: the cel visual grammar (flat colour, hard-edged shadow,
+  weighted line), limited animation and framerate modulation (on
+  ones/twos/threes, enforced by frame stepping in post, not by prompt hope),
+  sakuga/impact/smear vocabulary, prompting vocabulary for the look,
+  model-sheet consistency workflow, anime shot grammar, and anime-specific QC.
+  Generative output is candidate material only — what ships is frozen into a
+  deterministic spec under game-authoring-author-animation. Generation is
+  estate-local only (wai stills, local LTX video on primo, rose-served local
+  models); no hosted video or image API is a route. Use when a deliverable
+  should read as anime (cel-shaded, limited-animation, sakuga), not photoreal,
+  3D-CG or Western-cartoon. Trigger keywords: anime production, limited
+  animation, on twos, on threes, sakuga, impact frame, cel look, framerate
+  modulation, anime shot planning, model sheet consistency.
 metadata:
   category: animation-production
   content_label: sfw
