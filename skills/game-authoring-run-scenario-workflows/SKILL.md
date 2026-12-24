@@ -1,22 +1,20 @@
 ---
 name: game-authoring-run-scenario-workflows
 description: >-
-  Clean-room animation-workflow families adapted from an expert-tool skill
+  Clean-room animation-workflow families adapted from an expert-tool
   collection: a lead-plus-specialists pattern for Blender animation work
-  (stepped blocking with pillars, late and partial splining, handle types
-  as timing decisions, lip sync as rhythm before shapes, measurement-based
-  review gates), sprite animation production (grid-spec sheets, frame-order
+  (stepped blocking with pillars, late/partial splining, handle types as
+  timing decisions, lip sync as rhythm before shapes, measurement-based review
+  gates), sprite animation production (grid-spec sheets, frame-order
   verification, measured seam closure, one shared palette, baseline
-  alignment), a concept-frame-locked 2D shot built from image cards in
-  Blender (parallax layers, measured ground line, loop extracted from the
-  clip's own frames), and video-to-motion capture treated as a rough,
-  cleanup-needing motion source (choose the output form first, footage
-  that captures well, multi-performer limits). Use when planning or
-  reviewing character animation in Blender, producing sprite cycles,
-  building a 2D card shot, or sourcing motion from reference video.
-  Trigger keywords: blocking splining pillars, lead specialist animation,
-  sprite sheet grid spec, seam closure, video to motion, mocap cleanup,
-  parallax card shot.
+  alignment), a concept-frame-locked 2D shot built from image cards in Blender
+  (parallax layers, measured ground line, loop from the clip's own frames),
+  and video-to-motion capture as a rough motion source needing cleanup (output
+  form first, footage that captures well, multi-performer limits). Use when
+  planning or reviewing character animation in Blender, producing sprite
+  cycles, building a 2D card shot, or sourcing motion from reference video.
+  Trigger keywords: blocking splining pillars, sprite sheet grid spec, seam
+  closure, video to motion, mocap cleanup, parallax card shot.
 ---
 
 # Scenario Animation Workflows — expert families, clean-room
