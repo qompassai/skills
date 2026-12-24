@@ -46,6 +46,22 @@ the procedure, the parameters, and the gate.
   text is reproduced. One source claim is corrected at §8 (the
   Shader-to-RGB node is Eevee-only; it is not a Cycles route).
 
+## 0.1 Route of record (fold-in, 2026-12-24)
+
+- **Designated native route: lumen** (the SFW engine of record,
+  qompassai side). Lumen's cel capability is NOT yet built — the
+  gap is recorded as the residual in hatch
+  `~/workspace/cel-capability-torogao-ardor-20261223/RECORD.md`
+  (fold-in chapter). Until it lands, **Blender remains this
+  skill's route of record** and the procedure below is the
+  working route.
+- The NSFW sibling's native route (torogao cel mode, authored
+  through ardor) sits on the other side of the engine-separation
+  doctrine; it is not an SFW route and is not named here as one.
+  The cel law itself (thresholds, ratios, gain discipline, §9
+  gate) is the shared spec the lumen build will implement when
+  commissioned.
+
 ## 1. The five tenets (non-negotiable)
 
 1. **Flat tonal regions** — 2–4 value steps per material, never a gradient.
