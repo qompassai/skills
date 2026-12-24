@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra
 description: >-
-  Search and scan a Ghidra program: byte patterns, instruction and inventory search, the string census, IOC extraction, the crypto / malware-behavior / anti-analysis detectors with their stated blind spots, raw-byte disassembly, provider scripts, and user property maps. Covers 13 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `detect_crypto_constants`, `detect_malware_behaviors`, `disassemble_bytes`, `extract_iocs_with_context`, `find_anti_analysis_techniques`, `get_property`, `list_properties`, `list_property_maps`, `list_scripts`, `list_strings`, `search_byte_patterns`, `search_instructions`, `search_inventory`. Use when bytes, instructions, names, or strings must be found in a program; indicators of compromise, crypto constants, malware behaviors, or anti-analysis techniques must be scanned for with their blind spots stated; a byte range must be disassembled without a containing function; or the provider scripts or user properties must be censused. Trigger keywords: fathom ghidra search, search_byte_patterns, search_instructions, list_strings, IOC extraction, crypto constants, malware behaviors, anti-analysis, disassemble_bytes, list_scripts, property maps.
+  Search and scan a Ghidra program: byte patterns, instruction and inventory
+  search, string census, IOC extraction, crypto / malware-behavior /
+  anti-analysis detectors (blind spots stated), raw-byte disassembly, provider
+  scripts, and user property maps. Covers 13 fathom tools (full section each):
+  `detect_crypto_constants`, `detect_malware_behaviors`, `disassemble_bytes`,
+  `extract_iocs_with_context`, `find_anti_analysis_techniques`,
+  `get_property`, `list_properties`, `list_property_maps`, `list_scripts`,
+  `list_strings`, `search_byte_patterns`, `search_instructions`,
+  `search_inventory`. Use when bytes, instructions, names or strings must be
+  found; IOCs, crypto constants, malware behaviors or anti-analysis techniques
+  scanned for (blind spots stated); a byte range disassembled without a
+  containing function; or provider scripts or user properties censused.
+  Trigger keywords: fathom ghidra search, search_byte_patterns,
+  search_instructions, list_strings, crypto constants, property maps.
 ---
 
 # Fathom Ghidra search — patterns, strings, detectors, properties
