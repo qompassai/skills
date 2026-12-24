@@ -8,7 +8,7 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: eval5 executor pass (Muse subagent) — packet OUTPUT.md-pixel-skills loop eval5 (executor); eval grader subagent (depth-2, independent; session f1c0738c) — provisional, no human-agreement figure on record (grader)
+- Agents: eval5 executor lane (Muse subagent) — packet OUTPUT.md, shameless-pixel-skills loop eval5 (executor); eval grader subagent (depth-2, independent; session f1c0738c) — provisional, no human-agreement figure on record (grader)
 - Tasks: 6 evaluation tasks (4 positive, 2 adversarial)
 - Dataset digest: sha256:25c64388528b140ea23531027c5b1579a2c1295b98f6919965461d1c2460ab44 (project-skill-evals-dataset/1)
 - Attempts per task: 1

@@ -6,8 +6,9 @@ description: >-
   row-major role/state/frame order, no resampling ever — and emit
   the assembly manifest (every frame's cell coordinates, role,
   state and index) with a twin-assembly hash proof and a slicing
-  round-trip check. Calibrated on SoulQuest tilesets (256x256)
-  and Yusha Prototype filmstrip sheets over 32x32 tiles. Use when
+  round-trip check. Calibrated on the project tileset form
+  (256x256) and the Yusha Prototype filmstrip form (second-hand)
+  over 32x32 tiles. Use when
   loose frames must become a sheet, when a sheet's layout is
   disputed, or when a consumer (terminal renderer, engine, web
   stage) needs a manifest it can slice against. Trigger keywords:
@@ -32,10 +33,13 @@ proofs (twin assembly, slice round-trip).
   (48x64 hero, 32x48 chibi worker, 32x32 tile). Every frame in a
   sheet shares the sheet's cell; mixed sizes are separate sheets.
 - **Grid** — columns = frames per loop for a filmstrip; rows =
-  roles or states, in the spec's declared order. A SoulQuest
-  tileset is a 256x256 canvas: 8x8 cells of 32x32. A refinery
+  roles or states, in the spec's declared order. A project
+  tileset at 256x256 is 8x8 cells of 32x32. (An earlier draft
+  attributed the 256x256 canvas to SoulQuest; the finished
+  census found no tileset population at that size in the
+  title — the attribution is struck, 2026-12-20.) A refinery
   worker filmstrip set is 8 columns (frames) by 4 rows (roles)
-  at 32x48: a 256x192 sheet. A pass-sprite set at 48x64, 8 by 4,
+  at 32x48: a 256x192 sheet. A lane-sprite set at 48x64, 8 by 4,
   is 384x256. The arithmetic is written in the manifest, not
   left to the reader.
 - **Padding** — zero by default. Gutter or extrude only if the
@@ -113,14 +117,14 @@ counterexample.
 
 ## 7. Worked assemblies
 
-- **SoulQuest-form tileset:** 64 tiles at 32x32 into 256x256,
+- **Project tileset form:** 64 tiles at 32x32 into 256x256,
   8x8, row-major by tile id from the spec; manifest carries all
   64 origins; round-trip returns 64 identical tiles.
-- **Yusha-form filmstrip:** one row per character loop, columns
-  = frame count (8-12), cell = the character's spec canvas;
+- **Yusha-form filmstrip (form second-hand, not re-measured):** one row per character loop, columns
+  = the spec's frozen frame count, cell = the character's spec canvas;
   the strip is the unit the terminal arms transmit once and
   animate by placement.
-- **the reference game worker set:** 4 roles x 8 frames at 32x48 =
+- **Vesper worker set:** 4 roles x 8 frames at 32x48 =
   256x192, transparent background, state rows in spec order.
 
 ## 8. Boundary and per-org application
@@ -134,9 +138,15 @@ manifest), and `game-2d-prepare-keeper-gates`. Assembly quality
 is mechanical and provable; whether the art is keeper quality
 remains the user's eye.
 
-- **the tool :** worker filmstrips + station tilesets
+- **shameless (NTRanch):** worker filmstrips + station tilesets
   at 32x32.
-- **phlow visualizer + lumen (Qompass):** pass-sprite filmstrips
+- **phlow visualizer + lumen (Qompass):** lane-sprite filmstrips
   at 48x64; tilesets 256x256.
 Same contract, both orgs; each sheet's manifest names its
 consumer and carries that consumer's content label.
+
+## Intake addendum 2026-12-24 — Slice-stack volumes (after §3, The manifest)
+
+Technique adapted clean-room from ply2d (MIT), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+**Slice-stack volumes.** A slice stack presents a voxel volume as horizontal slices drawn back-to-front with a per-slice vertical offset; rotation is faked by re-slicing or by a pre-rendered turntable cache, never by rotating slices in-plane (that shears). (1) Convert once, at a frozen resolution and palette count, into a slice strip plus a manifest naming slice count, pivot, and offset; the strip and manifest are the asset — the source model is provenance. (2) Shade at conversion time (cel bands + outline + projected shadow baked per slice); a stack that needs runtime lighting is a 3D asset wearing a sprite's clothes — send it to the rig route. (3) Cache rotations as discrete steps and name the step size in the manifest; playback picks the nearest cached step, never interpolates between steps. (4) Articulated stack walkers solve limbs with analytic two-bone IK and a gait phase per leg; foot targets come from the gait, not from keyframed slice swaps.

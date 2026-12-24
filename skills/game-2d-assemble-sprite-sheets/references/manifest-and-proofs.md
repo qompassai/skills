@@ -11,12 +11,12 @@
 - `colour_set_digest`: digest of the sorted distinct-colour
   list of the inputs, and of the sheet; the two must be equal
 
-## Proof record (worked, construction proof )
+## Proof record (worked, construction proof of record)
 
-- the tool worker set: frames 32 (4 roles x 8), sheet 256x192,
+- shameless worker set: frames 32 (4 roles x 8), sheet 256x192,
   sheet SHA-256 recorded in the programme's metrics.json;
   twin render byte-identical across run-a / run-b.
-- phlow pass set: frames 32 (4 roles x 8), sheet 384x256;
+- phlow lane set: frames 32 (4 roles x 8), sheet 384x256;
   twin render byte-identical across run-a / run-b.
 - Slice round-trip: slicing either sheet by its grid returns
   the 32 source frames hash-for-hash (the renderer's cell
