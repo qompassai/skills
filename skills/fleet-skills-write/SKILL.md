@@ -179,6 +179,14 @@ do not need pressure testing; retrieval and gap testing still apply.
   person, keep it specific, and put searchable terms — errors, symptoms,
   synonyms, tool and file names — early and often, in the description
   and throughout the body.
+
+- **Description length is a hard spec limit, not a style point.** The
+  spec caps `description` at 1024 chars; author to **≤1010 parsed
+  chars** — the serving census counting runs ~4 chars over the parsed
+  count (it read a 1096-char description as 1100 and refused the skill
+  at serving), so a description written to the spec limit can still
+  fail at the census gate. The spec-conformance gate below enforces
+  both numbers.
 - **Name** with letters, numbers, and hyphens only; in this project the
   directory and `name:` carry the `local-` prefix. Name by what is done
   or by the core insight; gerunds work well for processes.
@@ -211,6 +219,47 @@ Discovery is the test of all of this: a future agent encounters a
 problem, searches skill descriptions, finds this one, scans the
 overview, reads the quick reference, and loads detail only when
 implementing. Optimise for that flow.
+
+## Spec-conformance gate — blocking (v1.1.0, 2026-12-24)
+
+A skill that fails any skill-spec requirement is not authored, however
+good its prose or its behavioural tests are. Spec conformance and
+behavioural testing are separate gates; this one is mechanical, and it
+runs last — after the testing cycle, before deployment.
+
+**The gate.** After any skill is written or materially edited — a new
+skill or a revision, this skill included — run:
+
+```
+skills/fleet-skills-write/scripts/check_skill_spec.py <skill-dir>
+```
+
+Exit 0 is the only pass. Any finding (exit 1) means stop and cure: the
+skill is not complete, not deployable, and not recordable as landed
+until the gate exits 0. If the gate itself cannot run (exit 2 —
+checker not found, bad target), that is also a stop: a gate that
+cannot run never passes.
+
+**What it enforces.** The full finding set of `skill_maint check` (the
+maintenance suite of record, skill_maint 0.1.0; spec:
+agentskills.io/specification) — required frontmatter keys only (`name`,
+`description`, `license`, `compatibility`, `metadata`,
+`allowed-tools`), the name rules (≤64 chars, lowercase
+letters/numbers/hyphens, no edge or consecutive hyphens, name ==
+directory), description present, `compatibility` ≤500 chars,
+`metadata` a string→string map, `allowed-tools` a string, and the
+SKILL.md line count (the checker's advisory findings block too, by its
+own contract) — plus the authoring description target: **description
+≤1010 parsed chars** against the 1024 spec maximum, for the census
+counting margin above. The script locates skill_maint via
+`$SKILL_MAINT_PY` or the suite's known homes, and runs it in a scratch
+tree; it writes nothing outside that tree.
+
+Why this exists: on 2026-12-24 the project cured 48 descriptions
+across its authoring, published, and served trees that had drifted
+over the 1024 limit — one of them made the serving census refuse the
+skill outright, while no authoring-time check had blocked it. Prose
+reminders did not prevent that; a blocking gate does.
 
 ## Deployment checklist (per skill, no batching past it)
 
@@ -256,6 +305,12 @@ untested code.
       table present; common-mistakes / rationalisations section present
 - [ ] No narrative storytelling; supporting files only for tools or
       heavy reference
+
+**Spec gate (blocking)**
+
+- [ ] `scripts/check_skill_spec.py <skill-dir>` exits 0 — skill_maint
+      check clean and description ≤1010 parsed chars; any finding
+      cured and the gate re-run, never waived
 
 **Project deployment**
 
