@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin
 description: >-
-  Work fathom's web pack: inspect existing HAR captures (inventory plus derived payload-exposure flags), and run the stand-in lifecycle — record a site's answers into a digest-sealed fathom-standin/1 recording (credential-shaped headers dropped at record time), verify it, replay it as a loopback-only mock server, and stop it with its served/refused counts. web_notion_tree is covered on its pre-fetch refusal contracts only; no positive extraction is proven. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `inspect_web_capture`, `web_notion_tree`, `web_standin_record`, `web_standin_start`, `web_standin_stop`, `web_standin_verify`. Use when a HAR capture must be inventoried and its payload exposures assessed, a site's answers must be recorded into a replayable stand-in for offline work, a recording must be verified before use, or a verified recording must be replayed locally and stopped with its counts. A public Notion page's tree is in scope only as far as web_notion_tree's proven contracts go. Trigger keywords: inspect_web_capture, web_notion_tree, web_standin_record, web_standin_start, web_standin_stop, web_standin_verify, HAR inventory, payload exposure, fathom-standin, stand-in recording, mock replay.
+  Work fathom's web pack: inspect HAR captures (inventory plus derived
+  payload-exposure flags), and run the stand-in lifecycle — record a site's
+  answers into a digest-sealed fathom-standin/1 recording (credential-shaped
+  headers dropped at record time), verify it, replay it as a loopback-only
+  mock server, and stop it with served/refused counts. web_notion_tree is
+  covered on its pre-fetch refusal contracts only; no positive extraction is
+  proven. Covers 6 fathom tools (full section each). Use when a HAR capture
+  must be inventoried and its payload exposures assessed, a site's answers
+  recorded into a replayable stand-in, a recording verified, or a verified
+  recording replayed locally and stopped with its counts. A public Notion
+  page's tree reaches only web_notion_tree's proven contracts. Trigger
+  keywords: inspect_web_capture, web_notion_tree, web_standin_record,
+  web_standin_start, web_standin_stop, web_standin_verify, HAR inventory,
+  payload exposure, fathom-standin, stand-in recording, mock replay.
 ---
 
 # Fathom web stand-in — HAR capture inspection and the record/verify/replay lifecycle
