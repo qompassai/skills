@@ -1,30 +1,20 @@
 ---
 name: game-motion-freeze-recorded-motion
 description: >-
-  Freeze recorded motion into deterministic spec form with the
-  motion-freeze tool: video frame tracks (webm/mp4 — the frame
-  sequence and timing a recording actually plays) and Spine
-  skeleton JSON timelines (bones, slots, deform, IK, transform,
-  path, events, draw order) are harvested into canonical
-  recorded-motion/1 documents — integer-quantised, SHA-256
-  freeze-hashed, with provenance (source artefact, its hash,
-  track identity, content label) — under the  frozen-spec
-  discipline: twin freeze and twin render byte-identical, and a
-  fidelity check against the recording before the freeze is
-  called landed. Use when a title's motion exists as recorded
-  content (Ren'Py/Electron video loops, Spine staged variants)
-  and must enter the collection's frozen-spec animation pipeline
-  instead of being re-authored or left censused-only, and when
-  deciding harvest-vs-re-author for a motion class. Do NOT use
-  for code-authored clips (motion-clip/2's authoring route),
-  tracked pose vectors (sprite-motion/1 —
-  game-2d-operate-sprite-motion), part-rig data (sprite-part/1
-  — an external guide), or pose estimation from video (the
-  detector weights are licence-blocked project-wide; the freezer
-  freezes frame tracks, not inferred poses). Trigger keywords:
-  recorded motion, freeze harvest, motion-freeze,
-  recorded-motion/1, reference-to-freeze, video loop freeze,
-  Spine freeze, frame track,  intake.
+  Freeze recorded motion into spec form with the motion-freeze tool: video
+  frame tracks (webm/mp4 — the frames/timing a recording plays) and Spine
+  skeleton JSON timelines (bones, slots, deform, IK, path, events, draw order)
+  become recorded-motion/1 documents — SHA-256 freeze-hashed,
+  provenance-stamped — under the frozen-spec discipline (twin freeze/render
+  byte-identical, fidelity-checked). Use when a title's motion exists as
+  recorded content (video loops, Spine variants) that must enter the
+  collection's frozen-spec pipeline rather than be re-authored, or for a
+  harvest-vs-re-author call. Do NOT use for code-authored clips
+  (motion-clip/2), tracked pose vectors (sprite-motion/1 —
+  game-2d-operate-sprite-motion), part-rig data (sprite-part/1 — an external
+  guide), or pose estimation from video (licence-blocked weights; frame tracks
+  only, not inferred poses). Trigger keywords: recorded motion, motion-freeze,
+  recorded-motion/1, video loop freeze, Spine freeze, frame track.
 ---
 
 # Recorded-motion freeze harvest
