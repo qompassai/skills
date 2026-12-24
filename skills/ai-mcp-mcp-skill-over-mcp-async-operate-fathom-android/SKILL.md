@@ -1,7 +1,18 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android
 description: >-
-  Operate an attached Android device and its artefacts with fathom: census the device over adb, statically inventory APK files, install and pull APKs, launch and force-stop packages, read bounded logcat, and observe web pages in headless Chromium. Covers 8 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_android_device`, `force_stop_android_app`, `inspect_android_apk`, `install_android_apk`, `launch_android_activity`, `observe_browser`, `pull_android_apk`, `read_android_logcat`. Use when an Android device must be censused or operated through fathom, an APK must be inventoried, installed, or pulled, an app must be launched or force-stopped, a device's logcat must be read, or a web page's DOM must be observed. Trigger keywords: census_android_device, force_stop_android_app, inspect_android_apk, install_android_apk, launch_android_activity, observe_browser, pull_android_apk, read_android_logcat, adb, APK inventory, logcat, headless Chromium DOM.
+  Operate an attached Android device and its artefacts with fathom: census the
+  device over adb, statically inventory APK files, install and pull APKs,
+  launch and force-stop packages, read bounded logcat, and observe web pages
+  in headless Chromium. Covers 8 fathom tools, each with a full section (call
+  shape, worked example, verification, near-miss neighbours, failure modes).
+  Use when an Android device must be censused or operated through fathom, an
+  APK must be inventoried, installed, or pulled, an app must be launched or
+  force-stopped, a device's logcat must be read, or a web page's DOM must be
+  observed. Trigger keywords: census_android_device, force_stop_android_app,
+  inspect_android_apk, install_android_apk, launch_android_activity,
+  observe_browser, pull_android_apk, read_android_logcat, adb, APK inventory,
+  logcat, headless Chromium DOM.
 ---
 
 # Fathom Android operation — device census, APK handling, app control, logcat, and browser observation
