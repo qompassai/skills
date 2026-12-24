@@ -8,7 +8,7 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: grading-executor lane (Muse subagent, pilot) (executor); grading-grader lane (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 6 evaluation tasks (4 positive, 2 adversarial)
 - Dataset digest: sha256:21a5d2c7e8fadce104267338533bf20e35851a576b715c595316fc1b66e83746 (project-skill-evals-dataset/1)
 - Attempts per task: 1

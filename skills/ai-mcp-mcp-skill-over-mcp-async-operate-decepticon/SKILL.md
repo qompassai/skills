@@ -115,3 +115,9 @@ doesn't.
 - `dev-lua-autonomous-agent-defend` — the defence pair.
 - `dev-lua-pentest-script-engagements` — manual methodology and the
   engagement discipline both platforms inherit.
+
+## Intake addendum 2026-12-24 — Engagement guard checklist
+
+Guard pattern adapted clean-room from ARTEX-Ultra's guard layer (AGPL-3.0 — pattern only; the codebase is not adapted: fork-of-a-fork, no releases, a reported guard bypass), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+Engagement guard checklist (applies inside this skill's RoE/sandbox discipline): (1) Policy-gate every tool call at runtime against the engagement's Rules of Engagement before execution — plan-time approval alone does not authorise a call the RoE has since excluded. (2) Fingerprint the target for honeypot / hostile-target signals before engagement, and re-check on anomaly. (3) Keep credentials out of the agent process environment; broker them per call. (4) Treat detection content (Sigma / Suricata / MITRE rule sets) as quarantined intake: versioned, reviewed, and admitted before use — never fetched live mid-engagement. Defensive counterpart: `dev_lua_autonomous_agent_defend`.
