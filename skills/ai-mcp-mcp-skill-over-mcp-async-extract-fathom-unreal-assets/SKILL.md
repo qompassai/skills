@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets
 description: >-
-  Extract Unreal Engine assets with fathom's write-side Unreal tools: BLAKE3-verified IoStore chunk payloads, the deterministic cooked-values document, frozen ~/app spec conversions, SHA-1-verified pak payloads, and the AES-256 key-candidate hunt that reports fingerprints and only pak-verified keys. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `convert_unreal_cooked_spec`, `extract_iostore_chunks`, `extract_unreal_cooked_values`, `extract_unreal_pak`, `scan_key_candidates`. Use when assets must come out of an Unreal title — chunk payloads from an IoStore container, cooked values as one JSON document, cooked assets converted to frozen spec documents, verified payloads from a pak — or AES-256 key candidates must be hunted in a binary and verified against a pak. Trigger keywords: convert_unreal_cooked_spec, extract_iostore_chunks, extract_unreal_cooked_values, extract_unreal_pak, scan_key_candidates, IoStore chunks, cooked values, cooked spec, pak extraction, AES key candidates, key hunt.
+  Extract Unreal Engine assets with fathom's write-side Unreal tools:
+  BLAKE3-verified IoStore chunk payloads, the deterministic cooked-values
+  document, frozen ~/app spec conversions, SHA-1-verified pak payloads, and
+  the AES-256 key-candidate hunt that reports fingerprints and only
+  pak-verified keys. Covers 5 fathom tools, each with a full section (call
+  shape, worked example, verification, near-miss neighbours, failure modes).
+  Use when assets must come out of an Unreal title — chunk payloads from an
+  IoStore container, cooked values as one JSON document, cooked assets
+  converted to frozen spec documents, verified payloads from a pak — or
+  AES-256 key candidates must be hunted in a binary and verified against a
+  pak. Trigger keywords: convert_unreal_cooked_spec, extract_iostore_chunks,
+  extract_unreal_cooked_values, extract_unreal_pak, scan_key_candidates,
+  IoStore chunks, cooked values, cooked spec, pak extraction, AES key
+  candidates, key hunt.
 ---
 
 # Fathom Unreal extraction — IoStore chunks, cooked values, cooked specs, pak payloads, key candidates
