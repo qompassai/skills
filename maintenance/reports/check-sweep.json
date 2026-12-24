@@ -1,12 +1,11 @@
 {
   "tool": "skill_maint 0.1.0",
-  "run_at": "2026-12-23T15:55:08Z",
+  "run_at": "2026-12-24T16:01:10Z",
   "repo": "qompassai/skills",
-  "total_skills": 534,
-  "skills_with_findings": 51,
+  "total_skills": 540,
+  "skills_with_findings": 29,
   "finding_counts_by_code": {
     "UNKNOWN_FRONTMATTER_KEY": 8,
-    "DESCRIPTION_TOO_LONG": 28,
     "SKILL_TOO_LONG": 15,
     "COMPATIBILITY_TOO_LONG": 6
   },
@@ -19,116 +18,36 @@
         "severity": "finding"
       }
     ],
-    "ai-mcp-mcp-skill-async-govern-extensions": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1068 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1272 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-ghidra-functions": [
       {
         "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 837 lines, spec recommends under 500",
+        "detail": "SKILL.md is 850 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      },
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1170 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-javascript": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1369 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "ai-mcp-mcp-skill-over-mcp-async-annotate-fathom-ghidra": [
       {
         "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 964 lines, spec recommends under 500",
+        "detail": "SKILL.md is 978 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      },
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1110 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-functions": [
       {
         "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 791 lines, spec recommends under 500",
+        "detail": "SKILL.md is 805 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      },
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1176 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types": [
       {
         "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 868 lines, spec recommends under 500",
+        "detail": "SKILL.md is 881 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      },
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1116 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1038 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1173 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unreal": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1157 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-protected-unity": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1161 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "ai-mcp-mcp-skill-over-mcp-async-drive-fathom": [
@@ -147,14 +66,6 @@
         "severity": "advisory"
       }
     ],
-    "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-game-assets": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1122 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games": [
       {
         "code": "SKILL_TOO_LONG",
@@ -163,58 +74,12 @@
         "severity": "advisory"
       }
     ],
-    "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1081 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1081 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types": [
       {
         "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 529 lines, spec recommends under 500",
+        "detail": "SKILL.md is 539 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      },
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1036 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1052 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-measure-fathom-animation": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1280 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1032 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-ghidra-projects": [
@@ -225,34 +90,12 @@
         "severity": "advisory"
       }
     ],
-    "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-godot": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1025 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1299 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra": [
       {
         "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 675 lines, spec recommends under 500",
+        "detail": "SKILL.md is 688 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      },
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1248 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "ai-mcp-mcp-skill-over-mcp-async-tag-fathom-ghidra-functions": [
@@ -261,14 +104,6 @@
         "detail": "SKILL.md is 514 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      }
-    ],
-    "ai-mcp-mcp-tool-async-profile-annotations": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1025 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "comms-plain-repitch-run": [
@@ -283,14 +118,6 @@
       {
         "code": "UNKNOWN_FRONTMATTER_KEY",
         "detail": "non-spec top-level key 'disable-model-invocation'",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "design-ui-motion-review": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1039 chars, max 1024",
         "location": "SKILL.md",
         "severity": "finding"
       }
@@ -343,14 +170,6 @@
         "severity": "finding"
       }
     ],
-    "dev-typescript-changesets-declare-changes": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1099 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "dev-zig-tiger-style-apply-tiger-style": [
       {
         "code": "COMPATIBILITY_TOO_LONG",
@@ -359,36 +178,12 @@
         "severity": "finding"
       }
     ],
-    "game-2d-operate-sprite-motion": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1197 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
     "game-3d-rigify-blender": [
       {
         "code": "SKILL_TOO_LONG",
-        "detail": "SKILL.md is 645 lines, spec recommends under 500",
+        "detail": "SKILL.md is 656 lines, spec recommends under 500",
         "location": "SKILL.md",
         "severity": "advisory"
-      }
-    ],
-    "game-authoring-run-scenario-workflows": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1067 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "game-motion-freeze-recorded-motion": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1378 chars, max 1024",
-        "location": "SKILL.md",
-        "severity": "finding"
       }
     ],
     "grill-me": [
@@ -411,14 +206,6 @@
       {
         "code": "COMPATIBILITY_TOO_LONG",
         "detail": "compatibility is 598 chars, max 500",
-        "location": "SKILL.md",
-        "severity": "finding"
-      }
-    ],
-    "models-rose-comprehend-decompiled-code": [
-      {
-        "code": "DESCRIPTION_TOO_LONG",
-        "detail": "description is 1173 chars, max 1024",
         "location": "SKILL.md",
         "severity": "finding"
       }

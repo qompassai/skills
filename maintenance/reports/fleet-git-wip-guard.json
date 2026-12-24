@@ -1,0 +1,41 @@
+{
+  "skill": "fleet-git-wip-guard",
+  "repo": "qompassai/skills",
+  "tool": "skill_maint 0.1.0",
+  "run_at": "2026-12-24T16:06:08Z",
+  "functions": {
+    "check": {
+      "status": "PASS",
+      "findings": []
+    },
+    "eval": {
+      "status": "FINDINGS",
+      "findings": [
+        {
+          "code": "EVAL_COUNTS",
+          "detail": "evals: total=5 positive=3 adversarial=2 other=0",
+          "location": "evals/evals.json",
+          "severity": "info"
+        },
+        {
+          "code": "ALLOWED_TOOL_NOT_IN_BODY",
+          "detail": "allowed-tools token 'Read' never mentioned in SKILL.md body (decidable subset only)",
+          "location": "SKILL.md",
+          "severity": "finding"
+        },
+        {
+          "code": "ALLOWED_TOOL_NOT_IN_BODY",
+          "detail": "allowed-tools token 'Edit' never mentioned in SKILL.md body (decidable subset only)",
+          "location": "SKILL.md",
+          "severity": "finding"
+        },
+        {
+          "code": "ALLOWED_TOOL_NOT_IN_BODY",
+          "detail": "allowed-tools token 'Bash' never mentioned in SKILL.md body (decidable subset only)",
+          "location": "SKILL.md",
+          "severity": "finding"
+        }
+      ]
+    }
+  }
+}
