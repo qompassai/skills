@@ -24,6 +24,12 @@ disable-model-invocation: true
    - Anything missing or unclear?
    - Should any section be more/less detailed?
 
+4. **Spec gate (blocking)** - run
+   `skills/fleet-skills-write/scripts/check_skill_spec.py <skill-dir>`.
+   The skill is not done until the gate exits 0; any finding means stop
+   and cure, never ship (see fleet-skills-write, "Spec-conformance
+   gate").
+
 ## Skill Structure
 
 ```
@@ -69,7 +75,8 @@ The description is **the only thing your agent sees** when deciding which skill 
 
 **Format**:
 
-- Max 1024 chars
+- Max 1024 chars by spec; author to at most 1010 parsed chars (the
+  serving census counts ~4 chars over the parsed count)
 - Write in third person
 - First sentence: what it does
 - Second sentence: "Use when [specific triggers]"
