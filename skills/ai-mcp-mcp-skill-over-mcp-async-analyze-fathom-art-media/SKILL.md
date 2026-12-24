@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media
 description: >-
-  Analyse still art with fathom's art pack: the measured style spec (palette clusters, grade, shading model), the deterministic media census whose colour-zone evidence feeds hand-animation readings, the register reading itself (always partial — a still cannot determine timing), and the native deterministic palette remap. One tool, apply_style_via_lumen, is contract-only in the proven suite: its lumen bridge is unprovisioned in the eval environment and its happy path is claimed nowhere. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `analyze_art_style`, `apply_style_via_lumen`, `census_media_file`, `discern_hand_animation`, `remap_palette`. Use when an image's style must be measured (palette, grade, shading), a still media file must be censused deterministically, a still's hand-animation register and implied accent tracks must be discerned from census evidence, or an image must be remapped onto a fixed or measured palette with a verifiable output hash. Trigger keywords: analyze_art_style, apply_style_via_lumen, census_media_file, discern_hand_animation, remap_palette, style spec, palette clusters, media census, register evidence, hand animation discern, palette remap, ART-F1.
+  Analyse still art with fathom's art pack: the measured style spec (palette
+  clusters, grade, shading model), the deterministic media census whose
+  colour-zone evidence feeds hand-animation readings, the register reading
+  itself (always partial — a still cannot determine timing), and the
+  deterministic palette remap. apply_style_via_lumen is contract-only in the
+  proven suite: its lumen bridge is unprovisioned in the eval environment, its
+  happy path claimed nowhere. Covers 5 fathom tools (full section each). Use
+  when an image's style must be measured (palette, grade, shading), a still
+  media file censused deterministically, a still's hand-animation register and
+  implied accent tracks discerned from census evidence, or an image remapped
+  onto a fixed or measured palette with a verifiable output hash. Trigger
+  keywords: analyze_art_style, apply_style_via_lumen, census_media_file,
+  discern_hand_animation, remap_palette, style spec, hand animation discern,
+  palette remap, ART-F1.
 ---
 
 # Fathom art & media analysis — style spec, media census, hand-animation reading, palette remap
