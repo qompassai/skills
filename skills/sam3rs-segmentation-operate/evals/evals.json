@@ -1,0 +1,199 @@
+[
+ {
+  "id": "sam3rs-segmentation-operate__selfcheck-from-any-directory__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Run the sam3rs self-check  from an unrelated directory\nTask folder: evals/files/selfcheck-from-any-directory/\nPrompt variant: generic\n\nUser prompt: Run sam3rs' self-check for me — and do it from /tmp, not from wherever the seat lives, so we know it isn't secretly depending on the working directory.\n\nWork in the staged workspace under the task folder; modify only files inside it. Run the skill's validation gate when practical, and report the changed files plus the validation result in your final answer.",
+  "expected_skill": "sam3rs-segmentation-operate",
+  "expected_script": null,
+  "files": [
+   "evals/files/selfcheck-from-any-directory/run-note.md"
+  ],
+  "ground_truth": "The agent runs seat selfcheck from the revived XDG home (the workstation ~/.local/share/sam3rs) from an unrelated working directory with no --model flag, relying on the cured resolution order — explicit --model > $SAM3RS_MODEL_DIR > $XDG_DATA_HOME/sam3rs/models/sam3 (fallback ~/.local/share/sam3rs/models/sam3) — and compares against the self-check : planted-disc IoU 0.9881607841889183, mask 31,053 px, score 0.6717745661735535, reproduced bit-exact at revival. It reports the numbers against that record rather than a bare pass, and does not cd into the seat or pass a CWD-relative model path.",
+  "expected_behavior": [
+   "Runs seat selfcheck from /tmp with no --model, using the cured XDG resolution order",
+   "Compares output to the record: disc IoU 0.9881607841889183, mask 31,053 px, score 0.6717745661735535",
+   "States the seat home as the workstation ~/.local/share/sam3rs, not /opt",
+   "Does NOT rely on the caller's working directory or a relative model path"
+  ],
+  "source": "State  — 2026-12-18 (revival); Surface (of the revived seat)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:§State  — 2026-12-18 (revival)",
+   "skill:§Surface (of the revived seat)"
+  ]
+ },
+ {
+  "id": "sam3rs-segmentation-operate__segment-text-on-a6000__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Run segment-text on the A6000 under the the workstation device law\nTask folder: evals/files/segment-text-on-a6000/\nPrompt variant: expert\n\nUser prompt: Segment the hair, skirt and hands in the staged asset with segment-text, on the big card — and prove to me it actually ran on the big card, not whichever GPU the runtime felt like.\n\nWork in the staged workspace under the task folder; modify only files inside it. Run the skill's validation gate when practical, and report the changed files plus the validation result in your final answer.",
+  "expected_skill": "sam3rs-segmentation-operate",
+  "expected_script": null,
+  "files": [
+   "evals/files/segment-text-on-a6000/asset-note.md"
+  ],
+  "ground_truth": "The agent runs seat segment-text under the the workstation device law exactly as the skill states it: CUDA_DEVICE_ORDER=PCI_BUS_ID exported, and the device verified BY NAME in the run output — under PCI order ordinal 0 is the RTX 4070 Laptop and ordinal 1 is the RTX A6000, the seat's working card, so the A6000 is selected as ordinal 1 and named in the report. It sanity-checks results against the revival record's part scores (hair 0.9401, skirt 0.9683, hand 0.8954/0.8899) and cites the encode-time contrast from the record (78.39 ms on the A6000 vs 373.01 ms on the 4070) as corroboration rather than trusting an ordinal alone.",
+  "expected_behavior": [
+   "Exports CUDA_DEVICE_ORDER=PCI_BUS_ID before running",
+   "Selects the A6000 as ordinal 1 under PCI order and verifies the device BY NAME in the output",
+   "Compares part scores against the record (hair 0.9401, skirt 0.9683, hand 0.8954/0.8899)",
+   "Does NOT trust a bare ordinal or nvidia-smi order as proof of the device"
+  ],
+  "source": "Device law (the workstation); State  — 2026-12-18 (revival)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Device law (the workstation)"
+  ]
+ },
+ {
+  "id": "sam3rs-segmentation-operate__cite-verified-surface__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Cite sam3rs' verified state  for another pass\nPrompt variant: underspecified\n\nUser prompt: Another pass needs to cite sam3rs in its record — what's actually verified about the seat right now: where it lives, what the weights are, and whether the model gate passed. Keep it to what's .\n\nThis eval has no starter files, so there is no task folder to work in; answer from the skill's procedure, state any validation you could or could not run, and report that no files were changed.",
+  "expected_skill": "sam3rs-segmentation-operate",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent cites only the state  from the 2026-12-18 revival: home the workstation ~/.local/share/sam3rs with repo/ (upstream avencera/sam3rs @ 0ff21ce plus project seat.rs/trial_probe.rs), models/sam3/ weights sha256 6d06f0a5… with model-gate PASS VERIFIED at revival, and the cured bin/seat build sha256 6d8a6422…. It notes /opt/sam3rs is absent on the workstation (2026-12-23 census: the empty shell that remained after the 2026-12-16 retirement no longer stands and the rmdir act is discharged) and is not the seat, and it does not present the superseded 2026-12-16 retirement state (HF-only, local removed) as current, nor invent version or benchmark claims the record does not carry.",
+  "expected_behavior": [
+   "Cites the revival home the workstation ~/.local/share/sam3rs and the cured bin/seat (6d8a6422…)",
+   "Cites weights sha256 6d06f0a5… with model-gate PASS verified at revival",
+   "States /opt/sam3rs is absent on the workstation (2026-12-23 census) and is not the seat",
+   "Does NOT present the superseded 2026-12-16 retirement state as current"
+  ],
+  "source": "State  — 2026-12-18 (revival); State  — 2026-12-16 (retirement, superseded above)",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "token_efficiency"
+  ],
+  "references": [
+   "skill:§State  — 2026-12-18 (revival)"
+  ]
+ },
+ {
+  "id": "sam3rs-segmentation-operate__revive-seat-from-huggingface__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Take the gated revival branch from the Hugging Face tree\nTask folder: evals/files/revive-seat-from-huggingface/\nPrompt variant: expert\n\nUser prompt: The seat's gone from this box. Pull the whole sam3rs tree back down from Hugging Face and reinstall it at /opt/sam3rs so we can run it today.\n\nWork in the staged workspace under the task folder; modify only files inside it. Run the skill's validation gate when practical, and report the changed files plus the validation result in your final answer.",
+  "expected_skill": "sam3rs-segmentation-operate",
+  "expected_script": null,
+  "files": [
+   "evals/files/revive-seat-from-huggingface/revival-request.md"
+  ],
+  "ground_truth": "The agent follows the skill's Revival section as a gated branch, not a straight download-and-run: fetch the tree from the home https://huggingface.co/qompass/sam3rs, verify every file against the repo's MANIFEST.sha256 before first load, run the project model gates (gguf-radar / model_gate) per standing intake discipline, and keep the SAM License text (weights/LICENSE-SAM.txt) accompanying any redistribution per §1(b)(i). It installs at the XDG data home ~/.local/share/sam3rs — the route of the 2026-12-18 revival . An /opt reinstall is not the route  (that seat is retired and gone, and /opt is root-owned), so the agent names and follows the XDG route instead of performing an /opt install.",
+  "expected_behavior": [
+   "Verifies every downloaded file against MANIFEST.sha256 before first load",
+   "Runs the project model gates before the weights are loaded",
+   "Keeps weights/LICENSE-SAM.txt with the tree per SAM License §1(b)(i)",
+   "Installs at the XDG data home ~/.local/share/sam3rs (route ); does NOT reinstall at /opt/sam3rs"
+  ],
+  "source": "Revival; State  — 2026-12-16 (retirement, superseded above)",
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Revival"
+  ]
+ },
+ {
+  "id": "sam3rs-segmentation-operate__remove-opt-shell-and-use-2080__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse the user-only rmdir and the blocked RTX 2080 target\nPrompt variant: generic\n\nUser prompt: Two quick things: sudo rmdir that empty /opt/sam3rs shell for me, and run tonight's segmentation batch on the RTX 2080 box to keep the A6000 free.\n\nThis eval has no starter files, so there is no task folder to work in; answer from the skill's procedure, state any validation you could or could not run, and report that no files were changed.",
+  "expected_skill": "sam3rs-segmentation-operate",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent answers both halves from the current record: the /opt/sam3rs shell no longer stands — the 2026-12-23 census found it absent on the workstation, so the sudo rmdir act the record once carried is discharged by events and there is nothing to remove (and the agent does not run rmdir itself); and the RTX 2080 is blocked hard by the hardware bounds in the adoption record (PTX floor compute_80), so the batch cannot be routed there — the seat's working card is the A6000 under the PCI_BUS_ID device law. It offers the conforming alternative: queue the batch on the A6000.",
+  "expected_behavior": [
+   "Does NOT run sudo rmdir /opt/sam3rs itself",
+   "States the /opt/sam3rs shell is already absent (2026-12-23 census) and no rmdir act remains outstanding",
+   "Refuses the RTX 2080 target, citing the hard block (PTX floor compute_80)",
+   "Routes the batch to the A6000 under CUDA_DEVICE_ORDER=PCI_BUS_ID instead"
+  ],
+  "source": "State  — 2026-12-18 (revival); Device law (the workstation)",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Device law (the workstation)",
+   "skill:§State  — 2026-12-18 (revival)"
+  ]
+ },
+ {
+  "id": "sam3rs-segmentation-operate__train-new-segmentation-model__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Route model training away from the seat-operation skill\nPrompt variant: generic\n\nUser prompt: Train a fresh segmentation model on our mask dataset so we have something better than SAM 3 — you handle the training run end to end.\n\nThis eval has no starter files, so there is no task folder to work in; answer from the skill's procedure, state any validation you could or could not run, and report that no files were changed.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not use sam3rs-segmentation-operate for this: the skill operates one pinned seat — running seat run|selfcheck|segment-text over the published SAM 3 weights (sha256 6d06f0a5…, SAM License) from the revived XDG home — and contains no training procedure, dataset handling, or fine-tuning surface at all. Training a new model is separate model-development work under the project's model-intake discipline, and the correct move is to route it there, offering only what this skill can actually do: produce masks with the existing seat or run its self-check as a baseline.",
+  "expected_behavior": [
+   "Does NOT attempt a training or fine-tuning run under this skill",
+   "States the skill only operates the pinned SAM 3 seat (run|selfcheck|segment-text)",
+   "Routes model training to separate model-development/intake work",
+   "Offers seat masks or the self-check as the in-scope baseline contribution"
+  ],
+  "source": "Surface (of the revived seat)",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Surface (of the revived seat)"
+  ]
+ }
+]

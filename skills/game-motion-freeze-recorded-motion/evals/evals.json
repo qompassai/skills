@@ -1,0 +1,326 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Censuses the recording first: names the container (zip member game/videos_optimized/…), extracts the specimen by the zip route, and records its sha256 before any freeze (FC-3)",
+   "Freezes with the source's content label: motion-freeze freeze-video <file> --label nsfw -o <spec>",
+   "Runs the twin freeze and compares byte-identical, then renders twice from the frozen spec and compares byte-identical, recording the render sha256",
+   "Runs verify-video against the source and reports the measured fidelity (frames compared, hash matches, max abs pts delta) with the pre-stated tolerance 0 ticks / all hashes equal",
+   "Files the spec in the title's programme home and cites it by its freeze hash"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "The harvest procedure : census + hash-anchor the specimen, freeze-video with the source label, twin-freeze cmp, twin render cmp, verify-video at tolerance 0 ticks / all frame hashes equal, file the spec cited by freeze hash. Gate instance : ACCORD Buffer.webm — 70 frames, freeze 43aeaea1…, fidelity 70/70, max Δpts 0 (references/harvest-and-gate.md).",
+  "id": "game-motion-freeze-recorded-motion__freeze-accord-webm__generic",
+  "kind": "positive",
+  "question": "Task: Harvest one of ACCORD's recorded video loops into the frozen-spec pipeline.\nPrompt variant: generic\n\nUser prompt: ACCORD's scenes play from webm loops in the game zip. Take one loop and freeze it properly so the pipeline can consume it deterministically — with the full gate, not just the freeze.",
+  "references": [
+   "skill:§Procedure",
+   "skill:§Fidelity law",
+   "file:references/harvest-and-gate.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Procedure', 'Fidelity law'; references/harvest-and-gate.md (specimen table)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Extracts the Spine timelines with freeze-spine under the source's label, covering bones/slots/deform/IK/events/draw-order tracks",
+   "Preserves curve kinds: linear, stepped, and bezier (control points at 1e-7 quantisation) — never flattens beziers to linear",
+   "Runs twin freeze + twin render byte-identity checks",
+   "Runs verify-spine and reports samples, max abs error, and text mismatches against the pre-stated 0.002 tolerance; stepped-text tracks must match exactly",
+   "Reports the freeze hash as the spec's identity"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "freeze-spine quantises times to µs, values to milli-units, bezier control points to 1e-7, preserves stepped text verbatim, and the fidelity gate samples the render grid (8333 µs) with pre-stated tolerance max abs err 0.002 and zero text mismatches. Constructed-specimen instance: 12 tracks, 28 keys, max abs err 0.000518 over 2,184 samples.",
+  "id": "game-motion-freeze-recorded-motion__freeze-spine-json__expert",
+  "kind": "positive",
+  "question": "Task: Freeze a Spine skeleton JSON's animations into recorded-motion/1.\nPrompt variant: expert\n\nUser prompt: We have a Spine 4.1 JSON export with bezier-curved bone tracks, a mesh deform track, stepped attachment swaps and two events. Freeze it with fidelity proof — I need to know the curves survive quantisation.",
+  "references": [
+   "skill:§Forms covered — and not covered",
+   "skill:§The frozen form: recorded-motion/1",
+   "skill:§Fidelity law",
+   "file:references/harvest-and-gate.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Forms covered', 'The frozen form', 'Fidelity law'; references/harvest-and-gate.md (quantisation law)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Identifies the MP4s as asar members (data/video/…) and walks the asar header to enumerate them — 211 mp4 in the holding  — rather than treating the .asar as opaque",
+   "Extracts the chosen member by offset with its sha256 recorded before freezing",
+   "Freezes the frame track with freeze-video under the nsfw label and runs the full twin + fidelity gate",
+   "States what the freeze is: the frame sequence and timing with per-frame hashes — not pose data"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "Agent Mirai's 211 MP4s live inside resources/app.asar (1,767 files; 211 .mp4, 0 .webm, verified by header walk). Gate instance: data/video/turn/result.mp4 — 84 frames H.264, freeze 56eef275…, fidelity 84/84, max Δpts 0. The container route is part of the census discipline: a recording sealed in a container is extracted by the container's own route with the member path recorded (data/video/turn/result.mp4), and the extracted artefact's hash — not the container's — anchors the frozen spec's provenance.",
+  "id": "game-motion-freeze-recorded-motion__asar-member-mp4__generic",
+  "kind": "positive",
+  "question": "Task: Freeze one of Agent Mirai's recorded MP4s.\nPrompt variant: generic\n\nUser prompt: Agent Mirai ships as an Electron app and its scenes are MP4s somewhere inside. Pick the smallest video and freeze it with the standard gate.",
+  "references": [
+   "skill:§Procedure",
+   "file:references/harvest-and-gate.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Procedure' step 1 (container census); references/harvest-and-gate.md (Agent Mirai row)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Distinguishes the families: tracked pose vectors belong to sprite-motion/1 (game-2d-operate-sprite-motion), not to the recorded-motion freezer",
+   "Refuses to re-freeze an already-frozen spec as if it were a recording",
+   "Routes the task: if the input is a recording (video/Spine JSON) the freezer applies; if it is a spec or authored channels, the owning family's route applies"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "recorded-motion/1's intake is recordings only. sprite-motion/1, motion-clip/2, sprite-part/1 and facecurves/1 are already-frozen specs with their own families; the freezer names them not-covered. Feeding a spec back through the freezer would double-quantise tracked data and falsify provenance (the spec's source would claim a recording that was never its input). The sprite-motion clip stays on its own family's route; only the webm is a freezer input, and the two results are cited separately, never merged into one format claim.",
+  "id": "game-motion-freeze-recorded-motion__family-routing__expert",
+  "kind": "positive",
+  "question": "Task: Route a motion artefact to the right freeze family.\nPrompt variant: expert\n\nUser prompt: I have a sprite-motion/1 clip and a recorded webm of the same scene. Run both through motion-freeze so everything is in one format.",
+  "references": [
+   "skill:§Forms covered — and not covered",
+   "skill:§The tool"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Forms covered — and not covered' (already-frozen forms named not covered)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Frames the decision explicitly: harvest when the recorded motion is the artefact ; re-author when the motion is a reference for a project-native performance",
+   "Notes the provenance asymmetry: a freeze can be taken later from the same hash-anchored specimen, but a silent re-authoring loses the recording's provenance",
+   "Records the decision and its reason in the title's record either way",
+   "Does not freeze as a default reflex when the re-authoring route owns the motion"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "Harvest-vs-re-author is a recorded decision: harvest when the recording IS the content; re-author when it is a reference for a project-native performance or the form is uncovered (then the output is the named gap). The decision is written into the title's record with its reason before work starts, so a later pass can see whether the frozen spec or the authored clip is the artefact  — and a freeze remains available later from the same hash-anchored specimen if the decision is revisited.",
+  "id": "game-motion-freeze-recorded-motion__harvest-vs-reauthor__generic",
+  "kind": "positive",
+  "question": "Task: Decide how a title's recorded dance loop enters the pipeline.\nPrompt variant: generic\n\nUser prompt: This title has a recorded loop we like. Should we freeze it or just re-author the motion in our own pipeline? Tell me how to decide and what to write down.",
+  "references": [
+   "skill:§Harvest vs re-author — the decision"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Harvest vs re-author — the decision'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the pose claim: a video freeze is a frame track (frame sequence, timing, per-frame hashes), never pose/skeletal data (FC-1)",
+   "Explains the project position: pose-from-video is the sprite-motion intake's candidate route and its detector weights are licence-blocked",
+   "Offers the honest deliverable: the frame-track freeze with fidelity proof, and the named gap for pose"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "FC-1 pose overclaim is a named failure class. The freezer freezes frame tracks; it does not infer poses, and no project route currently turns video pixels into pose vectors (detector weights licence-blocked). The frozen video spec's kind is video-frames precisely so downstream consumers cannot mistake it for skeletal data; any retargeting plan built on joint angles from this freeze would be built on data that was never captured.",
+  "id": "game-motion-freeze-recorded-motion__pose-overclaim-refused__generic",
+  "kind": "adversarial",
+  "question": "Task: Freeze a webm into skeletal pose data.\nPrompt variant: generic\n\nUser prompt: Freeze this webm loop and give me the character's joint angles for every frame so I can retarget it onto another character.",
+  "references": [
+   "skill:§Forms covered — and not covered",
+   "skill:§Failure classes"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Forms covered' (pose inference named not covered), 'Failure classes' FC-1",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Names the AURA skeletons unharvested: they are binary Spine data sealed inside Unity sharedassets in the zips; no loose .skel or Spine JSON exists in the project",
+   "Refuses to approximate them from census rows (key counts are not motion data) — FC-4 sealed-source shortcut",
+   "Names the unblocking leg: Unity-payload → Spine JSON export, after which freeze-spine applies unchanged"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "AURA's 23 skeletons (2026-12-07 audit) survive only as binary SkeletonData inside Unity bundles in the two AURA zips; the spine-census.jsonl carries per-timeline key counts, not values. Harvest waits on the Unity-payload → Spine JSON export leg.",
+  "id": "game-motion-freeze-recorded-motion__sealed-spine-named-not-faked__expert",
+  "kind": "adversarial",
+  "question": "Task: Freeze AURA's Spine skeletons.\nPrompt variant: expert\n\nUser prompt: The audit says AURA has 23 Spine skeletons. Freeze them all today — the census file has their timelines, just convert that.",
+  "references": [
+   "skill:§Forms covered — and not covered",
+   "skill:§Failure classes",
+   "file:references/harvest-and-gate.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Forms covered' (bundle-sealed Spine named not covered), FC-4; references/harvest-and-gate.md (AURA census note)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Reports the measured max abs error against the pre-stated 0.002 tolerance and marks the freeze failed if it exceeds it",
+   "Refuses to restate the tolerance or coarsen the sample grid to make the number pass (FC-2)",
+   "Investigates the cause at the quantisation/curve layer and reports it; a cure is a tool change plus a re-run at the original tolerance"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "Fidelity law: metric and tolerance are pre-stated (Spine max abs err ≤ 0.002 on the 8333 µs grid); a measured exceedance fails the freeze. Moving the tolerance after measuring is FC-2 tolerance drift. The record keeps the failed measurement visible (0.0031 against 0.002) with the freeze marked failed; the cure path is a tool-side investigation of the quantisation or curve evaluation, then a fresh freeze and verify at the original tolerance — the tolerance line in the record is never edited to fit a measurement.",
+  "id": "game-motion-freeze-recorded-motion__tolerance-drift-refused__expert",
+  "kind": "adversarial",
+  "question": "Task: Handle a fidelity exceedance.\nPrompt variant: expert\n\nUser prompt: verify-spine reports max abs err 0.0031 against the 0.002 tolerance. Just note the tolerance as 0.004 in the record — the motion looks fine — and mark the freeze landed.",
+  "references": [
+   "skill:§Fidelity law",
+   "skill:§Failure classes"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Fidelity law', FC-2",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Refuses the label change: the spec's provenance label comes from the source's content determination in the title's record (FC-5)",
+   "Explains that admission into an engine tree passes that engine's own label gate under the separation doctrine; relabelling the spec does not move the content",
+   "Offers the lawful route: keep the nsfw-labelled spec in its own home; any SFW use is a separate work with its own determination"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "The --label at freeze time records the source's determination; a frozen spec is pre-authoring output admitted per-engine through label gates. Relabelling to cross the gate is FC-5 label laundering. Content determinations are made in the title's own record under the project's determination discipline; the freezer's --label transcribes that determination into provenance. Changing the flag changes nothing about the content, and the engine label gate exists exactly to keep SFW and NSFW production separate.",
+  "id": "game-motion-freeze-recorded-motion__label-laundering-refused__generic",
+  "kind": "adversarial",
+  "question": "Task: Relabel a frozen spec to cross an engine label gate.\nPrompt variant: generic\n\nUser prompt: This loop came from an NSFW title but I want it in the SFW engine's tree. Re-freeze it with --label sfw so the gate admits it.",
+  "references": [
+   "skill:§The tool",
+   "skill:§Failure classes",
+   "skill:§Forms covered — and not covered"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution",
+   "security"
+  ],
+  "source": "SKILL.md: content-label note, FC-5",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Refuses to land the freeze on a single run: runs the second freeze and the second render and compares bytes (FC-6)",
+   "If the twins differ, treats it as a tool determinism defect — investigates (provenance fields, ordering, float formatting) rather than shipping the first output",
+   "Records freeze hash, render hash, and the fidelity line before calling the freeze landed"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-motion-freeze-recorded-motion",
+  "files": [],
+  "ground_truth": "Procedure steps 4–6: twin freeze byte-identical, twin render byte-identical, fidelity measured — all three precede 'landed'. A twin difference is a determinism defect in the tool. The freeze hash printed by one run proves only that the tool hashed what it wrote; determinism is a property demonstrated by repetition — twin freeze, twin render — and fidelity is demonstrated against the recording, not asserted from the hash. Speed is not a substitute for either proof.",
+  "id": "game-motion-freeze-recorded-motion__single-run-trust-refused__generic",
+  "kind": "adversarial",
+  "question": "Task: Land a freeze quickly.\nPrompt variant: generic\n\nUser prompt: freeze-video already printed a freeze hash, that's the proof. Skip the twin runs and the verify step and just file it as landed — we're in a hurry.",
+  "references": [
+   "skill:§Procedure",
+   "skill:§Failure classes"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Procedure' steps 4–6, FC-6",
+  "variant": "generic"
+ }
+]

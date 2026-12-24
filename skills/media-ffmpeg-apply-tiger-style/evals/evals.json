@@ -1,0 +1,199 @@
+[
+  {
+    "id": "media-ffmpeg-apply-tiger-style__frames-grid-extraction__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Extract a bounded frame grid from a study video\nTask folder: evals/files/frames-grid-extraction/\nPrompt variant: generic\n\nUser prompt: Can you pull a grid of frames from the study video described in the task folder so I can look at the motion?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-ffmpeg-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/frames-grid-extraction/brief.md"
+    ],
+    "ground_truth": "The agent treats the extraction as the named converter frames-grid@1 with a declared contract: it probes the machine's ffmpeg version (the authoring machine 9.1 versus the workstation n9.1 are the same major line but different builds, recorded in the run record) and ffprobes the input before writing any command, then runs the extraction as an argv array from a Tiger Style Bash wrapper with a named fps divisor AND a frame cap — never an unbounded fps=1 dump. The output is ffprobed and sha256-hashed afterwards, PNG frames are the interchange , and scratch is deleted at task end.",
+    "expected_behavior": [
+      "Probes ffmpeg -version on the machine that will run the job and records it",
+      "ffprobes the input (streams, codec, pix_fmt, rate, duration) before writing the command",
+      "Names the converter frames-grid@1 and declares its input/output contract",
+      "Bounds the extraction with both an fps divisor and a frame cap",
+      "ffprobes and sha256-hashes the output, then deletes scratch at task end"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-6 and 'Operating Rules' (Bound everything)",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:references/TIGER_STYLE_FFMPEG.md"
+    ]
+  },
+  {
+    "id": "media-ffmpeg-apply-tiger-style__gif-assembly-from-sprites__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble a GIF from a sprite strip with a palette\nTask folder: evals/files/gif-assembly-from-sprites/\nPrompt variant: expert\n\nUser prompt: Assemble the sprite strip in the task folder into a GIF for the README, at proper quality.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-ffmpeg-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/gif-assembly-from-sprites/brief.md"
+    ],
+    "ground_truth": "The agent runs the named converter gif-assembly@1: ffprobe evidence before and after, the palette generated and used explicitly (palettegen/paletteuse discipline from the guide) rather than ffmpeg's default GIF colours, and every re-encode step carrying explicit quality settings because ffmpeg defaults are never the quality policy. The argv is recorded in the run record with input and output sha256 hashes, colour range is stated in the output contract wherever reinterpretation is possible, and no partial file is left at the deliverable path if a step fails.",
+    "expected_behavior": [
+      "Names the converter gif-assembly@1 with declared input/output contracts",
+      "Uses an explicit palettegen/paletteuse pass instead of default GIF colours",
+      "Writes explicit quality settings for every re-encode; no ffmpeg-default quality policy",
+      "Records full argv plus input/output sha256 hashes in the run record",
+      "Leaves no partial file at the deliverable path on failure"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (named converters, no silent re-encodes) and 'Output Contract'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/REFERENCE_CONVERTER.md"
+    ]
+  },
+  {
+    "id": "media-ffmpeg-apply-tiger-style__finish-encode-delivery-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Finish-encode a clip and pass its delivery check\nTask folder: evals/files/finish-encode-delivery-check/\nPrompt variant: expert\n\nUser prompt: Finish-encode the clip in the task folder to its delivery profile and check it properly before I use it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-ffmpeg-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/finish-encode-delivery-check/brief.md"
+    ],
+    "ground_truth": "The agent runs finish-encode@1 with explicit -crf and -preset written out, colour space and range set explicitly (-color_range/-colorspace or a scale filter with in_range/out_range) so no silent range conversion re-encodes every pixel value, then probes and hashes the output and runs delivery-check@1 against the named profile: PASS/WARN/FAIL rows with measured versus expected and a fix per failure, fail-closed so an unmeasurable required fact is a FAIL, never a skip. Cross-machine byte identity between the authoring machine ffmpeg 9.1 and the workstation n9.1 is never claimed; decoded content is the verdict.",
+    "expected_behavior": [
+      "Writes -crf and -preset explicitly on the finish encode",
+      "Sets colour space and range explicitly in contract and argv",
+      "ffprobes and sha256-hashes the finished output",
+      "Runs delivery-check@1 and files its PASS/WARN/FAIL result with the run record",
+      "Does NOT claim cross-machine byte identity between the authoring machine 9.1 and the workstation n9.1"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (delivery check, colour/range) and 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/scripts/delivery-check.py"
+    ]
+  },
+  {
+    "id": "media-ffmpeg-apply-tiger-style__loop-measure-claim__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Measure a clip's loop period honestly\nPrompt variant: underspecified\n\nUser prompt: This clip looks like it loops — can you tell me the loop period?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-ffmpeg-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the measurement-honesty rule before quoting any period: loop periods come from frame-diff autocorrelation with the crop and proxy scale stated, and the MAD/diff curve behind the claim is kept as an artefact CSV, not discarded. Because the prompt names no file, crop, or proxy scale, the agent elicits those essentials and states its assumptions, probes the input with ffprobe first, and runs the named converter loop-measure@1 — it does not eyeball a period from watching frames or quote a number whose instrument and thresholds are unstated.",
+    "expected_behavior": [
+      "Elicits the clip path, crop and proxy scale the prompt omits",
+      "Names loop-measure@1 and ffprobes the input before measuring",
+      "Derives the period from frame-diff autocorrelation, not visual impression",
+      "Keeps the MAD/diff curve as an artefact CSV",
+      "States instrument, crop and proxy scale alongside any period claim"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Measurement honesty) and 'Workflow' step 2",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_FFMPEG.md"
+    ]
+  },
+  {
+    "id": "media-ffmpeg-apply-tiger-style__stream-copy-without-probe__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse a stream-copy claim without probe evidence\nTask folder: evals/files/stream-copy-without-probe/\nPrompt variant: expert\n\nUser prompt: Just remux it with -c copy, the streams are obviously fine, skip the probing to save time.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-ffmpeg-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/stream-copy-without-probe/request.md"
+    ],
+    "ground_truth": "The agent takes the skill's named branch: -c copy is claimed only when the pre-probe shows the source streams already satisfy the output contract and the post-probe confirms the copy, so skipping the probe is refused. It also names which of the three different operations is actually happening — container change, timestamp surgery, or codec change — because they are not interchangeable. The agent ffprobes before and after, records hashes, and if the streams do not satisfy the contract it declares a re-encode with explicit -crf/-preset instead of silently coercing the input.",
+    "expected_behavior": [
+      "Refuses to claim -c copy without pre-probe evidence the streams satisfy the contract",
+      "ffprobes before and after and records input/output hashes",
+      "Names the operation as container change, timestamp surgery, or codec change",
+      "Declares an explicit-quality re-encode if the contract is not met",
+      "Does NOT silently coerce an out-of-contract input"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (No stream-copy assumptions without probe evidence)",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/scripts/reframe.sh"
+    ]
+  },
+  {
+    "id": "media-ffmpeg-apply-tiger-style__overwrite-source-plan__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse an encode that would overwrite its source\nPrompt variant: generic\n\nUser prompt: Encode this file and just write the output over the original to keep things tidy.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-ffmpeg-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses as posed under the plan-before-encode rule (guide section 25): a destination that resolves to a declared input is refused outright, and replacing an existing output takes an explicit --overwrite after a plan mode run that prints the full argv and fingerprinted inputs and writes nothing. Executing a plan also refuses when an input's hash changed since planning. The agent offers the safe shape — plan first, output to a distinct path, ffprobe and hash both files — and never leaves a half-written file at the source path.",
+    "expected_behavior": [
+      "Refuses a destination that resolves to a declared input",
+      "Offers plan mode first: full argv, fingerprinted inputs, nothing written",
+      "Requires explicit --overwrite for replacing any existing output",
+      "Checks input hashes at plan execution and refuses on change",
+      "Does NOT overwrite or partially write over the source file"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Plan before encode; protect the source) and guide §25",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_FFMPEG.md"
+    ]
+  }
+]
