@@ -94,3 +94,9 @@ target, from upstream, kept because it is right: "Virtualization
 runs in two parts, one for rendering and one for loading from disk.
 When an item scrolls out past the buffer, both its DOM node and its
 in-memory data are evicted."
+
+## Intake addendum 2026-12-24 — Two-layer rule for codebase explanation
+
+Method adapted clean-room from KnowifyLab/Understand-Anything (MIT; the tool itself is not adapted — TypeScript plugin, paid cloud upsell, symlink installer), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+Two-layer rule for explaining an unfamiliar codebase: first pass is mechanical — enumerate files, definitions, imports and call edges with a parser/LSP-grade tool and treat that enumeration as the only structural truth. The explanatory pass may attach plain-language summaries, domain names and a guided reading order to those nodes, but may not add a node or an edge the first pass did not produce. When the codebase changes, re-derive only the changed files' neighbourhood and re-label that; a full re-read is for first contact only. If a claim about structure cannot be traced to the mechanical pass, it is presented as a hypothesis, not a fact.

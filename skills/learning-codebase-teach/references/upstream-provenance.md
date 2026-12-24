@@ -7,10 +7,9 @@
   file was inside the staged skill directory; the `LICENSE` in this
   bundle is the MIT text with the upstream author's copyright line.
   This bundle is a modified work; changes are listed below.
-- **Review :** the authoring machine
-  `records/`
+- **Review of record:** `skill-batch4/REVIEW-teach-pstack.md`
   (verdict ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `skill-batch4/sources/teach-pstack/FETCH.md`.
 - **Name choice (recorded):** upstream's skill is named `teach`, as
   is the unrelated mattpocock one intaken in the same batch. The
   project names this one `learning-codebase-teach` and the other
