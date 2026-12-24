@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-game-assets
 description: >-
-  Extract assets from game bundles and archives with fathom's write-side games tools: bundle payload extraction, object-level payload documents, AudioClip extraction and decode, Texture2D decode, CRC-verified ZIP extraction, and the census-driven normalization pre-pass — every outcome a manifest entry, every write confined to the configured roots. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_unity_bundle`, `extract_unity_payloads`, `extract_unity_audio_clips`, `decode_unity_textures`, `extract_zip_archive`, `normalize_asset_tree`. Use when assets must come out of a game title — payloads from a Unity bundle or SerializedFile, object-level documents, decoded audio clips or textures, the files of a ZIP archive, or a whole asset tree normalized so standard loaders can read it. Trigger keywords: extract_unity_bundle, extract_unity_payloads, extract_unity_audio_clips, decode_unity_textures, extract_zip_archive, normalize_asset_tree, bundle extraction, payload extraction, texture decode, zip extraction, asset normalization.
+  Extract assets from game bundles and archives with fathom's write-side games
+  tools: bundle payload extraction, object-level payload documents, AudioClip
+  extraction and decode, Texture2D decode, CRC-verified ZIP extraction, and
+  the census-driven normalization pre-pass — every outcome a manifest entry,
+  every write confined to the configured roots. Covers 6 fathom tools, each
+  with a full section (call shape, worked example, verification, near-miss
+  neighbours, failure modes). Use when assets must come out of a game title —
+  payloads from a Unity bundle or SerializedFile, object-level documents,
+  decoded audio clips or textures, the files of a ZIP archive, or a whole
+  asset tree normalized so standard loaders can read it. Trigger keywords:
+  extract_unity_bundle, extract_unity_payloads, extract_unity_audio_clips,
+  decode_unity_textures, extract_zip_archive, normalize_asset_tree, bundle
+  extraction, payload extraction, texture decode, zip extraction, asset
+  normalization.
 ---
 
 # Fathom game asset extraction — bundle payloads, object payloads, clips, textures, archives, normalization
