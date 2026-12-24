@@ -1,7 +1,20 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-godot
 description: >-
-  Operate fathom's Godot family end to end: inventory a PCK archive with MD5 cross-checks, extract its MD5-verified files, census the extracted project tree into project-scene-spec/1 scenes, and read the project's saves, GST2 textures, and audio wrapper resources to typed documents, PNGs, and transcoded audio. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_godot_project`, `decode_godot_save`, `decode_godot_textures`, `extract_godot_pck`, `inspect_godot_pck`, `transcode_godot_audio`. Use when a Godot title must be worked with fathom — its PCK inventoried or extracted, its project tree censused, or its saves, textures, or audio wrappers decoded — as individual legs or as the pack-to-project flow. Trigger keywords: census_godot_project, decode_godot_save, decode_godot_textures, extract_godot_pck, inspect_godot_pck, transcode_godot_audio, Godot PCK, GDPC, project.godot, project-scene-spec, .ctex, oggvorbisstr, Godot save decode.
+  Operate fathom's Godot family: inventory a PCK archive with MD5
+  cross-checks, extract its MD5-verified files, census the extracted project
+  tree into project-scene-spec/1 scenes, and read project saves, GST2
+  textures, and audio wrappers to typed documents, PNGs, and transcoded audio.
+  Covers 6 fathom tools with a full section each (call shape, worked example,
+  verification, near-miss neighbours, failure modes): `census_godot_project`,
+  `decode_godot_save`, `decode_godot_textures`, `extract_godot_pck`,
+  `inspect_godot_pck`, `transcode_godot_audio`. Use when a Godot title must be
+  worked with fathom — its PCK inventoried or extracted, its project tree
+  censused, or its saves, textures, or audio wrappers decoded — as individual
+  legs or as the pack-to-project flow. Trigger keywords: census_godot_project,
+  decode_godot_save, decode_godot_textures, extract_godot_pck,
+  inspect_godot_pck, transcode_godot_audio, Godot PCK, GDPC, project.godot,
+  project-scene-spec, .ctex, oggvorbisstr, Godot save decode.
 ---
 
 # Fathom Godot — PCK inventory and extraction, project census, saves, textures, audio
