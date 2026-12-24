@@ -1,9 +1,9 @@
 ---
 name: game-3d-rigify-blender
-description: "Rig Blender characters in the user's Tiger Style. The production route is parametric: the  builder (build_character.py) authors skeleton and weights by construction from a foundry spec, verified by the A10.1 rotation-from-rest battery and the A10.2 export census. Rigify is a named legacy/special-case route in this skill — meta-rig placement, the bone-roll gate, weight painting, IK/FK conventions — for characters the parametric route does not cover. Use when building or verifying a parametric collection rig, running the A10 gates, diagnosing a weight-transfer failure, or rigging a special case with Rigify in Blender. Distilled in part from Noggi's beginner Rigify tutorial (YouTube KgAdfoa32IA), with the Blender manual as primary source where the two differ."
+description: "Rig Blender characters in the user's Tiger Style. The production route is parametric: the builder (build_character.py) authors skeleton and weights by construction from a foundry spec, verified by the A10.1 rotation-from-rest battery and the A10.2 export census. Rigify is a named legacy/special-case route in this skill — meta-rig placement, the bone-roll gate, weight painting, IK/FK conventions — for characters the parametric route does not cover. Use when building or verifying a parametric fleet rig, running the A10 gates, diagnosing a weight-transfer failure, or rigging a special case with Rigify in Blender. Distilled in part from Noggi's beginner Rigify tutorial (YouTube KgAdfoa32IA), with the Blender manual as primary source where the two differ."
 ---
 
-<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (639 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body. -->
+<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (639 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (user ruling 2026-12-12, conventions audit §11). -->
 
 # Blender Character Rigging — parametric route primary, Rigify legacy
 
@@ -14,21 +14,21 @@ and export cleanly into the project's hub format. Safety order, always:
 **Safety > Performance > Developer Experience.** Two routes live in this
 skill, in this order:
 
-1. **The parametric route (production, primary).** The  parametric
+1. **The parametric route (production, primary).** The parametric
    builder (`build_character.py`) authors the skeleton, skin weights and
    morph panel from the character's foundry spec in one pass — the rig
    is carried by construction, there is no skeleton fit and no weight
    transfer, and the A10 gates (§Production verification surface) are the
-   verification surface. This is how the collection is built
-   (`records/`,
+   verification surface. This is how the fleet is built
+   (`RIGS-BATCH1-RECORD.md`,
    `RIGS-BATCH2-RECORD.md`; ledger L-159).
 2. **The Rigify route (legacy / special-case).** Place a meta-rig,
    generate the control rig, customize, weight-paint, gate — the full
    craft in §§1–8 below. It is retained for characters and jobs the
    parametric route does not cover (one-off control-rig authoring,
    non-spec characters, the Source annex's export discipline). It is
-   **not** the production doctrine for collection characters any more; do
-   not start a collection rig here.
+   **not** the production doctrine for fleet characters any more; do
+   not start a fleet rig here.
 
 Anything this file states about Blender behavior that matters to a
 gate gets verified on the workstation's actual Blender before it is relied on (see
@@ -37,13 +37,13 @@ Determinism and version rules).
 ## Production verification surface — A10.1 battery and A10.2 census
 
 For a parametric build there is nothing to fit or transfer; the gates
-below are what prove the artefact. Both ran per girl in the collection
+below are what prove the artefact. Both ran per girl in the fleet
 batches, each with its positive control in the same session.
 
 - **A10.1 bend battery (rotation-from-rest).** The battery instrument of
   record poses 5 joints (elbow, knee, hip, shoulder, spine) by
   rotation-from-rest and reads the articulation back, plus a weight-leak
-  check. Collection result : PASS 5/5 + leak PASS per girl
+  check. Fleet result of record: PASS 5/5 + leak PASS per girl
   (RIGS-BATCH1/2); on Alma's produced artefact, 5/5 with 0.0° read-back
   error each (`PRINCIPALS-RECORD.md` §2.5).
 - **A10.2 export census.** Blend census (joints, per-mesh morphs,
@@ -60,7 +60,7 @@ batches, each with its positive control in the same session.
 
 ## Weight-transfer failure modes (ledger L-157, L-159, L-160)
 
-These bind every pass that still transfers weights (Wrap/Data Transfer
+These bind every lane that still transfers weights (Wrap/Data Transfer
 fits of likeness meshes), and their *tells* run as census checks even on
 parametric builds, where the failure modes themselves cannot occur.
 
@@ -93,7 +93,7 @@ parametric builds, where the failure modes themselves cannot occur.
 Primary sources, in order of authority:
 
 - Project terminology register
-  (`records/`, ) —
+  (`TERMINOLOGY.md`) —
   platform terms and crosswalks for everything this skill names.
 - Blender manual, Rigify add-on documentation and its **Bone Placement
   Guide** — primary source wherever it and any tutorial differ.
@@ -108,8 +108,8 @@ Primary sources, in order of authority:
 
 ## Doctrine
 
-0. **Parametric first for collection characters.** A character with a foundry
-   spec is built by the  builder (§Purpose, route 1) and verified
+0. **Parametric first for fleet characters.** A character with a foundry
+   spec is built by the builder (§Purpose, route 1) and verified
    by the A10 surface — not rigged by hand in Blender. The doctrines
    below govern the Rigify legacy/special-case route and any manual
    rigging work.
@@ -128,7 +128,7 @@ Primary sources, in order of authority:
    because it "looks fine in the viewport." The bone-roll gate (§4) and
    the weight census (§6) are pass/fail, with evidence.
 4. **Blender is an instrument, not the truth.** The hub format
-   (lumen / the engine records) is the source of truth for a character. A
+   (lumen / Torogao records) is the source of truth for a character. A
    `.blend` file is a derived, rebuildable artifact. Rig decisions that
    the hub cannot represent are escalated, not silently kept in Blender.
 
@@ -136,7 +136,7 @@ Primary sources, in order of authority:
 
 The stages follow the tutorial's chapter order, hardened into project
 gates. Do not reorder stages 2–4: placement, then the roll gate, then
-Generate. (Collection characters do not enter this workflow — see Doctrine 0.)
+Generate. (Fleet characters do not enter this workflow — see Doctrine 0.)
 
 ### 1. Set up the meta-rig
 
@@ -326,13 +326,12 @@ the project defaults on the generated rig:
   chain's pole deliberately — legs AND arms — BEFORE posing
   that chain; a pole left at its default is an unposed limb
   waiting to flip. This governs authoring scenes, not the
-  collection skeleton (the collection stays FK — the seam Plan 01 T-03
-  already draws). Provenance: the  repair recorded this
+  fleet skeleton (the fleet stays FK — the seam Plan 01 T-03
+  already draws). Provenance: the repair recorded this
   amendment against Plan 01's TECHNIQUE in the programme
   `runs/` tree, which no longer exists on either machine;
   re-landed here from Plan 16's surviving PASS3-REBUILD text
-  (§P3-3). See `records/
-  records/`.
+  (§P3-3). See `records/`.
 - **Snapping discipline.** Switching IK↔FK mid-animation goes through
   Rigify's snap operators (snap FK to IK / IK to FK) so the pose does
   not pop. Hand-eyeballing the other chain into place is a defect:
@@ -439,11 +438,11 @@ typed refusal, not a silent no-op zone.
 - **Hub first.** A rig built here is an intermediate. The character's
   canonical definition — bone hierarchy, proportions, control scope, style
   decisions (stretch, IK defaults, influence budget) — lives in the hub
-  records (lumen / the engine). Export/conversion to the hub runs through
+  records (lumen / Torogao). Export/conversion to the hub runs through
   the pipeline's named converters; a rig feature with no hub
   representation is escalated before it is built on.
 - **The Blender connector today** (`custom.blender`,
-  `~/custom-connectors/custom.blender/CONNECTOR.md`) provides
+  the `custom.blender` connector doc) provides
   exactly: `version` probe, `glb-census`, `blend-census` (objects,
   armature bone counts, shape keys, actions, materials, images), and
   `render-frame`. It **reads and renders; it does not edit, save, or
@@ -451,7 +450,7 @@ typed refusal, not a silent no-op zone.
   and render evidence come from the connector; rig *construction* runs
   as task-local bpy scripts on the workstation under the connector's rules
   (stock Blender Python API, script auto-execution kept off for
-  untrusted files, the workstation paths absolute), and a task script graduates
+  untrusted files, workstation paths absolute), and a task script graduates
   into the connector only after it proves out repeatedly — the
   connector's own rule.
 - **GPU pinning.** Any Blender invocation that touches the GPU on the workstation
@@ -473,10 +472,10 @@ typed refusal, not a silent no-op zone.
 When the export target is Source (an SFM-ready MDL set), the rig
 and its face work obey a second discipline on top of the Rigify
 route above. Codified from the PteJack/SFM study programme
-(`records/`, extractions
-A-2/A-13/A-36/A-39; : SFW mechanism, provenance tagged per
+(PteJack/SFM study programme, extractions
+A-2/A-13/A-36/A-39; Bloch: SFW mechanism, provenance tagged per
 item). Terminology is the register's Source crosswalk
-(`records/`): in
+(`TERMINOLOGY.md`): in
 Source sentences the per-vertex deformation is a **flex**,
 authored here as a shape key, and project-neutral text calls it a
 morph target.
@@ -571,8 +570,8 @@ side only, and the brief must say so.
   never only inside a `.blend`. Rebuilding from the table on a clean
   file must reproduce the rig; a rebuild that differs is a determinism
   failure and stops the line.
-- **Version expectations are verified, never invented.** Current tasks
-  run the **official Blender 5.3.0** build (the collection rig batches and
+- **Version expectations are verified, never invented.** Current lanes
+  run the **official Blender 5.3.0** build (the fleet rig batches and
   panel-completion cure ran on it throughout) — the older "5.2.3 LTS"
   expectation in this skill is superseded, corrected 2026-12-01. Still
   run the connector `version` probe at the start of any rigging session
@@ -594,7 +593,7 @@ side only, and the brief must say so.
 
 ## Review checklist
 
-- [ ] Route named: parametric (collection/spec characters) or Rigify
+- [ ] Route named: parametric (fleet/spec characters) or Rigify
       legacy/special-case, with the reason if Rigify was chosen for a
       character the parametric route covers.
 - [ ] Parametric route: build from the hash-verified foundry spec;
@@ -643,3 +642,15 @@ side only, and the brief must say so.
 - [ ] GPU runs pinned with the NVIDIA Vulkan ICD; connector limits
       stated honestly (census/render only — no connector edit tools,
       and the three candidate tools are future, not present).
+
+## Intake addendum 2026-12-24 — Cage topology contract (Doctrine subsection)
+
+Technique adapted clean-room from BYORig (MIT; its ComfyUI generation stage is excluded by project doctrine — cage/audit discipline only), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+**Cage topology contract (before weights).** A deform cage is admitted to weight work only if its joint topology is built, not hoped for. (1) Every hinge joint (elbow, knee, finger) carries a diamond hinge construction — three loop rings on the outer side, one on the inner — so the joint has geometry to fold into instead of collapsing to a crease. (2) Every twist segment (forearm, shin, neck) carries at least four uniform axial rings; twist distributed over fewer rings shears. (3) Shoulder/armpit carries concentric buffer rings separating the arm's deformation field from the torso's. (4) Audit before weights, fail-closed: watertight where the archetype requires it, zero non-manifold edges/vertices, zero degenerate faces, quad ratio at the archetype's floor, and a landmark check that each named joint's rings sit at the measured joint positions. A cage failing the audit is rebuilt, not weight-painted around. (5) Garments fit outside the body surface by a named clearance offset and take their weights by sync from the body beneath them; a garment with independently invented weights will poke through at the first deep bend.
+
+## Intake addendum 2026-12-24 — Learned auto-rig proposals and the skin audit
+
+Technique adapted clean-room from SkinTokens / TokenRig (MIT code; checkpoints are model intakes under (1)), link intake 2026-12-24. Record: link intake 2026-12-24.
+
+**Learned auto-rig proposals and the skin audit.** A learned auto-rigger is an oracle, never an authority: it may propose a skeleton and weights; admission is decided only by project gates. (1) Gate the model first: weights/checkpoints pass the model-intake gate before first load, with provenance (source, licence, hash) recorded; an ungated model does not run. (2) Audit the proposal before the bend battery, on five named measures: bone containment (every bone segment inside the mesh volume it deforms), joint coverage (every deforming region within reach of a joint that should move it), skin sparsity (per-vertex influencing bones at or under the archetype cap), deformation smoothness (weight gradients free of single-vertex spikes), and cross-part bleeding (no weight shared between disconnected mesh parts). Any measure failing rejects the proposal whole — do not hand-repair a learned rig into admissibility; re-propose or rig by hand. (3) A proposal passing the audit still faces A10.1/A10.2 unchanged; the audit is a cheaper earlier gate, not a substitute. (4) Record proposer, checkpoint hash, and audit numbers in the rig's record, so a later deformation defect can be attributed to the proposal or to the hand work that followed it.
