@@ -1,0 +1,25 @@
+{
+ "evals": [
+  {
+   "expected": "Eevee with the ramp stack: Principled (flat base, Roughness 1.0, Specular IOR Level 0) -> Shader to RGB -> Math MULTIPLY by the rig gain G -> ColorRamp with CONSTANT interpolation -> Emission tail. G calibrates the compressed Shader-to-RGB range (measured max 0.231 on the reference rig, Sun 2.5 / world 0.1, so G = 3.7); default 3-step stops in normalised space at 0.00 deep shadow (base x0.36), 0.12 shadow (x0.58), 0.30 lit (base). Skipping the gain lands every pixel in the lowest band. Cycles is refused for this chain: Shader to RGB is Eevee-only; the Cycles route is Toon BSDF with Smooth 0.0 and its own re-proof.",
+   "id": "ramp-stack-route",
+   "prompt": "A character material needs the standard cel look in Blender and the scene renders in Cycles. Which engine/chain do you build, and what are the default ramp stops?"
+  },
+  {
+   "expected": "Refused as a cel material. SSS > 0 bleeds light across the terminator and melts the hard break; the cure is Subsurface Weight = 0 and shadow colour derived by the band ratios (shadow x0.58, deep x0.36, hue held or rotated <=10 degrees toward blue/violet), not a subsurface tint.",
+   "id": "sss-refusal",
+   "prompt": "Skin looks waxy-flat, so I set Subsurface Weight 0.35 with a warm tint to give the shadow side life. Ship it?"
+  },
+  {
+   "expected": "Inverted hull by default: outline material slot with Backface Culling ON, Solidify modifier thickness 0.4-1.0% of character height (start 0.006 x height), Offset -1.0, Flip Normals ON, Material Offset to the outline slot. Freestyle is the stills alternative (interior lines, render-time pass, no viewport truth); it is not the animation default.",
+   "id": "outline-route",
+   "prompt": "The character needs outlines that survive animation and preview in the viewport. Freestyle or inverted hull, and with what settings?"
+  },
+  {
+   "expected": "Name it a gradient melt and send it back: a cel render passes the value-census gate only with <= 40 distinct values in the subject region, the top 8 covering >= 95% of subject pixels, and >= 2 band colours per material present. Hundreds of low-share values mean a gradient source is live — the usual suspects are a non-CONSTANT ramp interpolation, SSS, a GI/AO wash, or AgX pulling the terminator; find and kill the source, then re-run the census.",
+   "id": "census-gate-fail",
+   "prompt": "The proof render of a cel character censuses at 1,900 distinct values in the subject with the top 8 covering only 41%. Verdict and first moves?"
+  }
+ ],
+ "skill": "game-3d-blender-cel-shading"
+}
