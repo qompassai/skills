@@ -52,7 +52,7 @@ breakpoint in the component, zero `!important`, maximum specificity
 
 ```css
 /* card.css — one component: base, states, container response,
-   motion policy, print pass. */
+   motion policy, print lane. */
 @layer components {
   .card {
     background: var(--surface-raised, #0e1930);

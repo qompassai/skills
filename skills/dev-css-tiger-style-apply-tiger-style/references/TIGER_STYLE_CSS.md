@@ -65,7 +65,7 @@ review date.
    lives and what it may do.
 3. **Imports carry their layer:** `@import "…" layer(name);`, so no import
    smuggles rules into a stronger position than its layer.
-4. **Print is a task:** print rules live in the layer they amend, inside
+4. **Print is a lane:** print rules live in the layer they amend, inside
    `@media print`, reviewed beside the screen behaviour.
 
 This is ITCSS (specificity rising as layers descend) in the native
@@ -179,7 +179,7 @@ Scope by construction: class root plus named elements, not generic
 element selectors. Nesting shallow and explicit (`&` for pseudo-classes
 and combinators, bare descendants for element children only), depth ≤ 3,
 for locality, never DOM-rebuilding or specificity. `@scope` (Newly
-Available Dec 2025) is not the mechanism ; layers plus naming
+Available Dec 2025) is not the mechanism of record; layers plus naming
 hold until it is Widely Available. Shadow DOM stops document styles
 except inherited and custom properties, so tokens are the public API that
 crosses. Full text in the practice file.
@@ -337,7 +337,7 @@ RTL, and missing images; legible print).
       mode and 200% zoom without loss.
 - [ ] stylelint zero warnings; prettier check clean; exceptions name an
       owner, a reason, and a review date.
-- [ ] Print pass reviewed for every page type the change touches.
+- [ ] Print lane reviewed for every page type the change touches.
 
 **Final rule:** a reviewer should be able to identify, for any element on
 the page, which rule won, at which cascade tier, spending which tokens,

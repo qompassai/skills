@@ -21,7 +21,7 @@ route for per-version matrices, which this guide does not reproduce.
 | `color-mix()`, `oklch()` | Widely Available | Token derivation |
 | Logical properties | Widely Available | Default |
 | Container *style* queries | Newly Available (May 2026) | Gate with `@supports` |
-| `@scope` | Newly Available (Dec 2025) | Not the scoping mechanism  |
+| `@scope` | Newly Available (Dec 2025) | Not the scoping mechanism of record |
 | Container scroll-state queries | Limited (Chromium) | Enhancement only |
 | `@property` | Cross-engine since 2024; check Baseline before relying | Optional token typing |
 
@@ -108,7 +108,7 @@ where a colour must be named; `forced-color-adjust: none` only for
 elements whose colours *are* the information (a chart), with the reason
 commented.
 
-Print is a task in every layer it touches: backgrounds off, ink colours
+Print is a lane in every layer it touches: backgrounds off, ink colours
 to black-on-white, page-break control on headings and figures, link
 destinations exposed where the medium needs them. A site whose
 printout is an accident has not finished its CSS.
@@ -169,7 +169,7 @@ Adversarial — the contracts are attacked:
 - **Content attacks:** the longest word the language offers, an
   unbroken URL, empty content, ten times the expected items, RTL
   direction, and a missing image; layout must degrade, not break.
-- **Print pass:** the print pass produces a legible document.
+- **Print pass:** the print lane produces a legible document.
 
 ## Anti-patterns
 

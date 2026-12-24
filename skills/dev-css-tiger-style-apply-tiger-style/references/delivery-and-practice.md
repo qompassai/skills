@@ -67,7 +67,7 @@ element selectors. Nesting is allowed, shallow, explicit (`&` written
 out for pseudo-classes and combinators; bare descendant nesting for
 element children only), depth ≤ 3, showing locality, never rebuilding
 the DOM tree or accumulating specificity. `@scope` (Newly Available Dec
-2025) is not the mechanism ; experiment behind `@supports`,
+2025) is not the mechanism of record; experiment behind `@supports`,
 but layers plus naming remain the guarantee until it is Widely
 Available. Shadow DOM is a real boundary: document styles stop at the
 shadow root except inherited and custom properties, one more reason
@@ -81,7 +81,7 @@ the blocking sheet is small, singular where practical, and free of
 Layered `@import` is build-time organisation; production concatenates or
 bundles it away. Fonts state their policy, `font-display: swap` or
 `optional`, since an unstated policy is invisible text; self-host shipped
-fonts. CSS-referenced images (backgrounds, masks) load on its
+fonts. CSS-referenced images (backgrounds, masks) load on the engine's
 schedule: decoration
 only, never content whose absence breaks meaning, sized like any asset.
 

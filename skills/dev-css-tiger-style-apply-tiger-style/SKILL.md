@@ -122,3 +122,12 @@ checklist below.
       forced-colors mode and 200% zoom without loss.
 - [ ] stylelint reports zero warnings; prettier check is clean;
       exceptions name an owner, a reason, and a review date.
+
+## Intake addendum 2026-12-24 — Web micro-interactions & transition recipes
+
+Clean-room technique notes; evidence: Bencho (gesture taxonomy), Transitions.dev (recipe names), Hover.dev (surface organisation, corroborating) — link intake 2026-12-24. Recipe list is vocabulary only; no code or site text copied. Record: link intake 2026-12-24.
+
+1. Gesture-first taxonomy: press / hover / drag / type / swipe / loading, each with its contract — press = immediate scale/colour feedback + asymmetric release; drag = interruptible, pointer-following, snap-or-cancel on release; hover = never state-bearing alone (touch fires false hovers); type = feedback tied to validation timing, not keystroke animation; loading = a named state, never a bare spinner where progress/step is knowable. Classify before writing CSS, and record the class in the component's header comment (mirrors the motion gate's frequency-header discipline).
+2. Recipe vocabulary (fleet standards values): modal-open-close, dropdown-from-trigger, panel-reveal, tabs-sliding, toast-stack, skeleton-reveal, text-state-swap, number-change, error-shake, list-row-enter-exit, chip-add-remove, drawer-sheet — each recipe inherits the existing rules: transform/opacity only, strong ease-out for enter, faster exit, trigger-anchored origin, no scale-from-0%, <300 ms UI budget (modal/drawer/toast to 500 ms), reduced-motion variant mandatory.
+3. Authoring habit: prototype with exposed duration/easing knobs, tune once, freeze as named custom-property tokens — tuned literals scattered in components are a defect.
+4. Gate note: a deterministic motion score for web diffs (concept evidenced by Transitions.dev's Motion Agent) is the web analogue of the Slint `ui_motion_check` pre-pass; recorded as a concept for the motion skills, not built under this intake.
