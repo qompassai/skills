@@ -1,7 +1,19 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker
 description: >-
-  Extract RPG Maker material with fathom's RPG Maker family: the RGSS archive census and extraction (RGSSAD v1/v3), MV/MZ encrypted audio and image decryption with per-file verification, the SRD compressed-data restoration to plain JSON, and the event-command parse into ~/app event graphs. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_rgss_archive`, `extract_rpgmaker_mv_audio`, `extract_rpgmaker_mv_data`, `extract_rpgmaker_mv_event_graphs`, `extract_rpgmaker_mv_images`, `inspect_rgss_archive`. Use when an RGSS archive must be censused or extracted, an MV/MZ title's encrypted audio or images must be decrypted, a compressed-only MV/MZ database must be restored to plain JSON, or MV/MZ event programs must be parsed into scene-spec event graphs. Trigger keywords: extract_rgss_archive, inspect_rgss_archive, extract_rpgmaker_mv_audio, extract_rpgmaker_mv_data, extract_rpgmaker_mv_event_graphs, extract_rpgmaker_mv_images, RGSSAD, rpgmvo, rpgmvp, SRD Data Compressor, event graphs-scene.
+  Extract RPG Maker material with fathom's RPG Maker family: the RGSS archive
+  census and extraction (RGSSAD v1/v3), MV/MZ encrypted audio and image
+  decryption with per-file verification, the SRD compressed-data restoration
+  to plain JSON, and the event-command parse into ~/app event graphs. Covers 6
+  fathom tools, each with a full section (call shape, worked example,
+  verification, near-miss neighbours, failure modes). Use when an RGSS archive
+  must be censused or extracted, an MV/MZ title's encrypted audio or images
+  decrypted, a compressed-only MV/MZ database restored to plain JSON, or MV/MZ
+  event programs parsed into scene-spec event graphs. Trigger keywords:
+  extract_rgss_archive, inspect_rgss_archive, extract_rpgmaker_mv_audio,
+  extract_rpgmaker_mv_data, extract_rpgmaker_mv_event_graphs,
+  extract_rpgmaker_mv_images, RGSSAD, rpgmvo, rpgmvp, SRD Data Compressor,
+  event graphs.
 ---
 
 # Fathom RPG Maker extraction — RGSS archives and MV/MZ encrypted assets, data, and event graphs
