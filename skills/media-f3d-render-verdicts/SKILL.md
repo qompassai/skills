@@ -155,18 +155,25 @@ statement, and per-item sections carrying the item's SHOULD-be-seen
 statement plus F3D still figures — each figure captioned with its
 Rule-9 class chip, filename, and sha256 line, in the visual language
 of the project's filed packs. Fill the `{{PLACEHOLDERS}}`
-mechanically; the expected pack directory layout (HTML, stills, GLB,
-and the vendored module all beside each other) is stated in the
-comment at the template's top. A pack works from `file://` or any
-static server.
+mechanically; the expected pack directory layout (HTML, stills, and
+GLB beside each other; the inspector module loaded from its pinned
+URL) is stated in the comment at the template's top. A pack works
+from `file://` or any static server.
 
 Each item also carries an **inspector**: Google's `<model-viewer>`
-(Apache-2.0), vendored at `references/model-viewer.min.js` —
-version, source URL, and sha256 in
-`references/MODEL-VIEWER-ATTRIBUTION.md`, licence text in
-`references/MODEL-VIEWER-LICENCE.txt`. Copy the module beside the
-pack; the template loads it with a relative `<script type="module">`
-tag. The inspector is configured for the named workflow — phone
+(Apache-2.0), loaded by the template's `<script type="module">` tag
+from its pinned URL with an SRI integrity hash — version, source
+URL, sha256, and SRI in `references/MODEL-VIEWER-ATTRIBUTION.md`,
+licence text in `references/MODEL-VIEWER-LICENCE.txt`. The module
+is deliberately **not shipped in this bundle**: the vendored copy
+was 935,174 B, this repo's sole size outlier, and the one anomaly
+on the only skill skills.sh refused to index; the pinned reference
+serves byte-identical code (the browser checks the SRI hash on
+every load), so the inspector behaves exactly as it did vendored.
+Loading it needs network; for an offline pack, follow the
+attribution note's local-copy route (fetch the pinned file, verify
+its sha256, place it beside the pack, point the script tag at it).
+The inspector is configured for the named workflow — phone
 judging of verdict packs: `camera-controls`, `touch-action="none"`,
 and AR (`ar ar-modes="webxr scene-viewer quick-look"`) so the user
 can rotate, zoom, and place the model from the device he judges on.

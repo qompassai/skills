@@ -9,17 +9,22 @@
 
     <pack-dir>/
       VERDICT-PACK.html          <- this template, filled in
-      model-viewer.min.js        <- copy of the vendored module from
-                                    ../../references/model-viewer.min.js
-                                    (see MODEL-VIEWER-ATTRIBUTION.md)
       <item>-<preset>.png        <- F3D stills (evidence )
       <item>.glb                 <- the mesh the inspector shows
       <item>-poster.png          <- optional poster shown until the
                                     model loads (an F3D still works)
 
   The pack works opened from file:// or served by any static server
-  (e.g. `python3 -m http.server`). All references are relative; the
-  GLB, the stills, and model-viewer.min.js must sit beside the HTML.
+  (e.g. `python3 -m http.server`). The GLB and the stills sit beside
+  the HTML and are referenced relatively. The <model-viewer> module
+  is NOT shipped with the skill: the script tag below loads the
+  pinned build from its CDN URL, SRI-checked against the sha256 of
+  record in the skill's references/MODEL-VIEWER-ATTRIBUTION.md, so
+  the inspector needs network. For an offline pack, fetch that
+  pinned file, verify its sha256 against the attribution note, save
+  it beside this HTML as model-viewer.min.js, and change the script
+  src to "model-viewer.min.js". The stills — the evidence — work
+  either way.
 
   HONESTY (skill rules, hero-review rule 9): the F3D stills below are
   the captioned evidence , each carrying its class chip.
@@ -65,7 +70,10 @@
            border:1px solid #4a4238; background:#303030; }
   .inspector .hint { font-size:0.85rem; color:#b8ad99; margin-top:6px; }
 </style>
-<script type="module" src="model-viewer.min.js"></script>
+<script type="module"
+        src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"
+        integrity="sha384-Ftcjj/GNLxPvzNDftO/oryXB9aGxsGZY9JGqsXG0uUKgQDl9RfDgsx9NJ/4IVNPe"
+        crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
