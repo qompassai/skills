@@ -61,7 +61,7 @@ void boundedScale(uint3 dispatchThreadId : SV_DispatchThreadID)
   compile — the declaration, not the body, scopes the file.
 - Body-typo control (undefined identifier) is rejected with **E30015**.
 - Formatting: Allman braces, one attribute per line;
-  `clang-format --style=LLVM` (clang 23, present on the workstation at
+  `clang-format --style=LLVM` (clang 23, present on primo at
   validation) restyles it to attached braces, joined attribute lines.
 
 Compiler behaviors attributed to E36104, E36107, and E30015 were
@@ -95,22 +95,45 @@ documentation.
 ## Toolchain provenance
 
 Original validation environment: Slang **2026.18.3** release tree at
-`~/tools/slang-2026.18.3/` on the workstation (`bin/slangc`,
+`~/workspace/tools/slang-2026.18.3/` on primo (`bin/slangc`,
 `bin/slangd`, `bin/slangi`), with a second copy, **2025.17.2**, in the
 Vulkan SDK tree at `~/.local/share/vulkan/x86_64/bin/`; neither on the
 default PATH. `glslc` (shaderc 2026.4) was installed system-wide, a
 useful independent check on emitted GLSL (Diver catalogues it for
 `glsl`), not a Slang tool.
 
-**Correction, 2026-12-01 (A-TS3 drift D1):** that the workstation presence no
+**Correction, 2026-12-01 (A-TS3 drift D1):** that primo presence no
 longer holds. The probe found no `slang*` entry under
-`~/tools/`, no `slang-2026.18.3/` tree, no
+`~/workspace/tools/`, no `slang-2026.18.3/` tree, no
 `slangc`/`slangd` on PATH, and no Vulkan SDK bin glob matched. Caveat:
 the probe was light-read (`find / -maxdepth 4`); a deeper tree cannot
 be excluded. See
-`records/`.
+`~/workspace/skill-library-audit-20261201/buildout/A-TS3.md`.
 Until re-verified, locate or install a pinned release tree before
 invoking the toolchain; do not assume the paths above exist.
+
+**Re-verification and install, 2026-12-25 (S4 cure):** the absence
+above is cured. Artefact: `slang-2026.18.3-linux-x86_64.tar.gz`
+(82,926,082 B) from the official shader-slang GitHub release
+`v2026.18.3`; the release publishes a per-asset SHA-256 via the
+GitHub API and the downloaded artefact matched it exactly
+(`4d664ca905124ae68204ee05170f5acd8dc53956baf850b2e7b23215cfb78f7b`).
+Tree of record: primo `/opt/slang-2026.18.3/` (`bin/slangc`,
+`bin/slangd`, `bin/slangi`, `include/`, `lib/`); staged and verified
+at primo `~/.local/share/pax/slang-install-20261225/tree` pending
+the root move (`install-to-opt.sh` beside it — /opt is root-owned
+and Pax's passwordless sudo covers pacman/snapper only).
+Verification of record, run against the staged tree (byte-identical
+to the /opt tree): `bin/slangc -v` prints `2026.18.3`;
+`bin/slangc --version` is NOT a supported flag in this build
+(error E00017) — `-v` is the version probe. `bin/slangc` SHA-256
+`6b42ed03eaef9f5e84433de3ee40edec28da1b680a71a94f813881e38c732a4f`.
+The validation record above was reproduced on this tree:
+`bounded_scale.slang -entry boundedScale -target spirv` exits 0
+(1,696 B module); the unversioned-`[require]` control fails with
+**E36104**; the `glsl` control fails with **E36107** — the skill's
+version pin and compiler-behavior claims hold against the verified
+binary unchanged.
 
 Example invocation shape (adjust the tree to the one actually present):
 

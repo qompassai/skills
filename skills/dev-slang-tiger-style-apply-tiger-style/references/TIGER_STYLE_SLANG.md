@@ -23,11 +23,13 @@ MikePopoloski's SystemVerilog compiler — which is what Diver's
 package is the S-Lang library, which MUST NOT be installed "for Slang
 support". Verify sources mention SPIR-V/HLSL/`slangc` before applying them.
 
-**Toolchain note:** validated against that pin, but a
-2026-12-01 probe found no such tree, `slangc`/`slangd`, or Vulkan SDK
-copy on the workstation (light probe; deeper tree not excluded). Locate or
-install a pinned release tree before invoking it — not on PATH by
-default. Record slangc version and full flags in every build record.
+**Toolchain note:** validated against that pin. A 2026-12-01 probe
+found no such tree on primo; that absence was cured 2026-12-25 —
+the pinned tree is installed on primo at `/opt/slang-2026.18.3/`
+(official shader-slang v2026.18.3 release, SHA-256 verified against
+the published digest; `slangc -v` prints `2026.18.3` — this build
+has no `--version` flag). Not on PATH by default; invoke by full
+path. Record slangc version and full flags in every build record.
 
 ## 1. The Contract
 
