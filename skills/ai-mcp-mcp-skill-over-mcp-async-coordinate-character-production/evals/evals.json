@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "notrun-blocks",
+   "prompt": "At round 3 the checklist is all Pass, but one branch's comparison is still NotRun. Can the fit approve?",
+   "expected": "No. A NotRun comparison blocks exactly as a Fail does; the fit review names it by index and branch, and fit_status stays NotRun until a real result replaces it."
+  },
+  {
+   "id": "held-out-required",
+   "prompt": "Rounds 1 and 2 are clean and every branch has a passing comparison, but no held-out view has passed. Approved?",
+   "expected": "No. Approval requires rounds >= 3 AND a held-out pass, alongside the all-Pass checklist, no Fail/NotRun comparisons, and a comparison on every branch."
+  },
+  {
+   "id": "single-writer",
+   "prompt": "A submission is refused single_writer. What happened and what next?",
+   "expected": "Another writer holds the slot claimed on their submission; the refused call wrote nothing. Wait for the review decision, which releases the slot, then submit."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-coordinate-character-production"
+}
