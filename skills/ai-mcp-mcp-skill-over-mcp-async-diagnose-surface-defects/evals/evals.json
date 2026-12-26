@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "max-only",
+   "prompt": "A report shows max 10 mm but p95 0 and RMS 0.624 mm. The lead wants to re-sculpt the whole surface. Your call?",
+   "expected": "Refuse the broad fix: that statistic shape is a single outlier (it matches the outlier fixture exactly). Localise the one region, correct there, and re-measure the whole pair."
+  },
+  {
+   "id": "sparse-clearance",
+   "prompt": "A Sparse-caveat report shows near-zero gaps. Can the surface be cleared?",
+   "expected": "No. Sparse sampling understates the gap by construction; the report is inconclusive. Densify the sample set and re-measure."
+  },
+  {
+   "id": "cause-first",
+   "prompt": "A character's cheek looks wrong in a render. What is the first step?",
+   "expected": "Measure, do not brush: freeze the pair, run refgap with fixtures verified in the same session, classify the defect shape from the full statistics, localise by section, and name the cause in writing before any correction."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects"
+}
