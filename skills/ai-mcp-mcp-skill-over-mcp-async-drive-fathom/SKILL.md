@@ -4,7 +4,7 @@ description: >-
   Drive fathom, the project's reverse-engineering MCP server, from
   its /opt install: profile-based tool surfaces (core 17 tools by
   default; apple/art/games/ghidra/js/managed/media/observe/web
-  packs; full = 322 tools), the folded-in model-intake gates
+  packs; full = 352 tools), the folded-in model-intake gates
   (scan_gguf_artifact, scan_model_artifact), and the handshake
   discipline for its modern-era-only rmcp face. Use when a task
   needs fathom's census, extraction, disassembly, or intake-scan
@@ -25,7 +25,12 @@ description: >-
   2026-12-19 FR-01 + FR-05 deployment refresh section below;
   verified firsthand against /opt at that deployment. The
   0.9.9 pin (`cf42b1cb…`) it supersedes is kept as
-  `records/`.]
+  `records/`.
+  Pin cure 2026-12-25: superseded again — the live binary
+  is fathom 0.13.0, sha256 `d0034580…`, 352 tools full
+  profile, per the 2026-12-25 pin-cure section at the end
+  of this file; re-probed firsthand against /opt for that
+  cure.]
   ai.qompass/fathom), built from main `4d03fbaa`
   (the serve-verdict composition landing, refreshed
   2026-12-10; prior install was main `fe3712b`,
@@ -354,3 +359,63 @@ HTTP repro (the FR-05 pass's own harness) collects
 4/4 scenarios (baseline 0.9.9: 0/4). Rollback artefact:
 `records/`.
 Record: the authoring machine `records/`.
+
+## Surface — refreshed 2026-12-25, 0.13.0 pin cure (supersedes the counts above)
+
+Re-probed firsthand from the /opt binary for this pin
+cure (commissioned after an RE run found the
+0.9.10 / 322 pin stale against the workstation): binary sha256
+`d0034580…` (full:
+`d0034580505e07848ef47024772fe62a7d03c30ad6f96023bcf334357ab35b4c`),
+server version **0.13.0**, source revision
+`2ae0cde9579c44b1f4069a64a53377e48a13d058`
+(`session_info`), full-profile catalog digest
+`13d2935b…`. **Full profile: 352 tools** (322 → 352
+since the 0.9.10 pin). Counts measured per explicit
+`--profile` via `session_info`: core 17, apple 19,
+art 22, games 159, ghidra 141, js 24, managed 20,
+media 28, observe 52, web 23, full 352. Against the
+0.9.10 pin's per-profile figures:
+games 128 → 159, managed 18 → 20, observe 49 → 52;
+core, apple, art, ghidra, js, media, web unchanged.
+The core profile still serves the same 17 intake /
+session / evidence tools named throughout this record.
+The /opt specs card was regenerated
+2026-12-25 (`/opt/fathom/specs/agent-card.json`,
+sha256 `196f128e…`, version 0.13.0). The immediate
+predecessor build is kept in `records/`.
+
+**Bare-serve correction (supersedes the 2026-12-16
+caveat in the strata):** the operator XDG config no
+longer pins `tool_profile = "full"` — that pin was
+REMOVED 2026-12-23 by Owner ruling (full-by-default
+launch is too much token spend; the config's own
+comment records the removal). A bare `fathom serve`
+now falls through to the compiled default, **core**
+(probed firsthand for this cure: a bare `session_info`
+answers core, 17 tools, catalog digest `023f6627…`).
+The full surface is requested explicitly by the
+consumers that need it (Codex launch args; Diver
+`--profile full`). The discipline is unchanged and
+now cuts the other way: a profile's count is only a
+claim when `--profile` is named explicitly, because
+bare-serve behaviour is config-dependent and has
+changed once already.
+
+**Tool-name verification:** every tool name this
+body's operative sections rely on was checked against
+the live 352 and is present — `scan_gguf_artifact`,
+`scan_model_artifact`, `census_addressables`,
+`extract_unity_payloads`, `decode_unity_textures`,
+`convert_unreal_cooked_spec`,
+`decrypt_xor_unityfs_set`, `census_animator_states`,
+`census_il2cpp_metadata`, `decode_fsb5`,
+`session_info`. Three names in the strata index above
+are no longer served at 0.13.0: `parse_sprite`,
+`serialize_usmap`, `unreal_pe_schema` — no successor
+names are evident in the live list; the strata that
+record their landings stand as dated records.
+(`class_unresolved`, `decode_refusal`,
+`schema_mismatch` in the same index are
+refusal/outcome codes, never tools.) Record: the
+authoring machine `records/`.
