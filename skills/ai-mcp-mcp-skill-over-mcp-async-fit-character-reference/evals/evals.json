@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "perfect-fit-fixture-first",
+   "prompt": "Before judging a factory character, how do you know the refgap instrument itself is reading true?",
+   "expected": "Run the fixture set of record first: perfect fit reads 0 everywhere, the offset plane reads 2.000 mm in both directions, the single-outlier fixture reads forward max 10 mm / RMS 0.624 / p95 0 with reverse all 0. Only then measure the character."
+  },
+  {
+   "id": "sparse-caveat",
+   "prompt": "A refgap report comes back with density_caveat Sparse and a small p95. Is the fit good?",
+   "expected": "Not established: the caveat is part of the result type \u2014 sparse sampling understates the gap and unsigned distances cannot prove correspondence. Densify the sample set and re-measure before any verdict."
+  },
+  {
+   "id": "one-direction",
+   "prompt": "The forward gap is near zero. Can the fit be approved?",
+   "expected": "No. Both directions are required: forward-only hides reference surface the candidate never covers. Read reverse statistics and a held-out view before approving."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference"
+}
