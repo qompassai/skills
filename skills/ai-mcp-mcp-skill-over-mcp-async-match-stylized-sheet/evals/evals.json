@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "register-disagreement",
+   "prompt": "Head is decided cel, proportions stylised-real, fill cel. Proceed?",
+   "expected": "No: the three register decisions must agree on one stylised register, and disagreement is refused by name. Decide \u2014 do not blend the registers."
+  },
+  {
+   "id": "marks-not-invented",
+   "prompt": "The sheet gives head ratio and eye line but no jaw taper. Can the fit proceed with an estimated taper?",
+   "expected": "No. Marks come from the standing drawing set; a mark not on the sheet is not invented in this workflow."
+  },
+  {
+   "id": "jaw-asymmetry",
+   "prompt": "verify_fit passes but only checked jaw taper in the front view. Is that a gap in the gate?",
+   "expected": "It is the stated asymmetry: the profile carries no width information, so jaw taper is judged in front only \u2014 and the report must say so."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet"
+}
