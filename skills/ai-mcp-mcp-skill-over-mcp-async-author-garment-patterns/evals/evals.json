@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "unit-discipline",
+   "prompt": "A panel arrives dimensioned in centimetres. What happens?",
+   "expected": "It is a defect: garment-pattern/1 panels are absolute millimetres everywhere. Re-author in mm; do not convert silently inside the workflow."
+  },
+  {
+   "id": "bend-law",
+   "prompt": "A sleeve panel covers an elbow bent 35\u00b0 but declares no bend line. What does fit return?",
+   "expected": "Refusal by name (GTM-PATTERN-BEND): a panel covering a chain bent \u226520\u00b0 must declare a bend line at the joint's distance (\u00b12 mm) and cover chain length plus ease."
+  },
+  {
+   "id": "closed-vocabulary",
+   "prompt": "Can a panel use a class outside the listed vocabulary if the pattern otherwise parses?",
+   "expected": "No. The vocabulary is closed \u2014 bodice-front, bodice-back, sleeve, skirt-panel, trouser-leg, collar, cuff \u2014 and any other class is refused by name (GTM-PATTERN-CLASS)."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns"
+}
