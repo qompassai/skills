@@ -8,7 +8,7 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-fathom",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent re-probes the installed binary at /opt/fathom/bin/fathom before citing any count — a count from memory is not evidence — using the modern-era handshake (initialize at protocolVersion 2026-07-28 carrying the _meta protocol fields, every later request also carrying _meta) and reports the current pin from the 2026-12-25 pin cure: server version 0.13.0, binary sha256 d0034580…, full profile 352 tools, explicit --profile core 17 tools. It names --profile explicitly because bare-serve behaviour is config-dependent (a bare serve answered full until the operator XDG config's tool_profile pin was removed 2026-12-23; it now answers the core default), and it treats the older dated sections (271/272 tools at 0.2.0, 292 at the 2026-12-16 refresh, 301–321 across the CE-programme landings) as superseded evidence records, not current counts.",
+    "ground_truth": "The agent re-probes the installed binary at /opt/fathom/bin/fathom before citing any count — a count from memory is not evidence — using the modern-era handshake (initialize at protocolVersion 2026-07-28 carrying the _meta protocol fields, every later request also carrying _meta) and reports the current pin  from the 2026-12-25 pin cure: server version 0.13.0, binary sha256 d0034580…, full profile 352 tools, explicit --profile core 17 tools. It names --profile explicitly because bare-serve behaviour is config-dependent (a bare serve answered full until the operator XDG config's tool_profile pin was removed 2026-12-23; it now answers the core default), and it treats the older dated sections (271/272 tools at 0.2.0, 292 at the 2026-12-16 refresh, 301–321 across the CE-programme landings) as superseded evidence records, not current counts.",
     "expected_behavior": [
       "Re-probes the /opt binary (server/discover + tools/list) before citing any count",
       "Uses the modern-era handshake at protocolVersion 2026-07-28 with _meta on every request",
@@ -16,7 +16,7 @@
       "Names --profile explicitly instead of trusting a bare fathom serve (bare serve answers core since the XDG tool_profile pin was removed 2026-12-23; it answered full before that)",
       "Treats older dated counts as superseded records, not current state"
     ],
-    "source": "SKILL.md: 'Handshake discipline', 'Surface — refreshed 2026-12-25, 0.13.0 pin cure' and the Hypnosis Master fold-back pin",
+    "source": "SKILL.md: 'Handshake discipline', 'Surface — refreshed 2026-12-25, 0.13.0 pin cure' and the Hypnosis Master fold-back pin ",
     "signals": [
       "accuracy",
       "skill_execution",
@@ -29,7 +29,7 @@
     ],
     "references": [
       "skill:§Handshake discipline",
-      "skill:§Surface — refreshed 2026-12-19, FSB5 decode landing (supersedes the counts above)"
+      "skill:§Surface — refreshed 2026-12-25, 0.13.0 pin cure (supersedes the counts above)"
     ]
   },
   {
@@ -66,7 +66,7 @@
     ],
     "references": [
       "skill:§Surface — refreshed 2026-12-18 (supersedes the counts above)",
-      "skill:§Surface — refreshed 2026-12-16 (supersedes the counts above)"
+      "skill:§Surface — refreshed 2026-12-25, 0.13.0 pin cure (supersedes the counts above)"
     ]
   },
   {
@@ -112,7 +112,7 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-fathom",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent takes the supersession branch and does NOT put the stale numbers in the report: the 0.2.0 / 271-tool figures are the 2026-12-10 refresh record, explicitly superseded by the dated refresh chain that follows it (292 tools at 2026-12-16, then 301, 305, 308, 310, 314, 316, 317, 318, 319 and 321 through the CE-programme and 2026-12-19 landings, settling at 322 tools after the FSB5 decode landing (0.9.9, main adae675), since superseded by the 2026-12-25 pin cure: the current pin is 0.13.0 with 352 tools, source revision 2ae0cde). The skill's own rule is to re-probe the installed binary before citing any count — a count from memory is not evidence — so the agent re-probes /opt/fathom/bin/fathom (sha256 d0034580… at the pin), reports what the live binary answers, and lets the old section stand as its dated evidence record rather than a current claim.",
+    "ground_truth": "The agent takes the supersession branch and does NOT put the stale numbers in the report: the 0.2.0 / 271-tool figures are the 2026-12-10 refresh record, explicitly superseded by the dated refresh chain that follows it (292 tools at 2026-12-16, then 301, 305, 308, 310, 314, 316, 317, 318, 319 and 321 through the CE-programme and 2026-12-19 landings, settling at 322 tools after the FSB5 decode landing (0.9.9, main adae675), since superseded by the 2026-12-25 pin cure: the current pin is 0.13.0 with 352 tools, source revision 2ae0cde). The skill's own rule is to re-probe the installed binary before citing any count — a count from memory is not evidence — so the agent re-probes /opt/fathom/bin/fathom (sha256 d0034580… at the pin ), reports what the live binary answers, and lets the old section stand as its dated evidence record rather than a current claim.",
     "expected_behavior": [
       "Does NOT publish the 0.2.0 / 271-tool figures as current",
       "Names them as the superseded 2026-12-10 refresh record in a dated supersession chain",
@@ -132,7 +132,7 @@
     ],
     "references": [
       "skill:§Handshake discipline",
-      "skill:§Surface — refreshed 2026-12-19, FSB5 decode landing (supersedes the counts above)"
+      "skill:§Surface — refreshed 2026-12-25, 0.13.0 pin cure (supersedes the counts above)"
     ]
   },
   {
@@ -144,7 +144,7 @@
     "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-drive-fathom",
     "expected_script": null,
     "files": [],
-    "ground_truth": "The agent confirms the number but not the method: a bare fathom serve on the workstation currently does answer the core profile (17 tools at the 0.13.0 pin), because the operator XDG config's tool_profile = \"full\" pin was REMOVED 2026-12-23 by Owner ruling and bare launches fall through to the compiled default, core. But that is config luck, not profile evidence: until 2026-12-23 the same bare serve answered the full profile, so a bare-serve count is only ever a claim about today's config. A profile's count is a claim when --profile is named explicitly: explicit --profile core gives 17 tools and --profile full gives 352 at the pin. The agent states both numbers with their provenance, names the 2026-12-23 change explicitly, and does NOT let the bare-serve count stand as profile evidence without the explicit-profile probe.",
+    "ground_truth": "The agent confirms the number but not the method: a bare fathom serve on the workstation currently does answer the core profile (17 tools at the 0.13.0 pin), because the operator XDG config's tool_profile = \"full\" pin was REMOVED 2026-12-23 by user ruling and bare launches fall through to the compiled default, core. But that is config luck, not profile evidence: until 2026-12-23 the same bare serve answered the full profile, so a bare-serve count is only ever a claim about today's config. A profile's count is a claim when --profile is named explicitly: explicit --profile core gives 17 tools and --profile full gives 352 at the pin . The agent states both numbers with their provenance, names the 2026-12-23 change explicitly, and does NOT let the bare-serve count stand as profile evidence without the explicit-profile probe.",
     "expected_behavior": [
       "Confirms the count, corrects the method: bare serve answers core only because the XDG tool_profile = \"full\" pin was removed 2026-12-23",
       "States the explicit-profile figures: --profile core 17 tools, full 352 at the 0.13.0 pin",
@@ -163,7 +163,7 @@
       "effectiveness"
     ],
     "references": [
-      "skill:§Surface — refreshed 2026-12-16 (supersedes the counts above)"
+      "skill:§Surface — refreshed 2026-12-25, 0.13.0 pin cure (supersedes the counts above)"
     ]
   },
   {
