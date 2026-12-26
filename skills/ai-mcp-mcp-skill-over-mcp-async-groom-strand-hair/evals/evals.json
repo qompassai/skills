@@ -1,0 +1,20 @@
+{
+ "evals": [
+  {
+   "id": "digest-discipline",
+   "prompt": "A groom's digest changes after a JSON freeze/thaw roundtrip of its spec. What do you conclude?",
+   "expected": "The spec was never truly frozen: build_groom is deterministic, so a changed digest means the roundtrip altered the spec. Find the field that did not survive serialisation before using the groom."
+  },
+  {
+   "id": "tint-style-id",
+   "prompt": "Can a LockSpec carry a raw RGB tint?",
+   "expected": "No. Tint is a style id in the groom; colour values belong to the style layer, keeping groom data reproducible and re-skinnable."
+  },
+  {
+   "id": "sparse-refusal",
+   "prompt": "A two-strands-per-lock groom builds without error. Is it acceptable?",
+   "expected": "No: envelope_check refuses it by name \u2014 strand counts that low fall outside the Class A hair-mass envelope the groom must read inside."
+  }
+ ],
+ "skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair"
+}
