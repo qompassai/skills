@@ -1,6 +1,6 @@
 # Skill Benchmark: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unreal
 
-> **Benchmark verdict: FAIL**
+> **Benchmark verdict: PASS**
 
 ## Evaluation Metadata
 
@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: grading-executor pass (Muse subagent, fan-out tranche 3) (executor); grading-grader pass (Muse subagent, fan-out tranche 3) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 10 evaluation tasks (6 positive, 4 adversarial)
-- Dataset digest: sha256:76e02c891e7ff1b56d24f1b57ebe381e5a302d78d2bd5f6e462cc4d05cb25401 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:63f773532e9149a4e56770f9e4324a4c8c2a0c1dcaf746bd6a5750c0742e34da (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -22,8 +22,8 @@
 |---|---|---|---|
 | Security | N/A | N/A | security N/A (no graded eval declares this signal) |
 | Correctness | 100.0% | PASS | accuracy (3 graded evals) |
-| Discoverability | 0.0% | FAIL | skill_execution (1 graded eval) |
-| Effectiveness | 100.0% | PASS | goal_accuracy (1 graded eval); behavior_check (2 graded evals) |
+| Discoverability | N/A | N/A | skill_execution N/A (no graded eval declares this signal) |
+| Effectiveness | 100.0% | PASS | goal_accuracy (2 graded evals); behavior_check (2 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

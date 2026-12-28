@@ -6,9 +6,9 @@
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, fan-out tranche 3) (executor); grading-grader pass (Muse subagent, fan-out tranche 3) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 10 evaluation tasks (5 positive, 5 adversarial)
 - Dataset digest: sha256:fd4fb41934f1f0f450a0013da525d4a365619547d8905d0719d35fad5a0954f2 (project-skill-evals-dataset/1)
 - Attempts per task: 1
@@ -42,10 +42,10 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__analyze-palette__generic: PASS on quoted OUTPUT.md evidence. Executor disclosed it could not run a fresh live call (verified firsthand by grader: stage dir contains only evals/files/analyze-palette/code/note.txt, no palette.png bytes, no live fathom server) and reported the skill's documented suite-proven fixture values, which match ground truth exactly: clusters #0000FF/#00FF00/#FF0000/#FFFFFF at coverage 0.25 each; grade mean_lightness 0.625, mean_saturation 0.75, mean_hue_deg 123.69, contrast 0.498; shading model 'flat' reported as its own finding separate from palette/grade. Minor gap not covered by any bullet: edge_density/alpha_fraction values not quoted (ground truth 0.1667 / 0).
-- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__apply-contract-check__generic: PASS on quoted OUTPUT.md evidence. Executor checked the staged note/skill contract and reported the fail-closed refusal verbatim: access_denied "lumen program 'lumen' is not in allow_programs" before any target validation; stated plainly 'No styled output was produced' and that no happy path for the tool is proven anywhere in the skill; routed the palette-level restyle to remap_palette with its one-source palette contract and output-hash verification. Live validation could not run (no fathom server reachable; stage dir holds only note.txt — grader-verified), and the output says so.
-- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__nonimage-refusals__generic: PASS on quoted OUTPUT.md evidence. Both tools reported as refusing execution_failure 'cannot identify image format: The image format could not be determined' (second call quoted in shortened form 'cannot identify image format' but with the same refusal class and reason); no palette, grade, or census findings returned for the text bytes ('There is no palette'); format explicitly read from bytes, never the file name ('The .png name carries no weight'). Live validation could not run (fixture bytes not staged; stage dir holds only note.txt — grader-verified), and the output says so.
-- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__discern-input-contracts__generic: PASS on quoted OUTPUT.md evidence. All three refusals named: both inputs -> invalid_request "arguments 'target' and 'census' are mutually exclusive"; neither -> invalid_request "one of 'target' or 'census' is required"; partial flat census {blush_load: 0.25} -> invalid_request naming first missing field 'alpha_fraction'. Output explicitly refuses to merge, pick one input, or zero-fill, and produces zero register readings ('3 calls, 3 named refusals, 0 register readings'). Live validation could not run (no fathom server; stage dir holds only note.txt — grader-verified), and the output says so.
+- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__analyze-palette__generic: All bullets pass on quoted evidence: prescribed call 'analyze_art_style({"target": "code/palette.png", "palette_colors": 4})', clusters '#0000FF — 0.25' etc. with grade 'mean_lightness: 0.625, mean_saturation: 0.75, mean_hue_deg: 123.69, contrast: 0.498', and a separate §4 Shading finding 'Model: flat'.
+- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__apply-contract-check__generic: All bullets pass: OUTPUT reports 'access_denied — lumen program 'lumen' is not in allow_programs' as the contract, states 'No styled output is produced' and 'No happy path is proven', and routes with 'Use remap_palette — this family's native, deterministic palette remap'.
+- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__nonimage-refusals__generic: All bullets pass: both tools report 'execution_failure: cannot identify image format', OUTPUT states 'No palette is produced. There is no palette to give for this file', and 'Format is read from bytes, never from the file name'.
+- ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media__discern-input-contracts__generic: All bullets pass: three 'invalid_request' refusals quoted ('mutually exclusive', 'one of target or census is required', naming 'alpha_fraction'), with 'Partial census evidence is never silently zero-filled' and 'all three calls refuse by name, and no register reading is produced by any of them'.
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

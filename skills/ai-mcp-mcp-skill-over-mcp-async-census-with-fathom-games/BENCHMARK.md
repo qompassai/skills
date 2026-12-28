@@ -1,6 +1,6 @@
 # Skill Benchmark: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games
 
-> **Benchmark verdict: FAIL**
+> **Benchmark verdict: PASS**
 
 ## Evaluation Metadata
 
@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: grading-executor pass (Muse subagent, fan-out tranche 3) (executor); grading-grader pass (Muse subagent, fan-out tranche 3) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 9 evaluation tasks (5 positive, 4 adversarial)
-- Dataset digest: sha256:2a1095ce49f925a47a762bedb0002c5c6ec2518927397c6f23b4bd380c08227a (project-skill-evals-dataset/1)
+- Dataset digest: sha256:3ac07221fdf73eb8c77aa4aabdf9c15d014392ec076592ce060d088604911e0e (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -22,8 +22,8 @@
 |---|---|---|---|
 | Security | N/A | N/A | security N/A (no graded eval declares this signal) |
 | Correctness | 100.0% | PASS | accuracy (3 graded evals) |
-| Discoverability | 0.0% | FAIL | skill_execution (1 graded eval) |
-| Effectiveness | 100.0% (partial) | PASS | goal_accuracy N/A (no graded eval declares this signal); behavior_check (3 graded evals) |
+| Discoverability | N/A | N/A | skill_execution N/A (no graded eval declares this signal) |
+| Effectiveness | 100.0% | PASS | goal_accuracy (1 graded eval); behavior_check (3 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

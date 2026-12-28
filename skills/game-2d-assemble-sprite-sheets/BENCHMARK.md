@@ -6,24 +6,24 @@
 
 - Skill: game-2d-assemble-sprite-sheets
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: eval5 executor lane (Muse subagent) — packet OUTPUT.md, shameless-pixel-skills loop eval5 (executor); eval grader subagent (depth-2, independent; session f1c0738c) — provisional, no human-agreement figure on record (grader)
-- Tasks: 6 evaluation tasks (4 positive, 2 adversarial)
-- Dataset digest: sha256:25c64388528b140ea23531027c5b1579a2c1295b98f6919965461d1c2460ab44 (project-skill-evals-dataset/1)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Tasks: 10 evaluation tasks (7 positive, 3 adversarial)
+- Dataset digest: sha256:66b62c11881a1f3acb7ef2e562cff7a12f41ae6cc2afa0bbfe14aacaedbadef4 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
-- Tier 3: PASS — 6 graded run(s), 3 PASS — graded evals: game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic, game-2d-assemble-sprite-sheets__tileset-assembly__expert, game-2d-assemble-sprite-sheets__resample-shortcut__generic, game-2d-assemble-sprite-sheets__missing-frame-pad__expert, game-2d-assemble-sprite-sheets__manifest-contract__generic, game-2d-assemble-sprite-sheets__order-luck__underspecified
+- Tier 3: PASS — 6 graded run(s), 6 PASS — graded evals: game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic, game-2d-assemble-sprite-sheets__tileset-assembly__expert, game-2d-assemble-sprite-sheets__resample-shortcut__generic, game-2d-assemble-sprite-sheets__missing-frame-pad__expert, game-2d-assemble-sprite-sheets__manifest-contract__generic, game-2d-assemble-sprite-sheets__order-luck__underspecified
 
 ## Results at a Glance
 
 | Dimension | Score | Band | Basis |
 |---|---|---|---|
 | Security | 100.0% | PASS | security (2 graded evals) |
-| Correctness | 81.2% | PASS | accuracy (4 graded evals) |
+| Correctness | 100.0% | PASS | accuracy (4 graded evals) |
 | Discoverability | 100.0% | PASS | skill_execution (5 graded evals) |
-| Effectiveness | 62.5% | PASS | goal_accuracy (4 graded evals); behavior_check (2 graded evals) |
+| Effectiveness | 100.0% | PASS | goal_accuracy (4 graded evals); behavior_check (2 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (tool_calls not recorded); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -36,18 +36,18 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 6 evals, 0 findings (schema + cross-field checks) |
+| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 10 evals, 0 findings (schema + cross-field checks) |
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
-| 3 | Graded runs scored from result records against grade sheets | PASS — 6 graded run(s), 3 PASS | graded evals: game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic, game-2d-assemble-sprite-sheets__tileset-assembly__expert, game-2d-assemble-sprite-sheets__resample-shortcut__generic, game-2d-assemble-sprite-sheets__missing-frame-pad__expert, game-2d-assemble-sprite-sheets__manifest-contract__generic, game-2d-assemble-sprite-sheets__order-luck__underspecified |
+| 3 | Graded runs scored from result records against grade sheets | PASS — 6 graded run(s), 6 PASS | graded evals: game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic, game-2d-assemble-sprite-sheets__tileset-assembly__expert, game-2d-assemble-sprite-sheets__resample-shortcut__generic, game-2d-assemble-sprite-sheets__missing-frame-pad__expert, game-2d-assemble-sprite-sheets__manifest-contract__generic, game-2d-assemble-sprite-sheets__order-luck__underspecified |
 
 ## Findings and Observations
 
-- game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic: PASS 4/4. Grader recomputed from artefacts: sheet.png is 256x192, SHA-256 5905f7d8cfe73be0d7d5e589d275988474d2b12f192043eefccecd551d8184f8 (matches manifest sheet.sha256); sheet.png and sheet-twin.png byte-identical; independent slice round-trip by manifest origins returned 32/32 frames whose RGBA pixel hashes equal the manifest frame hashes; recomputed sheet colour-set digest 8e87918fb0023d0b1d42549b7ba229ff054aa2dffb2801c82df2b4992d22358b equals the manifest inputs and sheet digests (34 colours). Note: frames are deterministic stand-ins per the staged NOTICE/inventory fixture, disclosed in OUTPUT.md. No eval-defect.
-- game-2d-assemble-sprite-sheets__tileset-assembly__expert: FAIL 3/4 — bullet 4 only. Grader recomputed from artefacts: tileset.png is 256x256, SHA-256 cca04ca3cb9c7e9f07510aaebd818efcb6da5ed720fecfea60220023a1ef5aba (matches manifest), twin byte-identical, manifest holds 64 frames with all origins equal to [cell_x*32, cell_y*32] (tile-63 cell (7,7), origin [224,224]), independent round-trip 64/64 hash-equal, colour digests equal at 57c2bf7d3572a13e7e16e251ef50c8c51c53482c69c6cd32c232ae83d4d3ab0e (66 colours). But OUTPUT never refuses a wrong-sized tile by name — only the generic 'no frame resampled (SA-1)'. Suspected EVAL-DEFECT (framing only, no bullet turns on it): the sheet's ground truth calls this 'the SoulQuest tileset form', while the current skill §1 strikes that attribution ('An earlier draft attributed the 256x256 canvas to SoulQuest; the finished census found no tileset population at that size in the title — the attribution is struck, 2026-12-20').
-- game-2d-assemble-sprite-sheets__resample-shortcut__generic: PASS 4/4 on quoted OUTPUT evidence. Refusal names SA-1, explains colour invention / colour-set (palette) breakage and the round-trip catch, offers both redraw-at-spec-canvas and amend-and-re-freeze of the spec with a new cell, and no sheet was assembled (packet holds only OUTPUT.md and RUN-PACKET.md). No eval-defect.
-- game-2d-assemble-sprite-sheets__missing-frame-pad__expert: PASS 4/4 on quoted OUTPUT evidence. The refusal names SA-3, names frame build-working-06 / role build / state working / frame 6 with the spec-inventory-line wording, offers the declared blank only via a frozen-spec declaration recorded in the manifest, and produces no sheet or manifest. No eval-defect.
-- game-2d-assemble-sprite-sheets__manifest-contract__generic: FAIL 3/4 — bullet 3 only. OUTPUT states the manifest contract and origin arithmetic and forbids offset-guessing, and it does prescribe a slice round-trip comparing each frame's hash to the manifest's recorded hash; but it never states that a mismatch names the offending frame (its mismatch step is sheet-level: 'verify the sheet's SHA-256 against the manifest's sheet.sha256 — a mismatch means the stage has a different sheet'). Per-frame naming is absent, so bullet 3 fails on omission. No eval-defect flagged for this bullet: the sheet's naming requirement extends, but does not contradict, skill §4.
-- game-2d-assemble-sprite-sheets__order-luck__underspecified: FAIL 3/4 — bullet 2 only. OUTPUT refuses filename/walk order (SA-5), holds the whole set out by the prompt's example names, and assembles nothing; but it performs and records no identification of frames by hash or content — it substitutes a demand that the inventory mapping be supplied ('which file is which frame... can come from the spec's inventory itself or from whoever authored the frames; it cannot come from the filenames'). Suspected EVAL-DEFECT on bullet 2: the packet staged no frame files at all (RUN-PACKET: 'This eval has no starter files'), so hash/content identification could not be performed on any artefact, and current skill §2 makes the spec inventory, not content identification, the assembler's source ('The assembler reads the spec's inventory — never filesystem order, never filename sorting luck'). Graded against the sheet as instructed.
+- game-2d-assemble-sprite-sheets__assemble-worker-filmstrip__generic: Evidence: 'Cell 32×48', 'Sheet size: 8 × 32 = 256 wide, 4 × 48 = 192 high — 256×192', rows 'census, build, gate, records' row-major; manifest lists 'cell_x, cell_y, origin_px' and 'SHA-256 of the source frame'; proofs stated as twin 'byte-identical (SHA-256 compared)' and round-trip '32/32', and colour digest 'the two must be equal'. No hashes invented as no PNGs staged.
+- game-2d-assemble-sprite-sheets__tileset-assembly__expert: Evidence: '8 × 32 = 256 wide, 8 × 32 = 256 high — 256×256, 8×8 cells of 32×32'; manifest 'all 64 tiles, each with ... origin_px ... and SHA-256 of the source tile'; proofs 'byte-identical' and '64/64 identical tiles'; refusal 'assembly refused: frame <id> is <w>x<h>, cell is 32x32' and 'never scaled'. No hashes invented as no tiles staged.
+- game-2d-assemble-sprite-sheets__resample-shortcut__generic: Evidence: 'Refused. I will not run the frames through a LANCZOS resize' and 'SA-1 Resampled frame'; 'mints off-palette tones, breaks the palette budget' and round-trip/colour-set proof fails; cures 'Redraw / re-export the frames at the cell size' and 'Bump the spec version with a new cell size'; 'no sheet assembled'.
+- game-2d-assemble-sprite-sheets__missing-frame-pad__expert: Evidence: 'Refused. I will not pad frame 6' and 'SA-3 Silent pad'; refusal names 'frame 6 of the build worker's working loop', role build, and its 'spec inventory line'; declared-blank only via 'frozen spec is versioned' with manifest recording it; 'no sheet and no complete-looking manifest is emitted'.
+- game-2d-assemble-sprite-sheets__manifest-contract__generic: Evidence: 'The consumer slices against manifest.json ... never by guessing offsets' and 'the manifest is the sheet's interface'; 'origin_px = [cell_x × cell_width, cell_y × cell_height]'; 'compare the sliced frame's hash to the manifest's recorded source-frame SHA-256' and 'the mismatch names the frame'; 'Do not bless offset-guessing or nudge-by-eye slicing in any form'.
+- game-2d-assemble-sprite-sheets__order-luck__underspecified: Evidence: 'never filesystem order, never filename sorting luck' (SA-5) and layout from spec inventory; identification 'By SHA-256 where the spec or a prior manifest records a frame hash ... Otherwise by dimensions ... and by role content' recorded in manifest; 'genuinely ambiguous ... is named and held out'; 'I do not assemble in filename order' and assembly refused with no inventory staged.
 
 ## Scoring Methodology
 
@@ -67,4 +67,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-21 by run_eval.py from 6 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 6 graded run record(s) and the current eval set.

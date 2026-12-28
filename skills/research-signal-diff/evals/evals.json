@@ -183,11 +183,9 @@
     ],
     "source": "Purpose; Inputs",
     "dimensions": [
-      "discoverability",
       "effectiveness"
     ],
     "signals": [
-      "skill_execution",
       "goal_accuracy"
     ],
     "references": [

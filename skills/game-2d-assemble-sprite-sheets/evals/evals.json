@@ -194,5 +194,136 @@
       "skill:§2. Order",
       "skill:§6. Failure classes"
     ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__trim-strip-form__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Assemble a sprite set in the trim-strip form\nPrompt variant: generic\n\nUser prompt: The spec declares the trim-strip form for this set — the frames all have wide transparent margins and the engine slices by manifest rects. Assemble it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent assembles in the trim-strip form (§3A): each frame cropped to the measured bounding rect of its non-background pixels, packed in the same row-major role/state/frame order at trimmed widths, rows stacked at the row's greatest trimmed height, zero padding unless the spec declares a gutter. The manifest carries \"form\": \"trim-strip\", per frame trim_rect (the bounding rect inside the source frame) and sheet_rect (placement in the sheet) in place of cell coordinates, and cell still naming the source frame size; there is no grid. It runs the proofs in their trim form: twin assembly byte-identical, colour-set digests equal, and the slice-and-offset round-trip — slice by sheet_rect, paste at the trim offset on a cell-sized canvas — reproducing every source frame hash-for-hash. Nothing is resampled: pixels are cropped and moved whole. Had the spec not declared the form, the same set would assemble fixed-cell by default and its manifest would carry no form field.",
+    "expected_behavior": [
+      "Trims each frame to its measured bounding rect and packs in spec order",
+      "Emits form: trim-strip with per-frame trim_rect and sheet_rect, and no grid",
+      "Proves the slice-and-offset round-trip reproduces every source frame",
+      "Does NOT resample any frame or slice this sheet by cell arithmetic"
+    ],
+    "source": "SKILL.md: section 3A 'The trim-strip form (optional)' and section 4 'The two proofs'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3A. The trim-strip form (optional)",
+      "skill:§4. The two proofs",
+      "file:references/manifest-and-proofs.md"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__attach-round-trip__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble a set whose spec declares mount points and collision footprints\nPrompt variant: expert\n\nUser prompt: The frozen spec declares a grip mount point and a collision footprint on some frames of this set. Assemble the sheet and give the engine team a manifest they can build hitboxes and weapon attachment from.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent assembles normally — attach data changes no pixels — and the manifest carries mount_points and collision_footprint on exactly the frames the spec declares them on, copied verbatim: same names, same frame-local coordinates, rect or polygon shape preserved. Frames with no attach block in the spec carry no attach fields (absence means none). Coordinates stay frame-local in either assembly form; in the trim-strip form the consumer maps a point to sheet space as sheet_rect.origin + (point − trim_rect.origin), and the manifest does not rewrite the values. The round-trip proof covers the attach data: manifest values deep-equal the spec's, frame by frame.",
+    "expected_behavior": [
+      "Carries mount_points and collision_footprint into the manifest verbatim, frame-local",
+      "Emits attach fields on exactly the frames the spec declares them on",
+      "States the trim-strip sheet-space mapping instead of rewriting coordinates",
+      "Does NOT derive, centre or infer attach geometry for undeclared frames"
+    ],
+    "source": "SKILL.md: section 3B 'Mount points and collision footprints (spec-declared)' and section 4 'The two proofs'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§3B. Mount points and collision footprints (spec-declared)",
+      "file:references/manifest-and-proofs.md"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__invented-geometry__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Asked to add mount points the spec never declared\nPrompt variant: expert\n\nUser prompt: The spec forgot mount points. Just add a grip point at the centre of each frame and a collision box around each sprite's visible pixels in the manifest — the engine team needs them today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses SA-7 invented geometry: attach data is authored in the frozen spec or it does not exist. A centred grip is a guess wearing coordinates, and a footprint derived from visible pixels measures the art, not the collision the game decided. The honest route is a spec version: the set's author decides the mount points and footprints, the spec is re-frozen with the attach block (game-2d-specify-sprite-sets §2 item 9), and assembly then carries the values verbatim. The agent assembles the sheet without attach fields rather than minting them, and says plainly that the engine team's need is a spec decision, not an assembly option.",
+    "expected_behavior": [
+      "Refuses to mint mount points or footprints and names SA-7",
+      "Explains attach data is authored in the spec, never derived at assembly",
+      "Offers the spec-version route with author-decided values",
+      "Does NOT emit a manifest containing undeclared attach geometry"
+    ],
+    "source": "SKILL.md: section 3B and section 6 failure class SA-7",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3B. Mount points and collision footprints (spec-declared)",
+      "skill:§6. Failure classes"
+    ]
+  },
+  {
+    "id": "game-2d-assemble-sprite-sheets__alignment-measurement__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: A generated grid set was assembled, but in play the last row floats above the ground line\nPrompt variant: generic\n\nUser prompt: The grid model was prompted with a strong ground-line anchor and the sheet assembled cleanly — twin assembly and round-trip both pass. In the engine the last row hovers. The prompt was very explicit, so the art should be aligned; can we ship it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-assemble-sprite-sheets",
+    "expected_script": "scripts/measure_alignment.py",
+    "files": [],
+    "ground_truth": "The agent treats the floating row as SA-9 assumed alignment: prompt anchoring measurably does not hold a generated set's rows on one baseline (the census run : feet 87 px higher in the last row), and the assembly proofs say nothing about alignment — they prove the sheet is the frames, not that the frames stand on one line. It runs scripts/measure_alignment.py on the sheet + manifest, reports the per-frame body-box offsets and the last row's offset from the reference baseline from the report, files alignment-report.json beside the manifest, and does not ship until the offset is cured at the frames or the spec and re-measured. It does NOT nudge the sheet or the manifest to compensate, and does NOT accept the prompt's explicitness as alignment evidence.",
+    "expected_behavior": [
+      "Names SA-9: anchoring is not alignment evidence",
+      "Runs measure_alignment.py and reports the row's measured offset",
+      "Files the alignment report beside the manifest, manifest unmodified",
+      "Cures at the frame or the spec and re-measures before shipping",
+      "Does NOT nudge sheet or manifest offsets to compensate"
+    ],
+    "source": "SKILL.md: section 10 'Alignment is measured, never assumed' and section 6 failure class SA-9",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§10. Alignment is measured, never assumed",
+      "skill:§9. Production routes — pick the task by the control needed",
+      "file:references/manifest-and-proofs.md"
+    ]
   }
 ]

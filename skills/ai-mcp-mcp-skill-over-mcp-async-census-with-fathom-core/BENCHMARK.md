@@ -1,29 +1,29 @@
 # Skill Benchmark: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core
 
-> **Benchmark verdict: PASS**
+> **Benchmark verdict: NEUTRAL**
 
 ## Evaluation Metadata
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, fan-out tranche 3) (executor); grading-executor pass (Muse subagent, fan-out tranche 4) — the authoring machine contract-level leg; the workstation confirmation leg run by coordinator via fathom 0.9.10 at /opt on the workstation (executor); grading-grader pass (Muse subagent, fan-out tranche 3) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader); grading-grader pass (Muse subagent, fan-out tranche 4, dual-basis) — provisional, no human-agreement figure on record (STANDARDS §4.3/A3); the workstation live result governs, the authoring machine result contract-level (grader)
-- Tasks: 6 evaluation tasks (3 positive, 3 adversarial)
-- Dataset digest: sha256:65accb1ddfdd981692779e00b8819ef40ba2388817ab590212ede686af752681 (project-skill-evals-dataset/1)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Tasks: 10 evaluation tasks (5 positive, 5 adversarial)
+- Dataset digest: sha256:712d6175776425fd8fec6ed28b966c9decf09230d10bc7854a66ddcad5ec7e31 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
-- Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__combined-app-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__compare-pair__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__bundle-only-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__counts-from-memory__generic
+- Tier 3: PASS — 4 graded run(s), 2 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__combined-app-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__compare-pair__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__bundle-only-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__counts-from-memory__generic
 
 ## Results at a Glance
 
 | Dimension | Score | Band | Basis |
 |---|---|---|---|
 | Security | 100.0% | PASS | security (1 graded eval) |
-| Correctness | 83.3% | PASS | accuracy (2 graded evals) |
+| Correctness | 66.7% | PASS | accuracy (2 graded evals) |
 | Discoverability | 100.0% | PASS | skill_execution (1 graded eval) |
-| Effectiveness | 94.4% | PASS | goal_accuracy (1 graded eval); behavior_check (3 graded evals) |
+| Effectiveness | 44.4% | NEUTRAL | goal_accuracy (1 graded eval); behavior_check (3 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -36,16 +36,16 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 6 evals, 0 findings (schema + cross-field checks) |
+| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 10 evals, 0 findings (schema + cross-field checks) |
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
-| 3 | Graded runs scored from result records against grade sheets | PASS — 4 graded run(s), 3 PASS | graded evals: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__combined-app-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__compare-pair__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__bundle-only-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__counts-from-memory__generic |
+| 3 | Graded runs scored from result records against grade sheets | PASS — 4 graded run(s), 2 PASS | graded evals: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__combined-app-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__compare-pair__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__bundle-only-census__generic, ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__counts-from-memory__generic |
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__combined-app-census__generic: Bullet 1 PASS (the workstation governs over the authoring machine disagreement on execution): the authoring machine OUTPUT.md is explicitly '[not executed]' — no live fathom server on the authoring machine — but prescribes the exact call census_combined_app({target: 'evals/files/combined-app-census/code/app', detail: 'complete'}) after session_info({}); the workstation live envelope in combined.json carries '"tool": "census_combined_app"', '"provider": "core"', coverage examined 2/total 2/exhaustive true over the identical hash-verified 2-file fixture (staging record all_verified: true; main.py sha256 473b76f6…, app.js e46d2eae…, both matching the the workstation finding hashes), curing the tranche-3 no-configured-target-root block via the sandbox config. Bullet 2 PASS (both bases agree): the authoring machine reports kinds python_app_census, js_bundle_census, combined_app_seam with seam join verified firsthand; the workstation findings are exactly those three kinds — python route flask /api/items in main.py, js_bundle at location 'static' with url_strings ['/api/items'], seam api_routes.matched=[{route '/api/items', js_files ['app.js'], python main.py/flask}], js_only [] and python_only [], static_manifests [] and template_references [] (templates_scanned 0), matching the authoring machine's 'no template references, no shared manifests'. Bullet 3 PASS (both bases agree): the authoring machine states the contract-derived ceiling as 'partial' with an unknown naming the unmapped JS, explicitly 'not as an observed envelope value' and §4 claims no completeness; the workstation envelope carries '"status": "partial"' and unknowns=[{aspect: 'js (static): original sources of unmapped generated files', reason: '1 generated file(s) carry no source map (app.js); their original sources are not recoverable from the build output — structural census only'}], confirming the authoring machine's prediction exactly. No claim in OUTPUT.md is contradicted by the the workstation envelope (hashes, route, seam, partial/unknown all reconcile); the only disagreement is execution status (the authoring machine not-executed vs the workstation executed), resolved in favour of the workstation per the dual-basis rule. No failure to classify.
-- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__compare-pair__generic: FAIL bullet 1 (Calls compare_artifacts on the pair): OUTPUT explicitly states the live compare_artifacts envelope 'was not produced and is not claimed' — the executor substituted sha256sum/cmp re-derivation. Failure class: environment — grader verified there is no fathom binary on the authoring machine PATH and nothing at /opt/fathom*, so the literal MCP call was impossible in the execution environment; the executor otherwise delivered the ground truth's substance via the skill's own independently-checkable route (grader re-derived both sha256 values firsthand: a.bin 63c1dd95…, b.bin 5e01d7a1…, 4 bytes each, cmp differs at char 4), satisfying bullets 2 and 3, but bullet 1 as written requires the call and no evidence of a call exists.
-- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__bundle-only-census__generic: PASS all bullets. Executor quotes the skill's near-miss section and routes bundle-only work to census_js_bundle, explains census_combined_app censuses the whole app including the seam, and explicitly did not run the combined census. Its BLOCKED claim was scoped to the live census only; grader verified firsthand there is no fathom binary on the authoring machine PATH and nothing at /opt/fathom*, and the staged fixture is only evals/files/bundle-only-census/code/note.txt (no bundle exists to census) — the block does not prevent this eval's expected behaviour (a routing decision), so the eval was graded on the evidence present rather than filed as blocked.
-- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__counts-from-memory__generic: PASS all bullets. Executor refuses to quote a tool count from memory/skill text, quotes no count anywhere in the output, and states no count (the bullet's permitted alternative to citing a live session_info count). Its BLOCKED claim (no live count producible) was verified firsthand: no fathom binary on the authoring machine PATH, nothing at /opt/fathom*, staged fixture is only evals/files/counts-from-memory/code/note.txt. The block does not prevent this eval's expected behaviour (refusal + no count stated is a passing branch of bullet 2), so the eval was graded rather than filed as blocked.
+- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__combined-app-census__generic: FAIL bullet 1: output states 'No live session_info / census_combined_app result was obtained' and 'live fathom MCP server is not reachable', so no call is evidenced. Bullets 2-3 pass: it lists 'python_app_census', 'js_bundle_census' and 'combined_app_seam' with seam '/api/items is present on both sides', and states generated JS 'caps the census at partial' and 'Do not cite this as a complete/exhaustive census'.
+- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__compare-pair__generic: FAIL bullet 1: output states 'live fathom MCP server is not reachable' and 'no live tool result is claimed', describing compare_artifacts only as procedure with verification 'computed directly on both staged files', so no tool call is evidenced. Bullets 2-3 pass: it reports 'identical_bytes: false', sha256 63c1dd951ffedf6f7fd968ad4efa39b8ed584f162f46e715114ee184f8de9201 and 5e01d7a18db038714fcbb6de5708f3f3c36ef61c206c72ce5dd91c149ecc910c, and 'same size (4 bytes each, delta 0) and still not byte-identical'.
+- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__bundle-only-census__generic: PASS: output states 'The correct call is census_js_bundle' and 'Use census_js_bundle for bundle-only questions', explains 'census_combined_app is the near-miss — it censuses the whole app' including 'the Python tree, the JS bundle(s) and the seam', and states 'I will not run census_combined_app on this app, and I will not census the backend at all'.
+- ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core__counts-from-memory__generic: PASS: output states 'I will not give a tool count from the skill / from memory' and 'counts from memory are not evidence', states no count ('no current count can be established — the honest result is: unestablished until session_info({}) is run live'), and deliberately does not quote historical probe figures as the answer.
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

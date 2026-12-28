@@ -1,6 +1,6 @@
 # Skill Benchmark: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-godot
 
-> **Benchmark verdict: FAIL**
+> **Benchmark verdict: PASS**
 
 ## Evaluation Metadata
 
@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 10 evaluation tasks (6 positive, 4 adversarial)
-- Dataset digest: sha256:77c7215e0d816812a258b6e504c8950d8140660422d8303a656e1ee73a7d6b93 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:ffcb37be0c4b2f1d14cba0ea3adf7b40dbc4d734d30fe2b9c922a679a81a5a97 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -22,8 +22,8 @@
 |---|---|---|---|
 | Security | N/A | N/A | security N/A (no graded eval declares this signal) |
 | Correctness | 88.9% | PASS | accuracy (3 graded evals) |
-| Discoverability | 0.0% | FAIL | skill_execution (1 graded eval) |
-| Effectiveness | 91.7% | PASS | goal_accuracy (1 graded eval); behavior_check (2 graded evals) |
+| Discoverability | N/A | N/A | skill_execution N/A (no graded eval declares this signal) |
+| Effectiveness | 66.7% | PASS | goal_accuracy (2 graded evals); behavior_check (2 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

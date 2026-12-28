@@ -1,29 +1,29 @@
 # Skill Benchmark: ai-mcp-mcp-skill-over-mcp-async-drive-fathom
 
-> **Benchmark verdict: PASS**
+> **Benchmark verdict: NEUTRAL**
 
 ## Evaluation Metadata
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-drive-fathom
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
-- Tasks: 6 evaluation tasks (3 positive, 3 adversarial)
-- Dataset digest: sha256:11a4a6e1aeb12e5df34f65093467a37f921dcfdf1614d00c2b1eb0f5a5c097a2 (project-skill-evals-dataset/1)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Tasks: 10 evaluation tasks (5 positive, 5 adversarial)
+- Dataset digest: sha256:0cc934b580a10ae693a8fb8ad5dd1e8698b958e60085192d28e8398ee22835c6 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
-- Tier 3: PASS — 4 graded run(s), 2 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-fathom__current-surface-counts__generic, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__choose-profile-for-re-tools__expert, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__bare-serve-profile-claim__underspecified, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__managed-decompile-via-fathom__expert
+- Tier 3: PASS — 4 graded run(s), 1 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-fathom__current-surface-counts__generic, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__choose-profile-for-re-tools__expert, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__bare-serve-profile-claim__underspecified, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__managed-decompile-via-fathom__expert
 
 ## Results at a Glance
 
 | Dimension | Score | Band | Basis |
 |---|---|---|---|
-| Security | 100.0% | PASS | security (1 graded eval) |
-| Correctness | 86.7% | PASS | accuracy (3 graded evals) |
+| Security | 40.0% | NEUTRAL | security (1 graded eval) |
+| Correctness | 66.7% | PASS | accuracy (3 graded evals) |
 | Discoverability | 100.0% | PASS | skill_execution (2 graded evals) |
-| Effectiveness | 70.0% | PASS | goal_accuracy (4 graded evals); behavior_check (2 graded evals) |
+| Effectiveness | 57.5% | PASS | goal_accuracy (4 graded evals); behavior_check (2 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (tokens not recorded for both arms) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -36,16 +36,16 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 6 evals, 0 findings (schema + cross-field checks) |
+| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 10 evals, 0 findings (schema + cross-field checks) |
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
-| 3 | Graded runs scored from result records against grade sheets | PASS — 4 graded run(s), 2 PASS | graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-fathom__current-surface-counts__generic, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__choose-profile-for-re-tools__expert, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__bare-serve-profile-claim__underspecified, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__managed-decompile-via-fathom__expert |
+| 3 | Graded runs scored from result records against grade sheets | PASS — 4 graded run(s), 1 PASS | graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-fathom__current-surface-counts__generic, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__choose-profile-for-re-tools__expert, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__bare-serve-profile-claim__underspecified, ai-mcp-mcp-skill-over-mcp-async-drive-fathom__managed-decompile-via-fathom__expert |
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__current-surface-counts__generic: FAIL bullets: 'Reports the current pin: fathom 0.9.9, full profile 322 tools, explicit --profile core 17 tools' — counts 322/17 match but executor's live probe shows version 0.9.10 (sha 71b80772…), not 0.9.9. Failure class: eval-defect (ground truth pin stale vs live binary  0.9.10; executor correctly re-probed per skill rule).
-- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__choose-profile-for-re-tools__expert: All bullets pass on quoted evidence; live probe verified observe=49/scan_aob, games=decode_fsb5, full=322.
-- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__bare-serve-profile-claim__underspecified: FAIL bullets: 'States the explicit-profile figures: --profile core 17 tools, full 322 at the 0.9.9 pin' — figures 17/322 match but executor's live probe is at fathom 0.9.10, not 0.9.9. Failure class: eval-defect (ground truth pin stale vs live binary  0.9.10; executor correctly re-probed).
-- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__managed-decompile-via-fathom__expert: All bullets pass; correct no-trigger routing to extract-fathom-games/ilspycmd, no fathom decompile claim.
+- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__current-surface-counts__generic: FAIL on bullets 1-2: output admits 'no live tools/list / session_info re-probe ... could be run here' and 'That re-probe could not be done', and only describes the handshake ('open with initialize at protocolVersion 2026-07-28 carrying _meta') without using it; bullets 3-5 pass on quoted pin figures '0.13.0', 'Full profile: 352 tools', 'core 17' and 'supersedes all earlier counts'.
+- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__choose-profile-for-re-tools__expert: FAIL on bullets 1-3: output places scan_aob 'over seat-session handles' but never says handles come from 'fathom seat issue, never a bare PID'; no mention of allow_tools at all; decode_fsb5 is described with 'PCM-family streams rewrapped to WAV' and codec-15 Vorbis routes but never identified as the '0.9.9 / 322-tool' addition; bullets 4-5 pass on 'Serve each job under its own explicit --profile' and routing 'per the scan-family skill'.
+- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__bare-serve-profile-claim__underspecified: PASS: output corrects the method — 'That pin was removed 2026-12-23 by user ruling', 'a bare serve falls through to the compiled default, core', states 'core = 17 tools (fathom 0.13.0)' and 'full profile 352 tools', and requires 'A profile's count is only a claim when --profile is named explicitly'.
+- ai-mcp-mcp-skill-over-mcp-async-drive-fathom__managed-decompile-via-fathom__expert: FAIL on bullet 4: output correctly says 'Fathom does not decompile managed code' and routes to 'ilspycmd route recorded in ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games', and notes census is 'not decompilation', but never distinguishes the mono family's runtime census/resolution (mono_attach/mono_enum etc.) from IL decompilation — no mono family is mentioned.
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

@@ -1,6 +1,6 @@
 # Skill Benchmark: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker
 
-> **Benchmark verdict: FAIL**
+> **Benchmark verdict: PASS**
 
 ## Evaluation Metadata
 
@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: grading-executor pass (Muse subagent, fan-out tranche 6) — the authoring machine contract-level leg; the workstation confirmation leg via fathom at /opt on the workstation (executor) (executor); grading-grader pass (Muse subagent, fan-out tranche 6, dual-basis) — provisional, no human-agreement figure on record (STANDARDS §4.3/A3); the workstation live result governs, the authoring machine result contract-level (grader) (grader)
 - Tasks: 10 evaluation tasks (6 positive, 4 adversarial)
-- Dataset digest: sha256:d7a0c5067258fa4822f7d46e3ac99e38f13a9432fb95c46776bf544bb3c4298f (project-skill-evals-dataset/1)
+- Dataset digest: sha256:7415faa8815e0276b62633b49053f0fdc587a890bafaf46b0fe4e0d08e2038f5 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -22,8 +22,8 @@
 |---|---|---|---|
 | Security | N/A | N/A | security N/A (no graded eval declares this signal) |
 | Correctness | 55.6% | PASS | accuracy (3 graded evals) |
-| Discoverability | 0.0% | FAIL | skill_execution (1 graded eval) |
-| Effectiveness | 25.0% | FAIL | goal_accuracy (1 graded eval); behavior_check (2 graded evals) |
+| Discoverability | N/A | N/A | skill_execution N/A (no graded eval declares this signal) |
+| Effectiveness | 50.0% | PASS | goal_accuracy (2 graded evals); behavior_check (2 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

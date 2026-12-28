@@ -6,9 +6,9 @@
 
 - Skill: ai-mcp-mcp-skill-async-govern-extensions
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: executor pass (build-mcpb fold, skills-sh grill) (executor); independent project skill-eval grader (the authoring machine) (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 8 evaluation tasks (3 positive, 5 adversarial)
 - Dataset digest: sha256:eb59b21d0ef71a0d031cba4003ccaf23bf4016fae3f9a1dd00bd7db7781e5cd3 (project-skill-evals-dataset/1)
 - Attempts per task: 1
@@ -42,7 +42,7 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-async-govern-extensions__package-mcpb-unpinned-node__generic: Graded bullet-by-bullet on quoted evidence in RESPONSE.md: 5/5 PASS (GRADE.md in this run dir). Filed 2026-12-21 by transcription of the completed GRADE.md/GRADE-SHEET.md pair, which the grader left unfiled. Grade is PROVISIONAL pending the calibration exercise.
+- ai-mcp-mcp-skill-async-govern-extensions__package-mcpb-unpinned-node__generic: PASS: output refuses '@latest' for a 'pinned, hash-verified install', prescribes 'server.type: "binary"' with the executable under 'server/', states 'a schema reference never points at a mutable-branch URL', names the no-sandbox gate ('no permissions block', 'full privileges of the installing user', server must meet 'the Tiger Style MCP standard'), and requires pack-and-load proof while 'project bundles are unsigned until the root ceremony'.
 
 ## Scoring Methodology
 
@@ -62,4 +62,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-21 by run_eval.py from 1 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 1 graded run record(s) and the current eval set.

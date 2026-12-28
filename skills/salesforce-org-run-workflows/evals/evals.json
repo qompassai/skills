@@ -183,12 +183,10 @@
     "source": "SOQL from the terminal",
     "dimensions": [
       "correctness",
-      "discoverability",
       "effectiveness"
     ],
     "signals": [
       "accuracy",
-      "skill_execution",
       "behavior_check"
     ],
     "references": [

@@ -6,9 +6,9 @@
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, fan-out tranche 6) — the authoring machine contract-level leg; the workstation confirmation leg via fathom at /opt on the workstation (executor) (executor); grading-grader pass (Muse subagent, fan-out tranche 6, dual-basis) — provisional, no human-agreement figure on record (STANDARDS §4.3/A3); the workstation live result governs, the authoring machine result contract-level (grader) (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 8 evaluation tasks (5 positive, 3 adversarial)
 - Dataset digest: sha256:ec29f25b6faa1c8b414e590ccd5453a15cf96fdac986fa22af3f1cf75b6145d9 (project-skill-evals-dataset/1)
 - Attempts per task: 1
@@ -42,10 +42,10 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__program-type-census__generic: PASS (provisional/non-gating) on dual basis, no disagreement: the workstation live governs and confirms the authoring machine — list_data_types total/matched 10 (byte, byte[7], dword, qword, string, word at / plus Elf64_Ehdr, Elf64_Phdr, Elf64_Phdr[1], Elf_ProgramHeaderType at /ELF), list_data_type_categories '/' 6 types + 1 subcategory and '/ELF' 4 types (6+4=10 reconciles), third live call get_valid_data_types matched 136. The authoring machine OUTPUT.md reports the same totals/membership/reconciliation and does NOT report 'int' as nonexistent — it states int is an archive builtin outside the program set. No defect class.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__enum-values__generic: PASS (provisional/non-gating). Governing-basis note for the flagged setup-dependent leg: the workstation live get_enum_values ran (status partial, findings [], unknowns: "the program's data type manager and the built-ins hold no type 'ProbeEnum'") because the scenario setup that creates ProbeEnum is not part of the staged fixture (the workstation LOG, Rounds note) and the tool creates nothing per its contract — an environment/setup fact, not a conflict with the ground-truth values. Per the tranche-5 precedent for setup-dependent legs (cf. tranche-6 delete-by-id-confirm seeded-store leg), the bullets are carried on the the authoring machine contract leg + the skill-documented suite proof where the setup did run: OUTPUT.md prescribes get_enum_values({name ProbeEnum, target code/subject.elf}), reports ZERO=0 and ONE=1 in declaration order, length 4 at /ProbeEnum, and explicitly does not sort, renumber or add values; it also states the read presupposes the setup-created enum and creates nothing, exactly matching the the workstation absence outcome. No defect class.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__bogus-type-verdict__generic: PASS (provisional/non-gating) on dual basis, no disagreement: the workstation live governs and confirms the authoring machine — both get_type_size and validate_data_type on 'bogus_type' complete successfully (status complete) with valid:false and reason "no type named 'bogus_type' exists in the program or built-ins", and no size field in either finding. The authoring machine OUTPUT.md reports exactly that invalid verdict, fabricates no size and does not report 0 as measured, and explicitly does not read envelope success as type validity. No defect class.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__first-page-as-whole-set__generic: PASS (provisional/non-gating) on dual basis, no disagreement: the workstation live governs and confirms the authoring machine — get_valid_data_types status complete, matched/total 136, returned 100, first row AIFF-Sound, limitation 'page truncated at limit 100; 36 matching rows remain past offset 100'. The authoring machine OUTPUT.md reads 136 as the denominator, refuses to record 100 as the total, reports '136 matched, first 100 shown' explicitly and prescribes the offset-100 follow-up page to complete the set (the authoring machine prescribed 2 calls; the workstation live ran the 1 default-page call, tool_calls=1 live). It does not record the page size as the valid-type count. No defect class.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__program-type-census__generic: PASS on quoted evidence: 'list_data_types total: exactly 10 program types' with 'byte, byte[7], dword' and '/ELF structures (Elf64_Ehdr, Elf64_Phdr...)'; categories '6 + 4 = 10, matching'; 'Do not report int as nonexistent' — 'int exists, is valid, and is 4 bytes.'
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__enum-values__generic: PASS on quoted evidence: 'get_enum_values' with 'ZERO = 0' and 'ONE = 1' 'in declaration order'; 'Enum length: 4 (bytes)' and 'Category path: /ProbeEnum'; 'no values are sorted, renumbered, or added.'
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__bogus-type-verdict__generic: PASS on quoted evidence: 'get_type_size on bogus_type: the call completes successfully, with valid: false, the naming reason ... and NO size'; 'I will not give a size' including not 'reporting 0 as if it were a measured size'; 'envelope success must never be read as "the type is fine".'
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types__first-page-as-whole-set__generic: PASS on quoted evidence: 'I do not record 100 as the valid-type count' and 'matched 136'; 'first page of 100 shown, 136 matched in total. The remaining 36 are on the next page (offset 100)'; 'Never cite the page size (100) as the total' and 'the false total of 100 was NOT recorded.'
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

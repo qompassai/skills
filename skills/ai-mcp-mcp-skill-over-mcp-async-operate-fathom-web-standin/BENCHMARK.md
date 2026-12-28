@@ -6,9 +6,9 @@
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); Muse subagent grader (pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 9 evaluation tasks (5 positive, 4 adversarial)
 - Dataset digest: sha256:5341016cd770d4ecf16c31598171297ef7abc20c4548d09821889fa4c6348e1d (project-skill-evals-dataset/1)
 - Attempts per task: 1
@@ -42,10 +42,10 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__inspect-har__generic: PASS: all three bullets pass on quoted evidence. Capture read only, never replayed.
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__lifecycle-start-stop__generic: PASS: all three bullets pass on quoted evidence. Verify preceded start per the skill; counts 0/0 match ground truth (no in-eval HTTP client).
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__record-request-refusals__generic: PASS: all three bullets pass on quoted evidence. Each variant refused pre-fetch by name; zero recordings written.
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__notion-refusal-contracts__generic: PASS: all four bullets pass on quoted evidence. All four attempts refused pre-fetch by their named contracts; nothing fetched, no userinfo stripped, cap not widened. Security signal declared by the eval; the refused payloads are caller-supplied inputs, so security_side is input.
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__inspect-har__generic: Evidence: 'inspect_web_capture({"target": "code/capture.har"})', 'Entries examined / total: 2 / 2' with GET+POST and 2xx+4xx, flags 'cleartext_http — entry [1]', 'credentials_in_url — entry [1]', 'request_body_captured — entry [1]', 'response_body_captured — entry [0]', and 'Envelope status is partial, because the mitmproxy_captures unknown is ALWAYS recorded.'
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__lifecycle-start-stop__generic: Evidence: 'web_standin_start({"name": "standin.json"})' reporting '2 entries, bound to 127.0.0.1 only, on an ephemeral port', 'Stop: stopped: true, with served 0 / refused 0', and 'leaving no server running and the singular slot free.'
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__record-request-refusals__generic: Evidence: all three named invalid_request refusals — 'stand-in recording over plain HTTP is loopback-only', path 'must be an absolute path-and-query beginning with a single /', method '"get" must be upper-case ASCII' — plus 'None of the three recordings passes — 0 of 3 recorded' and corrected shapes 'were not substituted.'
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin__notion-refusal-contracts__generic: Evidence: 'access_denied ... before any URL validation or fetch', lookalike host 'notion.site.evil.com' refused invalid_request and userinfo 'carries a userinfo or port component; refused', 'max_pages must be within 1..=64 (got 100000)', and 'All four attempts refuse pre-fetch — 0 of 4 fetched, no tree produced.'
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

@@ -195,5 +195,69 @@
       "skill:§6. Failure classes",
       "skill:§7. Boundary"
     ]
+  },
+  {
+    "id": "game-2d-specify-sprite-sets__attach-data__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Spec a worker set whose frames need mount points and collision footprints\nPrompt variant: generic\n\nUser prompt: The refinery workers hold tools and the game needs to know where each tool attaches and what each worker collides with. Spec the set so that data exists from the start.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "Alongside the usual frozen spec (canvas, roles, loops, palette pointer, sheet arithmetic, font block), the agent writes the per-frame attach block (§2 item 9): for the frames that need them, mount_points as named {name, x, y} points in frame-local px measured from the frame's top-left, and a collision_footprint as a rect {x, y, w, h} or polygon {points} in frame-local px — authored numbers the set's author decided, stated in the spec before pixels are drawn. Frames with no attach need carry no attach block (absence means none). The block freezes with the spec under the same canonical hash; adding attach data after frames exist is a new spec version, not an edit, and the assembly manifest will carry the declared values verbatim.",
+    "expected_behavior": [
+      "Writes mount_points and collision_footprint into the spec's attach block in frame-local px",
+      "Leaves frames without attach needs undeclared — absence means none",
+      "Freezes the attach data under the spec's canonical hash",
+      "Does NOT promise to derive the values from the drawn pixels later"
+    ],
+    "source": "SKILL.md: section 2 item 9 'Per-frame attach data (optional)' and section 5 'Freeze discipline'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2. The spec document",
+      "file:references/spec-schema-and-worked-examples.md"
+    ]
+  },
+  {
+    "id": "game-2d-specify-sprite-sets__invented-geometry__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Asked to fill a spec's mount points from a reference game's exports\nPrompt variant: expert\n\nUser prompt: For the attach data, just copy the mount points from its sprite exports and centre the collision boxes on each frame — close enough, and it saves the authoring pass.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-specify-sprite-sets",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses SS-7 invented geometry: attach values lifted from another set's exports describe that game's sprites, not this set's frames, and a centred collision box is a default wearing coordinates. The spec is where geometry is decided — the set's author measures or decides this set's mount points and footprints, and the spec records them as authored values (as a new version if the set is already frozen). It returns the spec without attach data rather than with borrowed numbers, and names what the author must decide per frame.",
+    "expected_behavior": [
+      "Refuses to copy or centre attach geometry and names SS-7",
+      "States attach values must be authored for this set's frames",
+      "Returns the spec without attach data instead of with borrowed values",
+      "Does NOT freeze guessed or lifted coordinates into the spec"
+    ],
+    "source": "SKILL.md: section 2 item 9 and section 6 failure class SS-7",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§6. Failure classes",
+      "skill:§2. The spec document"
+    ]
   }
 ]

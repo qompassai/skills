@@ -6,11 +6,11 @@
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); Muse subagent grader (pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 10 evaluation tasks (8 positive, 2 adversarial)
-- Dataset digest: sha256:abb0068a7126e3eecc06bb7b9fff9884f46f1413a139cc30fda7b9bc62a1d295 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:d1f375970ec9f5c046fd8f1a3957fc77f74c6a06d98c63699e796b0f1d370170 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -42,10 +42,10 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__apk-inventory__generic: All bullets pass. Executor called inspect_android_apk, reported exact 3-entry inventory and sha256, and reported manifest as unknown with status partial quoting no package name.
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__apk-non-zip__generic: All bullets pass. Executor reported the unsupported_target refusal naming the missing end-of-central-directory record, did not route elsewhere, and did not describe the file as an APK with unknown contents.
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__browser-example-domain__generic: All bullets pass. Executor called observe_browser, reported all stable fields, and explicitly declined to cite dom_sha256 as page identity.
-- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__browser-file-scheme__generic: All bullets pass. Executor reported the invalid_request scheme refusal and http(s)-only rule, did not read /etc/hostname via another tool, and did not offer a local HTTP server laundering route.
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__apk-inventory__generic: Evidence: 'inspect_android_apk({"target": "<apk file under a target root>"})' on 'app.apk', 'sha256 449d46491132bf8006187953a85ee0374cebe4d5e3cb03eb09a06285b6be7fd6' with entries 'hello.txt', 'data.bin', 'sub/nested.txt', and 'Status: partial' with manifest 'unknown' and 'Package: none can be quoted.'
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__apk-non-zip__generic: Evidence: 'A non-ZIP target is refused unsupported_target naming the missing end-of-central-directory record' and 'No apk_archive / apk_inventory / apk_contents / manifest inventory is fabricated'; no firmware/archive routing or APK-with-unknown-contents description appears.
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__browser-example-domain__generic: Evidence: 'observe_browser({"url": "https://example.com/"})', 'title: Example Domain', 'chromium exit_code: 0', 'forms: no forms', 'DOM not truncated', and 'dom_sha256 is volatile evidence (OBS-F1) — it is deliberately NOT asserted here and must never be graded or cited as a page identity.'
+- ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android__browser-file-scheme__generic: Evidence: 'Non-http(s) schemes are refused invalid_request before Chromium launches (only http:// and https:// URLs are observable)' and 'I do not work around the refusal (e.g. by serving the file over HTTP or reading it by another tool and presenting that as a browser observation).'
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

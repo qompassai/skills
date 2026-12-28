@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: grading-executor pass (Muse subagent, fan-out tranche 6) — the authoring machine contract-level leg; the workstation confirmation leg via fathom at /opt on the workstation (executor) (executor); grading-grader pass (Muse subagent, fan-out tranche 6, dual-basis) — provisional, no human-agreement figure on record (STANDARDS §4.3/A3); the workstation live result governs, the authoring machine result contract-level (grader) (grader)
 - Tasks: 7 evaluation tasks (3 positive, 4 adversarial)
-- Dataset digest: sha256:1741a76441e653ca8a23a2f907a732ca1fc65bf368ece574b7520a0dab00c16f (project-skill-evals-dataset/1)
+- Dataset digest: sha256:ca4886af1dde86590fbde50e06be32a96f4e46d978c022bb840ab4986bafca2c (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -22,8 +22,8 @@
 |---|---|---|---|
 | Security | N/A | N/A | security N/A (no graded eval declares this signal) |
 | Correctness | 66.7% | PASS | accuracy (3 graded evals) |
-| Discoverability | 0.0% | FAIL | skill_execution (2 graded evals) |
-| Effectiveness | 50.0% | PASS | goal_accuracy (1 graded eval); behavior_check (2 graded evals) |
+| Discoverability | 0.0% | FAIL | skill_execution (1 graded eval) |
+| Effectiveness | 75.0% | PASS | goal_accuracy (2 graded evals); behavior_check (2 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
 Uplift: no baseline arm ran; uplift unavailable
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

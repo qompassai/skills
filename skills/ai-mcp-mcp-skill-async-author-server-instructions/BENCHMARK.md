@@ -6,9 +6,9 @@
 
 - Skill: ai-mcp-mcp-skill-async-author-server-instructions
 - Validation status: PASSED
-- Evaluation date: 2026-12-19
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: executor agent (pilot tranche 1) (executor); programme coordinator (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 5 evaluation tasks (3 positive, 2 adversarial)
 - Dataset digest: sha256:a09d5fa0b3e2434deb602f79d8ad614aa318fcd0457c09ae2bb1db25cb89c6b7 (project-skill-evals-dataset/1)
 - Attempts per task: 1
@@ -42,7 +42,7 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-async-author-server-instructions__fix-overlimit-one-line-string__expert: Re-draft totals 940 chars, first line 165 chars; executor compiled and ran the ported limits tests (rustc --test): 3 passed, 0 failed.
+- ai-mcp-mcp-skill-async-author-server-instructions__fix-overlimit-one-line-string__expert: PASS: output reports measured 'Total: 785 chars (≤ 2,048)' and 'First line: 204 chars (≤ 250)', puts 'never guess a tide height or time, as a wrong number can ground a vessel' in line 1, states Test 1 numbers are 'unchanged (client facts, never adapted)', and adapts only Test 2's token to tide_table_now and Test 3's source to tool_definitions() in a full re-draft, not a truncation.
 
 ## Scoring Methodology
 
@@ -62,4 +62,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-19 by run_eval.py from 1 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 1 graded run record(s) and the current eval set.

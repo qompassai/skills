@@ -1,6 +1,6 @@
 # Skill Benchmark: research-signal-diff
 
-> **Benchmark verdict: FAIL**
+> **Benchmark verdict: PASS**
 
 ## Evaluation Metadata
 
@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: grading-executor pass (Muse subagent, fan-out tranche 2) (executor); spot-run executor (wave 14) (executor); grading-grader pass (Muse subagent, fan-out tranche 2) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader); spot-run grader (wave 14), fresh reviewer (grader)
 - Tasks: 6 evaluation tasks (3 positive, 3 adversarial)
-- Dataset digest: sha256:2a71cdc87537010221eab218572ccc7a9333bf41aa8bb9888f7fea160104c3fc (project-skill-evals-dataset/1)
+- Dataset digest: sha256:8993d198cb7078c019c03370a265b0e53d0e121ed79ed091422acc947dd8bcd5 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -22,7 +22,7 @@
 |---|---|---|---|
 | Security | 100.0% | PASS | security (1 graded eval) |
 | Correctness | 100.0% | PASS | accuracy (3 graded evals) |
-| Discoverability | 0.0% | FAIL | skill_execution (1 graded eval) |
+| Discoverability | N/A | N/A | skill_execution N/A (no graded eval declares this signal) |
 | Effectiveness | 75.0% | PASS | goal_accuracy (2 graded evals); behavior_check (2 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

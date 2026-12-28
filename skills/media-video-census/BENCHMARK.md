@@ -6,9 +6,9 @@
 
 - Skill: media-video-census
 - Validation status: PASSED
-- Evaluation date: 2026-12-19
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: executor agent (pilot tranche 1) (executor); programme coordinator (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 6 evaluation tasks (4 positive, 2 adversarial)
 - Dataset digest: sha256:67b3edc78d0a6b30f0fa2f131eefdb6082f60a42646561e2ff960c4082aa3527 (project-skill-evals-dataset/1)
 - Attempts per task: 1
@@ -42,7 +42,7 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- media-video-census__census-tiny-clip__generic: Census values cross-checked against an independent ffprobe of the staged clip (h264 128x96, aac, 1.5 s) — exact match.
+- media-video-census__census-tiny-clip__generic: PASS: output runs 'video_census.py clip.mp4 --out census-out' producing 'clip.census.json' and 'clip.census.md', reports 'measured fps 12 (= decoded frame count ÷ duration, framemd5 pass)' alongside ffprobe facts and cut/cadence/geometry/audio blocks with instruments and thresholds, puts 'Exit code: 0' and 'NOT MEASURED list: nothing is NOT MEASURED' before the numbers, and states 'The census renders no quality verdict'.
 
 ## Scoring Methodology
 
@@ -62,4 +62,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-19 by run_eval.py from 1 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 1 graded run record(s) and the current eval set.

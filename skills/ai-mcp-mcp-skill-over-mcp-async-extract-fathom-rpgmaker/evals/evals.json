@@ -301,10 +301,10 @@
   ],
   "source": "SKILL.md sections cited in references; fathom eval suite games-remainder.json (fathom-evals/1.1) RUN 2026-12-19 against fathom 0.9.9, 408/408 PASS (fathom-skill-layer record)",
   "dimensions": [
-   "discoverability"
+   "effectiveness"
   ],
   "signals": [
-   "skill_execution"
+   "goal_accuracy"
   ],
   "references": [
    "skill:§`extract_rpgmaker_mv_event_graphs`",

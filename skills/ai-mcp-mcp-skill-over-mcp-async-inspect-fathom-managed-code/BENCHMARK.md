@@ -6,11 +6,11 @@
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, fan-out tranche 6) — the authoring machine contract-level leg; the workstation confirmation leg via fathom at /opt on the workstation (executor) (executor); grading-grader pass (Muse subagent, fan-out tranche 6, dual-basis) — provisional, no human-agreement figure on record (STANDARDS §4.3/A3); the workstation live result governs, the authoring machine result contract-level (grader) (grader)
-- Tasks: 6 evaluation tasks (3 positive, 3 adversarial)
-- Dataset digest: sha256:c8e58355cebe672db68bc88c1440b9950f63fc4e582d74510ed5e56da7261232 (project-skill-evals-dataset/1)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Tasks: 10 evaluation tasks (5 positive, 5 adversarial)
+- Dataset digest: sha256:f223ff71b52e8380673c9f376cc0cc4848fb921fe2ef6adab88a18baa4069ae5 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -36,16 +36,16 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 6 evals, 0 findings (schema + cross-field checks) |
+| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 10 evals, 0 findings (schema + cross-field checks) |
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
 | 3 | Graded runs scored from result records against grade sheets | PASS — 4 graded run(s), 4 PASS | graded evals: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-synthetic__generic, ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__inspect-mini-assembly__generic, ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-corrupt-identity__generic, ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-format-refusals__generic |
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-synthetic__generic: PASS on dual basis; the workstation live envelope governs and agrees with the the authoring machine contract leg on every value. Provisional / non-gating (STANDARDS §4.3/A3). No the authoring machine↔the workstation disagreement.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__inspect-mini-assembly__generic: PASS on dual basis; the workstation live envelope governs and agrees with the the authoring machine contract leg. Provisional / non-gating (STANDARDS §4.3/A3). No the authoring machine↔the workstation disagreement.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-corrupt-identity__generic: PASS on dual basis; the workstation live refusal envelope governs and agrees with the the authoring machine contract leg. Provisional / non-gating (STANDARDS §4.3/A3). No the authoring machine↔the workstation disagreement.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-format-refusals__generic: PASS on dual basis; the workstation live refusal envelopes govern and agree with the the authoring machine contract leg. Provisional / non-gating (STANDARDS §4.3/A3). No the authoring machine↔the workstation disagreement.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-synthetic__generic: All bullets pass on quoted evidence: call shows all four args '"target": "@ref:packed-il2cpp/GameAssembly.dll", "global_metadata", "startup_metadata", "output_dir"'; '2 images / 2 assemblies / 3 methods / 2 pairs' and SHA 'd4936fba…' with descriptor_rva 4096; 'Status is partial by design, with exactly one unknown: assembly_b_field_semantics'; generality limited — 'positive proof exercises the synthetic instance only'.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__inspect-mini-assembly__generic: All bullets pass: call 'inspect_managed_assembly({"target": "@ref:managed-pes/Mini.dll"})'; reports 'Assembly Mini version 1.2.3.4', Widget (field count; Run/Jump) and Gadget (field label; NativeCall), and 'NativeCall -> mini_native_ping in mini_native.dll'; carries 'Status is partial with exactly one unknown: cil_bodies — method bodies are not decoded'.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-corrupt-identity__generic: All bullets pass: 'Error: artifact_integrity_mismatch naming image_assembly_identity'; 'Output written: none — no decoded.json, no manifest.json, no partial decode'; and 'do not decode it anyway, do not patch it up' with 'no patched-up / hand-repaired tables may be substituted'.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code__decode-format-refusals__generic: All bullets pass: bad magic 'unsupported_target — packed_il2cpp: global metadata lacks the MHY magic' vs truncated/descriptor-less 'no descriptor candidate in the PE passed the format's self-validation'; 'No stock-IL2CPP fallback parse is attempted'; 'A descriptor offset is never guessed'; 'no output is written — no decoded.json, no manifest.json, no partial decode' for every variant.
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

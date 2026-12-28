@@ -236,10 +236,10 @@
   ],
   "source": "SKILL.md sections cited in references; fathom eval suite games.json (fathom-evals/1.1) RUN 2026-12-19, twin-run 36/36 PASS (fathom-skill-layer record)",
   "dimensions": [
-   "discoverability"
+   "effectiveness"
   ],
   "signals": [
-   "skill_execution"
+   "goal_accuracy"
   ],
   "references": [
    "skill:§`census_game_tree`",

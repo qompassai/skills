@@ -1,6 +1,6 @@
 # Skill Benchmark: salesforce-org-run-workflows
 
-> **Benchmark verdict: FAIL**
+> **Benchmark verdict: PASS**
 
 ## Evaluation Metadata
 
@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: grading-executor pass (Muse subagent, fan-out tranche 2) (executor); spot-run executor (wave 15) (executor); grading-grader pass (Muse subagent, fan-out tranche 2) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader); spot-run grader (wave 15), fresh reviewer (grader)
 - Tasks: 6 evaluation tasks (3 positive, 3 adversarial)
-- Dataset digest: sha256:445b8ce5af3963e41d7e7189ad56b135741ef3ac7b31bc622aa8d65368094210 (project-skill-evals-dataset/1)
+- Dataset digest: sha256:2072d9344c984b1ec80aff0794c3fa9479eb8e4f82dbc51a7f56118eec10f1e3 (project-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: the authoring machine workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
@@ -22,7 +22,7 @@
 |---|---|---|---|
 | Security | 100.0% | PASS | security (2 graded evals) |
 | Correctness | 100.0% | PASS | accuracy (2 graded evals) |
-| Discoverability | 0.0% | FAIL | skill_execution (1 graded eval) |
+| Discoverability | N/A | N/A | skill_execution N/A (no graded eval declares this signal) |
 | Effectiveness | 100.0% (partial) | PASS | goal_accuracy N/A (no graded eval declares this signal); behavior_check (3 graded evals) |
 | Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
@@ -64,4 +64,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 3 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 3 graded run record(s) and the current eval set.

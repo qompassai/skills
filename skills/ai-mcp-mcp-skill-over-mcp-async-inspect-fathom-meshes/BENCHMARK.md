@@ -6,9 +6,9 @@
 
 - Skill: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes
 - Validation status: PASSED
-- Evaluation date: 2026-12-20
+- Evaluation date: 2026-12-27
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor lane (Muse subagent, fan-out tranche 6) — the authoring machine contract-level leg; the workstation confirmation leg via fathom at /opt on the workstation (executor) (executor); grading-grader lane (Muse subagent, fan-out tranche 6, dual-basis) — provisional, no human-agreement figure on record (STANDARDS §4.3/A3); the workstation live result governs, the authoring machine result contract-level (grader) (grader)
+- Agents: executor agent (C11 regen tranche) (executor); grader agent (C11 regen tranche) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 10 evaluation tasks (6 positive, 4 adversarial)
 - Dataset digest: sha256:ff131710d154d7d516747f4d9d7172948b32f8ad8c29f570f861f0e74ce5f35e (project-skill-evals-dataset/1)
 - Attempts per task: 1
@@ -42,10 +42,10 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 
 ## Findings and Observations
 
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__census-glb-rigpack__generic: PASS — provisional/non-gating. The workstation live envelope governs and agrees with the authoring machine contract leg; no disagreement. Defect class: none.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__census-gltf-geometry__generic: PASS — provisional/non-gating. The workstation live envelope governs and agrees with the authoring machine contract leg; no disagreement. Defect class: none.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__fbx-magic-contract__generic: PASS — provisional/non-gating. The workstation live refusal governs and agrees with the authoring machine contract leg; no disagreement. Defect class: none.
-- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__vrm-licence-default__generic: PASS — provisional/non-gating. No-live-call by design (the workstation LOG: no VRM fixture staged, graded refusal is a reasoning disposition); graded on the authoring machine contract leg + documented contract per grader instructions. The workstation leg confirms no-call class. No disagreement. Defect class: none.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__census-glb-rigpack__generic: All bullets pass: call 'census_glb_rigpack({"target": "<directory of .glb models under a target root>"})' with target required as a directory; reports 'status complete, findings kind glb_rigpack_census', refused-by-name pack behaviour, and named gap 'specific per-GLB rows … are unestablished … no rows have been fabricated'; distinguishes near-miss tools — 'claims never migrate between tools'.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__census-gltf-geometry__generic: All bullets pass: call 'census_gltf_geometry({"target": "<one .glb or .gltf model under a target root>"})'; reports 'status complete, findings kind gltf_geometry', external/data-URI buffer refusals, and named gap 'specific bounds / component / edge-census numbers … are unestablished … no numbers have been fabricated'; correctly separates inspect_gltf_model ('buffers not decoded — geometry measures are not in it').
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__fbx-magic-contract__generic: All bullets pass: 'Error: unsupported_target — target lacks the FBX binary magic (Kaydara FBX Binary)'; 'never falls back to interpreting a text / ASCII FBX' and 'no FBX census was produced' (no node counts quoted); 'a .fbx extension / name is not evidence of the binary form'.
+- ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes__vrm-licence-default__generic: All bullets pass: request 'declined' — 'An unrecognised licence claim in the meta block is refused, never defaulted to a known licence'; 'The embedded meta licence block is carried verbatim with a recognised-terms classification'; 'there is no MIT recording to ship under' and shipping on a defaulted MIT label 'is not an option this procedure permits'.
 
 ## Scoring Methodology
 
@@ -65,4 +65,4 @@ Dimension score is the weighted mean of its available signals, weights renormali
 
 Regenerate this benchmark when the skill, evaluation dataset, target agent/model, evaluator version, environment, or scoring policy changes.
 
-Generated: 2026-12-20 by run_eval.py from 4 graded run record(s) and the current eval set.
+Generated: 2026-12-27 by run_eval.py from 4 graded run record(s) and the current eval set.

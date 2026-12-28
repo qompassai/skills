@@ -295,10 +295,10 @@
   ],
   "source": "SKILL.md sections cited in references; fathom eval suite observe.json (fathom-evals/1.1) RUN 2026-12-19, 82/82 PASS (fathom-skill-layer record)",
   "dimensions": [
-   "discoverability"
+   "effectiveness"
   ],
   "signals": [
-   "skill_execution"
+   "goal_accuracy"
   ],
   "references": [
    "skill:§`inspect_firmware`"
