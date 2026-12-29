@@ -1,12 +1,31 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple
 description: >-
-  Census Apple-format targets with fathom's apple pack — Mach-O slices and load commands with ObjC/Swift inventories, XML and binary plists, NSKeyedArchiver object graphs — under fail-closed decoders that return partial ok=false findings instead of fabricating structure, and demangle Swift symbol lists per symbol (demangled / unchanged / invalid-with-reason). Covers 2 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_apple_target`, `demangle_swift_symbols`. Use when an Apple artefact (Mach-O binary, plist, NSKeyedArchiver archive, NIB, asset catalog) must be censused before any deeper work, or a list of mangled Swift symbols — harvested from a binary, a crash log, or a census — must be turned into readable declarations with per-symbol honesty. Trigger keywords: census_apple_target, demangle_swift_symbols, Mach-O census, plist projection, NSKeyedArchiver, keyed archive, Swift demangle, $s symbols, _Tt symbols, apple_census summary view.
+  Census Apple-format targets with fathom's apple pack — Mach-O slices and
+  load commands with ObjC/Swift inventories, XML and binary plists,
+  NSKeyedArchiver object graphs — under fail-closed decoders returning partial
+  ok=false findings instead of fabricating structure, and demangle Swift
+  symbol lists per symbol (demangled / unchanged / invalid-with-reason).
+  Covers 2 fathom tools, a full section each (call shape, worked example,
+  verification, near-miss neighbours, failure modes): `census_apple_target`,
+  `demangle_swift_symbols`. Use when an Apple artefact (Mach-O binary, plist,
+  NSKeyedArchiver archive, NIB, asset catalog) must be censused before deeper
+  work, or mangled Swift symbols — from a binary, a crash log, or a census —
+  must become readable declarations with per-symbol honesty. Trigger keywords:
+  census_apple_target, demangle_swift_symbols, Mach-O census, plist
+  projection, NSKeyedArchiver, keyed archive, Swift demangle, $s symbols, _Tt
+  symbols, apple_census summary view.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools: ["census_apple_target", "demangle_swift_symbols"]
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Apple census — Apple targets and Swift demangling
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -23,7 +42,7 @@ The Apple pack's two read tools share one honesty discipline: never infer struct
 4. **`demangle_swift_symbols`** for symbol lists (1–10000 names): feed the census's Swift inventory or any harvested list; read the result per symbol in order — demangled forms are citable, unchanged means 'not a Swift name', invalid carries its probed reason. Check the counts reconcile (demangled + invalid + unchanged = examined).
 5. **Boundary refusals are terminal**: missing target (target_unavailable), directory target (unreadable_output), and outside-root target (access_denied) each stop the leg — widen the roots deliberately through the operator if the census is wanted; never copy a file under a root to launder it past the boundary.
 
-Stop condition: a census whose subject sha256 does not match the file the task believes it censused is not cited — re-run against the right bytes.
+Stop condition: a census whose subject sha256 does not match the file the lane believes it censused is not cited — re-run against the right bytes.
 
 ## `census_apple_target`
 
@@ -45,7 +64,7 @@ Census an Apple-format target: a Mach-O (fat slices, load-command inventory, cod
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_apple_target({
@@ -79,7 +98,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite apple.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 14/14 PASS (the workstation mirror `evals/suites/apple.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-apple.json`). census_apple_target 10/10 PASS: the Mach-O happy path (slice, UUID, empty inventories), the SPEC 6.1 summary view with its facts_digest, both plist encodings projecting identically, the keyed-archive object graph, and the fail-closed partial contracts for garbage plist and truncated Mach-O, plus missing / directory / outside-root refusals..
+Proof: fathom eval suite apple.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 14/14 PASS (primo mirror `evals/suites/apple.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-apple.json`). census_apple_target 10/10 PASS: the Mach-O happy path (slice, UUID, empty inventories), the SPEC 6.1 summary view with its facts_digest, both plist encodings projecting identically, the keyed-archive object graph, and the fail-closed partial contracts for garbage plist and truncated Mach-O, plus missing / directory / outside-root refusals..
 
 ---
 ## `demangle_swift_symbols`
@@ -99,7 +118,7 @@ Demangle Swift symbols: turn mangled Swift symbol names into readable declaratio
 |---|---|---|---|
 | `symbols` | array | yes | 1-10000 mangled Swift symbol names, one per entry |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 demangle_swift_symbols({
@@ -134,4 +153,4 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite apple.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 14/14 PASS (the workstation mirror `evals/suites/apple.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-apple.json`). demangle_swift_symbols 3/3 PASS: the four known manglings demangle to their canonical forms, a mixed batch of 8 classifies per symbol in order (0 demangled / 4 invalid with probed reasons / 4 unchanged, no fabricated values), and the empty-array contract refuses by name..
+Proof: fathom eval suite apple.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 14/14 PASS (primo mirror `evals/suites/apple.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-apple.json`). demangle_swift_symbols 3/3 PASS: the four known manglings demangle to their canonical forms, a mixed batch of 8 classifies per symbol in order (0 demangled / 4 invalid with probed reasons / 4 unchanged, no fabricated values), and the empty-array contract refuses by name..
