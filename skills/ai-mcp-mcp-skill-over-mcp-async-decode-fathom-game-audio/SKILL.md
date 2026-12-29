@@ -2,11 +2,24 @@
 name: ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio
 description: >-
   Work a game's audio with fathom's audio family: header-only census of a tree's audio files, measured analysis of one audio file, the FSB5 container census, and the two FSB5 output routes — the native decoder and the stream extractor — whose PCM outputs are proven byte-identical. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_audio_tree`, `analyze_audio_file`, `census_fsb5_container`, `decode_fsb5`, `extract_fsb5_audio`, `census_bink_audio`. Use when a game tree's audio must be inventoried from headers, one audio file's measurements are needed, an FSB5 bank must be censused, or a bank's subsounds must be decoded or extracted to files. Trigger keywords: census_audio_tree, analyze_audio_file, census_fsb5_container, decode_fsb5, extract_fsb5_audio, FSB5, FMOD bank, audio census, WAV measurements, vgmstream branch, census_bink_audio, Bink Audio, ubulk, binka, ueba, MGAUDIO, .mga, mgAudioUnpack.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_audio_tree
+    - analyze_audio_file
+    - census_fsb5_container
+    - decode_fsb5
+    - extract_fsb5_audio
+    - census_bink_audio
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom game audio — header census, single-file analysis, FSB5 census, decode, and extraction
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +57,7 @@ Census the audio files of a game tree (or one file): codec, channels, sample rat
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_audio_tree({
@@ -76,7 +89,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_audio_tree 2/2 PASS: the header census exact (categories, codecs, duration bases, partial-with-retention-unknown), and the honest empty census on a non-audio tree.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_audio_tree 2/2 PASS: the header census exact (categories, codecs, duration bases, partial-with-retention-unknown), and the honest empty census on a non-audio tree.
 
 ---
 ## `analyze_audio_file`
@@ -96,7 +109,7 @@ Analyse one audio file: header facts (WAV, Ogg Vorbis/Opus, MP3, M4A, FLAC) plus
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 analyze_audio_file({
@@ -118,7 +131,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`census_audio_tree (this skill)`** — headers over a whole tree, no measurements. One file's measured facts are this tool; the tree inventory is that one.
-- **`census_fsb5_container (this skill)`** — an FSB5 bank handed here is identified and pointed at its census — its own limitations name it. Bank internals are never analysed as audio.
+- **`census_fsb5_container (this skill)`** — an FSB5 bank handed here is identified and pointed at its census — the tool's own limitations name it. Bank internals are never analysed as audio.
 - **`census_media_file (art pack, pending evals)`** — a general media-file census. Audio-specific header + measurement analysis is this tool — note it lives in the games pack, not media.
 
 ### Failure modes
@@ -128,7 +141,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). analyze_audio_file 3/3 PASS: measurements exact against the independent F4 ground truth, the truncated-WAV partial contract, and the FSB5 container routing.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). analyze_audio_file 3/3 PASS: measurements exact against the independent F4 ground truth, the truncated-WAV partial contract, and the FSB5 container routing.
 
 ---
 ## `census_fsb5_container`
@@ -151,7 +164,7 @@ Census one FMOD FSB5 container (a standalone bank or a Unity .resource holding s
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_fsb5_container({
@@ -184,7 +197,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_fsb5_container 3/3 PASS: single-bank and concatenated-bank censuses exact, and the bad-magic whole-call refusal.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_fsb5_container 3/3 PASS: single-bank and concatenated-bank censuses exact, and the bad-magic whole-call refusal.
 
 ---
 ## `decode_fsb5`
@@ -205,7 +218,7 @@ Decode an FMOD FSB5 container (one or more concatenated              banks) nati
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_fsb5({
@@ -238,7 +251,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). decode_fsb5 2/2 PASS: the paired-leg byte-identity with extract_fsb5_audio, and the non-FSB5 refusal.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). decode_fsb5 2/2 PASS: the paired-leg byte-identity with extract_fsb5_audio, and the non-FSB5 refusal.
 
 ---
 ## `extract_fsb5_audio`
@@ -259,7 +272,7 @@ Extract every subsound stream of an FMOD FSB5 container (one or more concatenate
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_fsb5_audio({
@@ -292,7 +305,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_fsb5_audio 2/2 PASS: the PCM extraction with its honest branch record (paired-leg WAV identity with decode_fsb5), and the bad-magic refusal.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_fsb5_audio 2/2 PASS: the PCM extraction with its honest branch record (paired-leg WAV identity with decode_fsb5), and the bad-magic refusal.
 
 ---
 ## `census_bink_audio`
@@ -316,7 +329,7 @@ Census Unreal Engine Bink Audio bulk data (a .ubulk file, a standalone .binka/.u
 | `sample_rate_hz` | integer | no | Optional sample rate used only to express the header-derived duration range in seconds |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_bink_audio({
@@ -350,12 +363,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`). census_bink_audio 4/4 PASS — with the honest-partial caveat stated plainly: the probed primary run returned status 'partial' with coverage examined 0 / total 0 on the FSB5 fixture (no Bink segments present), so the segment-positive path is schema-stated, not run-proven; the missing-target refusal, the wrong-format honest answer, and the malformed-args refusal are run-proven.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`). census_bink_audio 4/4 PASS — with the honest-partial caveat stated plainly: the probed primary run returned status 'partial' with coverage examined 0 / total 0 on the FSB5 fixture (no Bink segments present), so the segment-positive path is schema-stated, not run-proven; the missing-target refusal, the wrong-format honest answer, and the malformed-args refusal are run-proven.
 
 ---
 ## MGAUDIO v1 — the identification route for `.mga` files
 
-Not a tool: the identification route for a wrapper no fathom rung yet recognises. (Folded 2026-12-20; sources: `records/`, confirmed by the correction at `records/` §1b. The wrapper-aware fathom audio rung is a separate decision — register , a named BUILD XS–S with the census below as ground truth — and nothing here claims the rung exists.)
+Not a tool: the identification route for a wrapper no fathom rung yet recognises. (Folded 2026-12-20; sources: `extraction-tooling-research-20261207/MGA-IDENTIFICATION.md`, confirmed by the correction at `re-completeness-audit-20261207/AUDIT.md` §1b. The wrapper-aware fathom audio rung is a separate decision — register G-30, a named BUILD XS–S with the census below as ground truth — and nothing here claims the rung exists.)
 
 **Magic decides, not the extension.** Publicly, `.mga` dominantly means "Manga Document" (a renamed ZIP). No corpus `.mga` file is a ZIP. An `.mga` file that opens with the header below is **MGAUDIO v1**, a bespoke audio wrapper from one developer (Melting Girls, EHGLab); the earlier NO-ROUTE verdict on this format rested on searching for a published format by that name — none exists, because the name is the developer's own.
 
@@ -365,8 +378,23 @@ Not a tool: the identification route for a wrapper no fathom rung yet recognises
 - Payload: the original `.m4a` file verbatim, except its first `min(256, len)` bytes are XORed with a 16-byte key repeated cyclically (byte *i* XOR key[*i* mod 16]). Strip the header, undo the cyclic XOR, and the payload is a plain M4A.
 - The developer's own header comment states the lineage: the scheme copies RPG Maker MV/MZ audio encryption (header + key-XOR of the leading bytes) and is explicitly *not* cryptography — a "don't casually copy" wrapper with a single unwrap site (`fetchAudio`) by design.
 
-**Key handling.** The key is a per-title constant recovered from the title's own source at study time. It is seat-held only and is never written into any project record or shipped artefact; an unwrap takes it as seat-supplied input, read from the source at run time and persisted nowhere. Do not hard-code it, and do not report the format unidentifiable because the key is absent from the record — its absence from records is the discipline, not a gap.
+**Key handling.** The key is a per-title constant recovered from the title's own source at study time. It is seat-held only and is never written into any estate record or shipped artefact; an unwrap takes it as seat-supplied input, read from the source at run time and persisted nowhere. Do not hard-code it, and do not report the format unidentifiable because the key is absent from the record — its absence from records is the discipline, not a gap.
 
-**Proof (Melting Girls, the only carrier in either corpus).** All 67 `.mga` files live inside `resources/app.asar`, under `game/assets/audio/` (30 BGM + 16 SFX + 21 voice). An independent re-derivation from the holding — unwrap implemented from the `mgAudioUnpack` spec, key parsed from `assets.js` at run time — gives **67/67**: header assert passes → unwrap → payload opens with a valid ISO-BMFF `ftyp` box (`M4A ` brand) → ffprobe reads **AAC** (67/67). Total duration **4,408.376 s — exactly the seat census **, reproduced by the independent implementation. Proving artefact: `sfx/hit.mga`, wrapped sha256 `fccb36d2…` (3,975 B) → unwrapped `hit.m4a` sha256 `a90fea47…` (3,959 B); ffprobe AAC, 44,100 Hz, mono, 0.577 s.
+**Proof (Melting Girls, the only carrier in either corpus).** All 67 `.mga` files live inside `resources/app.asar`, under `game/assets/audio/` (30 BGM + 16 SFX + 21 voice). An independent re-derivation from the holding — unwrap implemented from the `mgAudioUnpack` spec, key parsed from `assets.js` at run time — gives **67/67**: header assert passes → unwrap → payload opens with a valid ISO-BMFF `ftyp` box (`M4A ` brand) → ffprobe reads **AAC** (67/67). Total duration **4,408.376 s — exactly the seat census of record**, reproduced by the independent implementation. Proving artefact: `sfx/hit.mga`, wrapped sha256 `fccb36d2…` (3,975 B) → unwrapped `hit.m4a` sha256 `a90fea47…` (3,959 B); ffprobe AAC, 44,100 Hz, mono, 0.577 s.
 
 **Routing.** A `.mga` file handed to this family is identified by the route above and unwrapped seat-side for census through the existing audio paths — it is never measured as a plain audio file, never given a fabricated codec by `census_audio_tree`, and never reported as an unknown format on the strength of its extension.
+
+## Guardrails
+
+- Preconditions: the audio tree, single audio file, or FSB5 bank is in hand in the form the chosen tool reads (headers for the census; the bank itself for decode/extract).
+- Forbidden: claiming decoded output from the header census — census measures headers, decode produces PCM; marking a class extracted on the extractor route without the byte-identity proof against the native decoder.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the audio censuses (header tree census, single-file measurements, FSB5 container census, Bink census) and the FSB5 outputs: native-decoder PCM and extracted streams.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: the two FSB5 output routes' PCM outputs are proven byte-identical before either is cited; census counts are deterministic over the same files.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

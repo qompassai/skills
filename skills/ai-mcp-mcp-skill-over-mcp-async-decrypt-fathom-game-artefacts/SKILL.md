@@ -2,11 +2,21 @@
 name: ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-game-artefacts
 description: >-
   Decrypt protected game artefacts with fathom: census an IL2CPP crypto construction into an evidenced fathom-crypto-construction/1 spec, decrypt Rijndael blob sets under a confirmed spec, and decrypt repeating-XOR UnityFS sets with known-plaintext key recovery — every output mechanically verified before it lands. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_il2cpp_crypto`, `decrypt_blob_set`, `decrypt_xor_unityfs_set`. Use when an IL2CPP title's asset encryption must be evidenced into a spec, a blob set must be decrypted under a confirmed spec, or a set of XOR-carried (.je-class) UnityFS bundles must be decrypted. Trigger keywords: census_il2cpp_crypto, decrypt_blob_set, decrypt_xor_unityfs_set, fathom-crypto-construction, IL2CPP crypto, Rijndael, XOR UnityFS, .je.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_il2cpp_crypto
+    - decrypt_blob_set
+    - decrypt_xor_unityfs_set
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom decryption — IL2CPP crypto constructions, spec-driven blob sets, XOR UnityFS sets
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -47,7 +57,7 @@ IL2CPP crypto-construction census over a title's indexed IL2CPP artefacts (an il
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_il2cpp_crypto({
@@ -55,7 +65,7 @@ census_il2cpp_crypto({
 })
 ```
 
-Suite contract eval (games-remainder, RUN 2026-12-19): no indexed IL2CPP artefact set with a crypto construction exists in the fixture tree; the graded leg (target the unity-data-dir Fixture_Data) grades its contract behaviour on an unindexed target. The construction-evidencing shape is the live schema's contract. Example args are the minimal schema-valid form; binary/metadata/assets are the optional evidence inputs the schema names.
+Suite contract eval (games-remainder, RUN 2026-12-19): no indexed IL2CPP artefact set with a crypto construction exists in the fixture tree; the graded leg (target the unity-data-dir Fixture_Data) grades the tool's contract behaviour on an unindexed target. The construction-evidencing shape is the live schema's contract. Example args are the minimal schema-valid form; binary/metadata/assets are the optional evidence inputs the schema names.
 
 ### Output and verification
 
@@ -77,7 +87,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_il2cpp_crypto 4/4 PASS: the contract leg on the unindexed target, plus the missing-target, wrong-format, and malformed-args legs. Contract-only coverage: no IL2CPP crypto fixture (indexed artefacts + GameAssembly + metadata + assets) exists; only contract behaviour was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_il2cpp_crypto 4/4 PASS: the contract leg on the unindexed target, plus the missing-target, wrong-format, and malformed-args legs. Contract-only coverage: no IL2CPP crypto fixture (indexed artefacts + GameAssembly + metadata + assets) exists; only contract behaviour was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `decrypt_blob_set`
@@ -99,7 +109,7 @@ Decrypt a whole blob set (a tree, or one file) under a CONFIRMED fathom-crypto-c
 | `spec` | object | yes | A complete fathom-crypto-construction/1 construction spec object |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decrypt_blob_set({
@@ -131,7 +141,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decrypt_blob_set 4/4 PASS: the spec-validation contract (incomplete/malformed spec refused by name, validated before the target is resolved), plus the wrong-format and malformed-args legs. Contract-only coverage: no confirmed-spec + blob-set fixture exists; only the spec-validation contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decrypt_blob_set 4/4 PASS: the spec-validation contract (incomplete/malformed spec refused by name, validated before the target is resolved), plus the wrong-format and malformed-args legs. Contract-only coverage: no confirmed-spec + blob-set fixture exists; only the spec-validation contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `decrypt_xor_unityfs_set`
@@ -154,7 +164,7 @@ Decrypt a whole repeating-XOR UnityFS bundle set (the .je carrier class): the ke
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decrypt_xor_unityfs_set({
@@ -185,4 +195,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decrypt_xor_unityfs_set 4/4 PASS: the primary leg's honest manifest outcome on the stand-in target, the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decrypt_xor_unityfs_set 4/4 PASS: the primary leg's honest manifest outcome on the stand-in target, the honest wrong-format answer, and the missing/malformed legs.
+
+## Guardrails
+
+- Preconditions: the artefact set is in hand and, for blob-set decryption, the fathom-crypto-construction/1 spec is confirmed from this title's own census evidence before any decryption runs.
+- Forbidden: decrypting under an assumed or carried-over spec — the construction is censused into evidence first; recovering an XOR key from fewer known-plaintext bytes than the key length the set requires; landing any output that has not been mechanically verified.
+- Stop conditions: the spec does not confirm, the key does not verify, or a decrypted output fails its mechanical check — stop and name it; unverified plaintext is never landed.
+- Owner-escalation acts: censusing a new crypto construction class beyond the evidenced families stays a separate RE act under its own authorization.
+
+## Outputs
+
+- Artefacts: the evidenced crypto-construction spec (fathom-crypto-construction/1), the decrypted Rijndael blob sets, and the decrypted XOR UnityFS sets.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every decrypted output is mechanically verified before it lands (format identities and known-plaintext checks quoted with the result).
+- Failure output: the tool's refusal verbatim, naming the target it failed on

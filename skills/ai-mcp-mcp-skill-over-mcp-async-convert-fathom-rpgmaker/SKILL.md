@@ -2,11 +2,22 @@
 name: ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker
 description: >-
   Convert an RPG Maker MV holding into runnable builds with fathom's conversion family: the audio transcode that produces the Android route's .rpgmvm tree, the NW.js desktop conversion, the Cordova/Android conversion with its AVD boot discipline, and the screenshot pixel-compare verification of a desktop build against the vendor build. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `convert_mv_android`, `convert_mv_desktop`, `transcode_mv_audio`, `verify_mv_desktop`. Use when an RPG Maker MV holding must become a runnable Linux desktop build or a booting Android build, its encrypted audio must be transcoded for the Android route, or a converted desktop build must be verified against the vendor build before it is called equivalent. Trigger keywords: convert_mv_android, convert_mv_desktop, transcode_mv_audio, verify_mv_desktop, RPG Maker MV conversion, NW.js build, rpgmvm, Android APK conversion, MV verify, build-manifest.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - convert_mv_android
+    - convert_mv_desktop
+    - transcode_mv_audio
+    - verify_mv_desktop
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom RPG Maker MV conversion — transcode, desktop/Android conversion, desktop verification
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -40,12 +51,12 @@ Convert an RPG Maker MV holding to a booting Android build: Cordova wrap with th
 | Argument | Type | Required | Description |
 |---|---|---|---|
 | `appid` | string | no | Optional Cordova application id (default ai.qompass.c12convert) |
-| `gradle_dist` | string | no | Optional Gradle distribution directory (its bin/ leads PATH; the workstation's system gradle is a broken shim) |
+| `gradle_dist` | string | no | Optional Gradle distribution directory (its bin/ leads PATH; primo's system gradle is a broken shim) |
 | `output_dir` | string | yes | The seat directory, under a configured target root |
 | `rpgmvm_dir` | string | yes | The rpgmvm/ tree from transcode_mv_audio, under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 convert_mv_android({
@@ -80,7 +91,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_mv_android 4/4 PASS: CONTRACT-ONLY coverage — no APK was built: the graded contract is the probed provider_unavailable refusal (gradle unprovisioned) on a valid MV tree, plus the missing-target, wrong-format, and malformed-args refusals. The conversion/boot happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_mv_android 4/4 PASS: CONTRACT-ONLY coverage — no APK was built: the graded contract is the probed provider_unavailable refusal (gradle unprovisioned) on a valid MV tree, plus the missing-target, wrong-format, and malformed-args refusals. The conversion/boot happy path is unproven by this suite.
 
 ---
 ## `convert_mv_desktop`
@@ -103,7 +114,7 @@ Convert an RPG Maker MV holding (www/ layout) to a runnable Linux build: the NW.
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 convert_mv_desktop({
@@ -138,7 +149,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_mv_desktop 4/4 PASS: the NW-version conversion on the rpgmaker-mv fixture (status complete, mv_desktop_convert finding with nw_version 0.82.0 and payload copied), plus the missing-target, wrong-format, and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_mv_desktop 4/4 PASS: the NW-version conversion on the rpgmaker-mv fixture (status complete, mv_desktop_convert finding with nw_version 0.82.0 and payload copied), plus the missing-target, wrong-format, and malformed-args refusals.
 
 ---
 ## `transcode_mv_audio`
@@ -161,7 +172,7 @@ Transcode an MV holding's encrypted audio tree for the Android route: every audi
 | `sample_audit` | integer | no | Optional audit sample size (default 12) |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 transcode_mv_audio({
@@ -196,7 +207,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). transcode_mv_audio 4/4 PASS: the www-root transcode contract on the rpgmaker-mv fixture (status complete, mv_audio_transcode finding; the fixture's zero-.rpgmvo tree yields the honest zero counts), plus the missing-target, wrong-format, and malformed-args refusals. The per-cue transcode/audit happy path over real .rpgmvo files is not exercised by this fixture.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). transcode_mv_audio 4/4 PASS: the www-root transcode contract on the rpgmaker-mv fixture (status complete, mv_audio_transcode finding; the fixture's zero-.rpgmvo tree yields the honest zero counts), plus the missing-target, wrong-format, and malformed-args refusals. The per-cue transcode/audit happy path over real .rpgmvo files is not exercised by this fixture.
 
 ---
 ## `verify_mv_desktop`
@@ -222,7 +233,7 @@ Verify a converted MV desktop build against the vendor build: both run under Xvf
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 verify_mv_desktop({
@@ -257,4 +268,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). verify_mv_desktop 4/4 PASS: CONTRACT-ONLY coverage — no pixel verdict was produced: the graded contract is the probed target_unavailable spawn refusal on a valid MV tree, plus the missing-target, wrong-format, and malformed-args refusals. The AE-threshold PASS/FAIL path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). verify_mv_desktop 4/4 PASS: CONTRACT-ONLY coverage — no pixel verdict was produced: the graded contract is the probed target_unavailable spawn refusal on a valid MV tree, plus the missing-target, wrong-format, and malformed-args refusals. The AE-threshold PASS/FAIL path is unproven by this suite.
+
+## Guardrails
+
+- Preconditions: the RPG Maker MV holding is in hand and the target route (desktop, Android, audio transcode, or verify) is the one the task names; the Android route's AVD boot discipline is available for the Android conversion.
+- Forbidden: calling a converted build equivalent before the screenshot pixel-compare against the vendor build passes; modifying the original holding — conversions read it, builds land elsewhere.
+- Stop conditions: the pixel-compare disagrees with the vendor build, or the Android build does not boot under the AVD discipline — stop and name the disagreement; the build is not called converted on a failed verify.
+- Owner-escalation acts: adopting a new conversion route or target platform stays an Owner / programme act.
+
+## Outputs
+
+- Artefacts: the runnable desktop (NW.js) and Android builds, the transcoded .rpgmvm audio tree, the build-manifest, and the verify result against the vendor build.
+- Homes: the calling lane's record home / the target project's tree; the original holding is never written.
+- Formats: the conversion tools' own build and manifest shapes; verify is a screenshot pixel-compare, reported with its numbers.
+- Verification: a desktop build is verified by pixel-compare against the vendor build; an Android build is verified by booting under the AVD discipline.
+- Failure output: the verify disagreement named with its numbers; no build is issued as equivalent on a failed verify.

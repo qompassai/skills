@@ -2,18 +2,30 @@
 name: ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-processes
 description: >-
   Work a seat target at the process level with fathom: run allowlisted programs confined with captured output and hashes, dissect live structures into typed layouts (one window, or many instances compared), and dry-run then apply symmetric fathom-patch-script/1 patch scripts. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `capture_process`, `dissect_compare`, `dissect_structure`, `patch_apply`, `patch_check`. Use when an allowlisted helper program must be run confined with its output captured as evidence, a live structure's typed layout must be recovered or instances compared to isolate a changed field, or a patch script must be checked and then applied or reverted against a seat target. Trigger keywords: capture_process, dissect_compare, dissect_structure, patch_apply, patch_check, fathom-patch-script/1, structure dissection, patch script, allow_programs.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - capture_process
+    - dissect_compare
+    - dissect_structure
+    - patch_apply
+    - patch_check
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom process work — confined capture, structure dissection, and patch scripts
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-Three acts, one order of operations: capture → dissect → patch. `capture_process` is the family's only non-seat verb and its gate is a config allowlist (allow_programs, by program name) — in the eval harness it is refusal-contract-only because the runner sandbox cannot set allow_programs (finding OBS-F2). The dissect pair reads live memory through the seat handle; the patch pair is the family's write edge: `patch_check` is the mandatory dry-run and `patch_apply` (execute-class) is the only verb here that writes target memory, all-or-nothing on enable and byte-exact on disable, with every apply recorded in the session table. In the eval suite the seat tools carry refusal-contract-only coverage; capture's happy path is likewise unproven there. Two pre-existing pass skills cover neighbouring practice — `ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures` (structure work) and `ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts` (scripted patching over the seat); this folded skill is the tool-coverage record and cross-references both without duplicating them.
+Three acts, one order of operations: capture → dissect → patch. `capture_process` is the family's only non-seat verb and its gate is a config allowlist (allow_programs, by program name) — in the eval harness it is refusal-contract-only because the runner sandbox cannot set allow_programs (finding OBS-F2). The dissect pair reads live memory through the seat handle; the patch pair is the family's write edge: `patch_check` is the mandatory dry-run and `patch_apply` (execute-class) is the only verb here that writes target memory, all-or-nothing on enable and byte-exact on disable, with every apply recorded in the session table. In the eval suite the seat tools carry refusal-contract-only coverage; capture's happy path is likewise unproven there. Two pre-existing lane skills cover neighbouring practice — `ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures` (structure work) and `ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts` (scripted patching over the seat); this folded skill is the tool-coverage record and cross-references both without duplicating them.
 
 ## The workflow — how the family composes
 
@@ -23,7 +35,7 @@ Three acts, one order of operations: capture → dissect → patch. `capture_pro
 4. **`patch_apply` executes one symmetric half**: mode=enable asserts the originals then writes, all-or-nothing — a failed assert means nothing was written, and a partial apply is not a state this tool produces; mode=disable restores the enable record's captured originals byte-exactly. Every apply appends a patch record carrying the seat session's named-gap authorisation to the session table at path — read that record back, and after a disable verify the restored bytes against the captured originals.
 5. **Refusal discipline**: seat tools take seat-<16 hex> handles only (a bare PID refuses invalid_request); an unrecorded handle refuses access_denied and nothing is written. A refusal at any step stops the order — no patching over an unchecked script, no dissecting a target the seat did not issue.
 
-The pass skills `ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures` and `ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts` carry the deeper seat practice; this skill is the per-tool contract record for the five verbs.
+The lane skills `ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures` and `ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts` carry the deeper seat practice; this skill is the per-tool contract record for the five verbs.
 
 ## `capture_process`
 
@@ -42,7 +54,7 @@ Run an allowlisted command confined, capturing output, exit, timing, and hashes
 |---|---|---|---|
 | `command` | array | yes | argv; the program must be allowlisted by name in config |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 capture_process({
@@ -76,7 +88,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). capture_process 3/3 PASS: the allow_programs access_denied refusal (the harness cannot allowlist programs — finding OBS-F2), the empty-argv refusal firing before the allowlist check, and the execute-class default-deny refusal. REFUSAL-CONTRACT-ONLY coverage: the happy path (a confined run's captured output) is unproven by this suite — it needs a runner config extension, not a fathom change — and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). capture_process 3/3 PASS: the allow_programs access_denied refusal (the harness cannot allowlist programs — finding OBS-F2), the empty-argv refusal firing before the allowlist check, and the execute-class default-deny refusal. REFUSAL-CONTRACT-ONLY coverage: the happy path (a confined run's captured output) is unproven by this suite — it needs a runner config extension, not a fathom change — and is not claimed here.
 
 ---
 ## `dissect_compare`
@@ -100,11 +112,11 @@ Dissect two or more instances of one structure in a seat target: the shared type
 | `size` | integer | yes | Window size in bytes |
 | `target` | string | yes | Seat-session handle issued for the target (seat-<16 hex>); a bare PID is never accepted |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 dissect_compare({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "addresses": [
     "0x1000",
     "0x2000"
@@ -135,7 +147,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). dissect_compare 1/1 PASS: the access_denied refusal for a well-formed call against an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). dissect_compare 1/1 PASS: the access_denied refusal for a well-formed call against an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `dissect_structure`
@@ -160,11 +172,11 @@ Dissect one structure window in a seat target into a typed field layout (offset,
 | `size` | integer | yes | Window size in bytes |
 | `target` | string | yes | Seat-session handle issued for the target (seat-<16 hex>); a bare PID is never accepted |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 dissect_structure({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "address": "0x1000",
   "size": 64
 })
@@ -192,7 +204,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). dissect_structure 2/2 PASS: the access_denied refusal for an unrecorded seat handle, and the bare-PID invalid_request refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). dissect_structure 2/2 PASS: the access_denied refusal for an unrecorded seat handle, and the bare-PID invalid_request refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `patch_apply`
@@ -215,11 +227,11 @@ Apply one symmetric half of a patch script to a seat target (mode=enable writes 
 | `script` | — | yes | A patch script (fathom-patch-script/1) as JSON text or a JSON object: {format, name, patches: [{name, site, expect, write}]} — data, never code |
 | `target` | string | yes | Seat-session handle issued for the target (seat-<16 hex>); a bare PID is never accepted |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 patch_apply({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "script": {
     "format": "fathom-patch-script/1",
     "name": "evalpatch",
@@ -254,7 +266,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`patch_check (this skill)`** — dry-runs the script and writes nothing. Applying is this tool, and only after the check.
-- **`ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts (pass skill)`** — the pre-existing pass skill for scripted patching over the seat — a different artefact; this folded skill covers the patch_apply/patch_check tool contract.
+- **`ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts (lane skill)`** — the pre-existing lane skill for scripted patching over the seat — a different artefact; this folded skill covers the patch_apply/patch_check tool contract.
 
 ### Failure modes
 
@@ -264,7 +276,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). patch_apply 2/2 PASS: the access_denied refusal for a well-formed script against an unrecorded seat handle (nothing written), and the zero-patch invalid_request refusal firing before any seat work. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). patch_apply 2/2 PASS: the access_denied refusal for a well-formed script against an unrecorded seat handle (nothing written), and the zero-patch invalid_request refusal firing before any seat work. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `patch_check`
@@ -285,11 +297,11 @@ Dry-run a patch script against a seat target: parse it, resolve every site (AOB 
 | `script` | — | yes | A patch script (fathom-patch-script/1) as JSON text or a JSON object: {format, name, patches: [{name, site, expect, write}]} — data, never code |
 | `target` | string | yes | Seat-session handle issued for the target (seat-<16 hex>); a bare PID is never accepted |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 patch_check({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "script": {
     "format": "fathom-patch-script/1",
     "name": "evalpatch",
@@ -331,4 +343,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). patch_check 3/3 PASS: the access_denied refusal after a clean parse (proving the script shape), the foreign-format refusal, and the malformed-site refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). patch_check 3/3 PASS: the access_denied refusal after a clean parse (proving the script shape), the foreign-format refusal, and the malformed-site refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+
+## Guardrails
+
+- Preconditions: the seat target is named and the program to run is on the seat's allow_programs allowlist; patch scripts are fathom-patch-script/1 and are dry-run (patch_check) before any patch_apply.
+- Forbidden: running a program not on the allowlist, or widening the allowlist from inside this skill; applying a patch that has not passed patch_check in the same session; leaving a patch applied that the task asked to revert — apply and revert are symmetric and both are verified.
+- Stop conditions: patch_check disagrees with the target's current bytes, or a dissection window does not close over the structure — stop and name it; no patch is forced onto a mismatched target.
+- Owner-escalation acts: allowlist changes and any target outside the seat's named-gap authorization stay Owner acts.
+
+## Outputs
+
+- Artefacts: the confined capture (program output + hashes), the typed structure layouts (single-window and multi-instance comparisons), and the patch check/apply/revert results.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: captures are hashed at capture time; a patch is verified by read-back after apply and after revert; structure layouts reproduce over the same instances.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

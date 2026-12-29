@@ -16,24 +16,37 @@ description: >-
   inspect_mhy1_container, inspect_protected_bundle, mhy1, .blk, MPAB1, MPSC1,
   protected bundle, protected metadata, repacked metadata, media object
   extraction.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - decode_mhy1_container
+    - decode_mhy1_payload
+    - decode_protected_metadata
+    - extract_unity_media_objects
+    - inspect_mhy1_container
+    - inspect_protected_bundle
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom protected Unity — mhy1 containers, protected bundles, protected metadata, media extraction
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-The protection family, and its discipline is the point: inspection never decrypts, a missing key is stated and never guessed, a decode that fails a fit stage writes no partial output, and every block or object is accounted — decoded with its hash, or failed with its named reason. Two mhy1 decode routes exist because decoder provenance matters: `decode_mhy1_container` goes through the operator-configured ooz decoder, `decode_mhy1_payload` decodes in-process with the project Kraken decoder and consults nothing external. Honesty note, stated once for the whole skill: in the RUN games-remainder suite, extract_unity_media_objects is proven happy-path on the harvested data directory, while the mhy1 trio, inspect_protected_bundle, and decode_protected_metadata are CONTRACT-ONLY — no .blk, MPAB1/MPSC1, or repacked-metadata fixture exists, so the run proved their refusal contracts and this skill claims nothing more for them.
+The protection family, and its discipline is the point: inspection never decrypts, a missing key is stated and never guessed, a decode that fails a fit stage writes no partial output, and every block or object is accounted — decoded with its hash, or failed with its named reason. Two mhy1 decode routes exist because decoder provenance matters: `decode_mhy1_container` goes through the operator-configured ooz decoder, `decode_mhy1_payload` decodes in-process with the estate Kraken decoder and consults nothing external. Honesty note, stated once for the whole skill: in the RUN games-remainder suite, extract_unity_media_objects is proven happy-path on the harvested data directory, while the mhy1 trio, inspect_protected_bundle, and decode_protected_metadata are CONTRACT-ONLY — no .blk, MPAB1/MPSC1, or repacked-metadata fixture exists, so the run proved their refusal contracts and this skill claims nothing more for them.
 
 ## The workflow — how the family composes
 
 1. **Inspect before decode, always.** `inspect_mhy1_container` on a .blk (header facts after the mhynewec transform; the full bundle index when an Oodle decoder is configured — read blocks_match_payload and payload_accounting_note before believing the arithmetic) and `inspect_protected_bundle` on an .pab/.pscn (header, extents and hashes, encryption indicators, sidecar-manifest join). A target of the wrong family refuses by name — the refusal names what the file is not.
 2. **Protected-bundle discipline:** `inspect_protected_bundle` never decrypts. Encryption indicators are indicators, not keys; a missing key is stated per file, never guessed, brute-forced, or borrowed from another title. There is no protected-bundle decode verb in this family — the census is the deliverable until a key is supplied through a route that names it.
-3. **mhy1 decode — choose the route by provenance:** `decode_mhy1_payload` (project Kraken, in-process, nothing external consulted) is the default; `decode_mhy1_container` when the operator-configured ooz decoder is the provenance . Either way: entries reassembled from the uncompressed space, verified against index sizes, SHA-256 hashed, and every block accounted — decoded with its hash or failed with its named reason.
+3. **mhy1 decode — choose the route by provenance:** `decode_mhy1_payload` (estate Kraken, in-process, nothing external consulted) is the default; `decode_mhy1_container` when the operator-configured ooz decoder is the provenance of record. Either way: entries reassembled from the uncompressed space, verified against index sizes, SHA-256 hashed, and every block accounted — decoded with its hash or failed with its named reason.
 4. **`decode_protected_metadata`** for a repacked IL2CPP metadata file: the fit proceeds stage by stage from in-file anchors (literal chain, heap anchors, ECMA token series); any stage failure refuses by name with NO partial output — check the output directory is empty of reconstruction before reporting. On success, read the manifest's recovered / synthesized / refused lists before using the reconstructed v29 file, and header-check it with `census_il2cpp_metadata` (Unity census skill). A standard, unprotected metadata file refuses here by design — it belongs to the census.
 5. **`extract_unity_media_objects`** for a *_Data directory's media: AudioClip stream bytes verbatim (never decoded, never played), AnimationClip curve data as JSON documents, Texture2Ds as census-only entries — pixel work routes to `decode_unity_textures` (games extraction skill), clip decode to `extract_unity_audio_clips`. Reconcile the manifest against `census_unity_media_objects` (games census skill) and read its coverage block, not just its status.
 
@@ -54,7 +67,7 @@ Decode one miHoYo mhy1 block container (.blk, Zenless Zone Zero) end to end:    
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_mhy1_container({
@@ -75,7 +88,7 @@ Verify:
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`decode_mhy1_payload (this skill)`** — the same container decoded in-process by the project Kraken decoder, no external decoder configured or consulted. Choose by decoder provenance: configured ooz here, project Kraken there.
+- **`decode_mhy1_payload (this skill)`** — the same container decoded in-process by the estate Kraken decoder, no external decoder configured or consulted. Choose by decoder provenance: configured ooz here, estate Kraken there.
 - **`inspect_mhy1_container (this skill)`** — the read-only header + bundle-index census. Inspect first; decode when entries are the deliverable.
 
 ### Failure modes
@@ -87,12 +100,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_mhy1_container 4/4 PASS: the .blk-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MHY1 .blk fixture exists, so no container was decoded in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_mhy1_container 4/4 PASS: the .blk-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MHY1 .blk fixture exists, so no container was decoded in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `decode_mhy1_payload`
 
-Decode one miHoYo mhy1 block container (.blk, Zenless Zone Zero) end to end with the project Kraken decoder: every sub-container's payload blocks are descrambled and decompressed in-process (Oodle Kraken; no external decoder is configured or consulted), entries are reassembled from the uncompressed space, verified against their index sizes and SHA-256 hashed; every block is accounted in the document — decoded with its hash, or failed with its named reason
+Decode one miHoYo mhy1 block container (.blk, Zenless Zone Zero) end to end with the estate Kraken decoder: every sub-container's payload blocks are descrambled and decompressed in-process (Oodle Kraken; no external decoder is configured or consulted), entries are reassembled from the uncompressed space, verified against their index sizes and SHA-256 hashed; every block is accounted in the document — decoded with its hash, or failed with its named reason
 
 - Provider: `unity` · class: `read` ·
   profile packs: `games` (and `full`)
@@ -107,7 +120,7 @@ Decode one miHoYo mhy1 block container (.blk, Zenless Zone Zero) end to end with
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_mhy1_payload({
@@ -119,16 +132,16 @@ Suite call args (games-remainder, RUN 2026-12-19): target was the unity-nonbundl
 
 ### Output and verification
 
-One miHoYo mhy1 block container (.blk) decoded end to end with the project Kraken decoder: every sub-container's payload blocks are descrambled and decompressed in-process (Oodle Kraken; no external decoder is configured or consulted), entries are reassembled from the uncompressed space, verified against their index sizes and SHA-256 hashed; every block is accounted in the document — decoded with its hash, or failed with its named reason.
+One miHoYo mhy1 block container (.blk) decoded end to end with the estate Kraken decoder: every sub-container's payload blocks are descrambled and decompressed in-process (Oodle Kraken; no external decoder is configured or consulted), entries are reassembled from the uncompressed space, verified against their index sizes and SHA-256 hashed; every block is accounted in the document — decoded with its hash, or failed with its named reason.
 
 Verify:
 - Reconcile every block in the document: decoded-with-hash or failed-with-reason.
 - Check reassembled entries against their index sizes before citing their hashes.
-- Record that the decode was in-process (project Kraken) — no external decoder's output may be attributed to this tool.
+- Record that the decode was in-process (estate Kraken) — no external decoder's output may be attributed to this tool.
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`decode_mhy1_container (this skill)`** — the same decode through the operator-configured ooz decoder. Choose by decoder provenance: project Kraken in-process here, configured ooz there.
+- **`decode_mhy1_container (this skill)`** — the same decode through the operator-configured ooz decoder. Choose by decoder provenance: estate Kraken in-process here, configured ooz there.
 - **`inspect_mhy1_container (this skill)`** — the read-only header + bundle-index census of the same container. Inspect first.
 
 ### Failure modes
@@ -140,7 +153,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_mhy1_payload 4/4 PASS: the .blk-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MHY1 .blk fixture exists, so no container was decoded in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_mhy1_payload 4/4 PASS: the .blk-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MHY1 .blk fixture exists, so no container was decoded in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `decode_protected_metadata`
@@ -161,7 +174,7 @@ Invert the vendor-protected IL2CPP metadata repack characterised by the Hypnosis
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_protected_metadata({
@@ -195,7 +208,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_protected_metadata 4/4 PASS: the stage refusal contract ('literal chain' fit failure, no partial output), the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no protected (repacked) IL2CPP metadata fixture exists, so no metadata was reconstructed in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_protected_metadata 4/4 PASS: the stage refusal contract ('literal chain' fit failure, no partial output), the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no protected (repacked) IL2CPP metadata fixture exists, so no metadata was reconstructed in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `extract_unity_media_objects`
@@ -216,7 +229,7 @@ Extract the media payloads of a Unity *_Data directory into an output directory 
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_unity_media_objects({
@@ -251,7 +264,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_unity_media_objects 4/4 PASS: the happy-path extraction of the harvested data directory (status complete, unity_media_extract finding, coverage examined 2/total 2), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_unity_media_objects 4/4 PASS: the happy-path extraction of the harvested data directory (status complete, unity_media_extract finding, coverage examined 2/total 2), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
 
 ---
 ## `inspect_mhy1_container`
@@ -271,7 +284,7 @@ Census one miHoYo mhy1 block container (.blk, Zenless Zone Zero): the header fac
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_mhy1_container({
@@ -293,7 +306,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`decode_mhy1_container (this skill)`** — decodes the same container end to end through the configured ooz decoder. The read-only index census is this tool; inspect first.
-- **`decode_mhy1_payload (this skill)`** — the in-process project-Kraken decode of the same container. Inspection is this tool.
+- **`decode_mhy1_payload (this skill)`** — the in-process estate-Kraken decode of the same container. Inspection is this tool.
 - **`inspect_protected_bundle (this skill)`** — the MPAB1/MPSC1 protected-bundle census — a different protection family. mhy1 .blk containers are this tool.
 
 ### Failure modes
@@ -305,7 +318,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_mhy1_container 4/4 PASS: the .blk-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MHY1 .blk fixture exists, so no bundle index was produced in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_mhy1_container 4/4 PASS: the .blk-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MHY1 .blk fixture exists, so no bundle index was produced in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `inspect_protected_bundle`
@@ -325,7 +338,7 @@ Unity protected-bundle census (MPAB1 .pab, MPSC1 .pscn): header fields, body/pay
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_protected_bundle({
@@ -359,4 +372,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_protected_bundle 4/4 PASS: the magic refusal contract (naming the foreign magic), the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MPAB1/MPSC1 fixture exists, so no protected bundle was censused in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_protected_bundle 4/4 PASS: the magic refusal contract (naming the foreign magic), the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no MPAB1/MPSC1 fixture exists, so no protected bundle was censused in the run — the happy path is unproven and this skill does not claim it.
+
+## Guardrails
+
+- Preconditions: the protected Unity artefact is in hand in the form the chosen tool reads (mhy1 .blk container, MPAB1/MPSC1 bundle, repacked metadata file, or *_Data directory).
+- Forbidden: decrypting a protected bundle — the MPAB1/MPSC1 census never decrypts; treating the two mhy1 decoder routes as interchangeable without the route the task names; dropping a media object whose disposition is not verbatim extraction — every object lands with its per-class disposition named.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: inverting a repack class not yet recovered, or extracting beyond the named-gap authorization, stays an Owner / programme act.
+
+## Outputs
+
+- Artefacts: the mhy1 container inspection and decode (by the named route), the protected-bundle census, the inverted protected metadata, and the *_Data media-object extraction with per-class dispositions.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: decode routes are verified against the container's own identities; extraction accounts for every media object with its disposition, none silently skipped.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

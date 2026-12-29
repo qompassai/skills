@@ -7,13 +7,17 @@ description: >-
   location by signature and self-validation, descriptor-derived
   tables, per-record-class transforms, loud-failure identities,
   decoded.json + manifest.json outputs. Proven on one instance
-  (the ZZZ build decoded by the M5 static-RE pass). Use when a
-  pass faces an MHY-packed IL2CPP title's metadata, needs its
+  (the ZZZ build decoded by the M5 static-RE lane). Use when a
+  lane faces an MHY-packed IL2CPP title's metadata, needs its
   image/method tables or token-to-name resolution, or is
   checking whether a new build still matches the packing
   class. Trigger keywords: packed IL2CPP, MHY metadata,
   global-metadata.dat, startup-metadata.dat,
   decode_packed_il2cpp_metadata, packed metadata descriptor.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-packed-decoder-20261217
+  content_label: sfw
 ---
 
 # Packed IL2CPP metadata — the fathom decoder
@@ -26,14 +30,14 @@ IL2CPP header, the tables the stock format indexes directly
 are relocated and resized by a descriptor struct inside
 GameAssembly, and several record classes sit under
 per-record transforms. Stock IL2CPP tooling reads none of
-it. The project's recovery of this packing class is the M5
-static-RE pass's record (the authoring machine
-`records/`,
+it. The estate's recovery of this packing class is the M5
+static-RE lane's record (hatch
+`~/workspace/zzz-runtime-dump-20261216/AMENDMENT-M5-20261217.md`,
 §P2 is the transform specification); the decoder is codified
 in fathom as the tool **`decode_packed_il2cpp_metadata`**
 (provider `managed`, Observe class; module
 `crates/fathom-managed/src/packed_il2cpp.rs` on the fathom
-mirror, the workstation `~/fathom`).
+mirror, primo `~/.GH/Qompass/fathom`).
 
 ## Inputs and outputs
 
@@ -61,7 +65,7 @@ Outputs:
   count and in-range characterisation).
 - `manifest.json` — input SHA-256s and sizes, the
   recovered descriptor directory, counts, and validation
-  outcomes; its evidence envelope carries the same
+  outcomes; the tool's evidence envelope carries the same
   facts as findings.
 
 ## How the decode works
@@ -161,8 +165,8 @@ an `image_assembly_identity` error and write nothing.
 ## Proven instance and evidence
 
 One instance is proven end to end: the Zenless Zone Zero
-build in the runtime-dump seat (the workstation
-`~/data`). The fathom tool
+build in the runtime-dump seat (primo
+`/mnt/bulk2/zzz-runtime-dump-20261216/`). The fathom tool
 reproduces the M5 reference decode exactly — 175 images,
 889,135 methods, 670,967 pairs, (image, token) bijection
 with zero collisions, and the ground-truth join at
@@ -177,9 +181,9 @@ corrupted-input unit control, and an env-gated seat test
 (`FATHOM_PACKED_IL2CPP_SEAT`, with
 `FATHOM_PACKED_IL2CPP_HEADS` and optionally
 `FATHOM_PACKED_IL2CPP_REFERENCE`) that re-runs the full
-acceptance when pointed at the artefacts. Pass record:
-the authoring machine
-`records/`.
+acceptance when pointed at the artefacts. Lane record:
+hatch
+`~/workspace/zzz-runtime-dump-20261216/FATHOM-CODIFY-RECORD.md`.
 
 ## Limits — read before reuse
 
@@ -204,6 +208,21 @@ the authoring machine
   VM-obfuscated and was routed around, not penetrated
   (M5 record, named remainder).
 - The pair table is characterised, not interpreted: the
-  project's coverage rule for it is codegen-side (M5
+  estate's coverage rule for it is codegen-side (M5
   §P3), and pair semantics beyond the in-range count are
   not claimed here.
+
+## Guardrails
+
+- Preconditions: the title's global-metadata.dat carries the MHY packing (MHY-headed, with its startup-metadata.dat) and the descriptor validates by signature and self-validation before any table is read.
+- Forbidden: forcing the stock IL2CPP header parse onto a packed blob; emitting partial output from a decode whose validation identities failed — failure is loud and total, by design; claiming type/field table contents or type names this decoder does not emit.
+- Stop conditions: any validation identity fails — stop; the failure identity is the result, with no decoded.json or manifest.json issued from the failed run.
+- Owner-escalation acts: recovering a new packing class or packer stays a separate RE act under its own authorization; this skill decodes the proven MHY class only.
+
+## Outputs
+
+- Artefacts: decoded.json + manifest.json: the descriptor-derived tables (image and method tables, token-to-name resolution) for the packed build.
+- Homes: the calling lane's record home; this skill writes nothing of its own.
+- Formats: decoded.json + manifest.json in the decoder's own shapes, with the validation identities recorded.
+- Verification: the decode self-validates: descriptor signature and self-validation, per-record-class transforms, and the loud-failure identities all pass before output lands.
+- Failure output: the failed validation identity named verbatim; no partial output is issued.

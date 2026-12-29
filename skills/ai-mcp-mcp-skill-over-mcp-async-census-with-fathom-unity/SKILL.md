@@ -15,11 +15,23 @@ description: >-
   census_unity_monobehaviours, census_unityfs_clips,
   expand_unity_monobehaviours, Addressables catalog, global-metadata.dat,
   MonoBehaviour census, UnityFS clips, AnimationClip census.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_addressables
+    - census_il2cpp_metadata
+    - census_unity_monobehaviours
+    - census_unityfs_clips
+    - expand_unity_monobehaviours
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Unity census — Addressables, IL2CPP metadata, MonoBehaviours, UnityFS clips
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -59,7 +71,7 @@ Census a Unity Addressables content catalog (catalog.bin BinaryStorageBuffer ver
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_addressables({
@@ -95,7 +107,46 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_addressables 4/4 PASS: the missing-catalog refusal contract on a catalog-less data directory, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Addressables catalog fixture exists, so no address map was produced in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_addressables 4/4 PASS: the missing-catalog refusal contract on a catalog-less data directory, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Addressables catalog fixture exists, so no address map was produced in the run — the happy path is unproven and this skill does not claim it.
+
+### Addendum 2026-12-20 — happy path PROVEN; counting bases pinned (TOOLING-GAP-250-1 cured)
+
+The CONTRACT-ONLY verdict above stands as the 2026-12-19 record
+and is superseded for the happy path by this dated addendum
+(hero-review rule 13: the correction is written into the record
+that carried the original verdict). Under **fathom 0.9.12** the
+rung **succeeds** on a real catalog whose key data carries
+non-string tags — the tag-4 refusal of TOOLING-GAP-250-1 does
+not fire. Proven on Succubus Successor (Unity 2022.3.62f2 Mono;
+closure census of record, hatch
+`~/workspace/pixel-art-re-20261220/succubus-successor-delilahs-juicy-journey/CLOSURE.md`
+§4d; seat artefact `fathom/census_addressables.json`, sha256
+`62e7ae82…`): locator `AddressablesMainContentCatalog`, build
+hash `a490360dbf2566de000bf411cb002454`, catalog sha256
+`c7bd0168…` — **268 keys, 150 locations, 34 resource types,
+4 provider ids** (AssetBundleProvider 32, BundledAssetProvider
+79, LegacyResourcesProvider 36, unscoped 3).
+
+**Counting-basis discipline (the reason this addendum exists).**
+The same catalog was censused in-lane from its JSON surface in
+RECORD #250 as **128 internal ids**, and the two figures were
+nearly litigated as a disagreement. They are three different
+bases, and every Addressables figure must name its basis:
+
+| Basis | What it counts | This catalog |
+|---|---|---|
+| keys | every entry in the catalog's key set (typed keys, not only strings) | **268** |
+| locations | every resource-location entry across all keys | **150** |
+| distinct internal ids | distinct `internal_id` values among the locations | **128** |
+
+A keys figure compared against an internal-ids figure is a
+counting-basis delta, not a discrepancy — reconcile by naming
+the bases, never by averaging, picking the larger, or
+re-running until the numbers agree. The same discipline
+applies to the sibling counts a lane meets beside this rung
+(e.g. a typedef row count vs an ECMA-335 table count, where
+title/pseudo rows are the delta). Resource types (34) and
+provider ids (4) are their own bases and are cited as such.
 
 ---
 ## `census_il2cpp_metadata`
@@ -118,7 +169,7 @@ Single-file census of one IL2CPP global-metadata.dat: header magic and version, 
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_il2cpp_metadata({
@@ -140,7 +191,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`decode_protected_metadata (protected-unity skill)`** — inverts the vendor-protected repack into a standard v29 metadata file. A standard metadata file's header census is this tool; a repacked file refuses here and routes there.
-- **`census_il2cpp_crypto (games pack, sibling pass)`** — the IL2CPP crypto census. The metadata header/section census is this tool.
+- **`census_il2cpp_crypto (games pack, sibling lane)`** — the IL2CPP crypto census. The metadata header/section census is this tool.
 - **`census_unity_monobehaviours (this skill)`** — MonoBehaviour headers of a *_Data directory. The metadata file's own header census is this tool.
 
 ### Failure modes
@@ -152,7 +203,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_il2cpp_metadata 4/4 PASS: the directory-target and truncated-file refusal contracts, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no global-metadata.dat fixture exists, so no section table was produced in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_il2cpp_metadata 4/4 PASS: the directory-target and truncated-file refusal contracts, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no global-metadata.dat fixture exists, so no section table was produced in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `census_unity_monobehaviours`
@@ -175,7 +226,7 @@ Typetree-independent MonoBehaviour census of a Unity *_Data directory: MonoBehav
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_unity_monobehaviours({
@@ -208,12 +259,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_unity_monobehaviours 4/4 PASS: the happy-path census of the harvested data directory (status complete, unity_monobehaviour_census finding, coverage exact), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_unity_monobehaviours 4/4 PASS: the happy-path census of the harvested data directory (status complete, unity_monobehaviour_census finding, coverage exact), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
 
 ---
 ## `census_unityfs_clips`
 
-Census the AnimationClips of every SerializedFile under a Unity data directory as one pipeline (UnityFS bundle -> SerializedFile -> object table -> AnimationClip curves): a coverage ledger in which every object is retained per class with byte totals and every clip is accounted as measured, no-keyframe, unsupported (compressed-rotation only), failed with a named reason, or excluded by the optional file / path_id selection (a bare path_id held by clips in several files is refused as ambiguous); per-clip curve accounting distinguishes held / stepped / continuous legacy curves from packed muscle tasks (streamed / dense / constant / discrete) with the task account checked against the binding table, plus the Phase 08 clipstats classes (constant / stepped / two-key / per-frame / sparse), tangent classes, hold segments and moving curves. The envelope's complete flag states coverage only (every source parsed, no object table truncated) and is never claimed over zero examined objects
+Census the AnimationClips of every SerializedFile under a Unity data directory as one pipeline (UnityFS bundle -> SerializedFile -> object table -> AnimationClip curves): a coverage ledger in which every object is retained per class with byte totals and every clip is accounted as measured, no-keyframe, unsupported (compressed-rotation only), failed with a named reason, or excluded by the optional file / path_id selection (a bare path_id held by clips in several files is refused as ambiguous); per-clip curve accounting distinguishes held / stepped / continuous legacy curves from packed muscle lanes (streamed / dense / constant / discrete) with the lane account checked against the binding table, plus the Phase 08 clipstats classes (constant / stepped / two-key / per-frame / sparse), tangent classes, hold segments and moving curves. The envelope's complete flag states coverage only (every source parsed, no object table truncated) and is never claimed over zero examined objects
 
 - Provider: `unity` · class: `observe` ·
   profile packs: `games` (and `full`)
@@ -231,7 +282,7 @@ Census the AnimationClips of every SerializedFile under a Unity data directory a
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_unityfs_clips({
@@ -243,7 +294,7 @@ Suite call args (games-remainder, RUN 2026-12-19): target was the harvested Fixt
 
 ### Output and verification
 
-The AnimationClips of every SerializedFile under a Unity data directory, censused as one pipeline (UnityFS bundle → SerializedFile → object table → AnimationClip curves): a coverage ledger in which every object is retained per class with byte totals and every clip is accounted as measured, no-keyframe, unsupported (compressed-rotation only), failed with a named reason, or excluded by the optional file / path_id selection. Per-clip curve accounting distinguishes held / stepped / continuous legacy curves from packed muscle tasks (streamed / dense / constant / discrete), with the task account checked against the binding table.
+The AnimationClips of every SerializedFile under a Unity data directory, censused as one pipeline (UnityFS bundle → SerializedFile → object table → AnimationClip curves): a coverage ledger in which every object is retained per class with byte totals and every clip is accounted as measured, no-keyframe, unsupported (compressed-rotation only), failed with a named reason, or excluded by the optional file / path_id selection. Per-clip curve accounting distinguishes held / stepped / continuous legacy curves from packed muscle lanes (streamed / dense / constant / discrete), with the lane account checked against the binding table.
 
 Verify:
 - Read the coverage ledger class by class: retained objects and per-clip dispositions must account for every AnimationClip the directory holds.
@@ -254,7 +305,7 @@ Verify:
 
 - **`census_unity_media_objects (games census skill)`** — counts the directory's AnimationClips among its media totals. The clip-internal curve accounting is this tool.
 - **`extract_unity_payloads (games extraction skill)`** — emits AnimationClip curve documents as files. The read-only clip census and its ledger are this tool.
-- **`census_animator_graph / census_animator_states (games pack, sibling pass)`** — Animator controller graphs and states. Raw AnimationClip curves are this tool.
+- **`census_animator_graph / census_animator_states (games pack, sibling lane)`** — Animator controller graphs and states. Raw AnimationClip curves are this tool.
 
 ### Failure modes
 
@@ -265,7 +316,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_unityfs_clips 4/4 PASS: the happy-path clip census of the harvested data directory (coverage ledger exact against the probed run), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_unityfs_clips 4/4 PASS: the happy-path clip census of the harvested data directory (coverage ledger exact against the probed run), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
 
 ---
 ## `expand_unity_monobehaviours`
@@ -286,7 +337,7 @@ Expand the MonoBehaviours of a Unity *_Data directory into named field values: e
 | `layout_variants` | array | no | Per-class layout variants to decode under, each "Namespace.Class=variant-name"; registered: TMPro.TextMeshProUGUI=2018-count-only-text-info |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 expand_unity_monobehaviours({
@@ -327,4 +378,19 @@ Three landed capabilities from the 2026-12-05 tooling-gaps tranche live inside t
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). expand_unity_monobehaviours 4/4 PASS: the happy-path expansion of the harvested data directory (status partial, unity_monobehaviour_expansion finding, coverage exact), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). expand_unity_monobehaviours 4/4 PASS: the happy-path expansion of the harvested data directory (status partial, unity_monobehaviour_expansion finding, coverage exact), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
+
+## Guardrails
+
+- Preconditions: the games census has fingerprinted the title and located its *_Data directories, and the artefact in hand matches the chosen tool (Addressables catalog, global-metadata.dat, *_Data directory, or SerializedFiles).
+- Forbidden: claiming MonoBehaviour field values from the header census — expansion is its own tool and its own rung; treating a typetree-independent read as a typed decode.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the Unity censuses: the Addressables address map, the IL2CPP metadata header/section table, the MonoBehaviour census and its named-field expansion, and the AnimationClip census.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census counts are deterministic over the same artefacts; expanded field values come only from the expansion tool, never inferred from headers.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

@@ -2,11 +2,20 @@
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise
 description: >-
   Census Wwise AKPK packages with fathom's two read-class Wwise tools: the container census (header/table reconciliation, language table, per-bank chunk inventory, wem tables) and the event→sound graph census (HIRC objects, Event Actions, wem resolution, cross-bank references). Covers 2 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_akpk_container`, `census_akpk_event_graph`. Use when a Wwise AKPK package (.pck) must be inventoried — its banks, chunks, languages, and wem tables — or its event→sound graph must be censused to learn which events resolve to which wem media and which references leave the package. Trigger keywords: census_akpk_container, census_akpk_event_graph, Wwise, AKPK, pck, sound bank, HIRC, wem, event graph, BKHD.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_akpk_container
+    - census_akpk_event_graph
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Wwise census — AKPK container inventory and event→sound graph
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -43,7 +52,7 @@ Census one Wwise AKPK package (a .pck container of .bnk sound banks and .wem med
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_akpk_container({
@@ -64,7 +73,7 @@ Verify:
 
 - **`census_akpk_event_graph (this skill)`** — the event->sound graph over the same package (HIRC objects, actions, wem resolution). The container/chunk inventory is this tool.
 - **`census_fsb5_container (games audio skill)`** — the FMOD bank census — the reader the refusal itself names for FSB5 bytes.
-- **`inspect_godot_pck (games remainder, another pass)`** — the Godot PCK census — the reader the refusal names for GDPC bytes.
+- **`inspect_godot_pck (games remainder, another lane)`** — the Godot PCK census — the reader the refusal names for GDPC bytes.
 
 ### Failure modes
 
@@ -74,7 +83,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_akpk_container 4/4 PASS: CONTRACT-ONLY coverage — no AKPK package was censused: the graded contract is the probed unsupported_target AKPK-magic refusal (which names the correct reader for the supplied bytes), plus the missing-target, wrong-format, and malformed-args refusals. The header/bank/wem-table census happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_akpk_container 4/4 PASS: CONTRACT-ONLY coverage — no AKPK package was censused: the graded contract is the probed unsupported_target AKPK-magic refusal (which names the correct reader for the supplied bytes), plus the missing-target, wrong-format, and malformed-args refusals. The header/bank/wem-table census happy path is unproven by this suite.
 
 ---
 ## `census_akpk_event_graph`
@@ -97,7 +106,7 @@ Census one Wwise AKPK package's event->sound graph (the HIRC object graph of eve
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_akpk_event_graph({
@@ -128,4 +137,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_akpk_event_graph 4/4 PASS: CONTRACT-ONLY coverage — no event graph was censused: the graded contract is the probed unsupported_target AKPK-magic refusal, plus the missing-target, wrong-format, and malformed-args refusals. The HIRC event-graph happy path (BKHD v135) is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_akpk_event_graph 4/4 PASS: CONTRACT-ONLY coverage — no event graph was censused: the graded contract is the probed unsupported_target AKPK-magic refusal, plus the missing-target, wrong-format, and malformed-args refusals. The HIRC event-graph happy path (BKHD v135) is unproven by this suite.
+
+## Guardrails
+
+- Preconditions: the Wwise AKPK package (.pck) is in hand as a file.
+- Forbidden: resolving a wem reference to a bank the package does not name; treating a cross-bank reference as resolved inside this package.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the AKPK container census (header/table reconciliation, language table, per-bank chunk inventory, wem tables) and the event→sound graph census (HIRC objects, Event Actions, wem resolution, cross-bank references named as leaving the package).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: header and tables reconcile mechanically; event→wem resolution is read from the HIRC graph, and unresolved references are named, not dropped.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

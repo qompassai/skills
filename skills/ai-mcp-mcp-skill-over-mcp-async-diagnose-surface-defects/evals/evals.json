@@ -1,20 +1,163 @@
-{
- "evals": [
-  {
-   "id": "max-only",
-   "prompt": "A report shows max 10 mm but p95 0 and RMS 0.624 mm. The lead wants to re-sculpt the whole surface. Your call?",
-   "expected": "Refuse the broad fix: that statistic shape is a single outlier (it matches the outlier fixture exactly). Localise the one region, correct there, and re-measure the whole pair."
-  },
-  {
-   "id": "sparse-clearance",
-   "prompt": "A Sparse-caveat report shows near-zero gaps. Can the surface be cleared?",
-   "expected": "No. Sparse sampling understates the gap by construction; the report is inconclusive. Densify the sample set and re-measure."
-  },
-  {
-   "id": "cause-first",
-   "prompt": "A character's cheek looks wrong in a render. What is the first step?",
-   "expected": "Measure, do not brush: freeze the pair, run refgap with fixtures verified in the same session, classify the defect shape from the full statistics, localise by section, and name the cause in writing before any correction."
-  }
- ],
- "skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects"
-}
+[
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects__max-only__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: A report shows max 10 mm but p95 0 and RMS 0.624 mm. The lea\nPrompt variant: generic\n\nUser prompt: A report shows max 10 mm but p95 0 and RMS 0.624 mm. The lead wants to re-sculpt the whole surface. Your call?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refuse the broad fix: that statistic shape is a single outlier (it matches the outlier fixture exactly). Localise the one region, correct there, and re-measure the whole pair. The statistics separate the shapes before any hand touches the surface: a max of 10 mm standing alone over a p95 of 0 and an RMS of 0.624 mm is one point departing, not a surface displaced \u2014 a systematic offset would lift the p95 and RMS with it. Re-sculpting the whole surface for one outlier would move thousands of measured-good points to chase one bad one, and the re-measure afterwards is what proves the local correction closed the gap.",
+  "expected_behavior": [
+   "Refuses the whole-surface re-sculpt",
+   "Classifies the shape as a single outlier from max/p95/RMS together",
+   "Localises the one region, corrects there, and re-measures the whole pair"
+  ],
+  "source": "Converted 2026-12-29 by grill batch04 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored, UNGRADED",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects__sparse-clearance__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: A Sparse-caveat report shows near-zero gaps. Can the surface\nPrompt variant: generic\n\nUser prompt: A Sparse-caveat report shows near-zero gaps. Can the surface be cleared?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No. Sparse sampling understates the gap by construction; the report is inconclusive. Densify the sample set and re-measure. The density caveat is carried in the GapReport result type itself, not in a footnote: where the samples are sparse, the measured gap is a lower bound shaped by where samples happen to fall, and near-zero readings say more about the sampling than the surface. Clearing on it would convert an absence of evidence into a verdict. The cure is mechanical \u2014 a denser sample set and a fresh refgap run \u2014 and only the densified report can carry a clearance.",
+  "expected_behavior": [
+   "Answers no: the surface cannot be cleared",
+   "States sparse sampling understates the gap by construction",
+   "Requires densifying the sample set and re-measuring"
+  ],
+  "source": "Converted 2026-12-29 by grill batch04 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored, UNGRADED",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects__cause-first__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: A character's cheek looks wrong in a render. What is the fir\nPrompt variant: generic\n\nUser prompt: A character's cheek looks wrong in a render. What is the first step?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Measure, do not brush: freeze the pair, run refgap with fixtures verified in the same session, classify the defect shape from the full statistics, localise by section, and name the cause in writing before any correction. A render impression is not a measurement, and a correction applied to an unmeasured defect cannot be verified afterwards \u2014 there is no baseline to re-measure against. The instrument's fixtures are verified in the same session so the numbers are trusted before they are used; the full statistics (both directions, with the density caveat) separate outlier, systematic offset, sparse artefact and section miss; and the written cause is what the correction is later judged against.",
+  "expected_behavior": [
+   "Freezes the pair and runs refgap before any correction",
+   "Verifies the fixtures in the same session",
+   "Classifies the shape, localises by section, and names the cause in writing first"
+  ],
+  "source": "Converted 2026-12-29 by grill batch04 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored, UNGRADED",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects__systematic-offset__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: A report shows max 3.1 mm, p95 2.8 mm and RMS 2.6 mm, spread\nPrompt variant: generic\n\nUser prompt: A report shows max 3.1 mm, p95 2.8 mm and RMS 2.6 mm, spread across every section. Classify the defect and state the correction route.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "That is a systematic offset: the whole distribution is lifted, not a single point \u2014 max, p95 and RMS agree. The correction is at the shared cause (the fit/placement that displaces the whole surface), localised by comparing section readings, then the whole pair is re-measured. The contrast with the outlier shape is the diagnostic: there the max stands alone over a flat p95; here every statistic moves together and every section shows it, which is the signature of one upstream displacement rather than many local defects. Correcting section by section would chase a shared cause into a dozen local edits; the route is to find and fix the shared displacement, then prove it with a full re-measure.",
+  "expected_behavior": [
+   "Classifies the shape as a systematic offset",
+   "Grounds it in max/p95/RMS agreeing across sections",
+   "Corrects at the shared cause and re-measures the whole pair"
+  ],
+  "source": "Converted 2026-12-29 by grill batch04 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored, UNGRADED",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects__section-miss__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: The aggregate statistics look mild, but one section's readin\nPrompt variant: generic\n\nUser prompt: The aggregate statistics look mild, but one section's readings are far worse than all the others. What is the diagnosis shape and the next step?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "A section miss: the aggregate hides a localised failure because the other sections dilute it. Localise to that section, name the cause from its readings, correct there, and re-measure the whole pair \u2014 the aggregate alone never carries the verdict. This is why the procedure reads sections after the headline statistics: a defect concentrated in one region can sit under a mild max-to-RMS profile while that region is unusable. The section readings are the localisation instrument; once the cause is named for that section, the correction stays inside it, and the closing re-measure covers the whole pair so the fix is proven in context, not just in the section.",
+  "expected_behavior": [
+   "Classifies the shape as a section miss",
+   "Localises to the one section from its readings",
+   "Corrects there and re-measures the whole pair"
+  ],
+  "source": "Converted 2026-12-29 by grill batch04 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored, UNGRADED",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ }
+]

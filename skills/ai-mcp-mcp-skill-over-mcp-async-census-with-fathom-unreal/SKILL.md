@@ -15,11 +15,24 @@ description: >-
   keywords: census_uasset, census_zen_package, inspect_iostore_container,
   inspect_uasset_package, inspect_unreal_pak, recover_zen_schema, uasset, Zen
   package, IoStore, utoc, unreal pak, usmap, schema recovery.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_uasset
+    - census_zen_package
+    - inspect_iostore_container
+    - inspect_uasset_package
+    - inspect_unreal_pak
+    - recover_zen_schema
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Unreal census — uasset packages, Zen packages, IoStore containers, paks, schema recovery
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -57,7 +70,7 @@ Census one Unreal .uasset package's export payloads (UE5 layout): per-export tag
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_uasset({
@@ -90,7 +103,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_uasset 4/4 PASS: the package-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no .uasset fixture exists, so no property stream was decoded in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_uasset 4/4 PASS: the package-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no .uasset fixture exists, so no property stream was decoded in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `census_zen_package`
@@ -115,7 +128,7 @@ Census one Unreal Zen (IoStore) package (zen-package/1): the offset-table-first 
 | `schema` | string | no | Optional .usmap schema path under a configured target root; enables unversioned-stream decoding |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_zen_package({
@@ -149,7 +162,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_zen_package 4/4 PASS: the header-validation refusal contract on a non-package input, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Zen package fixture exists, so no package was walked in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_zen_package 4/4 PASS: the header-validation refusal contract on a non-package input, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Zen package fixture exists, so no package was walked in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `inspect_iostore_container`
@@ -169,7 +182,7 @@ Census one Unreal IoStore container (.utoc): the header facts for any TOC versio
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_iostore_container({
@@ -202,7 +215,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_iostore_container 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore .utoc fixture exists, so no chunk directory was produced in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_iostore_container 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore .utoc fixture exists, so no chunk directory was produced in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `inspect_uasset_package`
@@ -222,7 +235,7 @@ Census one Unreal .uasset package summary: the name table, import map (class pac
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_uasset_package({
@@ -255,7 +268,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_uasset_package 4/4 PASS: the package-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no .uasset fixture exists, so no package summary was produced in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_uasset_package 4/4 PASS: the package-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no .uasset fixture exists, so no package summary was produced in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `inspect_unreal_pak`
@@ -276,7 +289,7 @@ Unreal Engine pak (versions 11 and 12) census: footer and index SHA-1 verificati
 | `encryption_key` | string | no | Optional pak encryption key: 64 hexadecimal characters (0x prefix accepted) or base64 for 32 bytes |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_unreal_pak({
@@ -314,7 +327,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_unreal_pak 4/4 PASS: the footer refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Unreal .pak fixture exists, so no pak index was verified in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_unreal_pak 4/4 PASS: the footer refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Unreal .pak fixture exists, so no pak index was verified in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `recover_zen_schema`
@@ -335,7 +348,7 @@ Recover the Zen unversioned-property schema (.usmap) of one Unreal Engine Window
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 recover_zen_schema({
@@ -369,4 +382,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). recover_zen_schema 4/4 PASS: the not-a-PE refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no PE fixture exists, so no schema was recovered in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). recover_zen_schema 4/4 PASS: the not-a-PE refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no PE fixture exists, so no schema was recovered in the run — the happy path is unproven and this skill does not claim it.
+
+## Guardrails
+
+- Preconditions: the Unreal artefact is in hand in the form the chosen tool reads (.uasset package, Zen package, .utoc container, .pak archive, or the shipping executable for schema recovery).
+- Forbidden: guessing a Zen schema the executable's reflection data does not carry; reporting a pak index entry as verified that the SHA-1 check did not verify.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the Unreal censuses: package summary map and export payloads, the Zen package walk, the IoStore chunk directory, the SHA-1-verified pak index, and the recovered .usmap schema.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: pak entries are SHA-1-verified against the index; census counts are deterministic over the same artefacts.
+- Failure output: the tool's refusal verbatim, naming the target it failed on
