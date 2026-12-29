@@ -15,18 +15,42 @@ description: >-
   matched across programs by instruction-byte hashes. Trigger keywords: fathom
   ghidra functions, list_functions, analyze_function, get_function_hash,
   p-code, call graph, diff_functions, find_similar_functions, entry points.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the fathom MCP server (live seat session or installed build) with a Ghidra program open in the seat.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - analyze_function
+    - diff_functions
+    - find_similar_functions
+    - get_bulk_function_hashes
+    - get_bulk_xrefs
+    - get_entry_points
+    - get_function_call_graph
+    - get_function_hash
+    - get_function_jump_targets
+    - get_function_labels
+    - get_function_pcode
+    - get_function_signature
+    - get_function_variables
+    - get_function_xrefs
+    - get_full_call_graph
+    - list_functions
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Ghidra functions — per-function analysis reads
 
-> Folded family skill. Coverage is per tool — every tool below carries a
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries a
 > one-line summary, and its full section (call shape, worked example,
 > verification, near-miss neighbours, failure modes, proof) lives in
 > `references/tool-catalogue.md`; the layer's coverage index maps each
-> tool to this skill. Generated from the tools' live schemas (fathom 0.9.9,
-> tools/list of 2026-12-19) plus reviewed operator enrichment. Where
-> this file and the live server disagree, the live server wins —
-> re-derive with `session_info` and a fresh tools/list.
+> tool to this skill. Generated from the tools' live schemas (fathom
+> 0.9.9, tools/list of 2026-12-19) plus reviewed operator enrichment.
+> Where this file and the live server disagree, the live server
+> wins — re-derive with `session_info` and a fresh tools/list.
 
 Sixteen read tools over one analysed program. They divide into the inventory (list_functions, get_entry_points), the per-function reads (analyze_function as the composite summary; signature, variables, labels, p-code, jump targets as the focused reads), the reference reads (get_function_xrefs, get_bulk_xrefs, both call graphs), and the identity reads (get_function_hash, get_bulk_function_hashes, diff_functions, find_similar_functions — all keyed on the SHA-256 over instruction bytes in address order). Precondition: the project is opened and analyzed (the projects skill); a DEFAULT-source signature means no prototype was ever set, and several honest empties (no labels, no variables, no jumps) are properties of the fixture's single straight-line entry function, proven as such by the ghidra suite (RUN 2026-12-19, fathom 0.9.9).
 
@@ -123,3 +147,18 @@ Every resolved call edge in the program (paged) Full section: `references/tool-c
 ## `list_functions`
 
 Function inventory with classifications and signatures; offset/limit page the retained rows Full section: `references/tool-catalogue.md`.
+
+## Guardrails
+
+- Preconditions: a Ghidra program is open in the fathom seat and the function addresses in play come from the live inventory, not from memory of another program.
+- Forbidden: asserting a function's identity across programs from anything but the instruction-byte hash route this skill names; treating a similarity score as an identity verdict.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the program in the seat is not the program the task names — stop and name it.
+- Owner-escalation acts: none in the read path; writes to the program belong to the authoring/annotation skills and their own authorizations.
+
+## Outputs
+
+- Artefacts: the function inventory and per-function readings (summary, signature, variables, labels, p-code, jump targets, xrefs, call graphs, instruction-byte hashes) and any diff or similarity result.
+- Homes: the calling lane's record home; this skill writes nothing of its own.
+- Formats: the fathom tools' own result shapes, with addresses and hashes quoted exactly as returned.
+- Verification: hash and xref results are re-runnable against the same program and reproduce exactly; cross-program matches cite the instruction-byte hash they rest on.
+- Failure output: the tool's error verbatim, naming the function or address it failed on.

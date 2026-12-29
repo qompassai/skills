@@ -1,11 +1,11 @@
 ---
 name: ai-mcp-mcp-skill-async-develop-twilight
 description: >-
-  Twilight — the SFW project's local-engines front desk: a Rust
+  Twilight — the SFW fleet's local-engines front desk: a Rust
   MCP server that detects and drives local model engines, and
   aligns fine-tuning and abliteration tracks for the
   lumen-side pipelines under intake, provenance, and
-  measurement gates. Installed on the workstation at /opt/twilight,
+  measurement gates. Installed on primo at /opt/twilight,
   version 0.3.0, registry identity ai.qompass/twilight, 12
   tools (twilight_info, engine_detect, engine_health,
   model_census, track_plan, dataset_manifest_create,
@@ -16,15 +16,20 @@ description: >-
   keywords: twilight, local engines, engine_detect,
   model_census, finetune_run, abliteration_run, Slice C,
   stage gate, CHECKLIST.md, ai.qompass/twilight.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires twilight installed on primo at /opt/twilight (estate MCP server, ai.qompass/twilight) and the Rust toolchain for source work.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # Twilight — local-engines front desk
 
 ## What twilight is (live evidence, 2026-12-19)
 
-- Purpose (the workstation `/opt/twilight/specs/server.json` and
+- Purpose (primo `/opt/twilight/specs/server.json` and
   `agent-card.json`, read 2026-12-19): "A local-engines
-  front desk for the SFW collection: detects and drives local
+  front desk for the SFW fleet: detects and drives local
   model engines, and aligns fine-tuning and abliteration
   tracks for the lumen-side pipelines under intake,
   provenance, and measurement gates."
@@ -51,7 +56,7 @@ description: >-
 
 ## Surface — 12 tools
 
-Per the installed agent card (the workstation
+Per the installed agent card (primo
 `/opt/twilight/specs/agent-card.json`, read 2026-12-19):
 
 | Tool | What it does (per the installed agent card) |
@@ -81,16 +86,16 @@ There is **no engine start/stop/load tool** in the 12.
 Driving an engine directly remains a mutation surface
 that does not exist yet (see Gate discipline).
 
-## Install and launch (the workstation)
+## Install and launch (primo)
 
-- Install : the workstation `/opt/twilight/bin/twilight`,
+- Install of record: primo `/opt/twilight/bin/twilight`,
   SHA-256
   `471ed199be2ab0bbd8f073d76072e1de5562b91098d61f262ad8090a75f7718f`
   (read 2026-12-19). Predecessors kept beside it:
-  `records/`,
-  `records/`,
-  `records/`.
-- Specs pair: the workstation `/opt/twilight/specs/server.json` +
+  `twilight.bak-20261211-pre-apps`,
+  `twilight.bak-20261215-xdg`,
+  `twilight.bak-20261216-pre-xdg-t3`.
+- Specs pair: primo `/opt/twilight/specs/server.json` +
   `/opt/twilight/specs/agent-card.json` (Twilight / 0.3.0
   / `ai.qompass/twilight`), generated 2026-12-11 by
   gunsmith 0.6.0 from source commit `b73f6ac`. That is the
@@ -111,7 +116,7 @@ that does not exist yet (see Gate discipline).
   dir defaults to the XDG state home (commits `d8f6296`,
   `778c6ec`); the binary's usage line is
   `twilight [--config <path>] [--tui] [--version] [paths] [job-runner --job <id>]`.
-- Twilight is idle-off by project doctrine: a stdio server
+- Twilight is idle-off by estate doctrine: a stdio server
   launched per client session, not a daemon. Do not start
   a standing service.
 
@@ -124,7 +129,7 @@ The read tools (`twilight_info`, `engine_detect`,
 `job_list`) observe and verify; the run tools execute —
 as gated jobs, never as ungated direct calls:
 
-- Both tracks sit behind the project intake gate: GGUF
+- Both tracks sit behind the estate intake gate: GGUF
   artefacts are scanned (gguf-radar / model-gate) before
   first use and the hard-excluded 2026-11 poisoned set is
   refused by name (`src/lib.rs` on main).
@@ -140,14 +145,15 @@ as gated jobs, never as ungated direct calls:
 
 ## Twilight vs rose — the boundary
 
-Twilight does not serve models; rose is the project's
+Twilight does not serve models; rose is the estate's
 serving runtime and twilight's default engine. Twilight
 is the catalog + job-tracking control plane across
 engines: it detects and censuses engines, freezes dataset
 manifests, runs the two tracks as gated jobs, and keeps
 the artefact registry.
 
-**Charter:** rose is the source of truth for its own
+**Charter (Owner ruling, M-11 Pair 1 Option A,
+2026-12-20):** rose is the source of truth for its own
 health and loaded models. Twilight's census of rose —
 the models rose reports through its engine API — is
 read-through by design. Twilight's independent
@@ -170,19 +176,19 @@ entirely.
   only, no source" description is struck: it stopped
   being true with the 2026-12-08 tracks push and the
   2026-12-12 main landing (merge `1893fcc`, apps line,
-  user ruling).
-- Mirror refs (the workstation `~/twilight`, read
+  Owner ruling).
+- Mirror refs (primo `~/.GH/Qompass/twilight`, read
   2026-12-19): `origin/main` at `33ea211`; local `main`
   at `778c6ec`. Cite main from the refs, not from the
   checkout.
 - The mirror **checkout** is stale and dirty — it is not
-  the surface : checked out on branch
-  `main` at `20eba5d` (its
+  the surface of record: checked out on branch
+  `pax/twilight-tracks-20261203` at `20eba5d` (its
   `Cargo.toml` still declares 0.2.0), with a modified
   `server.json` / `.well-known/agent-card.json` pair in
   the working tree, carried since the 2026-12-12 landing.
   Disposition of that pair (land, bank, or discard) is a
-  named user act, still open (residual #1).
+  named Owner act, still open (residual #1).
 
 ## Gate discipline
 
@@ -197,11 +203,11 @@ entirely.
   tracker bar moves **only on gated evidence**, and
   re-measuring the checklist against the landed tree is
   an open programme act (residual #2), not something a
-  pass does silently while citing it.
+  lane does silently while citing it.
 - The next open item the checklist itself sequences is
   **A2 preparation** (12 non-rose engine signatures
   verified against engine documentation). Check
-  `CHECKLIST.md` in the repo  before proposing
+  `CHECKLIST.md` in the repo of record before proposing
   stage work — the next gate is the one the checklist
   names, not the one that looks interesting.
 - A gate closes with evidence (tests, runs, records),
@@ -221,7 +227,7 @@ entirely.
 1. **Dirty pair in the mirror checkout**: `server.json`
    and `.well-known/agent-card.json` modified in the
    working tree since the 2026-12-12 landing, disposition
-   still the user's / the tracks line's. A pass reading
+   still the Owner's / the tracks line's. A lane reading
    the checkout's working tree gets that pair and a 0.2.0
    `Cargo.toml`; the /opt specs pair and main carry the
    current state.
@@ -252,5 +258,23 @@ entirely.
    commit in any artefact read in this refresh; the specs
    pair's `b73f6ac` is the specs' provenance only.
 
-Content label: SFW. Twilight is a Qompass AI system; its
-facts cite cleanly across SFW tasks.
+## Bloch
+
+Content label: SFW. Twilight is a qompassai system; its
+facts cite cleanly across SFW lanes. Nothing in this
+skill carries NTRanch-lane data.
+
+## Guardrails
+
+- Preconditions: the installed surface is established live (server.json / agent-card on primo, or a tools/list probe) before any claim about twilight's tools or version rests on it.
+- Forbidden: driving a fine-tune or abliteration run outside twilight's intake, provenance, and measurement gates; treating rose's surface or rules as twilight's (the twilight/rose boundary in this skill is binding).
+- Stop conditions: the installed binary, server.json, and agent card disagree on name, version, or tool list — stop and name the disagreement instead of picking one.
+- Owner-escalation acts: stage-gate passage, registry republication, and any run that spends compute on a real model stay Owner acts or need a named authorization.
+
+## Outputs
+
+- Artefacts: twilight code, spec, and card changes in the twilight tree, with server.json and agent-card surfaces synced in the same change.
+- Homes: the twilight repo (primo mirror of record); the installed build lives at primo /opt/twilight.
+- Formats: Rust (rmcp, modern era only); server.json / agent-card JSON in the fleet shapes.
+- Verification: the repo's test suite plus a live probe of the installed binary (version + tools/list) diffed against the declared surface.
+- Failure output: the failing test or probe verbatim, naming the surface (binary, server.json, card) it came from.

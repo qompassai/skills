@@ -16,18 +16,43 @@ description: >-
   batch_create_labels, set_comment, set_plate_comment, get_comment,
   list_bookmarks, set_bookmark, rename_label, ghidra annotation, plate
   comment, bookmark.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the fathom MCP server (live seat session or installed build) with a Ghidra program open in the seat.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - batch_create_labels
+    - batch_delete_labels
+    - batch_set_comments
+    - clear_function_comments
+    - create_label
+    - delete_bookmark
+    - delete_label
+    - get_comment
+    - get_plate_comment
+    - list_bookmarks
+    - rename_data
+    - rename_label
+    - set_bookmark
+    - set_comment
+    - set_decompiler_comment
+    - set_disassembly_comment
+    - set_plate_comment
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom ghidra annotation — labels, comments, bookmarks
 
-> Folded family skill. Coverage is per tool — every tool below carries a
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries a
 > one-line summary, and its full section (call shape, worked example,
 > verification, near-miss neighbours, failure modes, proof) lives in
 > `references/tool-catalogue.md`; the layer's coverage index maps each
-> tool to this skill. Generated from the tools' live schemas (fathom 0.9.9,
-> tools/list of 2026-12-19) plus reviewed operator enrichment. Where
-> this file and the live server disagree, the live server wins —
-> re-derive with `session_info` and a fresh tools/list.
+> tool to this skill. Generated from the tools' live schemas (fathom
+> 0.9.9, tools/list of 2026-12-19) plus reviewed operator enrichment.
+> Where this file and the live server disagree, the live server
+> wins — re-derive with `session_info` and a fresh tools/list.
 
 This family writes the analyst's layer of a Ghidra program: the labels that name addresses, the comments that explain them, and the bookmarks that mark them for return. Three comment surfaces exist and are not interchangeable — listing (disassembly/EOL), plate (the function header), and decompiler — and the family carries both a general typed setter (set_comment with `type`) and kind-pinned siblings that fix the kind in the tool so it cannot be mistyped. The two read tools (get_comment, get_plate_comment) plus list_bookmarks are the family's proof instruments: on a fresh program they return recorded absences (empty lists, total 0), which are the baseline every write is measured against. Symbol discipline matters throughout: rename_label, rename_data and the function renames in the authoring family can all touch names at one address, and they are different names.
 
@@ -129,3 +154,18 @@ Set the disassembly (EOL) comment at an address (Execute; G2) Full section: `ref
 ## `set_plate_comment`
 
 Set the plate comment at an address (Execute; G2) Full section: `references/tool-catalogue.md`.
+
+## Guardrails
+
+- Preconditions: the program in the seat is the program the task names, and the addresses/labels in play are read from the live program before any write.
+- Forbidden: annotating a program the task did not name; batch writes whose target set was not enumerated first; clearing function comments outside the function the task names.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or a read-back disagrees with the write that was made — stop and name the pair.
+- Owner-escalation acts: annotation of a program outside the calling lane's named-gap authorization stays an Owner act.
+
+## Outputs
+
+- Artefacts: the annotations themselves — labels created/renamed/deleted, comments set or cleared, bookmarks set/listed/deleted — stored in the Ghidra program.
+- Homes: the Ghidra program in the fathom seat; this skill writes nothing of its own.
+- Formats: the fathom tools' own result shapes; comment kinds are the Ghidra kinds (EOL, plate, decompiler, disassembly).
+- Verification: every write is proved by its read (get_comment / get_plate_comment / list_bookmarks) against the same program.
+- Failure output: the tool's error verbatim, naming the label, address, or comment surface it failed on.

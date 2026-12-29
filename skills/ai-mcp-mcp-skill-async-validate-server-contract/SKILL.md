@@ -1,22 +1,26 @@
 ---
 name: ai-mcp-mcp-skill-async-validate-server-contract
 description: "Validate an MCP server's tool surface as a contract: probe the live server, diff its tools/list against the declared surface (server.json, registry record, census entry), check declared-vs-detected access, and grade the release on a stated basis. Use when a server is built, released, published, or suspected of drift; when the conformance census is updated; or when a downstream failure smells like a schema problem. Do NOT use for general code review or for probing third-party servers we do not operate."
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the target estate MCP server installed and running (primo /opt/<server>) so its live surface can be probed; third-party servers are probed only when the Owner names them for evaluation.
+metadata:
+  content_label: sfw
 ---
 
 # MCP Contract Testing
 
-**Gated and installed 2026-10-21** (the assistant personal gate; drafted
-under the mcprush skills adoption, user-approved 2026-10-21).
+**Gated and installed 2026-10-21** (Pax personal gate; drafted
+under the mcprush skills adoption, Owner-approved 2026-10-21).
 
 ## Purpose
 
 An MCP server's tool surface is a contract between the server and every
-caller. This skill runs the project's contract test: the declared surface
+caller. This skill runs the estate's contract test: the declared surface
 and the live surface must agree, schemas must be complete and valid,
 declared access must match detected access, and every grade carries the
-basis it was earned on. Built from the project's Inspector practice
+basis it was earned on. Built from the estate's Inspector practice
 (MCP Inspector sweep 2026-10-20; census
-`records/`).
+`~/workspace/mcp-conformance-20261019/SERVERS.md`).
 
 ## When to use
 
@@ -28,7 +32,7 @@ basis it was earned on. Built from the project's Inspector practice
 
 ## Bounds
 
-- Project servers only, plus third-party servers the user has named for
+- Estate servers only, plus third-party servers the Owner has named for
   evaluation. Probing is read-only against the server's own protocol
   surface: initialize, tools/list, resources/list, and declared probe
   calls only. Never invoke a tool whose detected access is write-class
@@ -46,15 +50,15 @@ basis it was earned on. Built from the project's Inspector practice
    the entry currently claims.
 2. **Probe the modern era only.** Launch the server and probe with the
    official MCP Inspector CLI under the modern protocol pin
-   (2026-07-28). The collection standard (user ruled 2026-10-27, ) is
-   rmcp + modern-era ONLY: all Rust project MCPs migrate to rmcp and
-   serve modern-era only, with dual-era/legacy dropped wide. A
+   (2026-07-28). The fleet standard (Owner ruled 2026-10-27, D-113) is
+   rmcp + modern-era ONLY: all Rust estate MCPs migrate to rmcp and
+   serve modern-era only, with dual-era/legacy dropped fleet-wide. A
    server that negotiates legacy-only, or that also serves a legacy
    era, is a **gate failure**, not a legitimate state. Record the
    negotiated era per server; an unrecorded era is not a pass either.
 3. **Strict schema validation.** Run schema checks under `--strict`.
    Every tool's inputSchema must be complete, explicitly including a
-   `properties` key (a missing `properties` key is a known project defect
+   `properties` key (a missing `properties` key is a known estate defect
    class: a downstream parser rejected the whole request over one tool's
    schema). Type-union warnings are recorded, not waved through.
 4. **Drift diff.** Diff live tools/list against the declaration: names,
@@ -84,11 +88,11 @@ basis it was earned on. Built from the project's Inspector practice
 - Any Critical finding (write-behaving read-declared tool, schema that
   breaks a conforming parser) fails the gate and blocks the release's
   census promotion until fixed and re-probed.
-- A legacy-only or dual-era negotiation (step 2, ) likewise fails
-  the gate: modern-era (2026-07-28) only is the collection standard.
+- A legacy-only or dual-era negotiation (step 2, D-113) likewise fails
+  the gate: modern-era (2026-07-28) only is the fleet standard.
 - Half the checks are adversarial by design: malformed declarations,
   stale census entries, and era mismatches are seeded cases, not
-  afterthoughts (project 50/50 validation/adversarial split).
+  afterthoughts (estate 50/50 validation/adversarial split).
 
 ## Stop rules
 
@@ -98,3 +102,18 @@ basis it was earned on. Built from the project's Inspector practice
   record the mutation as the finding.
 - Disagreement between two probe runs of the same build: report both;
   do not average them into a pass.
+
+## Guardrails
+
+- Preconditions: the declared surface (server.json, registry record, census entry) is in hand and the live server is probed in this session — no contract verdict rests on text alone. (This section consolidates the Bounds, Gates, and Stop rules above under the estate Guardrails convention; those sections stand.)
+- Forbidden: invoking a tool whose detected access is write-class unless the run brief names it; producing counts or diffs from a model's reading instead of deterministic code; averaging two disagreeing probe runs into a pass.
+- Stop conditions: a probe would need a credential the brief does not name; the server mutates state during a read-class probe; two probe runs of the same build disagree — stop and record the finding.
+- Owner-escalation acts: census promotion of a release with a Critical finding, and probing a third-party server the Owner has not named, stay Owner acts.
+
+## Outputs
+
+- Artefacts: the contract verdict for the probed server — declared-vs-live tool diff, schema findings, access mismatches, and the grade with its stated basis.
+- Homes: the conformance census of record (the run's record home named in the brief); this skill writes nothing of its own.
+- Formats: the census entry shape and the diff output of the deterministic probe tooling.
+- Verification: the probe is re-runnable against the same build and reproduces the same counts; seeded-drift cases in the eval suite are caught by the same procedure.
+- Failure output: the finding verbatim (drift, strict error, or access mismatch) with the surface it came from; no grade is issued on a failed probe.

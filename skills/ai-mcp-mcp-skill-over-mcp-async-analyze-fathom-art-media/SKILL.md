@@ -15,11 +15,24 @@ description: >-
   keywords: analyze_art_style, apply_style_via_lumen, census_media_file,
   discern_hand_animation, remap_palette, style spec, hand animation discern,
   palette remap, ART-F1.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the art pack tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - analyze_art_style
+    - apply_style_via_lumen
+    - census_media_file
+    - discern_hand_animation
+    - remap_palette
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom art & media analysis — style spec, media census, hand-animation reading, palette remap
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -56,7 +69,7 @@ Measured style spec of an image or GIF: palette, grade statistics, shading model
 | `palette_colors` | integer | no | Palette clusters to extract (default 8) |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 analyze_art_style({
@@ -89,7 +102,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (the workstation mirror `evals/suites/art.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-art.json`). analyze_art_style 6/6 PASS: the 4-colour palette/grade/shading values are exact against the fixture, the solid and gradient contracts hold (contrast 0.0 uniform; hue null achromatic), and missing / non-image / out-of-range inputs each refuse by name..
+Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (primo mirror `evals/suites/art.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-art.json`). analyze_art_style 6/6 PASS: the 4-colour palette/grade/shading values are exact against the fixture, the solid and gradient contracts hold (contrast 0.0 uniform; hue null achromatic), and missing / non-image / out-of-range inputs each refuse by name..
 
 ---
 ## `apply_style_via_lumen`
@@ -114,7 +127,7 @@ Grade an image with lumen's style engine (stdio MCP style_apply) and verify the 
 | `strength` | number | no | Grade strength (default 1.0) |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 apply_style_via_lumen({
@@ -149,7 +162,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (the workstation mirror `evals/suites/art.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-art.json`). apply_style_via_lumen 3/3 PASS: REFUSAL-CONTRACT ONLY: the three PASS evals grade the fail-closed contracts — access_denied naming allow_programs when the bridge is unprovisioned, the execute-class default-deny, and the bare-.png output-name validation firing before the bridge check. The happy path is EXEMPT (lumen not provisioned in the runner sandbox) and is not claimed anywhere in this skill..
+Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (primo mirror `evals/suites/art.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-art.json`). apply_style_via_lumen 3/3 PASS: REFUSAL-CONTRACT ONLY: the three PASS evals grade the fail-closed contracts — access_denied naming allow_programs when the bridge is unprovisioned, the execute-class default-deny, and the bare-.png output-name validation firing before the bridge check. The happy path is EXEMPT (lumen not provisioned in the runner sandbox) and is not claimed anywhere in this skill..
 
 ---
 ## `census_media_file`
@@ -172,7 +185,7 @@ Census one image file (PNG, JPEG, or GIF, identified by its bytes, never its nam
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_media_file({
@@ -203,7 +216,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (the workstation mirror `evals/suites/art.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-art.json`). census_media_file 6/6 PASS: the fixture measures are exact (unique_colours_256w 4, mean_gradient_256w 56.67; gradient 85.0), the misnamed-extension contract identifies PNG bytes in a .jpg name, the summary view digests all 4 findings, and missing / non-image inputs refuse by name..
+Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (primo mirror `evals/suites/art.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-art.json`). census_media_file 6/6 PASS: the fixture measures are exact (unique_colours_256w 4, mean_gradient_256w 56.67; gradient 85.0), the misnamed-extension contract identifies PNG bytes in a .jpg name, the summary view digests all 4 findings, and missing / non-image inputs refuse by name..
 
 ---
 ## `discern_hand_animation`
@@ -224,7 +237,7 @@ Discern how to hand-animate one still: the expression-register state it sits in 
 | `census` | object | no | The census_media_file evidence envelope, or a flat object carrying the census fields; mutually exclusive with target |
 | `target` | string | no | Path under a configured target root; mutually exclusive with census |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 discern_hand_animation({
@@ -236,7 +249,7 @@ Suite eval call args (art suite, discern_hand_animation__palette-target, RUN 202
 
 ### Output and verification
 
-A reading, never a generation. Findings: the expression-register state read from the census colour-zone evidence under its stated rule (fixture: blush_load 0.25 >= 0.05 -> 'overwhelmed'; the achromatic gradient fires no branch -> honestly 'undetermined'), the implied accent tracks split by basis — blink/breath implied by doctrine, expression_travel + specular_tear measured (specular >= 0.001), hair_strands NOT implied when hair mass is 0 — the shading depth a drawn reproduction must hold (the fixture still sits below the family floor: 4 unique colours vs the 12000 floor), and the measured mean gradient carried into the shading-depth finding (85.0 on the gradient). Status is ALWAYS partial for a still: exactly 5 named unknowns on the fixture, headed by cadence_and_timing — a still cannot determine timing, and the tool says so instead of fabricating a complete reading. Two input forms, mutually exclusive: target (a still file) or census (the census_media_file envelope or a flat object carrying its fields); the census form reproduces the target form's reading exactly on the same evidence. Read-class.
+A reading, never a generation. Findings: the expression-register state read from the census colour-zone evidence under the tool's stated rule (fixture: blush_load 0.25 >= 0.05 -> 'overwhelmed'; the achromatic gradient fires no branch -> honestly 'undetermined'), the implied accent tracks split by basis — blink/breath implied by doctrine, expression_travel + specular_tear measured (specular >= 0.001), hair_strands NOT implied when hair mass is 0 — the shading depth a drawn reproduction must hold (the fixture still sits below the family floor: 4 unique colours vs the 12000 floor), and the measured mean gradient carried into the shading-depth finding (85.0 on the gradient). Status is ALWAYS partial for a still: exactly 5 named unknowns on the fixture, headed by cadence_and_timing — a still cannot determine timing, and the tool says so instead of fabricating a complete reading. Two input forms, mutually exclusive: target (a still file) or census (the census_media_file envelope or a flat object carrying its fields); the census form reproduces the target form's reading exactly on the same evidence. Read-class.
 
 Verify:
 - Quote the register WITH its rule branch (which evidence fired it) — 'undetermined' is a valid, citable result.
@@ -256,7 +269,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (the workstation mirror `evals/suites/art.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-art.json`). discern_hand_animation 8/8 PASS: the fixture reads 'overwhelmed' under the stated blush rule with the correct measured/doctrine track split and the family-floor finding, the gradient reads honestly 'undetermined', the census-object form reproduces the target form, and the both/neither/missing-field input contracts plus missing/non-image targets each refuse by name. Status partial with named timing unknowns in every positive case..
+Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (primo mirror `evals/suites/art.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-art.json`). discern_hand_animation 8/8 PASS: the fixture reads 'overwhelmed' under the stated blush rule with the correct measured/doctrine track split and the family-floor finding, the gradient reads honestly 'undetermined', the census-object form reproduces the target form, and the both/neither/missing-field input contracts plus missing/non-image targets each refuse by name. Status partial with named timing unknowns in every positive case..
 
 ---
 ## `remap_palette`
@@ -280,7 +293,7 @@ Native deterministic palette remap of an image (nearest or exact) to a supplied 
 | `palette_from` | string | no | Art target whose measured palette to use |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 remap_palette({
@@ -320,4 +333,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (the workstation mirror `evals/suites/art.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-art.json`). remap_palette 12/12 PASS: nearest and exact remaps are byte-deterministic (output SHA-256s re-verified by the twin gate), exact-mode non-members are left unchanged yet still produce a hashed output, palette_from measures and echoes the source palette, and the seven refusal contracts (palette source, entry, size, output name, default-deny, missing, non-image) each refuse by name — with finding ART-F1's cross-mode count inconsistency recorded, not hidden..
+Proof: fathom eval suite art.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 36/36 PASS (primo mirror `evals/suites/art.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-art.json`). remap_palette 12/12 PASS: nearest and exact remaps are byte-deterministic (output SHA-256s re-verified by the twin gate), exact-mode non-members are left unchanged yet still produce a hashed output, palette_from measures and echoes the source palette, and the seven refusal contracts (palette source, entry, size, output name, default-deny, missing, non-image) each refuse by name — with finding ART-F1's cross-mode count inconsistency recorded, not hidden..
+
+## Guardrails
+
+- Preconditions: the target still or media file is in hand and the fathom surface is live; a register reading is always partial — a still cannot determine timing, and no reading claims otherwise.
+- Forbidden: claiming the apply_style_via_lumen happy path (contract-only in the proven suite; its lumen bridge is unprovisioned in the eval environment); presenting a palette remap whose output hash was not verified.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or an input is missing / non-image / out of range — the tools refuse by name and the refusal is the result.
+- Owner-escalation acts: none in the read path; any write into a lumen pipeline through this family follows that pipeline's own authorization.
+
+## Outputs
+
+- Artefacts: the measured style spec (palette clusters, grade, shading model), the deterministic media census, the hand-animation register reading, and the remapped image where a remap is run.
+- Homes: the calling lane's record home; this skill writes nothing of its own.
+- Formats: the fathom tools' own result shapes; a remap carries its verifiable output hash.
+- Verification: census and remap outputs are deterministic — the same input reproduces the same census and the same output hash; the eval suite's fixture values are exact.
+- Failure output: the tool's refusal verbatim (missing / non-image / out-of-range), naming the input that failed.

@@ -1,7 +1,7 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts
 description: >-
-  Author and apply project patch scripts with fathom's
+  Author and apply estate patch scripts with fathom's
   patch family (patch_check / patch_apply) over
   seat-session handles: an inspectable-data script
   format (fathom-patch-script/1) binding named byte
@@ -11,18 +11,23 @@ description: >-
   all-or-nothing enable; and a disable that restores
   the enable record's captured originals from the
   session table, byte-exact by construction. Use when
-  a task needs CE's AA-script act — change a running
+  a lane needs CE's AA-script act — change a running
   seat target's bytes and later put them back exactly
   — under the seat's named-gap authorisation. Trigger
   keywords: patch_check, patch_apply, patch script,
   fathom-patch-script, AOB patch, enable, disable,
   byte patch, fathom_patch.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires a fathom seat session over the named target (the seat comes first, §'The seat comes first') and the calling lane's named-gap authorization for the target.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts — scripted patching over the seat
 
 The orchestration layer over fathom's patch family
-(CE programme pass L6, landed 2026-12-18, fathom
+(CE programme lane L6, landed 2026-12-18, fathom
 0.8.0). This is the one family that **writes** target
 memory, so the skill carries the authoring discipline
 as much as the procedure: a patch is authored from
@@ -204,3 +209,18 @@ authorisation, seq 1/2, the disable naming
   same disable can be re-run to finish the revert;
   sites already restored stay restored (they hold
   the recorded originals, which is the goal state).
+
+## Guardrails
+
+- Preconditions: the seat session is live over the named target, the script is fathom-patch-script/1 data with asserted original bytes, and patch_check (the dry run that writes nothing) has passed before any enable.
+- Forbidden: enabling a patch whose dry run failed or whose asserted originals do not match; a patch format that is code instead of inspectable data; leaving an enable in place past the task that named it.
+- Stop conditions: any site resolves ambiguously (AOB pattern, module offset, pointer chain), or the seat target is not the target the authorization names — stop before any byte changes.
+- Owner-escalation acts: patching a target outside the calling lane's named-gap authorization, and any persistent (non-session) byte change, stay Owner acts.
+
+## Outputs
+
+- Artefacts: the patch script (fathom-patch-script/1), its dry-run check result, and the enable record whose captured originals the disable restores.
+- Homes: the calling lane's record home for the script; the enable state lives in the fathom session table only.
+- Formats: fathom-patch-script/1 — named byte patches bound to AOB / module-offset / pointer-chain sites with asserted original bytes.
+- Verification: patch_check writes nothing and asserts every site's originals; disable restores the captured originals byte-exact, proved by read-back.
+- Failure output: the refusal verbatim (site, assertion, or authorization), with no bytes changed.

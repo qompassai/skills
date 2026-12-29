@@ -16,18 +16,40 @@ description: >-
   create_function, set_function_prototype, validate_function_prototype,
   rename_function, rename_variable, set_function_no_return, ghidra function
   authoring, GHIDRA-F1.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the fathom MCP server (live seat session or installed build) with a Ghidra program open in the seat.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - create_function
+    - create_function_signature
+    - delete_function
+    - find_next_undefined_function
+    - rename_function
+    - rename_function_by_address
+    - rename_global_variable
+    - rename_variable
+    - set_decompiler_variable_type
+    - set_function_no_return
+    - set_function_prototype
+    - set_local_variable_type
+    - set_parameter_type
+    - validate_function_prototype
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom ghidra authoring — functions, prototypes, variables
 
-> Folded family skill. Coverage is per tool — every tool below carries a
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries a
 > one-line summary, and its full section (call shape, worked example,
 > verification, near-miss neighbours, failure modes, proof) lives in
 > `references/tool-catalogue.md`; the layer's coverage index maps each
-> tool to this skill. Generated from the tools' live schemas (fathom 0.9.9,
-> tools/list of 2026-12-19) plus reviewed operator enrichment. Where
-> this file and the live server disagree, the live server wins —
-> re-derive with `session_info` and a fresh tools/list.
+> tool to this skill. Generated from the tools' live schemas (fathom
+> 0.9.9, tools/list of 2026-12-19) plus reviewed operator enrichment.
+> Where this file and the live server disagree, the live server
+> wins — re-derive with `session_info` and a fresh tools/list.
 
 This family writes the function layer of a Ghidra program: what functions exist, what they are called, what their signatures claim, and how their variables are named and typed. The tools split into three shapes: function lifecycle (create/delete, plus the read scout for undefined bytes), signature authoring (set/validate prototype, no-return, signature data types), and name/type editing (renames and the variable typers). Two disciplines govern everything here. First, the variable tools do not address functions by name — they address the function by its entry address, and the variables they edit exist only because a prototype created them, so prototype work precedes variable work. Second, validate_function_prototype is this family's read-side gate and it is NOT a guarantee: the validation path resolves archive builtins (int) that the G2 mutation path cannot commit on 0.9.9 (GHIDRA-F1) — a clean validation of an int-bearing prototype is a true statement about the prototype and a false promise about the set.
 
@@ -114,3 +136,18 @@ Set one parameter's type by index (Execute; G2) Full section: `references/tool-c
 ## `validate_function_prototype`
 
 Whether a C prototype's return and parameter types resolve in the program Full section: `references/tool-catalogue.md`.
+
+## Guardrails
+
+- Preconditions: the program in the seat is the program the task names; a prototype is validated (validate_function_prototype) before it is set, and the affected functions are read from the live program first.
+- Forbidden: deleting or re-typing a function the task did not name; setting an unvalidated prototype; treating a rename as cosmetic — names are how later reads find the function.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or a read-back disagrees with the write that was made — stop and name the pair.
+- Owner-escalation acts: authoring in a program outside the calling lane's named-gap authorization stays an Owner act.
+
+## Outputs
+
+- Artefacts: the authored state in the Ghidra program — functions created or deleted, prototypes and no-return flags set, functions/globals/variables renamed or re-typed.
+- Homes: the Ghidra program in the fathom seat; this skill writes nothing of its own.
+- Formats: the fathom tools' own result shapes; every write is transactional.
+- Verification: every write is verified by read-back against the same program (signature, prototype, name, and type reads).
+- Failure output: the tool's error verbatim, naming the function or variable it failed on, with the transaction rolled back.

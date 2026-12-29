@@ -15,11 +15,26 @@ description: >-
   extract_asar, inspect_asar, inspect_source_map, match_js_runtime_code,
   recover_source_map_sources, Electron analysis, IPC channels, bundle census,
   ASAR, source map, VLQ, V8 coverage.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the js pack tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - analyze_javascript_application
+    - census_js_bundle
+    - extract_asar
+    - inspect_asar
+    - inspect_source_map
+    - match_js_runtime_code
+    - recover_source_map_sources
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom JavaScript analysis — app analysis, bundle census, ASAR, source maps, runtime matching
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -36,7 +51,7 @@ The js pack answers four different questions about JavaScript, and the workflow 
 4. **ASAR — `inspect_asar` before `extract_asar`, always**: the inventory (entries, offsets, unpacked flags, subject hash) is what the extraction manifest is reconciled against. Extraction writes packed entries only: unpacked entries skip (their bytes live outside the archive), traversal entries skip without counting their bytes, and coverage.exhaustive + the limitation text state the partiality. manifest_sha256 is sandbox-volatile (it embeds the absolute target path) — reconcile on counts, not that hash.
 5. **Maps and runtime**: `inspect_source_map` for one map's census and position mapping (line+column together, or neither; mapped=false is a complete answer for an uncovered position). `recover_source_map_sources` for embedded text — verify each recovered source against its sha256, and treat not_recoverable as terminal for that source from that map. `match_js_runtime_code` only when the coverage document names the target file — a different file's coverage refuses, by design.
 
-Stop conditions: a bad-VLQ or wrong-version map refuses at both map tools — no best-effort decode exists to fall back on; a truncated ASAR fails before any write; a missing target refuses target_unavailable at every tool in the pack. None of these is routed around by renaming, re-encoding, or hand-parsing in the task.
+Stop conditions: a bad-VLQ or wrong-version map refuses at both map tools — no best-effort decode exists to fall back on; a truncated ASAR fails before any write; a missing target refuses target_unavailable at every tool in the pack. None of these is routed around by renaming, re-encoding, or hand-parsing in the lane.
 
 ## `analyze_javascript_application`
 
@@ -55,7 +70,7 @@ Static analysis of a JS/Electron application: modules, graph, IPC boundaries
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 analyze_javascript_application({
@@ -86,7 +101,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (the workstation mirror `evals/suites/js.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-js.json`). analyze_javascript_application 3/3 PASS: the crafted Electron app's package, 3-module inventory, single resolved edge with 'electron' external, and both IPC channels paired (2/2/0) are exact; a missing target refuses and a JS-free tree returns the honest empty census..
+Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (primo mirror `evals/suites/js.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-js.json`). analyze_javascript_application 3/3 PASS: the crafted Electron app's package, 3-module inventory, single resolved edge with 'electron' external, and both IPC channels paired (2/2/0) are exact; a missing target refuses and a JS-free tree returns the honest empty census..
 
 ---
 ## `census_js_bundle`
@@ -109,7 +124,7 @@ Built-web-app bundle census: file inventory, entry points (HTML references,     
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_js_bundle({
@@ -141,7 +156,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (the workstation mirror `evals/suites/js.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-js.json`). census_js_bundle 3/3 PASS: the crafted bundle's 4-file inventory with fixture hashes, the single HTML entry point, the app.js/map pairing with its recovered-source census, and the partial status naming the unmapped chunk are exact; missing refuses and a text file is honestly classed 'other'..
+Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (primo mirror `evals/suites/js.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-js.json`). census_js_bundle 3/3 PASS: the crafted bundle's 4-file inventory with fixture hashes, the single HTML entry point, the app.js/map pairing with its recovered-source census, and the partial status naming the unmapped chunk are exact; missing refuses and a text file is honestly classed 'other'..
 
 ---
 ## `extract_asar`
@@ -162,7 +177,7 @@ Extract the packed entries of an ASAR archive into an output directory under a t
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_asar({
@@ -193,7 +208,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (the workstation mirror `evals/suites/js.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-js.json`). extract_asar 4/4 PASS: the valid archive writes all 3 packed files (102 B) exhaustively, the unpacked entry is skipped with non-exhaustive coverage and a naming limitation, the ../evil.txt slip entry is skipped without its bytes counting, and the truncated archive fails before any write..
+Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (primo mirror `evals/suites/js.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-js.json`). extract_asar 4/4 PASS: the valid archive writes all 3 packed files (102 B) exhaustively, the unpacked entry is skipped with non-exhaustive coverage and a naming limitation, the ../evil.txt slip entry is skipped without its bytes counting, and the truncated archive fails before any write..
 
 ---
 ## `inspect_asar`
@@ -213,7 +228,7 @@ ASAR archive inventory: entries, sizes, offsets, unpacked flags
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_asar({
@@ -243,7 +258,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (the workstation mirror `evals/suites/js.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-js.json`). inspect_asar 5/5 PASS: the crafted archive's counts, header layout, and per-entry offsets are exact, the unpacked variant lists its loose entry with null offset and the outside-archive limitation, and truncated / wrong-format / missing inputs each refuse by name..
+Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (primo mirror `evals/suites/js.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-js.json`). inspect_asar 5/5 PASS: the crafted archive's counts, header layout, and per-entry offsets are exact, the unpacked variant lists its loose entry with null offset and the outside-archive limitation, and truncated / wrong-format / missing inputs each refuse by name..
 
 ---
 ## `inspect_source_map`
@@ -265,7 +280,7 @@ Source-map v3 parsing: sources, sourcesContent presence, segments, and generated
 | `generated_line` | integer | no | — |
 | `target` | string | yes | Path to a .map file under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_source_map({
@@ -298,7 +313,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (the workstation mirror `evals/suites/js.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-js.json`). inspect_source_map 9/9 PASS: the crafted map's counts and content presence are exact, both hand-decoded VLQ positions map correctly (GLB and cross-line cumulative deltas), an uncovered line reports mapped=false honestly, and bad-VLQ / wrong-version / non-map / missing / half-position inputs each refuse by name..
+Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (primo mirror `evals/suites/js.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-js.json`). inspect_source_map 9/9 PASS: the crafted map's counts and content presence are exact, both hand-decoded VLQ positions map correctly (GLB and cross-line cumulative deltas), an uncovered line reports mapped=false honestly, and bad-VLQ / wrong-version / non-map / missing / half-position inputs each refuse by name..
 
 ---
 ## `match_js_runtime_code`
@@ -319,7 +334,7 @@ Runtime code match: line a static JS file up with what actually executed, from a
 | `coverage` | string | yes | Path to a V8 coverage JSON document under a configured target root |
 | `target` | string | yes | Path to the static JS file under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 match_js_runtime_code({
@@ -351,7 +366,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (the workstation mirror `evals/suites/js.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-js.json`). match_js_runtime_code 4/4 PASS: the crafted coverage lines up exactly (executed [1,3,4], the neverUsed line not-executed, call counts 1/1/0), and mismatched-script / non-JSON / missing coverage inputs each refuse by name with no verdicts emitted..
+Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (primo mirror `evals/suites/js.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-js.json`). match_js_runtime_code 4/4 PASS: the crafted coverage lines up exactly (executed [1,3,4], the neverUsed line not-executed, call counts 1/1/0), and mismatched-script / non-JSON / missing coverage inputs each refuse by name with no verdicts emitted..
 
 ---
 ## `recover_source_map_sources`
@@ -371,7 +386,7 @@ Source-map source recovery: return each source's embedded sourcesContent with it
 |---|---|---|---|
 | `target` | string | yes | Path to a .map file under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 recover_source_map_sources({
@@ -401,4 +416,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (the workstation mirror `evals/suites/js.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-js.json`). recover_source_map_sources 3/3 PASS: the embedded source is recovered verbatim with its pinned hash while the content-less source is honestly not_recoverable (status partial, gap named), and bad-VLQ / non-map inputs refuse by name..
+Proof: fathom eval suite js.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 32/32 PASS (primo mirror `evals/suites/js.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-js.json`). recover_source_map_sources 3/3 PASS: the embedded source is recovered verbatim with its pinned hash while the content-less source is honestly not_recoverable (status partial, gap named), and bad-VLQ / non-map inputs refuse by name..
+
+## Guardrails
+
+- Preconditions: the target application, bundle, ASAR archive, or source map is in hand as a file tree or file; packed-entry extraction runs slip-safe skips, never an unchecked unpack.
+- Forbidden: executing code from the analysed application or archive (analysis is static); claiming embedded-source recovery beyond what the source map actually carries.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is missing / not the artefact class the tool names — the refusal is the result.
+- Owner-escalation acts: none in the read path; acting on recovered sources follows the calling lane's own authorization.
+
+## Outputs
+
+- Artefacts: the application analysis (modules, require graph, IPC channels), the bundle census, the ASAR inventory or extracted entries, and source-map parses / position mappings / recovered sources.
+- Homes: the calling lane's record home (extraction targets named by the calling task); this skill writes nothing of its own.
+- Formats: the fathom tools' own result shapes; source-map work is source-map v3.
+- Verification: census counts are deterministic over the same artefact; V8-coverage matches are line-exact against the static file.
+- Failure output: the tool's refusal verbatim (missing target, JS-free tree, malformed map), naming the artefact it failed on.

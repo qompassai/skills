@@ -1,9 +1,13 @@
 ---
 name: ai-mcp-mcp-skill-async-verify-publish
 description: >-
-  Verify that every published surface of a project MCP agrees on name and
+  Verify that every published surface of an estate MCP agrees on name and
   version before a release is called landed, covering crates, the MCP
   Registry, agent cards, server.json and the installed binary.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires primo — the DNS-auth key of record and registry credentials live in primo's shell / pass store only, and publishing surfaces are reached from primo.
+metadata:
+  content_label: sfw
 ---
 # MCP Publish Surface Verification
 
@@ -11,7 +15,7 @@ description: >-
 
 - List every surface the release will touch before publishing anything, naming the crate, the GitHub repo, the Registry record, the agent card, the server.json copies and the installed binary.
 
-- Resolve the exact published name for each surface from that surface itself, and never assume a bare short name is the published name, because bare names have resolved to packages owned by strangers while the project package carried a longer suffixed name.
+- Resolve the exact published name for each surface from that surface itself, and never assume a bare short name is the published name, because bare names have resolved to packages owned by strangers while the estate package carried a longer suffixed name.
 
 - Read the rendered README the Registry will parse rather than the local file alone, because the Registry takes its mcp name from the rendered README and a helper that sent the README text as a filename produced a 17 byte rendered result.
 
@@ -53,28 +57,28 @@ description: >-
 
 - Delay the publish until every surface can be read back in the same session when a credential or login window is about to expire, rather than publishing half the surfaces and reconciling later.
 
-- Publish one server end to end and verify it before batching the rest when several servers share a release day, so a naming or rendering fault is caught on the first server instead of repeated across the collection.
+- Publish one server end to end and verify it before batching the rest when several servers share a release day, so a naming or rendering fault is caught on the first server instead of repeated across the fleet.
 
-## MCP Registry dns publication — the qompass.ai flow 
+## MCP Registry dns publication — the qompass.ai flow of record
 
-(Added 2026-12-01. Source: `records/`,
-publication attempts 1–3 and the READY staging checklist.)
+(Added 2026-12-01, build-out N9. Source: `~/workspace/release-run-20261130/REPORT.md`,
+publication attempts 1–3 and the qompassai READY staging checklist.)
 
-- The project's qompassai servers publish under the **`ai.qompass/*`** namespace.
+- The estate's qompassai servers publish under the **`ai.qompass/*`** namespace.
   That namespace is authorized **only** by the registry's **dns** (or http)
   auth method for the domain: `mcp-publisher login dns --domain qompass.ai`.
 - **Namespace law:** a GitHub-method login authorizes only
   `io.github.<account>/*` — the account that authenticated, nothing else.
-  Attempts 1 and 2 (2026-12-01) proved this from both sides:
-  a GitHub-method login carried coverage only for its own
-  `io.github.<account>/*` namespace, and neither covered a single
-  `ai.qompass/*` name. Do not attempt a publish under an
+  Attempts 1 and 2 (2026-12-01) proved this from both sides: a NTRanch
+  GitHub login carried exactly `publish` on `io.github.NTRanch/*`, a
+  PhaedrusFlow GitHub login exactly `io.github.PhaedrusFlow/*`, and neither
+  covered a single `ai.qompass/*` name. Do not attempt a publish under an
   unauthorized namespace; report coverage exactly and stop.
-- **The key stays on the workstation.** The DNS-auth key is the workstation's
-  own key file (Ed25519, mode 0600). Its public half is the TXT
+- **The key stays on primo.** The DNS-auth key of record is primo's
+  `~/mcp-qompass-key.pem` (Ed25519, mode 0600). Its public half is the TXT
   record published on qompass.ai (`v=MCPv1; k=ed25519; p=…`, verified live
   against the PEM). The CLI's `--private-key` flag takes hex: derive the
-  raw hex **inside the workstation shell only** (the staging checklist's in-shell
+  raw hex **inside the primo shell only** (the staging checklist's in-shell
   derivation, round-trip-verified against the DNS public key as a boolean
   check). Key material appears in **no chat, no file, no log, and not in
   this skill** — only the derivation runs, in-shell, at login time.
@@ -82,25 +86,29 @@ publication attempts 1–3 and the READY staging checklist.)
   back-to-back, with everything pre-staged before the login: every mirror
   at live main, every `server.json` byte-identical to its main blob, and
   `mcp-publisher validate` passing on all of them (validation needs no
-  auth). The registry's clock also runs ahead of the workstation's — attempt 1's
+  auth). The registry's clock also runs ahead of primo's — attempt 1's
   token was rejected as expired ~90 s early. Spend the five minutes
   publishing, not verifying.
-- **Clock skew kills dns login.** The registry's dns-auth window is
-  ±15 seconds; a workstation whose NTP is unsynchronized fails the
-  login itself with 401 "timestamp outside valid window" even with
-  the right key, and `mcp-publisher login` has no clock-offset flag.
-  Verify `timedatectl` reports "System clock synchronized: yes"
-  before a login sitting. A re-login before the cure is a
-  guaranteed-identical failure — do not burn an authorized retry on
-  it; preserve it for the post-cure sitting, where the identical
-  staged sequence fires immediately.
+- **BLOCKER OF RECORD — primo clock skew.** Attempt 3 (2026-12-01 ~14:54 PT)
+  failed at the dns login itself: the registry answered 401 "timestamp
+  outside valid window (±15 seconds)". Measured cause: primo runs **~16 s
+  behind** the registry, outside the ±15 s dns-auth window by ~1 s, because
+  primo's NTP is unsynchronized (`timedatectl`: System clock synchronized:
+  no, NTP service: inactive). `mcp-publisher login` has no clock-offset
+  flag. **Cure is the Owner's one act on primo:**
+  `sudo timedatectl set-ntp true`, then wait until `timedatectl` reports
+  "System clock synchronized: yes". Pax's SSH access has passwordless sudo
+  for snapper only, so no lane can apply this cure. A re-login before the
+  cure is a guaranteed-identical failure — do not burn an authorized retry
+  on it; preserve it for the post-cure sitting, where the identical staged
+  sequence fires immediately.
 - **Registry-state lesson:** a name carrying no entry *today* and a name
   carrying a *current* entry are both assumptions until read back live.
   Verified after attempt 3: **all ten `ai.qompass/*` names already carry
   ACTIVE registry entries — from November publications under stale,
-  pre-audit 1.x-era version stamps** (e.g. one name whose latest-active
-  entry read 1.0.4 while its current version read 0.5.0). The corrected
-  publish puts the current versions beside the superseded entries (the registry keeps
+  pre-audit 1.x-era version stamps** (e.g. bloch latest-active 1.0.4 vs
+  version of record 0.5.0; lumen 2.1.1 vs 0.2.0). The corrected publish puts
+  the versions of record beside the superseded entries (the registry keeps
   all versions; history is not overwritten). Verify live registry state —
   with a negative control name that must return 0 entries — before claiming
   anything about what the registry carries.
@@ -111,19 +119,19 @@ publication attempts 1–3 and the READY staging checklist.)
 ## Zenodo DOI cure — delete + recreate the release to re-fire minting
 
 (Added 2026-12-01, build-out N9 / audit M10. Source:
-`records/`, batches 1–2 incl. the
+`~/workspace/zenodo-doi-cure-20261201/RECORD.md`, batches 1–2 incl. the
 rule-13 correction sweep.)
 
 - **Mechanism:** Zenodo's GitHub ON toggle only **arms the webhook**. A DOI
   mints when a release is **published while armed**; Zenodo **never
-  backfills** releases published before the toggle. Control :
+  backfills** releases published before the toggle. Control of record:
   canon-lock, armed one minute before its release, minted in ~5 s.
 - **Census first:** for each repo, compare the latest GitHub release against
   the Zenodo record found. States: record matches latest (no act; verify
   the DOI resolves), record stale (re-fire the latest release), release
   with no record (re-fire), no release (create a first release at the
-  version , read from the repo's own manifest — never invented),
-  versionless (STOP and report; a version is a user act — arete and
+  version of record, read from the repo's own manifest — never invented),
+  versionless (STOP and report; a version is an Owner act — arete and
   twilight are the named cases).
 - **The cure, exactly:** preserve the release's name/notes/assets verbatim;
   **delete the release (the tag is kept)**; recreate it verbatim **from the
@@ -141,8 +149,8 @@ rule-13 correction sweep.)
   delete call is not a failed delete: verify every delete **by state** —
   GET release-by-tag returns 404 and the tag ref resolves — before
   recreating, and never repeat a delete on the crash alone.
-- **Polling discipline for unobserved mints (the correction ):**
-  the batch-1 pass polled for up to ~1 hour and concluded a Zenodo-side
+- **Polling discipline for unobserved mints (the correction of record):**
+  the batch-1 lane polled for up to ~1 hour and concluded a Zenodo-side
   stall; the deposits had completed in seconds and the **polling method
   was blind**, for two named reasons — (1) new GitHub deposits carry the
   related identifier `https://github.com/<owner>/<repo>/tree/<tag>`, so an
@@ -156,7 +164,22 @@ rule-13 correction sweep.)
   Some releases genuinely do not mint promptly (moonwalk, phlow in batch
   1): they join a named re-check set for a later poll **before** any
   further release act.
-- Outcomes : batch 1 took 17 of 20 repos to a valid resolving DOI
+- Outcomes of record: batch 1 took 17 of 20 repos to a valid resolving DOI
   for their latest release; batch 2 took 9 of 10 (twilight versionless,
   held). Webhooks were verified present and active read-only on every
   checked repo — "flip the toggle" was never the cure.
+
+## Guardrails
+
+- Preconditions: every surface the release will touch is listed and its exact published name resolved from that surface itself before anything is published; one version string is frozen for the release.
+- Forbidden: assuming a bare short name is the published name; splitting the publish motion around a credential wait (Registry tokens live for minutes); publishing any surface twice under two names or versions.
+- Stop conditions: a credential the brief names cannot be read — stop with the named blocker instead of improvising a route around it; any surface's read-back disagrees with the frozen name/version.
+- Owner-escalation acts: minting or re-firing a DOI, DNS-namespace publication, and any first publication of a new package name stay Owner acts or need a named authorization.
+
+## Outputs
+
+- Artefacts: the published release — crate, MCP Registry record, agent card, server.json copies, and installed binary, all carrying the frozen name and version.
+- Homes: each surface's own home of record (crates.io, the MCP Registry, the server repo, primo /opt/<server>).
+- Formats: each surface's native shape; the handle each surface returns (release URL, Registry record id, crate version page) is recorded.
+- Verification: read-back of every surface after publishing — name and version compared against the frozen pair, surface by surface.
+- Failure output: the disagreeing surface named with its read-back state; the release is not called landed.

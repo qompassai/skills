@@ -12,17 +12,21 @@ description: >-
   only after a recorded trial-and-compare) and the family map:
   ai-mcp-mcp-app-async-author-app-surfaces,
   ai-mcp-mcp-task-async-author-task-surfaces and
-  ai-mcp-mcp-skill-async-serve-skills. Use when a task meets one of these
+  ai-mcp-mcp-skill-async-serve-skills. Use when a lane meets one of these
   domains or rules whether a domain graduates to its own skill. Trigger
   keywords: MCP extensions, Server Card, SEP-2127, MCPB, ext-auth, tool
   annotations, interceptors, variants, events poll mode.
+allowed-tools: Read Grep Glob Bash Write Edit
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # MCP Extensions — the umbrella discipline for the smaller domains
 
 One job: the extension domains whose discipline does not stand
 alone get one governed home — named, sourced, and bounded — so
-no pass rediscovers them from scratch, mistakes a note for a
+no lane rediscovers them from scratch, mistakes a note for a
 spec, or adopts an experimental shape because it was lying
 around unlabelled. The domains that DO stand alone have their
 own skills (Apps: `ai-mcp-mcp-app-async-author-app-surfaces`; Tasks: `ai-mcp-mcp-task-async-author-task-surfaces`;
@@ -41,20 +45,20 @@ than a reference section can hold, so each stands alone, as
 Apps already did. Server Cards are one schema; MCPB is a
 ~500-line packaging manifest; the auth extensions are a
 four-spec reference set whose builds are separate commissioned
-tasks; the annotations/interceptors/variants material is
+lanes; the annotations/interceptors/variants material is
 vocabulary- and tracking-size. Those five live here as
 per-domain references. **Graduation rule:** a domain leaves
-this umbrella for its own skill when a commissioned project
+this umbrella for its own skill when a commissioned estate
 build adopts its discipline (the auth shapes graduate when the
-EMA / OAuth CC tasks build, on their records' evidence) — not
+EMA / OAuth CC lanes build, on their records' evidence) — not
 when its spec merely grows.
 
-Sources : the primary-source review of the twelve
+Sources of record: the primary-source review of the twelve
 `modelcontextprotocol` repositories in the Apps skill
-(`skills/ai-mcp-mcp-app-async-author-app-surfaces/references/primary-sources.md`,
-pass B2, 2026-12-09, firsthand per-repo: licence / taken /
+(`~/workspace/custom-skills/ai-mcp-mcp-app-async-author-app-surfaces/references/primary-sources.md`,
+lane B2, 2026-12-09, firsthand per-repo: licence / taken /
 not-taken / drift / volume). Licences per domain are recorded
-in each reference; this skill's text is re-derived into project
+in each reference; this skill's text is re-derived into estate
 wording, never copied, except for protocol identifiers, method
 names, and field names (facts, not expression). Where this
 skill and an upstream source ever disagree, the upstream source
@@ -66,10 +70,10 @@ Load this body first; open references on demand.
 
 - `references/server-cards.md` — Server Cards (SEP-2127,
   experimental): what a card carries, what it deliberately
-  omits, why project stdio servers are the case cards do not
+  omits, why estate stdio servers are the case cards do not
   cover, and the note's boundary with the registry family's
   `server.json`.
-- `references/events.md` — Events, poll-mode only: the project
+- `references/events.md` — Events, poll-mode only: the estate
   posture that event-shaped information is pulled on the
   client's cadence, never pushed as a second channel, and what
   a future push proposal would have to prove under §4.
@@ -82,7 +86,7 @@ Load this body first; open references on demand.
   is not an auth source.
 - `references/mcpb-packaging.md` — MCPB packaging: the `.mcpb`
   zip + `manifest.json` shape, `server.type: "binary"` for
-  project Rust servers, `mcpb init` / `mcpb pack`, the rule
+  estate Rust servers, `mcpb init` / `mcpb pack`, the rule
   that runtime-served surfaces are never bundle assets, and
   the deepened v0.4 detail — `user_config` substitution, the
   no-sandbox eligibility gate, pinned tooling, and the
@@ -97,14 +101,14 @@ Load this body first; open references on demand.
 
 ## 1. The family map
 
-| Domain | Home | Status  |
+| Domain | Home | Status of record |
 |---|---|---|
 | Apps (SEP-1865) | `ai-mcp-mcp-app-async-author-app-surfaces` | Stable 2026-01-26; pilot landed |
-| Tasks (SEP-2663) | `ai-mcp-mcp-task-async-author-task-surfaces` | Stable 2026-07-28; no project build yet |
+| Tasks (SEP-2663) | `ai-mcp-mcp-task-async-author-task-surfaces` | Stable 2026-07-28; no estate build yet |
 | Skills (SEP-2640) | `ai-mcp-mcp-skill-async-serve-skills` | Final SEP, Beta stage; T2 build commissioned |
 | Server Cards (SEP-2127) | here, reference | Experimental; note-size |
-| Events (poll mode) | here, reference | Project posture, not an adopted extension |
-| Auth extensions | here, reference set | 2 Stable + 2 experimental; builds are separate tasks |
+| Events (poll mode) | here, reference | Estate posture, not an adopted extension |
+| Auth extensions | here, reference set | 2 Stable + 2 experimental; builds are separate lanes |
 | MCPB packaging | here, reference | ~500-line manifest spec; packaging reference |
 | Annotations vocabulary | here, note | Draft-skeleton extensions; convergence tracked |
 | Interceptors (SEP-2624) | here, note | Experimental; vocabulary only |
@@ -114,17 +118,17 @@ Conformance is the family's shared acceptance discipline, not
 a domain: the conformance repo's mapping method (name the
 scored core scenarios a proof rides on; under SEP-1730
 extensions are `not_scored` in the frozen requirement sets, so
-each domain names the project proof that substitutes) is applied
+each domain names the estate proof that substitutes) is applied
 per skill — Apps §6, Tasks §5, Skills §5, and §3 below for the
 domains homed here.
 
-## 2. Shared project disciplines (the whole family)
+## 2. Shared estate disciplines (the whole family)
 
 These bind every domain in this skill and are stated once here
 rather than repeated per reference:
 
-- **Modern-era-only.** The collection serves the modern era only
-  ( protocol 2026-07-28). No domain here is implemented
+- **Modern-era-only.** The fleet serves the modern era only
+  (D-113, protocol 2026-07-28). No domain here is implemented
   in a pre-2026 handshake or negotiation shape.
 - **Structural graceful degradation.** An extension is layered
   beside the existing surface, never the only path to the data:
@@ -133,13 +137,13 @@ rather than repeated per reference:
   form (Apps §3, Tasks §3, Skills §3); a domain homed here
   inherits the rule unchanged.
 - **Licence / re-derive posture.** Upstream text is re-derived
-  into project wording; only protocol identifiers, method names,
+  into estate wording; only protocol identifiers, method names,
   and field names carry over. Each reference records its
   domain's licence as found (including the MIT → Apache-2.0
   transition licence where it applies).
-- **Per-server record shape.** Any pass acting on a domain here
+- **Per-server record shape.** Any lane acting on a domain here
   lands the same record entry shape the family uses: fit
-  verdict with reason, base commit and branch (the workstation mirror,
+  verdict with reason, base commit and branch (primo mirror,
   local commits only), gate numbers as run on the machine they
   ran on, and the degradation evidence actually performed.
 - **The standing rule (§4).** Adoption is additive; conversion
@@ -154,10 +158,10 @@ SEP-1730 extensions are `not_scored`, and these domains have
 no dedicated scenario trees of the kind Tasks and Skills have.
 **That is stated per domain, not glossed:** Server Cards, the
 auth shapes, and MCPB each say so in their reference, and each
-names the project proof that substitutes — respectively: schema
+names the estate proof that substitutes — respectively: schema
 validation of a produced card against the repo's generated
-schema; the auth tasks' own protocol proofs when commissioned
-(until then, no project proof exists and none is claimed); and a
+schema; the auth lanes' own protocol proofs when commissioned
+(until then, no estate proof exists and none is claimed); and a
 pack-and-load check that a produced `.mcpb` unpacks to the
 manifest-declared shape. Events (poll mode) and the vocabulary
 notes adopt nothing, so they have nothing to conformance-test;
@@ -165,7 +169,7 @@ their records say that too.
 
 ## 4. Standing rule — extension adoption is additive; conversion is trial-and-compare
 
-(user discipline addendum, 2026-12-09 21:07 PT: "if it
+(Owner discipline addendum, 2026-12-09 21:07 PT: "if it
 makes sense to change tool calls to extensions/tasks/etc with
 the mcp app please trial and compare first." This rule binds
 the whole extensions-skill family, not only this skill; every
@@ -190,7 +194,7 @@ family skill carries it.)
   property), and **failure modes** (what each shape does on
   error, timeout, and disconnect).
 - **The comparison is recorded BEFORE the conversion**, in the
-  pass's record, and the conversion happens only where the
+  lane's record, and the conversion happens only where the
   comparison favours it. A conversion with no recorded
   comparison is not a completed conversion; it is reverted or
   held until the comparison exists.
@@ -209,8 +213,23 @@ family skill carries it.)
   "tracked" means tracked — nothing in this skill implements,
   enables, or pre-approves the experimental shapes it names.
 - Not the registry skill: Server Cards and `server.json`
-  authoring belong to the registry family's tasks; this skill
-  carries only the boundary note those tasks cite.
-- Not a substitute for the standalone skills: where a task's
+  authoring belong to the registry family's lanes; this skill
+  carries only the boundary note those lanes cite.
+- Not a substitute for the standalone skills: where a lane's
   work is Apps, Tasks, or Skills, that skill governs; this
   umbrella governs only the domains in its table.
+
+## Guardrails
+
+- Preconditions: the domain's primary source (spec, SEP, or repo of record) has been read firsthand before a ruling rests on it; experimental status is checked at ruling time, not remembered.
+- Forbidden: adopting an experimental extension shape as estate practice without the recorded trial-and-compare the standing rule requires; homing a domain here that stands alone as its own skill.
+- Stop conditions: the primary source and the estate note disagree on a domain's status or shape — stop and name the disagreement before ruling.
+- Owner-escalation acts: graduating a domain to its own skill, converting an existing surface to an extension shape, and adopting a new extension family stay Owner rulings.
+
+## Outputs
+
+- Artefacts: the ruling or reference update for the domain in question — a reference file under this skill's references/, or the named sibling skill's update.
+- Homes: this skill's references/ for homed domains; the owning skill's tree for graduated domains.
+- Formats: Markdown references in this skill's existing shape (source, status, licence, volume, estate disposition).
+- Verification: every claim in the ruling traces to the primary source read in the session; status labels match the source's own lifecycle stage.
+- Failure output: the unresolved source disagreement named, with no ruling issued on it.
