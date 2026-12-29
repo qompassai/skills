@@ -2,11 +2,21 @@
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator
 description: >-
   Census Unity animation control and game UI construction with fathom: AnimatorController topology over extracted YAML, the state-grain AnimatorController census over bundles/SerializedFiles with clip binding resolution, and the cross-engine UI-tree census. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_animator_graph`, `census_animator_states`, `census_ui_tree`. Use when an AnimatorController's topology, parameters, transitions, or clip bindings must be censused, or a game tree's UI construction (screens, plugins, web UI) must be inventoried with its limits named. Trigger keywords: census_animator_graph, census_animator_states, census_ui_tree, AnimatorController, state machine, clip binding, UI tree, Ren'Py screens, RPG Maker plugins.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_animator_graph
+    - census_animator_states
+    - census_ui_tree
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom animator & UI census — AnimatorControllers and game UI trees
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -43,7 +53,7 @@ Unity AnimatorController topology census over a directory of extracted Unity YAM
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_animator_graph({
@@ -73,7 +83,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_animator_graph 4/4 PASS: the topology census on the fixture (status complete, animator_graph_census finding), the not-a-directory refusal, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_animator_graph 4/4 PASS: the topology census on the fixture (status complete, animator_graph_census finding), the not-a-directory refusal, and the missing/malformed legs.
 
 ---
 ## `census_animator_states`
@@ -97,7 +107,7 @@ Unity AnimatorController state-grain census over a target of bundles / Serialize
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_animator_states({
@@ -127,7 +137,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_animator_states 4/4 PASS: the state census on the fixture (status complete, animator_state_census finding), the no-readable-SerializedFiles refusal, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_animator_states 4/4 PASS: the state census on the fixture (status complete, animator_state_census finding), the no-readable-SerializedFiles refusal, and the missing/malformed legs.
 
 ---
 ## `census_ui_tree`
@@ -150,7 +160,7 @@ Census how a game tree builds its UI: Ren'Py screen definitions with widget stru
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_ui_tree({
@@ -180,4 +190,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_ui_tree 4/4 PASS: the UI census on the Godot fixture (status partial, ui finding, limits named in evidence), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_ui_tree 4/4 PASS: the UI census on the Godot fixture (status partial, ui finding, limits named in evidence), the honest wrong-format answer, and the missing/malformed legs.
+
+## Guardrails
+
+- Preconditions: the AnimatorController artefacts are in hand in the form the chosen tool reads (extracted YAML for the graph census; bundles/SerializedFiles for the state-grain census) and the grain is chosen deliberately.
+- Forbidden: silently emptying dangling transitions, undecodable controllers, or unresolved clip pointers — they are named in the result; claiming UI construction for engines the census names as limits (uGUI, UMG).
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the AnimatorController census (topology, parameters, transitions, clip bindings) and the UI-tree census with its named limits.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census results are deterministic over the same artefacts; unresolved pointers are counted and named, never dropped.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

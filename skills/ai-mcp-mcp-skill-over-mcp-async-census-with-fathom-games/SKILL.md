@@ -14,11 +14,23 @@ description: >-
   census_unity_media_objects, inspect_unity_bundle, game tree census, engine
   fingerprint, asset classification, UnityFS inspect, media objects census,
   route_intake_artifact, intake routing, signature routing.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_game_tree
+    - census_asset_tree
+    - census_unity_media_objects
+    - inspect_unity_bundle
+    - route_intake_artifact
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom games census — game trees, asset trees, Unity media objects, bundle inspection
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -58,7 +70,7 @@ Game-tree census and unified extraction manifest: engine fingerprint with its ev
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_game_tree({
@@ -73,7 +85,7 @@ Eval fixture (games suite, RUN 2026-12-19): a synthetic Ren'Py tree (game/ with 
 The evidence envelope: a `game_census` finding (engine name + the evidence line for the fingerprint, file totals and bytes, per-class asset counts, the primary binary) plus a `game` finding repeating the engine and the container count; each container in the inventory carries its SHA-256 and the name of the reader tool that censuses it. `detail:summary` digests the facts; `page`/`page_size` page the findings.
 
 Verify:
-- Read its evidence line, not just the name — the fingerprint is only as good as the evidence recorded for it.
+- Read the engine's evidence line, not just the name — the fingerprint is only as good as the evidence recorded for it.
 - Reconcile files.total / files.bytes against the tree you pointed at; counts are pure functions of the bytes.
 - Carry `unknowns[]` explicitly: an `engine` unknown with status `partial` is a bounded claim, not a failed call.
 - Note the container inventory's named readers — they are the routing for the next legs.
@@ -92,7 +104,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games.json`). census_game_tree 4/4 PASS: Ren'Py and Unity fingerprints exact, the missing-target refusal, and the empty-tree honest-unknown contract.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games.json`). census_game_tree 4/4 PASS: Ren'Py and Unity fingerprints exact, the missing-target refusal, and the empty-tree honest-unknown contract.
 
 ---
 ## `census_asset_tree`
@@ -115,7 +127,7 @@ Pre-flight asset census over a whole title asset tree: every file walked and cla
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_asset_tree({
@@ -149,7 +161,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_asset_tree 1/1 PASS: the five-file classifier contract exact, including the size-lie and sample-too-small reasons.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_asset_tree 1/1 PASS: the five-file classifier contract exact, including the size-lie and sample-too-small reasons.
 
 ---
 ## `census_unity_media_objects`
@@ -172,7 +184,7 @@ Census the media objects (AudioClip, AnimationClip, Texture2D, VideoClip) inside
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_unity_media_objects({
@@ -206,7 +218,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_unity_media_objects 2/2 PASS: the harvested data dir's exact totals, and the file-target refusal.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). census_unity_media_objects 2/2 PASS: the harvested data dir's exact totals, and the file-target refusal.
 
 ---
 ## `inspect_unity_bundle`
@@ -226,7 +238,7 @@ Unity UnityFS bundle (formats 6-8) or standalone SerializedFile (versions 9-22) 
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_unity_bundle({
@@ -261,7 +273,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). inspect_unity_bundle 4/4 PASS: the format-8 census exact, format-5 and non-bundle refusals, and the size-lie-as-fact contract.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). inspect_unity_bundle 4/4 PASS: the format-8 census exact, format-5 and non-bundle refusals, and the size-lie-as-fact contract.
 
 ---
 ## `route_intake_artifact`
@@ -282,7 +294,7 @@ Route one unknown container or artefact by its bytes, never by extension: the si
 | `invoke` | boolean | no | Invoke the identified reader (default true); false stops at identification |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 route_intake_artifact({
@@ -305,7 +317,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`census_game_tree (this skill)`** — fingerprints a whole tree and inventories its containers. The router takes ONE unknown file; the tree census takes the tree.
-- **`intake_preflight / intake_declare (core intake skill)`** — the project intake gate's declaration flow for corpus items. This router is byte-level family identification + reader invocation for one artefact, not a declaration or a screen.
+- **`intake_preflight / intake_declare (core intake skill)`** — the estate intake gate's declaration flow for corpus items. This router is byte-level family identification + reader invocation for one artefact, not a declaration or a screen.
 - **`census_asset_tree (this skill)`** — classes every file in an asset tree by bundle form. For one unknown file's family identification and routing, this tool; for the tree-wide classification, that one.
 
 ### Failure modes
@@ -317,4 +329,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`). route_intake_artifact 5/5 PASS: the UnityFS primary (status complete, intake_route finding, subject hash/size exact), the missing-target refusal, the wrong-format honest-partial answer, the malformed-args refusal, and the ZIP 'unidentified' boundary leg.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`). route_intake_artifact 5/5 PASS: the UnityFS primary (status complete, intake_route finding, subject hash/size exact), the missing-target refusal, the wrong-format honest-partial answer, the malformed-args refusal, and the ZIP 'unidentified' boundary leg.
+
+## Guardrails
+
+- Preconditions: the game tree or Unity artefact is in hand and the census precedes any extraction — census claims are the record later legs verify against.
+- Forbidden: claiming classification for files a standard bundle load skips without naming the skip; executing target content (census is read-only).
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the game-tree census (engine fingerprint with its evidence, per-file asset classification), the Unity media-object census, and single-bundle inspection results.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census counts are deterministic over the same tree; fingerprint claims carry their evidence, and skipped files are named, not omitted.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

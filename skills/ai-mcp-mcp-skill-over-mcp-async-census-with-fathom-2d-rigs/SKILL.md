@@ -2,11 +2,24 @@
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs
 description: >-
   Census 2D rigs with fathom's rig family: a loose Live2D Cubism model's moc3/model3 census, DragonBones and Spine JSON censuses, the Spine interaction-grammar census, the binary .skel reader, and recovery of Cubism model sets out of Unity installs, loose directories, or zips. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_cubism_model`, `census_dragonbones`, `census_spine_interaction_grammar`, `census_spine_json`, `read_spine_skel`, `recover_cubism_models`. Use when a 2D rig must be censused or recovered — a Cubism model's parts/parameters, a DragonBones or Spine skeleton's structure or interaction grammar, a binary .skel's contents, or Cubism model sets pulled out of a Unity title. Trigger keywords: census_cubism_model, census_dragonbones, census_spine_interaction_grammar, census_spine_json, read_spine_skel, recover_cubism_models, Live2D, Cubism, moc3, DragonBones, Spine skeleton, skel.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_cubism_model
+    - census_dragonbones
+    - census_spine_interaction_grammar
+    - census_spine_json
+    - read_spine_skel
+    - recover_cubism_models
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom 2D rigs — Cubism and Spine censuses, Cubism recovery
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +57,7 @@ Live2D Cubism model census over a loose model directory: model3.json file refere
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_cubism_model({
@@ -74,7 +87,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_cubism_model 4/4 PASS: the contract refusal naming the missing .moc3 (unsupported_target), plus the missing-target, not-a-directory, and malformed-args legs. Contract-only coverage: no Cubism model fixture (a directory holding a .moc3) exists in the fixture tree; only the refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_cubism_model 4/4 PASS: the contract refusal naming the missing .moc3 (unsupported_target), plus the missing-target, not-a-directory, and malformed-args legs. Contract-only coverage: no Cubism model fixture (a directory holding a .moc3) exists in the fixture tree; only the refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `census_dragonbones`
@@ -97,7 +110,7 @@ Census one DragonBones skeleton JSON export (*_ske.json; export versions 4.5 / 5
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_dragonbones({
@@ -127,7 +140,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_dragonbones 4/4 PASS: the directory aggregate census exact on the fixture (status complete, dragonbones_census finding), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_dragonbones 4/4 PASS: the directory aggregate census exact on the fixture (status complete, dragonbones_census finding), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `census_spine_interaction_grammar`
@@ -150,7 +163,7 @@ Interaction-grammar census over Spine skeleton JSON (one file, or every .json sk
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_spine_interaction_grammar({
@@ -180,7 +193,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_spine_interaction_grammar 4/4 PASS: the directory grammar census exact on the fixture (status complete, spine_interaction_grammar finding), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_spine_interaction_grammar 4/4 PASS: the directory grammar census exact on the fixture (status complete, spine_interaction_grammar finding), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `census_spine_json`
@@ -203,7 +216,7 @@ Census one Spine skeleton JSON export (Spine 4.1 only): skeleton hash and dimens
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_spine_json({
@@ -233,7 +246,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_spine_json 4/4 PASS: the skeleton census exact on the fixture (status complete, spine_census finding), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_spine_json 4/4 PASS: the skeleton census exact on the fixture (status complete, spine_census finding), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `read_spine_skel`
@@ -253,7 +266,7 @@ Read one Spine binary skeleton (.skel) file's structure: header (version, hash, 
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 read_spine_skel({
@@ -283,7 +296,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). read_spine_skel 4/4 PASS: the JSON-input honest-answer leg on the fixture, plus the missing-target and malformed-args legs; the binary happy path is schema contract, not a run result on a .skel fixture.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). read_spine_skel 4/4 PASS: the JSON-input honest-answer leg on the fixture, plus the missing-target and malformed-args legs; the binary happy path is schema contract, not a run result on a .skel fixture.
 
 ---
 ## `recover_cubism_models`
@@ -304,7 +317,7 @@ Recover Live2D Cubism model sets from a Unity install (its *_Data directory: Cub
 | `output_dir` | string | yes | Empty output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 recover_cubism_models({
@@ -335,4 +348,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). recover_cubism_models 4/4 PASS: the directory recovery on the fixture with its manifest gates, the wrong-format refusal, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). recover_cubism_models 4/4 PASS: the directory recovery on the fixture with its manifest gates, the wrong-format refusal, and the missing/malformed legs.
+
+## Guardrails
+
+- Preconditions: the rig artefact (Cubism model set, DragonBones/Spine JSON, binary .skel, or Unity install holding Cubism sets) is in hand and its form routes to the matching tool — the three Spine/Cubism forms are never interchangeable.
+- Forbidden: executing target content; treating a moc3 as anything but an opaque blob in the recovery verb; claiming a census from a parse that did not consume the payload exactly.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the rig census (parts/parameters, skeleton structure, interaction grammar) or the recovered Cubism model sets.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every census is fail-closed on format and version and counts only when the parse consumes the payload exactly; censuses are deterministic over the same artefact.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

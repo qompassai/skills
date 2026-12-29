@@ -15,18 +15,40 @@ description: >-
   keywords: create_struct, create_typedef, create_enum, create_union,
   add_struct_field, modify_struct_field, apply_data_type, ghidra data types,
   GHIDRA-F1, data type manager.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - add_struct_field
+    - apply_data_type
+    - clone_data_type
+    - create_array_type
+    - create_data_type_category
+    - create_enum
+    - create_pointer_type
+    - create_struct
+    - create_typedef
+    - create_union
+    - delete_data_type
+    - modify_struct_field
+    - move_data_type_to_category
+    - remove_struct_field
+    - rename_data_type
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom ghidra authoring — data types
 
-> Folded family skill. Coverage is per tool — every tool below carries a
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries a
 > one-line summary, and its full section (call shape, worked example,
 > verification, near-miss neighbours, failure modes, proof) lives in
 > `references/tool-catalogue.md`; the layer's coverage index maps each
-> tool to this skill. Generated from the tools' live schemas (fathom 0.9.9,
-> tools/list of 2026-12-19) plus reviewed operator enrichment. Where
-> this file and the live server disagree, the live server wins —
-> re-derive with `session_info` and a fresh tools/list.
+> tool to this skill. Generated from the tools' live schemas (fathom
+> 0.9.9, tools/list of 2026-12-19) plus reviewed operator enrichment.
+> Where this file and the live server disagree, the live server
+> wins — re-derive with `session_info` and a fresh tools/list.
 
 This family writes the program's data type manager: the composite types (struct, union, enum), the derived types (typedef, pointer, array), the categories that organise them, and the field-level edits that evolve a struct after creation. One rule dominates the family on fathom 0.9.9 — GHIDRA-F1: the G2 mutation path resolves type names ONLY against the program's data type manager (byte, dword, the ELF types), while the read/validate path also resolves archive builtins like int. Every create/apply/set in this family therefore has two type vocabularies — the provable one (program types) and the one that validates but rolls back (archive builtins) — and create_typedef carries the kept contract FAIL that proves it. Layout is the second discipline: structs are packed in declaration order in the proven evals, field edits are fit-checked against the existing layout, and removals shift every later offset.
 
@@ -118,3 +140,18 @@ Remove one structure field (Execute; G2) Full section: `references/tool-catalogu
 ## `rename_data_type`
 
 Rename a data type (Execute; G2) Full section: `references/tool-catalogue.md`.
+
+## Guardrails
+
+- Preconditions: a Ghidra program is open in the fathom seat, the program is the one the task names, and types are resolved under the program-DTM rule (GHIDRA-F1) before any write.
+- Forbidden: creating, deleting or re-typing a data type the task did not name; applying a type at an address without the resolution rule naming it; treating a rename as cosmetic — names are how later reads find the type.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or a read-back disagrees with the write that was made — stop and name the pair.
+- Owner-escalation acts: authoring in a program outside the calling lane's named-gap authorization stays an Owner act.
+
+## Outputs
+
+- Artefacts: the authored type state in the Ghidra program — types created/cloned/renamed/moved/deleted, struct fields edited, types applied at addresses.
+- Homes: the Ghidra program in the fathom seat; this skill writes nothing of its own.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every write is verified by read-back against the same program (type, category, and field reads).
+- Failure output: the tool's error verbatim, naming the type or address it failed on, with the transaction rolled back.

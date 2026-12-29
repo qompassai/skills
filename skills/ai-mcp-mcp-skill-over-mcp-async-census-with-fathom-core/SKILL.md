@@ -1,12 +1,22 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core
 description: >-
-  The core profile's three read primitives: server identity and catalog digest, the combined Python+JS application census, and byte-level artifact comparison. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `session_info`, `census_combined_app`, `compare_artifacts`. Use when a task must confirm which fathom it is talking to before citing any count, census a Python application with a built JS frontend as one app, or establish whether two artifacts are byte-identical. Trigger keywords: session_info, census_combined_app, compare_artifacts, catalog digest, combined census, byte equality, RECOVERED, INFERRED, two-evidence rule, planted control, read-only census instrument.
+  The core profile's three read primitives: server identity and catalog digest, the combined Python+JS application census, and byte-level artifact comparison. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `session_info`, `census_combined_app`, `compare_artifacts`. Use when a lane must confirm which fathom it is talking to before citing any count, census a Python application with a built JS frontend as one app, or establish whether two artifacts are byte-identical. Trigger keywords: session_info, census_combined_app, compare_artifacts, catalog digest, combined census, byte equality, RECOVERED, INFERRED, two-evidence rule, planted control, read-only census instrument.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - session_info
+    - census_combined_app
+    - compare_artifacts
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom core census — identity, combined-app census, artifact comparison
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -30,7 +40,7 @@ Server identity, catalog digest, and tool availability
 
 No arguments. Call with an empty object `{}`.
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 session_info({})
@@ -58,7 +68,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (the workstation mirror evals/suites/core.json, branch main; results evals/results/2026-12-19-0.9.9-core.json). session_info 3/3 PASS.
+Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (primo mirror evals/suites/core.json, branch pax/fathom-evals-20261219; results evals/results/2026-12-19-0.9.9-core.json). session_info 3/3 PASS.
 
 ---
 ## `census_combined_app`
@@ -81,7 +91,7 @@ Combined census of a Python application with a built JavaScript frontend: the Py
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_combined_app({
@@ -113,7 +123,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (the workstation mirror evals/suites/core.json, branch main; results evals/results/2026-12-19-0.9.9-core.json). census_combined_app 4/6 — the 2 FAILs are kept contract findings F3 (summary locations) and F4 (exhaustive-overclaim) against the census's own claims.
+Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (primo mirror evals/suites/core.json, branch pax/fathom-evals-20261219; results evals/results/2026-12-19-0.9.9-core.json). census_combined_app 4/6 — the 2 FAILs are kept contract findings F3 (summary locations) and F4 (exhaustive-overclaim) against the census's own claims.
 
 ---
 ## `compare_artifacts`
@@ -134,7 +144,7 @@ Compare two artifacts: identity, sizes, and byte equality
 | `a` | string | yes | — |
 | `b` | string | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 compare_artifacts({
@@ -165,12 +175,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (the workstation mirror evals/suites/core.json, branch main; results evals/results/2026-12-19-0.9.9-core.json). compare_artifacts 6/6 PASS.
+Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (primo mirror evals/suites/core.json, branch pax/fathom-evals-20261219; results evals/results/2026-12-19-0.9.9-core.json). compare_artifacts 6/6 PASS.
 
 ---
 ## RE promotion discipline — two evidences, planted controls, read-only census instruments
 
-Not a tool: the discipline that governs when a census result may be *promoted* — a recovered command or mechanism stated as fact, or a census instrument's output believed. Three rules, each with the failure it exists to prevent. (Folded 2026-12-20 from the Hypnosis2 fathom record and the BepInEx seat trial; sources: `records/` §§1–5, `records/` §3, `records/`.)
+Not a tool: the discipline that governs when a census result may be *promoted* — a recovered command or mechanism stated as fact, or a census instrument's output believed. Three rules, each with the failure it exists to prevent. (Folded 2026-12-20 from the Hypnosis2 fathom record and the BepInEx seat trial; sources: `hypnosis2-re-20261201/FATHOM-RECORD.md` §§1–5, `retroactive-foldback-20261219/sections/lane-c-hypnosis-trio.md` §3, `bepinex-trial-20261206/RECORD.md`.)
 
 ### 1. The two-evidence rule — RECOVERED vs INFERRED, labelled honestly
 
@@ -192,3 +202,18 @@ A live census instrument (a dump plugin riding a running title) is believed only
 3. **By outcome** — an after-run hash manifest of the censused copy shows **0 shipped files changed or removed** (BepInEx trial, Mono arm: 212 files before → 247 after, the 35 additions all instrument/output files).
 
 **PlantControl instance — prove the dump reads state before its output is believed:** the separate control plugin set blendshape index 0 (`Heels`, statically pinned at 100.0) to the distinctive value **37.5** on every SkinnedMeshRenderer whose mesh is `BunnyAkali_Stockings`, and renamed one target GameObject. Baseline run: 44 such instances, **0** at 37.5. Plant run: **44/44 at exactly 37.5**, and the planted name occurs exactly once in the plant dump, zero times in the baseline dump and the static census — the diff-of-diffs is exactly the planted set and nothing else. Had the dump missed a state known to be there, the dump would not be evidence; it did not miss. Run the plant *before* the census output enters any record, and state the instrument's boundary with the result (the trial's IL2CPP arm is proven on metadata v27.1 only — one title, per-title verification required, never assumed infrastructure).
+
+## Guardrails
+
+- Preconditions: session_info has been called first in any session that will cite fathom numbers — counts from memory are not evidence.
+- Forbidden: citing a count without the catalog digest that identifies which catalog produced it; promoting a finding on one evidence where the two-evidence rule applies; treating compare_artifacts as anything but byte-level.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the session identity + catalog digest, the combined Python+JS application census, and byte-level artifact comparison verdicts.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: identity and digest are read live per session; comparison is byte-exact and re-runnable; planted controls in the eval suite are caught by the same procedure.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

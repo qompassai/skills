@@ -15,10 +15,13 @@ description: >-
   census_apple_target, demangle_swift_symbols, Mach-O census, plist
   projection, NSKeyedArchiver, keyed archive, Swift demangle, $s symbols, _Tt
   symbols, apple_census summary view.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
   content_label: sfw
-  covers_tools: ["census_apple_target", "demangle_swift_symbols"]
+  covers_tools:
+    - census_apple_target
+    - demangle_swift_symbols
   generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
@@ -154,3 +157,18 @@ Verify:
 ### Proof
 
 Proof: fathom eval suite apple.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 14/14 PASS (primo mirror `evals/suites/apple.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-apple.json`). demangle_swift_symbols 3/3 PASS: the four known manglings demangle to their canonical forms, a mixed batch of 8 classifies per symbol in order (0 demangled / 4 invalid with probed reasons / 4 unchanged, no fabricated values), and the empty-array contract refuses by name..
+
+## Guardrails
+
+- Preconditions: the Apple artefact (Mach-O, plist, NSKeyedArchiver archive, NIB, asset catalog) or the Swift symbol list is in hand as a file or list.
+- Forbidden: fabricating structure a fail-closed decoder did not return — partial ok=false findings are the result; copying an outside-root file under a root to launder it past the boundary.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the Apple census (slices, load commands, ObjC/Swift inventories, plist/archiver projections) and per-symbol demangle results (demangled / unchanged / invalid-with-reason).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census and demangle results are deterministic over the same artefact; boundary targets refuse by name (target_unavailable, unreadable_output, access_denied).
+- Failure output: the tool's refusal verbatim, naming the target it failed on

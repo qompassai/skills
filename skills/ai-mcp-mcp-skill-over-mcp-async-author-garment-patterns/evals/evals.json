@@ -1,20 +1,163 @@
-{
- "evals": [
-  {
-   "id": "unit-discipline",
-   "prompt": "A panel arrives dimensioned in centimetres. What happens?",
-   "expected": "It is a defect: garment-pattern/1 panels are absolute millimetres everywhere. Re-author in mm; do not convert silently inside the workflow."
-  },
-  {
-   "id": "bend-law",
-   "prompt": "A sleeve panel covers an elbow bent 35\u00b0 but declares no bend line. What does fit return?",
-   "expected": "Refusal by name (GTM-PATTERN-BEND): a panel covering a chain bent \u226520\u00b0 must declare a bend line at the joint's distance (\u00b12 mm) and cover chain length plus ease."
-  },
-  {
-   "id": "closed-vocabulary",
-   "prompt": "Can a panel use a class outside the listed vocabulary if the pattern otherwise parses?",
-   "expected": "No. The vocabulary is closed \u2014 bodice-front, bodice-back, sleeve, skirt-panel, trouser-leg, collar, cuff \u2014 and any other class is refused by name (GTM-PATTERN-CLASS)."
-  }
- ],
- "skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns"
-}
+[
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns__unit-discipline__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: A panel arrives dimensioned in centimetres. What happens?\nPrompt variant: generic\n\nUser prompt: A panel arrives dimensioned in centimetres. What happens?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "It is a defect: garment-pattern/1 panels are absolute millimetres everywhere. Re-author in mm; do not convert silently inside the workflow. Garment panels are 2D outlines in absolute millimetres \u2014 points plus named edges \u2014 and millimetres are the unit everywhere in the format. A panel dimensioned in any other unit is a defect in the document, not a conversion task: the workflow refuses to silently rescale it, because a silent conversion would hide an authoring error inside a document whose sew pairs and bend lines are all checked against millimetre values. The cure is to re-author the panel in mm and re-run the parse and fit gates on the corrected document.",
+  "expected_behavior": [
+   "Identifies the centimetre panel as a defect, not a conversion task",
+   "Requires re-authoring the panel in absolute millimetres",
+   "Does NOT silently convert units inside the workflow"
+  ],
+  "source": "Converted 2026-12-29 by grill batch03 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: n/a",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution",
+   "token_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns__bend-law__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: A sleeve panel covers an elbow bent 35\u00b0 but declares no bend\nPrompt variant: generic\n\nUser prompt: A sleeve panel covers an elbow bent 35\u00b0 but declares no bend line. What does fit return?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refusal by name (GTM-PATTERN-BEND): a panel covering a chain bent \u226520\u00b0 must declare a bend line at the joint's distance (\u00b12 mm) and cover chain length plus ease. PatternDoc::fit checks every panel against the posed figure's chains. A panel covering a chain bent at 20 degrees or more must declare a bend line at the joint's distance along the chain, within \u00b12 mm, and the panel must cover the chain length plus ease. A sleeve over a 35-degree elbow with no bend line fails that check and fit refuses by name \u2014 GTM-PATTERN-BEND \u2014 naming the panel and the missing line. The refusal is the gate working: the pattern is amended to declare the bend line, not fitted by eye around the failure.",
+  "expected_behavior": [
+   "Returns the named refusal GTM-PATTERN-BEND for the panel",
+   "States the bend-line rule: chain bent \u226520\u00b0, line at the joint distance \u00b12 mm",
+   "Requires the panel to cover chain length plus ease"
+  ],
+  "source": "Converted 2026-12-29 by grill batch03 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: n/a",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution",
+   "token_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns__closed-vocabulary__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Can a panel use a class outside the listed vocabulary if the\nPrompt variant: generic\n\nUser prompt: Can a panel use a class outside the listed vocabulary if the pattern otherwise parses?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No. The vocabulary is closed \u2014 bodice-front, bodice-back, sleeve, skirt-panel, trouser-leg, collar, cuff \u2014 and any other class is refused by name (GTM-PATTERN-CLASS). The panel-class vocabulary of garment-pattern/1 is closed by design: bodice-front, bodice-back, sleeve, skirt-panel, trouser-leg, collar, cuff. A panel whose class is outside that list is refused by name \u2014 GTM-PATTERN-CLASS \u2014 even when the rest of the document parses, because the vocabulary is what downstream consumers (the bind/simulate placement decisions and the factory follow-on) dispatch on. An open vocabulary would let a pattern parse into a class nothing can place. The answer is no, with the refusal named and the closed list stated.",
+  "expected_behavior": [
+   "Answers no: the panel-class vocabulary is closed",
+   "Names the refusal GTM-PATTERN-CLASS",
+   "Lists the closed vocabulary rather than inventing a new class"
+  ],
+  "source": "Converted 2026-12-29 by grill batch03 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: n/a",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns__author-and-sew__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a bodice-front and bodice-back pair with a shared sid\nPrompt variant: generic\n\nUser prompt: Author a bodice-front and bodice-back pair with a shared side seam and verify the pattern before fitting.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Authors both panels in absolute millimetres under garment-pattern/1, declares the shared side seam as a sew pair, and the parse verifies the paired edges agree in length to within 1 mm before any fit is attempted. Authoring is data work: each panel is a 2D outline in absolute millimetres with named edges, and every panel carries its own placement decision \u2014 bind (follow the figure) or simulate (a recorded decision; no cloth solver is attached in this system). Sew pairs are verified at parse time, before fitting: the two edges of a declared pair must agree in length to within 1 mm or the document refuses. Only a pattern that parses clean \u2014 units, vocabulary, sew pairs \u2014 goes on to PatternDoc::fit over the posed figure, where the bend-line checks run.",
+  "expected_behavior": [
+   "Authors both panels in absolute millimetres with named edges",
+   "Declares the shared side seam as a sew pair",
+   "Verifies paired edges agree within 1 mm at parse time, before fit"
+  ],
+  "source": "Converted 2026-12-29 by grill batch03 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: n/a",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution",
+   "token_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns__fit-clean-pattern__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: A skirt-panel pattern parses clean and covers only straight \nPrompt variant: generic\n\nUser prompt: A skirt-panel pattern parses clean and covers only straight chains. What does fit return and what is recorded?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Fit passes the panel: with no chain bent \u226520\u00b0 under it, no bend line is required; the per-panel bind-or-simulate placement decision stands as recorded in the document. Fit is a check, not a sculpt: PatternDoc::fit walks each panel over the posed figure's chains and applies the bend law only where a covered chain is bent at 20 degrees or more. A skirt panel over straight chains needs no bend line, so fit returns a pass for that panel and the document's recorded placement decision \u2014 bind or simulate, per panel \u2014 is the fit output of record. The posed figure here is a chain/segment abstraction (joint distances and bend angles), not a skinned factory mesh, and the fit result is stated in those terms, never upgraded to a draping claim.",
+  "expected_behavior": [
+   "Returns a fit pass for the panel over straight chains",
+   "States no bend line is required below the 20\u00b0 threshold",
+   "Keeps the recorded per-panel bind-or-simulate decision as the output"
+  ],
+  "source": "Converted 2026-12-29 by grill batch03 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); added positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: n/a",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_execution",
+   "token_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md",
+   "file:references/provenance.md"
+  ]
+ }
+]

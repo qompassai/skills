@@ -2,11 +2,25 @@
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names
 description: >-
   Census a Ghidra program's naming structure: the symbol inventory, namespaces, classes and their members, external (imported) locations, and the compiler spec's calling conventions — with honest empties for native binaries. Covers 7 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `get_external_location`, `list_calling_conventions`, `list_class_members`, `list_classes`, `list_external_locations`, `list_names`, `list_namespaces`. Use when a program's symbols must be inventoried, its namespace/class structure mapped, its imports (external locations) enumerated or looked up, or the calling conventions of its compiler spec listed. Trigger keywords: fathom ghidra symbols, list_names, list_namespaces, list_classes, external locations, calling conventions, class members, symbol inventory.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - get_external_location
+    - list_calling_conventions
+    - list_class_members
+    - list_classes
+    - list_external_locations
+    - list_names
+    - list_namespaces
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Ghidra names — symbols, namespaces, classes, externals
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +58,7 @@ External (imported) locations matching one name or address
 | `name` | string | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 get_external_location({
@@ -73,7 +87,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_external_location 1/1 PASS: lookup by name 'entry' matches nothing — matches empty with the queried name echoed.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_external_location 1/1 PASS: lookup by name 'entry' matches nothing — matches empty with the queried name echoed.
 
 ---
 ## `list_calling_conventions`
@@ -93,7 +107,7 @@ Calling conventions the program's compiler spec defines
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_calling_conventions({
@@ -121,7 +135,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_calling_conventions 1/1 PASS: 5 conventions listed with default __stdcall; processEntry (entry's convention) is present.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_calling_conventions 1/1 PASS: 5 conventions listed with default __stdcall; processEntry (entry's convention) is present.
 
 ---
 ## `list_class_members`
@@ -144,7 +158,7 @@ Symbols inside one class namespace (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_class_members({
@@ -173,7 +187,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_class_members 1/1 PASS: for the absent class 'Global' the tool answers partial with a class unknown naming the absence — no empty class is fabricated.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_class_members 1/1 PASS: for the absent class 'Global' the tool answers partial with a class unknown naming the absence — no empty class is fabricated.
 
 ---
 ## `list_classes`
@@ -195,7 +209,7 @@ Class namespaces with member counts (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_classes({
@@ -223,7 +237,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_classes 1/1 PASS: the native fixture declares no class namespaces — classes empty with total 0.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_classes 1/1 PASS: the native fixture declares no class namespaces — classes empty with total 0.
 
 ---
 ## `list_external_locations`
@@ -246,7 +260,7 @@ External (imported) locations, optionally one library (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_external_locations({
@@ -274,7 +288,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_external_locations 1/1 PASS: the self-contained fixture imports nothing — external_locations empty with total 0.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_external_locations 1/1 PASS: the self-contained fixture imports nothing — external_locations empty with total 0.
 
 ---
 ## `list_names`
@@ -296,7 +310,7 @@ Symbol inventory: addresses, names, types; offset/limit page the retained rows
 | `offset` | integer | no | Retained rows to skip before this page |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_names({
@@ -324,7 +338,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_names 1/1 PASS: total is 2 symbols — the phdr label and the entry function symbol.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_names 1/1 PASS: total is 2 symbols — the phdr label and the entry function symbol.
 
 ---
 ## `list_namespaces`
@@ -346,7 +360,7 @@ Namespace, class, and library symbols with member counts (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_namespaces({
@@ -374,4 +388,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_namespaces 1/1 PASS: no namespaces beyond the global scope — namespaces empty with total 0.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_namespaces 1/1 PASS: no namespaces beyond the global scope — namespaces empty with total 0.
+
+## Guardrails
+
+- Preconditions: a Ghidra program is open in the fathom seat and the names/namespaces/classes in play come from the live inventory, not from memory of another program.
+- Forbidden: asserting a name's identity across programs from anything but the live program's own inventory; treating an external location as resolved when the read says otherwise.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the program in the seat is not the program the task names — stop and name it.
+- Owner-escalation acts: none in the read path; renames belong to the authoring skills and their own authorizations.
+
+## Outputs
+
+- Artefacts: the name-layer readings — symbols, namespaces, classes and members, calling conventions, and external locations — for the program in the seat.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: readings are re-runnable against the same program and reproduce exactly.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

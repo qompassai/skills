@@ -2,11 +2,23 @@
 name: ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-projects
 description: >-
   Census project-shaped artefacts with fathom: one mesh file through the configured Blender backend, a Pixel Game Maker MV project document, a Python application tree, a Tauri v2 ELF's embedded assets, and a single Python artifact (.pyc or PyInstaller archive) in depth. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_blend_file`, `census_pgmmv_project`, `census_python_app`, `census_tauri_assets`, `inspect_python_artifact`. Use when a mesh file must be censused through Blender, a PGMMV project document inventoried, a Python app tree censused, a Tauri binary's embedded assets manifested, or one .pyc / PyInstaller archive read in depth. Trigger keywords: census_blend_file, census_pgmmv_project, census_python_app, census_tauri_assets, inspect_python_artifact, Blender census, Pixel Game Maker MV, AGTK, PGMMV enc, Weakfish, Twofish key derivation, pyc, PyInstaller, Tauri assets.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_blend_file
+    - census_pgmmv_project
+    - census_python_app
+    - census_tauri_assets
+    - inspect_python_artifact
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom projects — Blender mesh census, PGMMV, Python apps, Tauri assets, Python artefacts
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +56,7 @@ Census one mesh file (.blend/.fbx/.gltf/.glb/.obj) through the operator-configur
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_blend_file({
@@ -74,7 +86,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_blend_file 4/4 PASS: the environment-bound contract refusal (configuration_invalid naming the unconfigured Blender backend), the unsupported-extension refusal, and the missing/malformed legs. Contract-only coverage: the Blender backend is not configured in the eval sandbox; only the configuration_invalid refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_blend_file 4/4 PASS: the environment-bound contract refusal (configuration_invalid naming the unconfigured Blender backend), the unsupported-extension refusal, and the missing/malformed legs. Contract-only coverage: the Blender backend is not configured in the eval sandbox; only the configuration_invalid refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `census_pgmmv_project`
@@ -97,7 +109,7 @@ Census one Pixel Game Maker MV (AGTK) project document (data/project.json): fold
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_pgmmv_project({
@@ -113,7 +125,7 @@ One Pixel Game Maker MV (AGTK) project document: folder-expanded leaf counts for
 
 Verify:
 - Reconcile leaf counts as folder-expanded counts, not top-level list lengths — the two differ by design.
-- Read the command/link-condition vocabularies as the project's used vocabulary, not its full vocabulary.
+- Read the command/link-condition vocabularies as the project's used vocabulary, not the engine's full vocabulary.
 
 ### Near-miss neighbours — when NOT to use this tool
 
@@ -127,17 +139,17 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_pgmmv_project 4/4 PASS: the project census exact on the fixture (status complete, pgmmv_project finding), the wrong-format refusal, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_pgmmv_project 4/4 PASS: the project census exact on the fixture (status complete, pgmmv_project finding), the wrong-format refusal, and the missing/malformed legs.
 
-### PGMMV `enc` static key derivation — the method 
+### PGMMV `enc` static key derivation — the method of record
 
-A PGMMV title whose resource files are `enc`-framed is not key-blocked: the key is derivable statically from the title's own files, in one pass. (Folded 2026-12-20; source: `records/`, confirmed by the correction at `records/` §1b. This section carries the *method*; whether it becomes a permanent fathom rung is a separate decision — register  — and nothing here claims a rung exists.)
+A PGMMV title whose resource files are `enc`-framed is not key-blocked: the key is derivable statically from the title's own files, in one pass. (Folded 2026-12-20; source: `originals-cleanroom-programme-20261204/STATIC-KEY-DERIVATION-20261205.md`, confirmed by the correction at `re-completeness-audit-20261207/AUDIT.md` §1b. This section carries the *method*; whether it becomes a permanent fathom rung is a separate decision — register G-30 — and nothing here claims a rung exists.)
 
 **Recognise the layer.** Each protected file opens with bytes 0–2 `"enc"` and byte 3 = the final-block padding count; `(size − 4)` is divisible by 16 for every file, and plaintext length = `size − 4 − byte3`. In Boragon Doll even the plaintext framing sits inside the transform; in Agnietta the framing (26 JS plugins, SpiderMonkey XDR magic visible at offset 4) sits outside it. Either way the derivation below is the same.
 
 **Derive the operative key — the `info.json` key is wrapped, never use it raw.**
 
-1. Take the `key` field of `Resources/data/info.json` (base64; 16 bytes decoded on Agnietta, 32 on Boragon Doll) — cited as a locator only. In raw form it opens nothing: the earlier tasks tried exactly that, with AES-128/192/256 in ECB/CBC/CTR/CFB/OFB, EVP derivations, RC4 and XXTEA, and missed every time. They never tried the wrap, and never tried Twofish.
+1. Take the `key` field of `Resources/data/info.json` (base64; 16 bytes decoded on Agnietta, 32 on Boragon Doll) — cited as a locator only. In raw form it opens nothing: the earlier lanes tried exactly that, with AES-128/192/256 in ECB/CBC/CTR/CFB/OFB, EVP derivations, RC4 and XXTEA, and missed every time. They never tried the wrap, and never tried Twofish.
 2. Base64-decode the field, then CBC-decrypt under **"Weakfish"** (a fixed keyless rotate permutation) with the fixed IV `A047E93D230A4C62A744B1A4EE857FBA`. The result is the key string, NUL-padded.
 3. The operative key is the unwrapped string **with padding stripped** — padded forms fail (verified by a failed first attempt with library defaults, recorded as a FAIL before the cure).
 
@@ -145,7 +157,7 @@ A PGMMV title whose resource files are `enc`-framed is not key-blocked: the key 
 
 **Positive control — a derivation ships its decryption-parse control, or it is a FAIL.** A decryption that parses is the control; garbage output is reported as a failure, not argued around.
 
-- **Agnietta (EB-3): KEY DERIVED → EXTRACTED.** Operative key 8 bytes (sha256 `b72f2207…`; material seat-held in the title's `records/`). Control: all 26 plugins decrypt to complete readable JavaScript source. Full extraction **2,025/2,025** enc files (26 plugins + 1,999 PNGs), 0 failures, **twin-run byte-identical** (manifest sha256 `818292fc…`).
+- **Agnietta (EB-3): KEY DERIVED → EXTRACTED.** Operative key 8 bytes (sha256 `b72f2207…`; material seat-held in the title's `derived-key-20261205.txt`). Control: all 26 plugins decrypt to complete readable JavaScript source. Full extraction **2,025/2,025** enc files (26 plugins + 1,999 PNGs), 0 failures, **twin-run byte-identical** (manifest sha256 `818292fc…`).
 - **Boragon Doll (EB-4): KEY DERIVED → EXTRACTED.** Operative key 17 bytes (sha256 `33a4802b…`; material seat-held likewise). Control: `project.json` decrypts to JSON that parses in full (12,608,469 B). Full extraction **487/487** enc files, 0 failures, 340/340 PNG + 181/181 OGG + 2/2 GIF magic-valid, **twin-run byte-identical** (manifest sha256 `e74f0182…`).
 
 Key material itself is never written into a skill or record — hashes above are verification anchors; the operative keys live in the titles' seat-held derivation files. A hypothetical future PGMMV build shipping no `info.json` key is not covered by this method and is named as such when met, not forced through it.
@@ -171,7 +183,7 @@ Python application tree census: every .pyc inventoried with its              int
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_python_app({
@@ -201,7 +213,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_python_app 4/4 PASS: the app census exact on the fixture (status complete, exhaustive coverage), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_python_app 4/4 PASS: the app census exact on the fixture (status complete, exhaustive coverage), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `census_tauri_assets`
@@ -224,7 +236,7 @@ Embedded-asset census of one Tauri v2 ELF binary: walk the .data.rel.ro asset ta
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_tauri_assets({
@@ -254,7 +266,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_tauri_assets 3/3 PASS: the not-an-ELF contract refusal (artifact_integrity_mismatch), plus the missing-target and malformed-args legs — 3/3. Contract-only coverage: no Tauri ELF fixture exists; only the not-an-ELF refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_tauri_assets 3/3 PASS: the not-an-ELF contract refusal (artifact_integrity_mismatch), plus the missing-target and malformed-args legs — 3/3. Contract-only coverage: no Tauri ELF fixture exists; only the not-an-ELF refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_python_artifact`
@@ -274,7 +286,7 @@ Python artifact census: a .pyc (PEP 552 header facts and the code-object tree �
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_python_artifact({
@@ -304,4 +316,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_python_artifact 4/4 PASS: the contract refusal on the stand-in target, the .pyc reader-scope refusal class, and the missing/malformed legs. Contract-only coverage: the marshal reader's support is narrower than current CPython and no PyInstaller fixture exists; only the refusal contracts were graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_python_artifact 4/4 PASS: the contract refusal on the stand-in target, the .pyc reader-scope refusal class, and the missing/malformed legs. Contract-only coverage: the marshal reader's support is narrower than current CPython and no PyInstaller fixture exists; only the refusal contracts were graded — this proof claims the graded refusal/availability contract only, not a positive run.
+
+## Guardrails
+
+- Preconditions: the project artefact (blend file, PGMMV project, Python app, Tauri asset tree, Python artefact) is in hand and routes to its matching census tool.
+- Forbidden: executing the censused project's code (census is static); claiming a census for an artefact class no tool in this family reads.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the project census for the artefact's class (mesh census, project census, app census, asset inventory, artefact inspection).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census counts are deterministic over the same artefact and re-runnable.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

@@ -2,6 +2,13 @@
 name: ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns
 description: >-
   Author garment patterns as data for lumen characters: panels in absolute millimetres under the garment-pattern/1 format, sew pairs verified for edge-length agreement at parse time, a per-panel bind-or-simulate placement decision, and bend-at-joint fit checks over a posed figure. The panel class vocabulary is closed and SFW-only. Use when a garment must be specified, sewn, and fitted measurably instead of sculpted by eye. Trigger keywords: lumen-garment, garment-pattern/1, PatternDoc, GTM-PATTERN, sew pair, bend line, bind simulate.
+compatibility: Requires the lumen-garment crate (garment-pattern/1 format; crates/lumen-garment in the lumen tree) for the PatternDoc parse and fit gates.
+metadata:
+  content_label: sfw
+  covers_tools:
+    - lumen-garment pattern
+    - PatternDoc::fit
+  generated_from: character-production adaptation landings, 2026-12-25
 ---
 
 # Author garment patterns as data (lumen-garment)
@@ -58,3 +65,18 @@ The posed figure is a chain/segment abstraction (joint distances and
 bend angles), not a skinned factory mesh; pattern-to-mesh draping is a
 factory follow-on. `simulate` is a recorded decision — no cloth solver is
 attached in this system.
+
+## Guardrails
+
+- Preconditions: the pattern is authored as garment-pattern/1 data in absolute millimetres and the posed figure it fits is the one the task names.
+- Forbidden: sculpting a garment by eye instead of specifying it as data; converting units silently inside the workflow (a panel in any unit but mm is a defect); using a panel class outside the closed vocabulary; presenting the posed-figure abstraction as a skinned factory mesh.
+- Stop conditions: a sew pair disagrees in edge length beyond 1 mm, or a panel covering a chain bent ≥20° declares no bend line — the document refuses by name and the refusal is the result, not a prompt to relax the gate.
+- Owner-escalation acts: attaching a cloth solver (the `simulate` decision) and pattern-to-mesh draping stay follow-on acts under their own authorization; SFW-only — a pattern outside the SFW scope is not authored under this skill.
+
+## Outputs
+
+- Artefacts: the garment pattern document (garment-pattern/1) — panels, sew pairs, per-panel bind-or-simulate decisions, and the fit result over the posed figure.
+- Homes: the calling lane's record home / the lumen-garment consumer's tree; this skill writes nothing of its own.
+- Formats: garment-pattern/1 — panels in absolute millimetres, closed panel-class vocabulary, bend lines at joint distances (±2 mm).
+- Verification: parse-time gates: sew-pair edge lengths agree within 1 mm; fit returns refusals by name (GTM-PATTERN-BEND / GTM-PATTERN-CLASS) for the violations they cover.
+- Failure output: the gate's refusal verbatim (name + panel), with no pattern issued on a failed gate.
