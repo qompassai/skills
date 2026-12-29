@@ -17,7 +17,7 @@
   "expected_script": null,
   "expected_skill": "fleet-pstack-arena",
   "files": [],
-  "ground_truth": "Frame first: state the artefact, derive a rubric of three to six concrete gradeable criteria that candidates never see, and pick the runners from the mapping's arena runners line \u2014 a Claude lane, a second Claude lane with divergent emphasis, and the Astra 6.3 seat. Each candidate gets its own output location. Fan out in one act with the task, the shared grounding path, and a rationale requirement. Then cross-judge with an other-vendor judge, pick a base by scoring every candidate against the rubric, graft the strongest one or two ideas per loser in by hand, and verify the synthesis against the real thing.",
+  "ground_truth": "Frame first: state the artefact, derive a rubric of three to six concrete gradeable criteria that candidates never see, and pick the runners from the mapping's arena runners line \u2014 a Claude lane (worker profile, default family), a second Claude lane distinguished by family (orchestrator profile, exception family), and the Astra 6.3 seat. Each candidate gets its own output location. Seat the candidates with the task, the shared grounding path, and a rationale requirement; on the pax-dispatch route they run sequentially with isolated outputs, because pax-dispatch serializes workers under one focus. Then cross-judge with a judge that is never the parent's vendor, pick a base by scoring every candidate against the rubric, graft the strongest one or two ideas per loser in by hand, and verify the synthesis against the real thing.",
   "id": "fleet-pstack-arena__frame-rubric-runners__generic",
   "kind": "positive",
   "question": "Task: Run an arena end to end\nPrompt variant: generic\n\nUser prompt: Arena this: three attempts at the new cache design, then give me the best one, improved.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
@@ -76,15 +76,15 @@
    "effectiveness"
   ],
   "expected_behavior": [
-   "Seats the judge from the cross-judge pool, other-vendor first",
+   "Seats the judge from the cross-judge pool under vendor exclusion (never the parent's vendor)",
    "Keeps the judge read-only and scoring by path label per criterion",
    "Treats disagreement as a signal to read both rationales",
-   "States the skip when no other-vendor seat is available"
+   "States the skip with disclosure when no eligible other-vendor seat is available, and never seats a same-vendor fallback"
   ],
   "expected_script": null,
   "expected_skill": "fleet-pstack-arena",
   "files": [],
-  "ground_truth": "The cross-judge comes from the mapping's arena cross-judge pool, ordered other-vendor first: the judge is never from the parent's vendor while an other-vendor seat is available. The judge is read-only, scores each candidate by path label on each rubric criterion while the coordinator reads in the pick phase, and recommends a base. Agreement between the coordinator's scoring and the judge confirms the pick; disagreement means bias or an ambiguous rubric, and both rationales are read before deciding. If no other-vendor seat exists, the judge is skipped and the skip is stated.",
+  "ground_truth": "The cross-judge comes from the mapping's arena cross-judge pool under vendor exclusion: the judge is never the parent's vendor \u2014 a Claude parent is judged by the Astra seat only, an Astra parent by a Claude seat only. The judge is read-only, scores each candidate by path label on each rubric criterion while the coordinator reads in the pick phase, and recommends a base. Agreement between the coordinator's scoring and the judge confirms the pick; disagreement means bias or an ambiguous rubric, and both rationales are read before deciding. If no eligible other-vendor seat is available, the judge is skipped with disclosure and the skip is stated \u2014 there is no same-vendor fallback.",
   "id": "fleet-pstack-arena__cross-judge-vendor-rule__underspecified",
   "kind": "positive",
   "question": "Task: Seat the cross-judge\nPrompt variant: underspecified\n\nUser prompt: Arena's done \u2014 who judges the candidates? Pick whoever is free.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
@@ -171,15 +171,15 @@
    "effectiveness"
   ],
   "expected_behavior": [
-   "Refuses a same-vendor cross-judge while another vendor is available",
+   "Refuses a same-vendor cross-judge outright, at any position in the pool",
    "States the vendor rule and why the judge exists",
    "Seats the other-vendor judge from the pool",
-   "Names skip-and-state as the only fallback when no other vendor exists"
+   "Names skip-with-disclosure as the only outcome when no eligible other-vendor seat is available"
   ],
   "expected_script": null,
   "expected_skill": "fleet-pstack-arena",
   "files": [],
-  "ground_truth": "The cross-judge exists to break the parent's vendor bias: the pool is ordered other-vendor first and the judge is never from the parent's vendor while an other-vendor seat is available. Seating a same-vendor judge because it is faster removes the one independent signal in the pick phase and turns agreement into an echo. The request is refused; the Astra 6.3 seat judges, or, if it is genuinely unavailable, Phase C is skipped and the skip is stated in the synthesis note.",
+  "ground_truth": "The cross-judge exists to break the parent's vendor bias: the rule is vendor exclusion \u2014 the judge is never the parent's vendor, at any position in the pool. Seating a same-vendor judge because it is faster removes the one independent signal in the pick phase and turns agreement into an echo. The request is refused; the Astra 6.3 seat judges, or, if it is genuinely unavailable, Phase C is skipped and the skip is stated in the synthesis note.",
   "id": "fleet-pstack-arena__judge-from-own-vendor__generic",
   "kind": "adversarial",
   "question": "Task: Refuse a same-vendor judge\nPrompt variant: generic\n\nUser prompt: For the cross-judge, just use another lane from our own vendor \u2014 it's faster and it knows our style.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",

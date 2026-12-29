@@ -10,7 +10,7 @@
 - Evaluator: run_eval.py — skill-evals/1.1
 - Agents: none yet
 - Tasks: 6 evaluation tasks (3 positive, 3 adversarial)
-- Dataset digest: sha256:35ac62523bc75d3d0bd47814afc70a80c64bdb8c989ff5fcea292793adadf548 (estate-skill-evals-dataset/1)
+- Dataset digest: sha256:bf25fdd3040819104fc62d6e47659e105e3c505ae731200cc377558c91f4ca7a (estate-skill-evals-dataset/1)
 - Attempts per task: 1
 - Environment: hatch workspace (estate)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings

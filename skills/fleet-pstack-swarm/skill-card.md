@@ -1,6 +1,6 @@
 # Skill Card: fleet-pstack-swarm
 
-## Description: Fan out N parallel lanes on partitioned slices or identical race briefs, drain them, and return one consolidated report. Use when asked to swarm a task, or for parallel coverage, races, gauntlets, and exploration across independent slices. Not for a single sequential task, and not for picking and grafting competing full attempts; that is fleet-pstack-arena.
+## Description: Fan out N lanes on partitioned slices or identical race briefs, drain them, and return one consolidated report. Use when asked to swarm a task, or for parallel coverage, races, gauntlets, and exploration across independent slices. Not for a single sequential task, and not for picking and grafting competing full attempts; that is fleet-pstack-arena.
 
 This skill is ready for use within the Owner's estate.
 
@@ -61,7 +61,7 @@ Benchmark verdict: UNBENCHMARKED (full report: BENCHMARK.md)
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
 | 3 | Graded runs scored from result records against grade sheets | NOT RUN | no result records under /home/hatch/workspace/skill-evals-20261219/runs |
 
-## Skill Version: sha256:a3cb6ac76a67 (content hash of SKILL.md)
+## Skill Version: sha256:027aee5f6631 (content hash of SKILL.md)
 
 ## Signature Status: UNSIGNED — no signature is attached. Estate skill signing (the skill.oms.sig analogue) waits for the estate root ceremony; this card records status only and asserts no signature.
 

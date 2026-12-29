@@ -3,7 +3,7 @@
 The upstream principle leaves are cited, not copied. Source of
 record for every entry: hatch
 the `principle-*` leaf directories under hatch `~/workspace/cursor-plugins-review-20261217/repo/pstack/skills` (one SKILL.md per leaf),
-pstack 0.15.51, MIT, cursor/plugins @ 21fd23b1. Read the leaf in
+pstack 0.15.51, MIT, cursor/plugins @ 572c1166. Read the leaf in
 full before citing the principle; name the choice it changed.
 
 ## Core

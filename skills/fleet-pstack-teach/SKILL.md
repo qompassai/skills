@@ -89,7 +89,7 @@ explanation.
 ## Provenance
 
 Adapted from Lauren Tan's pstack `teach` (pstack 0.15.51,
-MIT), cursor/plugins @ 21fd23b1, in estate shape by lane
+MIT), cursor/plugins @ 572c1166, in estate shape by lane
 grill-s0-adapt. Full basis and estate changes:
 `references/provenance-and-basis.md`. Where this skill and the
 upstream text differ, this skill governs in the estate.

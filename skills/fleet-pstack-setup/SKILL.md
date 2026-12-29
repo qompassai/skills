@@ -23,9 +23,13 @@ rose-served model only where a live route is verified).
 ## Steps
 
 1. **Verify the seats firsthand.** A seat is real only when it was
-   observed: pax-dispatch profiles on primo (`orchestrator`, `worker`),
-   the Astra 6.3 CLI route, and — for the trivial mechanical seat — a
-   live rose endpoint answering on primo (11434 censor / 11435 games).
+   observed: pax-dispatch profiles on primo (`orchestrator`, `worker`)
+   — including what each profile actually carries (permissions,
+   family, and whether it expresses any effort level) and
+   pax-dispatch's concurrency behaviour (it serializes workers under
+   one focus) — the Astra 6.3 CLI route, and — for the trivial
+   mechanical seat — a live rose endpoint answering on primo
+   (11434 censor / 11435 games).
    A route that does not answer is recorded NO-ROUTE in the mapping;
    never write a seat you have not confirmed exists.
 2. **Load current state.** Read `references/pstack-models-fleet.md`.
@@ -33,14 +37,25 @@ rose-served model only where a live route is verified).
    changes them. Retired roles (any role not in the mapping's role
    list) are dropped and the drop is reported.
 3. **Budget, map, and confirm.** Ask for a budget with three options:
-   `large` (xhigh-equivalent effort), `medium` (one step down),
-   `small` (two steps down). Budgets become fleet effort and turn
-   guidance: profile choice plus `PAX_MAX_TURNS`, stated concretely in
-   the mapping. Show every role with its seat, marking any seat that
-   failed step 1 as needing a choice, and confirm before writing.
+   `large`, `medium`, `small`. A budget moves reasoning effort only,
+   on the ladder `xhigh > high > medium > low`: each role's starting
+   level moves 0 steps at `large`, 1 step down at `medium`, 2 steps
+   down at `small`, floored at `low` and capped at `xhigh`, panel
+   entries included, family preserved. State each role's seat as
+   three separate attributes — permission breadth (profile), model
+   family, reasoning effort — never letting one stand in for
+   another. Where a profile cannot express an effort level, the
+   mapping says so in words; that gap is named, not claimed.
+   `PAX_MAX_TURNS` is an execution cap only, never a budget
+   equivalent, and is never stated as one. Show every role with its
+   seat, marking any seat that failed step 1 as needing a choice,
+   and confirm before writing.
 4. **Validate.** Every seat named must have passed step 1 in this
    session or carry a NO-ROUTE mark with its fallback. The cross-judge
-   pool stays ordered other-vendor first, as upstream requires.
+   rule is vendor exclusion, as upstream requires: the judge is never
+   the parent's vendor, and an unavailable eligible seat means the
+   judging step is skipped with disclosure — never a same-vendor
+   fallback.
 5. **Write the mapping.** Rewrite `references/pstack-models-fleet.md`
    whole, so re-runs stay idempotent. Never write `~/.cursor/` on any
    machine.
@@ -77,7 +92,7 @@ own trigger time; the mapping is data, not an always-applied rule.
 ## Provenance
 
 Adapted from Lauren Tan's pstack `setup-pstack` (pstack 0.15.51,
-MIT), cursor/plugins @ 21fd23b1, in estate shape by lane
-grill-s0-adapt. Full basis and estate changes:
+MIT), cursor/plugins @ 572c1166, in estate shape by lane
+grill-s0-adapt; mapping cured by lane grill-s0-cure. Full basis and estate changes:
 `references/provenance-and-basis.md`. Where this skill and the
 upstream text differ, this skill governs in the estate.

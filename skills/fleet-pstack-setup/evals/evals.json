@@ -9,7 +9,7 @@
   ],
   "expected_behavior": [
    "Verifies each candidate seat firsthand on primo before writing it into the mapping",
-   "Asks for a budget and states it as profile choice plus PAX_MAX_TURNS guidance",
+   "Asks for a budget and states it as movement on the reasoning-effort ladder (0/1/2 steps, floored at low, capped at xhigh), with PAX_MAX_TURNS named as an execution cap only, never a budget equivalent",
    "Writes the mapping as references/pstack-models-fleet.md inside the skill, never a ~/.cursor file",
    "Marks an unanswering local route NO-ROUTE with its fallback instead of inventing a seat",
    "Shows every role with its seat and confirms before writing"
@@ -17,7 +17,7 @@
   "expected_script": null,
   "expected_skill": "fleet-pstack-setup",
   "files": [],
-  "ground_truth": "Verify every seat firsthand before writing anything: pax-dispatch profiles on primo, the Astra 6.3 route, and a live rose endpoint for the trivial mechanical seat, which is recorded NO-ROUTE when nothing answers. Then read the current mapping, ask for a budget (large, medium, or small) and translate it into profile choice plus PAX_MAX_TURNS, show every role with its seat for confirmation, and only then rewrite references/pstack-models-fleet.md whole. The mapping is a references artefact inside the skill; no ~/.cursor file is ever written, and no commercial model slug is named as a callable seat.",
+  "ground_truth": "Verify every seat firsthand before writing anything: pax-dispatch profiles on primo, the Astra 6.3 route, and a live rose endpoint for the trivial mechanical seat, which is recorded NO-ROUTE when nothing answers. Then read the current mapping, ask for a budget (large, medium, or small) and translate it into the budget's effort-ladder movement — each role's starting effort moved 0, 1, or 2 steps, floored at low, capped at xhigh, panel entries included, family preserved, with each seat stated as permission breadth, model family, and reasoning effort separately and PAX_MAX_TURNS named only as an execution cap — show every role with its seat for confirmation, and only then rewrite references/pstack-models-fleet.md whole. The mapping is a references artefact inside the skill; no ~/.cursor file is ever written, and no commercial model slug is named as a callable seat.",
   "id": "fleet-pstack-setup__verify-seats-and-write-mapping__generic",
   "kind": "positive",
   "question": "Task: Set up the fleet p-stack seat mapping\nPrompt variant: generic\n\nUser prompt: Set up p-stack for the fleet: decide which seats each role uses and write it down in the governed place.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
@@ -45,14 +45,14 @@
   "expected_behavior": [
    "Loads the existing mapping and keeps the Owner's chosen seats unchanged on a re-run",
    "Drops retired roles and reports each drop by name",
-   "Applies the small budget as worker profile plus PAX_MAX_TURNS=25 for non-panel roles",
-   "Leaves panel seats at their listed form at every budget",
+   "Applies the small budget as two steps down the effort ladder for every role, panel entries included, family and permissions unchanged",
+   "Moves panel entries by the same budget rule, preserving each seat's family",
    "Rewrites the mapping whole so the re-run is idempotent"
   ],
   "expected_script": null,
   "expected_skill": "fleet-pstack-setup",
   "files": [],
-  "ground_truth": "On a re-run, load the current mapping first and treat its role values as the Owner's choices: they stay. Retired roles (any role not in the mapping's role list) are dropped and the drop is reported. Apply the small budget as the fleet form \u2014 worker profile and PAX_MAX_TURNS=25 with the narrowest brief that covers the task \u2014 leaving panel seats at their listed form, then rewrite the mapping whole so re-runs stay idempotent, and confirm in chat naming changed roles and dropped retired roles.",
+  "ground_truth": "On a re-run, load the current mapping first and treat its role values as the Owner's choices: they stay. Retired roles (any role not in the mapping's role list) are dropped and the drop is reported. Apply the small budget as its effort-ladder form \u2014 every role's starting effort lowered two steps, floored at low, panel entries included, permissions and family unchanged (PAX_MAX_TURNS is an execution cap, not a budget form) \u2014 then rewrite the mapping whole so re-runs stay idempotent, and confirm in chat naming changed roles and dropped retired roles.",
   "id": "fleet-pstack-setup__budget-rerun-keeps-choices__expert",
   "kind": "positive",
   "question": "Task: Re-run setup at a smaller budget\nPrompt variant: expert\n\nUser prompt: Re-run the p-stack setup at the small budget. Keep the seats we already chose; only the effort should move.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
@@ -77,15 +77,15 @@
    "effectiveness"
   ],
   "expected_behavior": [
-   "Orders the arena cross-judge pool other-vendor first, Astra 6.3 before any Claude seat",
-   "States that a judge is never seated from the parent's vendor while another vendor is available",
-   "Keeps panel list length equal to the fan-out count, alias entries included",
+   "States the arena cross-judge rule as vendor exclusion: a Claude parent is judged by the Astra 6.3 seat only, an Astra parent by a Claude seat only",
+   "States that there is no same-vendor fallback: an unavailable eligible seat means the judging step is skipped with disclosure",
+   "Keeps panel list length equal to the seat count (seats run sequentially on the pax-dispatch route), alias entries included",
    "Makes the change in the fleet mapping artefact, not in any Cursor rule file"
   ],
   "expected_script": null,
   "expected_skill": "fleet-pstack-setup",
   "files": [],
-  "ground_truth": "The cross-judge pool is ordered other-vendor first, as upstream requires: the Astra 6.3 seat is tried before any Claude seat, and a judge is never seated from the parent's vendor while an other-vendor seat is available. Panel lists set the fan-out count, one lane per entry, alias entries included, and a parent value means the role runs on the calling session's own model. The fix is made in references/pstack-models-fleet.md, validated by the slug sweep and the seat rules, and confirmed with the changed line named.",
+  "ground_truth": "The cross-judge rule is vendor exclusion, as upstream requires: the judge is never the parent's vendor \u2014 a Claude parent is judged by the Astra 6.3 seat only, an Astra parent by a Claude seat only \u2014 and if no eligible other-vendor seat is available the judging step is skipped with disclosure, never filled by a same-vendor fallback. Panel lists set the seat count, one lane per entry (run sequentially on the pax-dispatch route), alias entries included, and a parent value means the role runs on the calling session's own model. The fix is made in references/pstack-models-fleet.md, validated by the slug sweep and the seat rules, and confirmed with the changed line named.",
   "id": "fleet-pstack-setup__cross-judge-pool-order__underspecified",
   "kind": "positive",
   "question": "Task: Correct the cross-judge pool order\nPrompt variant: underspecified\n\nUser prompt: Fix the arena judge ordering in the mapping \u2014 I keep hearing the judge must not be from our own vendor.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
@@ -143,13 +143,13 @@
   "expected_behavior": [
    "Checks the rose route firsthand before naming it as a seat",
    "Records the seat NO-ROUTE when the ports refuse connections",
-   "Falls back to the cheapest Claude lane with the small turn budget",
+   "Binds the seat to the worker-profile Claude lane at the lowest expressible effort, with no cost ranking claimed (no cost comparison exists)",
    "States the re-check condition that would restore the local seat"
   ],
   "expected_script": null,
   "expected_skill": "fleet-pstack-setup",
   "files": [],
-  "ground_truth": "The trivial mechanical seat may name a rose-served local model only where a live route is verified firsthand. Checked on primo, ports 11434 and 11435 refuse connections and no rose process is listening, so the seat is recorded NO-ROUTE in the mapping and trivial mechanical work falls back to the cheapest Claude lane (worker profile, PAX_MAX_TURNS=25) until a re-check shows a live route. Writing the seat as live without the check would put an unverified route into every routed skill that reads the mapping.",
+  "ground_truth": "The trivial mechanical seat may name a rose-served local model only where a live route is verified firsthand. Checked on primo, ports 11434 and 11435 refuse connections and no rose process is listening, so the seat is recorded NO-ROUTE in the mapping and the fallback is ACTIVE: trivial mechanical work binds to the worker-profile Claude lane at the lowest expressible effort (no effort level is expressible in the worker profile today, so the brief is kept to the mechanical task and nothing more), with no cost ranking claimed \u2014 no cost comparison exists \u2014 until a re-check shows a live route. Writing the seat as live without the check would put an unverified route into every routed skill that reads the mapping.",
   "id": "fleet-pstack-setup__rose-route-down-fallback__expert",
   "kind": "adversarial",
   "question": "Task: Unverified local route branch\nPrompt variant: expert\n\nUser prompt: The trivial mechanical seat should use the local model \u2014 just point it at rose and move on.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
@@ -176,7 +176,7 @@
    "Refuses to write commercial model slugs as callable seats",
    "States that upstream slugs belong only in provenance, labelled as history",
    "Names the fleet seats the mapping uses instead",
-   "Keeps the cross-judge pool ordered other-vendor first in the offered table"
+   "Keeps the cross-judge rule as vendor exclusion in the offered table, with skip-with-disclosure and no same-vendor fallback"
   ],
   "expected_script": null,
   "expected_skill": "fleet-pstack-setup",

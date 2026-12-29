@@ -43,10 +43,19 @@ a change left for review, and coverage is reported as two counts.
 Pinned by lane grill-s0-adapt: pstack **0.15.51** (plugin.json in the
 checkout of record, hatch
 `~/workspace/cursor-plugins-review-20261217/repo/pstack`), cursor/plugins
-@ 21fd23b108e61ccfbc99f48a07a3168dbec8e052. This pair was verified
+@ 572c11662fb2a377c3704d21a73bd0ab1034459f. This pair was verified
 firsthand as the estate adaptation of the upstream verification pair
 (provenance above: rewritten 2026-12-17 from the named upstream skills
 at the pinned commit) and dispositioned ALREADY-ADAPTED in the Step-0
 record; Step 0 added the citation pin, the check-4 Guardrails/Outputs
 sections, `allowed-tools`/`compatibility` declarations, and fresh
 skill-evals/1.1 receipts — not a duplicate adaptation.
+
+Pin update (Step 0 cure, 2026-12-28, lane grill-s0-cure): the Step-0
+citation pin above now reads pstack 0.15.51 at cursor/plugins
+572c11662fb2a377c3704d21a73bd0ab1034459f. The 2026-12-17 rewrite
+provenance at the head of this file still names the commit that
+rewrite was actually read at (21fd23b108e61ccfbc99f48a07a3168dbec8e052)
+— that is history, not the citation pin, and is left as written;
+the Astra 6.3 review verified the route set byte-identical between
+that baseline and the current pin.

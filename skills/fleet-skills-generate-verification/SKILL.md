@@ -155,7 +155,7 @@ deliberate doctor failure in section 4, and the estate skill home.
 ## Citation pin (Step 0, 2026-12-28)
 
 Source pinned: pstack **0.15.51**, cursor/plugins @
-21fd23b108e61ccfbc99f48a07a3168dbec8e052, checkout of record hatch
+572c11662fb2a377c3704d21a73bd0ab1034459f, checkout of record hatch
 `~/workspace/cursor-plugins-review-20261217/repo/pstack`. Grill
 receipts: hatch
 `~/workspace/skill-registry-grill-20261228/waves/step0/receipts/fleet-skills-generate-verification/`.

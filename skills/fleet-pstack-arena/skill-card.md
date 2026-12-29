@@ -1,6 +1,6 @@
 # Skill Card: fleet-pstack-arena
 
-## Description: Spawn N parallel candidate lanes at the same non-trivial task, cross-judge them with an other-vendor seat, pick a base, and graft the strongest parts of the losers into it. Use when asked to arena a task, or when one attempt would lock in the wrong shape. Not for partitioned coverage of independent slices; that is fleet-pstack-swarm. Not for adversarial defect-hunting; that is fleet-pstack-interrogate.
+## Description: Spawn N candidate lanes at the same non-trivial task, cross-judge them with an other-vendor seat, pick a base, and graft the strongest parts of the losers into it. Use when asked to arena a task, or when one attempt would lock in the wrong shape. Not for partitioned coverage of independent slices; that is fleet-pstack-swarm. Not for adversarial defect-hunting; that is fleet-pstack-interrogate.
 
 This skill is ready for use within the Owner's estate.
 
@@ -63,7 +63,7 @@ Benchmark verdict: UNBENCHMARKED (full report: BENCHMARK.md)
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
 | 3 | Graded runs scored from result records against grade sheets | NOT RUN | no result records under /home/hatch/workspace/skill-evals-20261219/runs |
 
-## Skill Version: sha256:17d820f8d8f7 (content hash of SKILL.md)
+## Skill Version: sha256:15d4b263bf36 (content hash of SKILL.md)
 
 ## Signature Status: UNSIGNED — no signature is attached. Estate skill signing (the skill.oms.sig analogue) waits for the estate root ceremony; this card records status only and asserts no signature.
 

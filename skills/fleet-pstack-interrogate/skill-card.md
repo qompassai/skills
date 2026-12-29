@@ -59,7 +59,7 @@ Benchmark verdict: UNBENCHMARKED (full report: BENCHMARK.md)
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
 | 3 | Graded runs scored from result records against grade sheets | NOT RUN | no result records under /home/hatch/workspace/skill-evals-20261219/runs |
 
-## Skill Version: sha256:720679a09d72 (content hash of SKILL.md)
+## Skill Version: sha256:f4bcd03fc064 (content hash of SKILL.md)
 
 ## Signature Status: UNSIGNED — no signature is attached. Estate skill signing (the skill.oms.sig analogue) waits for the estate root ceremony; this card records status only and asserts no signature.
 

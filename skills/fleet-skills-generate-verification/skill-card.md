@@ -4,62 +4,70 @@
 
 This skill is ready for use within the Owner's estate.
 
-**EVALS AUTHORED, NOT GRADED** (2026-12-20) — 6 cases in evals/evals.json (3 positive / 3 adversarial), validation OK under the skill-evals validator; grading is a tranche act of the skill-eval programme and has not run for this skill.
-
 ## Owner — the Owner
 
 ### License/Terms of Use: MIT
 
-## Use Case: Interview a repo and write a project-local (or estate local-<repo>-verify) verification skill — Launch, Doctor, Drive, Evidence, Cleanup, Helpers with real commands — plus a seeded feature map (index and the top three to five features), then prove the skill by running it, including a deliberate doctor failure, before handing it over.
+## Use Case: [Not yet recorded]
 
 ## Requirements / Dependencies:
 
-- Read access to the repo being interviewed, from its code and its own documented run command
-- The drive route for the surface: existing harnesses first, otherwise Playwright (web), tmux or a PTY (CLI/TUI), a stdio client via ai-mcp-mcp-skill-async-validate-server-contract (MCP server), ai-mcp-mcp-skill-over-mcp-async-operate-seahawk (desktop GUI), or plain HTTP (service)
-- No Docker or Podman; toolchains from the system, user-level installs, or a Nix flake; long or heavy launches as detached units under fleet-job-guards-apply
-- references/provenance-and-basis.md in this skill
+[Not yet recorded]
 
-**Requires API Key or External Credential:** No
+**Requires API Key or External Credential:** [Not yet recorded]
 
 **Credential Type(s):** [None identified]
 
 ## Known Risks and Mitigations:
 
-**Risk:** A verification skill is written against a checkout that does not build or start, teaching wrong steps
-
-**Mitigation:** Section 1: if the checkout does not build or start, report that precisely first; a skill written against a broken base teaches wrong steps
-
-**Risk:** The skill drives a pre-existing instance it did not start on an app that cannot run two instances side by side, corrupting the other session's state
-
-**Mitigation:** The Isolate interview question and its rule: if two instances cannot run side by side, the skill must refuse to drive an instance it did not start; Cleanup stops only what this run started, by recorded PID, unit or session, never by process name
-
-**Risk:** A proof drives one convenient entry point and is read as covering a feature whose map lists other entry points
-
-**Mitigation:** Section 3: a proof that drives one convenient entry point is incomplete when the map lists others, and a journey lacking its precondition reports a failure — the journey is never weakened to make it pass
-
-**Risk:** An unrun skill is handed over as finished, or a stand-in proof is read as proof on the real target
-
-**Mitigation:** Section 4: run the skill's own instructions once including a deliberate break (such as a wrong port) the doctor must catch; a never-run skill is labelled a draft, and stand-in-only setup steps are listed as unverified
+[Not yet recorded]
 
 ## Reference(s):
 
 - [references/provenance-and-basis.md](references/provenance-and-basis.md)
-- SKILL.md: '1. Interview the repo', '2. Write the skill', '3. Seed the feature map', '4. Prove it before handing it over', 'Estate fences', 'Hand off', 'Validation', 'Provenance'
+- SKILL.md: '1. Interview the repo'; '2. Write the skill'
+- skill:§1. Interview the repo
+- file:references/provenance-and-basis.md
+- SKILL.md: '3. Seed the feature map'
+- skill:§3. Seed the feature map
+- SKILL.md: '4. Prove it before handing it over'; 'Hand off'
+- skill:§4. Prove it before handing it over
+- skill:§Hand off
+- SKILL.md: description ('Not for proving code properties; that is fleet-skills-generate-formal-verification')
+- skill:§Create a Verification Skill
+- SKILL.md: '1. Interview the repo' (Isolate); '2. Write the skill' (Cleanup)
+- skill:§2. Write the skill
+- SKILL.md: 'Estate fences'; '1. Interview the repo' (Run)
+- skill:§Estate fences
 
 ## Skill Output:
 
-**Output Type(s):** A repo-local verification skill (Launch, Doctor, Drive, Evidence, Cleanup, Helpers) and a feature map (index plus per-feature files), a handoff naming coverage, the driven feature and its evidence path, the doctor-caught break, and mapped-but-not-driven features
+**Output Type(s):** [Not yet recorded]
 
-**Output Format:** Text/markdown skill and feature-map files in the repo's skill home (or the estate custom-skill home), with evidence artefacts at their named locations
+**Output Format:** [Not yet recorded]
 
 ## Evaluation Summary:
 
-Benchmark verdict: UNBENCHMARKED (full report: BENCHMARK.md). The eval set in evals/evals.json is authored; no graded run has been executed. The SKILL.md Validation section names bespoke skill-verify and bespoke adapt-verify results in its lane record as procedure proofs of record, and states no verification skill has been generated with it yet and it is unrated under fleet-skill-trust-record.
+Benchmark verdict: UNBENCHMARKED (full report: BENCHMARK.md)
 
-PHI-handling classification (§2.7): none — unlabelled in frontmatter, presumed none.
+| Dimension | Score | Band | Basis |
+|---|---|---|---|
+| Security | N/A | N/A | security N/A (no graded eval declares this signal) |
+| Correctness | N/A | N/A | accuracy N/A (no graded eval declares this signal) |
+| Discoverability | N/A | N/A | skill_execution N/A (no graded eval declares this signal) |
+| Effectiveness | N/A | N/A | goal_accuracy N/A (no graded eval declares this signal); behavior_check N/A (no graded eval declares this signal) |
+| Efficiency | N/A | N/A | skill_efficiency N/A (no graded eval declares this signal); token_efficiency N/A (no graded eval declares this signal) |
 
-## Signature Status: UNSIGNED — no signature is attached. Estate skill signing waits for the estate root ceremony; this card records status only and asserts no signature. This card was authored by hand in the bundle-completion programme act (2026-12-20) to complete the bundle standard, not generated by the card tooling.
+| Tier | Purpose | Status | Evidence |
+|---|---|---|---|
+| 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 6 evals, 0 findings (schema + cross-field checks) |
+| 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
+| 3 | Graded runs scored from result records against grade sheets | NOT RUN | no result records under /home/hatch/workspace/skill-evals-20261219/runs |
+
+## Skill Version: sha256:14c5bfaa89cb (content hash of SKILL.md)
+
+## Signature Status: UNSIGNED — no signature is attached. Estate skill signing (the skill.oms.sig analogue) waits for the estate root ceremony; this card records status only and asserts no signature.
 
 ## Evaluation Agents Used:
 
-- None — no graded evals run.
+None yet — UNBENCHMARKED

@@ -26,7 +26,11 @@ unclear.
 
 Run arena Phase A steps 3–4 and Phase B, with four changes. Read the
 `interrogate reviewers` line of the fleet mapping in place of
-`arena runners`. Copy the scope's uncommitted changes into each
+`arena runners`. The reviewers run sequentially on the pax-dispatch
+route (it serializes workers under one focus), each with its own
+isolated output; the two Claude reviewer seats are distinguished
+by family, per the mapping, where family diversity is the intent.
+Copy the scope's uncommitted changes into each
 worktree. Give each adversary the scope, the intent, and this brief:
 
 > Break this change. Prove each finding with a run against the real
@@ -71,7 +75,7 @@ a change the caller names as contested.
 ## Provenance
 
 Adapted from Lauren Tan's pstack `interrogate` (pstack 0.15.51,
-MIT), cursor/plugins @ 21fd23b1, in estate shape by lane
-grill-s0-adapt. Full basis and estate changes:
+MIT), cursor/plugins @ 572c1166, in estate shape by lane
+grill-s0-adapt; mapping echoes cured by lane grill-s0-cure. Full basis and estate changes:
 `references/provenance-and-basis.md`. Where this skill and the
 upstream text differ, this skill governs in the estate.

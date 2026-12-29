@@ -59,11 +59,19 @@ not a validation; say "this doesn't earn its place" when true.
 ## Lanes and seats
 
 Seats come from `fleet-pstack-setup`'s mapping
-(`fleet-pstack-setup/references/pstack-models-fleet.md`). Defaults
-when no mapping line exists: code, prose, and judgment seats are
-primo Claude lanes via pax-dispatch (orchestrator profile for
-cross-cutting work, worker profile for bounded work); panel diversity
-comes from Astra 6.3 as the second vendor. You own every lane's work:
+(`fleet-pstack-setup/references/pstack-models-fleet.md`). A seat is
+three separate attributes — permission breadth (profile), model
+family, reasoning effort — and the mapping states each; a profile
+never stands in for a family or an effort level. Defaults when no
+mapping line exists: code, prose, and judgment seats are primo
+Claude lanes via pax-dispatch, taking their three attributes from
+the mapping's role lines (the exception family is seated only
+under the mapping's exception-family rule, never as the generic
+cross-cutting default); panel diversity comes from the panel
+seats' distinct families plus Astra 6.3 as the second vendor.
+pax-dispatch serializes workers under one focus, so lanes on that
+route run sequentially with isolated outputs; no parallel fan-out
+is claimed for it. You own every lane's work:
 read its record, verify its gates, write your own summary. Fresh
 lanes by default; resume one only when the work needs state that
 lives in it.
@@ -96,7 +104,7 @@ written for that task.
 ## Provenance
 
 Adapted from Lauren Tan's pstack `poteto-mode` (pstack 0.15.51,
-MIT), cursor/plugins @ 21fd23b1, in estate shape by lane
-grill-s0-adapt. Full basis and estate changes:
+MIT), cursor/plugins @ 572c1166, in estate shape by lane
+grill-s0-adapt; mapping echoes cured by lane grill-s0-cure. Full basis and estate changes:
 `references/provenance-and-basis.md`. Where this skill and the
 upstream text differ, this skill governs in the estate.

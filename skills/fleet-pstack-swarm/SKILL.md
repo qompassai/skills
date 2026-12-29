@@ -1,8 +1,8 @@
 ---
 name: fleet-pstack-swarm
-description: "Fan out N parallel lanes on partitioned slices or identical race briefs, drain them, and return one consolidated report. Use when asked to swarm a task, or for parallel coverage, races, gauntlets, and exploration across independent slices. Not for a single sequential task, and not for picking and grafting competing full attempts; that is fleet-pstack-arena."
+description: "Fan out N lanes on partitioned slices or identical race briefs, drain them, and return one consolidated report. Use when asked to swarm a task, or for parallel coverage, races, gauntlets, and exploration across independent slices. Not for a single sequential task, and not for picking and grafting competing full attempts; that is fleet-pstack-arena."
 license: MIT
-compatibility: Requires a dispatch route for parallel lanes (Pax subagents on hatch or pax-dispatch on primo) and a writable output location per worker.
+compatibility: Requires a dispatch route for the workers (Pax subagents on hatch or pax-dispatch on primo — the primo route serializes workers under one focus, so they run sequentially there) and a writable output location per worker.
 allowed-tools: Read Grep Glob Bash Write
 metadata:
   origin_lane: grill-s0-adapt
@@ -23,9 +23,15 @@ entry per phase before launching anything.
    `first pass`, `rank all`, or `best-of` before spawning.
 3. Pick the worker seat from the `swarm workers` line of the fleet
    mapping (`fleet-pstack-setup/references/pstack-models-fleet.md`):
-   a Claude lane, worker profile, high effort. Verification work
-   always runs on this seat. For a model race, name each arm's seat
-   up front.
+   a Claude lane stated as three attributes — worker profile
+   (permissions), default family, high effort target (a target: the
+   worker profile expresses no effort level, per the mapping's
+   budget gap). Verification work always runs on this seat, on a
+   separate brief with a separate output from the work it verifies.
+   For a race or comparison, name each arm's seat up front with
+   explicit per-arm overrides — permissions, family, and effort
+   per arm; an arm with no override takes the `swarm workers`
+   line whole.
 4. Give each worker its own writable output. When workers verify or
    measure commits, each brief names the exact SHAs; a measurement
    brief also names the method (sample count, what one sample is,
@@ -33,12 +39,15 @@ entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one act, each with a brief file that stands
-alone: goal, scope, exact slice or race arm, how to verify, what to
-report. Reports use PASS, ISSUES, or BLOCKED with evidence. A worker
-that can prove a defect reports ISSUES and lists every issue it can
-prove, not only the first. If a worker drops out, proceed with N-1
-and note it.
+Seat all N workers, each with a brief file that stands alone: goal,
+scope, exact slice or race arm, how to verify, what to report. On
+the pax-dispatch route the workers run sequentially — pax-dispatch
+serializes workers under one focus — each with its own isolated
+output; that serialization is the current degradation on that
+route, stated, not smoothed into a parallel claim. Reports use
+PASS, ISSUES, or BLOCKED with evidence. A worker that can prove a
+defect reports ISSUES and lists every issue it can prove, not only
+the first. If a worker drops out, proceed with N-1 and note it.
 
 ## Phase C: Aggregate
 
@@ -77,7 +86,7 @@ default shape for ordinary single-lane work.
 ## Provenance
 
 Adapted from Lauren Tan's pstack `swarm` (pstack 0.15.51,
-MIT), cursor/plugins @ 21fd23b1, in estate shape by lane
-grill-s0-adapt. Full basis and estate changes:
+MIT), cursor/plugins @ 572c1166, in estate shape by lane
+grill-s0-adapt; mapping echoes cured by lane grill-s0-cure. Full basis and estate changes:
 `references/provenance-and-basis.md`. Where this skill and the
 upstream text differ, this skill governs in the estate.
