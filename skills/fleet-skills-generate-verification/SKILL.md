@@ -1,7 +1,12 @@
 ---
 name: fleet-skills-generate-verification
-description: "Generate a project-local skill that drives a real app the way a user does (launch, doctor, drive, evidence, cleanup) plus a feature map that names every user entry point and the end state that proves it works. Use when a repo has no scripted way to prove UI, CLI, TUI, MCP server, or service behaviour, or when each session re-discovers how to run and exercise the same app. Not for proving code properties; that is skills-generate-formal-verification."
+description: "Generate a project-local skill that drives a real app the way a user does (launch, doctor, drive, evidence, cleanup) plus a feature map that names every user entry point and the end state that proves it works. Use when a repo has no scripted way to prove UI, CLI, TUI, MCP server, or service behaviour, or when each session re-discovers how to run and exercise the same app. Not for proving code properties; that is fleet-skills-generate-formal-verification."
 license: MIT
+compatibility: Requires read access to the target repo and its documented run route; no Docker or Podman.
+allowed-tools: Read Grep Glob Bash Write Edit
+metadata:
+  content_label: sfw
+  phi_handling: none
 ---
 
 # Create a Verification Skill
@@ -20,7 +25,7 @@ Answer from the code. Ask the user only what you cannot observe.
   variable names, seed data, and auth. Names of secrets only, never values.
 - **Drive.** Existing harnesses first. Otherwise: Playwright for web,
   tmux or a PTY for CLI and TUI, a stdio client for an MCP server
-  (`ai-mcp-mcp-skill-async-validate-server-contract`), `an external guide` for a desktop GUI,
+  (`ai-mcp-mcp-skill-async-validate-server-contract`), `ai-mcp-mcp-skill-over-mcp-async-operate-seahawk` for a desktop GUI,
   plain HTTP for a service.
 - **Observe.** Screenshots, transcripts, response bodies, logs, exit
   codes, files written, rows stored.
@@ -33,7 +38,7 @@ skill written against a broken base teaches wrong steps.
 ## 2. Write the skill
 
 Put it where the repo already keeps skills. If it keeps none, make an
-project custom skill named `local-<repo>-verify`, with the repo's path in
+estate custom skill named `local-<repo>-verify`, with the repo's path in
 its body. Every section holds real commands, with no placeholders.
 
 - **Launch.** The exact command from an empty data directory, how to
@@ -80,40 +85,84 @@ skill that was never run is a draft, and is labelled so.
 If you proved it on a stand-in for the real target, list each setup step
 the stand-in did that the target will not. Those stay unverified.
 
-## Project fences
+## Estate fences
 
 - No Docker or Podman. Toolchains come from the system, user-level
   installs, or a Nix flake.
-- Long or heavy launches run as detached units under `job-guards-apply`.
+- Long or heavy launches run as detached units under `fleet-job-guards-apply`.
 - Audio is verified from files and is never played. Haptic output is
   never armed to verify anything. Image, motion, and voice quality stay
-  the user's verdict: the skill captures them and does not grade them.
+  the Owner's verdict: the skill captures them and does not grade them.
 - SFW and NSFW apps get separate skills and separate evidence homes,
-  labelled per `ai-mcp-mcp-skill-over-mcp-async-operate-`.
+  labelled per `ai-mcp-mcp-skill-over-mcp-async-operate-bloch`.
 
 ## Hand off
 
 Say what the skill covers, the one feature you drove with its evidence
 path, the break the doctor caught, and what is mapped but not driven.
-Upkeep is `skills-maintain-verification`.
+Upkeep is `fleet-skills-maintain-verification`.
 
 ## Validation
 
 - `bespoke skill-verify` and `bespoke adapt-verify` results are in the
-  pass record named below.
+  lane record named below.
 - Not done: no agent has been observed with and without this skill, and
   no verification skill has been generated with it yet. It is unrated
-  under `skill-trust-record`.
+  under `fleet-skill-trust-record`.
 
 ## Provenance
 
-Rewritten 2026-12-17 for the project from `cursor/plugins`
+Rewritten 2026-12-17 for the estate from `cursor/plugins`
 (https://github.com/cursor/plugins),
 `pstack/skills/create-verification-skill` and its feature-map example,
 read at commit 21fd23b108e61ccfbc99f48a07a3168dbec8e052. MIT License,
 Copyright (c) 2026 Lauren Tan.
-Pass record: `records/`,
-for the the authoring machine record records/
+Lane record: `~/.local/share/claude/skills-deep-pass-20261217/RECORD.md`,
+for the hatch record pstack-review-20261217.
 
-Project changes: the fences above, the project drive routes, the
-deliberate doctor failure in section 4, and the project skill home.
+Estate changes: the fences above, the estate drive routes, the
+deliberate doctor failure in section 4, and the estate skill home.
+
+## Guardrails
+
+- Preconditions: read access to the repo being interviewed, from its
+  code and its own documented run command; the checkout builds or its
+  failure has been reported precisely first.
+- Forbidden: recording secret values (names only); driving an
+  instance this run did not start when side-by-side instances are
+  impossible; Docker or Podman; arming haptic output to verify
+  anything; grading image, motion, or voice quality (the Owner's
+  verdict — the skill captures, it does not grade).
+- Stop conditions: the checkout does not build or start and the
+  failure cannot be stated precisely; no isolated run is possible.
+- Owner-escalation acts: commits and pushes follow the repo's and the
+  Owner's rules, not this skill.
+
+## Outputs
+
+- Artefacts: a repo-local verification skill (Launch, Doctor, Drive,
+  Evidence, Cleanup, Helpers, real commands, no placeholders) and a
+  feature map (index plus per-feature files), plus a handoff naming
+  coverage, the driven feature and its evidence path, the
+  doctor-caught break, and mapped-but-not-driven features.
+- Verification: the skill's own instructions run once end to end,
+  including one deliberate break the doctor must catch; evidence
+  confirmed present after cleanup.
+- Failure output: a precise statement of the broken build/start or
+  the impossible isolation — never a skill written against a broken
+  base.
+
+## Citation pin (Step 0, 2026-12-28)
+
+Source pinned: pstack **0.15.51**, cursor/plugins @
+21fd23b108e61ccfbc99f48a07a3168dbec8e052, checkout of record hatch
+`~/workspace/cursor-plugins-review-20261217/repo/pstack`. Grill
+receipts: hatch
+`~/workspace/skill-registry-grill-20261228/waves/step0/receipts/fleet-skills-generate-verification/`.
+
+## Trigger-scoped loading
+
+This skill loads only when its trigger fires — a request the
+description names. It is not an always-loaded standard; the estate
+verification standard of record is `verify-session-evidence`, and
+this skill is its generation/upkeep route, loaded on demand only.

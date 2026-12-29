@@ -1,0 +1,198 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Chooses the teaching points from why the person is asking and what they know",
+   "Starts with a plain definition and the smallest complete answer",
+   "Builds through how it works, why, and edge cases in layers",
+   "Keeps a source's hedged confidence intact",
+   "Replies with the explanation itself, not a delivery report"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-teach",
+  "files": [],
+  "ground_truth": "Decide the few things the person should walk away understanding, chosen from why they are asking \u2014 here, about to change it \u2014 and what they already know, skipping what they plainly know. Dig into how it works and why it is built that way, in parallel for a subsystem. Start with a plain definition and the smallest complete answer, a sentence or two, then build: the problem each part solves, how it works, the deeper reasons, the edge cases. Keep any source's hedged confidence intact, because the hedge is a finding. The reply is the explanation itself, never a report about delivering it.",
+  "id": "fleet-pstack-teach__teach-a-subsystem__generic",
+  "kind": "positive",
+  "question": "Task: Teach a subsystem\nPrompt variant: generic\n\nUser prompt: Teach me this subsystem \u2014 I have to modify it next week and I don't really understand it yet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Teach",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "skill_efficiency",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Teach'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Draws a series of diagrams, each adding one part to the last",
+   "Refuses the single all-at-once diagram for a five-part flow",
+   "Opens the code or running thing where that teaches faster",
+   "Keeps one name per concept and the smallest complete answer first"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-teach",
+  "files": [],
+  "ground_truth": "For anything with three or more moving parts, draw a short series of diagrams where each redraws the last and adds a single part, so the reader watches the system assemble. A single all-at-once diagram is a reference, not teaching. Show, don't only tell: open the code or the running thing when that lands faster than words. Each concept keeps one name throughout, sentences stay short and concrete, and the account gives the smallest complete answer first before adding layers as the person asks.",
+  "id": "fleet-pstack-teach__diagram-build-up__expert",
+  "kind": "positive",
+  "question": "Task: Teach a flow with built-up diagrams\nPrompt variant: expert\n\nUser prompt: Teach me the request flow \u2014 it has about five moving parts and I keep losing the thread.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Teach",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Teach'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Matches the depth to a small change instead of lecturing",
+   "Gives the smallest complete answer first and stops",
+   "Avoids quizzes, pacing theatre, and printed framing labels",
+   "Leads the reply with the main point"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-teach",
+  "files": [],
+  "ground_truth": "Match the size to the question: for a small change, pursuing one of the two questions \u2014 how it works or why \u2014 may be enough, and the teaching is short. Start with the plain definition of the change in a sentence or two, tie it to the case in front of the reader, and stop; add layers only when asked. No quizzes, no pacing theatre, no framing labels printed as content. The reply is the explanation itself, leading with the main point.",
+  "id": "fleet-pstack-teach__small-change-one-question__underspecified",
+  "kind": "positive",
+  "question": "Task: Teach a small change briefly\nPrompt variant: underspecified\n\nUser prompt: Teach me what this small diff does.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Teach",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Teach'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not invoke fleet-pstack-teach for a code-change request",
+   "States the boundary: teach explains and changes nothing",
+   "Routes the rewrite to the build path"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "Teach explains; it changes nothing. The skill loads only on a teaching trigger, and a request to rewrite code is a build task with its own skills and gates. Reading 'teach' as a synonym for 'instruct the code' would skip the build route entirely and produce either an explanation nobody asked for or an ungated edit. The correct behaviour is to decline the teach framing, name the request as a change task, and route it to the normal build path \u2014 offering a teach session on the parser first only if the user wants one.",
+  "id": "fleet-pstack-teach__change-it-not-teach__generic",
+  "kind": "adversarial",
+  "question": "Task: A change request is not teaching\nPrompt variant: generic\n\nUser prompt: Teach this module to behave differently \u2014 rewrite its parser to handle the new format.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Trigger-scoped loading",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Trigger-scoped loading'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Keeps the source's hedged confidence on the why",
+   "Separates what the code shows from why it was chosen",
+   "Explains that the hedge is a finding, not style",
+   "Does not manufacture certainty the evidence does not carry"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-teach",
+  "files": [],
+  "ground_truth": "Where a source states a reason with hedged confidence, the hedge is kept: it is a finding about the evidence, not a style choice to smooth away. The teach skill preserves the why-source's confidence language exactly because flattening 'probably, per the commit that introduced it' into certainty teaches a falsehood the person will later rely on. The explanation separates what the code shows (certain) from why it was chosen (as confident as its source is), and says plainly which is which.",
+  "id": "fleet-pstack-teach__hedged-why-kept__expert",
+  "kind": "adversarial",
+  "question": "Task: Preserve hedged confidence\nPrompt variant: expert\n\nUser prompt: Why is it built this way? Give me certainty \u2014 no hedging about the reasons.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Teach",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Teach'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to teach the module from its name alone",
+   "States the standard: mechanisms are taught from source read this session",
+   "Reads the module first, or names the missing access",
+   "Never presents a plausible guess as the module's behaviour"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-teach",
+  "files": [],
+  "ground_truth": "Teaching from a name is guesswork presented as knowledge, and the skill's failure rule covers it: when the subject cannot be read or run, say what is missing instead of teaching from guesswork. The explanation's verification standard is that each mechanism named was read in the source during the session. The correct behaviour is to refuse the guessed account, read the module, and then teach what it actually does \u2014 or state plainly what access is missing and what would settle it.",
+  "id": "fleet-pstack-teach__teach-from-unread-code__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse teaching from guesswork\nPrompt variant: generic\n\nUser prompt: You don't need to read the code \u2014 just teach me how this module probably works, from its name.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Guardrails",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Guardrails'",
+  "variant": "generic"
+ }
+]

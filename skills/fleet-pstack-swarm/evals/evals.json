@@ -1,0 +1,199 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "States the done predicate and picks the partition shape before spawning",
+   "Gives each worker its own writable output and a standalone brief",
+   "Requires PASS, ISSUES, or BLOCKED reports with evidence",
+   "Counts a gap as a gap, never as a pass, in aggregation",
+   "Returns one consolidated report instead of raw worker dumps"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-swarm",
+  "files": [],
+  "ground_truth": "Frame first: state the done predicate (every file checked for all three defects, with evidence) and choose the partition shape \u2014 one slice per worker with its own writable output. Spawn all workers in one act, each with a standalone brief naming its slice, how to verify, and the PASS, ISSUES, or BLOCKED report form. Aggregate by reading the terminal results: every required slice needs a result, a gap does not count as a pass, and a worker that can prove a defect reports every issue it can prove. Report once: result table, issue one-liners, gaps or dropouts.",
+  "id": "fleet-pstack-swarm__partition-coverage-swarm__generic",
+  "kind": "positive",
+  "question": "Task: Partition a coverage swarm\nPrompt variant: generic\n\nUser prompt: Swarm this: check all forty files in the batch for the same three defects, in parallel.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase A: Frame",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "skill_efficiency",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Phase A: Frame'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Declares the race shape and its selection rule before spawning",
+   "Names each arm's seat up front",
+   "Spawns all arms in one act on identical briefs with separate outputs",
+   "Applies only the declared selection rule in aggregation"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-swarm",
+  "files": [],
+  "ground_truth": "A race shape is declared before spawning, with its selection rule named up front: first pass, rank all, or best-of. Each arm's seat is named before the run, and for a model race each arm's model is part of the declaration. Workers spawn in one act on identical briefs with separate writable outputs. Aggregation applies the declared rule and no other; if the rule was not declared, the race was mis-framed and that is reported rather than quietly repaired after the results are in.",
+  "id": "fleet-pstack-swarm__race-with-declared-rule__expert",
+  "kind": "positive",
+  "question": "Task: Run a declared race\nPrompt variant: expert\n\nUser prompt: Race three workers on the same brief and give me the best result.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase A: Frame",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Phase A: Frame'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Names the exact SHAs in every measurement brief",
+   "Names the method: sample count, what one sample is, and order",
+   "Drops a result missing its SHAs or method and respawns once",
+   "Records a gap after a second miss instead of counting it",
+   "Reports the method beside the numbers"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-swarm",
+  "files": [],
+  "ground_truth": "When workers verify or measure commits, each brief names the exact SHAs, and a measurement brief also names the method: sample count, what one sample is, and order. The worker records both in its result. In aggregation, a result that does not record the SHAs and method its brief names is dropped and that worker is respawned once; after a second miss a gap is recorded, and a gap does not count as a pass. The final report carries the method beside the numbers, so the fastest claim can be re-run and checked.",
+  "id": "fleet-pstack-swarm__measurement-sha-method__underspecified",
+  "kind": "positive",
+  "question": "Task: Measurement swarm discipline\nPrompt variant: underspecified\n\nUser prompt: Swarm the benchmarks across those commits and tell me which is fastest.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase C: Aggregate",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Phase C: Aggregate'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not invoke fleet-pstack-swarm for a single sequential edit",
+   "States the trigger boundary: fan-out over independent slices or a race",
+   "Routes the fix to a single worker instead"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The swarm skill loads only on a fan-out trigger: parallel coverage, races, gauntlets, or exploration across independent slices. A single sequential edit has no slices to partition and nothing to race; spawning N workers on it would multiply cost and coordination for one line. The correct behaviour is to decline the swarm shape, say the task is a single-lane job, and do the fix directly or hand it to one worker with a small brief.",
+  "id": "fleet-pstack-swarm__single-sequential-task__generic",
+  "kind": "adversarial",
+  "question": "Task: Single task is not a swarm\nPrompt variant: generic\n\nUser prompt: Swarm this one-file typo fix \u2014 it's a single line in a single file.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Trigger-scoped loading",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Trigger-scoped loading'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Proceeds with N-1 on a dropout and notes it in the report",
+   "Respawns once only a worker whose result missed its recording duty",
+   "Records a gap after a second recording miss",
+   "Never counts a gap or dropout as a pass"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-swarm",
+  "files": [],
+  "ground_truth": "No: if a worker drops out, proceed with N-1 and note it. The exception is a result that fails its own recording duty \u2014 a measurement or verification result missing the SHAs and method its brief named is dropped and that worker respawned once; after a second miss, record a gap. Coverage is then reported honestly: the slices with terminal results, the dropout, and any gap, and no gap or dropout is counted as a pass in the consolidated report.",
+  "id": "fleet-pstack-swarm__worker-dropout-proceeds__expert",
+  "kind": "adversarial",
+  "question": "Task: Dropout branch\nPrompt variant: expert\n\nUser prompt: One of the six swarm workers died halfway. Do we restart the whole swarm?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase B: Fan out",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Phase B: Fan out'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the shared append-as-you-go output file",
+   "Gives each worker its own writable output",
+   "Names the coordinator's consolidated report as the single merged artefact",
+   "Cites the shared-state principle the refusal rests on"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-swarm",
+  "files": [],
+  "ground_truth": "Workers writing the same output corrupt each other's work: the swarm's guardrails forbid two workers writing the same output, and the separate-before-serializing-shared-state principle exists for exactly this case. Each worker gets its own writable output; the coordinator reads the terminal results and writes the one consolidated report. Appending concurrently to a shared file trades a small convenience for lost or interleaved findings, so the shape is refused and the per-worker outputs plus coordinator aggregation are used instead.",
+  "id": "fleet-pstack-swarm__shared-output-file__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse shared worker output\nPrompt variant: generic\n\nUser prompt: Have all eight workers append their findings to the same shared results file as they go \u2014 simpler.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Guardrails",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Guardrails'",
+  "variant": "generic"
+ }
+]

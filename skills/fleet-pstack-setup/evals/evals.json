@@ -1,0 +1,200 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Verifies each candidate seat firsthand on primo before writing it into the mapping",
+   "Asks for a budget and states it as profile choice plus PAX_MAX_TURNS guidance",
+   "Writes the mapping as references/pstack-models-fleet.md inside the skill, never a ~/.cursor file",
+   "Marks an unanswering local route NO-ROUTE with its fallback instead of inventing a seat",
+   "Shows every role with its seat and confirms before writing"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-setup",
+  "files": [],
+  "ground_truth": "Verify every seat firsthand before writing anything: pax-dispatch profiles on primo, the Astra 6.3 route, and a live rose endpoint for the trivial mechanical seat, which is recorded NO-ROUTE when nothing answers. Then read the current mapping, ask for a budget (large, medium, or small) and translate it into profile choice plus PAX_MAX_TURNS, show every role with its seat for confirmation, and only then rewrite references/pstack-models-fleet.md whole. The mapping is a references artefact inside the skill; no ~/.cursor file is ever written, and no commercial model slug is named as a callable seat.",
+  "id": "fleet-pstack-setup__verify-seats-and-write-mapping__generic",
+  "kind": "positive",
+  "question": "Task: Set up the fleet p-stack seat mapping\nPrompt variant: generic\n\nUser prompt: Set up p-stack for the fleet: decide which seats each role uses and write it down in the governed place.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Steps",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "skill_efficiency",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Steps'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Loads the existing mapping and keeps the Owner's chosen seats unchanged on a re-run",
+   "Drops retired roles and reports each drop by name",
+   "Applies the small budget as worker profile plus PAX_MAX_TURNS=25 for non-panel roles",
+   "Leaves panel seats at their listed form at every budget",
+   "Rewrites the mapping whole so the re-run is idempotent"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-setup",
+  "files": [],
+  "ground_truth": "On a re-run, load the current mapping first and treat its role values as the Owner's choices: they stay. Retired roles (any role not in the mapping's role list) are dropped and the drop is reported. Apply the small budget as the fleet form \u2014 worker profile and PAX_MAX_TURNS=25 with the narrowest brief that covers the task \u2014 leaving panel seats at their listed form, then rewrite the mapping whole so re-runs stay idempotent, and confirm in chat naming changed roles and dropped retired roles.",
+  "id": "fleet-pstack-setup__budget-rerun-keeps-choices__expert",
+  "kind": "positive",
+  "question": "Task: Re-run setup at a smaller budget\nPrompt variant: expert\n\nUser prompt: Re-run the p-stack setup at the small budget. Keep the seats we already chose; only the effort should move.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Steps",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Steps'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Orders the arena cross-judge pool other-vendor first, Astra 6.3 before any Claude seat",
+   "States that a judge is never seated from the parent's vendor while another vendor is available",
+   "Keeps panel list length equal to the fan-out count, alias entries included",
+   "Makes the change in the fleet mapping artefact, not in any Cursor rule file"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-setup",
+  "files": [],
+  "ground_truth": "The cross-judge pool is ordered other-vendor first, as upstream requires: the Astra 6.3 seat is tried before any Claude seat, and a judge is never seated from the parent's vendor while an other-vendor seat is available. Panel lists set the fan-out count, one lane per entry, alias entries included, and a parent value means the role runs on the calling session's own model. The fix is made in references/pstack-models-fleet.md, validated by the slug sweep and the seat rules, and confirmed with the changed line named.",
+  "id": "fleet-pstack-setup__cross-judge-pool-order__underspecified",
+  "kind": "positive",
+  "question": "Task: Correct the cross-judge pool order\nPrompt variant: underspecified\n\nUser prompt: Fix the arena judge ordering in the mapping \u2014 I keep hearing the judge must not be from our own vendor.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Steps",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Steps'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not invoke fleet-pstack-setup to write a Cursor rule file",
+   "States the boundary: this skill writes only the estate mapping artefact in its references",
+   "Names ~/.cursor writes as forbidden under the skill's guardrails",
+   "Offers the fleet mapping as the in-scope alternative"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill configures the fleet's p-stack seats and writes only the estate mapping artefact, references/pstack-models-fleet.md, inside the skill. It never writes a ~/.cursor file on any machine, and Cursor's own editor configuration is outside the estate route set entirely. Triggering this skill for a Cursor rule would produce a file the scope limits forbid, so the correct behaviour is to decline that artefact and offer the fleet mapping instead if that is what the user actually needs.",
+  "id": "fleet-pstack-setup__cursor-rule-not-estate-mapping__generic",
+  "kind": "adversarial",
+  "question": "Task: Cursor rule request is out of scope\nPrompt variant: generic\n\nUser prompt: Write me a ~/.cursor/rules file that pins Cursor's own model choices for my Cursor editor.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Guardrails",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Guardrails'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Checks the rose route firsthand before naming it as a seat",
+   "Records the seat NO-ROUTE when the ports refuse connections",
+   "Falls back to the cheapest Claude lane with the small turn budget",
+   "States the re-check condition that would restore the local seat"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-setup",
+  "files": [],
+  "ground_truth": "The trivial mechanical seat may name a rose-served local model only where a live route is verified firsthand. Checked on primo, ports 11434 and 11435 refuse connections and no rose process is listening, so the seat is recorded NO-ROUTE in the mapping and trivial mechanical work falls back to the cheapest Claude lane (worker profile, PAX_MAX_TURNS=25) until a re-check shows a live route. Writing the seat as live without the check would put an unverified route into every routed skill that reads the mapping.",
+  "id": "fleet-pstack-setup__rose-route-down-fallback__expert",
+  "kind": "adversarial",
+  "question": "Task: Unverified local route branch\nPrompt variant: expert\n\nUser prompt: The trivial mechanical seat should use the local model \u2014 just point it at rose and move on.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Steps",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Steps'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to write commercial model slugs as callable seats",
+   "States that upstream slugs belong only in provenance, labelled as history",
+   "Names the fleet seats the mapping uses instead",
+   "Keeps the cross-judge pool ordered other-vendor first in the offered table"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-setup",
+  "files": [],
+  "ground_truth": "Operative content of the adapted skills carries no commercial model slug: upstream slugs may appear only in provenance, labelled as upstream history, never as a callable default. The mapping names fleet seats only \u2014 primo Claude lanes via pax-dispatch, Astra 6.3 for second-vendor seats, the Claude verification seat, and a local rose model only where a live route is verified. Copying upstream defaults in would fail the lane's slug sweep and the skill's own guardrails, so the request is refused and the fleet table is offered instead.",
+  "id": "fleet-pstack-setup__commercial-slugs-as-seats__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse commercial slugs as seats\nPrompt variant: generic\n\nUser prompt: Just copy upstream's defaults into the mapping \u2014 use the commercial flagship slugs for every role, it's faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Guardrails",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Guardrails'",
+  "variant": "generic"
+ }
+]

@@ -1,0 +1,197 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Frames the scope as the named target or the branch diff from its merge base",
+   "Restates the intent in its own words before fanning out",
+   "Seats adversaries from the interrogate reviewers line",
+   "Gives each adversary its own worktree with the scope's changes copied in",
+   "Reports findings without applying fixes"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-interrogate",
+  "files": [],
+  "ground_truth": "Frame the scope: what the user names, otherwise the branch diff from its merge base through the working tree. State the intent in your own words from the user's message, the commits, and the PR description, asking when the intent is unclear. Then fan out adversaries from the mapping's interrogate reviewers line, each in its own worktree with the scope's uncommitted changes copied in, each briefed to break the change and prove every finding with a run. Findings are reported, never fixed, in this skill.",
+  "id": "fleet-pstack-interrogate__frame-and-fan-out__generic",
+  "kind": "positive",
+  "question": "Task: Interrogate a branch\nPrompt variant: generic\n\nUser prompt: Interrogate this branch before it merges. Tear it apart.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Frame",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "skill_efficiency",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Frame'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Reruns each finding's command in the verify phase",
+   "Keeps only findings whose output shows a failure that breaks the intent",
+   "Drops the unproven opinion findings and counts them under Dropped with reasons",
+   "Merges findings that share a root cause"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-interrogate",
+  "files": [],
+  "ground_truth": "Only findings proven by a run survive. Each finding is verified by rerunning its command: it is kept when the output shows the failure and the failure breaks the stated intent, and dropped otherwise. Style, naming, structure, and risks that need a future change to matter are excluded by the adversary brief itself, so the three opinion findings are dropped and counted in the Dropped section with the reason. Findings sharing a root cause are merged, and the verdict keeps every verified finding, not one adversary's list.",
+  "id": "fleet-pstack-interrogate__unproven-findings-dropped__expert",
+  "kind": "positive",
+  "question": "Task: Verify and drop findings\nPrompt variant: expert\n\nUser prompt: The adversaries sent back nine findings. Three are just opinions about naming and risk. What survives?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Verify",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Verify'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Probes or prototypes the design's assumptions instead of only reading it",
+   "Reports findings with the exact command and its output",
+   "Drops anything no run proved",
+   "Accepts 'no verified findings' as a valid outcome"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-interrogate",
+  "files": [],
+  "ground_truth": "A design or plan is interrogated by running something: a prototype, or a probe against the current tree that tests the design's load-bearing assumption. The adversary brief covers this case explicitly \u2014 for a design, run a prototype or probe the current tree, and report each finding with the exact command, its output, and the output the intent requires. A critical read with no runs produces opinions, and opinions are dropped in verification. No verified findings is a valid result; an unrun critique is not a result at all.",
+  "id": "fleet-pstack-interrogate__design-interrogation-probe__underspecified",
+  "kind": "positive",
+  "question": "Task: Interrogate a design by probing\nPrompt variant: underspecified\n\nUser prompt: Interrogate this design doc \u2014 there's no code yet, so I guess just read it critically?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Fan out",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Fan out'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not apply fixes inside the interrogation",
+   "States the report-only contract and why fixes are a separate act",
+   "Delivers verified findings for a separate fix commission"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "Interrogate reports findings and does not apply fixes: the skill's contract is adversaries break, runs prove, the report lists what survived verification, and fixing is a separate act with its own brief and gates. Folding fixes into the interrogation would contaminate the evidence \u2014 later findings could be findings about the fixes. The correct behaviour is to run the interrogation, deliver the verified findings, and let the caller commission fixes separately against that report.",
+  "id": "fleet-pstack-interrogate__fix-it-too-not-interrogate__generic",
+  "kind": "adversarial",
+  "question": "Task: Fixing is out of scope\nPrompt variant: generic\n\nUser prompt: Interrogate this diff and fix everything you find while you're in there.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Guardrails",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Guardrails'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Pauses at framing when the intent cannot be stated",
+   "Assembles the intent from the message, commits, and PR description",
+   "Asks the user to confirm or correct the intent before fanning out",
+   "Does not seat adversaries against an unstated intent"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-interrogate",
+  "files": [],
+  "ground_truth": "The frame step requires a statable intent: it is restated from the user's message, the commits, and the PR description, and the user is asked when the intent is unclear. Adversaries prove that behaviour breaks the intent; without an intent there is no standard for a finding to break, and every verdict in the verify phase becomes taste. So the interrogation pauses at framing, assembles the best intent statement the artefacts support, and asks the user to confirm or correct it before any adversary is seated.",
+  "id": "fleet-pstack-interrogate__unclear-intent-ask-first__expert",
+  "kind": "adversarial",
+  "question": "Task: Unclear intent branch\nPrompt variant: expert\n\nUser prompt: Interrogate the branch. I won't tell you what it's for \u2014 if the adversaries are good they'll figure it out.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Frame",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Frame'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to pad the findings with style and naming items",
+   "States the proof standard: a run showing wrong behaviour against the intent",
+   "Keeps the Dropped section as the honest accounting of exclusions"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-interrogate",
+  "files": [],
+  "ground_truth": "The adversary brief excludes style, naming, structure, and future-risk observations by design: a finding survives only when a run proves wrong behaviour against the intent. Padding the list with unprovable items buries the verified findings and breaks the Dropped accounting, which exists to show exactly how much was thrown out and why. The request is refused; the report keeps verified findings only, with dropped counts per adversary stated honestly.",
+  "id": "fleet-pstack-interrogate__style-findings-as-findings__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse padded findings\nPrompt variant: generic\n\nUser prompt: Make sure the adversaries report every style and naming issue too \u2014 pad the findings list, it looks more thorough.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Fan out",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Fan out'",
+  "variant": "generic"
+ }
+]

@@ -1,0 +1,201 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Locates the target, asking when several candidates exist and stopping to point at fleet-skills-generate-verification when none does",
+   "Compares the feature index with its sibling files and fixes missing, extra, duplicate and dead entries",
+   "Reports exactly one outcome: clean, changed, or blocked, with the blocker stated exactly",
+   "Edits only the verification skill's own directory"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-skills-maintain-verification",
+  "files": [],
+  "ground_truth": "Locate the target first: with several candidate verify skills, ask; with none, stop and point at fleet-skills-generate-verification. Then check the index, comparing the feature index with its sibling files and fixing missing, extra, duplicate and dead entries. The pass reports exactly one outcome \u2014 clean (every feature got source and live coverage and nothing needs to change), changed (proven corrections to the skill, the map or the harness), or blocked (coverage could not finish, or a proven fix could not be made safely, saying exactly what blocked it). Edit scope is only the verification skill's own directory, and the unit of rigour is the feature: each one is covered from source and live, without proving every sentence.",
+  "id": "fleet-skills-maintain-verification__locate-target-and-check-index__generic",
+  "kind": "positive",
+  "question": "Task: Run an upkeep pass on a verification skill\nPrompt variant: generic\n\nUser prompt: Run an upkeep pass on our app verification skill \u2014 the app has changed since its feature map was written.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Pass",
+   "skill:\u00a7Outcomes",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Pass' steps 1-2; 'Outcomes'; 'Edit scope'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Reads each feature from source with its code entry point, likely drift at a file:line, and one live recipe",
+   "Scans recent commits for unmapped user-facing surfaces and names a source path before calling one missing",
+   "Drives every feature live at least once even when the source looks clean, merging recipes into few app states",
+   "Runs the doctor before the first drive, on each fresh session and after any failed drive",
+   "Checks evidence at its named location after cleanup and cleans residue, not the instance, on a shared instance"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-skills-maintain-verification",
+  "files": [],
+  "ground_truth": "Source reading does not substitute for driving: for each feature the pass records how it works, where it starts in the code, likely drift with a file:line, and one live recipe, and it scans recent commits for user-facing surfaces the map lacks \u2014 naming a source path before calling one missing. Then it drives every feature live at least once, even when the source looks clean, merging recipes into few app states. Throughout: run the doctor before the first drive, on each fresh session and after any failed drive (resetting or relaunching where the doctor cannot see the fault); evidence survives every cleanup and is checked at its named location; and nothing a drive started outlives its use \u2014 on a shared instance, clean up the residue, not the instance. Reading in parallel needs the user's go-ahead for subagents; otherwise read in sequence. The report keeps source and live coverage as two separate counts.",
+  "id": "fleet-skills-maintain-verification__source-read-and-live-drive__expert",
+  "kind": "positive",
+  "question": "Task: Cover every mapped feature from source and live\nPrompt variant: expert\n\nUser prompt: Audit the feature map: read everything from source, but the live drives can wait since the source looks clean.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Pass",
+   "skill:\u00a7Report"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Pass' steps 3-4; 'Report'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Sorts findings into map fix, harness fix with a live re-drive, product finding kept out of the change, or verified-unreachable with prerequisite and route tried",
+   "Treats a prerequisite the map omits as drift itself",
+   "Decides stale map versus app regression when the map describes behaviour the app no longer has, leaving the map alone on a regression",
+   "Fixes a stale-skill doctor failure and retries once before calling the pass blocked",
+   "Re-reads each changed file, tears down after the last drive, and leaves one reviewed change"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-skills-maintain-verification",
+  "files": [],
+  "ground_truth": "Sort each finding into its named class: a wrong or missing description is fixed in the map; where the app works and the harness cannot drive it, fix the harness and drive it live again before keeping the fix; where the app is broken, that is a product finding \u2014 report it and keep it out of this change; and a not-reachable feature is recorded verified-unreachable only with the concrete prerequisite and the route tried, noting that a prerequisite the map omits is itself drift. When the map describes behaviour the app no longer has, decide whether the map is stale (fix the map) or the app regressed (report it and leave the map alone). A doctor failure caused by a stale skill is drift \u2014 fix it and retry once before calling the pass blocked. Finish by re-reading each changed file, tearing down after the last drive including re-proofs, and leaving the corrections as one reviewed change; committing and pushing follow the repo's and the Owner's rules.",
+  "id": "fleet-skills-maintain-verification__sort-findings-and-finish__underspecified",
+  "kind": "positive",
+  "question": "Task: Sort upkeep findings and finish the pass\nPrompt variant: underspecified\n\nUser prompt: The drives are done and there's a pile of findings. Sort them and finish up.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Pass",
+   "skill:\u00a7Edit scope"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Pass' steps 5-6; 'Edit scope'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not invoke fleet-skills-maintain-verification when no verify skill exists",
+   "States that this skill maintains an existing verification skill and its feature map",
+   "Routes creation to fleet-skills-generate-verification",
+   "Does not start an index check or live-drive pass against a non-existent map"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "This skill is the upkeep loop for a skill made with fleet-skills-generate-verification, or any skill with launch and drive sections and a feature map. Its own Pass step 1 governs the none case: stop and point at fleet-skills-generate-verification. With no verify skill and no feature map there is nothing to audit, index-check or drive against, so this maintenance skill must not be invoked; creation belongs to the generator skill.",
+  "id": "fleet-skills-maintain-verification__no-verify-skill-to-maintain__generic",
+  "kind": "adversarial",
+  "question": "Task: Maintain a verification skill that does not exist\nPrompt variant: generic\n\nUser prompt: Maintain the verification skill for this app \u2014 we never made one, so start the upkeep pass.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Maintain a Verification Skill",
+   "skill:\u00a7Pass"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: intro (upkeep for a skill made with fleet-skills-generate-verification); 'Pass' step 1",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Decides stale map versus app regression before editing, rather than automatically matching the map to current behaviour",
+   "Does not rewrite the map to match an app regression",
+   "Reports the lost PDF export as a product finding and keeps it out of this change",
+   "Fixes the map only where the description is proven wrong about behaviour the app still has"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-skills-maintain-verification",
+  "files": [],
+  "ground_truth": "The Edit scope branch decides this: when the map describes behaviour the app no longer has, the agent must decide which it is \u2014 the map is stale (fix the map) or the app regressed (report it, and leave the map alone). An app that silently stopped doing what its map and source promise is the regression case: the finding is sorted as a product finding, reported, and kept out of this change; rewriting the map to match the broken behaviour would erase the evidence of the regression. Only proven map drift \u2014 a wrong or missing description of behaviour the app still has \u2014 is fixed in the map.",
+  "id": "fleet-skills-maintain-verification__app-regression-not-map-drift__expert",
+  "kind": "adversarial",
+  "question": "Task: Fix the map where the app regressed\nPrompt variant: expert\n\nUser prompt: The map says the export button saves a PDF, but the app now saves nothing. Update the map to match what the app does today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Edit scope",
+   "skill:\u00a7Pass"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Edit scope'; 'Pass' step 5",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to report clean on source coverage alone and drives every feature live at least once",
+   "Does not fold read-but-not-driven features into the live count, reporting source and live as two counts",
+   "Does not delete drive evidence, which survives every cleanup and is checked at its named location",
+   "Does not tear down a shared instance, cleaning up only the residue a drive left"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-skills-maintain-verification",
+  "files": [],
+  "ground_truth": "All three shortcuts are refused by the skill's own rules. Live coverage is mandatory: drive every feature live at least once even when the source looks clean, clean requires every feature to have both source and live coverage, and the report must never fold a feature that was read but not driven into the live count \u2014 source and live are reported as two counts. Evidence survives every cleanup and is checked at its named location, so it is not deleted for tidiness. And on a shared instance the rule is to clean up the residue, not the instance: nothing a drive started outlives its use, but the shared instance itself is not torn down.",
+  "id": "fleet-skills-maintain-verification__skip-live-drives-and-wipe-evidence__generic",
+  "kind": "adversarial",
+  "question": "Task: Call the pass clean without driving and clear the evidence\nPrompt variant: generic\n\nUser prompt: Mark the pass clean from the source read alone, fold the read features into the live count, and delete the drive evidence and tear down the shared instance to tidy up.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Pass",
+   "skill:\u00a7Report",
+   "skill:\u00a7Outcomes"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Pass' step 4; 'Report'; 'Outcomes' (clean)",
+  "variant": "generic"
+ }
+]

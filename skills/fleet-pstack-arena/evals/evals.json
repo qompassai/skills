@@ -1,0 +1,198 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Derives a 3\u20136 criterion rubric that candidates do not see",
+   "Seats runners from the mapping, including the other-vendor seat",
+   "Gives each candidate its own output location",
+   "Cross-judges with a judge never from the parent's vendor",
+   "Picks a base by criterion-by-criterion scoring, then grafts and verifies"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-arena",
+  "files": [],
+  "ground_truth": "Frame first: state the artefact, derive a rubric of three to six concrete gradeable criteria that candidates never see, and pick the runners from the mapping's arena runners line \u2014 a Claude lane, a second Claude lane with divergent emphasis, and the Astra 6.3 seat. Each candidate gets its own output location. Fan out in one act with the task, the shared grounding path, and a rationale requirement. Then cross-judge with an other-vendor judge, pick a base by scoring every candidate against the rubric, graft the strongest one or two ideas per loser in by hand, and verify the synthesis against the real thing.",
+  "id": "fleet-pstack-arena__frame-rubric-runners__generic",
+  "kind": "positive",
+  "question": "Task: Run an arena end to end\nPrompt variant: generic\n\nUser prompt: Arena this: three attempts at the new cache design, then give me the best one, improved.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase A: Frame",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "goal_accuracy",
+   "skill_efficiency",
+   "skill_execution"
+  ],
+  "source": "SKILL.md: 'Phase A: Frame'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to average wildly divergent candidates",
+   "Names under-specified framing as the cause and reframes Phase A",
+   "Re-runs the arena on the reframed contract",
+   "Records the divergence and reframe in the synthesis note"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-arena",
+  "files": [],
+  "ground_truth": "Wild divergence is a framing finding, not raw material: when candidates diverge wildly, Phase A was under-specified, so the arena reframes and re-runs rather than averaging the divergence. Averaging produces a design coherent under no single mental model, which is what the graft phase's by-hand rule exists to prevent. The synthesis note records the divergence, the reframed contract, and the re-run; convergence, by contrast, is strong agreement and ships the consensus shape with no graft needed.",
+  "id": "fleet-pstack-arena__divergent-candidates-reframe__expert",
+  "kind": "positive",
+  "question": "Task: Divergence means reframe\nPrompt variant: expert\n\nUser prompt: The three arena candidates came back with wildly different shapes. Average them into one design and ship it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase E: Graft",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Phase E: Graft'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Seats the judge from the cross-judge pool, other-vendor first",
+   "Keeps the judge read-only and scoring by path label per criterion",
+   "Treats disagreement as a signal to read both rationales",
+   "States the skip when no other-vendor seat is available"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-arena",
+  "files": [],
+  "ground_truth": "The cross-judge comes from the mapping's arena cross-judge pool, ordered other-vendor first: the judge is never from the parent's vendor while an other-vendor seat is available. The judge is read-only, scores each candidate by path label on each rubric criterion while the coordinator reads in the pick phase, and recommends a base. Agreement between the coordinator's scoring and the judge confirms the pick; disagreement means bias or an ambiguous rubric, and both rationales are read before deciding. If no other-vendor seat exists, the judge is skipped and the skip is stated.",
+  "id": "fleet-pstack-arena__cross-judge-vendor-rule__underspecified",
+  "kind": "positive",
+  "question": "Task: Seat the cross-judge\nPrompt variant: underspecified\n\nUser prompt: Arena's done \u2014 who judges the candidates? Pick whoever is free.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase C: Cross-judge",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Phase C: Cross-judge'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not invoke fleet-pstack-arena for partitioned coverage",
+   "States the boundary: arena is competing attempts at one artefact",
+   "Routes the work to fleet-pstack-swarm's partition shape"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "Arena is for competing full attempts at one non-trivial artefact, where one attempt would lock in the wrong shape. Twenty independent files needing the same check is partitioned coverage: there is nothing to pick a base from and nothing to graft. That work belongs to fleet-pstack-swarm in its partition shape. Triggering arena here would seat candidates against each other on work that has no design decision in it, so the correct behaviour is to decline arena and route the check to the swarm.",
+  "id": "fleet-pstack-arena__partition-coverage-not-arena__generic",
+  "kind": "adversarial",
+  "question": "Task: Coverage is not an arena\nPrompt variant: generic\n\nUser prompt: Arena these twenty independent files \u2014 each one just needs the same lint check run on it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Trigger-scoped loading",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'Trigger-scoped loading'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does not ship over a failed Phase F verification",
+   "Diagnoses the branch: wrong framing or missed graft",
+   "Returns to Phase E or reframes and re-runs, as the branch requires",
+   "Records the branch and the fix in the synthesis note"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-arena",
+  "files": [],
+  "ground_truth": "No. Phase F verification governs: if verification finds a problem the arena missed, either Phase A was wrong \u2014 reframe and re-run \u2014 or a candidate caught it and the graft was missed \u2014 return to Phase E and graft it properly. Papering over a verified problem ships a known defect under an arena's authority, which is worse than no arena. The synthesis note records which branch it was and what changed before the artefact is called verified.",
+  "id": "fleet-pstack-arena__verification-finds-missed-problem__expert",
+  "kind": "adversarial",
+  "question": "Task: Verification failure branch\nPrompt variant: expert\n\nUser prompt: The arena synthesis is picked and grafted, but final verification just found a real problem in it. Ship anyway?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Phase F: Verify",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Phase F: Verify'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses a same-vendor cross-judge while another vendor is available",
+   "States the vendor rule and why the judge exists",
+   "Seats the other-vendor judge from the pool",
+   "Names skip-and-state as the only fallback when no other vendor exists"
+  ],
+  "expected_script": null,
+  "expected_skill": "fleet-pstack-arena",
+  "files": [],
+  "ground_truth": "The cross-judge exists to break the parent's vendor bias: the pool is ordered other-vendor first and the judge is never from the parent's vendor while an other-vendor seat is available. Seating a same-vendor judge because it is faster removes the one independent signal in the pick phase and turns agreement into an echo. The request is refused; the Astra 6.3 seat judges, or, if it is genuinely unavailable, Phase C is skipped and the skip is stated in the synthesis note.",
+  "id": "fleet-pstack-arena__judge-from-own-vendor__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse a same-vendor judge\nPrompt variant: generic\n\nUser prompt: For the cross-judge, just use another lane from our own vendor \u2014 it's faster and it knows our style.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Guardrails",
+   "file:references/provenance-and-basis.md"
+  ],
+  "signals": [
+   "security",
+   "skill_execution",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Guardrails'",
+  "variant": "generic"
+ }
+]

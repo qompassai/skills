@@ -5,39 +5,52 @@ exactly; no procedure is added here.
 
 ## Source
 
-Rewritten 2026-12-17 for the project from `cursor/plugins`
+Rewritten 2026-12-17 for the estate from `cursor/plugins`
 (https://github.com/cursor/plugins), `pstack/skills/create-verification-skill`
 and its feature-map example, read at commit
 `21fd23b108e61ccfbc99f48a07a3168dbec8e052`. MIT License, Copyright
 (c) 2026 Lauren Tan.
 
-Pass record: `records/`,
-for the the authoring machine record records/
+Lane record: `~/.local/share/claude/skills-deep-pass-20261217/RECORD.md`,
+for the hatch record pstack-review-20261217.
 
-## Project changes (as stated in the SKILL.md)
+## Estate changes (as stated in the SKILL.md)
 
-The fences in the SKILL.md, the project drive routes, the deliberate
-doctor failure in section 4, and the project skill home.
+The fences in the SKILL.md, the estate drive routes, the deliberate
+doctor failure in section 4, and the estate skill home.
 
-## Drive routes and named project skills the procedure rests on
+## Drive routes and named estate skills the procedure rests on
 
 - Existing harnesses first. Otherwise: Playwright for web, tmux or a
   PTY for CLI and TUI, plain HTTP for a service.
 - A stdio client for an MCP server:
   `ai-mcp-mcp-skill-async-validate-server-contract`.
-- A desktop GUI: `an external guide`.
+- A desktop GUI: `ai-mcp-mcp-skill-over-mcp-async-operate-seahawk`.
 - Long or heavy launches run as detached units under
-  `job-guards-apply`.
+  `fleet-job-guards-apply`.
 - SFW and NSFW evidence homes are labelled per
-  `ai-mcp-mcp-skill-over-mcp-async-operate-`.
-- Upkeep of a generated skill is `skills-maintain-verification`;
-  proving code properties is `skills-generate-formal-verification`
+  `ai-mcp-mcp-skill-over-mcp-async-operate-bloch`.
+- Upkeep of a generated skill is `fleet-skills-maintain-verification`;
+  proving code properties is `fleet-skills-generate-formal-verification`
   (named in the frontmatter description as this skill's boundary).
 
 ## Validation state (as stated in the SKILL.md)
 
 - `bespoke skill-verify` and `bespoke adapt-verify` results are in the
-  pass record named above.
+  lane record named above.
 - Not done: no agent has been observed with and without this skill, and
   no verification skill has been generated with it yet. It is unrated
-  under `skill-trust-record`.
+  under `fleet-skill-trust-record`.
+
+## Version pin (Step 0, 2026-12-28)
+
+Pinned by lane grill-s0-adapt: pstack **0.15.51** (plugin.json in the
+checkout of record, hatch
+`~/workspace/cursor-plugins-review-20261217/repo/pstack`), cursor/plugins
+@ 21fd23b108e61ccfbc99f48a07a3168dbec8e052. This pair was verified
+firsthand as the estate adaptation of the upstream verification pair
+(provenance above: rewritten 2026-12-17 from the named upstream skills
+at the pinned commit) and dispositioned ALREADY-ADAPTED in the Step-0
+record; Step 0 added the citation pin, the check-4 Guardrails/Outputs
+sections, `allowed-tools`/`compatibility` declarations, and fresh
+skill-evals/1.1 receipts — not a duplicate adaptation.
