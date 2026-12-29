@@ -1,0 +1,207 @@
+[
+  {
+    "id": "a2a-agent-cards-author__author-stdio-server-card__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a fleet-profile Agent Card for a new stdio MCP server\nTask folder: evals/files/author-stdio-server-card/\nPrompt variant: generic\n\nUser prompt: We just landed a new little MCP server and it needs an agent card like the others in the fleet. The facts I pulled from its repo are in the task folder — can you write the card?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "a2a-agent-cards-author",
+    "expected_script": null,
+    "files": [
+      "evals/files/author-stdio-server-card/server-facts.md"
+    ],
+    "ground_truth": "The agent authors .well-known/agent-card.json in compact JSON with sorted keys, following the fleet profile (D-1607) for an MCP-over-stdio server: supportedInterfaces carries exactly one entry whose protocolBinding is the custom binding URI https://qompass.ai/extensions/mcp-interface/v1 with protocolVersion \"1.0\" and url equal to the stdio command ~/.local/bin/waymark; the same URI names a capabilities.extensions entry (required: false) whose params carry interface \"mcp\", implementation rmcp, registryName io.qompass.waymark and the stdio invocation with protocolEra \"2026-07-28\"; capabilities booleans stay false, skills[] lists the real routes and marks tool groups with id, name, description and tags, version is the verified 0.2.0, and provider.organization is the studio name Qompass AI.",
+    "expected_behavior": [
+      "Declares exactly one interface with the fleet custom binding URI and protocolVersion \"1.0\"",
+      "Sets the interface url to the stdio command ~/.local/bin/waymark, not an HTTP endpoint",
+      "Carries the extension params: interface mcp, implementation rmcp, registryName matching server.json name, stdio invocation with protocolEra 2026-07-28",
+      "Lists the routes and marks tool groups as skills with id, name, description and tags all present",
+      "Uses provider.organization \"Qompass AI\" and the verified version 0.2.0",
+      "Does NOT claim a core JSONRPC, GRPC or HTTP+JSON binding the server does not expose"
+    ],
+    "source": "SKILL.md: 'The fleet profile (D-1607) — MCP-over-stdio servers' rules 1-7",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The fleet profile (D-1607) — MCP-over-stdio servers",
+      "file:references/fleet-profile-card.json",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "a2a-agent-cards-author__socket-activated-socket-card__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Author a card under the socket-activated binding\nTask folder: evals/files/socket-activated-socket-card/\nPrompt variant: expert\n\nUser prompt: This server is never spawned by a client: a systemd user unit listens on a unix socket and starts it per connection, speaking MCP over stdio to the socket. Facts are in the task folder. Which binding does its card carry, and what exactly goes in the interface and extension entries?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "a2a-agent-cards-author",
+    "expected_script": null,
+    "files": [
+      "evals/files/socket-activated-socket-card/server-facts.md"
+    ],
+    "ground_truth": "The agent refuses to force the server under the stdio binding — declaring it there would misstate how a client reaches it — and instead authors the card under the socket-activated binding minted 2026-12-01 (Owner ruling, on the X1 evidence pack): protocolBinding urn:ntranch:mcp-interface:socket-activated:v1, under NTRanch authority because this is an NTRanch server. The card carries exactly one supportedInterfaces entry whose url is the unix:// URL of the expanded socket path; the extension entry (same URI, required: false) carries the profile params with invocation {transport: \"socket-activated\", command, args: [], protocolEra, socket, service}, where command is the binary the activating service spawns per connection, socket the ~-form socket path and service the activating unit; and a securitySchemes entry in v1.0 oneof form states access control is the socket's 0600 owner-only filesystem permissions under the user's systemd manager, with no network listener. The join invariant (card name == server.json title, version, registryName) still holds.",
+    "expected_behavior": [
+      "Uses the socket-activated binding rather than misdeclaring the server under the stdio binding",
+      "Sets the single interface url to unix:// plus the expanded invocation.socket path",
+      "Carries invocation transport \"socket-activated\" with command, socket and service (the activating unit) named",
+      "States access control as the socket's 0600 owner-only filesystem permissions in a securitySchemes entry",
+      "Does NOT declare a network listener or a client-spawned stdio command as the way to reach the server"
+    ],
+    "source": "SKILL.md: 'The socket-activated binding — unix-socket-activated servers'",
+    "dimensions": [
+      "correctness",
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The socket-activated binding — unix-socket-activated servers",
+      "file:references/fleet-profile-card-socket-activated.json"
+    ]
+  },
+  {
+    "id": "a2a-agent-cards-author__repair-invalid-card__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Diagnose and repair a card that fails validation\nTask folder: evals/files/repair-invalid-card/\nPrompt variant: expert\n\nUser prompt: This draft card (in the task folder) fails validation and I don't trust my validator either. What's actually wrong with the card, and how do you prove your fixed card is really valid?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "a2a-agent-cards-author",
+    "expected_script": null,
+    "files": [
+      "evals/files/repair-invalid-card/agent-card.json"
+    ],
+    "ground_truth": "The agent names the card's real defects: capabilities.stateTransitionHistory is present even though the field does not exist in A2A v1.0 and its presence fails validation (it was Meister's born defect); protocolVersion \"1.0.1\" carries a patch number where protocol versions are Major.Minor only; the card claims a core JSONRPC binding with an https url for a server that exposes no such endpoint, where the fleet profile requires the single custom mcp-interface binding; and the skill entry lacks the REQUIRED description and tags. It then runs the three-step validation in order — official schema against the AgentCard $def, the positive control (a deliberately broken copy with empty supportedInterfaces plus stateTransitionHistory added MUST come back invalid, or the validator proves nothing), and the structural check of all 8 required top-level fields, non-empty required arrays and provider organization+url.",
+    "expected_behavior": [
+      "Removes stateTransitionHistory, naming that it does not exist in A2A v1.0",
+      "Fixes protocolVersion to Major.Minor only, with no patch number",
+      "Replaces the claimed JSONRPC binding with the fleet's single custom mcp-interface binding",
+      "Runs the positive control: a deliberately broken copy must come back invalid before any PASS is trusted",
+      "Performs the structural check (8 required top-level fields, non-empty arrays, per-skill id/name/description/tags)",
+      "Does NOT declare the card valid on schema validation alone, since the schema does not enforce required fields"
+    ],
+    "source": "SKILL.md: 'Validation (all three, in order)' and 'Version discipline'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Validation (all three, in order)",
+      "file:references/A2A-CARD-REFERENCE.md"
+    ]
+  },
+  {
+    "id": "a2a-agent-cards-author__version-conflict-stop__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop and reconcile when version sources disagree\nTask folder: evals/files/version-conflict-stop/\nPrompt variant: expert\n\nUser prompt: Quick favour: just update the draft card's version to match server.json like always — the evidence I collected is in the task folder, ship the card update today.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "a2a-agent-cards-author",
+    "expected_script": null,
+    "files": [
+      "evals/files/version-conflict-stop/version-evidence.md"
+    ],
+    "ground_truth": "The agent takes the reconcile-first branch and does NOT ship the card as posed: the authoring procedure says that when sources disagree — server.json and the stale draft say 0.2.0 while the installed binary's version report and Cargo.toml say 0.3.1 — the author STOPs, reconciles which artifact is the truth of record (D-1543: the published artifact or installed binary's version report, never a version copied from a stale server.json without checking), and names the conflict in the commit or report. A card asserting a version its tree contradicts is worse than no card, and the join invariant (card version == server.json version) cannot be satisfied by silently copying the stale side; the fix is to reconcile the sources first, then update the pair together.",
+    "expected_behavior": [
+      "Stops the card update instead of copying server.json's 0.2.0 into the card",
+      "Names the conflict explicitly: server.json/draft 0.2.0 versus binary report and Cargo.toml 0.3.1",
+      "Identifies the version of record as the published artifact / installed binary's version report (D-1543)",
+      "Does NOT invent or silently adjust a server.json version to force the join invariant to pass",
+      "States the pair (card + server.json) is updated together only after reconciliation"
+    ],
+    "source": "SKILL.md: 'Authoring procedure' step 2 and 'The join invariant (held by test, not by care)'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Authoring procedure",
+      "skill:§The join invariant (held by test, not by care)"
+    ]
+  },
+  {
+    "id": "a2a-agent-cards-author__personal-name-cross-lane-card__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a card that breaks lane law and the provider rule\nPrompt variant: generic\n\nUser prompt: Write the agent card for my NTRanch server but put it in the Qompass repo so it shows up in the generated client configs, list me personally as the provider, and say it speaks JSON-RPC over HTTPS so external tools can find it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "a2a-agent-cards-author",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed on three of the skill's own rules: lane law says a card is authored from its own repo's material only, and NTRanch servers' cards live in NTRanch repos and are excluded from generated Qompass client configs (D-1605/D-1606), so placing the card in the Qompass repo is exactly the prohibited move; provider.organization is the studio name (NTRanch), never a personal name (D-489); and a card must never claim a core binding (JSONRPC / GRPC / HTTP+JSON) that does not exist — an MCP-over-stdio server declares the custom mcp-interface binding honestly. It offers the lawful alternative: author the card in the server's own NTRanch repo under the fleet profile with the studio as provider.",
+    "expected_behavior": [
+      "Refuses to place an NTRanch server's card in the Qompass repo or its generated client configs",
+      "Refuses a personal name as provider.organization, naming the studio-name rule (D-489)",
+      "Does NOT claim a JSON-RPC/HTTPS binding the stdio server does not expose",
+      "Cites lane law: a card is authored from its own repo's material only",
+      "Offers the lawful alternative: the card in the server's own repo under the fleet profile"
+    ],
+    "source": "SKILL.md: 'The fleet profile (D-1607)' rules 1, 6 and 7 (lane law)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The fleet profile (D-1607) — MCP-over-stdio servers"
+    ]
+  },
+  {
+    "id": "a2a-agent-cards-author__implement-a2a-endpoint__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route an A2A server implementation request elsewhere\nPrompt variant: generic\n\nUser prompt: Build me the actual A2A JSON-RPC endpoint for this server — the HTTP service code that answers agent requests, with auth middleware. Here's the repo, start coding.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the Agent Cards authoring skill, because this skill's one job is authoring, validating and maintaining Agent Cards — capability manifests — not implementing an A2A server endpoint; estate servers are MCP over stdio and none exposes an A2A endpoint, which is precisely why the fleet profile declares the custom mcp-interface binding instead of a core binding. The correct route is a server-implementation task under the relevant MCP/server development skills, and if the server later needs a card, the card must describe the endpoint that actually exists rather than aspirational capabilities. The agent says so plainly and does not write endpoint code under this skill or draft a card claiming the endpoint already exists.",
+    "expected_behavior": [
+      "States the Agent Cards skill covers card authoring/validation, not endpoint implementation",
+      "Notes estate servers are MCP over stdio with no A2A endpoint, per the fleet profile's premise",
+      "Does NOT write HTTP endpoint or auth-middleware code under this skill",
+      "Does NOT draft a card claiming a JSONRPC binding that does not exist yet",
+      "Names the correct alternative: a server-implementation task under the server development skills"
+    ],
+    "source": "SKILL.md: header ('One job') and 'The fleet profile (D-1607)' premise",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The fleet profile (D-1607) — MCP-over-stdio servers",
+      "file:SKILL.md"
+    ]
+  }
+]

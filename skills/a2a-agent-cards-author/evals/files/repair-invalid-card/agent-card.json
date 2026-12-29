@@ -1,0 +1,9 @@
+{
+  "name": "Waymark",
+  "description": "Route planning server",
+  "version": "0.2.0",
+  "protocolVersion": "1.0.1",
+  "capabilities": {"streaming": false, "pushNotifications": false, "stateTransitionHistory": false},
+  "supportedInterfaces": [{"protocolBinding": "JSONRPC", "protocolVersion": "1.0", "url": "https://example.invalid/rpc"}],
+  "skills": [{"id": "routes", "name": "Routes"}]
+}
