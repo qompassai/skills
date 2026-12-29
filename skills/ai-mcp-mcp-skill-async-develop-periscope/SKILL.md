@@ -10,13 +10,18 @@ description: >-
   msgpack-RPC bridge or a managed/attach session, or syncing its
   version surfaces. Trigger keywords: periscope, ai.qompass/periscope,
   Neovim broker, managed mode, attach mode, attention board, MATE.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the primo mirror of qompassai/periscope, the Rust toolchain, and Neovim with the user's diver config for brokered probes.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # Periscope — the Neovim broker MCP
 
-Repo `qompassai/periscope`, the workstation mirror `~/periscope`.
+Repo `qompassai/periscope`, primo mirror `~/.GH/Qompass/periscope`.
 A single Rust binary: MCP over stdio (NDJSON JSON-RPC) to the
-client, msgpack-RPC to Neovim. Collection rmcp pin `=3.8.0`, MCP modern
+client, msgpack-RPC to Neovim. Fleet rmcp pin `=3.8.0`, MCP modern
 era only. One configuration source of truth — the user's diver
 config — with no duplicate servers and no translated config files.
 
@@ -32,7 +37,8 @@ config — with no duplicate servers and no translated config files.
 
 ## Boundary with seahawk (charter)
 
-**Charter:** the host is the dividing line — the
+**Charter (Owner ruling, M-11 Pair 4 Option A,
+2026-12-20):** the host is the dividing line — the
 user's live editor and terminal are **periscope's
 host**; seahawk's own display and its downstream MCP
 servers are seahawk's. Presentation follows the host:
@@ -68,10 +74,10 @@ either direction.
 
 ## The sprite family (folded 2026-12-19; converged 2026-12-20; surface 20 tools at 0.3.0)
 
-Sprite-surface is folded into this repo (determination :
-the authoring machine `records/`;
-fold record: the authoring machine
-`records/`).
+Sprite-surface is folded into this repo (determination of record:
+hatch `~/workspace/sprite-surface-mcp-home-20261219/DETERMINATION.md`;
+fold record: hatch
+`~/workspace/sprite-surface-periscope-fold-20261219/RECORD.md`).
 Four tools, annotated from birth — the baseline's sixteen predate
 the hints and keep their wire shape:
 
@@ -135,7 +141,7 @@ fold. The frozen walk spec is the test/demo fixture at
 `tests/fixtures/sprite-surface/` (freeze `6dd149ad…`).
 
 Convergence note: the sprite-overlay ↔ sprite-surface convergence
-was RULED (user, 2026-12-20) and LANDED the same day (periscope
+was RULED (Owner, 2026-12-20) and LANDED the same day (periscope
 main `1f16d0b`, card refresh `4faed20`): the driver behind the
 bridge + socket seam is now the overlay crate's seam bin (above),
 and the tool surface, bridge, and schemas did not move — the swap
@@ -149,15 +155,30 @@ Root `Cargo.toml`, both `server.json` fields and
 `.well-known/agent-card.json` move together. Development register
 (0.x — a 1.x stamp was corrected back to the dev register by the
 2026-12-01 version-legitimacy audit; do not re-cross without the
-user's register-crossing ruling). Repo landing ≠ crates.io /
-Registry republication (`an external guide`,
-`an external guide`).
+Owner's register-crossing ruling). Repo landing ≠ crates.io /
+Registry republication (`ai-mcp-mcp-skill-async-verify-publish`,
+`dev-rust-cargo-publish-crates`).
 
 ## Working rules
 
 - Measure on a pristine clone of the live head, before and after;
-  the workstation's mirror is parked. Land via Git Data API, non-force,
+  primo's mirror is parked. Land via Git Data API, non-force,
   read-back verified.
 - A broker bug is reproduced against a headless editor running the
   real config before any fix is proposed (investigate-and-reproduce
   first).
+
+## Guardrails
+
+- Preconditions: the mode (managed or attach) is named before any probe — the two are never blurred; a broker bug is reproduced against a headless editor running the real config before any fix is proposed.
+- Forbidden: attaching a proof or probe session to the Owner's live editor or terminal, or leaving a driver running in it; plain `git push` (landing is via the Git Data API, non-force, with read-back).
+- Stop conditions: the bug does not reproduce under the real config, or a version surface disagrees with the tree — stop and name it.
+- Owner-escalation acts: register-crossing republication (crates.io / Registry) and changes to the user's live diver config stay the Owner's acts.
+
+## Outputs
+
+- Artefacts: code, docs, and test changes in the periscope tree, with version surfaces synced in the same change.
+- Homes: a fresh clone of `qompassai/periscope` for the lane; primo's mirror is parked and is not the work tree.
+- Formats: Rust (rmcp `=3.8.0`, modern era only); the broker speaks NDJSON JSON-RPC to the client and msgpack-RPC to Neovim.
+- Verification: the repo's test suite plus the reproduction probe (managed or attach, named) against the real config.
+- Failure output: the failing test or probe transcript verbatim, naming the mode and session it came from.

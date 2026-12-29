@@ -2,7 +2,7 @@
 name: ai-mcp-mcp-app-async-author-app-surfaces
 description: >-
   Author MCP Apps surfaces (the io.modelcontextprotocol/ui
-  extension, SEP-1865) on project MCP servers, following the
+  extension, SEP-1865) on estate MCP servers, following the
   gunsmith pilot pattern of record: advertise the extension with
   mimeTypes ["text/html;profile=mcp-app"], enable resources,
   serve ONE ui:// surface per server rendered at read time from
@@ -18,38 +18,42 @@ description: >-
   an Apps surface on any fleet MCP server, or when running a
   Phase-2 rollout lane. Trigger keywords: MCP Apps, SEP-1865,
   io.modelcontextprotocol/ui, ui://, mcp-app, census dashboard.
+allowed-tools: Read Grep Glob Bash Write Edit
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
-# MCP Apps — the project authoring discipline (SEP-1865)
+# MCP Apps — the estate authoring discipline (SEP-1865)
 
-One job: every MCP Apps surface in this project is built the same
+One job: every MCP Apps surface in this estate is built the same
 way the gunsmith pilot was built — one read-only `ui://` surface
 per server, rendered at read time from live data, linked from a
 tool that keeps answering in plain text exactly as before — and
 proven by the same two-session protocol test before it is called
 done.
 
-**Stated plainly: no project client renders Apps yet.** Diver and
+**Stated plainly: no estate client renders Apps yet.** Diver and
 the agent runtimes display nothing from this extension today.
-This is build-ahead conformance work (user ruling 2026-12-09
+This is build-ahead conformance work (Owner ruling 2026-12-09
 20:37 PT, overruling the audit's DEFER recommendation): the
 surfaces are built now and proven by scripted protocol tests, so
-the fleet is conformant and evidenced the day a project client —
+the fleet is conformant and evidenced the day an estate client —
 or a third-party host — can render them. Never present an Apps
-surface as usable UI for the user; its value until a renderer
+surface as usable UI for the Owner; its value until a renderer
 exists is the conformance evidence. An Apps surface is an
 addition to a server's existing surfaces (Slint apps, files,
 plain tool text), never a replacement for any of them.
 
 Sources of record: the extensions audit's Apps section
-(`records/` §3 and its
+(`~/workspace/mcp-extensions-audit-20261209/AUDIT.md` §3 and its
 §10 addendum for item 5) and the pilot implementation itself —
-branch `main` (gunsmith 0.4.0,
-commit `250f4a0`) in the workstation mirror `~/gunsmith`,
+branch `pax/gunsmith-apps-pilot-20261209` (gunsmith 0.4.0,
+commit `250f4a0`) in the primo mirror `~/.GH/Qompass/gunsmith`,
 chiefly `src/app.rs` (the surface), `src/server.rs` (the
 wiring), `src/guard.rs` (the era-guard fix), and `tests/apps.rs`
 (the protocol proof). The fleet rollout record is
-`records/`. Where this
+`~/workspace/mcp-apps-rollout-20261209/RECORD.md`. Where this
 skill and the pilot code ever disagree, the pilot code plus its
 passing proof govern, and the disagreement is named, not
 silently resolved.
@@ -112,7 +116,8 @@ Build in this order; each step is small and each is checkable.
    insert `io.modelcontextprotocol/ui` into the extensions map
    with settings `{"mimeTypes": ["text/html;profile=mcp-app"]}`
    — exactly the MIME types this server can serve as Apps.
-   Modern-era negotiation only: the fleet is modern-era-only; never implement the pre-2026
+   Modern-era negotiation only: the fleet is modern-era-only
+   (D-113, protocol 2026-07-28); never implement the pre-2026
    initialize-handshake shape.
 2. **Enable the resources capability** alongside tools
    (`ServerCapabilities::builder().enable_tools()
@@ -150,12 +155,12 @@ Build in this order; each step is small and each is checkable.
    not rediscover them: (a) the tool `_meta.ui` may also carry
    `visibility` (`["model", "app"]` by default; `["app"]`
    hides a tool from the model while keeping it callable by
-   the App) — the project pattern omits it, since the backing
+   the App) — the estate pattern omits it, since the backing
    tool is an ordinary model-visible tool and the bridge's
    refresh call goes through the host like any `tools/call`;
    (b) the spec permits a server to omit UI-only resources from
    `resources/list` (discovery via tool metadata alone) — the
-   project pattern deliberately lists its one surface anyway
+   estate pattern deliberately lists its one surface anyway
    (step 3): enumerability is part of the auditability the
    pilot was built to evidence.
 6. **The bridge is enhancement only.** The page may carry the
@@ -168,7 +173,7 @@ Build in this order; each step is small and each is checkable.
    recorded 2026-12-09: the stable spec's lifecycle is
    `ui/initialize` → `ui/notifications/initialized`, and a host
    MUST NOT send the View any message before the `initialized`
-   notification; the pilot's bridge never sends it. No project
+   notification; the pilot's bridge never sends it. No estate
    host exists to observe this yet, so it does not block the
    server-side pattern — but the first lane that builds or
    tests against a real host fixes the bridge to send it, and
@@ -203,7 +208,7 @@ merits.
 - **The spec's other two resource-`_meta.ui` fields are omitted
   by default**: `domain` (a dedicated sandbox origin — only for
   OAuth callbacks, CORS, or API-key allowlists, none of which a
-  read-only project surface has) and `prefersBorder` (the host
+  read-only estate surface has) and `prefersBorder` (the host
   decides the border). Setting either needs its own reason in
   the lane's record. The pilot carries `_meta.ui` on both the
   `resources/list` entry and the `resources/read` content item;
@@ -229,7 +234,7 @@ merits.
 
 ## 5. The era-guard note — the pilot's enabling fix
 
-Modern-era-only project servers sit behind an era guard that
+Modern-era-only estate servers sit behind an era guard that
 answers non-forwarded methods itself. Before the pilot, the
 guard answered `resources/list` and `resources/read` with
 `-32601` (method not found), so **no resource could ever reach
@@ -308,7 +313,7 @@ step-5 definition link lives), `tools-call-simple-text` (the
 degradation comparison's substrate), `server-stateless` (the
 modern-era lifecycle the guard enforces), and the synthetic
 `wire-schema-valid` check every scenario emits. The suite's
-own harness speaks HTTP to a URL endpoint, while project
+own harness speaks HTTP to a URL endpoint, while estate
 servers are stdio and era-guarded; running the official suite
 against a fleet server is therefore a separate harness act,
 not part of this gate — the mapping above is the discipline,
@@ -317,7 +322,7 @@ claimed as mapping, not as a suite run.
 ## 7. The per-server record shape
 
 Every rollout lane — fit or no-fit — lands one entry in the
-rollout record (`records/`;
+rollout record (`~/workspace/mcp-apps-rollout-20261209/RECORD.md`;
 lanes report their entry to the rollout's coordinator, they do
 not improvise the record's shape) carrying:
 
@@ -326,7 +331,7 @@ not improvise the record's shape) carrying:
 - **Surface name / URI** — the surface's resource name and its
   `ui://` URI (FIT only).
 - **Base commit** — the commit the lane's branch stacks on.
-- **Branch** — the lane's branch in the server's workstation mirror
+- **Branch** — the lane's branch in the server's primo mirror
   (local commits only; no pushes, no /opt refreshes — those are
   separate acts).
 - **Gate numbers** — the §6 battery counts and the clippy/fmt
@@ -342,7 +347,7 @@ not improvise the record's shape) carrying:
 
 ## 8. Standing rule — extension adoption is additive; conversion is trial-and-compare
 
-(user discipline addendum, 2026-12-09 21:07 PT: "if it
+(Owner discipline addendum, 2026-12-09 21:07 PT: "if it
 makes sense to change tool calls to extensions/tasks/etc with
 the mcp app please trial and compare first." This rule binds
 the whole extensions-skill family, not only this skill; every
@@ -423,7 +428,7 @@ the family lanes build from.
 - **Packaging (MCPB)**: an Apps-carrying server is packaged
   like any local server — an `.mcpb` zip with a `manifest.json`
   (spec in mcpb's `MANIFEST.md`; `mcpb init` / `mcpb pack`).
-  Project Rust servers use `server.type: "binary"` with the
+  Estate Rust servers use `server.type: "binary"` with the
   compiled executable under `server/`. The App adds nothing to
   the bundle: the `ui://` page is served at runtime by the
   server inside the bundle, never shipped as a bundle asset.
@@ -456,10 +461,25 @@ the family lanes build from.
 
 ## Intake addendum 2026-12-24 — Agent-state & streaming presentation
 
-Clean-room technique notes; evidence: OrbUI (primary), BoardUI agent blocks, Cult UI AI prompt inputs, Transitions.dev thinking-states — link intake 2026-12-24. Record: link intake 2026-12-24.
+Clean-room technique notes; evidence: OrbUI (primary), BoardUI agent blocks, Cult UI AI prompt inputs, Transitions.dev thinking-states — link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 1. Stream normalisation: adapt any model stream into three part types — text, reasoning, tool-call — and render parts with dumb components; the surface never parses raw provider streams in the view layer.
 2. Thinking display: name the current step + elapsed time while running; on completion collapse to a one-line duration summary. A bare spinner is a defect where the step is knowable.
 3. Agent-state vocabulary: maintain an explicit state enum (idle, searching, planning, writing, tool-running, awaiting-approval, done, failed) and render from the enum only — no ad-hoc loading flags.
 4. Streaming text: reveal per word with a short fade/soft-blur; never re-layout completed text; keep reveal under the surface's motion budget and honour reduced-motion with instant plain text.
 5. Cost law: pause animated visuals off-screen; release WebGL contexts when scrolled away; interface transitions <300 ms (fleet motion standards apply unchanged).
+
+## Guardrails
+
+- Preconditions: the target server is an estate MCP server and its live tool list is known; the fit test (§1) has been run and passed.
+- Forbidden: a second `ui://` surface per server; external CSP origins or host permissions; changing the backing tool's text result when the extension is present (structural degradation is a hard gate).
+- Stop conditions: the fit test fails, or the two-session protocol proof cannot be run — the surface is not adopted on prose evidence.
+- Owner-escalation acts: adopting a new extension family, or converting an existing surface's contract, stays an Owner ruling.
+
+## Outputs
+
+- Artefacts: the one `ui://` surface (HTML rendered at read time from live data), its CSP, and the per-server record in the §7 shape.
+- Homes: the target server's own tree; the surface is served by that server, never bundled as a static asset elsewhere.
+- Formats: `text/html;profile=mcp-app`; the backing tool's `_meta.ui.resourceUri` link.
+- Verification: the two-session protocol proof (with and without the extension; text result byte-identical) plus a live read of the surface.
+- Failure output: the proof transcript naming which session or comparison failed; the surface is not shipped on a failed proof.

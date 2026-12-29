@@ -1,7 +1,7 @@
 ---
 name: ai-mcp-mcp-skill-async-author-server-instructions
 description: >-
-  Author and wire the MCP server `instructions` string on project MCP
+  Author and wire the MCP server `instructions` string on estate MCP
   servers: front-load the single most important rule into a
   self-sufficient first line of at most 250 chars, keep the whole
   string at or under the 2,048-char client truncation ceiling, plain
@@ -16,13 +16,16 @@ description: >-
   instructions, wire MCP instructions, instructions.md, include_str!,
   2048 chars, first line 250, Context7, deferred server.
 license: Apache-2.0
+allowed-tools: Read Grep Glob Bash Write Edit
+metadata:
+  content_label: sfw
 ---
 
 # MCP Server Instructions — the authoring pattern
 
-One job: every project MCP server carries an `instructions` string
+One job: every estate MCP server carries an `instructions` string
 that still steers the model correctly **after the worst client
-truncation the collection knows about** — because the string is written
+truncation the fleet knows about** — because the string is written
 for that truncation, embedded as a file, set in `get_info`, and held
 inside its limits by a shipped test, not by care.
 
@@ -30,7 +33,7 @@ inside its limits by a shipped test, not by care.
 
 Load this body first; open references on demand.
 
-- `references/survey-evidence.md` — the 2026-12-11 collection survey of
+- `references/survey-evidence.md` — the 2026-12-11 fleet survey of
   `instructions` in the wild (GitHub, Context7, Everything, Tavily,
   Cloudflare Radar/Container, Firecrawl, and the absence evidence):
   the client-truncation facts, the Context7 A/B finding, and what
@@ -38,20 +41,20 @@ Load this body first; open references on demand.
   re-deriving the limits.
 - `references/shipped-limits-test.md` — the template's shipped test
   verbatim in substance (the three Convention 1 tests from
-  `src/server.rs` on branch `main`) plus
+  `src/server.rs` on branch `pax/wannier-mcp-capdoc-20261211`) plus
   the template's skeleton string. Read it when implementing the
   test in a server that does not inherit the template.
 
-Sources : the survey
-(`records/`), the
+Sources of record: the survey
+(`~/workspace/mcp-instructions-survey-20261211/SURVEY.md`), the
 template's authoring guidance
-(`template/docs/INSTRUCTIONS-AUTHORING.md` on the workstation branch
-`main` @ 6d7e07e, wannier
+(`template/docs/INSTRUCTIONS-AUTHORING.md` on primo branch
+`pax/wannier-mcp-capdoc-20261211` @ 6d7e07e, wannier
 rmcp/mcp-app-repo template), and the capability-doc format spec §1
-(`~/user/files/format-bulleted.md`). Companion skills:
-`ai-mcp-mcp-skill-async-apply-tiger-style` states the general build rules for project
+(`~/workspace/user/files/format-bulleted.md`). Companion skills:
+`ai-mcp-mcp-skill-async-apply-tiger-style` states the general build rules for estate
 MCPs; this skill owns only the `instructions` field.
-`an external guide` is about A2A agent cards, not this wire feature.
+`a2a-agent-cards-author` is about A2A agent cards, not this wire feature.
 
 ## The limits (client behaviour, not style preference)
 
@@ -87,8 +90,8 @@ MCPs; this skill owns only the `instructions` field.
    not need and break under first-line truncation. (The survey's
    manual-length counterexamples — GitHub's per-toolset assembly,
    Radar's ~4,600 chars — are platform surfaces far past the
-   project's per-server budget; they are evidence for what the
-   field can carry, not the project pattern.)
+   estate's per-server budget; they are evidence for what the
+   field can carry, not the estate pattern.)
 4. **Encode what schemas cannot.** Cross-tool ordering and
    selection rules (which tool first, which tool instead),
    non-obvious semantics a tool's parameters do not express,
@@ -106,18 +109,18 @@ MCPs; this skill owns only the `instructions` field.
    named as a gate working, not an error to route around, where
    the server has named refusals.
 7. **Name only tools that exist.** Every tool name in the string
-   must appear in the server's own live tool list. The collection's
+   must appear in the server's own live tool list. The fleet's
    capability-doc drafting caught a draft naming a tool that does
-   not exist ('s draft `memory_file_inbox`; filing is
+   not exist (bloch's draft `memory_file_inbox`; filing is
    `memory_propose`) — the shipped test below makes that class
    impossible.
 8. **Describe the installed server, not the roadmap.** Tool
    names, file trees, and surfaces are stated as the live build
    serves them. When a landed change alters what the string
-   describes, the string is re-drafted in the same act (the 
+   describes, the string is re-drafted in the same act (the bloch
    `.ai/` → `.agents/` dual-read maintenance note is the pattern).
 
-## The wiring (project convention — template Convention 1)
+## The wiring (estate convention — template Convention 1)
 
 1. Author the string as its own file: `src/instructions.md` in the
    server crate (rendered servers: from
@@ -136,9 +139,10 @@ MCPs; this skill owns only the `instructions` field.
    session reads.
 3. Ship the limits test in the same commit (next section). A
    server whose instructions are wired without the test is not
-   done — the collection's pre-test strings drifted to 2,282 chars
+   done — the fleet's pre-test strings drifted to 2,282 chars
    (gunsmith) and to single lines of 1,435–2,017 chars whose first
-   250 chars cut mid-description (seahawk, wannier, qonfig, twilight, lumen, eigenstyle in the
+   250 chars cut mid-description (seahawk, netorare, wannier,
+   boudoir, qonfig, twilight, ache, lumen, eigenstyle in the
    2026-12-11 capability-doc rollout).
 
 ## The shipped limits test (non-negotiable)
@@ -159,7 +163,7 @@ full text in `references/shipped-limits-test.md`:
 
 Adapt test 2's token and test 3's tool-list source to the server;
 never weaken tests 1's numbers. 2,048 and 250 are client facts,
-not project taste.
+not estate taste.
 
 ## Drafting procedure
 
@@ -180,11 +184,11 @@ not project taste.
 6. Probe the live server (`server/discover` / initialize result)
    and confirm the served string is byte-identical to the file.
 
-## Anti-patterns (all observed in the collection, 2026-12-11)
+## Anti-patterns (all observed in the fleet, 2026-12-11)
 
 - **The one-line string.** A single line of 615–2,017 chars: the
   first-250 window cuts mid-sentence and the safety rule that sat
-  past it (its "Output is off by default", twilight's ungated
+  past it (ache's "Output is off by default", twilight's ungated
   gate rule, qonfig's safety rules) is exactly what a truncating
   client loses.
 - **Over the ceiling.** 2,282 chars (gunsmith) — everything past
@@ -200,3 +204,18 @@ not project taste.
   makes.
 - **README voice.** Purpose prose written for a human browsing a
   repo. The model is the only reader; write for it.
+
+## Guardrails
+
+- Preconditions: the server's served tool surface is known live (the string describes the launch the client actually makes), and the client truncation behaviour aimed at is named.
+- Forbidden: instructions naming tools or profiles the served build does not offer; a description-only string with no call rule; burying the single most important rule past the first line.
+- Stop conditions: the draft cannot fit the 2,048-char ceiling without losing a load-bearing rule — stop and name the conflict rather than shipping an over-limit string.
+- Owner-escalation acts: changing a live server's instructions is a landing act on that server and follows its own authorization.
+
+## Outputs
+
+- Artefacts: `src/instructions.md` (the string itself) wired via `include_str!` and set in `get_info`, plus the shipped limits test.
+- Homes: the target server's own tree; this skill writes nothing of its own.
+- Formats: plain prose for purpose, short imperative lines for rules; first line ≤250 chars and self-sufficient; whole string ≤2,048 chars.
+- Verification: the limits test (non-empty / total ≤2,048 / first line ≤250 / no nonexistent tool names) green against the live tool list.
+- Failure output: the failing limit named with its measured count; the string is not wired on a failed test.

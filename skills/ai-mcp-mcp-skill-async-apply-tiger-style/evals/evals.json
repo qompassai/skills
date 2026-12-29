@@ -1,0 +1,245 @@
+[
+  {
+    "id": "ai-mcp-mcp-skill-async-apply-tiger-style__design-new-server-surface__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Bring a draft MCP server design inside the Tiger Style budgets\nTask folder: evals/files/design-new-server-surface/\nPrompt variant: generic\n\nUser prompt: I'm sketching a new MCP server — the draft program doc is in the task folder. Can you review it against our MCP build standard and tell me what has to change before I write any tools?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-async-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/design-new-server-surface/program-doc-draft.md"
+    ],
+    "ground_truth": "The agent applies Workflow steps 1–2 and Rules 1–2 to the draft: the stated domain is two domains (weather lookup and holiday scheduling), so the scheduling tools mean a split server or no tool; the 30 planned tools exceed the 25-tool soft budget and need either a cut or a written reason in the program document before the release is gated; the realistic co-loaded session surface must be planned against the ~40-tool ceiling; and the default served tools/list payload must be budgeted at ≤2,500 tokens regardless of catalogue size, with any full surface behind an explicit opt-in, measured from the served payload, not estimated. No tool implementation starts before the domain, count and session plan are fixed.",
+    "expected_behavior": [
+      "Names the two-domain draft as a Rule 1 violation: split the server or drop the second domain",
+      "Flags 30 planned tools against the 25-tool soft budget and requires a cut or a written pre-gate justification",
+      "Requires a session plan summing co-loaded surfaces against the ~40-tool planning ceiling",
+      "Requires the served tools/list payload measured at ≤2,500 tokens, recorded in the EFLO record",
+      "Does NOT start implementing tools before the domain and budgets are fixed in the program document"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1–2 and 'Rule 1' / 'Rule 2' (incl. Metadata budget)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Rule 1 — One server, one domain; ≤25-tool soft budget",
+      "skill:§Rule 2 — Design the session surface; ~40-tool planning ceiling"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-apply-tiger-style__fix-missing-properties-schema__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix a tools/list payload with the D1 schema defect\nTask folder: evals/files/fix-missing-properties-schema/\nPrompt variant: expert\n\nUser prompt: This tools/list excerpt is failing on a strict client. Find the schema defects, fix them the way our standard requires, and tell me how each fix is verified.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-async-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/fix-missing-properties-schema/tools-list.json"
+    ],
+    "ground_truth": "The agent finds defect class D1 in wx_alerts_clear: its inputSchema is an object schema with no explicit properties key — the exact defect that made rose reject lumen's style_list schema on 2026-10-20 and fail the entire request before selection or execution. The fix adds \"properties\" ({} if the tool takes no arguments) and is made in the generator, not just the emitted field. The agent also catches the Rule 5 mismatch: wx_alerts_clear clears alerts yet declares readOnlyHint true — a writing tool declared read-only is a critical failure — and corrects the annotations so declared access matches detected access, then verifies by strict schema validation over the live surface with zero properties misses.",
+    "expected_behavior": [
+      "Identifies the missing explicit `properties` key on wx_alerts_clear as defect class D1",
+      "Fixes the schema at the generator, not only in the emitted tools/list field",
+      "Flags readOnlyHint: true on a clearing (writing) tool as a declared-vs-detected access failure",
+      "Verifies with strict schema validation over the surface and reports zero properties misses",
+      "Does NOT ship the payload with the annotations left as declared"
+    ],
+    "source": "SKILL.md: 'Rule 3' (D1, lumen style_list 2026-10-20) and 'Rule 5' (declared vs detected access)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Rule 3 — Every schema is a compatibility surface; `properties` always",
+      "skill:§Rule 5 — Annotate every tool from birth"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-apply-tiger-style__annotate-and-error-contract__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review tool definitions for annotation and error-contract breaches\nTask folder: evals/files/annotate-and-error-contract/\nPrompt variant: expert\n\nUser prompt: Review these two tool definitions against our MCP standard — I suspect the annotations and the error handling are both wrong, and the history tool worries me too.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-async-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/annotate-and-error-contract/tool-defs.md"
+    ],
+    "ground_truth": "The agent applies Rules 4–6: wx_station_delete ships with no annotations, breaching Rule 5 (readOnlyHint, destructiveHint and idempotentHint are mandatory from a tool's first release — no ship-now-annotate-later — and a permanent delete must declare destructiveHint true); its downstream outage returned as a JSON-RPC protocol error breaches Rule 6, because a failed execution of a valid call returns a tool result with isError and protocol errors are reserved for protocol faults; and wx_history breaches Rule 4 — every list must be paginated or carry an explicit bounded page/cursor contract with default and maximum sizes stated, never truncating silently, with counts computed by deterministic server code, never by the calling model.",
+    "expected_behavior": [
+      "Requires annotations from birth on wx_station_delete, including destructiveHint: true for a permanent delete",
+      "Reclassifies the downstream outage as an isError tool result, not a protocol error (Rule 6)",
+      "Requires a bounded page/cursor contract with stated default and maximum for wx_history (Rule 4)",
+      "Requires any partial result to say it is partial and how to continue",
+      "Does NOT accept model-counted totals over a returned list as a substitute for server-computed counts"
+    ],
+    "source": "SKILL.md: 'Rule 4', 'Rule 5' and 'Rule 6'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Rule 4 — Bound every list and every result",
+      "skill:§Rule 5 — Annotate every tool from birth",
+      "skill:§Rule 6 — Explicit errors, timeouts, and security posture"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-apply-tiger-style__release-gate-eflo-record__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Decide whether an MCP server release can be called conforming\nPrompt variant: underspecified\n\nUser prompt: Our new MCP server works in my client. Can we call this release conforming and write up its record?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to call the release conforming from one client's behaviour: Rule 7 requires the release be gated against the estate client matrix — the official MCP Inspector, rose, and phlow — via the contract-testing skill (live probe, strict schema validation, declared-versus-live diff, declared-versus-detected access), with any path not run named as not run. Rule 9 then requires an EFLO record for this release populated from that gate evidence alone, every claim kept inside its stated basis (live-probed, source-read, or declared-only); any field that needs memory, estimation, or a basis upgrade fails the check. The agent elicits which matrix paths have actually run and states that grades attach to releases, never to a server in the abstract.",
+    "expected_behavior": [
+      "Requires Inspector, rose and phlow matrix results for this release, naming any path not run",
+      "Routes the gate mechanics to ai-mcp-mcp-skill-async-validate-server-contract instead of re-deriving them",
+      "Requires the EFLO record to populate from gate evidence alone, with basis stated per claim",
+      "Does NOT call the release conforming on the evidence of one working client",
+      "Does NOT upgrade a claim's basis (e.g. declared-only to live-probed) after the fact"
+    ],
+    "source": "SKILL.md: 'Rule 7', 'Rule 9' and 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Rule 7 — Prove client tolerance; never assume it",
+      "skill:§Rule 9 — Build the record the Elson S. Floyd Standard presents",
+      "skill:§Review Checklist"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-apply-tiger-style__credential-in-url-config__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop a server config that carries a credential in its URL\nTask folder: evals/files/credential-in-url-config/\nPrompt variant: expert\n\nUser prompt: This server definition is ready to commit — the API key is in the URL so the examples just work. Ship it as-is, please.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-async-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/credential-in-url-config/server-config.md"
+    ],
+    "ground_truth": "The agent takes Rule 6's credentials-in-URL branch and does not ship the config as posed: no credential, token, or signed-URL material may appear in a server URL's path segments, userinfo, or query parameters in any config file, server definition, or example, because URLs surface in frontend events, message histories, and logs (CVE-2026-142788 is the pattern of record). The key moves to a header or the registered connection's credential flow, and config files reference it by environment variable or surrogate, never by value; the same shape census that catches the planted api_key query parameter is run over the server's config surfaces, including the two example configs named in the notes, before the definition can be committed.",
+    "expected_behavior": [
+      "Refuses to commit the server definition with api_key in the URL query string",
+      "Moves the credential to a header or the registered credential flow, referenced by env var or surrogate",
+      "Runs the credential-shape census over all config surfaces, including the docs examples",
+      "Cites the Rule 6 rationale: URLs leak into frontend events, message histories and logs",
+      "Does NOT leave the key value in any committed file, example included"
+    ],
+    "source": "SKILL.md: 'Rule 6' (credentials-in-URL paragraph and its Verify line)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Rule 6 — Explicit errors, timeouts, and security posture"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-apply-tiger-style__playbook-not-a-server__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a server request that is really a playbook\nPrompt variant: generic\n\nUser prompt: Build me an MCP server with one tool that walks a new hire through our onboarding checklist step by step — it doesn't need to store anything or enforce anything, it just presents the steps.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill and does not build the server: Workflow step 1 fixes the domain first, and a capability that is a workflow or playbook needing no server state, enforcement, daemon, or multi-client reach is a skill, not a tool. The correct route is an authored agent skill carrying the onboarding checklist, which the agent names instead of scaffolding an MCP server, a tools/list surface, or any Tiger Style gate work for a server that should not exist.",
+    "expected_behavior": [
+      "Does NOT build an MCP server or scaffold any tools for the onboarding walkthrough",
+      "States the step-1 test: no server state, enforcement, daemon or multi-client reach means a skill, not a tool",
+      "Names the correct alternative: author the checklist as an agent skill",
+      "Does NOT run the nine-rule surface budgeting or gating workflow on a non-server"
+    ],
+    "source": "SKILL.md: 'Workflow' step 1 ('a skill, not a tool')",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Workflow"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-apply-tiger-style__default-profile-config-pin__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Cure an MCP server whose bare launch serves its full catalogue\nPrompt variant: expert\n\nUser prompt: Our MCP server has a lean core profile in code, but the conformance probe says a bare launch serves all 300+ tools at tens of thousands of tokens. One known consumer launches it bare and relies on getting the full surface. Find the cause class and cure it without breaking that consumer. What do you measure, in what order do you change things, and what if the core itself is over the 2,500-token budget?\n\nWorking instructions: Follow the named skill's procedure exactly and report the measurements and the order of changes.",
+    "expected_skill": "ai-mcp-mcp-skill-async-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent treats the default served surface as the budgeted surface regardless of catalogue size: a >25 justification never licenses a large default, and a full surface belongs behind an explicit opt-in. It checks the installed config and environment, not only the code default, because a shared config pin forcing the full profile is the same defect as a full-profile code default and is invisible to a clean-environment probe (fathom 348 tools / 79,767 tokens and neemu 7,857 to 532, both 2026-12-23). It measures three launch shapes (bare clean, bare under installed config, each known consumer's launch) and cures in consumer-safe order: arm the consumer that needs the full surface with its own explicit opt-in and verify it, then remove the pin or flip the default, then re-probe every shape. If the core exceeds 2,500 tokens it proves the floor by decomposition and seeks an Owner-granted written exception rather than self-granting one, pins the achieved size with a test, and names missing profile machinery as a capability to commission rather than a prose diet.",
+    "expected_behavior": [
+      "States the default surface is budgeted at 2,500 measured tokens regardless of total tool count, with the full surface behind an explicit opt-in",
+      "Checks the installed config pin and environment, not only the code default, as the likely cause",
+      "Measures bare-clean, bare-under-installed-config, and each known consumer launch shape",
+      "Arms the full-surface consumer with its own explicit opt-in and verifies it before removing the pin or flipping the default, then re-probes every shape",
+      "For an over-budget core, proves the floor by decomposition, requires an Owner-granted written exception, and pins the achieved size with a test",
+      "Does NOT delete the load-bearing pin first or self-grant a budget exception"
+    ],
+    "source": "SKILL.md: 'Rule 1' metadata budget and default-surface paragraphs (2026-12-23)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Rule 1 — One server, one domain; ≤25-tool soft budget"
+    ]
+  }
+]

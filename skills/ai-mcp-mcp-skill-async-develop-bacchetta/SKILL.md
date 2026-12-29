@@ -14,6 +14,12 @@ description: >-
   syncing its version surfaces. Trigger keywords: bacchetta,
   ai.qompass/bacchetta, device provisioning, MDM, operator approval
   gate, BACCHETTA_HOME, registry custody, curriculum tools.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires the primo mirror or a fresh clone of qompassai/bacchetta and the Rust toolchain; device actions run only through the server's operator-approval gate.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
+  phi_handling: phi-adjacent
 ---
 
 # Bacchetta — device provisioning MCP (refreshed 2026-12-19, GQ-05)
@@ -24,16 +30,16 @@ files). MCP over stdio on rmcp, modern era only (2026-07-28):
 sessions open with `server/discover`; a legacy `initialize` is
 refused at the front door with typed error `-32022`.
 
-**Install  (the workstation): `/opt/bacchetta/bin/bacchetta`**,
-specs pair at the workstation `/opt/bacchetta/specs/{server.json,agent-card.json}`,
-mirror at the workstation `~/bacchetta` (HEAD `7f300ee`, the card
+**Install of record (primo): `/opt/bacchetta/bin/bacchetta`**,
+specs pair at primo `/opt/bacchetta/specs/{server.json,agent-card.json}`,
+mirror at primo `~/.GH/Qompass/bacchetta` (HEAD `7f300ee`, the card
 regen on top of the 0.3.0 registry commit `7c3a8af`). There is no
 `~/.local/bin/bacchetta` — the pre-refresh skill named that path;
 it was wrong. The binary takes no `--version` flag: an unknown
 argument is ignored and the server serves stdio, so never probe it
 that way — version authority is the specs pair and the tree's
-`Cargo.toml`s, all at **0.3.0**. Census :
-`records/`.
+`Cargo.toml`s, all at **0.3.0**. Census of record:
+`references/live-census-20261219.md`.
 
 ## The surface — 25 tools, eight groups
 
@@ -64,10 +70,10 @@ as one act, an append-only hash-chained event log, and date-driven
 alerts. It is a clean-room build of the Snipe-IT domain model
 (landed 2026-12-16 as 0.3.0, commit `7c3a8af`; domain model and
 workflows only — no Snipe-IT code, text, or schema; Snipe-IT is
-AGPL-3.0; docs : `docs/registry.md`). Registry core only:
+AGPL-3.0; docs of record: `docs/registry.md`). Registry core only:
 no web UI, no multi-tenancy, no LDAP/SCIM, no depreciation beyond
 simple date fields. Whether asset registry is bacchetta's second
-charter or a separate system is **an open user ruling** — until
+charter or a separate system is **an open Owner ruling** — until
 ruled, record it in work as an unchartered landed surface, never
 as part of the provisioning charter. State persists in
 `registry.json` beside `inventory.json` under the same home
@@ -82,9 +88,9 @@ module to its tool): obligations = the audit calendar and its
 states, risks = the risk register, evidence = per-obligation
 charter/report/remediation/closure presence, tasks = task-pack
 checkbox totals. They serve that programme's artefacts; they are
-not device-provisioning tools and no pass should present them as
+not device-provisioning tools and no lane should present them as
 such. (The employer's name appears nowhere in the curriculum —
-user rule; keep it that way.)
+Owner rule; keep it that way.)
 
 ## The gate (the product's centre)
 
@@ -124,7 +130,7 @@ runs. Keyless deployments keep the presented-object semantics.
 ## Stage state — read STAGE0/STAGE1 as history, gate still open
 
 `STAGE0.md` / `STAGE1.md` in the tree are pre-rename records: both
-are titled "Bosun", describe work in `~/bosun` and
+are titled "Bosun", describe work in `~/.GH/Qompass/bosun` and
 `BOSUN_MDM_*` env, and are history-of-record, not current
 documentation — the live env family is `BACCHETTA_*` and the live
 subcommands are `bacchetta mdm-serve`, `bacchetta ca-init`,
@@ -133,7 +139,7 @@ subcommands are `bacchetta mdm-serve`, `bacchetta ca-init`,
 landed and proven against a simulated device (check-in, command
 queue, SCEP step, APNs push); the two real-iPhone round-trips
 (`DeviceInformation`, then `InstallApplication`, by push +
-check-in) remain, behind the user's push-certificate steps. Do
+check-in) remain, behind the Owner's push-certificate steps. Do
 not describe the MDM as exercised against a real device. Android
 and Windows backends are likewise implemented but **not yet
 exercised against a live device** (Stage 2).
@@ -145,9 +151,9 @@ declares diagnostics + installed-app query, enrolled-supervised
 additionally declares package install/update and OS update
 scheduling; iOS does not declare the transport-style reboot.
 
-Boundary charter (Android overlap — user ruling, M-11
+Boundary charter (Android overlap — Owner ruling, M-11
 Pair 3 Option A, 2026-12-20): **bacchetta owns enrolled
-collection devices** — provisioning, inventory, diagnostics,
+fleet devices** — provisioning, inventory, diagnostics,
 package management and power over devices under
 management, every mutation through `decide()` with a
 named operator approval. Fathom-android owns artefacts
@@ -161,21 +167,21 @@ for a title/artefact investigation is fathom's even when
 the verb is install. The two gates are different
 disciplines for different risks (operator approval vs
 RE-seat policy) — never treat them as interchangeable.
-Caveat : fathom-android's on-device behaviour
+Caveat of record: fathom-android's on-device behaviour
 is refusal-contract-proven only (no device attached
 during its evals); revisit this line if the first
-live-device fathom pass shows the two surfaces
+live-device fathom lane shows the two surfaces
 contending for the same handset in practice.
 
 ## HIPAA — the cited doc is not in the tree
 
 The pre-refresh skill carried a HIPAA applicability section citing
-`docs/hipaa-applicability.md` as its doc . **That file
+`docs/hipaa-applicability.md` as its doc of record. **That file
 does not exist in the live tree** (searched 2026-12-19; `docs/`
 holds `capabilities.md`, `curriculum/`, `registry.md`). Do not cite
 it, and do not present the old summary (BAA preconditions, Claude
 Code / hosted-connector eligibility) as bacchetta's record — a
-pass that needs a HIPAA applicability position for a deployment
+lane that needs a HIPAA applicability position for a deployment
 must re-derive it from primary sources in its own act. What stands
 without that doc: whether bacchetta's data (inventory,
 diagnostics, MDM, registry custody) is PHI is the deployment's
@@ -207,16 +213,16 @@ top-level `version`, and `.well-known/agent-card.json`, moving
 together in one commit, with a CHANGELOG entry. One deliberate
 exception: `server.json` `packages[0].version` still reads `0.2.0`
 in the live specs pair — that field is the MCP Registry package
-entry and moves only on republication, a separate user-authorized
+entry and moves only on republication, a separate Owner-authorized
 act (the registry-core record documents the pattern; it is not
 drift). The published crate carries a `repository` field pointing
 at the GitHub repo. Development register (SemVer 0.x).
 A repo version landing is **not** a crates.io or MCP Registry
-republication — those are separate user-authorized acts (the
+republication — those are separate Owner-authorized acts (the
 Registry republication additionally needs a live
 `mcp-publisher login`; an expired saved JWT is a named blocker,
-not a defect). Surface-sync procedure: `an external guide`;
-crates route: `an external guide`.
+not a defect). Surface-sync procedure: `ai-mcp-mcp-skill-async-verify-publish`;
+crates route: `dev-rust-cargo-publish-crates`.
 
 ## Working rules
 
@@ -224,5 +230,20 @@ crates route: `an external guide`.
   and after a change (`cargo test --workspace`, counted
   mechanically); state expected arithmetic before the after run.
 - Land via the Git Data API (non-force) with remote read-back;
-  never plain `git push`. The workstation's mirror is parked — work in a
-  fresh clone and clean it up at pass end.
+  never plain `git push`. Primo's mirror is parked — work in a
+  fresh clone and clean it up at lane end.
+
+## Guardrails
+
+- Preconditions: the work starts from a pristine clone of the live head, measured before any change; STAGE0/STAGE1 fences are read as history with the gate still open.
+- Forbidden: package install/update or reboot outside the pure `decide()` operator-approval gate; plain `git push` (landing is via the Git Data API, non-force, with read-back); authoring new `bosun` references outside history files.
+- Stop conditions: the gate refuses, a version surface disagrees with the tree, or the HIPAA-cited doc's absence blocks the claim being made — stop and name it.
+- Owner-escalation acts: device actions against real devices, registry republication, and crates publishing stay Owner-gated.
+
+## Outputs
+
+- Artefacts: code, docs, and test changes in the bacchetta tree, with every version surface (Cargo.toml / server.json / agent-card) synced in the same change.
+- Homes: a fresh clone of `qompassai/bacchetta` for the lane; primo's mirror is parked and is not the work tree.
+- Formats: Rust (rmcp, modern era only) and the repo's existing doc shapes.
+- Verification: `cargo test --workspace` counted mechanically on the pristine clone before and after, with the expected arithmetic stated before the after run.
+- Failure output: the failing test or gate verdict verbatim, with counts; no landing on a red suite.

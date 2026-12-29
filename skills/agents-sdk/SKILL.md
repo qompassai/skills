@@ -1,6 +1,10 @@
 ---
 name: agents-sdk
 description: Build, debug, or review Cloudflare Agents SDK applications using the agents package.
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires Node.js with the `agents` package and Wrangler, and a Cloudflare account for deploys.
+metadata:
+  content_label: sfw
 ---
 
 # Cloudflare Agents SDK
@@ -45,7 +49,7 @@ Cloudflare docs: https://developers.cloudflare.com/agents/index.md
 | Voice | [Voice](https://developers.cloudflare.com/agents/agent-class/communication-channels/voice/index.md) | Experimental STT/TTS, `withVoice` |
 | Browse the web | [Browser tools](https://developers.cloudflare.com/agents/tools/browser/index.md) | Experimental CDP browser automation |
 | Think | [Think](https://developers.cloudflare.com/agents/harnesses/think/index.md) | Experimental higher-level chat agent class |
-| Migrations | [AI SDK v5](https://github.com/cloudflare/agents/blob/main/docs/agents/migration-to-ai-sdk-v5.md), [AI SDK v6](https://github.com/cloudflare/agents/blob/main/docs/agents/migration-to-ai-sdk-v6.md) | Upgrading `@cloudflare/ai-chat` |
+| Migrations | [AI SDK v6](https://github.com/cloudflare/agents/blob/main/docs/agents/migration-to-ai-sdk-v6.md) | Upgrading `@cloudflare/ai-chat` (the v5 migration doc was removed upstream; verified 404, 2026-12-28) |
 
 ## Capabilities
 
@@ -204,3 +208,18 @@ Read [client-sdk.md](references/client-sdk.md) for client selection and current 
 ## Skill feedback
 
 If the user reports that this skill gave incorrect or outdated guidance, or is missing information, read [references/skill-feedback.md](references/skill-feedback.md).
+
+## Guardrails
+
+- Preconditions: the project's actual `agents` package version is known (check the installed package, not memory); the task names whether it is build, debug, or review.
+- Forbidden: answering Agents SDK API questions from pre-training when the cited docs page can be fetched; deploying or changing account resources on a build/debug/review ask.
+- Stop conditions: the installed package and the current docs disagree on an API the task depends on — stop and name the disagreement before writing code against either.
+- Owner-escalation acts: deploys, account or binding changes, and anything that spends stay the user's acts or need a named authorization.
+
+## Outputs
+
+- Artefacts: the application's code and config changes the task asked for (agent class, `wrangler.jsonc` bindings, client code).
+- Homes: the user's project tree; this skill writes nothing of its own.
+- Formats: the project's existing TypeScript/config shapes, matched, not restyled.
+- Verification: the project builds/typechecks, and every SDK claim in the result traces to a fetched docs page or the installed package.
+- Failure output: the build or probe error verbatim, naming the API or binding it turns on.

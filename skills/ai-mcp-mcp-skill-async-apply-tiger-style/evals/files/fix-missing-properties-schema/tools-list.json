@@ -1,0 +1,8 @@
+{
+  "tools": [
+    {"name": "wx_current", "inputSchema": {"type": "object", "properties": {"place": {"type": "string"}}},
+     "annotations": {"readOnlyHint": true, "destructiveHint": false, "idempotentHint": true}},
+    {"name": "wx_alerts_clear", "inputSchema": {"type": "object"},
+     "annotations": {"readOnlyHint": true, "destructiveHint": false, "idempotentHint": true}}
+  ]
+}

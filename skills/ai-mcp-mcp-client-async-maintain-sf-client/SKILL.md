@@ -1,6 +1,10 @@
 ---
 name: ai-mcp-mcp-client-async-maintain-sf-client
 description: 'Work on sf-mcp, the Neovim client module for Salesforce''s Hosted MCP servers: Lua client over Streamable HTTP, OAuth 2.0 + PKCE via an External Client App, pass-held credentials, and the :SfMcp* commands. Use when editing sf-mcp''s lua/salesforce/mcp.lua, wiring it into an editor, or walking its one-time org-side setup. Not the sf CLI, not Code Analyzer, not AgentScript.'
+allowed-tools: Read Grep Glob Bash Write Edit
+compatibility: Requires Neovim with the sf-mcp module installed and a Salesforce org with the External Client App setup done; credentials come from `pass`, never from files in the repo.
+metadata:
+  content_label: sfw
 ---
 
 # sf-mcp — Salesforce Hosted MCP client for Neovim
@@ -15,16 +19,16 @@ spawned locally, so there is no stdio transport and nothing to launch.
 Every tool call runs as the signed-in Salesforce user, under that
 user's field-level security and sharing rules.
 
-Companions, not substitutes: `an external guide` (sf CLI org
+Companions, not substitutes: `salesforce-org-run-workflows` (sf CLI org
 work), `salesforce-code-analyzer-scan` (scans), `dev-agentscript-agentforce-author-agents`
 (Agentforce authoring). sf-mcp is the in-editor hosted-MCP route.
 
 ## Homes and pin
 
 - **GitHub:** `qompassai/sf-mcp`, main @ `004e4b2b` (2026-12-02).
-- **The workstation mirror:** `~/sf-mcp` — created 2026-12-02 by
-  the Cluster A census (the repo had no the workstation mirror, against the
-  GitHub local-mirror rule); clone , verify HEAD before work.
+- **Primo mirror:** `~/.GH/Qompass/sf-mcp` — created 2026-12-02 by
+  the Cluster A census (the repo had no primo mirror, against the
+  GitHub local-mirror rule); clone of record, verify HEAD before work.
 - The repo also carries `tris/` (TRIS worksheet docs) — paperwork,
   not code surface.
 
@@ -70,13 +74,13 @@ truncated for display.
 
 **Org-side activation is NOT done for any org.** The module is built
 and validated as a module (`luac -p` clean at the pin); nothing has
-run against a live org. Remaining user-side acts (SETUP.md):
+run against a live org. Remaining Owner-side acts (SETUP.md):
 activate a hosted MCP server in the org, create the External Client
 App, complete the one-time browser OAuth flow, and have Flex Credits
 available (hosted MCP is billed; no free tier). Start with
 `sobject-reads` (read-only) in a sandbox org. Never point first
 validation at a production org, and map-dev remains sealed per
-`an external guide`.
+`salesforce-org-run-workflows`.
 
 ## Editing rules
 
@@ -86,5 +90,20 @@ validation at a production org, and map-dev remains sealed per
 - Preserve the confirmation-before-call behavior of `:SfMcpCall`
   and the never-log-a-token rule — they are the safety surface.
 - Validate with `luac -p` at minimum; a live call requires the
-  org-side setup above and is an user-gated act, not a smoke test
+  org-side setup above and is an Owner-gated act, not a smoke test
   to improvise.
+
+## Guardrails
+
+- Preconditions: the one-time org-side setup is complete and the pin (repo HEAD) has been verified before promising behaviour.
+- Forbidden: logging, printing, or committing a token or credential; collapsing the client into the sf CLI or Code Analyzer routes (companions, not substitutes); removing the confirmation step before `:SfMcpCall`.
+- Stop conditions: auth fails or the org-side setup state is unknown — a live call is an Owner-gated act, not a smoke test to improvise.
+- Owner-escalation acts: org-side setup changes and any live call against a real org stay the Owner's acts.
+
+## Outputs
+
+- Artefacts: changes to the single module `lua/salesforce/mcp.lua` (and its docs where they describe changed behaviour).
+- Homes: the `qompassai/sf-mcp` repo (primo mirror `~/.GH/Qompass/sf-mcp`); no second module home.
+- Formats: Lua in the module's existing style, tiger-style-lua discipline.
+- Verification: `luac -p` at minimum on the edited module; behaviour claims beyond syntax need the Owner-gated live route and are recorded as untested until run.
+- Failure output: the parse or call error verbatim, with the token material redacted.
