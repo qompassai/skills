@@ -1,32 +1,40 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-seahawk
 description: >-
-  Operate seahawk, the project's authenticated MCP broker:
+  Operate seahawk, the estate's authenticated MCP broker:
   Unreal Engine's built-in MCP behind token auth and
   class curation (read/write/execute, execute default-deny),
   the S4 computer-use provider, the Blender provider packs, and
   the TargetAdapter packs (Unity, Godot, generic-GUI floor) —
-  all under an append-only op log. The deployed workstation config
+  all under an append-only op log. The deployed primo config
   serves the full 42-tool profile by default; the core profile
   is 4 tools. Use when brokering editor or GUI actions through
   seahawk, enabling an execute-class tool, or auditing what was
   applied. Trigger keywords: seahawk, broker, agent_token,
   operator_token, execute default-deny, op log, tool_profile,
   code.feedback, target.list, seahawk_fetch.
+compatibility: Requires seahawk on primo (install of record /opt/seahawk/bin/seahawk) with its deployed token-auth config and the target provider pack the task names.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: qompass
+  content_label: sfw
 ---
 
 # Seahawk — authenticated broker (UE MCP + computer use)
 
-Sources of record: the workstation mirror of `qompassai/seahawk`; install of
-record workstation `/opt/seahawk/bin/seahawk` (live stdio probes
+Sources of record: primo `~/.GH/Qompass/seahawk`; install of
+record primo `/opt/seahawk/bin/seahawk` (live stdio probes
 2026-12-19: `server/discover` era 2026-07-28, tools/list at
 both profiles). Census SERVERS.md §seahawk (longest entry in
 the manifest — read it before acting). Full census:
 `references/live-census-20261219.md`.
 
 **Version care — there is no single version of record, and
-the surfaces must be named, not averaged.** The workstation
-checkout sits on branch `crates-mcp-names-20261117` @
+the surfaces must be named, not averaged.** The primo
+checkout sits on branch `pax/crates-mcp-names-20261117` @
 `6e05a09` (2026-12-10; `server.json` and the agent card dirty
 in the working tree) — not main. On that checkout:
 `server.json` top-level reads **0.3.1** (the same register
@@ -65,7 +73,7 @@ Agents never touch that raw server; seahawk is the only route.
   **and** the call carries a distinct operator token in
   `_meta["seahawk/operator_token"]`. Enabling a class is not
   a thing; enabling is per-tool, in the TOML config. (The
-  deployed workstation config's `execute_enabled` list names ten
+  deployed primo config's `execute_enabled` list names ten
   tools, incl. `unity.run_method` and `godot.run_script`.)
 - **Op log:** every brokered call and refusal appends one JSON
   line (tool, class, SHA-256 of canonical arguments, outcome,
@@ -78,7 +86,7 @@ Agents never touch that raw server; seahawk is the only route.
   tools** (`seahawk_status`, `seahawk_surface`,
   `seahawk_oplog`, `target.list`; live-probed 2026-12-19).
   **Full = 42 tools** (live-probed 2026-12-19). The deployed
-  workstation config (`~/.config/seahawk/seahawk.toml`) sets
+  primo config (`~/.config/seahawk/seahawk.toml`) sets
   `tool_profile = "full"` and the agent card wires
   `--profile full`, so **the deployment of record serves the
   full profile by default** — never present core/bare as the
@@ -116,7 +124,7 @@ Agents never touch that raw server; seahawk is the only route.
   floor). The floor/Godot packs were deliberately
   **unconfigured in deployment** at landing — floor actuation
   drives the live desktop and is a separate decision.
-- **Charter with periscope (user ruling, M-11 Pair 4
+- **Charter with periscope (Owner ruling, M-11 Pair 4
   Option A, 2026-12-20; host line first drawn in the
   sprite-surface determination, 2026-12-19):** the host
   is the dividing line — the user's live editor and
@@ -129,7 +137,7 @@ Agents never touch that raw server; seahawk is the only route.
   catalog and diagnostics routes — is a **designed
   dependency**, named as such in both skills, not a fold
   candidate in either direction.
-- Note: the broker proves a hand-authoring route;
+- D-1397 note: the broker proves a hand-authoring route;
   shipped animation still freezes to deterministic
   spec/curve data.
 
@@ -138,13 +146,28 @@ Agents never touch that raw server; seahawk is the only route.
 - Suite counts are version-stamped: 174/0 @ 1.0.3, 221/0 @
   1.1.0, 259/0 @ 1.2.0. The modern-era discover carries no
   serverInfo version, so re-probing settles the **surface**
-  (tools/list per profile), never the stamp (as
+  (tools/list per profile), never the stamp (D-1543, as
   amended by the 2026-12-19 probe).
-- No registry publish under the lab-only charter
+- No registry publish under the lab-only charter (D-171)
   without a new ruling.
 
 ## Intake addendum 2026-12-24 — Playthrough field guide
 
-Checklist technique adapted clean-room from ndragun92/gamedev-craft (MIT; its 20 skills are not imported — doctrine duplicates project law), link intake 2026-12-24. Record: link intake 2026-12-24.
+Checklist technique adapted clean-room from ndragun92/gamedev-craft (MIT; its 20 skills are not imported — doctrine duplicates estate law), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Playthrough field guide: a Seahawk end-to-end playthrough works a standing question list, not free exploration. Per area, ask and record answers: Can the player tell what to do next without being told? Trace any "feels off" movement report from the input event to the frame the character responds — where does the delay or jitter enter? For every attack or hazard: can it be seen and heard in time to react? Does anything hitch the first time it is used (first cast, first entry, first spawn)? Do tiers/rewards read as distinct by silhouette, sound and light, or only by colour? Does any state survive a retry that should not? Findings are reported blockers-first, each with the test that would prove its fix, and the run ends by naming the single next task. Questions are added to the list only from a real playthrough failure.
+
+## Guardrails
+
+- Preconditions: the caller holds the token class the operation needs (agent_token for read/write, operator_token for execute-class), the target provider is the one the task names, and the current tool_profile is known before any call — the deployed primo config serves the full 42-tool profile by default and the core profile is 4 tools; name which profile a count rests on.
+- Forbidden: enabling or calling an execute-class tool without operator authority — execute is default-deny by design; treating a write-class apply as reversible without reading the op log entry it produced; inventing a tool, argument, or schema — call shapes come from the server's live registry.
+- Stop conditions: authentication fails, the profile in force is not the profile the task assumed, or a provider pack refuses — stop and name the refusal; the broker's deny is the contract, not an obstacle.
+- Owner-escalation acts: enabling execute-class tools, issuing operator tokens, and changing the deployed profile or class curation are Owner/operator acts, never lane acts.
+
+## Outputs
+
+- Artefacts: the seahawk acts of record — brokered editor and GUI actions through the named provider pack, each landed in the append-only op log with its class (read/write/execute), plus the audit readings of what was applied.
+- Homes: the calling lane's record home for readings; applied state lives in the target the provider acted on.
+- Formats: the seahawk tools' own result shapes, with op log entries quoted exactly as returned.
+- Verification: every applied action reconciles against its op log entry; a claim of what was applied is read back from the log, never from the call's intent.
+- Failure output: the broker's refusal verbatim, naming the tool and the class or token state it failed on.

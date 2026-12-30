@@ -10,9 +10,14 @@ description: >-
   classes by their own skills, and the bundle leg by
   ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom; this skill is
   the composition none of them states. Use when a game title enters
-  the RE pipeline and one pass must carry it from first census to
+  the RE pipeline and one lane must carry it from first census to
   sealed evidence. Trigger keywords: fathom game pipeline, census
   extract decode bundle, RE pipeline, end-to-end extraction.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  skill_kind: composition
+  content_label: sfw
 ---
 
 # Fathom game RE pipeline — census → extract → decode → bundle
@@ -26,11 +31,11 @@ description: >-
 ## Leg 0 — Intake before census
 
 A title enters through the gate, not around it:
-`an external guide` (preflight
+`ai-mcp-mcp-skill-over-mcp-async-operate-fathom-intake` (preflight
 → declare → screen) establishes the declared scope the pipeline
 answers to. Corpus binaries are untrusted data outside the
 isolated seat — inventory and hash, never execute, except in the
-seat for named gaps under the project's standing rules.
+seat for named gaps under the estate's standing rules.
 
 ## Leg 1 — Census
 
@@ -148,7 +153,7 @@ claim-anchored verification table (every prior spec claim
 re-checked against source, verdict CONFIRMED / CORRECTED /
 COMPLETED / STRUCK with an exact file:line anchor), the
 Addendum-A reconciliation (every claimed landing re-verified
-against its record/commit , Rule-13 strikes in
+against its record/commit of record, Rule-13 strikes in
 place, the true residual line restated — never completeness
 declared from the pass), the blank-render re-verification,
 and the independent-reference differential check.
@@ -157,10 +162,25 @@ and the independent-reference differential check.
 
 The closure census (RE completeness contract): every artefact
 class of the original reconciled to a disposition. The census
-form  is `references/closure-census-template.md` —
+form of record is `references/closure-census-template.md` —
 instantiated into the title's programme home at programme
 start and filled as work lands, never reconstructed
 afterwards. The pipeline produces the evidence; the census
 is the separate act that judges it complete — and the word
 "complete" is not available until the census, the clean-room
 build, and native play all stand.
+
+## Guardrails
+
+- Preconditions: the title in hand entered through the intake gate (preflight, declare, screen) and its declared scope is established before the census leg runs — a title enters through the gate, not around it.
+- Forbidden: executing corpus binaries outside the isolated seat — corpus binaries are untrusted data, inventory and hash only, except in the seat for named gaps under the estate's standing rules; handing off a leg whose verification failed — a leg that cannot verify does not hand off.
+- Stop conditions: any leg's stop condition fires (census, extraction, decode, or bundle verification) — stop the pipeline at that leg and name it; later legs are not run on an unverified hand-off.
+- Owner-escalation acts: admitting a title past the intake gate, and any §3-class determination, are Owner acts, never lane acts.
+
+## Outputs
+
+- Artefacts: the pipeline run of record — the census, the per-engine extracted payloads, the decoded readings, and the digest-sealed verified evidence bundle, with the hand-off artefact named at each leg.
+- Homes: the calling lane's record home for the run record; extracted and decoded artefacts land in the destinations their own skills name.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: each leg's hand-off artefact verifies before the next leg starts; the final bundle verifies by digest before the run is reported sealed.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

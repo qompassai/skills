@@ -2,11 +2,21 @@
 name: ai-mcp-mcp-skill-over-mcp-async-run-fathom-ghidra-il2cpp
 description: >-
   The IL2CPP trio over a seeded Ghidra project + script.json map: apply the map, decompile a method, read cross-references. Coverage is CONTRACT-ONLY: the suite proves the target_unavailable refusal for a missing project; the positive paths are environment-bound and unproven. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `il2cpp_apply`, `il2cpp_decompile`, `il2cpp_xrefs`. Use when an IL2CPP Ghidra project and its script.json map exist (or are believed to exist) under fathom's roots and the map must be applied, a method decompiled, or cross-references read — or a caller must be told, precisely, what is and is not proven about these tools. Trigger keywords: fathom il2cpp, il2cpp_apply, il2cpp_decompile, il2cpp_xrefs, script.json method map, IL2CPP Ghidra project, target_unavailable contract.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - il2cpp_apply
+    - il2cpp_decompile
+    - il2cpp_xrefs
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Ghidra IL2CPP — apply, decompile, xrefs (contract-only)
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -45,7 +55,7 @@ Apply a script.json method/string map to a Ghidra project (headless, idempotent)
 | `project` | string | yes | — |
 | `project_name` | string | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 il2cpp_apply({
@@ -68,7 +78,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`il2cpp_decompile`** — Decompile READS one method's C from the project; apply WRITES the map's names/types onto the project — apply first in a real workflow, and never treat apply as a read.
-- **`list_scripts`** — list_scripts shows the il2cpp provider script exists (run_by_fathom false for the il2cpp scripts); existence of the script is not evidence its positive path ran.
+- **`list_scripts`** — list_scripts shows the il2cpp provider script exists (run_by_fathom false for the il2cpp scripts); existence of the script is not evidence the tool's positive path ran.
 
 ### Failure modes
 
@@ -77,7 +87,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). CONTRACT-ONLY: the positive path is environment-bound (a real IL2CPP Ghidra project + script.json method map) and UNPROVEN by the suite; the suite proves only the target_unavailable refusal contract. il2cpp_apply 1/1 PASS (contract eval): with no IL2CPP project under the sandbox roots the call refuses target_unavailable naming the unresolved project path, and no result is fabricated.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). CONTRACT-ONLY: the positive path is environment-bound (a real IL2CPP Ghidra project + script.json method map) and UNPROVEN by the suite; the suite proves only the target_unavailable refusal contract. il2cpp_apply 1/1 PASS (contract eval): with no IL2CPP project under the sandbox roots the call refuses target_unavailable naming the unresolved project path, and no result is fabricated.
 
 ---
 ## `il2cpp_decompile`
@@ -102,7 +112,7 @@ Decompile one IL2CPP method (by name or 0x RVA) with depth-1 callees
 | `project` | string | yes | — |
 | `project_name` | string | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 il2cpp_decompile({
@@ -133,7 +143,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). CONTRACT-ONLY: the positive path is environment-bound (a real IL2CPP Ghidra project + script.json method map) and UNPROVEN by the suite; the suite proves only the target_unavailable refusal contract. il2cpp_decompile 1/1 PASS (contract eval): with no IL2CPP project under the sandbox roots the call refuses target_unavailable naming the unresolved project path, and no result is fabricated.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). CONTRACT-ONLY: the positive path is environment-bound (a real IL2CPP Ghidra project + script.json method map) and UNPROVEN by the suite; the suite proves only the target_unavailable refusal contract. il2cpp_decompile 1/1 PASS (contract eval): with no IL2CPP project under the sandbox roots the call refuses target_unavailable naming the unresolved project path, and no result is fabricated.
 
 ---
 ## `il2cpp_xrefs`
@@ -158,7 +168,7 @@ Reference census for IL2CPP addresses, callers grouped and namespace-classified
 | `project_name` | string | yes | — |
 | `targets` | array | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 il2cpp_xrefs({
@@ -190,4 +200,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). CONTRACT-ONLY: the positive path is environment-bound (a real IL2CPP Ghidra project + script.json method map) and UNPROVEN by the suite; the suite proves only the target_unavailable refusal contract. il2cpp_xrefs 1/1 PASS (contract eval): with no IL2CPP project under the sandbox roots the call refuses target_unavailable naming the unresolved project path, and no result is fabricated.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1, a deliberate contract FAIL on create_typedef, not this tool) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). CONTRACT-ONLY: the positive path is environment-bound (a real IL2CPP Ghidra project + script.json method map) and UNPROVEN by the suite; the suite proves only the target_unavailable refusal contract. il2cpp_xrefs 1/1 PASS (contract eval): with no IL2CPP project under the sandbox roots the call refuses target_unavailable naming the unresolved project path, and no result is fabricated.
+
+## Guardrails
+
+- Preconditions: a real IL2CPP Ghidra project and its script.json method map exist under the server's configured roots — census first with the projects skill; if the project is not there, the only honest outcome is the target_unavailable refusal.
+- Forbidden: presenting any positive apply, decompile, or xref result as proven — coverage is CONTRACT-ONLY: the suite proves the target_unavailable refusal for a missing project, and the positive paths are environment-bound and unproven; substituting the native path (analyze_function, get_function_xrefs) for the IL2CPP tools, or the reverse — the two worlds do not operate on each other's listings.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: il2cpp_apply is this family's one write-class step and runs under authoring-side approval discipline (named project, named map) even though it is rostered with its read siblings.
+
+## Outputs
+
+- Artefacts: the IL2CPP readings and acts of record — the target_unavailable refusal where no project exists (the suite-proven contract), and, in a real seeded run, the applied map result, one named method's decompilation, and cross-reference sets, with the coverage state stated verbatim in every summary.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: the refusal is verified against the unresolved project path it names; a positive result reconciles against the script.json map it was applied from.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

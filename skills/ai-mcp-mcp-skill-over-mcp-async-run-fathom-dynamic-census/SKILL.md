@@ -2,7 +2,7 @@
 name: ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census
 description: >-
   Run fathom's dynamic census over a core file: the scripted plain-gdb
-  pass (dyn_census.py driver + fathom-dyn.sh wrapper on the workstation) that
+  lane (dyn_census.py driver + fathom-dyn.sh wrapper on primo) that
   censuses a core's regions and searches declared patterns, emitting
   fathom-dyn-census 1 JSON where NT_FILE is the mapping truth and
   PT_LOAD is the content truth, elided regions are first-class, and
@@ -13,37 +13,45 @@ description: >-
   fathom RE work, when setting up or re-running the fathom-dyn
   gate battery, when a live target's address accesses need
   censusing, or when asked about launch/attach routes for a title
-  (those are refusals without a per-title user execution ruling).
+  (those are refusals without a per-title Owner execution ruling).
   Trigger keywords: fathom-dyn, dynamic census, dyn_census.py, core
   file census, NT_FILE, PT_LOAD, elided region, FATHOMDYN-ENV,
   FATHOMDYN-RULING, ptrace_scope, gcore, watch_set.
+compatibility: Requires primo with the fathom-dyn lane installed (dyn_census.py driver and fathom-dyn.sh wrapper), plain gdb, and a core file or seat session the task names.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: qompass
+  content_label: sfw
 ---
 
-# Fathom Dynamic Census — the core-first gdb pass
+# Fathom Dynamic Census — the core-first gdb lane
 
-Fathom's extraction surface is entirely static; this task is its
+Fathom's extraction surface is entirely static; this lane is its
 one dynamic instrument, built and gated as the fathom-dyn pilot
 (2026-12-01). It is a scripted pipeline plus this skill — honestly
 not-MCP, no fathom repo code — following the IL2CPP rung's
 precedent: a debugger session is stateful, long, and
 authorization-gated, none of which fits an MCP tool call.
 
-Sources , read before running anything:
-`records/` (what shipped,
+Sources of record, read before running anything:
+`~/workspace/gef-fathom-20261201/PILOT-RECORD.md` (what shipped,
 its gates, its remainders) and
-`records/` (why plain gdb,
+`~/workspace/gef-fathom-20261201/DETERMINATION.md` (why plain gdb,
 the authorization matrix, the environment landmines). Where this
 skill and those records disagree, the records win.
 
-## Home and shape (the workstation)
+## Home and shape (primo)
 
-`~/app`
+`~/.local/share/pax/fathom-dyn-20261201/`
 
 - `fathom-dyn.sh` — the wrapper: env-discipline layer 1, hashes
   the driver, invokes `gdb -nx -batch`.
 - `dyn_census.py` — the driver (gdb Python): env assert, core
   parse, region census, pattern search, JSON emission.
-- `probe.c` / `patterns.json` — the project-owned probe target and
+- `probe.c` / `patterns.json` — the estate-owned probe target and
   the declared census script (2 planted patterns + 1 negative
   control).
 - `check_census.py` — the independent ground-truth checker
@@ -54,7 +62,7 @@ skill and those records disagree, the records win.
 - `evidence/` — probe binary, cores, census JSON (+ twin), gate
   logs.
 
-Run the task through the wrapper, never by invoking the driver
+Run the lane through the wrapper, never by invoking the driver
 under a hand-rolled gdb command — the wrapper is half the
 environment discipline.
 
@@ -66,7 +74,7 @@ environment discipline.
   refuses, and the driver asserts again inside gdb: either layer
   firing produces `error[FATHOMDYN-ENV]`, exit 2, and **no census
   file written**. Discipline: `PYTHONOPTIMIZE` unset or ≤1 in the
-  pass shell, asserted at pass start. (The workstation's systemd user
+  lane shell, asserted at lane start. (Primo's systemd user
   environment carries level 1; live shells with level 2 have been
   observed — this is not hypothetical.)
 - A refusal is a gate result, not an obstacle: record it as
@@ -117,7 +125,7 @@ The core route above never starts a process. The live
 route is its complement, and it is an MCP surface, not a
 script: `watch_set` / `watch_hits` / `watch_clear`
 (fathom-observe, provider `process`), landed with the CE
-adaptation programme's pass L4 (fathom 0.5.0, catalog
+adaptation programme's lane L4 (fathom 0.5.0, catalog
 305 → 308). It answers the question the core census
 cannot: *which instruction touches this address, and how
 often*.
@@ -139,10 +147,10 @@ often*.
   `"hardware"`. Watches are programmed on the threads
   present at attach; threads spawned later are not
   covered (named in `watch_set` output).
-- **Yama discipline.** The workstation runs `ptrace_scope=1`: the
+- **Yama discipline.** Primo runs `ptrace_scope=1`: the
   agent must be the target's ancestor, hold
   CAP_SYS_PTRACE, or be granted via the target's
-  `PR_SET_PTRACER`. The project fixture grants
+  `PR_SET_PTRACER`. The estate fixture grants
   PR_SET_PTRACER_ANY; an uncooperative target refuses at
   attach with a named EPERM error — fail closed, never
   worked around.
@@ -158,7 +166,7 @@ often*.
   dir's `watch-sessions/` — the shape the
   `fathom-session-table/1` `watchpoints` section
   carries.
-- **Gates (project fixture `fathom_watch_fixture`, in
+- **Gates (estate fixture `fathom_watch_fixture`, in
   `crates/fathom-observe/tests/watchpoint_seat.rs`).**
   Exact writer census (one instruction, count == writes
   commanded; reads never fire a write watch); access
@@ -170,7 +178,7 @@ often*.
   (bare PID, unknown handle, size ∉ {1,2,4,8},
   misaligned address, unknown watch id, dead target);
   slot exhaustion and reuse after clear. Target-process
-  work runs only in the isolated seat, against project
+  work runs only in the isolated seat, against estate
   fixtures — never against a title without the ruling
   the launch/attach section below demands.
 
@@ -183,16 +191,16 @@ often*.
   driver only as named refusals (`FATHOMDYN-RULING` /
   `FATHOMDYN-NOTRUN`); the launch route is not implemented.
 - Executing a title's binary is running third-party code: it
-  needs a **per-title user execution ruling** naming the title
-  (determination §5). No ruling, no launch — a task never
+  needs a **per-title Owner execution ruling** naming the title
+  (determination §5). No ruling, no launch — a lane never
   defaults past this line. The core-file route needs no ruling:
   no process is started.
-- **`ptrace_scope=1` constrains attach.** The workstation runs
-  `kernel.yama.ptrace_scope=1`; attaching to an user-started
+- **`ptrace_scope=1` constrains attach.** Primo runs
+  `kernel.yama.ptrace_scope=1`; attaching to an Owner-started
   title from outside its process tree is refused (probed in the
   determination). The attach route requires gdb launched from
-  within the target's own process tree, or an user sysctl act —
-  a system act that is the user's to take, not a task's to
+  within the target's own process tree, or an Owner sysctl act —
+  a system act that is the Owner's to take, not a lane's to
   assume.
 
 ## Patterns
@@ -206,20 +214,20 @@ often*.
 
 ## GEF — not sourced, and why
 
-The shipped pass is 100% native plain gdb Python on the core
+The shipped lane is 100% native plain gdb Python on the core
 route; **GEF is not sourced**. Measured reasons (determination
-probes, the workstation, GEF 2026.01-1 / gdb 18.1): GEF's `search-pattern`
+probes, primo, GEF 2026.01-1 / gdb 18.1): GEF's `search-pattern`
 iterates zero regions on a core while `strings` confirms the
 bytes are present, and its `vmmap` reports every core region
 `rwx` — the two functions a core census needs are the two GEF
-is broken at on cores. GEF also taxes a headless pass: decorated
+is broken at on cores. GEF also taxes a headless lane: decorated
 ANSI/UTF-8 output whose programmatic capture crashes with
 `UnicodeDecodeError`, a context pane that fires on every stop
 even under `-batch`, and a shipped-docs modular API
 (`gef.memory`, `gef.heap`, …) that is absent from the installed
 single-file build. GEF remains reserved for live-target
 conveniences (live vmmap / live search-pattern) in a future
-ruled pass; nothing here depends on it.
+ruled lane; nothing here depends on it.
 
 ## Honest remainders — state them, don't smooth them
 
@@ -228,20 +236,20 @@ ruled pass; nothing here depends on it.
   overwhelmingly Windows PE under Wine / Unity / Unreal: a Wine
   process core is a Linux core of the Wine loader, not a clean
   image of the game's address space, and no claim is made for
-  it. A Wine-shaped determination is its own pass.
+  it. A Wine-shaped determination is its own lane.
 - **gdb's elision mechanism is not determined.** The kernel
   coredump_filter, VM_DONTDUMP, and duplicate-page dedup were
   tested and excluded; the remaining cause sits inside gdb's
   gcore segment selection and is named *not determined* rather
-  than guessed at. Cores not produced by this task's gcore
+  than guessed at. Cores not produced by this lane's gcore
   discipline will elide differently; only the gcore shape is
   proven.
-- The pilot executed, cored, and read only project-owned probe
+- The pilot executed, cored, and read only estate-owned probe
   binaries. No title's content was touched.
 
 ## Gates — re-run, don't trust
 
-Before citing any census from this task, run `run-gates.sh` in
+Before citing any census from this lane, run `run-gates.sh` in
 the same session and record each gate TRIPPED / HELD-UNTESTED /
 NOT RUN with its evidence: env refusals (1a/1b), maps ground
 truth (2), planted magic incl. the negative control (3),
@@ -250,7 +258,7 @@ recomputation (5), launch-route refusal (6). A clean census
 without its controls in the same session is UNVERIFIED, not
 PASS (verifier clause).
 
-## 
+## Bloch
 
 Mechanism work, qompassai-side (fathom); the pilot touched no
 game content — the only binaries executed or cored are the
@@ -258,3 +266,18 @@ pilot's own probe. Census output is RE-tree evidence: mechanism
 and format facts may inform SFW-side specs with origin kept;
 verbatim game content stays RE-side, and NSFW-pure content
 never crosses.
+
+## Guardrails
+
+- Preconditions: the core file in hand is the one the task names, and the census runs core-first through the scripted gdb lane — NT_FILE is the mapping truth and PT_LOAD is the content truth, and elided regions are reported as first-class results, not gaps to be smoothed.
+- Forbidden: executing a corpus binary outside the isolated seat, or presenting a launch/attach route as available — those are refusals without a per-title Owner execution ruling (FATHOMDYN-RULING); stamping a hit from the wrong source — every hit is stamped via core or backing-file, and the two are never conflated.
+- Stop conditions: the environment stamps (FATHOMDYN-ENV) do not match the lane's gated state, ptrace_scope blocks the live route, or the core does not parse — stop and name it.
+- Owner-escalation acts: a per-title execution ruling for launch/attach routes is an Owner act, never a lane act.
+
+## Outputs
+
+- Artefacts: the dynamic census artefact — fathom-dyn-census 1 JSON over the core's regions with declared-pattern hits stamped via core or backing-file, elided regions first-class, and, on the live route, the watchpoint family's hit records.
+- Homes: the calling lane's record home; cores and seat state live in their own homes and are never moved by this skill.
+- Formats: fathom-dyn-census 1 JSON, plus the watch family's own result shapes on the live route.
+- Verification: region counts reconcile against the core's NT_FILE mappings; every hit's stamp source is named in the artefact itself.
+- Failure output: the refusal verbatim, naming the environment stamp, core, or ruling state it failed on.

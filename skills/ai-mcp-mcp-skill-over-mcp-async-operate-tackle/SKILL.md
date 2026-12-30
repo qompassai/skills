@@ -4,7 +4,7 @@ description: >-
   Operate tackle, the live game-editor broker MCP: a running
   Unity editor connects to tackle's local bridge — the port is
   configurable (9770 is only the first-try default) and the
-  address  is the capability file the server
+  address of record is the capability file the server
   publishes — and tackle exposes its scene and objects over
   stdio: 18 tools, U1 read core, U2 undo-grouped write core.
   Use when an agent needs to inspect or modify a live Unity
@@ -12,17 +12,25 @@ description: >-
   checking tackle's standardization state. Trigger keywords:
   tackle, live editor broker, U1 read core, U2 write core,
   editor bridge, capability file, TACKLE_PORT.
+compatibility: Requires tackle installed on primo (/opt/tackle/bin/tackle) and a running Unity editor connected to its bridge, located via the capability file the server publishes.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: qompass
+  content_label: sfw
 ---
 
 # Tackle — live game-editor broker (Unity first)
 
-Source : the workstation `~/tackle`; install of
-record the workstation `/opt/tackle/bin/tackle`, version **0.5.0**
+Source of record: primo `~/.GH/Qompass/tackle`; install of
+record primo `/opt/tackle/bin/tackle`, version **0.5.0**
 (`/opt/tackle/specs/server.json` and the tree `Cargo.toml`
 agree; live stdio probe 2026-12-19, `server/discover` era
 2026-07-28 → 18 tools). The /opt specs were generated
 2026-12-15 (gunsmith 0.7.0) from `3e3a5c6` — the mirror's
-checkout sits on branch `main`
+checkout sits on branch `pax/tackle-capability-doc-20261211`
 at that commit, while origin/main is ahead of it (port
 configuration, the port cure, the XDG config file). Name the
 branch or surface for every tree claim; the checkout is not
@@ -30,7 +38,7 @@ main. Census: SERVERS.md §tackle was stale at last check
 (pre-standardization, seed-only) — trust the tree and the
 /opt specs, and flag the census entry for correction, never
 edit the census mid-run (contract-testing discipline).
-Full census: `records/`.
+Full census: `references/live-census-20261219.md`.
 
 ## Shape
 
@@ -90,8 +98,8 @@ Full census: `records/`.
   adapter surface with its own policy); tackle is. Two
   brokered routes into a Unity editor exist — tackle's
   dedicated editor package over the bridge websocket, and
-  seahawk's `unity.*` TargetAdapter pack — and no project
-  determination yet names a default between them; a task
+  seahawk's `unity.*` TargetAdapter pack — and no estate
+  determination yet names a default between them; a lane
   that must choose records its choice and reason.
 - Standardization state: era posture verified live
   2026-12-19 — the installed binary's `server/discover`
@@ -108,3 +116,18 @@ Full census: `records/`.
 - After: read the scene state back through the read core;
   the broker's answer, not the write call's success, is the
   evidence.
+
+## Guardrails
+
+- Preconditions: a live editor is connected and the bridge address is read from the capability file the server publishes — the port is configurable and 9770 is only the first-try default, never assumed; the scene in the editor is the scene the task names before any write-class call.
+- Forbidden: addressing the bridge at a guessed port or address instead of the capability file; applying U2 write-core changes without the undo grouping the class carries; presenting batchmode results as live-editor results, or the reverse — the routes are distinct and named.
+- Stop conditions: no editor is connected, the capability file does not resolve, or the editor's scene is not the named scene — stop and name it; do not fall back to batchmode silently.
+- Owner-escalation acts: changing tackle's standardization state or the deployed bridge configuration is an Owner act; this skill operates the surface as deployed.
+
+## Outputs
+
+- Artefacts: the tackle readings and acts of record — U1 read-core scene and object readings, and U2 undo-grouped write results against the live editor, each naming the scene they acted on.
+- Homes: the calling lane's record home for readings; scene state lives in the connected editor.
+- Formats: the tackle tools' own result shapes, quoted exactly as returned.
+- Verification: a write is verified by a read-back of the scene object it changed, under the same bridge session; undo grouping is named in the report.
+- Failure output: the bridge's refusal verbatim, naming the tool and the connection or scene state it failed on.

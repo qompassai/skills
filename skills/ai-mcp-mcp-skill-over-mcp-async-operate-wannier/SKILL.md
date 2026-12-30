@@ -11,6 +11,7 @@ description: >-
   (Qompass scaffolds and catalogue here; the other lane's
   templates live in boudoir). Trigger keywords: wannier, Qompass scaffolder,
   catalogue, template, boudoir sibling, flake.
+compatibility: Requires wannier 0.4.0 installed at /opt/wannier on primo with its Qompass template catalogue resolvable.
 metadata:
   origin_lane: qompassai
   content_label: sfw
@@ -149,3 +150,18 @@ and the read-only `catalogue list` probe establish the
 surface. A short-lived stdio probe (initialize +
 tools/list, then exit) is acceptable only when the card
 is insufficient.
+
+## Guardrails
+
+- Preconditions: the template in hand is a Qompass catalogue entry the task names — the Bloch split governs: Qompass scaffolds and catalogue live here, the other lane's templates live in boudoir, and the two are never crossed.
+- Forbidden: scaffolding from a boudoir template through wannier, or the reverse; hand-editing generated scaffold output and presenting it as the template's own output; inventing a catalogue entry — entries come from the live catalogue read.
+- Stop conditions: the catalogue does not resolve, or the named template is not in it — stop and name it rather than substituting a near-match silently.
+- Owner-escalation acts: admitting new templates to the catalogue is an Owner act; this skill scaffolds from the catalogue as it stands.
+
+## Outputs
+
+- Artefacts: the wannier acts of record — catalogue readings and the scaffolded project trees the CLI or MCP face produces from the named template, with the template's identity carried in the result.
+- Homes: the destination directory the scaffold call names; catalogue readings land in the calling lane's record home.
+- Formats: wannier's own result shapes across its CLI and MCP faces, quoted exactly as returned.
+- Verification: a scaffold reconciles file by file against the template it was generated from; the catalogue state a claim rests on is read live in the same session.
+- Failure output: the refusal verbatim, naming the template or catalogue state it failed on.

@@ -2,18 +2,31 @@
 name: ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom
 description: >-
   Package evidence into digest-sealed bundles, bind reconstruction claims into stored proofs, verify either one fresh, and write fathom-spec/1 spec records. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `export_evidence_bundle`, `verify_evidence_bundle`, `build_reconstruction_obligation_ledger`, `verify_reconstruction_proof`, `delete_reconstruction_proof`, `spec_record`. Use when evidence envelopes must be sealed into a verifiable bundle, a reconstruction's claims must be bound to its retained export as a proof and re-checked, a stored proof must be deleted by an operator, or a spec record must be written, validated, or diffed. Trigger keywords: export_evidence_bundle, verify_evidence_bundle, build_reconstruction_obligation_ledger, verify_reconstruction_proof, delete_reconstruction_proof, spec_record, reconstruction proof, obligation ledger, evidence bundle.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - export_evidence_bundle
+    - verify_evidence_bundle
+    - build_reconstruction_obligation_ledger
+    - verify_reconstruction_proof
+    - delete_reconstruction_proof
+    - spec_record
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom evidence and reconstruction proofs
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-Two distinct instruments live here, and SPEC §4.1.10 is explicit that neither substitutes for the other: an **evidence bundle** proves packaging integrity (these envelopes, sealed by digest, subjects re-hashed); a **reconstruction proof** proves claim-to-evidence binding (caller-authored claims bound by the server to a subject, a retained export, and a producer). `spec_record` is the third resident: the fathom-spec/1 document verb the rebuild pass writes from census envelopes.
+Two distinct instruments live here, and SPEC §4.1.10 is explicit that neither substitutes for the other: an **evidence bundle** proves packaging integrity (these envelopes, sealed by digest, subjects re-hashed); a **reconstruction proof** proves claim-to-evidence binding (caller-authored claims bound by the server to a subject, a retained export, and a producer). `spec_record` is the third resident: the fathom-spec/1 document verb the rebuild lane writes from census envelopes.
 
 ## The workflow — how the family composes
 
@@ -21,7 +34,7 @@ Two distinct instruments live here, and SPEC §4.1.10 is explicit that neither s
 
 **Evidence bundle flow.** Collect the evidence envelopes a run produced → `export_evidence_bundle` seals them (digest over the package) → any later reader runs `verify_evidence_bundle`, which checks the digest and re-hashes the subjects. A proof is an ordinary result for packaging: a bundle may include one, and the bundle digest then covers it — but `verify_evidence_bundle` still does not verify the proof's claims, and `verify_reconstruction_proof` does not verify a bundle's packaging.
 
-**Spec records.** `spec_record` operation `write` turns a `census_cubism_model` evidence envelope into a fathom-spec/1 document (requires title, fingerprint, author, origin_task, content_label); `validate` checks a spec against the contract and resolves evidence pointers when a census is given; `diff` compares a spec against one model of a ground-truth census. Specs carry statements and evidence pointers only — no copied code, text, or assets.
+**Spec records.** `spec_record` operation `write` turns a `census_cubism_model` evidence envelope into a fathom-spec/1 document (requires title, fingerprint, author, origin_lane, content_label); `validate` checks a spec against the contract and resolves evidence pointers when a census is given; `diff` compares a spec against one model of a ground-truth census. Specs carry statements and evidence pointers only — no copied code, text, or assets.
 
 ## `export_evidence_bundle`
 
@@ -40,7 +53,7 @@ Package evidence envelopes into a digest-sealed bundle
 |---|---|---|---|
 | `results` | array | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 export_evidence_bundle({
@@ -92,7 +105,7 @@ Verify a bundle's digest and re-hash its subjects
 |---|---|---|---|
 | `bundle` | object | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 verify_evidence_bundle({
@@ -142,11 +155,11 @@ Bind caller-authored reconstruction claims to the subject's retained export: ser
 |---|---|---|---|
 | `claims` | array | yes | Claims to bind: {claim_id, class, statement, evidence: [{inventory, key}]}; record digests are computed by the server, never supplied |
 | `detail` | string (enum: complete, summary) | no | Summary is the default; complete adds the stored proof body |
-| `export_mode` | string (enum: video-ingest) | no | Bind the subject's retained video ingest document (YouTube-RE pass) instead of a Ghidra export; 'function' does not apply |
+| `export_mode` | string (enum: video-ingest) | no | Bind the subject's retained video ingest document (YouTube-RE lane) instead of a Ghidra export; 'function' does not apply |
 | `function` | string | no | Bind the per-function dossier export for this function instead of the overview export |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 build_reconstruction_obligation_ledger({
@@ -218,7 +231,7 @@ Re-check a stored or inline reconstruction proof against the subject and the ret
 | `proof_id` | string | no | A stored proof's id (supply this or proof) |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 verify_reconstruction_proof({
@@ -231,7 +244,7 @@ Probe (2026-12-19): `{"target":…, "proof_id":"no-such-proof"}` → `invalid_re
 
 ### Output and verification
 
-Per-claim outcomes plus an aggregate verdict, computed fresh on every call: each claim is checked field-by-field against its bound record in the retained export (extra record fields are not the claim's business; a statement key the record does not carry is a contradiction). Video-pass rules add `gap_spanned` failures and the `conflict_cap` aggregate cap where the bound ingest carries them.
+Per-claim outcomes plus an aggregate verdict, computed fresh on every call: each claim is checked field-by-field against its bound record in the retained export (extra record fields are not the claim's business; a statement key the record does not carry is a contradiction). Video-lane rules add `gap_spanned` failures and the `conflict_cap` aggregate cap where the bound ingest carries them.
 
 Verify:
 - The aggregate is the gate: an undischarged or failed claim blocks the reconstruction conclusion fail-closed (§4.1.8 maps the verdict for consumers).
@@ -241,7 +254,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`verify_evidence_bundle`** — bundle verification checks packaging; proof verification checks claim-to-evidence binding against the subject and the retained export (SPEC §4.1.10). Neither substitutes.
-- **`build_reconstruction_obligation_ledger`** — rebuilding a proof is not re-verifying the stored one. Verify the proof ; build only for new claims.
+- **`build_reconstruction_obligation_ledger`** — rebuilding a proof is not re-verifying the stored one. Verify the proof of record; build only for new claims.
 
 ### Failure modes
 
@@ -272,7 +285,7 @@ Delete one stored reconstruction proof for a subject (operator verb)
 | `proof_id` | string | yes | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 delete_reconstruction_proof({
@@ -288,12 +301,12 @@ Probe (2026-12-19): a delete against a nonexistent proof → `invalid_request`: 
 On success: the stored proof for the subject is removed from the proof store. Retention is otherwise indefinite in v1 (SPEC §4.1 Q4) — this verb is the only eviction path, and it is an operator act.
 
 Verify:
-- Verify the proof first and record its aggregate verdict in the task record — after deletion, the proof itself is gone and the record is all that remains.
+- Verify the proof first and record its aggregate verdict in the lane record — after deletion, the proof itself is gone and the record is all that remains.
 - Re-run verify_reconstruction_proof with the same id after deletion: it must report the proof missing. Anything else means the delete did not land.
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`verify_reconstruction_proof`** — verify before you delete: deletion retires the proof , and verify is how you know what you are retiring. After deletion, verify can only report the proof missing.
+- **`verify_reconstruction_proof`** — verify before you delete: deletion retires the proof of record, and verify is how you know what you are retiring. After deletion, verify can only report the proof missing.
 
 ### Failure modes
 
@@ -308,7 +321,7 @@ Proof: fathom eval suite core-stateful.json (fathom-evals/1.1) — 43 evals AUTH
 ---
 ## `spec_record`
 
-Write, validate, or diff a fathom-spec/1 spec record (rebuild pass R11). operation "write" turns a census_cubism_model evidence envelope into a spec document under output_dir (requires title, fingerprint, author, origin_task, content_label); "validate" checks a spec against the fathom-spec/1 contract and resolves evidence pointers when census is given; "diff" compares a spec against one model of a ground-truth census (requires reference, census, model). Specs carry statements and evidence pointers only — no copied code, text, or assets
+Write, validate, or diff a fathom-spec/1 spec record (rebuild lane R11). operation "write" turns a census_cubism_model evidence envelope into a spec document under output_dir (requires title, fingerprint, author, origin_lane, content_label); "validate" checks a spec against the fathom-spec/1 contract and resolves evidence pointers when census is given; "diff" compares a spec against one model of a ground-truth census (requires reference, census, model). Specs carry statements and evidence pointers only — no copied code, text, or assets
 
 - Provider: `spec` · class: `execute` ·
   profile packs: `core` (and `full`)
@@ -324,17 +337,17 @@ Write, validate, or diff a fathom-spec/1 spec record (rebuild pass R11). operati
 | `author` | string | no | write: RE-side author for the separation record |
 | `both_sides` | string | no | write: honesty note when one agent worked both sides of the title |
 | `census` | string | no | validate/diff: census envelope path under a configured target root |
-| `content_label` | string (enum: restricted, general) | no | write:  content label |
+| `content_label` | string (enum: restricted, general) | no | write: Bloch content label |
 | `fingerprint` | string | no | write: title build fingerprint (SHA-256 hex) |
 | `model` | string | no | diff: model name inside the reference census |
 | `operation` | string (enum: diff, validate, write) | yes | — |
-| `origin_task` | string | no | write:  origin pass |
+| `origin_lane` | string | no | write: Bloch origin lane |
 | `output_dir` | string | no | write: output directory under a configured target root |
 | `reference` | string | no | diff: ground-truth census path under a configured target root |
 | `target` | string | yes | Path under a configured target root (census envelope for write; spec for validate/diff) |
 | `title` | string | no | write: title id |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 spec_record({
@@ -363,8 +376,23 @@ Verify:
 - Execute-class and default-deny: `access_denied` without an `allow_tools` entry, before argument validation (probed).
 - `write` against a census envelope with no cubism_census finding → `unsupported_target` (probed verbatim).
 - `validate` on non-JSON → `artifact_integrity_mismatch` naming the parse failure (probed).
-- Missing `target` → `invalid_request` (probed verbatim). Per-operation required fields (title/fingerprint/author/origin_task/content_label for write; reference/census/model for diff) refuse when absent.
+- Missing `target` → `invalid_request` (probed verbatim). Per-operation required fields (title/fingerprint/author/origin_lane/content_label for write; reference/census/model for diff) refuse when absent.
 
 ### Proof
 
-Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (the workstation mirror evals/suites/core.json, branch main; results evals/results/2026-12-19-0.9.9-core.json). spec_record 6/7 — the lifecycle eval FAILs on a fixture defect (FX-SPEC-1); a manual probe with a handler-shaped census proved the tool itself works.
+Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (primo mirror evals/suites/core.json, branch pax/fathom-evals-20261219; results evals/results/2026-12-19-0.9.9-core.json). spec_record 6/7 — the lifecycle eval FAILs on a fixture defect (FX-SPEC-1); a manual probe with a handler-shaped census proved the tool itself works.
+
+## Guardrails
+
+- Preconditions: the evidence envelopes or census export in hand are the ones the task names, and an export the proof binds to was retained — a proof cannot bind to an export that was not retained.
+- Forbidden: treating an evidence bundle as a reconstruction proof or the reverse — SPEC §4.1.10 is explicit that neither substitutes for the other; authoring claims as free prose instead of structured facts of a named class, or asserting a confidence above the class table's fixed value; caller-supplying record digests — the server computes them, never the caller.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: deleting a stored reconstruction proof (delete_reconstruction_proof) is a destructive operator act under its own authorization, never a cleanup step inside a proof run.
+
+## Outputs
+
+- Artefacts: the fathom proof artefacts — digest-sealed evidence bundles and their verification results, reconstruction obligation ledgers binding claims to subject, retained export, and producer, per-claim verification outcomes with the aggregate verdict, and fathom-spec/1 spec records.
+- Homes: the calling lane's record home; stored proofs live in the server's proof store, addressed by their record identity.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: a bundle verifies by digest re-check and subject re-hash; a proof verifies fresh on every verify call, and an undischarged or failed claim blocks the reconstruction conclusion fail-closed.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

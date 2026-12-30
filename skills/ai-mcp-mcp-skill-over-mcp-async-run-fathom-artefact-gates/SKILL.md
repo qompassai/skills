@@ -1,12 +1,22 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-run-fathom-artefact-gates
 description: >-
-  Run fathom's three read-only artefact gates : the GGUF intake gate (pinned gguf-radar), the model-artefact gate (model_gate.py), and the serve-verdict census (serve-gate/1, P-11). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `scan_gguf_artifact`, `scan_model_artifact`, `scan_serve_verdict`. Use when a model artefact must be gated before any load, a GGUF must be scanned, or a serve run's verdict artefact must be classified VALID or INVALID before its output is trusted. Trigger keywords: scan_gguf_artifact, scan_model_artifact, scan_serve_verdict, gguf-radar, model_gate, intake gate, serve verdict, P-11.
+  Run fathom's three read-only artefact gates of record: the GGUF intake gate (pinned gguf-radar), the model-artefact gate (model_gate.py), and the serve-verdict census (serve-gate/1, P-11). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `scan_gguf_artifact`, `scan_model_artifact`, `scan_serve_verdict`. Use when a model artefact must be gated before any load, a GGUF must be scanned, or a serve run's verdict artefact must be classified VALID or INVALID before its output is trusted. Trigger keywords: scan_gguf_artifact, scan_model_artifact, scan_serve_verdict, gguf-radar, model_gate, intake gate, serve verdict, P-11.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - scan_gguf_artifact
+    - scan_model_artifact
+    - scan_serve_verdict
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom artefact gates — GGUF, model, and serve-verdict scans
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -32,7 +42,7 @@ Run the GGUF intake gate (the pinned gguf-radar) over one artefact: a fail-close
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_gguf_artifact({
@@ -63,12 +73,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (the workstation mirror evals/suites/core.json, branch main; results evals/results/2026-12-19-0.9.9-core.json). scan_gguf_artifact 7/7 PASS.
+Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (primo mirror evals/suites/core.json, branch pax/fathom-evals-20261219; results evals/results/2026-12-19-0.9.9-core.json). scan_gguf_artifact 7/7 PASS.
 
 ---
 ## `scan_model_artifact`
 
-Run the model-artefact intake gate (model_gate.py, the standing gate ) over one artefact: static analysis only, GGUF inputs deferred to gguf-radar; a fail-closed PASS / SUSPICIOUS / FAIL / ERROR verdict with the gate's findings
+Run the model-artefact intake gate (model_gate.py, the standing gate of record) over one artefact: static analysis only, GGUF inputs deferred to gguf-radar; a fail-closed PASS / SUSPICIOUS / FAIL / ERROR verdict with the gate's findings
 
 - Provider: `core` · class: `read` ·
   profile packs: `core` (and `full`)
@@ -84,7 +94,7 @@ Run the model-artefact intake gate (model_gate.py, the standing gate ) over one 
 | `expected_sha256` | string | no | Expected SHA-256 of the artefact; the gate refuses a mismatch |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_model_artifact({
@@ -105,7 +115,7 @@ Verify:
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`scan_gguf_artifact`** — GGUF inputs belong to gguf-radar. This gate defers them; calling it on a .gguf is the extra hop, not the gate  for that format.
+- **`scan_gguf_artifact`** — GGUF inputs belong to gguf-radar. This gate defers them; calling it on a .gguf is the extra hop, not the gate of record for that format.
 - **`scan_serve_verdict`** — that census classifies a serve RUN's verdict artefact (serve-gate/1); this gate judges a model artefact itself. Different subjects, different verdicts.
 
 ### Failure modes
@@ -116,7 +126,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (the workstation mirror evals/suites/core.json, branch main; results evals/results/2026-12-19-0.9.9-core.json). scan_model_artifact 6/6 PASS.
+Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (primo mirror evals/suites/core.json, branch pax/fathom-evals-20261219; results evals/results/2026-12-19-0.9.9-core.json). scan_model_artifact 6/6 PASS.
 
 ---
 ## `scan_serve_verdict`
@@ -137,7 +147,7 @@ Census one serve-verdict artefact (serve-gate/1, PREVENTION P-11):              
 | `max_age_s` | integer | no | Freshness bound in seconds: a verdict older than this classifies INVALID (stale) |
 | `path` | string | yes | Path to the verdict artefact, under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_serve_verdict({
@@ -167,4 +177,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (the workstation mirror evals/suites/core.json, branch main; results evals/results/2026-12-19-0.9.9-core.json). scan_serve_verdict 9/9 PASS.
+Proof: fathom eval suite core.json (fathom-evals/1.1), RUN 2026-12-19 against 0.9.9 — 44 evals, 41 PASS, 3 FAIL kept as contract findings (primo mirror evals/suites/core.json, branch pax/fathom-evals-20261219; results evals/results/2026-12-19-0.9.9-core.json). scan_serve_verdict 9/9 PASS.
+
+## Guardrails
+
+- Preconditions: the artefact in hand is the one the task names and the gate chosen matches its class — GGUF to the pinned gguf-radar gate, other model artefacts to the model gate, serve-verdict artefacts to the serve-gate census; choosing the gate is the main skill.
+- Forbidden: loading an artefact any gate has not passed — every gate is static-only and fail-closed, and no gate loads what it judges; proceeding on an ERROR verdict as if it were a PASS; routing an artefact through a gate of the wrong class to obtain a softer verdict.
+- Stop conditions: any verdict other than PASS (SUSPICIOUS, FAIL, ERROR, INVALID) — stop that artefact's flow and name the verdict; the verdict is the record.
+- Owner-escalation acts: admitting a quarantined artefact, and overriding a gate verdict, are Owner acts, never lane acts.
+
+## Outputs
+
+- Artefacts: the gate verdicts of record — the GGUF gate's per-file report, the model gate's verdict, and the serve-verdict census classifying a serve run VALID or INVALID, each quoted exactly as returned.
+- Homes: the calling lane's record home; quarantined artefacts move only under the estate's intake discipline, never by this skill.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: a verdict stands on the gate's own report for that identical artefact (hash-bound); a verdict for a different file or run is never carried over.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

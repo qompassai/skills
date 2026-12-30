@@ -16,6 +16,11 @@ description: >-
   Trigger keywords: fathom tasks, submit collect, tasks/get,
   cross-session collect, unknown task, no-re-discover, task handle,
   SEP-2663 fathom.
+compatibility: Requires one persistent fathom serve --http instance that both the submitting and collecting sessions talk to, with the task handle persisted by the submitting lane.
+metadata:
+  origin_lane: fathom-skill-layer
+  skill_kind: composition
+  content_label: sfw
 ---
 
 # Fathom async tasks — submit in one session, collect in another
@@ -25,7 +30,7 @@ description: >-
 > discipline in `ai-mcp-mcp-task-async-author-task-surfaces`; this
 > skill is the *operating* pattern for fathom as a client, measured
 > in the D7 seed battery (2026-12-19, record
-> `records/` §7.2).
+> `~/workspace/fathom-seed-battery-20261219/RECORD.md` §7.2).
 
 ## Why the shape is forced
 
@@ -50,7 +55,7 @@ the client asks for task augmentation and accepts either shape.
    record the result and stop.
 2. **Persist the handle before the session ends.** Write the
    handle, the tool name, the arguments, and the submission time
-   into the task's record or run artefact. A handle that lives
+   into the lane's record or run artefact. A handle that lives
    only in a dying session's transcript is a lost result.
 3. **Poll or walk away.** While session 1 lives, poll `tasks/get`
    at the server's stated `pollIntervalMs` — no faster. The five
@@ -104,3 +109,18 @@ the client asks for task augmentation and accepts either shape.
   folded family skills (games pack tranche of this layer).
 - The seed strategies that decide which profile a session serves
   are D7's subject; the battery record above is the evidence.
+
+## Guardrails
+
+- Preconditions: the handle in hand was persisted from the submitting session and names the task the task names, and collection goes straight to tasks/get — a collecting session never re-runs server/discover first.
+- Forbidden: re-discovering in a collecting session — it rebinds the session and orphans prior handles with 'unknown task'; submitting a cross-session task against a stdio spawn, whose in-process store dies with its session; polling faster than the server's stated pollIntervalMs.
+- Stop conditions: a collect returns 'unknown task', or the handle's TTL has expired — stop and name it; the task is re-submitted as a new act, never reconstructed from memory.
+- Owner-escalation acts: none in the ordinary run; standing up or retiring the persistent serve instance is the operating lane's act under its own authorization.
+
+## Outputs
+
+- Artefacts: the task acts of record — the submitted task's handle and its persisted record, poll states at the server's stated interval, and the collected result by handle in the collecting session.
+- Homes: the handle record lands in the submitting lane's record home, named so the collecting session can find it without re-discovery.
+- Formats: the MCP Tasks result shapes (CreateTaskResult and the five lifecycle states), quoted exactly as returned.
+- Verification: a collected result reconciles against the handle it was collected under; the handle, not a re-discovery, is the join key.
+- Failure output: the refusal verbatim ('unknown task', the -32021 refusal, or TTL expiry), naming the handle it failed on.
