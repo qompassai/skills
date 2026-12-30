@@ -5,13 +5,13 @@ The trial-repair verdict discipline in this skill is adapted from
 
 - Project: MeshMend (MCP server `meshmend-mcp`)
 - Author: Keith-CY
-- Registry id : `io.github.Keith-CY/meshmend-mcp`, v0.1.0
+- Registry id of record: `io.github.Keith-CY/meshmend-mcp`, v0.1.0
   (the `io.github.*` convention expands this to the repository
   github.com/Keith-CY/meshmend-mcp; the review read the README via its
   Glama mirror and records the registry id, not a fetched repo URL)
 - License: **MIT**
-- Source  for this adaptation: the project's MCP Registry mesh
-  review, `records/`
+- Source of record for this adaptation: the project's MCP Registry mesh
+  review, `~/workspace/mcp-registry-mesh-review-20261127/REVIEW.md`
   §3.1 (repository read via its Glama mirror, 2026-11-28), which records
   the four-way repairability verdict (ok / repairable /
   partly_repairable / needs_manual_review), the conservative repair

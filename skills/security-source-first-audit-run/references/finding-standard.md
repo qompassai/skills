@@ -2,7 +2,7 @@
 
 Distilled from the upstream skill's VALIDATION-AND-REPORTING.md and
 report schema (cloudflare/security-audit-skill @ ff8913ca, MIT),
-restated in project terms.
+rprojectd in project terms.
 
 ## What counts as a finding
 

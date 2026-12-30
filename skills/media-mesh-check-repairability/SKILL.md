@@ -1,6 +1,7 @@
 ---
 name: media-mesh-check-repairability
 description: "Give an STL or 3MF file a fail-closed repairability verdict before any print or use decision: a full defect census (degenerate/duplicate faces, boundary edges, holes, non-manifold edges and vertices, winding conflicts, inside-out shells, stored-normal mismatches, self-intersections) plus a four-way verdict — ok / repairable / partly_repairable / needs_manual_review — derived from an in-memory trial repair that never touches the original. A gated repair step writes a new binary STL only for ok/repairable verdicts and refuses to overwrite its input. Stdlib-only Python, fully local. Use when an STL/3MF surfaces in an intake, a download, or a print side path and someone must decide whether it is sound, fixable, or manual-review material. NOT for rigged game assets or .blend bodies — those stay with the Blender checker-report/1 and A10.1/A10.2 route."
+metadata:
 ---
 
 # Mesh Trial-Repair QA — STL/3MF intake verdicts
@@ -114,7 +115,12 @@ python3 <skill-dir>/scripts/meshcheck.py repair FILE OUT [--cap-holes]
 ```
 
 - The write happens **only** when the verdict is `ok` or `repairable`;
-  anything else is refused with exit 4 and no file is created.
+  a verdict that parses but does not gate in is refused with exit 4
+  and no file is created. An input that cannot be read at all is not
+  a write refusal: repair surfaces the `unreadable` verdict and exits
+  3, the check verdict's own exit, with no file created (corrected
+  2026-12-21 by user ruling — the shipped behaviour is the contract;
+  evidence: P-Stack batch 52, bundle 12-mesh-repairability).
 - `OUT` equal to the input path is refused (exit 4): **the original is
   never overwritten**, in any mode.
 - Hole capping in the *write* is opt-in (`--cap-holes`): the check's
@@ -136,7 +142,7 @@ spec-conformant 3MF assembly from project material. The emitter is
 the second binary of the `tools/mesh3mf/` crate (shared
 deterministic package core with the fixture generator),
 commissioned 2026-11-27. Zero dependencies, std only; build on
-the workstation like the generator:
+primo like the generator:
 
 ```sh
 cargo build --release        # pinned: nightly-2026-10-30
@@ -199,7 +205,7 @@ beyond the checker's 250k — such a file could only ever verdict
 `unreadable`), `manifest_schema` / `json_syntax` /
 `json_duplicate_key`, `io_error`.
 
-**Validation** (2026-11-27, `records/`):
+**Validation** (2026-11-27, `~/workspace/mesh3mf-emitter-20261127/`):
 49/49 driver assertions against ground truth computed
 independently of the emitter (checker STL reader + the driver's
 own transform expansion + checker census): raw flattened face
@@ -214,13 +220,13 @@ census first reproduced the MeshMend informational run exactly)
 emitted as a 3-instance, depth-2 assembly — flattened census
 equals the scaled ground truth (4,266 tris, total 42,
 partly_repairable). Determinism: double-run and cross-machine
-(the workstation ↔ sandbox) sha256-identical. Regression after the crate
+(primo ↔ sandbox) sha256-identical. Regression after the crate
 restructure: generator family 10/10, MeshMend family 19/19,
 checker unmodified.
 
 ## Validation (planted-defect controls)
 
-The port was validated 2026-11-27 on the workstation: 12 fixtures with
+The port was validated 2026-11-27 on primo: 12 fixtures with
 hand-derived ground truth (clean cube in binary/ASCII STL and 3MF,
 holed cube, fin non-manifold, inside-out shell, degenerate face,
 truncated binary, crossing triangles = exactly 1 self-intersection,
@@ -228,12 +234,12 @@ duplicate face, reversed-winding triangle = exactly 3 conflicts,
 garbage file) plus repair-gating and originals-untouched controls —
 **19/19 assertions passed**, originals byte-identical before/after.
 Fixtures, expectations, and the driver are kept as evidence in
-`records/`; re-run them after any change
+`~/workspace/meshmend-adapt-20261127/`; re-run them after any change
 to the checker before trusting a verdict from it.
 
 ## Addendum 2026-11-27 — 3MF components: semantics ruling + coverage
 
-**Semantics ruling (the assistant, 2026-11-27):** for a 3MF with components,
+**Semantics ruling (Pax, 2026-11-27):** for a 3MF with components,
 the census runs over the **flattened world-space instantiation** —
 build items expanded through the component graph with transforms
 applied — and yields exactly one verdict. "Is this assembly
@@ -258,7 +264,7 @@ depth cap, not a hang), and a **dangling reference** fails closed
 (reason `3mf_dangling_object_reference`). Validation 2026-11-27:
 10/10 component assertions, and the original 19/19 family still
 green against the unmodified checker. Record:
-`records/`.
+`~/workspace/mesh3mf-rust-20261127/RECORD.md`.
 
 **Still HELD-UNTESTED:** the self-intersection `not_measured` path
 above 20k faces, and the 30 MiB / 250k-triangle limit verdicts
@@ -268,4 +274,4 @@ addendum covers fixtures for the checker only.~~ **Struck
 2026-11-27:** the user commissioned the emitter the same day
 ("please commission the emitter"); it is built and validated —
 see the emitter section above and
-`records/`.
+`~/workspace/mesh3mf-emitter-20261127/RECORD.md`.

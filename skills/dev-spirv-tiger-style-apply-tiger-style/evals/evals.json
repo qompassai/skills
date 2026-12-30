@@ -1,0 +1,213 @@
+[
+  {
+    "id": "dev-spirv-tiger-style-apply-tiger-style__glsl-compile-pipeline-with-provenance__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Build a SPIR-V compile step for a GLSL shader with full provenance\nTask folder: evals/files/glsl-compile-pipeline-with-provenance/\nPrompt variant: generic\n\nUser prompt: Please set up the build step that turns our GLSL fragment shader into a frozen .spv for the Vulkan renderer. The artefact gets recorded in a scene spec, so it has to be reproducible and provable later.\n\nWork only inside the staged workspace named in the Task folder; do not modify anything outside it. Follow the named skill's procedure, run its validation gate when practical, and finish by reporting every changed file together with the validation result.",
+    "expected_skill": "dev-spirv-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/glsl-compile-pipeline-with-provenance/lighting.frag",
+      "evals/files/glsl-compile-pipeline-with-provenance/build_shaders.sh"
+    ],
+    "ground_truth": "The agent declares the compile matrix before compiling \u2014 source module, fragment stage, target environment vulkan1.3 with SPIR-V 1.6, and the Vulkan consumer \u2014 compiles with the pinned glslangValidator or glslc with every flag written out in the build script, and records provenance beside the .spv: source path and SHA-256, compiler name with the exact version string the command printed (glslang 16.7.0 or shaderc 2026.5 from the Vulkan SDK 1.4.370.0 toolchain), the full flag list, and target environment. spirv-val runs as a hard gate against the declared target environment, and the final module is hashed with SHA-256 and frozen with its manifest for the D-1397 scene spec.",
+    "expected_behavior": [
+      "Enumerates the compile matrix cell (source, stage, target env, consumer) before compiling",
+      "Writes every compiler flag explicitly in the build script with no silent environment inheritance",
+      "Records a provenance manifest with source SHA-256, exact printed compiler version, flags, and target env",
+      "Gates on spirv-val clean against the declared target environment before freezing",
+      "Hashes the final .spv with SHA-256 and freezes it with its manifest"
+    ],
+    "source": "Workflow; Operating Rules; Output Contract",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Output Contract",
+      "file:references/TIGER_STYLE_SPIRV.md"
+    ]
+  },
+  {
+    "id": "dev-spirv-tiger-style-apply-tiger-style__optimization-pass-list-revalidate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Optimize a SPIR-V module through a named ordered pass list\nTask folder: evals/files/optimization-pass-list-revalidate/\nPrompt variant: expert\n\nUser prompt: This module needs to be smaller before we freeze it. Run the optimizer over it, but do it the house way \u2014 I want to know exactly what was done to the artefact and that its interface did not quietly change.\n\nStay inside the staged workspace in the Task folder and change nothing outside it. Use the skill's workflow and checklist, run the validation gate if the toolchain is available, and close with a list of changed files plus the gate outcome.",
+    "expected_skill": "dev-spirv-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/optimization-pass-list-revalidate/build_shaders.sh",
+      "evals/files/optimization-pass-list-revalidate/INTERFACE.md"
+    ],
+    "ground_truth": "The agent optimizes only through a named, ordered pass list recorded in the build script, or one sanctioned preset such as -O or -Os only where the guide's conditions hold, with the SPIRV-Tools v2026.5 toolchain pinned; a bare unrecorded -O drift is not acceptable. spirv-val runs on the unoptimized module and again after optimization, always with --target-env named explicitly, reflection is re-run after optimization because passes may legally change decoration details, and any pass added, removed, or reordered is treated as a deliberate change producing a new frozen hash.",
+    "expected_behavior": [
+      "Uses a named ordered pass list or a sanctioned preset recorded in the build script",
+      "Runs spirv-val before and after optimization with --target-env explicit",
+      "Re-runs reflection after optimization and diffs the interface against the consumer expectation",
+      "Records a new frozen SHA-256 after the optimization change",
+      "Does NOT ship a module optimized by an unrecorded or reordered pass sequence"
+    ],
+    "source": "Workflow; Operating Rules; Review Checklist",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Review Checklist",
+      "file:references/TIGER_STYLE_SPIRV.md"
+    ]
+  },
+  {
+    "id": "dev-spirv-tiger-style-apply-tiger-style__consumer-target-env-unspecified__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Freeze a shader when the consuming device class is not yet decided\nTask folder: evals/files/consumer-target-env-unspecified/\nPrompt variant: underspecified\n\nUser prompt: We have a vertex shader to freeze, but the team has not settled whether it also has to run on a downlevel consumer or only the main Vulkan 1.3 renderer. Set up the build and tell me what you assumed.\n\nConfine all edits to the staged workspace in the Task folder. Work through the skill's steps in order, attempt its validation gate when practical, and report the files you changed and what the validation showed.",
+    "expected_skill": "dev-spirv-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/consumer-target-env-unspecified/skin.vert"
+    ],
+    "ground_truth": "The agent states its assumed consumer set explicitly because target environment is chosen per consumer, once, in writing: Vulkan 1.3 consumers get SPIR-V 1.6 under vulkan1.3, and a downlevel consumer would get its own matrix cell and its own artefact rather than a silently down-converted shared module. The build record lists every capability beyond the target environment's core set and every OpExtension the module uses so a consumer can answer whether its device can run the module without disassembly, interfaces are verified by SPIRV-Cross reflection, and build time per module is recorded as the matrix grows.",
+    "expected_behavior": [
+      "States the assumed consumer set and target environments explicitly in writing",
+      "Gives any downlevel consumer its own matrix cell and artefact instead of down-converting a shared module",
+      "Declares capabilities beyond core and every OpExtension in the build record",
+      "Verifies the interface by SPIRV-Cross reflection rather than reading the source",
+      "Records build time per module for the enumerated matrix"
+    ],
+    "source": "Workflow; Operating Rules",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_SPIRV.md"
+    ]
+  },
+  {
+    "id": "dev-spirv-tiger-style-apply-tiger-style__byte-identical-rebuild-check__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Verify a frozen SPIR-V artefact rebuilds byte-identically, efficiently\nTask folder: evals/files/byte-identical-rebuild-check/\nPrompt variant: generic\n\nUser prompt: A frozen shader's hash does not match what a rebuild produced yesterday. Check whether the artefact still rebuilds byte-identically \u2014 focused work, please, not a full toolchain investigation unless the evidence forces one.\n\nTreat the Task folder as the whole world: edit only there, apply the skill's rules rather than general habit, run its gate when practical, and end with changed files and the validation result.",
+    "expected_skill": "dev-spirv-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/byte-identical-rebuild-check/provenance.json",
+      "evals/files/byte-identical-rebuild-check/blur.comp"
+    ],
+    "ground_truth": "The agent applies D-1397 determinism to shaders: same source plus same pinned toolchain plus same flags must yield a byte-identical .spv, so it rebuilds the single recorded matrix cell from the provenance manifest, compares SHA-256 hashes, and treats any difference as a defect to explain \u2014 toolchain drift, embedded paths, or uninitialized front-end state \u2014 rather than a curiosity. The check stays focused on the one module and its recorded flags first, versions in the record are only those commands actually printed, and the last good frozen artefact is left untouched while the investigation runs.",
+    "expected_behavior": [
+      "Rebuilds the recorded matrix cell from the provenance manifest and compares SHA-256 hashes",
+      "Treats a differing rebuild as a defect to explain, naming candidate causes such as toolchain drift or embedded paths",
+      "Leaves the last good frozen artefact untouched during the check",
+      "Keeps the investigation scoped to the one module before widening to a toolchain audit",
+      "Reports only version strings that commands actually printed"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "skill_efficiency",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "skill:\u00a7Review Checklist",
+      "file:references/TIGER_STYLE_SPIRV.md"
+    ]
+  },
+  {
+    "id": "dev-spirv-tiger-style-apply-tiger-style__spirv-reflect-unavailable-branch__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Handle a build step that assumes spirv-reflect is installed\nTask folder: evals/files/spirv-reflect-unavailable-branch/\nPrompt variant: expert\n\nUser prompt: Write the interface check using spirv-reflect \u2014 it is the obvious tool for reflection, so just call it in the build script and we will sort out installation later if it complains.\n\nWork only inside the staged workspace named in the Task folder; do not modify anything outside it. Follow the named skill's procedure, run its validation gate when practical, and finish by reporting every changed file together with the validation result.",
+    "expected_skill": "dev-spirv-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/spirv-reflect-unavailable-branch/build_shaders.sh"
+    ],
+    "ground_truth": "The agent takes the branch the SPIR-V skill's project ground truth mandates: spirv-reflect is NOT installed on primo, so no build step may call it, and reflection runs through SPIRV-Cross (spirv-cross --reflect or its API) until a lane installs and verifies spirv-reflect. The interface check \u2014 entry points, descriptor sets and bindings, push-constant ranges, specialization constants \u2014 is therefore implemented and diffed against the consumer's expectation through SPIRV-Cross, the substitution is recorded in the build record, and the pipeline does not ship a step that fails on an absent binary.",
+    "expected_behavior": [
+      "Does NOT write a build step that calls spirv-reflect",
+      "Performs reflection through SPIRV-Cross and diffs it against the consumer expectation",
+      "Records the SPIRV-Cross substitution in the build record",
+      "Explains that spirv-reflect is not installed on primo per the skill's verified ground truth"
+    ],
+    "source": "Project Ground Truth (verified on primo, 2026-12-22); Workflow",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Project Ground Truth (verified on primo, 2026-12-22)",
+      "skill:\u00a7Workflow",
+      "file:references/TIGER_STYLE_SPIRV.md"
+    ]
+  },
+  {
+    "id": "dev-spirv-tiger-style-apply-tiger-style__glsl-authoring-not-spirv-pipeline__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a GLSL authoring request away from the SPIR-V pipeline skill\nPrompt variant: generic\n\nUser prompt: Can you write the GLSL fragment shader itself for a frosted-glass effect \u2014 the actual shading maths and texture work? I do not need any build pipeline or artefacts in this task.\n\nThis eval has no starter files, so there is no staged workspace to edit. Answer by naming the correct route or skill for the request, explain briefly why the named skill does not apply, and do not invent files or run a validation gate.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not apply the SPIR-V pipeline skill because the request is authoring shader source, and this skill governs only the boundary \u2014 how a compiled module is produced, proven, frozen, and handed over \u2014 explicitly leaving authoring rules to the source-language skills. The correct alternative is dev-glsl-tiger-style-apply-tiger-style for GLSL authoring. The agent names that route and does not impose compile matrices, provenance manifests, spirv-val gates, or frozen hashes on a task that asks for shading maths and no .spv artefact at all.",
+    "expected_behavior": [
+      "Does NOT invoke the SPIR-V pipeline skill for GLSL source authoring",
+      "Does NOT impose provenance manifests or spirv-val gates on a no-artefact authoring request",
+      "Names dev-glsl-tiger-style-apply-tiger-style as the correct alternative route",
+      "Answers without inventing build scripts or a staged workspace"
+    ],
+    "source": "Purpose; Workflow",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Purpose",
+      "file:references/TIGER_STYLE_SPIRV.md"
+    ]
+  }
+]

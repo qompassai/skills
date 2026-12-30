@@ -1,0 +1,6 @@
+.{
+    .name = .newlib,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.1",
+    .paths = .{ "build.zig", "src" },
+}

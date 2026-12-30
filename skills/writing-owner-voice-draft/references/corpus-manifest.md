@@ -3,13 +3,13 @@
 Assembled 2026-10-11. Authoritative works list: ORCID iD 0000-0002-0302-4812
 (public works record, 40 work groups, deduplicated below). Authorship basis is
 stated per piece; a sample counts as his voice only where he authored the
-prose. Corpus text files live in `records/corpus/`.
+prose. Corpus text files live in `~/workspace/voice-profile/corpus/`.
 
 ## Tier A — primary (sole-authored or his-led prose)
 
 | Piece | Source | Authorship basis | Words | Status |
 |---|---|---|---|---|
-| Letter to the Editor: Value-based Healthcare: Can Generative AI and LLMs be a Catalyst for Value-based Healthcare? (CORR, 2024; DOI 10.1097/CORR.0000000000003001) | Publisher PDF from the user's own copy (workstation `~/.Documents/l2ecorrpub.pdf`); ORCID-listed, PMCID PMC11008637 | SOLE author (ORCID contributor record lists only the user) | 637 (body prose; tables, glossary, references, journal boilerplate excluded) | In fingerprint |
+| Letter to the Editor: Value-based Healthcare: Can Generative AI and LLMs be a Catalyst for Value-based Healthcare? (CORR, 2024; DOI 10.1097/CORR.0000000000003001) | Publisher PDF from the user's own copy (primo `~/.Documents/l2ecorrpub.pdf`); ORCID-listed, PMCID PMC11008637 | SOLE author (ORCID contributor record lists only the user) | 637 (body prose; tables, glossary, references, journal boilerplate excluded) | In fingerprint |
 | "First, Do No Harm" project prose (repo README, March 2025 snapshot via ORCID-listed Zenodo record 15062578, qompassai/DoNoHarm) | Zenodo archive of his GitHub repo | Porter 1st of 2 authors (Henry Mroch); prose sections only — code blocks and link lists stripped | 1,366 | In fingerprint |
 
 ## Tier B — multi-author full texts (flagged: voice blended with co-authors')
@@ -31,12 +31,12 @@ prose. Corpus text files live in `records/corpus/`.
 
 ## Quarantine — considered and excluded, with the doubt stated
 
-- `records/JGME-D-26-00893_review.md` (~5,500 words): a peer
-  review in the user's house format, but the record attributes the drafting to the assistant
+- `~/workspace/journal-reviewer/JGME-D-26-00893_review.md` (~5,500 words): a peer
+  review in the user's house format, but the record attributes the drafting to Pax
   (agent), not to the user — agent prose imitating his format is not his voice.
   Excluded from the corpus; this is also why the profile has NO peer-review
   genre section yet.
-- `records/JGME-D-26-00893_reviewer.md`: the manuscript
+- `~/workspace/journal-reviewer/JGME-D-26-00893_reviewer.md`: the manuscript
   under review (another author's work), not a review by the user. Excluded.
 
 ## ORCID-listed, full text not openly retrievable in this run

@@ -6,12 +6,12 @@
   `47036640f38e06095a97fa35ffefb699df76288b`.
 - **Licence:** MIT (repo-root LICENSE, © 2026 Chengkun Rao); the
   LICENSE file is carried in this bundle.
-- **Staged source:** the authoring machine
-  `records/`
+- **Staged source of record:** hatch
+  `~/workspace/skill-batch3-20261219/sources/repo-intake-and-plan/`
   (verbatim copy, staged under the user's approval of
   2026-12-19 18:47 PT; static staging only, nothing executed).
-- **Evaluation :** the authoring machine
-  `records/`
+- **Evaluation of record:** hatch
+  `~/workspace/skill-batch3-20261219/REVIEW-repo-intake-and-plan.md`
   (grill-me + write-a-skill passes; verdict ADAPT).
 
 ## What was kept
@@ -44,7 +44,7 @@
 2. **The project gates bolted on** (references/project-gates.md):
    licence/terms evidence recorded truthfully, a SHA-256 hash
    manifest, the model-artefact gate before any load, §3 flags
-   failing closed, target-text-is-data, and pass-brief-shaped
+   failing closed, target-text-is-data, and lane-brief-shaped
    output. Without them the skill would have landed as a weaker
    parallel intake routing around project law.
 3. **The procedure moved into the body.** Upstream's SKILL.md is a
@@ -55,6 +55,6 @@
 ## Fold candidate (loop queue, not executed)
 
 repo-intake-and-plan × the project's fathom intake flow
-(`an external guide`) — this
+(`ai-mcp-mcp-skill-over-mcp-async-operate-fathom-intake`) — this
 skill's command-inventory/classification pass is the named study
 source for a README-first front step there.

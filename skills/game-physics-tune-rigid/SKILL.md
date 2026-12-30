@@ -1,7 +1,8 @@
 ---
 name: game-physics-tune-rigid
 license: Apache-2.0
-description: Tune rigid-body physics in project titles on the fixed-step simulation — solver step rate, collision margins, friction and restitution, continuous collision for fast movers — verified by two probes re-implemented in Rust against the project sim, namely a tunnelling test and a step-rate probe. Use when bodies tunnel through geometry, jitter, stack badly, or feel wrong in ways that trace to solver parameters. Rigid bodies only — bone, spring and auxiliary-chain dynamics are a disjoint system (estate_bone_dynamics and the R-6 spring work) and are never tuned here.
+description: Tune rigid-body physics in project titles on the fixed-step simulation — solver step rate, collision margins, friction and restitution, continuous collision for fast movers — verified by two probes re-implemented in Rust against the project sim, namely a tunnelling test and a step-rate probe. Use when bodies tunnel through geometry, jitter, stack badly, or feel wrong in ways that trace to solver parameters. Rigid bodies only — bone, spring and auxiliary-chain dynamics are a disjoint system (project_bone_dynamics and the R-6 spring work) and are never tuned here.
+metadata:
 ---
 
 # Physics tuning — rigid bodies (project)
@@ -13,7 +14,7 @@ see [references/upstream-provenance.md](references/upstream-provenance.md).
 **Scope boundary, stated first because it is the commonest error in
 this area: this skill covers rigid bodies only.** Bone dynamics,
 spring chains and auxiliary-chain secondary motion are a different
-system with its own home (`estate_bone_dynamics`, the R-6 spring
+system with its own home (`project_bone_dynamics`, the R-6 spring
 derive-and-probe work, the bone-chain solver line). Nothing here —
 no solver rate, no margin, no probe — says anything about springs,
 and no spring result validates a rigid-body claim. The two systems

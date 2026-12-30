@@ -124,7 +124,7 @@ every path, and the documentation says who that is.**
 - `IAsyncDisposable` pairs with `await using`. Mixing the two —
   disposing an async resource synchronously — is a design smell to be
   resolved at the boundary, not inside a hot method.
-- Ownership transfer (a factory returning a stream the caller must
+- usership transfer (a factory returning a stream the caller must
   dispose) is stated in the return documentation (§24) and visible in
   the API shape. Undocumented transfers leak.
 - Finalizers are almost never the answer: implement them only when the
@@ -139,7 +139,7 @@ every path, and the documentation says who that is.**
   Streams, readers, writers, and database connections — scoped to the
   operation that opened them, never parked in a field "for later".
 - Engine objects (`UnityEngine.Object` and kin) are **not**
-  `IDisposable`, and its lifetime rules (Destroy, scene
+  `IDisposable`, and the engine's lifetime rules (Destroy, scene
   unload) are a separate discipline. Keep the two worlds separate in
   code and in comments: a wrapper that owns both a .NET resource and an
   engine object documents both lifetimes, or the cleanup will be
@@ -185,7 +185,7 @@ but you can retain forever and allocate relentlessly.
 ## 16. Performance
 
 Performance work is measured or it is folklore. Profile the real
-workload (BenchmarkDotNet for library code, its profiler for
+workload (BenchmarkDotNet for library code, the engine's profiler for
 gameplay code), fix the measured cost, and record the before/after
 numbers with the change.
 
@@ -442,7 +442,7 @@ One formatter owns whitespace, and its output is the law:
   parameter units and nullability meaning, return meaning, exceptions
   the member can throw, thread-safety, and disposal ownership (§14).
 - Comments explain *why* — the invariant, the bound's origin, the
-  engine quirk, the rule from this guide — never restate the code.
+  engine quirk, the rule from this guide — never rproject the code.
   A comment that would be false if the code changed is a liability;
   either tie it to a test or delete it.
 - A `TODO` names an owner and a reason, or it is not committed.
@@ -478,7 +478,7 @@ Every NuGet package is code you ship and build scripts you run:
 - Source generators and analyzers are dependencies with the same
   rules: pinned, reviewed, and their output treated as generated code
   (§3).
-- Engine packages follow its own distribution (Unity Package
+- Engine packages follow the engine's own distribution (Unity Package
   Manager, Godot addons) but the discipline is identical: exact
   versions recorded in the repo, changelogs skimmed before bumps,
   nothing auto-updating beneath a shipped build.

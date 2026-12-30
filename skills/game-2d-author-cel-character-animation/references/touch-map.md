@@ -2,19 +2,19 @@
 
 ## Engines and routes
 
-- Estate renderers under the frozen-spec law: torogao (NSFW side) /
+- Project renderers under the frozen-spec law: torogao (NSFW side) /
   lumen (SFW side) 2D paths; the discipline here is renderer-facing,
   not tied to one binary.
 - Shipping discipline: `game-authoring-author-animation` (frozen spec,
   sentinel pair, determinism gates).
 - Shading law of record: `game-3d-blender-cel-shading` (§2 stack, §7
-  palette derivation, §9 value-census gate) — shared, not restated.
+  palette derivation, §9 value-census gate) — shared, not rprojectd.
 - Production grammar for generative candidates:
   `media-animation-produce-anime`.
 
 ## Proof of record
 
-- Cel-rule + on-twos proof (intake lane, estate-authored driver):
+- Cel-rule + on-twos proof (intake lane, project-authored driver):
   hatch `~/workspace/anime-intake-batch2-20261223/proof/cel_proof.py`
   sha256 `653a113203e372c73dedd7617c5293b52f7e070228ec812b63dd95e6f22db610`;
   frame `cel_frame.png` sha256

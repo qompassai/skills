@@ -168,7 +168,7 @@ with stated lifetime, or absent. Re-check state after every suspension point
 
 One owner per `AutoCloseable`, via `try`-with-resources in acquisition
 order, closing in reverse on every path. Register cleanup as acquisition
-succeeds. Never finalization/`Cleaner`/GC for correctness. Ownership
+succeeds. Never finalization/`Cleaner`/GC for correctness. usership
 transfer (returned stream) is stated in Javadoc with the close obligation.
 Cleanup failure during another exception is suppressed on it; on the success
 path it surfaces as a real failure.
@@ -298,7 +298,7 @@ Vuln scans find known CVEs, not bad choices.
 ## 27. Arch Linux
 
 Full updates, no partial upgrades. JDKs 17/21 via `archlinux-java`; 25 on
-the workstation (Oct 2026). Gradle 9.8.1 via wrappers. Distro JDK packages preferred;
+primo (Oct 2026). Gradle 9.8.1 via wrappers. Distro JDK packages preferred;
 review AUR `PKGBUILD`s/checksums/hooks. No `sudo` package managers. XDG
 locations, untrusted cwd, no credentials in repo/cache/env/args. One
 static-analysis policy (JDT LS + Error Prone/NullAway or Checker), no global

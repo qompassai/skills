@@ -2,6 +2,7 @@
 name: game-ui-design-hud
 license: Apache-2.0
 description: Design a game's HUD and menu flow for project titles — anchor-and-container layout, one recorded scaling policy, safe-area insetting, full gamepad focus discipline, screens as a stack, and event-driven HUD state, on the project Slint + deterministic-core idiom. Use when building or fixing a HUD, menu, inventory or overlay screen; when UI breaks at other resolutions, ignores safe areas, strands a gamepad user, or polls game state every frame. Mechanical layout gates live here; whether a HUD reads well in play is the user's eye verdict, not this skill's.
+metadata:
 ---
 
 # Game UI / HUD design (project)
@@ -17,10 +18,10 @@ principles — anchors, safe area, focus discipline, screen stack,
 events over polling — are engine-independent. In the project they are
 realised on a framework-free deterministic core (layout, focus and
 stack state are core state) with a Slint surface crate rendering it,
-built separately in the the engine (NSFW) and lumen (SFW) trees; there is
+built separately in the torogao (NSFW) and lumen (SFW) trees; there is
 no cross-org shared core. Widget-API questions belong to the Slint
 implementation skill (`dev_rust_slint_work_on`); UI motion belongs to
-the frozen-spec discipline () — motion parameters live in the
+the frozen-spec discipline (D-1397) — motion parameters live in the
 hashed spec compiled to a timeline, never in live surface tweens.
 
 ## Workflow

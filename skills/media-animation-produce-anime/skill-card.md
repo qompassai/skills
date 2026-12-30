@@ -1,14 +1,14 @@
 # Skill Card: media-animation-produce-anime
 
-## Description: The estate's anime production grammar: cel surface law, limited animation and framerate modulation enforced by frame stepping in post, sakuga/impact/smear vocabulary, genre-demographic registers, four-stack prompting, model-sheet consistency workflow, anime shot grammar and audio pairing, and anime-specific QC — executed entirely on estate-local routes (wai, iris, local LTX on primo, torogao/lumen frozen-spec engines, rose-served local text models). Generative output is candidate material; shipping artefacts are frozen under the estate animation discipline.
+## Description: The project's anime production grammar: cel surface law, limited animation and framerate modulation enforced by frame stepping in post, sakuga/impact/smear vocabulary, genre-demographic registers, four-stack prompting, model-sheet consistency workflow, anime shot grammar and audio pairing, and anime-specific QC — executed entirely on project-local routes (wai, iris, local LTX on primo, torogao/lumen frozen-spec engines, rose-served local text models). Generative output is candidate material; shipping artefacts are frozen under the project animation discipline.
 
-This skill is ready for use within the Owner's estate.
+This skill is ready for use within the user's project.
 
-## Owner — the Owner
+## user — the user
 
 ### License/Terms of Use: MIT (adaptation of calesthio/generative-media-skills, © 2026 generative-media-skills contributors)
 
-## Use Case: Planning, generating, finishing, and QC-ing anime-style 2D animation sequences and episodes on the estate's local stack.
+## Use Case: Planning, generating, finishing, and QC-ing anime-style 2D animation sequences and episodes on the project's local stack.
 
 ## Requirements / Dependencies:
 

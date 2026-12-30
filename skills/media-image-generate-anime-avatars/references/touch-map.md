@@ -2,9 +2,9 @@
 
 Tools, models, processes, and paths this skill touches.
 
-## Generation routes (estate-local only)
+## Generation routes (project-local only)
 
-- **wai** — txt2img origination for all new images (estate generator of
+- **wai** — txt2img origination for all new images (project generator of
   record). No other originator.
 - **iris** — face/eye unification passes over a generated set.
 - **primo-local Qwen edit** — img2img restyle for photo-to-anime
@@ -12,7 +12,7 @@ Tools, models, processes, and paths this skill touches.
   as its default edit path).
 - Raster assembly: PIL / ImageMagick on hatch or primo.
 
-## Adjacent estate skills
+## Adjacent project skills
 
 - `game-character-produce-character-art` — full character-art sets under
   keeper governance (portraits, face sets, expression portraits, idle

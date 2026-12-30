@@ -21,14 +21,14 @@ errors in a SceneTree `_init()` hang until the deadline; headless
 | Animation construction and evaluation in code | SCRIPTABLE-HEADLESS | `--headless --script`: build `Animation` resources, add tracks/keys, evaluate with `blend_shape_track_interpolate`, or play through `AnimationPlayer.advance()` with a TYPE_VALUE track | R |
 | Asset import (textures, audio, models) | CLI-NATIVE | `--headless --path <proj> --import`. Writes `<asset>.<ext>.import` sidecars and `.godot/imported/<name>-<32 hex>.<artifact>` | R (PNG → `CompressedTexture2D` `.ctex`; WAV → `AudioStreamWAV` `.sample`) |
 | Blend-shape / morph authoring on a mesh | SCRIPTABLE-HEADLESS | Register names with `ArrayMesh.add_blend_shape`, supply one blend array per name to `add_surface_from_arrays`, drive values via `MeshInstance3D` | R |
-| C# solution build | CLI-NATIVE | `--build-solutions` (implies `--editor`). The the workstation binary is the standard build; .NET support in it is **U** (no C# project was probed) | B; U |
+| C# solution build | CLI-NATIVE | `--build-solutions` (implies `--editor`). The primo binary is the standard build; .NET support in it is **U** (no C# project was probed) | B; U |
 | Documentation dump (engine API XML) | CLI-NATIVE | `--headless --doctool <existing dir>`. A nonexistent target directory exits 1 | R (6.8 MB dump) |
 | Editor session (scene editing, node placement by hand, inspector work) | GUI-ONLY | None, by definition. Everything the project needs from an editing session must be re-expressible as a script or it is user work | — |
 | Export: data pack (`.pck`/`.zip`) | CLI-NATIVE | `--export-pack <preset> <path>` with `export_presets.cfg`. Needs **no** export templates | R (exit 0; pack runs standalone via `--main-pack`) |
-| Export: patch pack | CLI-NATIVE | `--export-patch <preset> <path>` + `--patches`. Behaviour **U** on the workstation | B; U |
-| Export: runnable build (debug/release) | CLI-NATIVE | `--export-release` / `--export-debug <preset> <path>`. Requires installed export templates; the workstation had none on 2026-11-02, so the verified behaviour is the exit-1 template error | R (failure); U (success) |
+| Export: patch pack | CLI-NATIVE | `--export-patch <preset> <path>` + `--patches`. Behaviour **U** on primo | B; U |
+| Export: runnable build (debug/release) | CLI-NATIVE | `--export-release` / `--export-debug <preset> <path>`. Requires installed export templates; primo had none on 2026-11-02, so the verified behaviour is the exit-1 template error | R (failure); U (success) |
 | Extension API dump (bindings JSON) | CLI-NATIVE | `--headless --dump-extension-api` in the target cwd (6,965,061 bytes here; 1,036 classes) | R; S |
-| Face tracking (XR) | GUI-ONLY | No terminal route. `XRFaceTracker` exists in the API dump but needs an XR runtime and a tracking device; none existed on the workstation on 2026-11-02 | S (existence); U (behaviour) |
+| Face tracking (XR) | GUI-ONLY | No terminal route. `XRFaceTracker` exists in the API dump but needs an XR runtime and a tracking device; none existed on primo on 2026-11-02 | S (existence); U (behaviour) |
 | GDExtension interface dump | CLI-NATIVE | `--dump-gdextension-interface` / `--dump-gdextension-interface-json` | B |
 | GDScript documentation dump | CLI-NATIVE | `--doctool` with `--gdscript-docs <path>` / `--gdextension-docs` | B |
 | Godot 3.x → 4.x project conversion | CLI-NATIVE [no-automation] | `--convert-3to4` rewrites a project **in place**; `--validate-conversion-3to4` reports only. Run the converter on a copy only | B; U (behaviour) |

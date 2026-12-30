@@ -2,6 +2,8 @@
 name: game-motion-add-game-feel-juice
 description: >-
   Add game-feel juice that makes 2D animation feel detailed and alive: the eight cheap techniques — anticipation, overshoot, particles, flash, shake, tumbling debris, hit-stop, warp streaks — layered over existing sprites in the 200 milliseconds around an event. None of them needs new art; they are motion, timing, and particles.
+metadata:
+  category: animation-motion
 ---
 
 
@@ -38,7 +40,7 @@ static sprite feels alive.
    headless invariant checks (references/techniques.md, "Invariant
    checks"): they prove the effects restore the game to its rest
    state. They do not judge feel — the capture at phone scale, and the
-   user's eye on it, are the verdict  for whether the
+   user's eye on it, are the verdict of record for whether the
    moment reads.
 
 ## Technique inventory
@@ -69,12 +71,12 @@ Concrete Bevy/Rust sketches: [references/bevy-notes.md](references/bevy-notes.md
 4. **Particles are pooled, never allocated per burst.** Pre-allocate the
    pool; a burst just re-arms dead particles. (Bevy: reuse entities.)
 5. **OE-1b fence — the flash is held to a hard safety rule, not
-   an optional flag ().** OE-1b SAFETY HOLD (the user,
-   2026-11-03, ): dynamic-stage transitions must be
+   an optional flag (D-785).** OE-1b SAFETY HOLD (the user,
+   2026-11-03, D-785): dynamic-stage transitions must be
    slower (epilepsy/seizure risk); persona-batch and
    dynamic-stage landings are held until slower, flicker-free
    clips pass the user's eye. `design-ui-motion-review`'s
-   OE-1b override — the gate  — makes any rapid
+   OE-1b override — the gate of record — makes any rapid
    luminance flashing or strobing pattern an automatic
    Block, in any surface. The fullscreen screen flash
    (inventory #4, techniques §4) and the 1-frame flash kept
@@ -102,7 +104,7 @@ Concrete Bevy/Rust sketches: [references/bevy-notes.md](references/bevy-notes.md
    through its non-motion channels. Independent floor, subordinate to
    the fence: any luminance flashing that is built at all stays at or
    under three flashes in any one-second window (WCAG 2.3.1). The
-   OE-1b fence in Rule 5 remains the stricter gate  for the
+   OE-1b fence in Rule 5 remains the stricter gate of record for the
    fullscreen rapid-flash form.
 
 ## Activation

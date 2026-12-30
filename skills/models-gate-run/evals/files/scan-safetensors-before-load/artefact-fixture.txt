@@ -1,0 +1,1 @@
+TEXT STAND-IN — not a real safetensors file. Stands in for a newly arrived model.safetensors so the gate-before-load workflow can be exercised without weights.

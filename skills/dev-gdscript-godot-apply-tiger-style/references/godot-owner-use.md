@@ -43,10 +43,10 @@ by hand, authoring animation curves, and playing the game yourself.
   things to check. A zero-byte source file imports as an error, not
   an asset (Azoth's probe WAV was 0 bytes; its import log shows the failure).
 - **Exports come in two kinds.** A *data pack* (`.pck`) is just the
-  project's data, packed; it needs no extra downloads and the workstation can
+  project's data, packed; it needs no extra downloads and primo can
   make one (**R**). A *runnable export* (an actual game binary)
   additionally needs Godot's **export templates**, which are a
-  separate download and were **not installed on the workstation** on
+  separate download and were **not installed on primo** on
   2026-11-02 (**S**, **R**):
   the export stops with an error naming the missing template files.
   Installing them is your call, from the editor's Manage Export
@@ -102,7 +102,7 @@ echo $?                    # the packed game runs standalone        (R)
 ```
 
 ```bash
-# 7. What a runnable export needs (failed on the workstation on 2026-11-02).
+# 7. What a runnable export needs (failed on primo on 2026-11-02).
 timeout 120 godot --headless --path /abs/proj \
   --export-release "Linux/X11" /abs/out/game.x86_64
 # expect: exit 1, stderr names …/export_templates/4.7.2.stable/

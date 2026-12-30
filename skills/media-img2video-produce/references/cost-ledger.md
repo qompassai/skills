@@ -10,7 +10,7 @@ come from secondary sources only — treat them as leads, not facts.
 
 | Provider / model | Price | Source |
 | --- | --- | --- |
-| Runway `gen4_turbo` (API) | $0.05 / output second | Runway developer pricing via API profiles, 2026-10-12; matches the assistant's earlier verified range $0.05–0.12/s |
+| Runway `gen4_turbo` (API) | $0.05 / output second | Runway developer pricing via API profiles, 2026-10-12; matches Pax's earlier verified range $0.05–0.12/s |
 | Runway `gen4.5` (API) | $0.12 / output second | Same as above |
 | Runway API account terms | $10 minimum top-up; developer credits are separate from app subscription credits and do not expire | Runway developer docs (docs.dev.runwayml.com) |
 | MiniMax Hailuo-2.3 (direct API) | $0.28 per 768P 6 s; $0.56 per 768P 10 s; $0.49 per 1080P 6 s | platform.minimax.io pay-as-you-go pricing page (primary) |

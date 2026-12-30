@@ -14,7 +14,7 @@ The module is **not** shipped inside this skill bundle.
   `@google/model-viewer/-/model-viewer-3.5.0.tgz`)
 - sha256: `8923739c8c1b4a02dd9c8cf66da5c2a448235cb5e49e439dd7bbba944ba4fbe1`
 - SRI (sha384, base64): `Ftcjj/GNLxPvzNDftO/oryXB9aGxsGZY9JGqsXG0uUKgQDl9RfDgsx9NJ/4IVNPe`
-- Project: https://github.com/google/model-viewer (HEAD at
+- Project: https://github.com/google/model-viewer (HEAD of record at
   adoption review: 13c3c982)
 - Licence: Apache-2.0 — full text in `MODEL-VIEWER-LICENCE.txt`
   beside this note (the package's own LICENSE file, kept in the
@@ -23,7 +23,8 @@ The module is **not** shipped inside this skill bundle.
 
 History: adopted 2026-12-13 for the verdict-pack template under the
 X-review S-5 adoption, originally vendored into this directory.
-**Un-vendored 2026-12-25**: the vendored copy was 935,174 B — this
+**Un-vendored 2026-12-25** (skills.sh residual cure B1, user
+ruling): the vendored copy was 935,174 B — the qompassai/skills
 repo's sole file over 400 KB and the one anomaly on the only skill
 skills.sh refused to index (539/540). The pinned reference serves
 byte-identical code (the SRI hash is the proof, checked by the

@@ -7,7 +7,7 @@ agent) can find every instrument without searching.
 
 | Thing | Where |
 |-------|-------|
-| Blender of record | primo `/opt/Blender/bin/blender` — 5.3.0 (estate full build; the IK-safe build). Headless: `--background --python <driver.py> -- <args>` |
+| Blender of record | primo `/opt/Blender/bin/blender` — 5.3.0 (project full build; the IK-safe build). Headless: `--background --python <driver.py> -- <args>` |
 | Proof seat (intake) | primo `~/.local/share/pax/anime-style-intake-20261223/` — driver + renders from the 2026-12-23 procedure proof |
 | Intake record | hatch `~/workspace/anime-style-intake-20261223/RECORD.md` (sealed) — grill verdict, proof evidence, hashes |
 
@@ -18,7 +18,7 @@ agent) can find every instrument without searching.
 | `custom.blender` connector (`~/workspace/custom-connectors/custom.blender/CONNECTOR.md`) | Census GLB/.blend, extract embedded images, render single frames headlessly with script auto-execution off — the safe first look at an unfamiliar .blend |
 | Blender Python (`bpy`) via a driver script | The build route: materials, modifiers, rig, render. Driver discipline: `dev-python-blender-apply-tiger-style` |
 
-## Related estate skills
+## Related project skills
 
 | Skill | Relation |
 |-------|----------|

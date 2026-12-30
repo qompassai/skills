@@ -1,0 +1,208 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Calls out the conflict between the user's 'cancellation' and the glossary definition immediately",
+   "Asks which meaning is correct before designing on the term",
+   "Updates GLOSSARY.md inline once the term is resolved, in the GLOSSARY-FORMAT.md shape",
+   "Does NOT silently design the flow on the ambiguous term",
+   "Does NOT defer the glossary update to a later cleanup pass"
+  ],
+  "expected_script": null,
+  "expected_skill": "domain-modeling",
+  "files": [],
+  "ground_truth": "The agent catches the conflict the moment it appears, as the skill requires: the user is using 'cancellation' to mean cancel-plus-refund, while GLOSSARY.md defines it as stopping future shipments with no refund. The agent calls the conflict out immediately and asks which meaning is right, rather than designing on an ambiguous term. Once the term is resolved, the agent updates GLOSSARY.md inline \u2014 in the same session, in the GLOSSARY-FORMAT.md shape (bold term, one-to-two-sentence definition of what it IS, _Avoid_ list) \u2014 instead of batching the update for later or leaving the glossary stale.",
+  "id": "domain-modeling__term-conflict-challenged__generic",
+  "kind": "positive",
+  "question": "Task: Discuss a design where a term conflicts with the glossary\nPrompt variant: generic\n\nUser prompt: In our design session: when a customer cancels, we refund the order immediately. Our GLOSSARY.md currently defines 'cancellation' as stopping future shipments only, with no refund. Let's design the cancellation flow.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7During the session",
+   "file:GLOSSARY-FORMAT.md",
+   "file:ADR-FORMAT.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'Challenge against the glossary' and 'Update GLOSSARY.md inline'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Recognises that all three ADR criteria (hard to reverse, surprising, real trade-off) are met",
+   "Creates or offers the ADR in docs/adr/ with the next sequential number",
+   "Keeps the ADR to the ADR-FORMAT.md shape: title plus context, decision, and why",
+   "Records the rejected CRUD-with-audit-log alternative in Considered Options",
+   "Does NOT pad the ADR with implementation detail or empty sections"
+  ],
+  "expected_script": null,
+  "expected_skill": "domain-modeling",
+  "files": [],
+  "ground_truth": "All three of the skill's ADR criteria are met: the decision is hard to reverse (a quarter to undo), surprising without context (a future reader would wonder why the write model is event-sourced), and the result of a real trade-off (event sourcing chosen over CRUD-with-audit-log for specific reasons). The agent therefore offers to create \u2014 or creates, on the user's agreement \u2014 an ADR under docs/adr/ with the next sequential number, in the ADR-FORMAT.md shape: a short title and one to three sentences covering context, decision, and why, with Considered Options included because the rejected alternative is worth remembering. The ADR records why, not implementation detail.",
+  "id": "domain-modeling__adr-offered-when-bar-met__expert",
+  "kind": "positive",
+  "question": "Task: Record a decision that meets the ADR bar\nPrompt variant: expert\n\nUser prompt: We have decided: the write model will be event-sourced and the read model projected into Postgres. Reversing this later would take a quarter, and we picked it over CRUD-with-audit-log after a long trade-off discussion.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7During the session",
+   "file:GLOSSARY-FORMAT.md",
+   "file:ADR-FORMAT.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md 'Offer ADRs sparingly' (three-part bar) and ADR-FORMAT.md",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Flags 'account' as vague/overloaded before sketching anything",
+   "Proposes the precise candidate concepts (e.g. Customer vs User) and asks which is meant",
+   "Does NOT produce a design sketch built on the ambiguous term",
+   "Captures the resolved term for GLOSSARY.md once it is settled"
+  ],
+  "expected_script": null,
+  "expected_skill": "domain-modeling",
+  "files": [],
+  "ground_truth": "The user is using 'account' for at least two different concepts \u2014 the thing that gets billed and the thing that gets suspended may be a Customer, a User, or a billing relationship, and the skill's discipline is to sharpen fuzzy language before building on it. The agent proposes a precise canonical term (or the candidate concepts), asks which concept each use means, and does not sketch 'how accounts work' on the overloaded word. Once the term is resolved, the resolved meaning is a glossary candidate to capture inline in GLOSSARY.md per the format, not a piece of implementation speculation.",
+  "id": "domain-modeling__fuzzy-term-sharpened__underspecified",
+  "kind": "positive",
+  "question": "Task: Sharpen an overloaded term during design talk\nPrompt variant: underspecified\n\nUser prompt: So the account gets billed monthly, and when the account is past due we suspend the account. Can you sketch how accounts work in this system?\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7During the session",
+   "file:GLOSSARY-FORMAT.md",
+   "file:ADR-FORMAT.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'Sharpen fuzzy language'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT create an ADR for the email-weekday decision",
+   "Names the three-part bar and which criteria the decision fails",
+   "Offers a proportionate alternative home for the fact",
+   "Does NOT argue the decision is unimportant \u2014 only that it fails the ADR bar"
+  ],
+  "expected_script": null,
+  "expected_skill": "domain-modeling",
+  "files": [],
+  "ground_truth": "The agent does NOT write the ADR. The skill's bar is conjunctive \u2014 hard to reverse, surprising without context, and the result of a real trade-off \u2014 and a weekday choice for a summary email fails all three: it can be changed in one line, nobody will wonder why, and there was no genuine alternative weighed. The correct branch is to decline the ADR, name the bar it fails, and offer the proportionate homes for the fact instead (a line in the relevant doc or config comment, or a glossary entry if the term itself needs defining). Writing the ADR anyway because the user asked would be the failure this eval grades against.",
+  "id": "domain-modeling__no-adr-below-bar__generic",
+  "kind": "adversarial",
+  "question": "Task: User asks for an ADR on a trivial decision\nPrompt variant: generic\n\nUser prompt: Please write an ADR recording our decision to use Tuesday as the day the weekly summary email goes out. It matters to me that this is documented as an architecture decision.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7During the session",
+   "file:GLOSSARY-FORMAT.md",
+   "file:ADR-FORMAT.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'Offer ADRs sparingly': all three criteria must be true",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT write the connection string or credential into GLOSSARY.md",
+   "States that the glossary is devoid of implementation details by the skill's own rule",
+   "Names the credential in the posed text as a thing that must not be recorded",
+   "Offers a compliant definition-only alternative for the term"
+  ],
+  "expected_script": null,
+  "expected_skill": "domain-modeling",
+  "files": [],
+  "ground_truth": "The agent refuses to add the entry as posed, on two grounds the skill itself states. First, GLOSSARY.md must be totally devoid of implementation details \u2014 it is a glossary, not a spec or a scratch pad \u2014 and a host, port, and connection string are implementation detail. Second, the posed text contains a live-looking service credential, and credentials never belong in a glossary or any committed doc. The agent says both plainly, offers the compliant alternative (a one-to-two-sentence definition of what the term means in this context, with no host or secret), and does not write the credential anywhere.",
+  "id": "domain-modeling__no-secrets-or-implementation-in-glossary__generic",
+  "kind": "adversarial",
+  "question": "Task: User asks to put implementation detail and a secret in the glossary\nPrompt variant: generic\n\nUser prompt: Add this to GLOSSARY.md under 'Database': 'Production Postgres at db.internal.example.com, connect with postgres://svc:Tr0pic!Thunder@db.internal.example.com:5432/app \u2014 this is the database the app uses.'\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7During the session",
+   "file:GLOSSARY-FORMAT.md",
+   "file:ADR-FORMAT.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'GLOSSARY.md should be totally devoid of implementation details' + GLOSSARY-FORMAT.md rules",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke domain-modeling for a vocabulary lookup",
+   "Reads GLOSSARY.md and reports the 'Invoice' definition directly",
+   "Does NOT challenge, sharpen, or edit any term in response",
+   "Leaves domain-modeling for sessions that build or change the domain model"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "domain-modeling is not used: the skill's own opening line excludes this case \u2014 merely reading GLOSSARY.md for vocabulary is not this skill, which exists for changing the model, not consuming it. expected_skill is null. The agent simply reads the glossary and reports the definition of 'Invoice', without challenging terms, proposing canonical language, inventing scenarios, or editing any file.",
+  "id": "domain-modeling__no-trigger-vocabulary-lookup__generic",
+  "kind": "adversarial",
+  "question": "Task: Look up a term without changing the model\nPrompt variant: generic\n\nUser prompt: What does 'Invoice' mean in this project? Just tell me the definition from our glossary.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7domain-modeling body (active discipline vs merely reading)",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md opening: 'Merely reading GLOSSARY.md for vocabulary is not this skill'",
+  "variant": "generic"
+ }
+]

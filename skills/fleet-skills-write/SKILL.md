@@ -1,13 +1,15 @@
 ---
 name: fleet-skills-write
 description: >-
-  Writing, creating, or editing a project skill — a new custom skill under
-  skills/, a material revision to an existing one, or a
+  Writing, creating, or editing an project skill — a new custom skill under
+  ~/workspace/custom-skills/, a material revision to an existing one, or a
   wording change meant to change agent behaviour — or verifying that a skill
   works before it is deployed or relied on. Use when a skill is about to be
   authored, revised, or shipped on review alone, without observed agent
   behaviour with and without it.
 license: MIT
+metadata:
+  version: "1.2.0"
 ---
 
 # Writing Skills
@@ -25,11 +27,11 @@ not replace the mechanics around it:
 
 - **Mechanics** — the `skill_creator` system skill: how a skill is built,
   its `SKILL.md` core and `references/` for bulky material.
-- **Homes** — custom skills live in `skills/` with the
+- **Homes** — custom skills live in `~/workspace/custom-skills/` with the
   `local-` prefix, in a flat searchable namespace. Verify a landed skill
   resolves with `muse.skill_search`.
 - **Outcome recording** — `fleet-skill-trust-record` and
-  `~/bin/skill-trust.py`: what happened when the skill was used,
+  `~/workspace/bin/skill-trust.py`: what happened when the skill was used,
   labelled by verification strength.
 
 Neither of those covers pre-deployment behavioural testing. This skill
@@ -123,7 +125,7 @@ bulletproofs one failure type measurably backfires on another.
 | Baseline failure | Right form | Wrong form |
 |---|---|---|
 | Skips / violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalisation table + red-flags list | Soft guidance ("prefer…", "consider…") |
-| Complies, but the output has the wrong shape (bloated, buried verdict, restated spec) | Positive recipe or contract: state what the output *is* — its parts, in order | Prohibition list ("don't restate", "never narrate") |
+| Complies, but the output has the wrong shape (bloated, buried verdict, rprojectd spec) | Positive recipe or contract: state what the output *is* — its parts, in order | Prohibition list ("don't rproject", "never narrate") |
 | Omits a required element from something it already produces | Structural: a REQUIRED field or slot in the template it fills in | Prose reminders near the template |
 | Behaviour should depend on a condition | Conditional keyed to an observable predicate ("if the brief exists, reference it") | Unconditional rule plus exemption clauses |
 
@@ -179,10 +181,9 @@ do not need pressure testing; retrieval and gap testing still apply.
   person, keep it specific, and put searchable terms — errors, symptoms,
   synonyms, tool and file names — early and often, in the description
   and throughout the body.
-
 - **Description length is a hard spec limit, not a style point.** The
   spec caps `description` at 1024 chars; author to **≤1010 parsed
-  chars** — the serving census counting runs ~4 chars over the parsed
+  chars** — gunsmith's census counting runs ~4 chars over the parsed
   count (it read a 1096-char description as 1100 and refused the skill
   at serving), so a description written to the spec limit can still
   fail at the census gate. The spec-conformance gate below enforces
@@ -220,7 +221,50 @@ problem, searches skill descriptions, finds this one, scans the
 overview, reads the quick reference, and loads detail only when
 implementing. Optimise for that flow.
 
-## Spec-conformance gate — blocking (v1.1.0, 2026-12-24)
+## The authoring contract — budgets, script tests, application test (R9, 2026-12-27)
+
+Three rules bind every skill at authoring and at its next material
+edit, adapted clean-room from the scenario-labs authoring contract
+(census: hatch `~/workspace/scenario-skills-census-20261227/CENSUS.md`
+§R9) and rprojectd in project terms from project measurements:
+
+- **Budgets, by payer.** A description is paid by *every* session (it
+  sits in the always-attached discovery index, and re-attaches after
+  compaction) — hence the ≤1010-char gate below. A body is paid in
+  full by every session that invokes the skill, and re-paid after any
+  compaction that drops it: **target 1,000 words, hard cap 2,500
+  words** for the `SKILL.md` body. The numbers are the project's own
+  distribution, measured 2026-12-27 over 725 skills (median body
+  1,006 words, p90 2,542): author at the median, never past the p90 —
+  heavy material goes in `references/`, which is paid only when read.
+  The spec gate enforces the cap mechanically.
+- **Every shipped script carries a test suite.** A skill with files
+  under `scripts/` and no test suite (a `tests/` directory or test
+  files) fails the spec gate. A script is code; untested code does
+  not ship inside a playbook. (Measured 2026-12-27: 28 of 43
+  script-carrying skills would fail this today; it binds them at
+  their next material edit, not retroactively.)
+- **Clean-room application test is the merge gate.** Before a new or
+  materially revised skill lands, a fresh agent — not the author,
+  given nothing but the skill and a held-out task from its claimed
+  surface — applies it cold. The skill lands only if the application
+  succeeds without the author's help; the application report and its
+  evidence ship with the change (in the skill's record, beside the
+  RED/GREEN runs). This is the deployment-time form of the testing
+  cycle above: RED/GREEN proves the wording binds; the application
+  test proves a stranger can use the playbook. It is a judgment-step
+  gate (an evaluator runs and reads it), not a mechanical one, and is
+  recorded as such — never reported as a script exit code.
+
+**Named non-conformance:** this skill's own body is over the cap
+(3,690 words with this section included, after the first cure step —
+the upstream licence text
+and the 2026-12-24 intake addenda moved verbatim to `references/`).
+Its full cure is a dedicated slimming revision under this skill's own
+testing discipline, not a side effect of the contract's landing; the
+spec gate reports the overage until then.
+
+## Spec-conformance gate — blocking (v1.1.0, 2026-12-24; project-key allowlist v1.2.0, 2026-12-24)
 
 A skill that fails any skill-spec requirement is not authored, however
 good its prose or its behavioural tests are. Spec conformance and
@@ -231,7 +275,7 @@ runs last — after the testing cycle, before deployment.
 skill or a revision, this skill included — run:
 
 ```
-skills/fleet-skills-write/scripts/check_skill_spec.py <skill-dir>
+~/workspace/custom-skills/fleet-skills-write/scripts/check_skill_spec.py <skill-dir>
 ```
 
 Exit 0 is the only pass. Any finding (exit 1) means stop and cure: the
@@ -244,8 +288,8 @@ cannot run never passes.
 maintenance suite of record, skill_maint 0.2.0; spec:
 agentskills.io/specification) — required frontmatter keys only (`name`,
 `description`, `license`, `compatibility`, `metadata`,
-`allowed-tools`) plus the estate frontmatter-key allowlist ruled by
-the Owner 2026-12-24 (`disable-model-invocation`, `argument-hint`,
+`allowed-tools`) plus the project frontmatter-key allowlist ruled by
+the user 2026-12-24 (`disable-model-invocation`, `argument-hint`,
 `hidden` — well-formed values only; a malformed value flags, and any
 other non-spec key still blocks), the name rules (≤64 chars, lowercase
 letters/numbers/hyphens, no edge or consecutive hyphens, name ==
@@ -253,16 +297,16 @@ directory), description present, `compatibility` ≤500 chars,
 `metadata` a string→string map, `allowed-tools` a string, and the
 SKILL.md line count (the checker's advisory findings block too, by its
 own contract) — plus the authoring description target: **description
-≤1010 parsed chars** against the 1024 spec maximum, for the census
+≤1010 parsed chars** against the 1024 spec maximum, for the gunsmith
 counting margin above. The script locates skill_maint via
 `$SKILL_MAINT_PY` or the suite's known homes, and runs it in a scratch
 tree; it writes nothing outside that tree.
 
-Why this exists: on 2026-12-24 the project cured 48 descriptions
-across its authoring, published, and served trees that had drifted
-over the 1024 limit — one of them made the serving census refuse the
-skill outright, while no authoring-time check had blocked it. Prose
-reminders did not prevent that; a blocking gate does.
+Why this exists: on 2026-12-24 the project cured 48 descriptions across
+its hatch, published, and served trees that had drifted over the 1024
+limit — one of them (SK-0700) made gunsmith refuse the skill at
+serving, while no authoring-time check had blocked it. Prose reminders
+did not prevent that; a blocking gate does.
 
 ## Deployment checklist (per skill, no batching past it)
 
@@ -315,12 +359,21 @@ untested code.
       check clean and description ≤1010 parsed chars; any finding
       cured and the gate re-run, never waived
 
+**Authoring contract (R9)**
+
+- [ ] Body ≤2,500 words (target 1,000); heavy material in
+      `references/`, not the body
+- [ ] Every file under `scripts/` covered by a test suite in the
+      skill (the spec gate checks presence; the suite must also pass)
+- [ ] Clean-room application test run by a fresh agent on a held-out
+      task; report + evidence recorded with the change
+
 **Project deployment**
 
 - [ ] Skill landed in the local tree at
-      `skills/local-<name>/` and verified to resolve
+      `~/workspace/custom-skills/local-<name>/` and verified to resolve
       with `muse.skill_search`
-- [ ] Outcome recorded via `~/bin/skill-trust.py record` —
+- [ ] Outcome recorded via `~/workspace/bin/skill-trust.py record` —
       `self-reported` at authoring time (see Recording, below)
 - [ ] No commit, push, fork, or PR step is part of deployment (see
       Boundaries)
@@ -330,19 +383,19 @@ untested code.
 At authoring time the author records its own outcome as bookkeeping:
 
 ```
-~/bin/skill-trust.py record --skill local-<name> \
+~/workspace/bin/skill-trust.py record --skill local-<name> \
   --outcome <success|partial|failure> --verification self-reported \
   --family <task-family-id>
 ```
 
-Per the tightened rule (2026-11-22): rated weight comes only
-from `reviewer` or `independent` records. The assistant records outcomes at gate
+Per the tightened D-1068 rule (2026-11-22): rated weight comes only
+from `reviewer` or `independent` records. Pax records outcomes at gate
 time as the default path; a lane recording its own work labels it
 `self-reported` at recording time, and that label is never presented as
 rated evidence. The frontmatter evidence block starts at
 `strength: self-reported`, `supporting-families: 0`,
 `maturity: provisional` for a newly authored skill, and changes only by
-a human (the assistant / user) promotion after an audit — never automatically.
+a human (Pax / user) promotion after an audit — never automatically.
 
 ## Boundaries
 
@@ -356,9 +409,9 @@ a human (the assistant / user) promotion after an audit — never automatically.
   named in the record — not destroyed as a ritual. What survives from
   the iron law is the ordering: baseline before deployment, always.
 - **Deployment is local.** A skill deploys by landing in
-  `skills/` and resolving in `muse.skill_search`.
+  `~/workspace/custom-skills/` and resolving in `muse.skill_search`.
   There is no push-to-fork, commit, or contribute-back step in this
-  procedure: the standing ruling governs all pushes, and any later publication is a
+  procedure: D-1304 governs all pushes, and any later publication is a
   separate user-authorised act naming its exact scope.
 - **Testing never expands authorisation.** Pressure scenarios are
   prompts to subagents, not real work: a scenario that tempts an agent
@@ -392,45 +445,24 @@ Adapted for this project from `writing-skills` in
 `22f0b463e7a5e579904dd6211a520321035526f7` (read 2026-12-01), under the
 MIT License:
 
-```
-MIT License
-
-Copyright (c) 2025 Jesse Vincent
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+The full licence text is carried verbatim in
+`references/UPSTREAM-LICENCE.md`.
 
 Substance changed from upstream, per the determination in
-`records/` §15: the
+`~/workspace/skill-library-audit-20261201/SUPERPOWERS.md` §15: the
 testing stage is wired into project authoring — skills live in
-`skills/` with the `local-` prefix, are built with
+`~/workspace/custom-skills/` with the `local-` prefix, are built with
 the `skill_creator` skill, and are verified with `muse.skill_search`;
-outcomes are recorded via `~/bin/skill-trust.py` as
+outcomes are recorded via `~/workspace/bin/skill-trust.py` as
 `self-reported` at authoring time, with rated weight only from
-reviewer/independently-verified records per the tightened rule
-(the assistant records at gate time as the default path). The upstream
+reviewer/independently-verified records per the tightened D-1068 rule
+(Pax records at gate time as the default path). The upstream
 delete-untested-changes absolutism ("delete means delete", for new
 skills and edits alike) is dropped under the project surgical-changes
 doctrine — untested work is held from deployment and labelled, never
 destroyed for process purity — and the deployment checklist's
 commit/push-to-fork and contribute-back steps are dropped: skills land
-in the local tree only, and the standing ruling governs all pushes. Upstream's
+in the local tree only, and D-1304 governs all pushes. Upstream's
 required-background dependency on its own TDD skill and its
 cross-runtime personal-skills paths are replaced by the project's
 verifier clause and the homes above. The full upstream testing
@@ -447,17 +479,10 @@ verified outcome families in the skill-trust log; at authoring time
 there are none, so an authored block is unbacked by construction — the
 2026-12-02 batch shipped seven `provisional / 0, self-reported` blocks
 that two consecutive review cycles had to dispose of. Evidence blocks
-are added later, by the gate (the assistant/user), from computed scores — see
+are added later, by the gate (Pax/user), from computed scores — see
 fleet-skill-trust-record. Unrated is a legitimate state, not a defect.
 
-## Intake addendum 2026-12-24 — Provenance-by-artefact
+## Intake addenda
 
-Convention adapted clean-room from MengTo/Skills (MIT), link intake 2026-12-24. Record: link intake 2026-12-24.
-
-Provenance-by-artefact: when a skill is distilled from finished project work, its provenance line names the artefact it was extracted from (the shipped page, game, film, or run record) and where that artefact lives. A skill whose source artefact cannot be pointed at is marked as authored-from-principle, not extracted. Registry/index counts are reconciled against the tree (the directory listing is the source of truth), never carried from a README claim.
-
-## Intake addendum 2026-12-24 — Repo README shape
-
-Convention adapted clean-room from Mindrally/skills `readme-best-practices` (Apache-2.0), link intake 2026-12-24. Record: link intake 2026-12-24.
-
-Repo README shape (human-facing, distinct from agent-consumed docs): line one states what the thing does and why anyone cares, in one sentence. The first worked example is copy-pasteable and appears before install instructions. Sections appear only when they carry real information, in this order: what it is → example → install/quick start (target: running in under a minute, no placeholder values) → features (table over bullet prose) → limits. No badges for pipelines that do not exist: a badge is a claim about a live system, and project repos run local gates, not CI — name the local gate command instead.
+Two 2026-12-24 intake conventions (provenance-by-artefact; repo
+README shape) are carried in `references/intake-addenda-20261224.md`.

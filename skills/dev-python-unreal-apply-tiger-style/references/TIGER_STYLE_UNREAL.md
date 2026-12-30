@@ -5,16 +5,16 @@ the operational core; this file carries the reasoning, the census,
 and the registers. When the two disagree, this file wins.
 
 Version basis: **Unreal Engine 5.8.0 source build** at `/opt/Unreal`
-on the workstation (**S**: `Engine/Build/Build.version` — Major 5, Minor 8,
+on primo (**S**: `Engine/Build/Build.version` — Major 5, Minor 8,
 Patch 0, Branch `UE5`). Azoth's drafts rest on the upstream 5.8
 documentation set and report **5.8.4** as the latest upstream
 hotfix (forum post dated 2026-10-20 — **A/D**). Epic publishes no
 per-hotfix docs, so the 5.8 pages apply across 5.8.x; this guide
 rests on the **installed 5.8.0** wherever a claim is load-bearing
 and names 5.8.4 only as Azoth's reported latest. Evidence marks:
-**R** run-verified on the workstation 2026-11-02 · **S** static read of an
+**R** run-verified on primo 2026-11-02 · **S** static read of an
 installed file 2026-11-02 · **D** official documentation as cited
-by Azoth (his staged docs tree no longer exists on the workstation; the
+by Azoth (his staged docs tree no longer exists on primo; the
 citations cannot be re-read there) · **A** Azoth draft claim with
 attribution · **U** UNVERIFIED. Sections are alphabetical wherever
 content allows; the workflow runs are sequential by meaning.
@@ -41,7 +41,7 @@ route; Seahawk or the user's hands). Rows alphabetical.
 | Resave / world-partition builders | SCRIPTABLE-HEADLESS | Builder commandlets, e.g. resave with `-ActorClass=` filters (**D** [A]) |
 | Blueprint graph authoring (visual) | GUI-ONLY | No headless authoring route. Downstream MCP exposes `write_graph_dsl` (execute-class, default-deny via Seahawk). Named plainly: visual Blueprint editing is GUI work |
 | Control Rig graph authoring | GUI-ONLY | Rig graphs are asset data edited in the Editor; no verified headless route (**U** for any scripted path) |
-| Level / viewport composition | GUI-ONLY | Placing and framing in the viewport is GUI work; actor transforms are scriptable via Python once a level is loaded, but composition judgement is the user's eye ( visual gate) |
+| Level / viewport composition | GUI-ONLY | Placing and framing in the viewport is GUI work; actor transforms are scriptable via Python once a level is loaded, but composition judgement is the user's eye (D-221 visual gate) |
 | Material graph authoring (visual) | GUI-ONLY | Node-graph editing is GUI work; material *parameters* are scriptable |
 | MetaHuman assembly | GUI-ONLY | MetaHuman Creator/assembly is GUI + content-side; internals **U** (facial register) |
 | Niagara authoring (visual) | GUI-ONLY | Emitter/module graphs are GUI work |
@@ -69,7 +69,7 @@ the golden suite below is its gate — the suite as a suite was
   record (`bImportMorphTargets` explicit — **S**,
   `FbxSkeletalMeshImportData.h:89-91`); re-import of the same FBX
   with the same record must yield the same asset census.
-- **uasset-to-gltf v1** — export for ~/app consumption;
+- **uasset-to-gltf v1** — export for lumen/Torogao consumption;
   the census, not the binary, is the equivalence record where
   byte-determinism does not hold.
 - **Deterministic GUIDs:** a converter never accepts a fresh
@@ -112,8 +112,8 @@ are resolved by static read this leg (**S**,
    module's engine-*bootstrap* action does bound itself —
    `ENGINE_BOOTSTRAP_TIMEOUT_MS` via `run_bounded` — which makes
    the packaging path's missing bound a plain inconsistency.)
-   Rule: until the assistant's pass adds a bound, every caller wraps UAT
-   in an outer `timeout`. This is a finding for the assistant's pass; this
+   Rule: until Pax's lane adds a bound, every caller wraps UAT
+   in an outer `timeout`. This is a finding for Pax's lane; this
    leg changed nothing in the live config.
 2. **GUI editor path only — CONFIRMED.** `config.lua:52-59`:
    `editor_binary()` returns the GUI `UnrealEditor` on every
@@ -161,9 +161,9 @@ opened in the Editor. The study surface is files: `.uasset` /
 `.umap` bytes read statically, cooked-content listings, string
 and class censuses taken without loading the project.
 
-What the engine (the singular build engine, ) adopts, adapts,
+What Torogao (the singular build engine, D-457) adopts, adapts,
 or improves from Unreal, per
-`~/app` — Unreal is the map's
+`sources/TOROGAO-UNIFIED-ENGINE-MAP.md` — Unreal is the map's
 **eighth engine class** (the census row-41 line): animation
 (AnimBP/state-machine layering, curve-driven morphs by name,
 pose assets), asset pipeline (Interchange-style importer
@@ -174,13 +174,13 @@ MCP/editor brokering (Seahawk's class-table + decide() pattern
 is the project's reference broker shape), and rendering
 (MRQ-style offline render queues as the model for deterministic
 gate renders). Source engines are study targets only; nothing
-here makes Unreal a build dependency of the engine.
+here makes Unreal a build dependency of Torogao.
 
 Where an asset pipeline is described, the **graphics-enhancement
-pass convention ()** applies as an obligation: enhancement
+pass convention (D-505)** applies as an obligation: enhancement
 is a named, separate pass over studied assets, never silently
 folded into extraction. (As in the Aseprite and Unity legs, the
- text itself is not staged anywhere this leg could read;
+D-505 text itself is not staged anywhere this leg could read;
 it is recorded as an obligation, not invented.)
 
 ## Tiger Style treatment
@@ -217,7 +217,7 @@ bounded work; no hidden behaviour.
 
 ## USE — agents via Seahawk / GUI
 
-Seahawk is deployed on the workstation at `~/.local/bin/seahawk` with
+Seahawk is deployed on primo at `/opt/seahawk/bin/seahawk` with
 config `~/.config/seahawk/seahawk.toml` (0600) (**S**): a
 born-modern rmcp broker fronting UE 5.8's built-in MCP server at
 `http://127.0.0.1:8123/mcp` (downstream timeout 30 s), token auth
@@ -265,7 +265,7 @@ The GUI ladder, and what each rung may do:
   loop with theodolite/periscope diagnostics, lint, and format
   verdicts; it has no write path.
 
-Capture/verification discipline for GUI work (): state
+Capture/verification discipline for GUI work (D-221): state
 what SHOULD be seen before acting, capture from the final
 surface at a size a person actually views, compare seen vs
 should per item. A screenshot without the expected-vs-seen
@@ -276,7 +276,7 @@ a live ladder run stays a lab-session act, not a guide claim.
 
 ## USE — the user
 
-Plain version first: Unreal on the workstation is a source build you drive
+Plain version first: Unreal on primo is a source build you drive
 from the terminal. You almost never need to open the Editor GUI
 to get project work done — censuses, imports, cooks, and packages
 all run headless — and you should treat any Unreal project you
@@ -317,7 +317,7 @@ Alphabetical; each item names the missing evidence.
   staged doc page was missing from Azoth's set.
 - Control Rig → morph driving and lid constraints — facial
   register; rig graphs are asset data.
--  graphics-enhancement pass text — not staged anywhere
+- D-505 graphics-enhancement pass text — not staged anywhere
   readable; recorded as an obligation only.
 - Downstream toolset read-only classification per shipped
   toolset — the docs do not classify them (Azoth); Seahawk's
@@ -333,7 +333,7 @@ Alphabetical; each item names the missing evidence.
   asset; MetaHuman internals — facial register.
 - Multi-process cook false-success fix status in 5.8 — the
   cited page says UE 5.4.
-- Offscreen (`-nullrhi`-off) render behaviour on the workstation — this
+- Offscreen (`-nullrhi`-off) render behaviour on primo — this
   leg ran `-nullrhi` only; no render probe.
 - Project-level `init_unreal.py` auto-run as a *run* — the
   engine-plugin side is **R**-corroborated (Probe 4); the

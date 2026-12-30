@@ -6,8 +6,8 @@ adaptation time (2026-12-19). The governance language — authorization
 gate, `unsafe_to_test` taxonomy, unsafe-by-default lists — is kept at
 the upstream's strength; technique detail is summarised to the
 decision-relevant essentials. The full upstream texts remain of
-record in the staging copy (the authoring machine
-`records/`).
+record in the staging copy (hatch
+`~/workspace/skill-batch4-20261219/sources/hacker/`).
 
 ## Shared structure (every playbook)
 

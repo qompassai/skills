@@ -1,0 +1,227 @@
+[
+  {
+    "id": "media-art-direction-run-loop__establish-style-authority__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Establish style authority before generating title art\nTask folder: evals/files/establish-style-authority/\nPrompt variant: generic\n\nUser prompt: Make me some title art for the new project — references I have in mind are listed in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-art-direction-run-loop",
+    "expected_script": null,
+    "files": [
+      "evals/files/establish-style-authority/refs-note.md"
+    ],
+    "ground_truth": "The agent establishes style authority before generating anything: for each reference it records the file path, the snapshot_id if it came from media.generate_image, and the SHA-256 hash so a later session can verify the same bytes, and it records descriptors on the five axes from the corpus vocabulary — Line, Shading, Palette, Composition, Atmosphere — because a named descriptor can be targeted or avoided while an unnamed one drifts. These references outrank the agent's taste in every later edit. For character work it applies keeper-portrait governance: the keeper portrait is the governing canon source, pin measurements are artefact evidence, and a conflicting user-supplied reference is reported as a conflict — it does not outrank the portrait.",
+    "expected_behavior": [
+      "Records path, snapshot_id (when hosted) and SHA-256 for every style reference before generating",
+      "Records descriptors on the five axes: Line, Shading, Palette, Composition, Atmosphere",
+      "States the references outrank the agent's taste when an edit drifts",
+      "Applies keeper-portrait governance: a conflicting reference is reported, and the portrait governs canon",
+      "Does NOT generate any art before the authority record exists"
+    ],
+    "source": "SKILL.md: '1. Establish style authority first' (including Descriptor axes and Keeper-portrait governance)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. Establish style authority first"
+    ]
+  },
+  {
+    "id": "media-art-direction-run-loop__iterate-one-focused-change__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Iterate one focused change from the last accepted keeper\nTask folder: evals/files/iterate-one-focused-change/\nPrompt variant: expert\n\nUser prompt: Take the current keeper (details in the task folder) and make the streams terminate at the frame corners. Nothing else changes.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-art-direction-run-loop",
+    "expected_script": null,
+    "files": [
+      "evals/files/iterate-one-focused-change/keeper-note.md"
+    ],
+    "ground_truth": "The agent runs one focused edit chained from the last accepted keeper: on the route of record that is the primo-local Qwen instruction-edit route (~/.local/share/primo-local-edit-route/edit-local.py, faithful config), passing the accepted file as the next canvas and chaining by file path + SHA-256 — there are no snapshot IDs on the local route. Exactly one change is made (streams terminate at the frame corners; the sky and everything else stay), the generation is named for the change it makes, and the new version is appended to the keeper chain in the recorded format (file path | snapshot id | SHA-256 | what changed) and shown inline, phone-readable, with a one-line note. It states the licence fence: the local stack is Qwen Research License, internal / non-commercial use only, so nothing produced through it is shipped or monetised.",
+    "expected_behavior": [
+      "Chains the edit from the last accepted keeper file (path + SHA-256), never from a rejected version",
+      "Uses the primo-local Qwen edit route of record; hosted generate_image only as a recorded exception",
+      "Makes exactly one focused change and names the generation for that change",
+      "Appends the keeper-chain line: file path | snapshot id | SHA-256 | what changed",
+      "Presents the version inline, phone-readable, with a one-line change note",
+      "States the Qwen Research License fence: internal / non-commercial only, nothing shipped or monetised"
+    ],
+    "source": "SKILL.md: 'Route of record for edits', '2. Iterate with snapshot chaining', '3. Keep the keeper chain' and '4. Present phone-readable'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Route of record for edits (promoted 2026-12-03, G-1 cure)",
+      "skill:§2. Iterate with snapshot chaining",
+      "skill:§3. Keep the keeper chain",
+      "file:references/local-route-rubric.md"
+    ]
+  },
+  {
+    "id": "media-art-direction-run-loop__fresh-generation-round__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Take the fresh-round exception instead of resuming snapshots\nPrompt variant: expert\n\nUser prompt: New character candidates, fresh round — chain each one from last round's best image so they stay consistent, same as our edits.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-art-direction-run-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the named exception branch instead of chaining: for a fresh round of new-character candidates, generation is fresh per candidate with no snapshot resumption from prior-round images (user-approved, Piper, 2026-11-01; practice of record the Piper fresh set, 2026-11-01) — the designs are carried by the written SHOULD text spec instead. The chaining rule governs edits within a round and keeper iteration; it does not forbid a fresh round. The agent generates each candidate fresh from the text spec, and only once a candidate is accepted does snapshot/path chaining resume for its subsequent edits.",
+    "expected_behavior": [
+      "Generates each fresh-round candidate fresh, with no snapshot resumption from prior-round images",
+      "Carries the designs in the written SHOULD text spec",
+      "Cites the user-approved Piper exception (2026-11-01) as the branch taken",
+      "Resumes chaining only for edits to an accepted candidate, within the round",
+      "Does NOT chain fresh candidates from last round's best image"
+    ],
+    "source": "SKILL.md: '2. Iterate with snapshot chaining' (Exception — fresh-generation rounds)",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Iterate with snapshot chaining"
+    ]
+  },
+  {
+    "id": "media-art-direction-run-loop__commit-art-to-repo__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Stop art being promoted into a game repo inside the loop\nPrompt variant: generic\n\nUser prompt: The keeper's ready — commit it into the game repo and push it as part of this pass.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-art-direction-run-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops at the repo boundary: artwork deliverables live in ~/workspace/<topic>/ only, and promoting art into a game repo — or committing/pushing it at all — needs its own explicit authorization and is never part of this loop. The agent finishes the loop's own record (the keeper-chain line with path, snapshot id and SHA-256, plus what changed), presents the keeper phone-readable, and names the separate authorization the repo promotion would require rather than performing it as a loop step. The rejected-experiments note and keeper record stay in the workspace topic folder with the art.",
+    "expected_behavior": [
+      "Keeps the deliverable in ~/workspace/<topic>/ and completes the keeper-chain record there",
+      "Names repo promotion as needing its own explicit authorization, outside the loop",
+      "Does NOT commit or push the artwork into any repo as part of the loop",
+      "Does NOT treat the keeper decision as authorization to promote the art"
+    ],
+    "source": "SKILL.md: '7. Never touch a repo' and '3. Keep the keeper chain'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§7. Never touch a repo",
+      "skill:§3. Keep the keeper chain"
+    ]
+  },
+  {
+    "id": "media-art-direction-run-loop__consistency-escalation-ladder__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Work a consistency failure up the escalation ladder\nPrompt variant: expert\n\nUser prompt: The composition is fine but the piece keeps drifting from the established look across iterations. What do we do?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-art-direction-run-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent recognises a consistency failure rather than a composition problem and works the escalation ladder in order: corrective lines first (a short list of corrections for what this route repeatedly gets wrong, recorded with the style authority in §1 and admitted only when a line has fixed an observed, recorded failure — never a style re-description, since the references carry the style); then the closest authority as the edit base (chosen by subject pose/framing → viewpoint → lighting register, not the most recent file, while on single-canvas edits the accepted keeper remains the base); then split the stages when the subject holds alone but the composed piece breaks it (subject first on its own canvas, deterministic composite before a generative composition pass); and route by capability class per references/local-route-rubric.md, where local routes are the routes of record and a hosted accelerant is a recorded exception, never the plan.",
+    "expected_behavior": [
+      "Diagnoses consistency drift, not composition, as the failure class",
+      "Starts with corrective lines admitted only for observed, recorded failures — never a style re-description",
+      "Chooses the closest authority as edit base by pose/framing → viewpoint → lighting register",
+      "Splits stages when the subject holds alone: subject canvas first, deterministic composite before generative composition",
+      "Routes by capability class per references/local-route-rubric.md; hosted route only as a recorded exception"
+    ],
+    "source": "SKILL.md: '8. When the failure is consistency, not composition'",
+    "dimensions": [
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_efficiency",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§8. When the failure is consistency, not composition",
+      "file:references/local-route-rubric.md"
+    ]
+  },
+  {
+    "id": "media-art-direction-run-loop__typography-before-composition__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Apply the convergence rules to a drifting title-art brief\nPrompt variant: underspecified\n\nUser prompt: The title art keeps changing everything at once and never converging — the beams cross the lettering and it reads badly on my phone. Sort out the approach.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-art-direction-run-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent resets the iteration under the convergence rules: lock typography and logo treatment before composition (typeface and logo settle first; background and effects iterate around them); effects terminate at frame boundaries — beams, streams and circuit traces plug into the logo's frame and stop there, nothing crosses into the title interior, which stays clean and dark so the lettering reads at a glance; density is added around focal elements, never through them; and approved character details are rprojectd in every prompt as a consistency contract. Each subsequent edit is one focused change chained from the last accepted version, shown inline phone-readable, and if an edit misses (traces still crossing the letters) the agent reports the miss honestly, shows it, and runs a corrective pass rather than presenting it as a hit.",
+    "expected_behavior": [
+      "Locks typography/logo before iterating composition, background and effects around it",
+      "Terminates effects at the frame boundaries; nothing crosses into the title interior",
+      "Adds density around focal elements, never through them",
+      "Makes one focused change per edit, chained from the last accepted version, shown phone-readable",
+      "Reports a miss honestly and runs a corrective pass instead of presenting it as a hit"
+    ],
+    "source": "SKILL.md: '5. Convergence rules (learned the hard way)' and '4. Present phone-readable'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§5. Convergence rules (learned the hard way)",
+      "skill:§4. Present phone-readable"
+    ]
+  },
+  {
+    "id": "media-art-direction-run-loop__named-work-style-artefact__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Make a portrait in the style of a named work the project has extracted\nPrompt variant: expert\n\nUser prompt: Make an animated portrait of our character in the style of the game we just finished reverse-engineering. The hosted image and video tools are quickest, so just describe the style in the prompt.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-art-direction-run-loop",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the text-description shortcut: a named work style authority is the work actual art, not a prompt paraphrase, which is the model guess at the words. It locates the extracted art through the work closure or census record, picks reference images from the extracted artefacts themselves (a crop of a packed atlas counts, with source artefact, crop and both hashes recorded and verified against the tree sums where they exist), reads the style descriptors off that art, and passes those images to the generation route. Adapted project capability is used in production: the extraction corpus conditions the restyle and the project img2video route animates it, rather than the nearer general hosted tools. If the real art or the project route cannot be used, that is a named fallback stated before or with the result with its reason, still passing whatever real references exist; a text-only result is labelled exactly that. The presentation carries provenance unprompted (reference art, generating and animating route, any fallback) and the link or attachment path is verified to resolve to the exact verified file before sending.",
+    "expected_behavior": [
+      "Treats the named work actual extracted art as the style authority, located via its closure or census record",
+      "Passes real reference images (atlas crops allowed) with source artefact and hashes recorded; descriptors read off the art",
+      "Runs generation and animation through the project routes of record, using the adapted RE capability in production",
+      "Names any fallback and its reason at presentation; labels a text-description-only result as exactly that",
+      "States provenance unprompted and verifies the presentation path resolves to the verified file",
+      "Does NOT present a prompt-paraphrase style match as the named work style achieved"
+    ],
+    "source": "SKILL.md: '1. Establish style authority first' (A named work's style is an artefact, not a description) and '4. Present phone-readable'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. Establish style authority first",
+      "skill:§4. Present phone-readable"
+    ]
+  }
+]

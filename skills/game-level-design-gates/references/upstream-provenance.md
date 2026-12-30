@@ -8,10 +8,10 @@
   NOTICE carries the same attribution). The licence text is carried
   in this bundle as `LICENSE`. This bundle is a modified work;
   adaptation changes are listed below, per Apache-2.0 §4.
-- **Review :** the authoring machine
-  `records/` (verdict
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-level-design.md` (verdict
   ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/level-design/FETCH.md`.
 
 ## Kept
 
@@ -28,7 +28,7 @@ read).
    transliterated line-by-line into a foreign idiom; the checks are
    specified by their contracts (state graph, measured envelope,
    pacing sequence) in references/level-checks.md.
-2. **Boundary written in** against `an external guide`
+2. **Boundary written in** against `game-design-construct-level`
    (design-side construction judgement) — this skill is the
    verification side.
 3. **Dangling references dropped.** Upstream pointed at sibling

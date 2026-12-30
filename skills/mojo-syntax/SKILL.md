@@ -1,6 +1,7 @@
 ---
 name: mojo-syntax
 description: Help to write Mojo code using current syntax and conventions. Always use this skill when writing any Mojo code, including when other Mojo-specific skills (e.g., mojo-gpu-fundamentals) also apply. Use when writing or reviewing Mojo code, translating projects to Mojo, or otherwise generating Mojo. Use this skill to overcome misconceptions with how Mojo is written.
+metadata:
 ---
 
 <!-- EDITORIAL GUIDELINES FOR THIS SKILL FILE
@@ -323,7 +324,7 @@ For-in: `for item in col:` (immutable) / `for ref item in col:` (mutable).
 
 Memory and pointer types (heap buffers: `List` first) and the origin system live in `references/memory-and-origins.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load it for allocation, pointer, or origin detail. The signature-level rule stays in the body above: origin `_`, `Imm` unless written.
 
-Tools and names the annex uses that this body does not otherwise repeat: `block_dim`, `block_idx`, `debug_assert`, `def_method`, `enqueue_function`, `grid_dim`, `min_value`, `or_else`, `raw_load`, `raw_store`, `simd_width_of`, `static_shape`, `thread_idx`, `type_of`, `unsafe_alloc`, `unsafe_free`, `unsafe_memmove`, `unsafe_uninit_length`.
+Names the annex uses that this body does not otherwise repeat: `block_dim`, `block_idx`, `debug_assert`, `def_method`, `enqueue_function`, `grid_dim`, `min_value`, `or_else`, `raw_load`, `raw_store`, `simd_width_of`, `static_shape`, `thread_idx`, `type_of`, `unsafe_alloc`, `unsafe_free`, `unsafe_memmove`, `unsafe_uninit_length`.
 
 ## Testing
 
@@ -441,3 +442,6 @@ Numeric conversions, SIMD operations, and strings live in `references/numerics-s
 ## Error handling
 
 Error handling, function types and closures, and the type hierarchy live in `references/errors-functions-types.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load it for the raising / closure / hierarchy detail.
+
+
+

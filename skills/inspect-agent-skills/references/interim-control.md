@@ -1,4 +1,4 @@
-# The interim control — statement 
+# The interim control — statement of record
 
 Source: STANDARDS §4.1, Amendment A1 (2026-12-19), "Standing gap,
 stated plainly."
@@ -6,7 +6,7 @@ stated plainly."
 ## What Tier 1 runs today
 
 The SkillSpector gate is **named; it is not yet operational**. No
-SkillSpector run over a project bundle is recorded under the standard,
+SkillSpector run over an project bundle is recorded under the standard,
 and the scanner is not yet installed in the project toolchain of
 record. Until a pinned run is recorded, the scanner leg of Tier 1 is
 **NOT RUN**, and every Tier 1 claim must say so.

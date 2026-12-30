@@ -3,19 +3,21 @@ name: dev-lua-stylua-format
 description: >-
   Format Lua with StyLua the project way: one stylua.toml per tree
   carrying the Tiger Style values, a pinned StyLua version,
-  format-as-gate with --check in tasks, and a diff-noise-safe
+  format-as-gate with --check in lanes, and a diff-noise-safe
   adoption route for unformatted trees — format in its own commit,
   never mixed with behaviour changes. Use when setting up, pinning,
   gating on, or adopting StyLua in a Lua tree. Trigger keywords:
   StyLua, stylua.toml, .stylua.toml, format gate, stylua --check,
   adoption.
+metadata:
+  origin_lane: lua-skills-set-20261218
 ---
 
 # StyLua — formatting as a pinned, gated discipline
 
 One job: Lua formatting in this project is decided once, by a
 committed config and a pinned formatter version, and then enforced
-mechanically — never re-litigated per file, per pass, or per diff.
+mechanically — never re-litigated per file, per lane, or per diff.
 StyLua (JohnnyMorganz/StyLua) is the formatter. The style values
 themselves belong to the Tiger Style Lua guide (`dev-lua-tiger-style-apply-tiger-style`);
 this skill is the operating procedure for the tool that applies
@@ -54,9 +56,12 @@ around it).
 
 - A format is a function of (config × StyLua version): the same
   config under two versions can produce different bytes. Pin the
-  version wherever the gate runs — the project's diver adoption
-  rides the branch  `main`
-  (StyLua 2.6.0) — and record the pinned version beside the
+  version wherever the gate runs — the project pin of record is
+  StyLua 2.7.0 (moved from 2.6.0 by user ruling 2026-12-21,
+  after an A/B re-verification showed byte-identical output on
+  project code; the 2.6.0 adoption rode the branch of record
+  `pax/stylua-260-adoption-20261208`) — and record the pinned
+  version beside the
   config or in the tree's gate script, never as tribal knowledge.
 - Upgrading StyLua is its own change: bump, reformat the tree in
   one commit, read the diff for semantic surprises, and only then
@@ -65,7 +70,7 @@ around it).
 
 ## Format as a gate
 
-- Tasks and gate scripts run the check form and treat any output
+- Lanes and gate scripts run the check form and treat any output
   as a failure:
 
 ```bash
@@ -95,7 +100,7 @@ stylua --check --config-path stylua.toml <tree>
    archaeology survives the reformat.
 4. Only then turn on the `--check` gate for new work. Turning the
    gate on before the adoption commit makes every unrelated diff
-   carry formatting debt and teaches tasks to bypass the gate.
+   carry formatting debt and teaches lanes to bypass the gate.
 
 ## Scope rules
 

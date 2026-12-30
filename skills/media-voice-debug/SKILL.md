@@ -1,20 +1,23 @@
 ---
 name: media-voice-debug
 description: >-
-  Debug a project voice integration from logs, not guesses: propose the
-  instrumentation plan and stop for alignment, install a dev-only
-  NDJSON log pipeline (client logger to a local sink, audio reduced to
-  byte counts — never raw audio, tokens, or keys), then run the fix
-  loop: match the reported symptom to a log signature, fix one thing,
-  re-test, and append the confirmed row. Hook points and the starter
+  Fix a broken project voice feature by debugging the software from
+  its logs, not guesses: propose the instrumentation plan and stop
+  for alignment, install a dev-only NDJSON log pipeline (client
+  logger to a local sink, audio reduced to byte counts — never raw
+  audio, tokens, or keys), then run the fix loop: match the reported
+  symptom to a log signature, fix one thing, re-test, and append the
+  confirmed row. The deliverable is a diagnosed, repaired integration
+  — no listening artefact is produced. Hook points and the starter
   symptom table cover the project's stacks — whisper transcription,
-  Kokoro and ~/app generation, app mic and playback wiring —
-  plus the designed-unverified Grok realtime leg. Adapted from
-  grok-voice's debug-voice (MIT), whose log contract is stack-portable.
+  Kokoro and torori/Qwen3-TTS generation, app mic and playback wiring —
+  plus the designed-unverified Grok realtime leg.
   Use when voice mode, dictation, or read-aloud misbehaves, when a
   voice feature has no debug logging yet, or when a voice session must
   be reconstructed after the fact. Trigger keywords: debug voice, voice
   logs, NDJSON, voice session, dictation broken, read-aloud broken.
+metadata:
+  category: audio-voice
 ---
 
 # Voice Debug — the log is the ears
@@ -28,7 +31,7 @@ Provenance: adapted 2026-12-17 from `debug-voice` in `grok-voice`
 session ids, redaction, byte-count audio, plan-first install — is
 stack-portable and is kept nearly verbatim; the hook points and the
 symptom table are re-pointed at the project's stacks (whisper, Kokoro,
-~/app app wiring) with the source's xAI-specific rows
+torori/Qwen3-TTS, app wiring) with the source's xAI-specific rows
 kept, marked, in the Grok-leg section. Feature wiring itself lives in
 `media-voice-add-features`.
 
@@ -42,7 +45,7 @@ kept, marked, in the Grok-leg section. Feature wiring itself lives in
 4. **Verify** the sink, hand the app to the user.
 5. **Fix loop** from the log (§5).
 
-For a batch pass with no app (a whisper job, a the tool pack build),
+For a batch lane with no app (a whisper job, a torori pack build),
 the same contract applies with the "client" being the job script:
 one NDJSON per run, the same redaction, the same fix loop.
 
@@ -51,14 +54,14 @@ one NDJSON per run, the same redaction, the same fix loop.
 Find, and note the paths:
 
 - The voice path end to end: capture or input file → engine
-  (whisper / Kokoro / the tool / a surface's TTS) → output file or
+  (whisper / Kokoro / torori / a surface's TTS) → output file or
   playback → the code that reports errors.
 - Conventions: language(s), where scripts or tasks live
   (`package.json`, `Makefile`, `pyproject`, `justfile`), `.gitignore`.
 - Where audio deltas or chunks are handled. They must be counted,
   never logged.
-- For the workstation GPU work: which device the job believes it is on (torch
-  enumeration ≠ nvidia-smi order on the workstation — see the symptom table).
+- For primo GPU work: which device the job believes it is on (torch
+  enumeration ≠ nvidia-smi order on primo — see the symptom table).
 
 ## 2. Plan, then stop
 
@@ -162,7 +165,7 @@ cat .voice-logs/smoke001.ndjson && rm .voice-logs/smoke001.ndjson
 
 Then hand off: the user tests in the real app and reports what they
 said, what they heard, when it went wrong, and the session id. For a
-batch pass, the "test" is a re-run on the failing input, file-only —
+batch lane, the "test" is a re-run on the failing input, file-only —
 nothing is played aloud for diagnosis.
 
 ## Reading a log
@@ -185,7 +188,7 @@ errors and closes, and the last 25 entries.
 ## 5. Fix loop
 
 1. **Instrument** (§§1–4) if the pipeline does not exist yet.
-2. **User tests** (or the task re-runs the failing input) and
+2. **User tests** (or the lane re-runs the failing input) and
    describes the run.
 3. **Read the log** around the failing `t`.
 4. **Match** symptom → signature → fix (table below). No matching
@@ -205,9 +208,9 @@ errors and closes, and the last 25 entries.
 | Choppy, stuttering playback | `audio.out.underruns` > 0, `max_gap_ms` far above chunk length | Schedule a small lead (150–250 ms) before the first chunk; do not rebuild the audio context per turn |
 | Crackle, wrong pitch or speed | negotiated rate ≠ buffer rate; odd `bytes` | One sample rate everywhere (capture, engine, player); even-byte alignment |
 | Mic does nothing | `audio.in.rms_max` ≈ 0 in every window; `mic.ok.label` unexpected | Wrong device or OS permission; check `mic.ok.settings`, `label`, `mic_state` |
-| Whisper job OOMs or crawls on the workstation | `engine.load.device` names the 8 GB card; load line shows the laptop GPU | The workstation torch order ≠ nvidia-smi: the A6000 is torch `cuda:0`. Pin `CUDA_VISIBLE_DEVICES=0` and verify by device-name probe (TOOLS.md) |
+| Whisper job OOMs or crawls on primo | `engine.load.device` names the 8 GB card; load line shows the laptop GPU | Primo torch order ≠ nvidia-smi: the A6000 is torch `cuda:0`. Pin `CUDA_VISIBLE_DEVICES=0` and verify by device-name probe (TOOLS.md) |
 | Kokoro fails at voice load | `error { where: "engine.load" }` from the ONNX session build | The Kokoro-82M ONNX pack ships raw float32 `.bin` where this `kokoro_onnx` build expects a pickled dict — build the dict at construction (pickle scoped to Kokoro construction) and shim speed/style shapes (project record, 2026-11-29) |
-| Qwen3-TTS design call crashes | TypeError on the design entry point in its pass | `generate_voice_design()` takes the design text as `instruct`, not `instruction` (project record, 2026-11-13) |
+| Qwen3-TTS design call crashes | TypeError on the design entry point in torori's lane | `generate_voice_design()` takes the design text as `instruct`, not `instruction` (project record, 2026-11-13) |
 | First words cut off (streaming leg) | `ws.open.ms` large; pre-open buffer at cap | Start capture before the socket, buffer early audio, raise the pre-open cap |
 | Slow first audio | `audio.out.first` latency high; `engine.load.ms` dominates | Engine load is the cost: keep the engine resident across turns instead of loading per request |
 
@@ -230,10 +233,10 @@ Append after a fix is verified in a fresh log. Format:
 
 - 2026-11-29 · Kokoro synthesis failed at voice load · ONNX session
   build error · voice-pack `.bin` → pickled-dict construction + shape
-  shims · the workstation Kokoro pass (project record).
+  shims · primo Kokoro lane (project record).
 - 2026-11-13 · Qwen3-TTS pack generation crashed · TypeError on
   `generate_voice_design` · pass the design text as `instruct` ·
-  `generate_qwen_pack.py`, the workstation.
+  `generate_qwen_pack.py`, primo.
 
 ## Rules
 

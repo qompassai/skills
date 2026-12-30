@@ -1,0 +1,7 @@
+{
+  "source": "blur.comp",
+  "compiler": "glslangValidator 16.6.0",
+  "flags": ["-V", "--target-env", "vulkan1.3"],
+  "target_env": "vulkan1.3",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

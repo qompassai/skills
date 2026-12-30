@@ -1,7 +1,7 @@
 # Avatar procedure — parameters and checklists
 
 Companion to `media-image-generate-anime-avatars`. All routes are
-estate-local (SKILL.md §1).
+project-local (SKILL.md §1).
 
 ## Working sizes
 

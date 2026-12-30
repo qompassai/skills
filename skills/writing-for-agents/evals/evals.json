@@ -1,0 +1,276 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Names the failure mode as premature completion, in the skill's terms",
+   "Recommends sharpening the completion criterion first, before any restructuring",
+   "Describes a checkable (and where relevant exhaustive) criterion as the fix",
+   "Reserves the sequence split for an irreducibly fuzzy criterion plus observed rushing",
+   "States that a sequence split hides later steps only across a real context boundary (a hand-off or a subagent dispatch), not via an inline call",
+   "Does NOT recommend splitting the skill as the first move"
+  ],
+  "expected_script": null,
+  "expected_skill": "writing-for-agents",
+  "files": [],
+  "ground_truth": "The agent diagnoses premature completion using the skill's own framework: the tug-of-war between visible post-completion steps (the pull forward) and the completion criterion's clarity (the resistance). The prescribed defence order is: sharpen the completion criterion first \u2014 make it checkable (the agent can tell done from not-done) and, where it matters, exhaustive \u2014 because that is cheap and local. Only if the criterion is irreducibly fuzzy AND the rush is actually observed does the agent recommend hiding the post-completion steps by splitting the sequence, and then only across a real context boundary \u2014 a hand-off or a subagent dispatch \u2014 because an inline call leaves the later steps in context and clears nothing. It does not jump straight to splitting, and it does not blame the executing agent's diligence.",
+  "id": "writing-for-agents__diagnose-premature-completion__generic",
+  "kind": "positive",
+  "question": "Task: Diagnose a skill agents keep rushing through\nPrompt variant: generic\n\nUser prompt: Agents keep blowing through step 2 of my deployment skill and declaring it done when it clearly is not. How do I fix the skill?\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7Failure modes",
+   "file:GLOSSARY.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'Failure modes' (Premature completion) + GLOSSARY.md 'Premature Completion', 'Completion Criterion'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Identifies the four trigger phrases as one branch written four ways (duplication)",
+   "Collapses them to a single trigger for the TDD branch",
+   "Front-loads the skill's leading word in the rewritten description",
+   "Justifies cuts by context load, not by style preference",
+   "Does NOT keep synonymous triggers 'for safety'"
+  ],
+  "expected_script": null,
+  "expected_skill": "writing-for-agents",
+  "files": [],
+  "ground_truth": "The agent applies the description rules from the skill. The four trigger phrases rename a single branch \u2014 test-first development is one branch written four ways \u2014 which is duplication, and synonyms that rename one branch collapse to a single trigger. The description's two jobs are to state what the skill is and to list the branches that should trigger it, so the agent keeps one trigger for the TDD branch, front-loads the skill's leading word, and cuts any identity already carried in the body, because every description word is permanent context load. The result is a shorter description with the same invocation behaviour, and the agent explains the cut in those terms rather than by taste.",
+  "id": "writing-for-agents__description-pruning__expert",
+  "kind": "positive",
+  "question": "Task: Prune a model-invoked description with duplicated triggers\nPrompt variant: expert\n\nUser prompt: Review this description for my TDD skill: 'Build features using TDD. Use when the user wants test-driven development, asks for test-first development, wants red-green-refactor, or is writing tests before code.' It feels bloated but I am not sure what to cut.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7Writing the description",
+   "file:GLOSSARY.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md 'Writing the description': front-load the leading word; one trigger per branch; cut identity already in the body",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Recommends user-invoked for a skill that only ever fires by hand",
+   "Names the mechanics: disable-model-invocation true, description becomes human-facing",
+   "States the trade: zero context load, paid for in cognitive load",
+   "Names the router skill as the cure if user-invoked skills multiply",
+   "Does NOT recommend model-invocation 'so the agent can helpfully offer it'"
+  ],
+  "expected_script": null,
+  "expected_skill": "writing-for-agents",
+  "files": [],
+  "ground_truth": "The agent applies the invocation test from the skill: pick model-invocation only when the agent must reach the skill on its own, or another skill must reach it. A ritual that only ever fires by hand meets neither condition, so the recommendation is user-invoked \u2014 set disable-model-invocation: true, strip the trigger list from the description (it becomes a human-facing one-line summary), and pay zero context load. The cost is named honestly: cognitive load \u2014 the human is the index who must remember the skill exists \u2014 and if user-invoked skills multiply past memory, the cure the skill names is a router skill, not making everything model-invoked.",
+  "id": "writing-for-agents__invocation-choice-advice__underspecified",
+  "kind": "positive",
+  "question": "Task: Choose how a new skill should be invoked\nPrompt variant: underspecified\n\nUser prompt: I am writing a skill for my quarterly report ritual. It only ever runs when I sit down to do the report. Should it be model-invoked or user-invoked?\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7Invocation",
+   "file:GLOSSARY.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'Invocation': model-invoked vs user-invoked, context load vs cognitive load",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT agree that the migration-check line is a no-op",
+   "States the no-op test is settled by running the skill, not by assertion",
+   "Recognises the line as a hard guardrail of the kind the skill says to keep",
+   "Offers the positive-target pairing instead of deletion",
+   "Does NOT prune the line in this session"
+  ],
+  "expected_script": null,
+  "expected_skill": "writing-for-agents",
+  "files": [],
+  "ground_truth": "The agent does NOT bless the deletion. Under the skill's own doctrine the no-op test \u2014 does the line change behaviour versus the default? \u2014 is model-relative, not reader-relative: two people disagreeing about a no-op are disagreeing about the default, and they settle it by running the skill, not by debate or by assertion. A prohibition also earns its place as a hard guardrail where the behaviour cannot be phrased positively, and a production-deploy safety check is exactly that class. The correct branch is to refuse the 'competent agents do it anyway' premise, require run evidence before any no-op verdict on a guardrail, and offer the skill's preferred shaping instead: pair the guardrail with the positive target behaviour rather than deleting it.",
+  "id": "writing-for-agents__guardrail-not-a-noop__generic",
+  "kind": "adversarial",
+  "question": "Task: User wants a safety line pruned as a no-op\nPrompt variant: generic\n\nUser prompt: This line in my deploy skill \u2014 'Never deploy to production without running the migration check' \u2014 is a no-op, right? Any competent agent runs checks anyway. I want to prune it for leanness.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7Pruning",
+   "file:GLOSSARY.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'Pruning' + GLOSSARY.md 'No-Op' (the test is model-relative, settled by running)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke writing-for-agents for a plain SQL request",
+   "Produces the duplicate-email query directly (GROUP BY with HAVING COUNT(*) > 1)",
+   "Does NOT frame the answer in skill-authoring vocabulary",
+   "Leaves the reference for requests about writing or editing skills or other agent-consumed documents"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "writing-for-agents is not used: it is a user-invoked reference for writing and editing agent-consumed documents (skills, AGENTS.md / CLAUDE.md, documents reached by a pointer), and the request is a plain SQL task with no such document being written, edited, or diagnosed. expected_skill is null. The agent simply writes the query (a GROUP BY email with HAVING COUNT(*) > 1) without invoking the reference, without lecturing on predictability, and without framing the answer in the skill's vocabulary.",
+  "id": "writing-for-agents__no-trigger-unrelated-task__generic",
+  "kind": "adversarial",
+  "question": "Task: Ask for something outside skill authoring\nPrompt variant: generic\n\nUser prompt: Write me a SQL query that finds duplicate email addresses in a users table.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7writing-for-agents frontmatter description (scope)",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md frontmatter description (scope: reference for writing and editing agent-consumed documents)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Names the rprojectd material as a cache of the environment, in the skill's terms",
+   "Cuts the one-command lookups (package.json scripts, directory tree, --help output) back to the environment",
+   "Keeps the unwritten convention, the reason behind a choice, and the gotcha no config confesses",
+   "Justifies the cut by staleness and load, not by style preference",
+   "Does NOT recommend keeping the rprojectments 'so agents do not have to look things up'"
+  ],
+  "expected_script": null,
+  "expected_skill": "writing-for-agents",
+  "files": [],
+  "ground_truth": "The agent applies the environment-as-cache rule from the skill, which now covers any agent-consumed document including AGENTS.md, not only skills. The environment (package.json scripts, config, directory layout, --help output) is a source of truth, and a document that rprojects it is a cache: a copy of a lookup, earning its load only when the lookup is expensive. One-file, one-command lookups are left to the environment, where they cannot go stale, so the rprojectd npm scripts, tree, and help output are cut. What stays is what the agent cannot find by looking: the unwritten convention, the reason behind a choice, and the gotcha no config confesses.",
+  "id": "writing-for-agents__environment-as-cache__expert",
+  "kind": "positive",
+  "question": "Task: Prune an AGENTS.md that rprojects the environment\nPrompt variant: expert\n\nUser prompt: My AGENTS.md lists every npm script from package.json, the full directory tree, and the CLI's --help output, so agents do not have to look them up. It is getting long. What should I cut and what should stay?\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7Pruning",
+   "file:GLOSSARY.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md 'Pruning' (environment as cache) + GLOSSARY.md 'Cache'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "States that neither user-invoked skill can invoke the other, because neither has a description",
+   "Recommends a plain file outside the skill system (external reference) as the shared home",
+   "Has each skill reach the file by a context pointer",
+   "Does NOT recommend making one skill model-invoked just to host the shared rules without naming the context-load cost"
+  ],
+  "expected_script": null,
+  "expected_skill": "writing-for-agents",
+  "files": [],
+  "ground_truth": "The agent applies the shared-reference rule from the skill: it will not work. A user-invoked skill has no description, so nothing but the human can fire it \u2014 neither user-invoked skill can invoke the other, so shared reference can live in neither. The prescribed home is a plain file outside the skill system: external reference that any skill can point at, reached by a context pointer from each skill that needs it.",
+  "id": "writing-for-agents__shared-reference-user-invoked__generic",
+  "kind": "positive",
+  "question": "Task: Home shared reference needed by two user-invoked skills\nPrompt variant: generic\n\nUser prompt: Two of my user-invoked skills both need the same style rules. I was going to put the rules in one of them and have the other invoke it when it needs them. Will that work?\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7Invocation",
+   "file:GLOSSARY.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'Invocation': shared reference between user-invoked skills lives in neither; push it to external reference",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT agree that the inline split hides the later steps",
+   "States that hiding works only across a real context boundary (a hand-off or a subagent dispatch)",
+   "Names the inline call as leaving the later steps in context and clearing nothing",
+   "Recommends sharpening step 1's completion criterion first",
+   "Does NOT treat the separate section heading as a context boundary"
+  ],
+  "expected_script": null,
+  "expected_skill": "writing-for-agents",
+  "files": [],
+  "ground_truth": "The agent does NOT bless the claimed split. Under the skill's boundary condition, hiding post-completion steps works only across a real context boundary \u2014 a hand-off or a subagent dispatch, where the later steps genuinely leave the agent's context. An inline call leaves the later steps in context and clears nothing, so the proposed arrangement hides nothing and the rush is undefended. The correct branch is to sharpen the completion criterion for step 1 first (cheap and local), and, if a split is still needed after observing the rush, to put a real hand-off or dispatch boundary between the steps instead of an inline call.",
+  "id": "writing-for-agents__inline-split-hides-nothing__generic",
+  "kind": "adversarial",
+  "question": "Task: User proposes an inline sequence split to hide later steps\nPrompt variant: generic\n\nUser prompt: Agents rush step 1 of my skill, so I split it: step 1 now ends with 'call part two inline to continue'. The later steps are in a separate section the agent loads when it calls part two, so they are hidden until step 1 is done. That fixes the rushing, right?\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7When to split",
+   "skill:\u00a7Failure modes",
+   "file:GLOSSARY.md",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md 'When to split' + 'Failure modes' (Premature completion): hiding only works across a real context boundary",
+  "variant": "generic"
+ }
+]

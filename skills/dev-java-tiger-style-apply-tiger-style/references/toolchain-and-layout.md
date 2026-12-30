@@ -3,7 +3,7 @@
 Detail for `TIGER_STYLE_JAVA.md` §27: validation recipes and the suggested
 repository layout. The Arch rules themselves are in the main guide §27 and
 expanded in `practice-and-tooling.md`. Open when setting up or validating a
-Java project on the workstation/Arch, or laying out a new repository.
+Java project on primo/Arch, or laying out a new repository.
 
 ## Validation Recipes
 

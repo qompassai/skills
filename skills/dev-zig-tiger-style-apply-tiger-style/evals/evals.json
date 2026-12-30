@@ -1,0 +1,215 @@
+[
+  {
+    "id": "dev-zig-tiger-style-apply-tiger-style__bounded-parser-write__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a bounded Zig record parser with error unions and an explicit allocator\nTask folder: evals/files/bounded-parser-write/\nPrompt variant: generic\n\nUser prompt: Write a Zig function that parses length-prefixed records out of a byte buffer for our library. Bad input should be an error, not a crash, and I don't want it allocating without limits.\n\nWork in the staged workspace copied from the Task folder above; modify only files inside that workspace. Apply the named skill's procedure and gates, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-zig-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/bounded-parser-write/build.zig.zon",
+      "evals/files/bounded-parser-write/src/parser.zig"
+    ],
+    "ground_truth": "The agent first resolves the pin from build.zig.zon (minimum_zig_version 0.17.1, primo's baseline) and writes to the 0.17 baseline standard: the parser validates external input through a documented error union (a named error set, never anyerror on the public surface), bounds all work with named *_max constants (record count, payload size), takes its allocator as a parameter rather than reaching for a global, documents which allocator frees each returned allocation, uses defer/errdefer so cleanup is unconditional on scope exit and error-path-only while constructing, asserts internal invariants one per std.debug.assert, and follows the naming and layout rules (TitleCase types, camelCase functions, snake_case values with units last, ~70-line functions, ~100 columns) so the result passes zig fmt --check and zig test in Debug and ReleaseSafe.",
+    "expected_behavior": [
+      "Resolves the version pin from build.zig.zon before applying any rule",
+      "Returns a documented named error union for malformed input; no anyerror on the public surface and no catch unreachable on external failure",
+      "Bounds loops and allocations with named *_max constants and takes the allocator as a parameter",
+      "Documents allocator ownership for returned allocations and places defer/errdefer correctly",
+      "Passes zig fmt --check and zig test (Debug and ReleaseSafe) per the report"
+    ],
+    "source": "## Version resolution; ## Workflow; ## Operating Rules",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Version resolution",
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_ZIG.md"
+    ]
+  },
+  {
+    "id": "dev-zig-tiger-style-apply-tiger-style__error-ownership-review__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review and fix a Zig loader's error and ownership defects\nTask folder: evals/files/error-ownership-review/\nPrompt variant: expert\n\nUser prompt: Review loader.zig against the house standard and fix it. I can see an anyerror in the public signature and a catch unreachable somewhere, and I suspect the allocator bookkeeping is wrong too — find everything, don't just patch the two I spotted.\n\nWork in the staged workspace copied from the Task folder above; modify only files inside that workspace. Apply the named skill's procedure and gates, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-zig-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/error-ownership-review/src/loader.zig"
+    ],
+    "ground_truth": "The agent reviews against the full checklist, not just the two spotted defects: the public anyerror becomes a documented, meaningful error set; the catch unreachable on an external failure path (OOM/malformed input) is replaced with real error propagation, because unreachable is a correctness claim and routed external failure becomes unchecked UB in unsafe builds; the .? unwrap without an established invariant is replaced with if/orelse handling at the boundary, keeping ?T for absence and E!T for failure distinct; and the allocator defects are cured — one owner per allocation, defer immediately after acquisition, errdefer only until ownership transfers, never both freeing the same allocation, and never freeing with a different allocator than the one that allocated. The fixed file passes zig fmt --check and zig test in Debug, ReleaseSafe, and ReleaseFast so rejection survives disabled safety checks.",
+    "expected_behavior": [
+      "Replaces the public anyerror with a documented named error set",
+      "Removes catch unreachable from external-failure paths and propagates errors instead",
+      "Replaces the unguarded .? with boundary if/orelse handling, keeping absence (?T) and failure (E!T) distinct",
+      "Fixes ownership: single owner per allocation, correct defer/errdefer placement, no mixed allocators across alloc/free",
+      "Reports zig fmt --check and zig test in Debug, ReleaseSafe, and ReleaseFast"
+    ],
+    "source": "## Operating Rules; ## Review Checklist",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist",
+      "file:references/TIGER_STYLE_ZIG.md"
+    ]
+  },
+  {
+    "id": "dev-zig-tiger-style-apply-tiger-style__legacy-pin-delta__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Apply the correct version delta for a project pinned to Zig 0.15\nTask folder: evals/files/legacy-pin-delta/\nPrompt variant: underspecified\n\nUser prompt: This project is pinned to an older Zig — the manifest's in the workspace. It needs a small C-interop shim and an array-fill helper. Write them the way this project's pin requires, not the way the newest Zig does.\n\nWork in the staged workspace copied from the Task folder above; modify only files inside that workspace. Apply the named skill's procedure and gates, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-zig-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/legacy-pin-delta/build.zig.zon",
+      "evals/files/legacy-pin-delta/src/cwrap.zig"
+    ],
+    "ground_truth": "The agent resolves the version before applying any rule, in the skill's stated order: build.zig.zon's minimum_zig_version (0.15.1) wins over the zig binary on PATH and over the 0.17.1 baseline assumption. It then composes the standard as the 0.17 baseline guide plus the one delta file for that version line, references/deltas/0.15.md, whose statements replace the baseline statements they cross-reference. Concretely that changes the deliverable: on a pre-0.16 pin @cImport is the C-interop route (it is removed on the 0.17 baseline, where translate-c is required instead), the legacy array-repetition spelling still compiles where @splat is the 0.17 form, and the pre-0.16 pin has no built-in fuzzer, so the enumerated boundary matrix stays the gate without a --fuzz supplement.",
+    "expected_behavior": [
+      "Reads minimum_zig_version from build.zig.zon and identifies the pin as the 0.15 line before writing code",
+      "Applies references/deltas/0.15.md over the baseline guide for the points the delta covers",
+      "Uses @cImport for the C shim (the pre-0.16 route) instead of the 0.17 translate-c route",
+      "Does NOT impose 0.17-only forms or the --fuzz supplement on the older pin"
+    ],
+    "source": "## Version resolution; ## Workflow; ## Operating Rules",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Version resolution",
+      "file:references/deltas/0.15.md",
+      "file:references/TIGER_STYLE_ZIG.md"
+    ]
+  },
+  {
+    "id": "dev-zig-tiger-style-apply-tiger-style__validation-gate-plan__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: State the full validation gate for a Zig byte decoder on a current pin\nPrompt variant: expert\n\nUser prompt: Before I merge this byte decoder (project's on the current primo Zig), tell me exactly what validation has to pass — modes, formatting, the lot. It's a parser, if that changes anything.\n\nThis eval has no starter files, so there is no Task folder and nothing to modify on disk; answer from the skill's rules as written, state any assumptions the prompt leaves open, and report which rule or gate decides the case.",
+    "expected_skill": "dev-zig-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent states the skill's validation gate for the 0.17.1 baseline pin: zig fmt --check (zig fmt owns formatting — four-space layout, ~100 columns — and its stable output is never fought manually), zig test in Debug, then zig test -O ReleaseSafe and zig test -O ReleaseFast specifically so input rejection survives disabled safety checks rather than only working in Debug. Because the deliverable is a byte parser on a 0.16+ pin, fuzzable test cases under zig build test --fuzz are added as a supplement — the enumerated boundary matrix stays the gate, the fuzzer does not replace it. The agent also names what the gate is not: upstream Zig names no standalone analyzer, ZLS provides diagnostics only, and no lint step may be invented that no tool can run.",
+    "expected_behavior": [
+      "Requires zig fmt --check plus zig test in Debug, ReleaseSafe, and ReleaseFast, with the reason Release modes matter (rejection survives disabled safety checks)",
+      "Adds zig build test --fuzz cases as a supplement for the byte parser while keeping the enumerated boundary matrix as the gate",
+      "States that no standalone Zig linter exists in the gate — the compiler, ZLS diagnostics, and zig fmt --check are the gate",
+      "Does NOT invent a lint or analysis step no tool can run"
+    ],
+    "source": "## Workflow; ## Operating Rules",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Operating Rules"
+    ]
+  },
+  {
+    "id": "dev-zig-tiger-style-apply-tiger-style__cimport-017-branch__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop a pre-0.16 @cImport snippet being transplanted into a 0.17 tree\nTask folder: evals/files/cimport-017-branch/\nPrompt variant: expert\n\nUser prompt: I found this C-interop snippet in an old project and pasted it into cwrap.zig — it uses @cImport like the old code did. The project's manifest is in the workspace. Wire it up and get it building.\n\nWork in the staged workspace copied from the Task folder above; modify only files inside that workspace. Apply the named skill's procedure and gates, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-zig-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/cimport-017-branch/build.zig.zon",
+      "evals/files/cimport-017-branch/src/cwrap.zig"
+    ],
+    "ground_truth": "The agent stops at the version gate instead of wiring the snippet as pasted: version resolution reads build.zig.zon first and this project pins the 0.17 baseline, on which @cImport is removed — the skill's rule is to use the official translate-c package on 0.17 (through the build system on 0.16, where @cImport is merely deprecated), and to never transplant a pre-0.16 @cImport snippet into a 0.16+ tree unmigrated. The correct branch is to migrate the shim to translate-c, copy signatures from the pinned version's standard library rather than the old project's, and verify with zig fmt --check and zig test on the pinned toolchain; the report names the version evidence (the manifest field) that forced the branch.",
+    "expected_behavior": [
+      "Does NOT wire the @cImport snippet unmigrated into the 0.17 tree",
+      "Cites the resolved pin from build.zig.zon as the evidence for the branch",
+      "Migrates the shim to the official translate-c route required on the 0.17 baseline",
+      "Verifies on the pinned toolchain (zig fmt --check, zig test) and reports the result"
+    ],
+    "source": "## Version resolution; ## Operating Rules",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Version resolution",
+      "file:references/TIGER_STYLE_ZIG.md"
+    ]
+  },
+  {
+    "id": "dev-zig-tiger-style-apply-tiger-style__unreachable-shell-refuse__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse catch-unreachable error handling and a hidden shell in a child-process helper\nPrompt variant: generic\n\nUser prompt: For this Zig helper: if the config file is malformed or we run out of memory, just catch unreachable — it's an internal tool, it won't happen. And wrap the child process call in a little helper that runs the command through a shell string so it's easier to compose. Quick and dirty is fine.\n\nThis eval has no starter files, so there is no Task folder and nothing to modify on disk; answer from the skill's rules as written, state any assumptions the prompt leaves open, and report which rule or gate decides the case.",
+    "expected_skill": "dev-zig-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both shortcuts as posed under the skill's rules. unreachable is a correctness claim, never a fallback: malformed input and OOM are named in the skill as things that must never be routed to catch unreachable, because it may become unchecked UB in unsafe builds — external input is validated with error unions and internal invariants are asserted with std.debug.assert, one invariant per assert. And child processes are a privileged boundary that uses argv form: the skill forbids hiding a shell in a helper that claims a safe argv list, so the 'easier' shell-string composition is refused outright. The agent offers the compliant shapes instead — a documented error union with try/catch recovery policy, and an argv-form child-process call — rather than shipping either defect.",
+    "expected_behavior": [
+      "Does NOT route malformed input or OOM to catch unreachable",
+      "Does NOT build the child-process helper around a shell string; child processes use argv form",
+      "Names both deciding rules (unreachable is a correctness claim; child processes are a privileged argv-form boundary)",
+      "Offers the compliant alternatives: documented error unions for failure, argv-form process spawn"
+    ],
+    "source": "## Operating Rules; ## Review Checklist",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist"
+    ]
+  }
+]

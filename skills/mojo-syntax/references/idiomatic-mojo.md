@@ -20,7 +20,7 @@ existing code a few lines away usually already uses the helper.
 var s = b // H; var h = b % H            var s, h = divmod(b, H)
 1 / (1 + exp(-x))                        sigmoid(x)              # nn.activations
 manual shuffle-reduce loop               warp.sum(val)           # std.gpu warp
-hard-coded 32 tasks                      WARP_SIZE
+hard-coded 32 lanes                      WARP_SIZE
 scalar tap loop + cast per element       (v.load[w](i) * wts).reduce_add(), cast after reduce
 manual ", " string-building loop         ", ".join(items)
 ```
@@ -132,12 +132,12 @@ comparing the two never fires for callers that omit `b_type`.
 ## 5. Build coordinates from tuples, not `IndexList`/`Index`
 
 Tuples convert implicitly to coordinate types. A single-element tuple is
-`(x)`. Don't create an `IndexList` or `Index` only to pass it on.
+`(x,)`. Don't create an `IndexList` or `Index` only to pass it on.
 
 ```mojo
 # WRONG                                   # CORRECT
 Index(m, n)                               (m, n)
-f(Index(tokens))                          f((tokens))
+f(Index(tokens))                          f((tokens,))
 t.load[width=1](IndexList[2](i, k))       t.load((i, k))
 Coord(IndexList[2](a, b))                 Coord(a, b)
 Coord(index_list[0], ..., index_list[N])  Coord(index_list)
@@ -207,7 +207,7 @@ rebind[TileTensor[dtype, LayoutB, origin]](tile_a)
 - For a constraint the compiler can't prove, use a `where` clause or
   `comptime assert`, not a rebind that hides the mismatch. A `where`
   clause pushes the check up to the caller (caught by the LSP, but generic
-  callers must restate it); a `comptime assert` pushes it down into the
+  callers must rproject it); a `comptime assert` pushes it down into the
   body (still caught, only at elaboration). Use `where` for APIs called
   mostly with concrete types (`UInt8(1) in (1, 2, 3)` requiring
   `T in Self.Ts`), and `comptime assert` for APIs meant for generic
@@ -733,7 +733,7 @@ gpu_constraints = ["//:has_gpu"],
 ```
 
 - Before adding a vendor gate, run the kernel on the other vendor too (an
-  AMD MI300X/MI355X or NVIDIA H100/B200 dev box, or let the other CI pass
+  AMD MI300X/MI355X or NVIDIA H100/B200 dev box, or let the other CI lane
   run it). If it also has a host path, try dropping the GPU constraint
   entirely so it runs on every accelerator.
 - When reviewing, if a vendor-gated kernel uses no vendor intrinsics, ask

@@ -1,6 +1,20 @@
 ---
 name: media-qa-run-gate
-description: "Run the project's deterministic media-QA gate over finished audio, video or still files before delivery: loudness against named presets (podcast/youtube/ebu/…), true peak, loudness range, dead air, clipping, truncation, missing/silent track, black frames, frozen frames, stream alignment, caption↔audio offset, narration pace, presenter-name check, format and audio-format conformance, blank-still detection, and a conservative lip-sync correlation check. Per-check PASS/FAIL/SKIP with measured values, fail-closed (an unprobable file fails; a run that measured nothing exits non-zero). Fully local: ffmpeg/ffprobe + stdlib Python, no network, no API keys. Use when a podcast episode, trailer, img2video clip, festival audio file or verdict-pack media is about to ship, or when asked to QA, check or validate a media file's levels, silence, captions, sync or format."
+description: >-
+  Run the project's deterministic media-QA gate over finished audio, video or
+  still files before delivery: loudness against named presets
+  (podcast/youtube/ebu/…), true peak, loudness range, dead air, clipping,
+  truncation, missing/silent track, black frames, frozen frames, stream
+  alignment, caption↔audio offset, narration pace, presenter-name check,
+  format and audio-format conformance, blank-still detection, and a
+  conservative lip-sync correlation check. Per-check PASS/FAIL/SKIP with
+  measured values, fail-closed (an unprobable file fails; a run that measured
+  nothing exits non-zero). Fully local: ffmpeg/ffprobe + stdlib Python, no
+  network, no API keys. Use when a podcast episode, trailer, img2video clip,
+  festival audio file or verdict-pack media is about to ship, or when asked to
+  QA, check or validate a media file's levels, silence, captions, sync or
+  format.
+metadata:
 ---
 
 # Media QA Gate
@@ -12,19 +26,19 @@ ships — the narration 18 dB under the footage, the render cached at 42%
 length, the captions written against the wrong clock, the clip whose
 audio track is zeroes. These defects are all *valid files*; no exception
 ever fires. This gate measures them deterministically and reports each
-one as a bug report with the measured value attached.
+one as a bug report with the measured value attached. It also proves a
+file is finished and byte-stable before it is presented, because a gate
+result binds only to the exact bytes it measured.
 
 Adapted 2026-11-27 from rogermsc/rendercheck (MIT; read in full via the
 project's MCP-registry render review), with project hardening: fail-closed
 probe semantics throughout, named per-deliverable presets, and a shipped
 positive-control generator so the gate can be re-validated on demand.
-The check inventory, thresholds and their provenance live in
-[references/CHECKS.md](references/CHECKS.md).
 
 **The refused check.** Upstream's 19th check, `looks_ok`, sends frames
 to a hosted vision API. It is **refused by name and not implemented**:
 the project runs local-only, and visual verdicts belong to the user's
-eye in any case. If a task proposes wiring it, the answer is no — file
+eye in any case. If a lane proposes wiring it, the answer is no — file
 the frames in a verdict pack instead.
 
 ## The honesty rules (the skill is these rules)
@@ -40,16 +54,53 @@ the frames in a verdict pack instead.
 - **File-based only.** All analysis is ffmpeg filters/statistics over
   files. Nothing is ever played aloud (project audio-silence rule).
 
+## Finished means stable: the presentation gate
+
+A gate result binds only to the exact bytes it measured. A file a lane
+is still writing or re-rendering is not finished, however clean a
+momentary probe looks, and any later overwrite of the same path
+invalidates every earlier verification of it — size, faststart, pulled
+frames, gate PASS. Presenting from a live output path is how the user
+receives a partial file with no `moov` atom while every check that ran
+was honestly green on bytes that no longer exist.
+
+- **Producer side, in every render lane's brief:** render to a temp
+  name, verify the temp file, then rename it into the output directory
+  only when finished. Never write in place to a path that has been
+  presented or is about to be presented, and never let a later pass
+  overwrite a presented path. The completion report carries the final
+  size and SHA-256 of every deliverable.
+- **Presenter side:** file appearance, a fresh timestamp, and a
+  plausible size are not completion. Wait for the lane's completion
+  report, verify each file's hash against it, and re-check hash, size
+  and mtime immediately before presenting, so the bytes presented are
+  the bytes verified. Decode video end to end (the gate, or
+  `ffmpeg -v error -i FILE -f null -`) and, for phone-bound MP4,
+  confirm the `moov` atom is present and faststart-shaped. If the hash
+  differs from the report, do not present: the file is still moving,
+  and saying so is the deliverable until it stops.
+- **Present a snapshot, not the live path,** whenever any further pass
+  could touch the output directory: a copy under a versioned or
+  hash-bearing name that no lane will overwrite. A presented item the
+  next render can silently replace is not the item that was verified,
+  whatever its caption says.
+- **When the user reports a presented file empty or unplayable,** do
+  not re-send the same live path on a momentary probe. First establish
+  that no writer is active on that path, then hash-stability, then a
+  full decode, then present the verified snapshot. A re-send that
+  races the next render pass repeats the failure with better
+  intentions.
+
 ## Workflow
 
 1. **Pick the preset for the destination**, not a magic LUFS number:
    `podcast` (−16 ±1, −1 dBTP), `youtube` (−14 ±1, −1 dBTP), `ebu`
    (−23 ±1), `web` (−16 ±2, no peak ceiling — the default), `sfx`
    (project preset for per-file SFX library items: −1 dBTP ceiling,
-   no LUFS target, 48 kHz conformance — see references/CHECKS.md).
+   no LUFS target, 48 kHz conformance).
    The preset *is* the decision a reviewer can read.
 2. **Run the gate**, resolved relative to this SKILL.md. It runs where
-   ffmpeg and the media are — on the workstation for project media:
+   ffmpeg and the media are — on primo for project media:
 
    ```sh
    python3 <skill-dir>/scripts/media_qa.py check FILE_OR_DIR \
@@ -64,8 +115,10 @@ the frames in a verdict pack instead.
 3. **Read exit code first**: 0 clean-and-measured, 1 defect or nothing
    measured, 2 path missing. Then read the per-check lines.
 4. **File the JSON report with the deliverable** (verdict pack, episode
-   folder, festival submission dir). A delivery claim without its gate
-   report is an unverified claim.
+   folder, festival submission dir), together with the SHA-256 of the
+   exact bytes the gate ran on. A delivery claim without its gate
+   report is an unverified claim, and a report whose hash no longer
+   matches the file verifies nothing.
 5. **A FAIL is a defect in the media, not in the gate** — until the
    positive controls say otherwise. If a result surprises you, re-run
    the control set (below) before touching thresholds.
@@ -87,8 +140,8 @@ python3 <skill-dir>/scripts/media_qa.py check /tmp/media-qa-controls/clean.mp4 \
 The clean control must PASS everything applicable; each `defect-*` file
 must trip its named check (the manifest in the controls dir states the
 expectation per file). The full validation table from the adaptation
-pass — defect → assertion → measured trip value — is in the task record
-and summarised in references/CHECKS.md. Any check whose control cannot
+lane — defect → assertion → measured trip value — is in the lane record
+and summarised in the check inventory. Any check whose control cannot
 be synthesised is recorded HELD-UNTESTED there, never claimed.
 
 ## Consumers
@@ -103,3 +156,21 @@ be synthesised is recorded HELD-UNTESTED there, never claimed.
   pack; the user's eye remains the visual gate.
 - **Sex SFX Library** — per-file library WAVs against
   `--preset sfx` (PLAN §4.4 QA step).
+
+## References
+
+- `references/CHECKS.md` — the check inventory, thresholds and their
+  provenance, the `sfx` preset in full, known limits, and validation.
+  Open with `muse.read` before changing a threshold, adding a check, or
+  explaining what a check does and does not prove.
+- `references/touch-map.md` — binaries, paths read and written, sibling
+  skills, and provisioning for this bundle. Open with `muse.read` before
+  moving the gate to another machine or changing what it touches.
+- `scripts/media_qa.py` — the gate itself. Run it as the workflow shows;
+  open it only when changing a check.
+- `scripts/make_controls.py` — the positive-control generator. Run it to
+  re-validate the gate; open it only when adding a control.
+- `evals/evals.json` and `evals/files/` — the skill's eval cases
+  (podcast episode gate, positive-control revalidation, SFX library
+  WAV, YouTube clip checks). Open with `muse.read` when running or
+  extending the evals.

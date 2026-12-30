@@ -1,7 +1,7 @@
 ---
 name: game-3d-blender-cel-shading
 description: >-
-  Cel / anime art direction for Blender characters and props in the estate:
+  Cel / anime art direction for Blender characters and props in the project:
   flat tonal regions (2–4 value steps), hard shadow terminators, the Eevee
   Shader-to-RGB + constant-ColorRamp toon stack, specular and rim as graphic
   bands, inverted-hull outlines (Freestyle / Line Art as named alternatives),
@@ -15,11 +15,6 @@ description: >-
   terminator, anime proportions head units.
 metadata:
   category: scene-3d
-  content_label: sfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
 # Blender Cel Shading — flat bands, hard terminators, clean silhouettes
@@ -42,7 +37,7 @@ the procedure, the parameters, and the gate.
   `anime-style` v1.0.0 (MIT, © blender-skills contributors) — intake
   2026-12-23, hatch `~/workspace/anime-style-intake-20261223/RECORD.md`.
   The source is a checklist of tenets with two thin references; every
-  procedure, parameter, gate, and eval here is estate-authored. No source
+  procedure, parameter, gate, and eval here is project-authored. No source
   text is reproduced. One source claim is corrected at §8 (the
   Shader-to-RGB node is Eevee-only; it is not a Cycles route).
 
@@ -69,7 +64,7 @@ the procedure, the parameters, and the gate.
   PASS). Build record: hatch
   `~/workspace/lumen-cel-capability-20261224/RECORD.md`. The
   Blender procedure below remains the working route for
-  Blender-side work; lumen is the native route for estate cel
+  Blender-side work; lumen is the native route for project cel
   stills.
 - The NSFW sibling's native route (torogao cel mode, authored
   through ardor) sits on the other side of the engine-separation
@@ -318,7 +313,7 @@ character before animation.
   contract — a human following §2–§4 in the GUI lands on the same look.
 - **Through code:** the whole stack is `bpy`-scriptable headlessly.
   Route of record: primo `/opt/Blender/bin/blender` (5.3.0) with
-  `--background --python <driver>`; estate driver discipline per
+  `--background --python <driver>`; project driver discipline per
   `dev-python-blender-apply-tiger-style`; scene census/render helpers
   per the `custom.blender` connector; the authoring loop that consumes
   lookdev is `game-3d-drive-blender-authoring-loop`. The intake proof

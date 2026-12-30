@@ -1,0 +1,1 @@
+Payloads wanted: each table TextAsset's exact bytes plus decoded JSON and an INDEX.txt (pathID, bytes, sha256, row count), under payloads/<title>/tables/.

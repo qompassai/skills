@@ -3,8 +3,8 @@
 The build precondition the batch-4 review named: the `rae` CLI
 source had never been read. This record discharges it.
 
-- **Tree:** the authoring machine
-  `records/`, pin
+- **Tree:** hatch
+  `~/workspace/skill-batch4-20261219/.fetch-pax/rae-full/`, pin
   `562e11efdb6d468d4d105b661ffe4ef4332bae2b`, package version
   0.17.0 (`pyproject.toml`).
 - **Coverage:** all 60 files under `src/reverse_api/` read in
@@ -187,7 +187,7 @@ The precondition is **discharged**: the source is read in full.
 The review's ADAPT verdict stands and is strengthened — the
 capability gap is real (nothing in the fathom family turns a
 capture into a typed client), the workflow shape is worth keeping,
-and the upstream CLI itself is not adoptable as a project
+and the upstream CLI itself is not adoptable as an project
 dependency: it inverts its own stated credential rule, runs
 unprompted agents against the user's authenticated browser by
 default, treats evasion as a feature, and installs floating

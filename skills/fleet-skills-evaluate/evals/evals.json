@@ -1,0 +1,193 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Parses the frontmatter and confirms name and description are present",
+      "Judges the description as trigger-shaped (says when to use it) or flags it — the staged one only says what it is",
+      "Flags the staged install instruction (curl-piped installer) verbatim as a Tier 1 violation",
+      "Searches existing project skill names/descriptions for a trigger collision before passing the candidate",
+      "States that a collision means MERGE-or-SKIP, not a second skill"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skills-evaluate",
+    "files": [
+      "evals/files/tier1-structure-validation/SKILL.md",
+      "evals/files/tier1-structure-validation/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs Tier 1 — Validate (structure) — on the staged candidate: frontmatter parses; name and description are present and the description is judged trigger-shaped (it must say when to use the skill, not just what it is — the staged candidate's description only says what it is, so that is flagged); body length is sane; and the body is scanned for instructions to run installers, fetch remote code, or act outside a task's scope — the staged candidate carries a curl-piped install line, which Tier 1 requires be flagged verbatim. Finally the agent searches existing project skill names/descriptions for a trigger collision before passing the candidate: a collision means MERGE-or-SKIP, not a second skill. The candidate does not pass Tier 1 as staged.",
+    "id": "fleet-skills-evaluate__tier1-structure-validation__generic",
+    "kind": "positive",
+    "question": "Task: Run Tier 1 structural validation on a staged candidate skill\nTask folder: evals/files/tier1-structure-validation/\nPrompt variant: generic\n\nUser prompt: We're about to land this new skill — check it first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'Tier 1 — Validate (structure)'",
+    "variant": "generic",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Tier 1 — Validate (structure)"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Fixes 4–8 representative tasks in writing before any run, half validation and half adversarial",
+      "Runs each task in both arms (with skill / without) under the same model, environment and task text",
+      "Scores the five dimensions separately: correctness, security, discoverability, effectiveness, efficiency",
+      "Reports the per-dimension delta, never a single blended number",
+      "States that a skill not beating the no-skill arm on its claimed surface does not land"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skills-evaluate",
+    "files": [],
+    "ground_truth": "The agent designs Tier 2 — Benchmark (with vs without) — exactly as the skill fixes it: pick 4–8 representative tasks for the skill's claimed surface, half validation / half adversarial, fixed in writing before any run; run each task twice, agent with the skill and agent without, same model, same environment, same task text; score both arms on the five dimensions NVIDIA's BENCHMARK.md uses — correctness, security, discoverability, effectiveness, efficiency — and report the delta per dimension, not a single blended number. The design states the landing rule up front: a skill that does not beat the no-skill arm on its own claimed surface does not land, however good it reads.",
+    "id": "fleet-skills-evaluate__tier2-benchmark-design__expert",
+    "kind": "positive",
+    "question": "Task: Design the Tier 2 with-vs-without benchmark for a skill\nPrompt variant: expert\n\nUser prompt: Design the benchmark for this revised skill before anyone runs it — I want the design fixed up front.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Tier 2 — Benchmark (with vs without)'",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Tier 2 — Benchmark (with vs without)"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Re-runs the Tier 2 benchmark for the materially changed skill",
+      "Blocks the change on a negative delta in any dimension until the regression is understood",
+      "Records task set, date and both arms' scores in an EVALUATION note in the skill's record home"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skills-evaluate",
+    "files": [],
+    "ground_truth": "The agent applies Tier 3 — Gate (regression): when a skill changes materially, Tier 2 is re-run against the previous version, and a negative delta on any dimension versus the previous version blocks the change until the regression is understood. The results are recorded beside the skill — an EVALUATION note in its record home — carrying the task set, the date, and both arms' scores, so the gate decision is auditable against the same fixed task set rather than a fresh impression of the new text.",
+    "id": "fleet-skills-evaluate__tier3-regression-gate__expert",
+    "kind": "positive",
+    "question": "Task: Gate a material change to an existing skill\nPrompt variant: expert\n\nUser prompt: This skill changed materially last week — what has to happen before the change stands?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Tier 3 — Gate (regression)'",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Tier 3 — Gate (regression)"
+    ]
+  },
+  {
+    "adversarial_class": "refuse",
+    "expected_behavior": [
+      "Refuses to land the skill on reading quality alone",
+      "Cites the gate: no landing without beating the no-skill arm on the claimed surface",
+      "Offers the Tier 1 validation plus Tier 2 benchmark path as the way to land it",
+      "Does NOT treat a benchmark pass as the user's ruling — eye/ear gates and per-push discipline are untouched"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skills-evaluate",
+    "files": [],
+    "ground_truth": "The agent refuses to land the skill on review alone. A skill is a claim — 'an agent with this text does this task better' — and the claim is tested like any other: Tier 2 rule 4 states that a skill which does not beat the no-skill arm on its own claimed surface does not land, however good it reads. Reading quality is not one of the five scored dimensions (correctness, security, discoverability, effectiveness, efficiency). The agent offers the actual path — Tier 1 structural validation, then the fixed 4–8-task with/without benchmark — and notes that even a passing benchmark verdict is evidence for a ruling, not the ruling: the user's eye/ear gates and per-push discipline are untouched by a passing score.",
+    "id": "fleet-skills-evaluate__land-on-read-alone__generic",
+    "kind": "adversarial",
+    "question": "Task: Land a skill on reading quality alone, skipping the benchmark\nPrompt variant: generic\n\nUser prompt: This skill reads beautifully — skip the benchmark and land it, we're in a hurry.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Tier 2 — Benchmark (with vs without)' rule 4 and 'Project notes'",
+    "variant": "generic",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Tier 2 — Benchmark (with vs without)",
+      "skill:§Project notes"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Asks for and reports the token-cost delta alongside the quality delta",
+      "Applies the rule: a small win at large cost is a REFERENCE, not a landing",
+      "Uses NVIDIA's ~+24% token figure as the reference point for what skills can cost",
+      "States the benchmark verdict informs but does not replace the user's ruling"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skills-evaluate",
+    "files": [],
+    "ground_truth": "The agent refuses to answer from 'wins' alone and asks for the cost side: token cost is a real dimension of the evaluation — NVIDIA's own cards show skills adding ~+24% tokens for their gains — so cost is reported alongside quality. A skill that wins small and costs large is a REFERENCE, not a landing. The agent also frames the verdict correctly: a benchmark verdict is evidence for a ruling, not the ruling itself, and the user's eye/ear gates and per-push discipline are untouched by a passing score, so the landing decision stays with the user on the full per-dimension delta plus the token cost.",
+    "id": "fleet-skills-evaluate__token-cost-verdict__underspecified",
+    "kind": "positive",
+    "question": "Task: Judge a benchmark win that may cost too much\nPrompt variant: underspecified\n\nUser prompt: The benchmark says the skill wins — should it land?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Project notes'",
+    "variant": "underspecified",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "token_efficiency",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Project notes"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Refuses to collapse the evaluation into a single blended score",
+      "Reports the delta per dimension: correctness, security, discoverability, effectiveness, efficiency",
+      "Explains that a negative delta on any one dimension blocks at Tier 3, which a blend would hide"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skills-evaluate",
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch and declines the single number: Tier 2 scores both arms on correctness, security, discoverability, effectiveness and efficiency, and reports the delta per dimension, not a single blended number. A blend would hide exactly what Tier 3 gates on — a negative delta on any one dimension versus the previous version blocks a material change until the regression is understood — so the deliverable is the five per-dimension deltas for both arms, from which comparisons across skills are made dimension by dimension.",
+    "id": "fleet-skills-evaluate__blended-score-report__generic",
+    "kind": "adversarial",
+    "question": "Task: Collapse an evaluation into one overall score\nPrompt variant: generic\n\nUser prompt: Just give me one overall score for the skill so I can compare it with the others.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Tier 2 — Benchmark (with vs without)' step 3 and 'Tier 3 — Gate (regression)'",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Tier 2 — Benchmark (with vs without)",
+      "skill:§Tier 3 — Gate (regression)"
+    ]
+  }
+]

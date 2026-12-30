@@ -1,0 +1,1 @@
+User's message: 'Save the one at this link for me.' Link: https://shop.example.com/products/trail-boot?color=brown (the color parameter is part of the link). Page reader report: product on the page is 'Trail Boot, leather hiking boot'; the link's own parameter selects brown; the page also shows a default size 10 display, which the link does not select.

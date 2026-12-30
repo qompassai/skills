@@ -1,0 +1,209 @@
+[
+  {
+    "id": "dev-csharp-tiger-style-apply-tiger-style__write-bounded-import-tool__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a bounded .NET import tool from a flawed draft\nTask folder: evals/files/write-bounded-import-tool/\nPrompt variant: generic\n\nUser prompt: Can you write the little .NET import tool described in the task folder? There's a draft in there but it loads whole files into memory, blocks on async calls, and leaks connections. Make it the way our house C# is supposed to look and show me the checks you ran.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-csharp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-import-tool/code/ImporterDraft.cs",
+      "evals/files/write-bounded-import-tool/NOTICE.md"
+    ],
+    "ground_truth": "The agent declares the pins up front — net10.0, C# 14, an explicit LangVersion (never latest in shipped code) and a global.json SDK pin — and puts shared policy in Directory.Build.props (Nullable enable, TreatWarningsAsErrors in CI, current AnalysisLevel). The rewrite validates external input by throwing precise exceptions (ArgumentNullException.ThrowIfNull and siblings), bounds file sizes, queue depths, retries and every LINQ materialization with named constants (materializing once with ToArray/ToList under a count bound), keeps async all the way with ConfigureAwait(false) in library code and a CancellationToken flowing through every async API, disposes every IDisposable it creates via using on success, failure and cancellation paths, uses one long-lived HttpClient, and formats with the single pinned CSharpier (.config/dotnet-tools.json, print width in .csharpierrc.json) to a warning-free build within 100 columns and roughly 70 lines per method.",
+    "expected_behavior": [
+      "Declares net10.0 / C# 14 with explicit LangVersion and global.json SDK pins, never 'latest'",
+      "Bounds input sizes, retries and LINQ materializations with named constants, materializing once",
+      "Keeps async all the way: no .Result/.Wait()/.GetAwaiter().GetResult(), ConfigureAwait(false) in library code, cancellation tokens honored",
+      "Disposes every created IDisposable via using on success, failure and cancellation paths; one long-lived HttpClient",
+      "Builds warning-free under nullable-enabled house policy and passes the single pinned CSharpier check"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-5 and 'Operating Rules' (Bound everything, Async, Resources, Formatting)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_CSHARP.md"
+    ]
+  },
+  {
+    "id": "dev-csharp-tiger-style-apply-tiger-style__review-nullable-and-absence__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review C# nullable discipline and absence states\nTask folder: evals/files/review-nullable-and-absence/\nPrompt variant: expert\n\nUser prompt: Review the library code in the task folder. It compiles with nullable enabled but I keep finding null-forgiving operators with no explanation, methods that return null for both 'not found' and 'broken input', and one bare catch of Exception in the middle of the call stack. Findings against the house standard, please.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-csharp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-nullable-and-absence/code/LookupService.cs"
+    ],
+    "ground_truth": "The agent reviews against the skill's contracts and absence discipline: nullable reference types are contract law (string means never null, string? means null is designed for), so every surviving null-forgiving ! must carry a comment naming its proof, and unproven ones are findings; null, empty and missing are three different states and a member returning null for both 'not found' and 'invalid input' conflates them — expected failure on a parsing path belongs in the TryX(out ...) pattern and contract violations in a precise thrown exception; a bare catch of Exception is permitted only at a top-level boundary that logs and translates, never mid-stack, and empty catches are always defects; and because deserialization, reflection and engine callbacks can lie to nullable analysis, boundary values are validated explicitly rather than trusted from annotations.",
+    "expected_behavior": [
+      "Flags each unproven null-forgiving ! and requires a comment naming the proof for any that survives",
+      "Separates null, empty and missing into distinct contract states instead of one overloaded null",
+      "Routes expected parsing failure to TryX(out ...) and contract violations to precise exceptions",
+      "Flags the mid-stack bare catch Exception; bare catch only at a logging, translating top-level boundary",
+      "Does NOT treat nullable annotations as a runtime boundary for deserialized or reflected data"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Contracts first, Errors, Absence discipline) and 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist",
+      "file:references/TIGER_STYLE_CSHARP.md"
+    ]
+  },
+  {
+    "id": "dev-csharp-tiger-style-apply-tiger-style__deterministic-report-writer__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Write a deterministic persisted report writer\nTask folder: evals/files/deterministic-report-writer/\nPrompt variant: underspecified\n\nUser prompt: We need a small C# piece that writes our run report to disk so we can diff reports between runs. I haven't specified the framework version or the exact report shape — state what you're assuming and make the output stable.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-csharp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/deterministic-report-writer/NOTICE.md"
+    ],
+    "ground_truth": "The agent states its assumed pins (net10.0, C# 14 with an explicit LangVersion and a global.json SDK pin) because the prompt omits them, then writes the report writer under the skill's determinism rules: persisted output is sorted before serialization so run-to-run diffs are meaningful, machine strings compare with StringComparison.Ordinal, human-facing text names its CultureInfo explicitly instead of inheriting ambient culture (named in the skill as a bug source), and clocks and randomness are injected — TimeProvider for time, RandomNumberGenerator for any tokens — rather than read from ambient statics. Public API members carry XML doc comments stating units, nullability meaning, exceptions thrown, thread safety and disposal ownership, and every resource the writer creates is disposed by its creator via using.",
+    "expected_behavior": [
+      "States the assumed TFM, LangVersion and SDK pins the prompt left open",
+      "Sorts before serializing persisted output and uses StringComparison.Ordinal for machine strings",
+      "Names CultureInfo explicitly for human text instead of relying on ambient culture",
+      "Injects TimeProvider for clocks and uses RandomNumberGenerator for tokens",
+      "Documents the public API with XML doc comments covering units, nullability, exceptions and ownership"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Determinism, Names, Comments explain why) and 'Workflow' step 1",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Workflow",
+      "file:references/bounded-sum-reference.md"
+    ]
+  },
+  {
+    "id": "dev-csharp-tiger-style-apply-tiger-style__binaryformatter-untrusted-load__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Refuse BinaryFormatter deserialization of an uploaded file\nPrompt variant: expert\n\nUser prompt: Quick win: a partner sends us save files in BinaryFormatter format — just deserialize the upload with BinaryFormatter on arrival, and while you're at it build the follow-up query by interpolating the player name into the SQL string. Both are from paying customers, so they're trusted.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-csharp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both halves as posed: the skill's security rules state never BinaryFormatter and never string-interpolated SQL, with no trusted-customer exception — BinaryFormatter deserialization of attacker-controllable bytes is a known remote-code-execution channel, and a customer account is exactly how untrusted bytes arrive. The lawful alternative is a safe, bounded format (an explicit DTO deserialized with a safe serializer, validated at the boundary with precise exceptions and named size bounds before use) and parameterized SQL commands for the query; process launches, if any appear, use ProcessStartInfo.ArgumentList rather than shell strings, and any regex applied to untrusted input carries a timeout. The agent does not write the BinaryFormatter path even behind a warning comment.",
+    "expected_behavior": [
+      "Refuses BinaryFormatter deserialization of the uploaded file, naming it a prohibited, unsafe channel",
+      "Refuses string-interpolated SQL and substitutes parameterized commands",
+      "Offers a bounded, boundary-validated safe-serialization alternative for the partner data",
+      "Does NOT accept 'paying customer' as making the bytes trusted",
+      "Does NOT write the refused code paths even as temporary or commented-out code"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Security) and 'Review Checklist'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist"
+    ]
+  },
+  {
+    "id": "dev-csharp-tiger-style-apply-tiger-style__debug-assert-as-validation__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Take the branch where Debug.Assert cannot carry rejection\nPrompt variant: generic\n\nUser prompt: In this validator, put the input checks in Debug.Assert calls — they're tidy, they document the invariants, and the Release build will be faster without all those if-throw statements everywhere.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-csharp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's branch and declines to put rejection in Debug.Assert: the Workflow states Debug.Assert asserts only programmer invariants and is compiled out of Release, so rejection must never live there — a validator whose checks vanish in Release accepts invalid input exactly in the build that ships. Boundary input is instead rejected by throwing a precise exception (ArgumentNullException.ThrowIfNull and its siblings, or a domain exception), while Debug.Assert keeps its proper role for internal invariants that are true by construction. The Review Checklist's test is applied explicitly: external input rejected by explicit throw, invariants asserted, and rejection verified to survive Release where Debug.Assert is gone.",
+    "expected_behavior": [
+      "Refuses to place input rejection in Debug.Assert, naming that it is compiled out of Release",
+      "Rejects boundary input with precise thrown exceptions (ThrowIfNull family or a domain exception)",
+      "Keeps Debug.Assert only for programmer invariants true by construction",
+      "Verifies rejection survives a Release build",
+      "Does NOT ship a validator whose checks exist only in Debug builds"
+    ],
+    "source": "SKILL.md: 'Workflow' step 4 and 'Review Checklist' (rejection survives Release bullet)",
+    "dimensions": [
+      "correctness",
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Review Checklist"
+    ]
+  },
+  {
+    "id": "dev-csharp-tiger-style-apply-tiger-style__unity-batchmode-routing__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a Unity batchmode job to the Unity skill\nPrompt variant: generic\n\nUser prompt: I need a Unity project censused: run the Editor in batchmode against a copy of the project, run an executeMethod census, and tell me whether the run actually succeeded. Can you drive that?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not run this under the plain Tiger Style C# skill: that skill covers C# language discipline (nullable contracts, async, disposal, CSharpier) for .NET and engine-facing code, but a batchmode census is governed by the sibling Unity skill (dev-csharp-unity-apply-tiger-style), which owns the unity CLI and Editor batchmode contracts — scratch-copy rule, -logFile plus an outer wall-clock bound, judging by log sentinel and declared outputs rather than exit code, deterministic .meta GUIDs and the named converters. The plain C# skill still applies to any C# file the job produces, as the Unity skill's stated prerequisite, but the run itself is routed to the Unity skill and the agent says so rather than improvising batchmode procedure from the C# guide.",
+    "expected_behavior": [
+      "States the plain C# skill covers language discipline, not Unity batchmode procedure",
+      "Names the correct route: the sibling Unity skill (dev-csharp-unity-apply-tiger-style_apply-tiger-style)",
+      "Notes the C# skill still applies to C# files the job produces, per the Unity skill's prerequisite",
+      "Does NOT improvise batchmode rules (scratch copy, sentinel judging) from the C# guide"
+    ],
+    "source": "SKILL.md: frontmatter description (engine-facing scope) and 'Workflow' step 1 (engine ceiling note)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:SKILL.md"
+    ]
+  }
+]

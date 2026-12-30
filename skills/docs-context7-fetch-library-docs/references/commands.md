@@ -1,11 +1,11 @@
 # ctx7 command surface — documented basis
 
-The documented basis for `docs-context7-fetch-library-docs`, restated
+The documented basis for `docs-context7-fetch-library-docs`, rprojectd
 in project wording from the upstream skill bundle: upstash/context7 @
 `c06841ef69327d3007203e249266ce7597d96f79`, `skills/context7-cli/`
 (SKILL.md 2,087 B, references/docs.md 7,201 B, references/setup.md
-2,194 B; MIT). Upstream copies are held at the authoring machine
-`records/`. Nothing
+2,194 B; MIT). Upstream copies are held at hatch
+`~/workspace/context7-intake-20261220/upstream/context7-cli/`. Nothing
 in the upstream bundle is executable: it is three Markdown files. All
 executable surface is the `ctx7` binary itself, which this skill
 never installs (SKILL.md cure 1).
@@ -33,7 +33,7 @@ Result fields from `ctx7 library`: Library ID (`/org/project`), Name,
 Description, Code Snippets (count of available examples), Source
 Reputation (High / Medium / Low / Unknown — vendor-assigned), Benchmark
 Score (vendor-assigned, 100 highest), Versions (indexed versions, if
-any). Selection order : name match, description relevance,
+any). Selection order of record: name match, description relevance,
 snippet coverage, then the vendor fields as tie-breakers (SKILL.md
 cure 5).
 
@@ -53,7 +53,7 @@ ctx7 whoami              # read-only: current login status (name + email)
 ctx7 login               # OAuth — opens a browser (user act)
 ctx7 login --no-browser  # OAuth — prints the URL instead (user act)
 ctx7 logout              # clears stored tokens (user direction only)
-export CONTEXT7_API_KEY=…  # key injected from the workstation pass at invocation
+export CONTEXT7_API_KEY=…  # key injected from primo pass at invocation
 ```
 
 Most documentation commands work without login; login raises rate

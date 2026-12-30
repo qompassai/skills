@@ -1,0 +1,1 @@
+Project: Strobe Track B shape. ProjectSettings/ProjectVersion.txt reads m_EditorVersion: 6000.6.6f1. Deliverable: asset census with GUIDs. The live tree is open in the GUI on primo — do not run against it. No Library/ copy is provided; let it regenerate.

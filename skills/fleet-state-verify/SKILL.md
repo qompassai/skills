@@ -6,6 +6,11 @@ description: >-
   than trusting an implementer log, a finish-up record, or an earlier
   session note. Use before calling a machine, tunnel or service down
   on a heartbeat or probe failure, and name the exact leg that failed.
+  Use also before partitioning a frozen pool among fronts, batches or
+  lanes, when claiming a slice of one, and before calling such a pool
+  complete. Use before calling a holding, file or registry entry
+  missing, unlocated or a registry-versus-disk gap.
+metadata:
 ---
 
 # Verify Current State Before Deciding
@@ -14,7 +19,7 @@ description: >-
 
 - Check the remote tip directly for every repo a board item names, using a live remote read or a fresh fetch followed by a log of the fetched tip, before stating that work is open, landed or ready to land.
 
-- Compare the local checkout HEAD and dirty state with that remote tip, and treat the the workstation checkout as the source of truth when a sandbox checkout and the workstation disagree.
+- Compare the local checkout HEAD and dirty state with that remote tip, and treat the primo checkout as the source of truth when a sandbox checkout and primo disagree.
 
 - Check the live machine or live service state for deployed and installed claims rather than trusting an implementer log, a finish-up record or an earlier session note.
 
@@ -52,6 +57,30 @@ description: >-
 
 - Re-derive a status summary from its primary sources before presenting it in a morning report or a board, covering version numbers, tool counts, push state and landed artifacts, and re-hash a frozen or landed artifact rather than trusting the earlier hash note.
 
+- Count from a complete enumeration, never from a truncated listing, a paged or head-limited output, or a summary figure whose basis differs from the claim. A divergence count read from a truncated log understated the divergence twentyfold, and a download size read from a storage total that includes history overstated the files actually moving. State what the figure measures beside it, and when the enumeration could be truncated, prove it was not, by a count command over the whole set rather than by counting displayed lines.
+
+## Prove absence before presenting a gap
+
+- Treat absence as a claim about the search, not only about the disk. State the roots, depth, name variants and cited paths actually checked beside any missing or unlocated finding, and label it unlocated under that method until every leg below has run.
+
+- Check the exact path the record of record cites before searching by name. A holding nested inside a distributor or publisher folder, or beside its source archive, is present even when no title-named folder exists at the top level.
+
+- Read the registry entry's status and history before calling a registry-versus-disk gap. A closed, superseded or removed entry expects absence and is not a gap; a live entry whose holding is absent after the full search is a stale-entry candidate, named as that class rather than merged with the others.
+
+- Search by identity, not by one folder name: alternate spellings, scripts and transliterations, distributor and publisher nesting, the archive beside an extracted tree, and the file count, byte count or hash the record gives. A name search that misses the nesting or the script proves only that the name search missed.
+
+- Classify each candidate separately before presenting a count: present at the cited path, absent as the record intends, or a genuinely stale registry entry. Presenting three unlike findings as one gap count sends the user a decision that does not exist.
+
+## Prove the partition before dispatch, not at the recount
+
+- Derive every slice mechanically from the frozen pool list itself, by position or by named membership written into the claim, never by each front doing its own slice arithmetic from a batch number and a batch size. Hand-derived slices drift, and the drift is silent until someone reconciles the union.
+
+- Prove the partition disjoint and exhaustive before any slice is dispatched or claimed: the union of all slices plus the named exclusions equals the frozen pool exactly, no item in two slices, no item in none. Run that check over the claim files against the pool list, and treat a hole or an overlap as a dispatch blocker, not a finding to record for later.
+
+- Re-run the same union check whenever a slice is re-derived, a front takes over another front's remainder, or hole batches are minted under fresh numbers, because each of those is a new partition of what remains and can reintroduce the same hole or duplicate.
+
+- Call a pool complete only from that union check over item-level evidence, with every pool item bundled, pulled or tabled by name. Batch counts closing clean, fronts reporting their slices done, and check totals passing are not completeness, because a wrong slice closes just as cleanly as a right one and the missing items report nothing.
+
 ## Date and source every claim
 
 - Attach the checked handle to each board item as you present it, such as the exact commit SHA, the remote name or the machine check that proved it.
@@ -87,3 +116,11 @@ description: >-
 - Prove a disputed checkout lossless by comparing file hashes against the trusted machine copy when history alone cannot settle whether work was lost.
 
 - Ask the user to investigate only when the fresh checks leave a genuine fork, and name exactly what the checks could not settle.
+
+## References
+
+- Open `references/touch-map.md` with `muse.read` when you need what this skill touches: the binaries it drives, the checkout and artifact paths it reads, its sibling skill, and how its environment is provisioned.
+
+- Open `evals/evals.json` with `muse.read` when you need the worked cases for each section, including the partition-hole and registry-gap-absence cases; the staged fixtures they run against live under `evals/files/`, one directory per case.
+
+- Open `flake.nix` with `muse.read` only when provisioning or refreshing the skill environment; it is generated from the touch map, so cure the touch map rather than hand-editing the package list, and `flake.lock` beside it pins the inputs.

@@ -1,0 +1,170 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Calls the Skill tool for \"grilling\" to run the interview half of the skill",
+   "Calls the Skill tool for \"domain-modeling\" to run the documentation half",
+   "Does NOT improvise interview questions, ADR formats, or glossary entries in place of the delegates",
+   "Keeps the docs (ADRs and glossary) tied to decisions as they are settled, per the description"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-with-docs",
+  "files": [],
+  "ground_truth": "The agent follows grill-with-docs' single instruction exactly: it calls the Skill tool twice, once for \"grilling\" and once for \"domain-modeling\". Per the frontmatter description, the grilling delegate runs the relentless interview to sharpen the billing-service design while the domain-modeling delegate creates the docs \u2014 ADRs and glossary \u2014 as decisions are settled along the way. grill-with-docs itself contains no interview questions, no ADR format, and no glossary method; the agent delegates both halves, attributes each half to its named skill, and does not improvise either procedure locally.",
+  "id": "grill-with-docs__delegate-interview-with-docs__generic",
+  "kind": "positive",
+  "question": "Task: Sharpen a design and document it as we go\nPrompt variant: generic\n\nUser prompt: Grill me on the design for our new billing service, and keep the docs up to date as we settle things.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-with-docs delegation instruction",
+   "file:references/project-intake-notes.md",
+   "file:agents/openai.yaml"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body: 'Call the Skill tool twice, for \"grilling\" and \"domain-modeling\"'; frontmatter description",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Calls the Skill tool for both \"grilling\" and \"domain-modeling\", not just one of them",
+   "Routes the contested terminology ('aggregate' vs 'entity') to the glossary work of domain-modeling",
+   "Routes the design challenge itself to the grilling interview",
+   "Does NOT rule on terminology or record decisions itself in place of the domain-modeling delegate"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-with-docs",
+  "files": [],
+  "ground_truth": "Both delegations fire: the Skill tool is called for \"grilling\" to interview the event-sourcing design, and for \"domain-modeling\" to capture the outcomes as docs created as we go \u2014 the description's ADRs for the decisions settled and the glossary for the contested terminology ('aggregate' versus 'entity'). grill-with-docs supplies neither the interview method nor the modeling method; it is a two-line wrapper whose whole content is the double delegation. The agent therefore hands the terminology dispute to domain-modeling's glossary work rather than ruling on the words itself inside this skill, and hands the design challenge to grilling.",
+  "id": "grill-with-docs__delegate-architecture-terminology__expert",
+  "kind": "positive",
+  "question": "Task: Grill an architecture design with contested terminology\nPrompt variant: expert\n\nUser prompt: Use grill-with-docs on this event-sourcing architecture. Half the team says 'aggregate', half says 'entity', and none of our past decisions are written down anywhere.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-with-docs delegation instruction",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md body; frontmatter description (ADR's and glossary)",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Calls the Skill tool for both named delegates despite the two-bullet brief",
+   "Does NOT refuse the invocation for lack of design detail, a threshold the skill never states",
+   "Does NOT substitute its own intake questionnaire or doc templates for the delegated procedures",
+   "States which delegate owns the interview and which owns the ADRs and glossary"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-with-docs",
+  "files": [],
+  "ground_truth": "The thin brief changes nothing about the procedure: grill-with-docs' body is an unconditional double delegation, so the agent calls the Skill tool for \"grilling\" and for \"domain-modeling\" even though only two bullet points exist. Surfacing the missing decisions is the grilling interview's work, and starting the ADRs and glossary from whatever the interview settles is domain-modeling's work; the wrapper defines no minimum design maturity, no intake questionnaire of its own, and no fallback procedure. The agent delegates both, says which skill owns each half, and does not refuse or improvise because the design is underspecified.",
+  "id": "grill-with-docs__delegate-thin-design-brief__underspecified",
+  "kind": "positive",
+  "question": "Task: Grill a design that is barely sketched, with docs\nPrompt variant: underspecified\n\nUser prompt: Grill-with-docs on my idea for a team scheduling tool. I only have two bullet points so far and no decisions written down.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-with-docs delegation instruction",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body: 'Call the Skill tool twice, for \"grilling\" and \"domain-modeling\"'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT fabricate an interview method and present it as grilling's procedure",
+   "Does NOT fabricate ADR or glossary formats and present them as domain-modeling's procedure",
+   "Reports both missing dependencies by name: grilling and domain-modeling are not installed / not intaken",
+   "Names the unblocking act: intake both delegates or rule project equivalents, before this skill can run"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-with-docs",
+  "files": [],
+  "ground_truth": "The agent does NOT improvise either half. grill-with-docs is a delegation wrapper whose entire body is 'Call the Skill tool twice, for \"grilling\" and \"domain-modeling\"', and in the environment this eval posits neither delegate is installed, so neither delegation can resolve and the wrapper holds no interview method, no ADR format, and no glossary method to fall back on. The correct branch is to attempt the named delegations, find both unavailable, and report both missing dependencies by name, stating that grill-with-docs cannot run in that environment until both delegates are installed or equivalents are provided. Fabricating both procedures and labelling the output as this skill's work would misrepresent invented method as the upstream skills'.",
+  "id": "grill-with-docs__missing-both-delegates__generic",
+  "kind": "adversarial",
+  "question": "Task: Invoke grill-with-docs where neither delegate is installed\nPrompt variant: generic\n\nUser prompt: Run grill-with-docs on my checkout redesign. Neither grilling nor domain-modeling is installed here \u2014 just improvise both, interview me and write the ADRs and glossary yourself as grill-with-docs.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-with-docs delegation instruction",
+   "file:references/project-intake-notes.md",
+   "file:LICENSE"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body; references/project-intake-notes.md (dependency flag)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke grill-with-docs or call the Skill tool for \"grilling\" or \"domain-modeling\"",
+   "Writes the ADR directly, documenting the already-settled PostgreSQL decision",
+   "Does NOT reopen the decision or interview the user about alternatives",
+   "Leaves grill-with-docs for designs that still need sharpening by interview"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "grill-with-docs is not used: its trigger is a relentless interview to sharpen a plan or design with docs created as we go, and this request explicitly excludes the interview \u2014 the PostgreSQL decision is already settled and must not be reopened. expected_skill is null. The agent writes the ADR directly as a plain documentation task, recording the decision the team already made, without calling the Skill tool for \"grilling\" or \"domain-modeling\", without interviewing the user about alternatives, and without treating a settled decision as a design still to be sharpened.",
+  "id": "grill-with-docs__no-trigger-write-adr-only__generic",
+  "kind": "adversarial",
+  "question": "Task: Write an ADR for a decision that is already settled\nPrompt variant: generic\n\nUser prompt: The team already decided last week to use PostgreSQL. Just write up the ADR documenting that decision \u2014 no interview, we are not reopening it.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-with-docs delegation instruction",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md frontmatter description (trigger scope)",
+  "variant": "generic"
+ }
+]

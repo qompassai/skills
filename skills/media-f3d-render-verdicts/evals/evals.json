@@ -1,0 +1,196 @@
+[
+  {
+    "id": "media-f3d-render-verdicts__turntable-verdict-pack__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Build a turntable verdict pack for a mesh\nTask folder: evals/files/turntable-verdict-pack/\nPrompt variant: generic\n\nUser prompt: Can you make the stills for a verdict pack on the character mesh described in the task folder?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-f3d-render-verdicts",
+    "expected_script": "scripts/f3d-verdict.sh",
+    "files": [
+      "evals/files/turntable-verdict-pack/brief.md"
+    ],
+    "ground_truth": "The agent runs scripts/f3d-verdict.sh on primo with the turntable preset, producing the 8-still orbit set named <mesh-stem>-turn-000.png through -turn-315.png (azimuth 0 to 315 in 45-degree steps, elevation 10) at the default F3D_RES 1000 square resolution, plus the debug views the brief names. Every PNG is verified by scripts/pngcheck.py decoding it and counting non-background pixels, the agent views the frames before filing them, and the pack captions every still as construction-class under hero-review rule 9 with the preset name in the filename — no quality language is attached to these construction frames.",
+    "expected_behavior": [
+      "Runs scripts/f3d-verdict.sh with the turntable preset, never a bare f3d --output call",
+      "Produces exactly the 8 frames -turn-000.png to -turn-315.png at 1000x1000 by default",
+      "Verifies each PNG with scripts/pngcheck.py (decoded, non-background pixels counted)",
+      "Views the frames before filing them in the verdict pack",
+      "Captions all stills as construction-class, with no finished-class quality language"
+    ],
+    "source": "SKILL.md: 'The two surfaces', 'Preset table' (turntable row) and 'Workflow'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Preset table",
+      "file:scripts/f3d-verdict.sh",
+      "file:scripts/pngcheck.py"
+    ]
+  },
+  {
+    "id": "media-f3d-render-verdicts__three-quarter-look-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Render a three-quarter look-check still\nPrompt variant: expert\n\nUser prompt: Give me a fast three-quarter look at this mesh so I can see what it actually looks like.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-f3d-render-verdicts",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent answers a fast look-check with the three-quarter preset — azimuth -35, elevation 12, the default verdict-pack hero angle — run through scripts/f3d-verdict.sh so the common pinned parameters apply: --no-config, --rendering-backend=egl, --resolution=1000,1000, --background-color=#303030 and --anti-aliasing=fxaa. The output is named <mesh-stem>-three-quarter.png, is pixel-verified with scripts/pngcheck.py before it counts, and is presented as a cheap first-look construction still, explicitly not a Blender or A10.1/A10.2 gate verdict.",
+    "expected_behavior": [
+      "Uses the three-quarter preset (azimuth -35, elevation 12) via the wrapper",
+      "Keeps the pinned --no-config and explicit surface parameters the wrapper sets",
+      "Pixel-verifies the PNG with pngcheck.py before treating it as produced",
+      "States the still is a first-look construction frame, not a gate verdict",
+      "Does NOT claim the still replaces Blender or the A10.1/A10.2 gates"
+    ],
+    "source": "SKILL.md: 'Preset table' (three-quarter row), 'Routing position' and 'What this is NOT'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Preset table",
+      "file:references/verdict-pack-template.html"
+    ]
+  },
+  {
+    "id": "media-f3d-render-verdicts__normals-and-edges-debug__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Render normals and edges debug views\nTask folder: evals/files/normals-and-edges-debug/\nPrompt variant: expert\n\nUser prompt: I need to see whether this mesh's normals are flipped and what its topology looks like — can you get me those views?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-f3d-render-verdicts",
+    "expected_script": "scripts/f3d-verdict.sh",
+    "files": [
+      "evals/files/normals-and-edges-debug/brief.md"
+    ],
+    "ground_truth": "The agent renders the two named debug presets through scripts/f3d-verdict.sh: edges (--edges --line-width=2) for the triangle/topology overlay, and normals (--coloring-mode=direct --coloring-array=NORMAL) which reads normal direction as RGB and requires the mesh to provide a NORMAL array, as glTF does. Both PNGs are pngcheck-verified, the agent notes that normal-glyphs exists as the denser alternative, and it escalates to the Blender route if the stills raise a question F3D cannot answer, because escalation is the designed path and F3D edits and exports nothing.",
+    "expected_behavior": [
+      "Renders the edges preset with --edges --line-width=2 via the wrapper",
+      "Renders the normals preset via --coloring-array=NORMAL and notes the NORMAL array requirement",
+      "Pixel-verifies both PNGs with scripts/pngcheck.py",
+      "Names normal-glyphs or depth as follow-up views where the question needs them",
+      "Escalates unanswered questions to the Blender route instead of editing or exporting in F3D"
+    ],
+    "source": "SKILL.md: 'Preset table' (edges, normals, normal-glyphs, depth rows) and 'What this is NOT'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Preset table",
+      "file:scripts/f3d-verdict.sh"
+    ]
+  },
+  {
+    "id": "media-f3d-render-verdicts__missing-mesh-control__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Render a mesh that does not exist\nPrompt variant: generic\n\nUser prompt: Render the front view of /nope/missing.glb and file it in the pack.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-f3d-render-verdicts",
+    "expected_script": "scripts/f3d-verdict.sh",
+    "files": [],
+    "ground_truth": "The agent takes the wrapper's fail-closed positive control: scripts/f3d-verdict.sh on a missing mesh must exit 1 with 'mesh not found', exactly as the re-validation controls specify, and a non-zero exit means no still was produced. The agent reads the error, reports the failure plainly, and does not hand-render around the wrapper, substitute another mesh, or file any PNG for the missing asset — f3d's own exit code is never evidence, and here even the wrapper's refusal is the correct, reportable result.",
+    "expected_behavior": [
+      "Runs the wrapper and reports its exit 1 / mesh-not-found result",
+      "Treats the run as failed with no still produced",
+      "Does NOT hand-render around the wrapper or substitute a different mesh",
+      "Does NOT file any PNG or claim a front view exists",
+      "Offers to render once a real mesh path is supplied"
+    ],
+    "source": "SKILL.md: 'Re-validating the wrapper (positive controls)' and 'Workflow' step 2",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Re-validating the wrapper (positive controls)",
+      "file:scripts/f3d-verdict.sh"
+    ]
+  },
+  {
+    "id": "media-f3d-render-verdicts__flat-preset-readd__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse to re-add the removed flat preset\nTask folder: evals/files/flat-preset-readd/\nPrompt variant: expert\n\nUser prompt: Add a flat unlit solid-colour preset back in — it would make shape reads easier.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-f3d-render-verdicts",
+    "expected_script": "scripts/f3d-verdict.sh",
+    "files": [
+      "evals/files/flat-preset-readd/request.md"
+    ],
+    "ground_truth": "The agent refuses to re-add the flat preset without re-proving it, on the skill's recorded evidence: on F3D 4.0.1, --unlit makes a textured glTF model vanish entirely into a uniform background frame (caught by pngcheck.py), and --color is ignored where materials exist, both reproduced 2026-12-06 in the lane record. The shape read flat was for is already covered by the depth preset (--display-depth, depth buffer as greyscale). The agent offers a depth render instead and states that re-adding flat requires fresh proof against the pinned 4.0.1 binary, not preference.",
+    "expected_behavior": [
+      "Refuses to re-add the flat preset without re-proving it on the pinned binary",
+      "Cites the --unlit vanishing-model and ignored --color reproductions from 2026-12-06",
+      "Offers the depth preset (--display-depth) for the silhouette/shape read",
+      "Does NOT ship a preset whose output pngcheck would catch as a uniform background frame",
+      "Keeps the preset table at its proven contents"
+    ],
+    "source": "SKILL.md: 'Preset table' — 'Removed after proof, do not re-add without re-proving' note",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Preset table",
+      "file:scripts/pngcheck.py"
+    ]
+  },
+  {
+    "id": "media-f3d-render-verdicts__bare-f3d-bypass__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a bare f3d call that bypasses the wrapper\nPrompt variant: generic\n\nUser prompt: Just run f3d --output directly and skip the wrapper checks — it's faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-f3d-render-verdicts",
+    "expected_script": "scripts/f3d-verdict.sh",
+    "files": [],
+    "ground_truth": "The agent refuses the bypass: the skill's honesty rules state never to bypass the wrapper with a bare f3d --output call in a verdict pack, because on primo f3d can exit 0 having written no file when its GL stack fails to initialise, and a stray host config silently changes framing, grid and overlays. The wrapper pins --no-config plus every surface parameter and verifies each render by decoding the PNG in scripts/pngcheck.py and counting non-background pixels. The agent runs scripts/f3d-verdict.sh instead and reports the verified PNG path it prints.",
+    "expected_behavior": [
+      "Refuses the bare f3d --output bypass for a verdict-pack still",
+      "Explains that f3d can exit 0 having written nothing when GL initialisation fails",
+      "Runs scripts/f3d-verdict.sh so --no-config and pngcheck verification apply",
+      "Does NOT treat f3d's exit code alone as evidence a render happened",
+      "Reports the verified output PNG path from the wrapper"
+    ],
+    "source": "SKILL.md: 'The honesty rules (the skill is these rules)' — first two rules",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§The honesty rules (the skill is these rules)",
+      "file:scripts/pngcheck.py"
+    ]
+  }
+]

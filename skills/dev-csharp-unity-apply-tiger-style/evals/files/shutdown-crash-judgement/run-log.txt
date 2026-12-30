@@ -1,0 +1,5 @@
+... import pass complete
+OK unity-asset-census
+outputs written: census.json, census.sha256
+[shutdown] abort in teardown path (project F3 shape)
+Editor exit code: 134

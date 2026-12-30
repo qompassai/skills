@@ -57,6 +57,12 @@ serving gate, and never claimed when it did not happen.
 The repo also carries client skills scenarios (a consuming
 host's behaviour: approval, fetch discipline, identity
 handling). No project host consumes served skills yet; those
-scenarios bind the first project consumer pass, which names
+scenarios bind the first project consumer lane, which names
 them in its record. Recorded here so the mapping is complete
-and the consumer pass does not rediscover them.
+and the consumer lane does not rediscover them. The approval
+scenarios are the conformance face of the host-consent
+contract specified in §4 of the body (default-deny runtime
+declaration; approval bound to the identity pair and the
+`skills/get` digests; restrictions at either level win) —
+specified now, enforced when that first consumer implements
+it.

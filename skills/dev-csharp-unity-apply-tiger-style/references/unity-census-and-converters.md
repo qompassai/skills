@@ -1,6 +1,6 @@
 # Unity census, converters, and golden tests — detail
 
-Detail for `TIGER_STYLE_UNITY.md`. Version basis: unity CLI 1.0.0-beta.13 and Unity Editor 6000.6.6f1 on the workstation; evidence marks are defined in the main guide. Open this file when classifying an operation, specifying a converter, or citing a golden case.
+Detail for `TIGER_STYLE_UNITY.md`. Version basis: unity CLI 1.0.0-beta.13 and Unity Editor 6000.6.6f1 on primo; evidence marks are defined in the main guide. Open this file when classifying an operation, specifying a converter, or citing a golden case.
 
 ## CLI census
 
@@ -22,7 +22,7 @@ CLI 1.0.0-beta.13 / Editor 6000.6.6f1.
 | Build profile content authoring | GUI-ONLY | Profile assets are edited in the Build Profiles window; no CLI verb authors their settings. |
 | Compile-error report (running Editor) | CLI-NATIVE (conditional) | `unity recompile` against a Pipeline-connected Editor (**R**, verb exists). Useless against a Safe-Mode Editor, where the package never loads (**D**). |
 | Editor install / uninstall / upgrade | CLI-NATIVE | `unity install` / `uninstall` / `editors upgrade` (**R**, verbs exist). **Out of bounds for pipelines**: installing is an user act, never a side effect (`--allow-install` is never passed silently). |
-| Editor state (running instances) | CLI-NATIVE | `unity status` / `unity pipeline list` (**R**; both reported zero instances on the workstation on 2026-11-02). |
+| Editor state (running instances) | CLI-NATIVE | `unity status` / `unity pipeline list` (**R**; both reported zero instances on primo on 2026-11-02). |
 | Editor verification (install integrity) | CLI-NATIVE | `unity editors verify 6000.6.6f1` → `ok: true` (**R**). |
 | GameObject / scene editing (live Editor) | CLI-NATIVE (conditional, gated) | `unity command` / `eval` via the Pipeline package — arbitrary code in the Editor; connector-unwrapped, user-command-only (Agent use in `TIGER_STYLE_UNITY.md`). Headless alternative: an Editor script in batchmode. |
 | GameObject / scene editing (no live Editor) | SCRIPTABLE-HEADLESS | A checked-in Editor script under `-executeMethod` on a scratch copy. |
@@ -51,7 +51,7 @@ Summary and posture: CLI census summary in `TIGER_STYLE_UNITY.md`.
 
 ## Converters and golden tests
 
-Doctrine,  obligation, and determinism rules: Converters summary in `TIGER_STYLE_UNITY.md`.
+Doctrine, D-505 obligation, and determinism rules: Converters summary in `TIGER_STYLE_UNITY.md`.
 
 ### Converters
 

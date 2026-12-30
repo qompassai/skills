@@ -1,0 +1,1 @@
+Report writer brief: input is a list of (name, status, duration) run rows; output is a text report file that must diff cleanly between identical runs. Framework version and exact layout are the author's stated assumptions.

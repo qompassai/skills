@@ -9,10 +9,10 @@
   recorded here, and this bundle's `LICENSE` carries the MIT text
   with a contributor attribution line rather than an invented
   holder). This bundle is a modified work; changes are listed below.
-- **Review :** the authoring machine
-  `records/`
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-migrate-post-quantum.md`
   (verdict ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/migrate-post-quantum/FETCH.md`.
 - **Build precondition discharged:** the `.cjs` helpers were read in
   full before this build (all eight helpers, `test-fixtures.cjs`,
   and the test files), 2026-12-19. Characterisation: plain, readable,
@@ -35,7 +35,7 @@ policy labelling.
 
 1. **Push boundary hard-wired.** Upstream's `templates/strategy.md`
    contemplates automated PRs/pushes; the adaptation forbids any PR
-   or push without the named  per-push authorization, in the
+   or push without the named D-1304 per-push authorization, in the
    body, overriding any template.
 2. **Helpers decision recorded.** The Node helpers are carried as
    audited foreign tooling (references/helpers/) that the skill

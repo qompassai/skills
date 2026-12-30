@@ -1,0 +1,8 @@
+step 118/2000  loss=2.31
+step 119/2000  loss=2.29
+Traceback (most recent call last):
+  File "train.py", line 212, in train
+    outputs = model(**batch)
+RuntimeError: CUDA out of memory. Tried to allocate 1.42 GiB.
+GPU 0 has a total capacity of 44.0 GiB of which 812 MiB is free.
+Process 88123 has 38.2 GiB memory in use.

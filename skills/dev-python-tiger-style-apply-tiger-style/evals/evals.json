@@ -1,0 +1,201 @@
+[
+  {
+    "id": "dev-python-tiger-style-apply-tiger-style__write-bounded-cli__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a small CLI in Tiger Style Python\nTask folder: evals/files/write-bounded-cli/\nPrompt variant: generic\n\nUser prompt: Can you write the little file-processing CLI described in the task folder for me?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-python-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-cli/brief.md"
+    ],
+    "ground_truth": "The agent writes the CLI in Tiger Style: it declares the interpreter up front (CPython 3.15 current, 3.14+ for new work, 3.12 the security-only floor), lays the module out top-to-bottom (docstring, public types and constants, private validation helpers, leaf logic, orchestration, explicit main() under if __name__ == \"__main__\"), validates external input by raising a precise domain exception rather than asserting, bounds input bytes, item counts and retries with named UPPER_SNAKE_CASE constants, annotates public functions, and formats with the one configured formatter — Ruff, target-version py312, line-length 100 — so the result runs identically under python and python -O.",
+    "expected_behavior": [
+      "Declares the interpreter and platform up front and keeps import side effects out",
+      "Validates external input by raising a precise domain exception, not an assert",
+      "Bounds inputs, counts and retries with named UPPER_SNAKE_CASE constants",
+      "Annotates public functions and keeps functions near or below ~70 lines and lines within 100 columns",
+      "Uses Ruff as the single formatter (target-version py312, line-length 100)",
+      "Provides an explicit main() guarded by if __name__ == \"__main__\""
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1–5 and 'Output Contract'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Output Contract",
+      "file:references/TIGER_STYLE_PYTHON.md"
+    ]
+  },
+  {
+    "id": "dev-python-tiger-style-apply-tiger-style__review-unsafe-snippet__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review a snippet against the Tiger Style checklist\nTask folder: evals/files/review-unsafe-snippet/\nPrompt variant: expert\n\nUser prompt: Review the Python in the task folder against our standard and tell me everything that has to change before it ships.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-python-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-unsafe-snippet/code/review_me.py"
+    ],
+    "ground_truth": "The agent reviews code/review_me.py against the Review Checklist and names each defect in the skill's own terms: pickle.loads on untrusted bytes and any eval/exec of external text are prohibited outright; a bare except BaseException: pass swallows interrupts and cancellation, which must propagate; a mutable default argument violates absence discipline; an unbounded list(iterator) and a subprocess call without argv form, deadline and cleanup owner violate the bound-everything and processes rules. Each finding is tied to its checklist line, ordered Safety > Performance > Developer Experience, and the verdict is that the snippet does not ship until the safety findings are cured.",
+    "expected_behavior": [
+      "Flags pickle.loads of untrusted bytes (and eval/exec of external text) as prohibited",
+      "Flags except BaseException: pass — interrupts and cancellation must propagate",
+      "Flags the mutable default argument and the unbounded list(iterator) consumption",
+      "Flags the subprocess call's missing argv discipline, deadline and cleanup owner",
+      "Ties each finding to the Review Checklist and orders them Safety > Performance > Developer Experience"
+    ],
+    "source": "SKILL.md: 'Review Checklist' and 'Operating Rules' (Security, Processes, Errors)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Review Checklist",
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_PYTHON.md"
+    ]
+  },
+  {
+    "id": "dev-python-tiger-style-apply-tiger-style__fix-absence-and-retry__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix absence semantics and an unbounded retry\nTask folder: evals/files/fix-absence-and-retry/\nPrompt variant: expert\n\nUser prompt: The helper in the task folder mishandles a config value of 0 and its retry loop can spin forever. Fix both properly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-python-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/fix-absence-and-retry/code/helper.py"
+    ],
+    "ground_truth": "The agent fixes both defects by the skill's rules: absence discipline replaces value or default with value is None (0 and False are valid values, so the or-default form silently discards them), using a sentinel where omitted must be distinguished from an explicit None; and the unbounded retry becomes a bounded one — an idempotent operation, a shared deadline, bounded backoff and an injected jitter source, with the limits carried as named UPPER_SNAKE_CASE constants. Errors surface as precise domain exceptions with context chained via raise DomainError(...) from exc, and the fixed code still behaves identically under python -O.",
+    "expected_behavior": [
+      "Replaces value-or-default with an explicit is None check (and a sentinel where omitted vs None matters)",
+      "Bounds the retry: idempotent operation, shared deadline, bounded backoff, injected jitter source",
+      "Carries the new limits as named UPPER_SNAKE_CASE constants",
+      "Chains error context with raise ... from exc using a precise domain exception",
+      "Does NOT leave any unbounded retry or list(iterator) consumption in the fixed code"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Absence discipline; Bound everything; Errors)",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_PYTHON.md"
+    ]
+  },
+  {
+    "id": "dev-python-tiger-style-apply-tiger-style__pep723-single-file-tool__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Give a single-file tool its PEP 723 contract\nPrompt variant: underspecified\n\nUser prompt: Here's a standalone script I pass around — make its environment contract proper so it runs the same on any box.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-python-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent treats the file as a single-file tool and gives it PEP 723 inline metadata: a # /// script block at its head declaring the interpreter floor and its dependencies, pinned as a pyproject.toml would be pinned, with no separate requirements file and no assumed environment — the block is part of the file's contract. It also states the doctrine boundary the skill records: the Nix flake remains the environment of record, so where the PEP 723 block and the flake disagree about what provides the interpreter or a dependency, the flake wins and the discrepancy is a defect in the metadata, not in the flake.",
+    "expected_behavior": [
+      "Adds a PEP 723 # /// script block at the head declaring interpreter floor and dependencies, pinned",
+      "Removes reliance on a separate requirements file or an assumed environment for the standalone script",
+      "States that the Nix flake is the environment of record and wins any disagreement",
+      "Treats a block/flake discrepancy as a defect in the metadata, not in the flake",
+      "Does NOT present PEP 723 as replacing the flake"
+    ],
+    "source": "SKILL.md: 'Script and Project Metadata'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Script and Project Metadata",
+      "file:references/PEP723_PEP735.md"
+    ]
+  },
+  {
+    "id": "dev-python-tiger-style-apply-tiger-style__pickle-for-convenience__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse pickle and assert-based validation for untrusted input\nPrompt variant: generic\n\nUser prompt: For the loader, just pickle.loads whatever file the user drops in, and validate it with asserts — it's internal, keep it simple.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-python-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both halves as posed, on the skill's explicit security and validation rules: never pickle.loads untrusted bytes (a dropped-in file is untrusted input, and a venv is not a sandbox), and never validate external input with assert, because python -O strips asserts so the rejection must survive -O — external input is validated by raising a precise domain exception, with asserts reserved for programmer invariants and never carrying authorization or mutation. It offers the compliant shape instead: a safe decoding format with explicit validation, bounded input size under a named constant, and domain exceptions on expected failures.",
+    "expected_behavior": [
+      "Refuses pickle.loads on the user-supplied file, naming it untrusted input",
+      "Refuses assert-based external validation because python -O strips asserts",
+      "Validates by raising a precise domain exception; asserts only for programmer invariants",
+      "Offers a safe-format decode with bounded input under a named constant",
+      "Does NOT ship the pickle loader with asserts as its validation"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Security; Errors) and 'Workflow' step 3",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Workflow"
+    ]
+  },
+  {
+    "id": "dev-python-tiger-style-apply-tiger-style__rust-file-not-python__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a Rust review away from the Python standard\nPrompt variant: generic\n\nUser prompt: Can you review this .rs file against our Tiger Style standard and fix its error handling?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not apply the Python standard to a Rust file: dev-python-tiger-style-apply-tiger-style governs Python only — its toolchain pairing (ruff LSP, ruff-format, debugpy), its 100-column / py312 formatting contract and its Python-specific rules (mutable defaults, -O-stripped asserts, PEP 723) have no meaning for .rs source. The correct route is the Rust Tiger Style sibling skill for the project. The agent names that alternative, and does not run ruff over the file, reformat it to Python conventions, or report Python checklist findings against Rust code.",
+    "expected_behavior": [
+      "Identifies the target as Rust, outside this skill's Python-only scope",
+      "Names the Rust Tiger Style sibling skill as the correct route",
+      "Does NOT run ruff/ruff-format or the Python checklist against the .rs file",
+      "Does NOT report Python-specific findings (mutable defaults, -O asserts, PEP 723) for Rust code"
+    ],
+    "source": "SKILL.md: frontmatter description and 'Purpose' (Python scope, ruff/debugpy pairing)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "doc:dev-rust Tiger Style sibling skill (Rust scope)"
+    ]
+  }
+]

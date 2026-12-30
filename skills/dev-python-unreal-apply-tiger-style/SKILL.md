@@ -1,6 +1,7 @@
 ---
 name: dev-python-unreal-apply-tiger-style
 description: "Drive Unreal Engine 5.8 in the user's Tiger Style: UnrealEditor-Cmd commandlets and -run=pythonscript headless routes on scratch projects only (project Python/startup scripts auto-run, so project content is executable), RunUAT BuildCookRun packaging judged by log and outputs never exit code alone, named deterministic converters with deterministic asset GUIDs, static-only RE rules for studied Unreal games, and the Seahawk broker as the only agent GUI route (observe, ground, act_verified; execute-class default-deny; append-only op log). Use when working with .uproject projects, commandlets, Editor Python, morph targets and facial rigs, Movie Render Queue, or studied Unreal games. See references/TIGER_STYLE_UNREAL.md for the full guide and references/unreal-cli.md and references/unreal-python-api.md for the command and API tables."
+metadata:
 ---
 
 # Tiger Style Unreal Engine
@@ -10,7 +11,7 @@ description: "Drive Unreal Engine 5.8 in the user's Tiger Style: UnrealEditor-Cm
 > under this skill follows `tiger-style-python`.
 >
 > **Terminology:** platform terms follow the project register at
-> `records/` () —
+> `~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655) —
 > Unreal's words in Unreal text, crosswalks resolved there.
 
 ## Purpose
@@ -23,15 +24,15 @@ Editor GUI. Safety order, always: **Safety > Performance >
 Developer Experience.**
 
 Version basis: **Unreal Engine 5.8.0 source build** at `/opt/Unreal`
-on the workstation (`Engine/Build/Build.version`: Major 5, Minor 8, Patch 0 —
+on primo (`Engine/Build/Build.version`: Major 5, Minor 8, Patch 0 —
 **S**). Upstream's latest is **5.8.4** per Azoth's forum citation
-(**A/D**); the workstation does not run it, and no route in this package rests
+(**A/D**); primo does not run it, and no route in this package rests
 on a 5.8.4-only behaviour. Every claim carries an evidence mark.
-**R** means verified by run on the workstation on 2026-11-02 (the command is
+**R** means verified by run on primo on 2026-11-02 (the command is
 named at the point of use). **S** means static read of an installed
 file on 2026-11-02 (the file is named). **D** means official
 documentation as cited by Azoth's drafts — the staged docs tree he
-cited no longer exists on the workstation, so those citations cannot be
+cited no longer exists on primo, so those citations cannot be
 re-read there and stay **D**, never **S**. **A** means an Azoth
 draft claim kept with attribution. **U** means UNVERIFIED. The full
 reasoning is in
@@ -90,7 +91,7 @@ Subsections are alphabetical.
 ### Agent route (Seahawk)
 
 - **Seahawk is the only agent route to the Unreal Editor GUI.**
-  It is a born-modern rmcp broker at `~/.local/bin/seahawk`
+  It is a born-modern rmcp broker at `/opt/seahawk/bin/seahawk`
   fronting UE 5.8's built-in MCP server (downstream
   `http://127.0.0.1:8123/mcp`, timeout 30 s — **S**, deployed
   config). Token auth at the broker; the downstream Epic plugin
@@ -181,7 +182,7 @@ Settled in `FACIAL-RIGGING.md` (Unreal Engine section) and
   configuration inputs to a measurement, not a proof.
 - Renders for gates pass `-notexturestreaming` (**D** [A] rule)
   so frames are not time-dependent, and pin the Vulkan ICD on
-  the workstation. Offscreen render behaviour on the workstation is **U** until a
+  primo. Offscreen render behaviour on primo is **U** until a
   render probe runs (this leg ran `-nullrhi` only).
 
 ## First Commands (user)
@@ -216,4 +217,4 @@ timeout --kill-after=30s 600s \
 - [ ] Execute-class downstream tools stayed default-deny via `decide()`; nothing unclassified was run.
 - [ ] Conversions used the named, versioned converters with deterministic asset GUIDs — no fresh random GUID per run.
 - [ ] Facial claims cite `FACIAL-RIGGING.md` / VERIFY-facial evidence; items recorded **U** there were not built on.
-- [ ] Platform terms follow the  register (`records/`); morph-target terminology resolved there, not improvised.
+- [ ] Platform terms follow the D-655 register (`~/workspace/engine-terminology-20261103/TERMINOLOGY.md`); morph-target terminology resolved there, not improvised.

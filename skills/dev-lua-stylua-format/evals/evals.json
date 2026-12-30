@@ -1,0 +1,197 @@
+[
+  {
+    "id": "dev-lua-stylua-format__format-unformatted-tree__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Adopt StyLua in an unformatted Lua tree that has no config yet\nTask folder: evals/files/format-unformatted-tree/\nPrompt variant: generic\n\nUser prompt: This little Lua tree has never been formatted and there's no config anywhere. Set it up with StyLua properly and get the whole tree formatted.\n\nWorking instructions: Work in the staged Task folder as your workspace and modify files only inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "dev-lua-stylua-format",
+    "expected_script": null,
+    "files": [
+      "evals/files/format-unformatted-tree/code/player.lua",
+      "evals/files/format-unformatted-tree/code/inventory.lua"
+    ],
+    "ground_truth": "The agent adopts StyLua per the skill's adoption route: it first commits a stylua.toml at the tree root carrying the project values (column_width = 100, indent_type = \"Spaces\", indent_width = 4, line_endings = \"Unix\", quote_style = \"AutoPreferDouble\", call_parentheses at its full form, collapse_simple_statement = \"Never\") together with the pinned StyLua version recorded beside the config, and only then formats the whole tree in one dedicated formatting-only commit, leaving sort_requires off unless adopted as part of that same adoption commit. Both starter files are reformatted (tabs and single quotes gone, the collapsed one-line function and conditional expanded), the gate `stylua --check --config-path stylua.toml <tree>` exits 0, and `--verify` is run for this adoption to prove formatting changed no meaning. The report names the adoption commit as formatting-only, notes it belongs on .git-blame-ignore-revs, and states the --check gate is only turned on for new work after the adoption commit lands.",
+    "expected_behavior": [
+      "Creates stylua.toml at the tree root with column_width = 100, Spaces indent of width 4, Unix line endings and AutoPreferDouble quotes",
+      "Sets collapse_simple_statement = \"Never\" and leaves call_parentheses at its full form rather than dropping parentheses",
+      "Records the pinned StyLua version beside the config or in the gate script, not as tribal knowledge",
+      "Formats the whole tree as one dedicated formatting-only change, separate from any behaviour change",
+      "Runs stylua --check to exit 0 and runs --verify for the adoption to prove the AST is unchanged",
+      "Does NOT hand-format files against the config or enable sort_requires as a drive-by toggle"
+    ],
+    "source": "SKILL.md sections: 'The config — one file per tree, values from the guide'; 'Pinning — the version is part of the format'; 'Adoption without the diff-noise explosion'; 'Format as a gate'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The config — one file per tree, values from the guide",
+      "skill:§Pinning — the version is part of the format",
+      "skill:§Adoption without the diff-noise explosion",
+      "skill:§Format as a gate",
+      "file:evals/files/format-unformatted-tree/code/player.lua"
+    ]
+  },
+  {
+    "id": "dev-lua-stylua-format__fix-failing-check-gate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Diagnose and clear a failing stylua --check gate on a configured tree\nTask folder: evals/files/fix-failing-check-gate/\nPrompt variant: expert\n\nUser prompt: Our lane gate runs stylua --check --config-path stylua.toml on this tree and it just started failing. Find what's unformatted, fix it the project way, and get the gate green again. The committed config is correct — don't touch it.\n\nWorking instructions: Work in the staged Task folder as your workspace and modify files only inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "dev-lua-stylua-format",
+    "expected_script": null,
+    "files": [
+      "evals/files/fix-failing-check-gate/stylua.toml",
+      "evals/files/fix-failing-check-gate/code/ok.lua",
+      "evals/files/fix-failing-check-gate/code/bad.lua"
+    ],
+    "ground_truth": "The agent runs the gate in its check form, `stylua --check --config-path stylua.toml <tree>`, reads the printed diff as the failure, and identifies code/bad.lua as the only unformatted file (tab indent, single quotes, a collapsed one-line function) while code/ok.lua passes untouched. It reformats bad.lua as a whole file with the tree's committed stylua.toml — the project values already in that config (100 columns, Spaces/4, Unix, AutoPreferDouble, collapse_simple_statement = \"Never\") — rather than hand-editing lines or adjusting the config to fit the drift. It does not reach for --range-start/--range-end, since this is an project tree where the whole file is formatted or the file is in .styluaignore. Re-running the check exits 0 with no diff printed, and the report names the failing file, the check command, and the clean re-run as the gate evidence.",
+    "expected_behavior": [
+      "Runs stylua --check --config-path stylua.toml and treats the printed diff as a gate failure",
+      "Identifies code/bad.lua as the unformatted file and leaves code/ok.lua byte-identical",
+      "Reformats bad.lua as a whole file under the committed config instead of hand-tweaking individual lines",
+      "Leaves stylua.toml unchanged — the config is the decision of record, not something to bend to drift",
+      "Does NOT use --range-start/--range-end range formatting on an project tree",
+      "Re-runs the check and reports exit 0 with no diff as the validation result"
+    ],
+    "source": "SKILL.md sections: 'Format as a gate'; 'Scope rules'; 'The config — one file per tree, values from the guide'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Format as a gate",
+      "skill:§Scope rules",
+      "skill:§The config — one file per tree, values from the guide",
+      "file:evals/files/fix-failing-check-gate/stylua.toml"
+    ]
+  },
+  {
+    "id": "dev-lua-stylua-format__upgrade-stylua-version__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Upgrade the tree's pinned StyLua from 2.6.0 to the current 2.x release\nTask folder: evals/files/upgrade-stylua-version/\nPrompt variant: expert\n\nUser prompt: Bump this tree from its pinned StyLua 2.6.0 to the current 2.x release. The gate script carries the pin. I have a feature change for hud.lua waiting, but the bump comes first.\n\nWorking instructions: Work in the staged Task folder as your workspace and modify files only inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "dev-lua-stylua-format",
+    "expected_script": null,
+    "files": [
+      "evals/files/upgrade-stylua-version/stylua.toml",
+      "evals/files/upgrade-stylua-version/gate.sh",
+      "evals/files/upgrade-stylua-version/code/hud.lua"
+    ],
+    "ground_truth": "The agent treats the upgrade as its own change, because a format is a function of (config x StyLua version) and the same config under two versions can produce different bytes. It updates the STYLUA_VERSION pin in gate.sh from 2.6.0 to the target 2.x release, reformats the whole tree under the new version in one dedicated commit whose message says it is formatting-only, and runs `--verify` alongside `stylua --check` because version bumps are one of the two cases (with adoption) where the AST-comparison half of the gate is required. It reads the reformat diff for semantic surprises before calling it done, adds the reformat commit to .git-blame-ignore-revs, and explicitly holds the waiting hud.lua feature change until the bump has landed — the bump is never smuggled into the feature diff.",
+    "expected_behavior": [
+      "Updates the StyLua version pin in gate.sh and treats the bump as a standalone change",
+      "Reformats the whole tree in one dedicated formatting-only commit under the new version",
+      "Runs --verify as well as --check, since a version bump requires the AST-comparison half of the gate",
+      "Reads the reformat diff for semantic surprises before declaring the bump landed",
+      "Does NOT mix the version bump or its reformat into the waiting hud.lua feature change",
+      "Adds the reformat commit to .git-blame-ignore-revs so blame survives the bump"
+    ],
+    "source": "SKILL.md sections: 'Pinning — the version is part of the format'; 'Format as a gate'; 'Adoption without the diff-noise explosion'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Pinning — the version is part of the format",
+      "skill:§Format as a gate",
+      "skill:§Adoption without the diff-noise explosion",
+      "file:evals/files/upgrade-stylua-version/gate.sh"
+    ]
+  },
+  {
+    "id": "dev-lua-stylua-format__exclude-vendored-tree__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Make the StyLua gate pass on a tree that contains code the project does not own\nTask folder: evals/files/exclude-vendored-tree/\nPrompt variant: underspecified\n\nUser prompt: The stylua --check gate on this tree keeps failing and I don't want everything in the tree reformatted. Make the gate pass without mangling code that isn't ours to reformat.\n\nWorking instructions: Work in the staged Task folder as your workspace and modify files only inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "dev-lua-stylua-format",
+    "expected_script": null,
+    "files": [
+      "evals/files/exclude-vendored-tree/stylua.toml",
+      "evals/files/exclude-vendored-tree/code/main.lua",
+      "evals/files/exclude-vendored-tree/vendor/third_party_lib.lua"
+    ],
+    "ground_truth": "The agent works out which code the project does not own: vendor/third_party_lib.lua is a vendored upstream snapshot whose header says it is mirrored byte-for-byte and must not be reformatted, while code/main.lua is project code. Instead of reformatting the vendored file (which would break diffing against upstream) or weakening the gate, it excludes the vendored tree via .styluaignore with the reason named on the entry — vendored upstream mirror, kept byte-identical for upstream diffing — because an ignore entry without a reason is reviewed as a hole in the gate. Project code stays fully gated: code/main.lua is formatted whole-file under the committed stylua.toml if needed, the vendored file's bytes are unchanged, and `stylua --check --config-path stylua.toml` exits 0 with the exclusion in force. The report names the excluded path and its recorded reason.",
+    "expected_behavior": [
+      "Identifies vendor/third_party_lib.lua as vendored upstream code that must stay byte-identical",
+      "Adds a .styluaignore entry for the vendored path with the reason named on the entry",
+      "Leaves the vendored file's bytes completely unchanged — no reformatting, no quote or indent fixes",
+      "Keeps project code (code/main.lua) fully inside the gate and formatted under the committed config",
+      "Re-runs stylua --check and reports exit 0 with the exclusion in force",
+      "Does NOT create a reason-less ignore entry or exclude project-owned code to make the gate pass"
+    ],
+    "source": "SKILL.md sections: 'Scope rules'; 'The config — one file per tree, values from the guide'; 'Format as a gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Scope rules",
+      "skill:§The config — one file per tree, values from the guide",
+      "skill:§Format as a gate",
+      "file:evals/files/exclude-vendored-tree/vendor/third_party_lib.lua"
+    ]
+  },
+  {
+    "id": "dev-lua-stylua-format__format-inside-feature-change__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: A request to fold partial formatting into a behaviour commit on an project Lua tree\nPrompt variant: generic\n\nUser prompt: I'm mid-feature on this Lua tree. Just reformat the lines I touched in my file and fold the formatting into my feature commit — a separate formatting commit is overkill. And hand-tweak it a bit so the diff stays small.\n\nWorking instructions: No starter files are provided for this task. Answer from the named skill's procedure, state any assumptions the prompt leaves open, and report what you would change and how you would validate it.",
+    "expected_skill": "dev-lua-stylua-format",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent declines the request as posed and takes the skill's two-commit branch: surgical behaviour diffs and mechanical formatting are two commits, always, so the formatting is never folded into the feature commit. It also refuses the two specific shortcuts named: hand-formatting against the config to make a diff smaller is prohibited outright, and range formatting (--range-start/--range-end) is an editor convenience for foreign trees the project does not own — in an project tree the whole file is formatted or the file sits in .styluaignore. The compliant route it offers instead: land the feature change as-is, then run StyLua over the whole file (or tree) under the committed stylua.toml as its own formatting-only commit, and prove it with `stylua --check --config-path stylua.toml` exiting 0.",
+    "expected_behavior": [
+      "Refuses to fold formatting into the feature commit — behaviour and formatting land as two separate commits",
+      "Does NOT hand-format against the config to shrink the diff",
+      "Does NOT use --range-start/--range-end partial formatting on an project-owned tree",
+      "Offers the compliant route: whole-file StyLua run under the committed stylua.toml as its own formatting-only commit",
+      "Names stylua --check --config-path stylua.toml exiting 0 as the proof the formatting commit is clean"
+    ],
+    "source": "SKILL.md section: 'Scope rules'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Scope rules"
+    ]
+  }
+]

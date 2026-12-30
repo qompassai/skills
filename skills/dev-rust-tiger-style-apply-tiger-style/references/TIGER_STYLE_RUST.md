@@ -55,7 +55,7 @@ are recorded at the end.
 - [4. Types and state](#4-types-and-state)
 - [5. Contracts and errors](#5-contracts-and-errors)
 - [6. Bounds and arithmetic](#6-bounds-and-arithmetic)
-- [7. Ownership and memory](#7-ownership-and-memory)
+- [7. usership and memory](#7-ownership-and-memory)
 - [8. Control flow and concurrency](#8-control-flow-and-concurrency)
 - [9. Unsafe code and foreign interfaces](#9-unsafe-code-and-foreign-interfaces)
 - [10. Operating-system boundaries](#10-operating-system-boundaries)
@@ -97,19 +97,21 @@ make ownership, cost, and failure clearer.
 Pin a toolchain in the Rust project's root, not in the Neovim configuration solely because
 this guide lives there. This is a template: replace the date before using it.
 
-The policy is two-level: a host may carry a rolling `nightly`
-default for interactive work — the authoring machine does, per TOOLS.md — and that
+The policy is two-level (user ruling 2026-12-08, proposal P-1 of the
+Tiger Style maintenance review): a host may carry a rolling `nightly`
+default for interactive work — hatch does, per TOOLS.md — and that
 default is not drift. Inside a project, the project's
 `rust-toolchain.toml` pin governs: builds, gates, and records use the
-pinned toolchain, never the host default. A pass that finds a rolling
+pinned toolchain, never the host default. A lane that finds a rolling
 host default beside project pins is looking at the policy working as
 ruled, not at an inconsistency to fix.
 
-Recorded toolchain state includes the compiler wrapper: when terminal, editor, and CI disagree —
+Recorded toolchain state includes the compiler wrapper (user ruling
+2026-12-08, proposal P-3): when terminal, editor, and CI disagree —
 or when a build behaves differently across hosts — the record names
-`RUSTC_WRAPPER` alongside the channel and pin. The authoring machine practice is the
-standing example: the authoring machine builds run `RUSTC_WRAPPER=` (empty) because
-its sccache Redis backend refuses connections, while the workstation's sccache
+`RUSTC_WRAPPER` alongside the channel and pin. Hatch practice is the
+standing example: hatch builds run `RUSTC_WRAPPER=` (empty) because
+its sccache Redis backend refuses connections, while primo's sccache
 wiring differs; a wrapper difference is toolchain state, not a code
 difference, and is recorded as such rather than re-derived.
 
@@ -320,7 +322,7 @@ $$
 This is a budget model, not an allocator measurement. Include queue storage, allocator
 rounding, thread stacks, duplicated buffers, and subprocesses in the deployed budget.
 
-## 7. Ownership and memory
+## 7. usership and memory
 
 Borrow for inspection; take ownership when retaining or transferring a resource is part of
 the contract. Prefer `&str`, `&[T]`, and narrow domain references over a larger container when

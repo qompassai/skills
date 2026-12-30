@@ -1,7 +1,8 @@
 ---
 name: game-level-design-gates
 license: Apache-2.0
-description: Level design for project titles as checked structure — blockout before dressing, sightlines and landmarks, critical path versus optional space, encounter placement on player state, difficulty as data — verified by three runnable gates re-implemented in Rust against project level data, namely a held-keys soft-lock search, a measured-jump traversal gate, and pacing read as data. Use when laying out or reviewing a level, diagnosing soft-locks or unreadable spaces, or checking that traversal and pacing claims are proven rather than eyeballed. Distinct from an external guide, which governs design-side level construction judgement.
+description: Level design for project titles as checked structure — blockout before dressing, sightlines and landmarks, critical path versus optional space, encounter placement on player state, difficulty as data — verified by three runnable gates re-implemented in Rust against project level data, namely a held-keys soft-lock search, a measured-jump traversal gate, and pacing read as data. Use when laying out or reviewing a level, diagnosing soft-locks or unreadable spaces, or checking that traversal and pacing claims are proven rather than eyeballed. Distinct from game-design-construct-level, which governs design-side level construction judgement.
+metadata:
 ---
 
 # Level design — checked structure (project)
@@ -17,7 +18,7 @@ discipline (blockout, sightlines, critical path, encounters, pacing)
 plus the three checks that prove a level keeps its claims, implemented
 in Rust against the title's own level data.
 
-**Boundary.** `an external guide` governs design-side
+**Boundary.** `game-design-construct-level` governs design-side
 construction judgement — what a level should be. This skill governs
 verification-side structure — whether a built level provably does
 what its design says (no soft-locks, traversable geometry, pacing as

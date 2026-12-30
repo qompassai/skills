@@ -1,0 +1,1 @@
+Before I yank a branch back into line with the remote, how do I make sure my unsaved edits are not thrown away?

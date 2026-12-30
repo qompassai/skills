@@ -5,6 +5,13 @@ description: >
 license: Apache-2.0
 compatibility: >
   Requires a C toolchain with clangd and clang-format for full LSP and formatting support, plus lldb-dap for DAP debugging. Built for Neovim with the user's diver config (lsp/clangd_ls, formatters/clang_format, lua/dap/lldb-dap); usable by any coding agent that can read the guide and invoke the toolchain.
+metadata:
+    language: c
+    lsp: clangd
+    formatter: clang-format
+    linter: clang-tidy
+    dap: lldb-dap
+    scip_indexer: not-configured
 allowed-tools: Read Edit Bash
 ---
 
@@ -78,7 +85,7 @@ the operational core. When the two disagree, the full guide wins.
 - **Functions:** ordinary functions stay near or below 70 lines. Signatures
   carry explicit buffers, capacities, statuses, and ownership. No positional
   flag piles; document aliasing/overlap policy per API.
-- **Ownership:** one owner per mutable buffer, fd, and handle. One cleanup
+- **usership:** one owner per mutable buffer, fd, and handle. One cleanup
   path per acquisition sequence, released in reverse order; record ownership
   immediately after acquisition. Never return a pointer into automatic
   storage or retain a borrowed pointer past its owner's release. Freeing one

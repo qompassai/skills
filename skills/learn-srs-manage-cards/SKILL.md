@@ -1,7 +1,9 @@
 ---
 name: learn-srs-manage-cards
 license: MIT
-description: Manage Anki flashcards through AnkiConnect. Use when the user wants to (1) author cards from material they have already worked through, (2) manage decks and notes — list, search, update, or delete them, or (3) run a review-and-rate pass over due cards. Do not use for a general request to learn, understand, or be taught a topic that does not ask for cards.
+description: >
+  Operate the user's Anki collection through AnkiConnect — the project's spaced-repetition practice for keeping studied material recallable over the long term. Cards carry definitions, terms, and facts the user has studied; Anki's scheduler brings each card back for review at expanding intervals, timed to when recall of it is fading, and the grade recorded at each review sets the next interval — days, then weeks, then months — so material prepared for a test or a course is still recallable long after it was first learned. Create and edit notes and flashcards, list, search, update, or delete decks and notes, and work through the cards scheduled as due, recording a grade for each card reviewed. The artefact changed is the Anki database — decks, notes, and card scheduling state. Not tutoring or teaching a topic, not course study notes, and not any other app's saved lists: use when the ask names Anki, decks, notes, or due cards, or asks for this spaced-review practice itself.
+metadata:
 ---
 
 # Anki Cards — Author, Manage, Review (project)
@@ -20,6 +22,21 @@ Cards bank what problem-first work produced; they do not replace it.
 This skill is the retention layer after the struggle — it authors,
 manages, and rates cards. It does not teach, generate problem sets,
 or substitute for working the material.
+
+The practice this machinery serves is spaced repetition. Material
+a learner has studied — a definition, a term, a fact — fades from
+recall on a curve measured in days; a review that lands just as the
+material is fading, and is graded honestly, resets it on a longer
+interval. Worked steadily, the due queue is that timing made
+visible: each due card is one Anki's scheduler has brought back
+because its interval has run out, and the grade from its review
+(Again, Hard, Good, Easy) is what stretches the next interval —
+days at first, then weeks, then months. That is how a collection
+built from studied material stays recallable across a course or a
+test season instead of evaporating between study sessions.
+Authoring feeds the same loop: one atomic fact per card (a term
+and its definition is the canonical shape) is what makes each
+review a clean recall test and each grade meaningful.
 
 The bundled script is the only driver:
 

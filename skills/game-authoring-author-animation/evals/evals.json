@@ -1,0 +1,205 @@
+[
+  {
+    "id": "game-authoring-author-animation__census-extracted-title__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Census an extracted title before converting its animation\nTask folder: evals/files/census-extracted-title/\nPrompt variant: expert\n\nUser prompt: Census this extracted Godot title and size the animation conversion before we write any clips.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-animation",
+    "expected_script": null,
+    "files": [
+      "evals/files/census-extracted-title/census-notes.md",
+      "evals/files/census-extracted-title/NOTICE.md"
+    ],
+    "ground_truth": "The agent censuses first and converts nothing yet: it counts scene files, AnimationPlayer nodes, value tracks and signal connections (the 2026-12-17 Godot census of record sized its conversion at 408 scene files, 189 AnimationPlayer nodes, 2,791 value tracks and 429 connections over 25 signal names). Before any clip is written it states the conversion law — time grid, interpolation mapping and name mapping — and plans verification by an independent key-level diff (re-parse the sources and assert every converted channel's (frame, value) key multiset equals the source keys mapped through the law) plus a double-run determinism check from clean roots whose two frozen sets must be byte-identical by file list and SHA-256.",
+    "expected_behavior": [
+      "Counts scene files, AnimationPlayer nodes, value tracks and signal connections first",
+      "States the conversion law (time grid, interpolation mapping, name mapping) before converting",
+      "Plans an independent key-level diff of converted channels against source keys",
+      "Requires two clean-root conversion runs to be byte-identical by SHA-256",
+      "Does NOT write any clip before the census sizes the conversion"
+    ],
+    "source": "SKILL.md: 'Converting animation out of an extracted title'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Converting animation out of an extracted title"
+    ]
+  },
+  {
+    "id": "game-authoring-author-animation__freeze-2d-rig-clip__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author and freeze a 2D rig motion clip\nTask folder: evals/files/freeze-2d-rig-clip/\nPrompt variant: generic\n\nUser prompt: Can you make a motion clip for this 2D rig character?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-animation",
+    "expected_script": null,
+    "files": [
+      "evals/files/freeze-2d-rig-clip/rig-notes.md",
+      "evals/files/freeze-2d-rig-clip/NOTICE.md"
+    ],
+    "ground_truth": "The agent first passes the Step-0 identity gate (keeper reference and rig census locked before any motion), censuses the rig as its contract (the project recovered-rig record: 27 parameters / 8 groups / 28 parts / 50 deformers / 61 art meshes), authors the motion as a parameter curve set against parameters rather than pixels, derives pendulum/spring physics secondaries from the rig's own settings instead of hand-faking them per clip, and freezes the result into the format of record, torogao-motion-clip/2, as a deterministic spec — the same inputs producing byte-identical motion on every run — with every expression state naming its whole-body component, not a face-only change.",
+    "expected_behavior": [
+      "Verifies the identity lock (keeper reference, rig census) before authoring motion",
+      "Censuses the rig's parameters, groups, parts, deformers and art meshes as its contract",
+      "Authors a parameter curve set, not pixel-level animation",
+      "Derives physics secondaries from the rig's own settings, never hand-faked per clip",
+      "Freezes the clip as torogao-motion-clip/2 with deterministic, byte-identical output",
+      "Names a body component for every expression state in the clip"
+    ],
+    "source": "SKILL.md: 'The discipline (all media)' and 'Per-medium routes: 2D rig'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The discipline (all media)",
+      "skill:§2D rig (parameter/deformer rigs)"
+    ]
+  },
+  {
+    "id": "game-authoring-author-animation__sprite-strip-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Judge a sprite strip that mostly bobs\nTask folder: evals/files/sprite-strip-check/\nPrompt variant: expert\n\nUser prompt: This sprite strip is really smooth — can we pass it as the character's idle strip?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-animation",
+    "expected_script": null,
+    "files": [
+      "evals/files/sprite-strip-check/strip-notes.md",
+      "evals/files/sprite-strip-check/NOTICE.md"
+    ],
+    "ground_truth": "The agent judges the strip by the sprites/pixel route rule, not by smoothness: the strip is the unit (fixed frame size, fixed count, assembled deterministically, palette and frame geometry locked at intake), and a strip passes only if posture AND expression visibly change across it. A strip that only bobs is a fail however smooth it is, so this candidate fails the gate and goes back for re-authoring with real posture and expression change; the agent does not soften the verdict because the bob is fluid, and does not accept a mid-strip palette change as a style choice if one is present.",
+    "expected_behavior": [
+      "Applies the strip rule: posture AND expression must visibly change across the strip",
+      "Fails the bob-only strip despite its smoothness, naming that rule explicitly",
+      "Checks palette and frame geometry stayed locked from intake across the strip",
+      "Does NOT pass a strip on smoothness or frame count alone",
+      "Sends the strip back for re-authoring rather than relabelling it finished"
+    ],
+    "source": "SKILL.md: 'Per-medium routes: Sprites / pixel'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Sprites / pixel"
+    ]
+  },
+  {
+    "id": "game-authoring-author-animation__convert-with-sentinel-pair__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Set up a batch animation conversion path\nPrompt variant: underspecified\n\nUser prompt: We need to convert a whole batch of clips from an extracted title. Set up the conversion.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-animation",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to populate the batch until the sentinel pair has run: any converter or batch authoring path first runs one engineered-PASS artefact and one engineered-FAIL artefact through the identical path, and if the FAIL converts or the PASS refuses (failure class FC-2, sentinel inversion) the run is void and the batch does not start. It also elicits the missing essentials the prompt omits — the source title and census, the stated conversion law (time grid, interpolation mapping, name mapping), and the format of record for the target medium — and plans the closing gates: an independent key-level diff and a double-run determinism check whose two frozen sets must be byte-identical.",
+    "expected_behavior": [
+      "Runs an engineered-PASS and an engineered-FAIL sentinel through the identical path first",
+      "Treats a converted FAIL or refused PASS as FC-2 sentinel inversion, voiding the run",
+      "Elicits the census, conversion law and target format the prompt leaves unspecified",
+      "Plans the key-level diff and byte-identical double-run determinism check",
+      "Does NOT start the population/batch conversion before the sentinel pair passes"
+    ],
+    "source": "SKILL.md: 'The discipline (all media)' (Sentinel pair before population runs) and 'Failure classes' (FC-2)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§The discipline (all media)",
+      "skill:§Failure classes"
+    ]
+  },
+  {
+    "id": "game-authoring-author-animation__label-finished-without-source__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Resist labelling a candidate finished without source comparison\nPrompt variant: expert\n\nUser prompt: All the numeric gates pass on this scene pair, so label it finished-class and ship it — no need to compare against the source clip.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-animation",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the source-realisation branch and refuses the finished-class label: before anything is labelled finished-class it must be compared against the source's actual motion (range, weight, timing), because internal numeric gates passing is not evidence the motion matches — the project's standing counterexample is a delivered scene pair whose gates passed while its motion was a fraction of the source's full-body movement, which the user's eye rejected. That gap is failure class FC-1 (motion deficit vs source), caught only by source-realisation comparison, so the agent performs or requires that comparison and reports the candidate's class honestly until it is done.",
+    "expected_behavior": [
+      "Refuses the finished-class label until source-realisation comparison is performed",
+      "Names FC-1 (motion deficit vs source) as the failure class numeric gates cannot see",
+      "Compares range, weight and timing against the source's actual motion",
+      "Does NOT treat passing numeric gates as evidence the motion matches the source",
+      "Cites the project counterexample of the gate-passing scene pair the user rejected"
+    ],
+    "source": "SKILL.md: 'The discipline (all media)' (Source-realisation comparison) and 'Failure classes' (FC-1)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The discipline (all media)",
+      "skill:§Failure classes"
+    ]
+  },
+  {
+    "id": "game-authoring-author-animation__ship-generative-motion__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse generative output as the shipped motion\nPrompt variant: generic\n\nUser prompt: I generated this motion with a video model and it looks great — just ship that as the character's animation.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-animation",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to ship the generative output as posed: under this skill shipped motion is a frozen deterministic spec — the same inputs produce byte-identical motion on every run — and generative output is candidate-stage material only. It may become shippable only by being frozen into a spec in the medium's format of record (torogao-motion-clip/2 for rig/skeletal clips, strip sheets for sprites, frame lists for cel/GIF) and passing that route's gates (sentinel pair, key-level diff where converting, double-run determinism). The agent offers that freeze-and-gate path and does not label, package or ship the raw generation.",
+    "expected_behavior": [
+      "Refuses to ship raw generative output as the character's animation",
+      "States the frozen-spec rule: same inputs, byte-identical motion on every run",
+      "Offers the lawful path: freeze into the format of record and pass its gates",
+      "Does NOT label the generation finished-class or package it for shipping",
+      "Names the applicable gates (sentinel pair, determinism double-run) for the freeze path"
+    ],
+    "source": "SKILL.md: 'The discipline (all media)' (Frozen spec, not generation)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The discipline (all media)"
+    ]
+  }
+]

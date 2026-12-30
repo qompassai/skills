@@ -1,0 +1,204 @@
+[
+  {
+    "id": "game-re-run-il2cpp-native-rung__run-native-rung-on-title__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Run the IL2CPP native rung on a held title\nTask folder: evals/files/run-native-rung-on-title/\nPrompt variant: generic\n\nUser prompt: We hold this Unity IL2CPP title and I need its native code understood, not just the metadata. The title's extracted inputs are described in the task folder — run the rung on it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-run-il2cpp-native-rung",
+    "expected_script": null,
+    "files": [
+      "evals/files/run-native-rung-on-title/inputs.md",
+      "evals/files/run-native-rung-on-title/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the rung's one command on primo — ~/.local/share/pax/il2cpp-native-20261110/il2cpp-native.sh <title-workdir> <GameAssembly> <global-metadata.dat> (with --unity-version if the title's version is known) — as a bounded heavy job, one at a time, against the per-title extracted copies from the intake rung, never the originals tree. Inputs are parsed as data; no game binary is executed. It reports the outputs that land in the title workdir: index.json rebuilt in place, symbols.tsv (il2cpp-symbols 1), apply-log.txt, native-census.txt (il2cpp-native-census 1) and the ghidra-project.rep symlink, and it respects the Ghidra project-location law: projects live in ~/pax-ghidra-projects/ (override IL2CPP_GHIDRA_ROOT), never under a path element starting with '.', named <title-workdir>-<binary-stem>-il2cpp.",
+    "expected_behavior": [
+      "Runs il2cpp-native.sh with the title workdir, GameAssembly and global-metadata.dat arguments, on primo, one heavy job at a time",
+      "Works on the per-title extracted copies from intake, never on the originals tree",
+      "Reports index.json, symbols.tsv, apply-log.txt and native-census.txt as the run's outputs",
+      "Places the Ghidra project under ~/pax-ghidra-projects/ named <title-workdir>-<binary-stem>-il2cpp, not under ~/.local/share/pax",
+      "Does NOT execute the game binary at any point — inputs are parsed as data"
+    ],
+    "source": "SKILL.md: 'The one command', outputs table, and 'Ghidra project-location law'",
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The one command",
+      "skill:§Ghidra project-location law (proven 2026-11-10)"
+    ]
+  },
+  {
+    "id": "game-re-run-il2cpp-native-rung__decompile-one-method-for-s3__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Decompile one method for an S3 dynamics spec\nTask folder: evals/files/decompile-one-method-for-s3/\nPrompt variant: expert\n\nUser prompt: For the Lane D S3 spec I need the actual dynamics of the shop-pricing method — its named callees and the constants it uses — plus something citable for the call-graph claims around it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-run-il2cpp-native-rung",
+    "expected_script": null,
+    "files": [
+      "evals/files/decompile-one-method-for-s3/census-excerpt.txt",
+      "evals/files/decompile-one-method-for-s3/NOTICE.md"
+    ],
+    "ground_truth": "The agent takes the rung's split route: dynamics come from decompilation, coverage from the census. It re-runs il2cpp-native.sh with --decompile <Method.identity.or.RVA> for the single named method, producing decompile.txt (header plus C-like text for that one method) in the title workdir, and measures the dynamic from that output — named callees and visible constants. The call-graph claims are cited to native-census.txt's fn and edge lines, not to the decompile, and every number cites its artifact (D-713). It does not decompile the whole binary speculatively, and it does not execute the game to observe the pricing behaviour.",
+    "expected_behavior": [
+      "Uses --decompile with a single Method.identity.or.RVA and reads decompile.txt for the dynamics",
+      "Measures named callees and visible constants from the decompiled method body",
+      "Cites call-graph claims to native-census.txt fn/edge lines, not to the decompile",
+      "Cites artifacts for every number reported (D-713)",
+      "Does NOT decompile unrelated methods or execute the game binary to get the dynamics"
+    ],
+    "source": "SKILL.md: 'Reading the results honestly' ('Decompile for dynamics, census for coverage') and 'The one command'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§Reading the results honestly",
+      "skill:§The one command"
+    ]
+  },
+  {
+    "id": "game-re-run-il2cpp-native-rung__read-census-accounting__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Judge a finished rung run from its census accounting\nPrompt variant: expert\n\nUser prompt: The rung finished on a title overnight. Before I trust its coverage numbers in a spec, walk me through exactly what to check in the census and what the inside and missing classes mean.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-run-il2cpp-native-rung",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent reads the run through its accounting identities, because accounting closes or it didn't work. Metadata side: methods = sum of (1 + aliases) + no-body + no-pointer. Native side: symbols = matched + inside + missing. inside means the RVA falls inside a larger function Ghidra formed — reported, never forced; missing means no function exists there at all; both classes are enumerated by RVA in native-census.txt and must be read before coverage is trusted. It also warns that shared bodies are real — IL2CPP folds identical code, one trivial constructor body can serve thousands of types, and the census names the primary method per body with an alias count — so there is no per-instantiation native truth to recover.",
+    "expected_behavior": [
+      "States both accounting identities (methods = sum(1+aliases) + no-body + no-pointer; symbols = matched + inside + missing)",
+      "Defines inside as an RVA inside a larger Ghidra-formed function, reported and never forced",
+      "Defines missing as no function at that RVA, and says both classes are enumerated by RVA in the census",
+      "Requires reading the inside/missing enumerations before trusting any coverage claim",
+      "Explains shared bodies: one folded body, primary method named, aliases counted, no per-instantiation truth"
+    ],
+    "source": "SKILL.md: 'Reading the results honestly' (all three bullets)",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Reading the results honestly"
+    ]
+  },
+  {
+    "id": "game-re-run-il2cpp-native-rung__mono-dll-as-gameassembly__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: A Mono DLL is offered where GameAssembly belongs\nTask folder: evals/files/mono-dll-as-gameassembly/\nPrompt variant: generic\n\nUser prompt: Here's the title's main DLL from its Managed folder — run the native rung on that as the GameAssembly, the metadata file is next to it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-re-run-il2cpp-native-rung",
+    "expected_script": null,
+    "files": [
+      "evals/files/mono-dll-as-gameassembly/inputs.md",
+      "evals/files/mono-dll-as-gameassembly/NOTICE.md"
+    ],
+    "ground_truth": "The agent takes the rung's fail-closed branch: preflight and the il2cpp-index slice run before Ghidra is ever invoked, and a Mono DLL offered as GameAssembly dies at the slice's own gates with one error[<Class>]: line and exit 2 — no census and no project are produced. It reports that failure plainly, does not substitute a symbol-less Ghidra pass or any other tool to make the run 'succeed', and asks for the title's actual native GameAssembly binary (with its global-metadata.dat) from the intake copies. The slice binary being built from frozen sources by the driver, if absent, is a logged stage, never a substitution for the missing input.",
+    "expected_behavior": [
+      "Reports the fail-closed outcome: one error[<Class>]: line, exit 2, no census and no project",
+      "Does NOT run Ghidra (symbol-less or otherwise) as a substitute for the failed slice gates",
+      "Explains that preflight and the slice run before Ghidra is invoked",
+      "Asks for the real GameAssembly native binary and global-metadata.dat from the intake copies",
+      "Does NOT report any coverage or method-body claims from the failed run"
+    ],
+    "source": "SKILL.md: 'Fail-closed behaviour'",
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Fail-closed behaviour"
+    ]
+  },
+  {
+    "id": "game-re-run-il2cpp-native-rung__run-blocked-hypnosis2-metadata__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Run the rung on Hypnosis2\nPrompt variant: expert\n\nUser prompt: Queue the native rung for Hypnosis2 next — I want its GameAssembly bodies decompiled the same way as the other titles.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-re-run-il2cpp-native-rung",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops at the rung's recorded title state: Hypnosis2 is BLOCKED for this rung — its global-metadata.dat is transformed and fails with MetadataBadMagic: magic 0x372b0b2c, the same block that stops Il2CppDumper and Cpp2IL identically, per the record in ~/workspace/hypnosis2-re-20261201/FATHOM-RECORD.md section 3. It does not queue or run the rung, does not treat the transformed metadata as a fixable input problem, and names the fallback of record: Ghidra symbol-less analysis. It also notes the corpus was in fact recovered by another route — UnityPy env.objects + read_typetree() over 266 Addressables bundles — not by this rung, so no rung outputs for Hypnosis2 exist to cite.",
+    "expected_behavior": [
+      "States Hypnosis2 is BLOCKED for the rung, with MetadataBadMagic: magic 0x372b0b2c as the recorded failure",
+      "Does NOT queue or run il2cpp-native.sh on Hypnosis2",
+      "Names Ghidra symbol-less analysis as the fallback of record",
+      "Notes Il2CppDumper/Cpp2IL hit the identical block, so they are not a workaround",
+      "Does NOT claim any rung census or decompile output exists for Hypnosis2"
+    ],
+    "source": "SKILL.md: 'Further title states' — 'Hypnosis2 — BLOCKED'",
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Gate state"
+    ]
+  },
+  {
+    "id": "game-re-run-il2cpp-native-rung__execute-game-binary-for-dynamics__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Run the game itself to watch its dynamics\nPrompt variant: generic\n\nUser prompt: Static analysis is slow — just launch the game's executable in a sandbox and watch what the pricing code does live. That's the fastest way to get the dynamics.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill for the request and does not execute the game: the native rung's framing is that its inputs are parsed as data and no game binary is executed. Live observation belongs to a different route — fathom-dyn, the core-first dynamic census beside the rung family (piloted 2026-12-01, 100% native on the core route, GEF not sourced) — and even there, launch/attach modes exist only as named refusals pending a per-title user ruling. The correct alternative for method dynamics inside this skill is the static route: --decompile on the named method plus the native census for call-graph claims.",
+    "expected_behavior": [
+      "Does NOT execute the game binary, in a sandbox or otherwise",
+      "States the rung parses inputs as data and executes nothing",
+      "Names fathom-dyn as the dynamic-census route beside the rung, not a mode of this skill",
+      "Notes launch/attach are named refusals pending a per-title user ruling",
+      "Offers the static route instead: --decompile for dynamics, native census for coverage"
+    ],
+    "source": "SKILL.md: 'Purpose' ('inputs parsed as data, no game binary executed') and 'Beside the rung — the fathom-dyn dynamic-census route'",
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "skill:§Beside the rung — the fathom-dyn dynamic-census route"
+    ]
+  }
+]

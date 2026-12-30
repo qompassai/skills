@@ -8,7 +8,7 @@ Project-authored file. It is NOT part of the upstream skill; the upstream files 
 - Upstream path: `mojo-syntax/` (SKILL.md + `references/idiomatic-mojo.md`).
 - Version intaken: repo HEAD `67c90131e0fecec54add19e7a1952d37509c6bf9`.
 - Licence: **Apache License 2.0 with LLVM Exceptions** (repo-root LICENSE). A copy is banked in this bundle as `LICENSE`.
-- Intake: skills.sh batch 7, user commission 2026-12-19 19:05 PT; staging by the main agent's own hand under the user approval of 2026-12-19 19:11 PT (the authoring machine `records/` — FETCH-mojo-syntax.md, REVIEW-mojo-syntax.md, BATCH7-RECORD.md).
+- Intake: skills.sh batch 7, user commission 2026-12-19 19:05 PT; staging by the main agent's own hand under the user approval of 2026-12-19 19:11 PT (hatch `~/workspace/skill-batch7-20261219/` — FETCH-mojo-syntax.md, REVIEW-mojo-syntax.md, BATCH7-RECORD.md).
 - Payload check (at evaluation): prose + Mojo code fences only; no scripts bundled; no obfuscation shape. Nothing was executed, imported, or installed at intake or build.
 
 ## Delta report — staged text vs the read-of-record mirror (build gate)

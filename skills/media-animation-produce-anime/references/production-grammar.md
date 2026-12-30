@@ -18,7 +18,7 @@ fluid, insert the impact frame, layer SFX with the loudest hit on the
 impact frame, drop a beat of ma just before the strike.
 Likely failures: whole clip too smooth (step it); face drift between
 shots (re-anchor, shorten); impact reads mushy (real impact frame +
-hold); palette drift (restate hex colours).
+hold); palette drift (rproject hex colours).
 
 ## Shape B — dialogue shot, retro-OVA register
 

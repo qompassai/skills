@@ -2,7 +2,7 @@
 name: game-re-read-bundle-native
 description: >
   Read Unity asset bundles with the project's clean-room Rust reader
-  (bundle-native, ; rung 2 ): UnityFS container parsing,
+  (bundle-native, D-1220; rung 2 D-1222): UnityFS container parsing,
   SerializedFile parsing, a deterministic census, TextAsset extraction,
   MonoBehaviour values via type trees, IL2CPP stripped-tree recovery
   (MonoScript identity joined to il2cpp-index field layouts, values decoded),
@@ -10,15 +10,16 @@ description: >
   the shipped Managed assemblies' ECMA-335 metadata, values decoded) — proven
   on held titles. Since 2026-12-02 this crate is the project's default Unity
   extraction and census path: mesh vertex-geometry export, and Cubism
-  clip-curve export are landed on the rung 1–4 surface. Use when a Pass D
+  clip-curve export are landed on the rung 1–4 surface. Use when a Lane D
   title's serialized values are needed, when a bundle census is wanted, or
   when extending the reader. Trigger keywords: bundle-native, unityfs reader,
   serializedfile, monobehaviour values, il2cpp stripped tree recovery,
   monoscript join, mono serialized values, ecma-335 metadata layout,
   clip-export.
+metadata:
 ---
 
-# Bundle-Native Reader ( rung 1,  rung 2)
+# Bundle-Native Reader (D-1220 rung 1, D-1222 rung 2)
 
 ## Clean-room law (the commission's core, permanent)
 
@@ -33,17 +34,17 @@ crate's `DESIGN.md`.
 
 ## Location and shape
 
-- Crate: the workstation `~/app`
+- Crate: primo `~/.local/share/pax/bundle-native-20261110/`
   (`bundle-native 0.1.0`, `#![forbid(unsafe_code)]`, pure-Rust deps
   `lz4_flex` + `lzma-rs`). Local mirror:
-  `records/`.
-- Rung reports: `records/`
-  (rung 1) and `records/`
+  `~/workspace/bundle-native-20261110/mirror/`.
+- Rung reports: `~/workspace/bundle-native-20261110/REPORT.md`
+  (rung 1) and `~/workspace/bundle-native-20261110/RUNG2-REPORT.md`
   (rung 2, with REVIEW list and payload index). Rung-2 workdir:
-  the workstation `~/app`
+  primo `~/.local/share/pax/bundle-native-rung2-20261110/`
   (layouts, fixtures, evidence, tools).
 - CLI: `target/release/bundle-native`. Verb list as of
-  2026-12-02 (read from the crate's `src/main.rs` on the workstation that
+  2026-12-02 (read from the crate's `src/main.rs` on primo that
   day; the remake-corpus RE programme is in flight and may add
   more — re-read `main.rs` before citing the list as current):
   `census <path>...`, `stream-tally <file> [--out <file>]
@@ -87,12 +88,12 @@ crate's `DESIGN.md`.
 - TextAsset by native layout (works in stripped files).
   MonoBehaviour by embedded type tree where present.
 
-## Rung 2 — IL2CPP stripped-tree recovery ()
+## Rung 2 — IL2CPP stripped-tree recovery (D-1222)
 
 For an IL2CPP title whose MonoBehaviours are tree-stripped:
 
 1. **Layout first.** Run the project `il2cpp-index` tool's `layout`
-   verb (the workstation `~/app`,
+   verb (primo `~/.local/share/pax/il2cpp-index-20261109/`,
    `LayoutBuilder.cs`) over the title's global-metadata.dat →
    an `il2cpp-layout 2` document stamped with the metadata
    version + byte size. The join verifies the stamp against the
@@ -138,12 +139,12 @@ Managed assemblies ship):
    `decode:"review"` JSONL records with reasons, so the values
    stream reconciles against the join totals exactly.
 3. **Stage.** The fathom driver stage is
-   `serialized-values.sh` + `tables.py`, staged at the workstation
-   `~/app` (same
+   `serialized-values.sh` + `tables.py`, staged at primo
+   `~/.local/share/pax/serialized-values-rung-20261118/` (same
    env shape as `decompile.sh`: DC_MATCH/DC_TDIR/DC_SLUG; NOT
    yet installed into the live job dir — the fathom-ntr-repair
-   pass owned it during this rung). It renders per-class TSV
-   tables + INDEX under
+   lane owned it during this rung). It renders per-class TSV
+   tables + INDEX (BLOCH-headed) under
    `$DC_TDIR/evidence/serialized-values/`.
 4. **Proof bar (met):** synthetic ECMA-335 fixture suite
    (validation + adversarial, incl. the MethodSpec-43 /
@@ -162,7 +163,7 @@ boundary), derive the serialized layout itself, in
 1. **Derivation sources, in order:** the serialized files' own
    type information where any in-tree title ships an embedded
    tree for the class (AnimationClip: Hypnosis Card,
-   2019.4.40f1, 52 files); the title's Unity version ;
+   2019.4.40f1, 52 files); the title's Unity version of record;
    cross-title arbitration by exact byte consumption (a layout
    is verified only when every object of the class in every
    arbitrating title decodes Exact). Where no tree exists
@@ -182,7 +183,7 @@ boundary), derive the serialized layout itself, in
    251 (PlatformEffector2D, 2020.1.8f1) and 83 (AudioClip,
    landed 2026-12-02 — see the post-rung-4 section below).
    Verified live 2026-12-02 by running `native-layout` on
-   the workstation. The superseded rung-4 stamp and the per-landing
+   primo. The superseded rung-4 stamp and the per-landing
    stamp history are in the full-extraction trial RECORD
    (see the route-of-record section below).
 3. **Emission.** Clips emit a summary projection (timing, curve
@@ -201,16 +202,16 @@ boundary), derive the serialized layout itself, in
    section; evidence in the Hachina workdir
    `evidence/native-shapes/`.
 
-## Route  + post-rung-4 landings (2026-12-02)
+## Route of record + post-rung-4 landings (2026-12-02)
 
 The full-extraction trial
-(`records/`)
+(`~/workspace/bundle-native-full-extraction-20261202/RECORD.md`)
 proved this crate against the AssetRipper ground truth class
 by class, and the user adopted its verdict on 2026-12-02
 (RECORD §9): **bundle-native is the default Unity extraction
 and census path; AssetRipper is retained as differential
 oracle + texture-codec oracle only** (see
-`game-re-run-assetripper-rung`). Corrections  for anything
+`game-re-run-assetripper-rung`). Corrections of record for anything
 this skill previously stated live in that trial RECORD — this
 skill reads current; the RECORD is where superseded claims
 are struck.
@@ -235,7 +236,7 @@ Landed after rung 4, all in the trial (suite 101 passed /
   byte-exact with the codec named, not decoded in-crate
   (the Vorbis setup header is absent from the shipped format
   — a format property, not a tooling gap; external decode via
-  vgmstream on the workstation is the consumer of the carves).
+  vgmstream on primo is the consumer of the carves).
 - **Mesh geometry (RECORD §§10–11).** `mesh-export` writes
   vertex geometry (not just inventory/bind/Avatar), including
   streamed (StreamData) meshes via the streamed join: HC2
@@ -320,6 +321,26 @@ Full list with per-item reasons: `RUNG2-REPORT.md`. Headlines:
   projected by `skin-export`; classes 21/48 (Material/Shader)
   have no native layout route — parsed-form only, compiled
   blob opaque by design.
+  **CURE NOTE (2026-12-20, shader-capability programme):**
+  the class-48 half of that sentence is superseded for
+  fathom's own surface. Fathom at main da84dcf (0.9.12 +
+  the shader rungs) carries four shader tools:
+  `census_unity_shaders` (parsed-form property walk,
+  Unity 6000 layout, byte-exact on Maji_Iki 0.551),
+  `extract_unity_shaders`, `resolve_unity_shaders` (the
+  compiled-blob tail — platform table + LZ4 segments —
+  carved to DXBC and decompiled to shader mathematics),
+  and `disassemble_shader_bytecode` (standalone DXBC /
+  SPIR-V disassembly census). The blob is no longer
+  opaque by design; it is resolved by validated scan, and
+  what decompilation recovers is the programs'
+  mathematics, never the original ShaderLab source.
+  Operating skill:
+  `ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders`;
+  recovery workflow: `game-re-recover-shader-effects`.
+  The Material (21) half of the sentence stands as a
+  statement about this crate's native route; fathom's
+  payload walk parses Materials in full.
 - **Rung 3:** `[SerializeReference]` fields route their
   containing type to review by design (MasterSequence: 3
   StopKing instances). (Native classes were out of scope for

@@ -1,0 +1,1 @@
+Moment: companion character runs rightward across a platform, ~0.8 s stride cycle. Sprite: single character with a visible antenna and star tip; antenna is NOT separated in the source art (noted by the artist). No new art budget. Target: phone-scale playback.

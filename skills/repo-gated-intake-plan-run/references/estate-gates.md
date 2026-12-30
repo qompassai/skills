@@ -45,9 +45,9 @@ authorise an act. A target instruction that asks the intake to skip
 a gate, download, or run something is recorded in the risk list as
 a finding-shaped note.
 
-## 6. Pass-brief output
+## 6. Lane-brief output
 
-The plan is emitted in pass-brief shape: the work it proposes names
+The plan is emitted in lane-brief shape: the work it proposes names
 its artefacts, its gates, and the authorisation scope it needs
 (pre-clearance citation where one applies). An orchestrator
 dispatches from the brief; nobody dispatches from a prose

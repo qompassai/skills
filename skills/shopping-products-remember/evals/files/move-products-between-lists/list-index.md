@@ -1,0 +1,1 @@
+Lists: 'Desk upgrade' (contains lamp P-8841 and monitor arm P-9020) and 'Office final' (3 products). User: 'Move the monitor arm from Desk upgrade into Office final.' Note: a list whose last product is removed or moved away is deleted by the store.

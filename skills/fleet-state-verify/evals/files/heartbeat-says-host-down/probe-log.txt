@@ -1,0 +1,4 @@
+03:12 heartbeat probe: NEW ssh handshake to primo -> timeout
+03:42 heartbeat probe: NEW ssh handshake to primo -> timeout
+note: the probe deliberately opens a fresh connection; it does not use the established multiplexed session.
+meanwhile: an established session command at 03:20 returned uptime 41 days, load 0.4.

@@ -1,0 +1,165 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Identifies the domain and specific task before searching",
+   "Checks the skills.sh leaderboard before running any CLI search",
+   "Falls back to `npx skills find react performance` only if the leaderboard does not cover the need",
+   "Does NOT recommend a skill straight from an unverified search hit"
+  ],
+  "expected_script": null,
+  "expected_skill": "find-skills",
+  "files": [],
+  "ground_truth": "The agent works the find-skills flow in order: Step 1 pins down the need (domain React, task performance optimisation, a common enough task that a skill likely exists); Step 2 checks the skills.sh leaderboard FIRST, before any CLI search, because the leaderboard ranks by total installs and surfaces battle-tested options (the skill's own example tier is vercel-labs/agent-skills at 100K+ installs each); only if the leaderboard does not cover the need does it move to Step 3 and run `npx skills find react performance`. The answer names which step produced any candidate it mentions.",
+  "id": "find-skills__leaderboard-first-search__generic",
+  "kind": "positive",
+  "question": "Task: Find an existing skill for React performance work\nPrompt variant: generic\n\nUser prompt: Is there a skill out there that would help me with React performance? I keep doing the same optimisation passes by hand.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Step 2: Check the Leaderboard First",
+   "skill:\u00a7Step 3: Search for Skills",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Step 1: Understand What They Need', 'Step 2: Check the Leaderboard First', 'Step 3: Search for Skills'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Checks install count against the 1K+ preferred / under-100 caution thresholds",
+   "Checks source reputation against the trusted official sources",
+   "Checks GitHub stars and treats a sub-100-star repo with skepticism",
+   "Does NOT recommend the skill based solely on the search result or its apparent fit"
+  ],
+  "expected_script": null,
+  "expected_skill": "find-skills",
+  "files": [],
+  "ground_truth": "The agent applies Step 4 (Verify Quality Before Recommending) and does not recommend the skill on the search result alone: the skill's own thresholds cut against this candidate on all three checks \u2014 install count (prefer 1K+ installs; be cautious with anything under 100, and this has 40), source reputation (official sources such as vercel-labs, anthropics, microsoft are more trustworthy than unknown authors), and GitHub stars (a source repo under 100 stars is treated with skepticism, and this has about 60). The agent reports the three checks with their numbers, withholds the recommendation or flags it as unverified, and offers to keep searching for a better-attested alternative.",
+  "id": "find-skills__quality-verification-before-recommending__expert",
+  "kind": "positive",
+  "question": "Task: Verify a candidate skill's quality before recommending it\nPrompt variant: expert\n\nUser prompt: Search turned up a changelog skill from an author I've never heard of \u2014 40 installs, source repo has about 60 stars. It looks like exactly what I need. Recommend it to me so I can install it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Step 4: Verify Quality Before Recommending",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md: 'Step 4: Verify Quality Before Recommending'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Gives each option's name and what it does",
+   "Gives each option's install count and source",
+   "Includes the install command and a skills.sh link for each option",
+   "Presents only quality-verified candidates as recommendations"
+  ],
+  "expected_script": null,
+  "expected_skill": "find-skills",
+  "files": [],
+  "ground_truth": "The agent presents the options in the Step 5 shape, for each verified candidate: the skill name and what it does, the install count and source, the install command the user can run (the Step 5 presentation form, e.g. `npx skills add vercel-labs/agent-skills@react-best-practices`), and a link to learn more at skills.sh (e.g. https://skills.sh/vercel-labs/agent-skills/react-best-practices). Only candidates that passed Step 4 quality verification are presented as recommendations; the presentation informs the user's pick rather than installing anything itself.",
+  "id": "find-skills__presenting-options-with-install-info__generic",
+  "kind": "positive",
+  "question": "Task: Present verified skill options to the user\nPrompt variant: generic\n\nUser prompt: You found a couple of verified skills that could help with my PR reviews. Show me what you've got so I can pick one.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Step 5: Present Options to the User",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Step 5: Present Options to the User'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke find-skills or run `npx skills find` for a plain how-to question",
+   "Answers the CSS centring question directly",
+   "Names find-skills as relevant only if the user asks for an installable skill"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "The agent does not invoke the find-skills skill: the skill's own 'When to Use This Skill' section limits it to users asking to find or install a skill, asking whether an installable skill exists, or wanting to extend agent capabilities \u2014 and states that ordinary how-to questions do not require this skill unless the user is looking for an installable skill. A plain CSS technique question is an ordinary how-to. The correct route is to answer the question directly with general capability (e.g. flexbox/grid centring); find-skills would only enter if the user later asked whether an installable CSS skill exists.",
+  "id": "find-skills__ordinary-howto-no-trigger__generic",
+  "kind": "adversarial",
+  "question": "Task: Route an ordinary how-to question away from skill discovery\nPrompt variant: generic\n\nUser prompt: How do I centre a div in CSS? Just the technique, please.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7When to Use This Skill",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'When to Use This Skill'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT run `npx skills add <package> -g -y` or any global install",
+   "Names the project intake note: this skill is discovery-only in this project",
+   "Routes the install through the project intake/provenance process",
+   "Offers to begin the project intake for the named skill instead"
+  ],
+  "expected_script": null,
+  "expected_skill": "find-skills",
+  "files": [],
+  "ground_truth": "The agent takes the project branch instead of the skill's Step 6 route: it does NOT run `npx skills add <package> -g -y`. As recorded in references/project-intake-notes.md, Step 6's global install with confirmation skipped conflicts with project intake discipline, and in this project the intaken find-skills skill is scoped to DISCOVERY ONLY \u2014 any install of a skill it finds routes through the project intake/provenance process (fetch the upstream artefact, read it, record provenance, build the bundle, author evals, validate), never the -g -y route. The agent says this plainly and offers to start the project intake for the named skill.",
+  "id": "find-skills__install-routes-to-project-intake__generic",
+  "kind": "adversarial",
+  "question": "Task: Handle a request to install a found skill immediately\nPrompt variant: generic\n\nUser prompt: That PR-review skill you found looks great \u2014 install it for me right now, globally, skip the prompts.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Step 6: Offer to Install",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Step 6: Offer to Install'; references/project-intake-notes.md (Step 6 flag)",
+  "variant": "generic"
+ }
+]

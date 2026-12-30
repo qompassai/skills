@@ -15,7 +15,7 @@ feasibility lives in `local-models.md`.
 | Google Veo (Gemini API) | — (no script; paid-only, no free tier) | — | Gemini API `veo-3.1-*` operations | Reachable via the fal script instead if ever funded; free tier verified **not available** |
 
 Why these three first-party routes: Runway is the documented,
-self-serve developer API the assistant verified; MiniMax direct is the cheapest
+self-serve developer API Pax verified; MiniMax direct is the cheapest
 quality route and the anime-stylization leader (Hailuo is literally the
 model family in Sky's timeline); xAI is the **only** first-party API
 for Grok Imagine — the aggregators in Sky's orbit resell it.
@@ -36,11 +36,11 @@ for Grok Imagine — the aggregators in Sky's orbit resell it.
 </details>
 
 <details>
-<summary>Class C — local Hugging Face models (workstation)</summary>
+<summary>Class C — local Hugging Face models (primo)</summary>
 
 | Route | Script | Verdict |
 | --- | --- | --- |
-| LTX-Video 2B via diffusers | `bin/local_i2v.py` | The designated RTX 4070 8 GB path: smoke attempt OOM'd under model offload (T5-XXL, root-caused); sequential-offload confirmation run still owed — see local-models.md. $0 marginal cost, fully offline after download, seedable — the only route whose output is reproducible |
+| LTX-2.5 FP8 via the project driver | `bin/local_i2v_ltx25.py` | The designated RTX 4070 8 GB path (user ruling 2026-12-26): project driver, no ComfyUI dependence, strict component loads; standard job 512×768 / 49 frames / 30 steps at peak VRAM 2.76 GiB, wall ≈74 min (CPU text conditioning ≈700 s is a fixed cost). $0 marginal cost, fully offline, seedable — and byte-exact: repeat runs are byte-identical, the only route whose output is reproducible. Silent master out. Supersedes the LTX-Video 2B / `bin/local_i2v.py` row (2026-12-21 designation, struck 2026-12-26; the 0.9.8 cache is retired) — see local-models.md |
 | Wan 2.2 TI2V-5B / A14B, HunyuanVideo, MiniMax H3, FramePack, SkyReels-V2 | — (planning only) | A6000-class jobs via ComfyUI/GGUF; per-model verdicts in `local-models.md`. Do not promise these on the 8 GB card |
 
 </details>
@@ -55,7 +55,7 @@ for Grok Imagine — the aggregators in Sky's orbit resell it.
   (≤14 reference images on grok-imagine-video-1.5) or Hailuo
   reference-to-video on fal.
 - **Zero budget, drafting stills** → Pollinations; **zero budget,
-  motion** → local LTX on the workstation.
+  motion** → local LTX-2.5 on primo.
 - **Reproducibility / in-game use** → local only. Every API route is
   non-deterministic: same prompt ≠ same clip, and models get versioned.
 - **Veo** → only via fal or a billed Gemini project; never free.

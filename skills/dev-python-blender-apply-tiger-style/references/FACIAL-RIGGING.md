@@ -5,7 +5,7 @@ the user sees impossible by construction, not unlikely by tuning.
 Mechanism names are stable; other documents cite them.
 
 Leg 0 of the engine Tiger Style guides (2026-11-02; programme record
-`records/`).
+`~/workspace/engine-tiger-guides-20261102/PROGRAM-REPORT.md`).
 
 **Binding: Prima avatar rig v2 is NOT user-approved.** The approval
 was an accidental tap, corrected 2026-11-02 08:49 PST; his verdict
@@ -15,17 +15,17 @@ opened. The takes appear only as failure instances (below), cited by
 number, never as a reference.
 
 **Evidence tags**, strongest first: **[S path:line]** static read of
-an installed the workstation file (2026-11-02); **[R … Probe N]** run-verified
+an installed primo file (2026-11-02); **[R … Probe N]** run-verified
 headless (2026-11-02, four probes, all PASS; records
 `VERIFY-facial-runs.md`/`VERIFY-facial.md`); **[E]** project document,
 not re-measured; **[A]** Azoth draft claim, not re-verified (its
-cited doc set was not found on the workstation) — a hypothesis; **[U]**
+cited doc set was not found on primo) — a hypothesis; **[U]**
 unverified — do not build on it unchecked (see
 register at the end).
 
 **Version basis.** Findings rest on Blender 5.2.3 LTS (Arch),
 Unity 6000.6.6f1 (XML API docs; CLI 1.0.0-beta.13), Unreal 5.8.0 at
-`/opt/Unreal` (upstream 5.8.4 [A]). The workstation now differs: Arch and
+`/opt/Unreal` (upstream 5.8.4 [A]). Primo now differs: Arch and
 official Blender builds are gone; the project full build at
 `/opt/Blender` (5.3.0, IK-load-clean) is the only 5.3.0 and the
 connector pin (moved to `/opt/Blender` 2026-12-15; qualified
@@ -50,8 +50,8 @@ only a rig edit breaks it, and a lint can check that edit. **Tuning**:
 some reachable value breaks it. Prefer structural; else name the
 lint. Plausibility = layer order, singularity, state possibility;
 gate: `game-face-plausibility-gate`, alongside measurement and
- legibility under . Per-engine strength for A/B:
-`~/app`.
+D-216 legibility under D-221. Per-engine strength for A/B:
+`FACIAL-TOROGAO-DETAIL.md`.
 
 Defect classes and their mechanisms (mechanisms detailed below):
 
@@ -133,15 +133,15 @@ found before any render.
 
 ## Candidate mechanisms (alphabetical)
 
-the engine assumed Live2D-class (parts, parameters, deformers, draw
+Torogao assumed Live2D-class (parts, parameters, deformers, draw
 order). Verified 2026-11-02: clip masks in all layers (LRF no
 inversion; one mask/mesh at intake); keyforms partial (engine-full,
 LRF/author geometry-only); multilinear interpolation; single-slot
-declared, unenforced. Detail: `~/app`.
+declared, unenforced. Detail: `FACIAL-TOROGAO-DETAIL.md`.
 
 **Aperture by occlusion** — (i), (iv). Sclera/iris/pupil/highlight
 never change scale with aperture; lids moving over them produce it
-(Rigify; UE channel separation; Unity `SpriteMask`). the engine:
+(Rigify; UE channel separation; Unity `SpriteMask`). Torogao:
 interior parts inside one aperture-shaped clip; one lid parameter
 deforms clip and lid art together; delete any deformer
 scaling interior parts on the aperture parameter; overpaint sclera/
@@ -152,7 +152,7 @@ arc path instead of a surface).
 
 **Corner-falloff lid follow** — (iii). Lid controls follow eye
 movement with weight `1 − (θ/θ_corner)²`, zero at both corners;
-vertical ≈0.7, horizontal ≈0.2 (Rigify defaults, above). the engine:
+vertical ≈0.7, horizontal ≈0.2 (Rigify defaults, above). Torogao:
 per-point deformer weights with this falloff, corners pinned; define
 blink closure *after* follow ("lid edge reaches lower lid edge from
 wherever follow put it") or looking up turns a full blink into
@@ -161,7 +161,7 @@ angle around the 2D eye centre.
 
 **Decoupled iris scale channel** — (i). Iris/pupil size is its own
 channel and nothing else writes it (Rigify `COPY_SCALE` from target
-only). the engine: dedicated `iris_scale` (optionally `pupil_scale`)
+only). Torogao: dedicated `iris_scale` (optionally `pupil_scale`)
 parameter plus a lint — no deformer puts iris/pupil under the
 aperture parameter's scale keys. Transfer direct.
 
@@ -169,7 +169,7 @@ aperture parameter's scale keys. Transfer direct.
 interior, sclera, iris, pupil, highlight, lid shadow, lower lid,
 upper lid, lashes (2–6 inside the clip, 7–9 outside). 3D gets this
 from depth; Unity from `SpriteMask` sorting ranges; UE sort [U].
-the engine: `project_validate` lint by part tag over sampled vectors,
+Torogao: `project_validate` lint by part tag over sampled vectors,
 including parameter-driven order changes (right at rest, wrong in
 motion). Tuning made safe by the lint — detectable, not impossible;
 structural only if order is derived from role tags (design option,
@@ -183,7 +183,7 @@ cannot disagree; (3) bounded reach — clamped parameters + multilinear
 interpolation confine each lid point to its keyforms' convex hull;
 hull inside the eye region ⇒ no vector takes the lid out (non-convex
 region: check the hull, not just keyforms). Precedent: Rigify's
-clamp; no Unity/UE equivalent verified. the engine: parent to eye, clip
+clamp; no Unity/UE equivalent verified. Torogao: parent to eye, clip
 reads lid points, clamp parameters, intake rule — no lid keyform
 outside the eye region. Structural only with all three; hand-keyed
 positions or a separate aperture shape degrade to tuning. Tests:
@@ -206,7 +206,7 @@ shows both at partial alpha and *creates* ghosting. Precedent:
 RJ318915 `eyeLv0–4` tier swap [E]; blink use is adaptation.
 Structural only in one selected-art slot (Unity `SpriteRenderer.sprite`
 [S CoreModule.xml:58179-58183]); two opacity-keyed parts are tuning —
-any interpolated frame draws both — and its one-shows contract
+any interpolated frame draws both — and Torogao's one-shows contract
 is unenforced. Test: one visible part per role per eye, including
 in-between swap values. Transfer direct.
 
@@ -214,7 +214,7 @@ in-between swap values. Transfer direct.
 drives the upper lid edge *past* the lower, guaranteeing overlap under
 interpolation or follow offset; a mid-blink keyform makes the edge
 travel an arc, not a straight line. Precedents: Blender
-`slider_max` > 1; Rigify lids arc on the sphere. the engine: key blink
+`slider_max` > 1; Rigify lids arc on the sphere. Torogao: key blink
 at 0 / 0.5 (curved mid) / 1 (closed, overlap margin of a few pixels
 at reference resolution); gate — at blink = 1, visible iris pixels =
 0 across gaze extremes × head angles. Transfer direct; arc by
@@ -225,7 +225,7 @@ holds for at least one *rendered* frame at playback rate, and no
 resampling stage drops it. Hazards: Blender `export_frame_step` > 1;
 UE Sequencer and FBX import resample at 30 fps by default [A],
 rich-curve compression error defaults to 0 [A], compressed tracks
-are not bit-exact [A]. the engine: author blink curves in ticks; gate
+are not bit-exact [A]. Torogao: author blink curves in ticks; gate
 renders the blink at target fps *with motion* (head turn + gaze) and
 asserts ≥1 frame with visible iris = 0. This catches the failure the
 user sees: numeric position gates pass, motion reads wrong.
@@ -233,7 +233,7 @@ Transfer direct.
 
 **Single-source eye (cut socket)** — (ii). Only the eye stack draws
 eyes; base face eye region is alpha 0 or socket colour. Morph engines
-get this free (deltas on one mesh). the engine: lint plus ghost render —
+get this free (deltas on one mesh). Torogao: lint plus ghost render —
 hide the stack, eye region must measure socket-interior level.
 Structural once cut; covering a painted eye is tuning. Scene
 singularity still needs a census. Tests: one part per role per eye;
@@ -244,7 +244,7 @@ temporal blending. Transfer direct.
 ## Gates that would have caught the defects
 
 Proposals, on rendered frames *in motion* (static numeric gates
-pass this defect class). Feed ; never replace the user's eye.
+pass this defect class). Feed D-221; never replace the user's eye.
 
 | Gate | Pass condition | Defect |
 |---|---|---|
@@ -268,7 +268,7 @@ Blink is a clip/script moving the weight (clip path
 `blendShape.<name>` [U]) or a 2D painted swap; the lid's shape does
 the work, nothing scales the eye.
 
-2D is the the engine-relevant part: `SpriteMask` with `alphaCutoff` and
+2D is the Torogao-relevant part: `SpriteMask` with `alphaCutoff` and
 front/back sorting ranges [S SpriteMaskModule.xml:7-41] is aperture
 by occlusion plus draw-order in one primitive — aperture sprite is
 the mask, interior parts inside its range, lids above.
@@ -307,7 +307,7 @@ per-eye rotation curves, `LookAtTarget` [S :377-379], head curves
 independent. Translucency sort, lid topology, MetaHuman internals,
 Control Rig morph driving: [U]. Seahawk GUI only to *see* a blink;
 headless census to measure. Adoption: ARKit-52 + nine-curve split as
-the engine vocabulary, rigs declaring implemented channels; Apple's
+Torogao vocabulary, rigs declaring implemented channels; Apple's
 names as parameter names is unruled licensing.
 
 ## UNVERIFIED register
@@ -316,7 +316,7 @@ Also marked [U] at point of use. (Damped Track crash conditions,
 once here, settled [R] — skill core.)
 
 - ARKit 0..1 channel range (not stated in the UE header or
-  AppleARKitFaceSupport source; Apple's docs not on the workstation).
+  AppleARKitFaceSupport source; Apple's docs not on primo).
 - Blender corrective shape-key driver mechanics beyond Rigify's
   verified driver use; first-party UV-offset gaze (searched in
   Rigify, not found; absence is not provable).
@@ -345,6 +345,6 @@ once here, settled [R] — skill core.)
   names, glTF export parameters, Unity packages, broker routes
   (Seahawk, tackle, Blender Lab MCP, Unity MCP), RE/adoption notes.
   Open when the essentials above are not enough.
-- `~/app` — the engine verified
+- `references/FACIAL-TOROGAO-DETAIL.md` — Torogao verified
   capabilities/limits and the per-engine structural-vs-tuning table
-  for A/B. Open when designing or gating a the engine face rig.
+  for A/B. Open when designing or gating a Torogao face rig.

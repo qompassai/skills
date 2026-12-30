@@ -7,11 +7,12 @@ description: >-
   checked against his measured stylometric fingerprint. "Voice" here
   is writing style on the page — word choice, cadence, register —
   and no audio is recorded, spoken, or synthesized.
+metadata:
 ---
 
-# The User's Writing Voice
+# The user's Writing Voice
 
-> Formerly a local-only skill — renamed 2026-12-10 by user ruling, so historical citations of the old name resolve to this skill.
+> Formerly `local-matt-voice` — renamed 2026-12-10 by user ruling, so historical citations of the old name resolve to this skill.
 
 ## When this applies
 
@@ -81,6 +82,6 @@ description: >-
 
 ## Intake addendum 2026-12-24 — Pre-delivery tell scan
 
-Checklist technique adapted clean-room from blader/humanizer (MIT; pattern families from Wikipedia's "Signs of AI writing"), link intake 2026-12-24. The voice-calibration half of that source is already covered by this skill and eigenstyle and is not landed. Record: link intake 2026-12-24.
+Checklist technique adapted clean-room from blader/humanizer (MIT; pattern families from Wikipedia's "Signs of AI writing"), link intake 2026-12-24. The voice-calibration half of that source is already covered by this skill and eigenstyle and is not landed. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
-Pre-delivery tell scan for user-facing prose. Read once through and mark, strongest first: claims dressed up as pivotal or historic without a fact added; praise or importance asserted instead of shown; attributions to unnamed experts/consensus; trailing -ing phrases that restate the sentence as analysis; stock AI vocabulary and synonym cycling; not-X-but-Y contrasts that add weight but no information; forced triads; dashes, bold labels and title-case headers applied by rule rather than by meaning; chatbot greetings/closers left in standalone text. A weak tell alone is not an edit — it needs company in the same passage. Two hard constraints on any rewrite: (1) no fabrication — never add a fact, name, date, number or citation the source did not contain; (2) after rewriting, diff the facts against the source — every claim, name, number, date and quote must survive unchanged. Traits that are simply the writer's habits (including dash use at the writer's own rate) are preserved, not normalised away.
+Pre-delivery tell scan for user-facing prose. Read once through and mark, strongest first: claims dressed up as pivotal or historic without a fact added; praise or importance asserted instead of shown; attributions to unnamed experts/consensus; trailing -ing phrases that rproject the sentence as analysis; stock AI vocabulary and synonym cycling; not-X-but-Y contrasts that add weight but no information; forced triads; dashes, bold labels and title-case headers applied by rule rather than by meaning; chatbot greetings/closers left in standalone text. A weak tell alone is not an edit — it needs company in the same passage. Two hard constraints on any rewrite: (1) no fabrication — never add a fact, name, date, number or citation the source did not contain; (2) after rewriting, diff the facts against the source — every claim, name, number, date and quote must survive unchanged. Traits that are simply the writer's habits (including dash use at the writer's own rate) are preserved, not normalised away.

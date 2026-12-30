@@ -1,0 +1,1 @@
+Intake check brief: argument is the intake folder path; outputs are a JSON intake report beside the folder; converter name and version must appear in the report; the pipeline reads only the log sentinel and the report file.

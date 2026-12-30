@@ -10,7 +10,11 @@ description: >
   for a named library or framework — verifying an API signature, checking
   version-specific behaviour, or answering where training data may be
   stale. Adapted from upstash/context7's context7-cli skill (MIT) under
-  the intake at the authoring machine records/
+  the intake at hatch ~/workspace/context7-intake-20261220/RECORD.md.
+metadata:
+  origin_lane: context7-intake-20261220
+  phi_handling: none
+  source: upstash/context7 @ c06841ef69327d3007203e249266ce7597d96f79, skills/context7-cli/ (MIT)
 ---
 
 # Fetch Library Docs via ctx7 (Context7)
@@ -28,11 +32,11 @@ bundle.
 third-party binary. This skill is **oracle / interop class**: it
 documents how the upstream tool works so the project can use it
 deliberately, evaluate it, and build against its behaviour. It does
-not make Context7 a project dependency, and it does not override the
+not make Context7 an project dependency, and it does not override the
 rule that executing third-party binaries as project dependencies is an
 user-ruled act. The project's own source-search route is the
-musashi / the tool clean-room programme (the authoring machine
-`records/`); the clean-room build of
+musashi / edging clean-room programme (hatch
+`~/workspace/musashi-tui-programme-20261220/`); the clean-room build of
 the context7 CLI/MCP commissioned alongside this intake is a separate
 act in that programme, and if it lands it supersedes this skill's
 subject — this skill is documentation about the upstream tool, never
@@ -48,7 +52,7 @@ upstream text and this section disagree, this section governs:
 1. **No `@latest`, ever.** The upstream skill opens by instructing
    `npm install -g ctx7@latest` (or `npx ctx7@latest …`) before
    running commands. Never do this. A floating tag is an unpinned
-   supply chain, and "update before every use" makes its
+   supply chain, and "update before every use" makes the tool's
    behaviour a moving target. If `ctx7` is absent, stop and name the
    gap: installation is a pinned, user-ruled act (exact version,
    recorded), never an agent reflex. If a pinned `ctx7` is already
@@ -67,7 +71,7 @@ upstream text and this section disagree, this section governs:
    skill is intaken on its own merits first.
 3. **Credentials are the user's.** `ctx7 login` (OAuth, browser or
    device flow) is an account act: the user performs or explicitly
-   commissions it. An API key, if one exists, lives in the workstation `pass`
+   commissions it. An API key, if one exists, lives in primo `pass`
    and is injected as `CONTEXT7_API_KEY` at invocation time; never
    write a key into a file, a shell profile, a repo, or a skill. Most
    documentation commands work unauthenticated at lower rate limits —
@@ -122,7 +126,7 @@ upstream text and this section disagree, this section governs:
 
 - Default: unauthenticated. Docs commands work; rate limits are
   lower.
-- Higher limits: `CONTEXT7_API_KEY` injected from the workstation `pass` at
+- Higher limits: `CONTEXT7_API_KEY` injected from primo `pass` at
   invocation, or an user-performed `ctx7 login`. Never persist a
   key outside `pass`; never print one.
 - `ctx7 logout` clears stored tokens; run it only at the user's
@@ -138,5 +142,5 @@ upstream text and this section disagree, this section governs:
 - It does not replace the project's primary-source discipline: vendor
   documentation, fetched or otherwise, is evidence to check, not a
   verdict.
-- It is not the ~/app clean-room build and must not be cited
+- It is not the musashi/edging clean-room build and must not be cited
   as that programme's census, spec, or gate evidence.

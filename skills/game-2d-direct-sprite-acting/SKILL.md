@@ -2,6 +2,8 @@
 name: game-2d-direct-sprite-acting
 description: >-
   Direct 2D character performance so a sprite reads as a living actor instead of a sliding cutout: three motion layers running at once — primary (what the body is doing), secondary (what drags behind: antennae, hair, held items), and ambient (breathing, blinking, weight shifts) — from timing and layered transform math over existing sprites, with no new art.
+metadata:
+  category: animation-motion
 ---
 
 
@@ -62,7 +64,7 @@ Concrete Bevy/Rust sketches: [references/bevy-notes.md](references/bevy-notes.md
 
 ## Posing order — static pose work (Night School Plan 34)
 
-Adopted 2026-11-08 (per ) from Night School Plan 34's gated
+Adopted 2026-11-08 (per D-1088) from Night School Plan 34's gated
 comparison (4 poses × 2 orders on a conformed rig; PASS3-REBUILD
 numbers in the plan record). Their order's spine, for STATIC pose
 work, with the project retentions:

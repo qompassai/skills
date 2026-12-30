@@ -8,10 +8,10 @@
   NOTICE carries the same attribution). The licence text is carried
   in this bundle as `LICENSE`. This bundle is a modified work;
   adaptation changes are listed below, per Apache-2.0 §4.
-- **Review :** the authoring machine
-  `records/`
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-physics-tuning.md`
   (verdict ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/physics-tuning/FETCH.md`.
 
 ## Kept
 
@@ -23,7 +23,7 @@ reproduce-then-tune workflow.
 
 1. **Rigid-body-vs-bone-dynamics boundary written into the opening.**
    Upstream did not separate the systems; in the project they are
-   disjoint (springs/auxiliary chains live in `estate_bone_dynamics`
+   disjoint (springs/auxiliary chains live in `project_bone_dynamics`
    and the R-6 work), and the skill claims no springs coverage.
 2. **The two checks are re-implemented in Rust** against the project
    fixed-step sim — a tunnelling test and a step-rate probe,

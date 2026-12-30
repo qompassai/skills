@@ -1,6 +1,7 @@
 ---
 name: tao-finetune-run-model
-description: Fine-tune a Hugging Face model with project discipline — research the model's current recommended route before writing code, pass a 1-step smoke gate before any real run, recover from errors with minimal changes, and emit a rerun script that reproduces the run exactly. Use for project fine-tuning work (LoRA/SFT) on the workstation.
+description: Fine-tune a Hugging Face model with project discipline — research the model's current recommended route before writing code, pass a 1-step smoke gate before any real run, recover from errors with minimal changes, and emit a rerun script that reproduces the run exactly. Use for project fine-tuning work (LoRA/SFT) on primo.
+metadata:
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-finetune-huggingface-model` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Two source behaviours are deliberately NOT carried over: its NGC-container execution route, and its default `push_to_hub=True` — project checkpoints stay local unless a publish act is separately authorised. -->
@@ -22,6 +23,60 @@ When a run fails: change one thing, the smallest thing the error implicates, and
 ## 4. Rerun emission
 
 Every completed run emits a rerun script: the exact command, environment, data paths/hashes, and seed that produced it. The script is the reproducibility claim; a run that cannot be re-emitted was not recorded well enough to trust.
+
+## 5. The training workflow form (adopted 2026-12-27)
+
+The project form of the scenario-model-training workflow
+(scenario census 2026-12-27, candidate R5; user ruling
+2026-12-27 "Commission all nine"). Four rules govern
+whether and how a training run happens at all; §§1–4
+above govern its execution once approved. On twilight,
+the gated surface of record, `track_plan` is the quote
+act, `finetune_run` the launch act, and
+`dataset_manifest_create` the dataset freeze; torori's
+voice training follows the same form with its local
+trainers.
+
+### 5.1 Reference test before training
+
+Training is the expensive route; the reference route is
+the cheap one. Before any run is quoted, run the cheaper
+reference route (reference-conditioned generation,
+prompting, retrieval — whichever the task's cheap route
+is) against the target cases and record where it
+demonstrably drifts. Train only when that drift is
+measured, not assumed. If the reference route holds,
+there is no training run.
+
+### 5.2 Dataset curation — captions name only the variables
+
+Captions and labels name only the variables — what
+changes across the set — never the constants the model
+should take from the base. The named failure mode: a
+"varied" set that is near-duplicates of one source
+teaches the captions, not the variables, and the model
+learns to reproduce one consistent stranger. Screen for
+near-duplicates as part of curation, and freeze the
+curated set as a hashed manifest before the quote; a
+dataset that changes after the quote voids it.
+
+### 5.3 Per-epoch preview prompts — the epoch is picked
+
+Every multi-epoch run declares its preview prompts up
+front; each epoch publishes previews against them, and
+the epoch is picked on that evidence — never defaulted
+to the last epoch. Epochs are the linear cost lever:
+the quote states the per-epoch cost, so the pick is
+also a cost decision.
+
+### 5.4 Quote and launch are separate acts
+
+The quote — configuration plus costed plan — is
+produced and approved first. The launch is a second,
+separate act, taken after that approval. No launch
+rides on a quote's momentum, and an approved quote
+approves the configuration it names, not training in
+general.
 
 ## Project gates
 

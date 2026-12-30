@@ -5,14 +5,14 @@
 - **Licence:** MIT (repo-root LICENSE, © 2026 Superagent). The
   licence text is carried in this bundle as `LICENSE`. This bundle
   is a modified work; changes are listed below.
-- **Review :** the authoring machine
-  `records/` (verdict
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-hacker.md` (verdict
   ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/hacker/FETCH.md`.
 - **Build precondition discharged:** at review time only 2 of the 7
   playbooks had been read. Before this build, all 7 playbooks and
   all 11 templates in the staged tree were read in full by the
-  building pass (2026-12-19). The content is consistently
+  building lane (2026-12-19). The content is consistently
   authorization-gated — written authorization / proof of ownership
   required, planning-only without it, `unsafe_to_test` taxonomy and
   unsafe-by-default lists in every playbook and template. Nothing

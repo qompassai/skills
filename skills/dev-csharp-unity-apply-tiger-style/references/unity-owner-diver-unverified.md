@@ -90,7 +90,7 @@ never add `--retries` to a gate.
 ## Diver wiring (games/unity + games/shared)
 
 Read from the live tree on 2026-11-02, read-only. Proposals go
-to the assistant's pass; diver was not edited.
+to Pax's lane; diver was not edited.
 
 - **Shape.** `~/.config/nvim/lua/games/unity/` holds `actions`,
   `character`, `commands`, `config`, `init`, `util` (1,006 lines
@@ -112,7 +112,7 @@ to the assistant's pass; diver was not edited.
   the path corrected (shared, not unity-local) and the exact
   second line number drifted. Both halves contradict this
   batchmode contract in `../SKILL.md`; the fix (outer timeout + sentinel
-  check) is the assistant's pass.
+  check) is Pax's lane.
 - **GUI launch exists.** `actions.lua:215` starts the Editor
   with `jobstart({ editor, '-projectPath', root })` (**S**) —
   an user-surface convenience, not an agent route.
@@ -127,14 +127,14 @@ the reason names the missing evidence.
   or the facial leg executed it.
 - Azoth U-1…U-7 (carried from his v0.1) — his drafts reference a
   register whose items are not enumerated in the surviving
-  v0.2 text; they cannot be settled or even restated from what
+  v0.2 text; they cannot be settled or even rprojectd from what
   survives. Recorded as lost-with-the-draft, not silently
   dropped.
-- Batchmode rendering reliability on the workstation (Arch, pinned
+- Batchmode rendering reliability on primo (Arch, pinned
   NVIDIA ICD) — captures are project-measured on Track B, but
   no systematic reliability claim is verified; the platform is
   off Unity's support matrix.
--  graphics-enhancement pass convention — its text is in
+- D-505 graphics-enhancement pass convention — its text is in
   no staged source (the same finding as the Aseprite leg: a
   grep of the whole workdir finds it only in the brief and the
   Aseprite records). Not invented.
@@ -148,12 +148,12 @@ the reason names the missing evidence.
   U-10), as distinct from Track B — settled negatively for
   Strobe Track B by manifest (**S**: no `com.unity.pipeline`),
   and tackle's own bridge package is `com.qompass.tackle`, not
-  Unity's pipeline; whether any other the workstation project carries
+  Unity's pipeline; whether any other primo project carries
   `com.unity.pipeline` was not censused.
 - Pipeline localhost HTTP authentication (Azoth U-9) — no
   Editor with the package was running to probe (`unity status`
   reports zero instances, **R**), and the staged CLI pages
-  Azoth cited no longer exist on the workstation to re-read. Until
+  Azoth cited no longer exist on primo to re-read. Until
   settled: lab-only, scratch projects, no long-lived pipeline.
 - SHUTDOWN-CRASH → CLI exit-code mapping (Azoth U-8) — no run
   connects the two surfaces; CLI code 6 ("command-specific
@@ -169,7 +169,7 @@ the reason names the missing evidence.
   date (2026-10-21 per Azoth) and support status are web
   claims this leg did not re-verify.
 - Unity CLI beta.14's changelog claims (Azoth, from beta.14
-  release notes) — the workstation runs beta.13 and the self-update
+  release notes) — primo runs beta.13 and the self-update
   check reported beta.15 as latest on 2026-11-02 (**R**); beta.14's
   notes were not read, and nothing in this guide rests on
   them.

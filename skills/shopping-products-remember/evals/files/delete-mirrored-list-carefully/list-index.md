@@ -1,0 +1,1 @@
+List 'Old wishlist' (6 products) is mirrored on the user's linked display page 'Saved picks'. The user says: 'Delete the Old wishlist list.' The delete operation takes a list name and does not print the products' identifiers.

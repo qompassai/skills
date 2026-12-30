@@ -5,6 +5,13 @@ description: >
 license: Apache-2.0
 compatibility: >
   Requires a C++ toolchain (C++23-capable) with clangd and clang-format for full LSP and formatting support, plus lldb-dap for DAP debugging. Built for Neovim with the user's diver config (lsp/clangd_ls, formatters/clang_format, lua/dap/lldb-dap); usable by any coding agent that can read the guide and invoke the toolchain.
+metadata:
+    language: cpp
+    lsp: clangd
+    formatter: clang-format
+    linter: clang-tidy
+    dap: lldb-dap
+    scip_indexer: not-configured
 allowed-tools: Read Edit Bash
 ---
 
@@ -57,7 +64,7 @@ the operational core. When the two disagree, the full guide wins.
 - **Bound everything.** No unexplained `while (true)`, no unbounded retry,
   no unbounded growth. Retries require an idempotent op and a shared
   deadline; name the budgets (`item_count_max`, `input_bytes_max`).
-- **Ownership:** RAII and the Rule of Zero. `unique_ptr` for exclusive heap
+- **usership:** RAII and the Rule of Zero. `unique_ptr` for exclusive heap
   ownership; `shared_ptr` only for genuine shared ownership, cycles broken
   deliberately. Destructors are nonthrowing. Fallible completion (flush,
   commit) gets an explicit checked finish *before* cleanup.
@@ -104,7 +111,7 @@ give every resource one RAII owner with failure-path teardown, stay within
 
 - [ ] External input validated before use; internal invariants asserted; release (`NDEBUG`) behavior tested separately.
 - [ ] All loops/retries/queues/allocations bounded by named `constexpr` constants.
-- [ ] Ownership explicit on success and every failure path; no `new`/`delete`, no dangling views or captures.
+- [ ] usership explicit on success and every failure path; no `new`/`delete`, no dangling views or captures.
 - [ ] `std::expected` checked before value/error access; exception guarantees documented; no throw across C ABI.
 - [ ] Arithmetic checked before conversion/overflow; units explicit in names and types.
 - [ ] No shell construction from untrusted input; argv form used; no `std::system` on external inputs.

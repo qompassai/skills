@@ -2,7 +2,7 @@
 
 Descriptor version **1**, issued 2026-12-16 (ASTRA 6.3 audit plan,
 item AN1). This descriptor is the project's single source of truth
-for which Blender build runs on the workstation. Skills name this descriptor
+for which Blender build runs on primo. Skills name this descriptor
 instead of carrying a build path of their own; when the qualified
 build changes, this file is re-issued (version bump +
 re-qualification) and the skills keep pointing here.
@@ -21,7 +21,8 @@ re-qualification) and the skills keep pointing here.
   build lineage was first load-proven IK-clean on both RefScene
   Yanagi files under the 2026-11-26 full-build record; the
   binary at `/opt/Blender` reports build date 2026-12-13 (build
-  hash as above). Installed at `/opt/Blender` on 2026-12-15 and re-qualified under
+  hash as above). Installed at `/opt/Blender` on 2026-12-15
+  (user ruling; the project /opt pattern) and re-qualified under
   AN1 on 2026-12-16 (evidence below). The `custom.blender`
   connector pins this exact path (the `BLENDER` constant in its
   `blender_tools.py`).
@@ -38,7 +39,7 @@ same version loaded the same files cleanly (minimal repro and
 the cure record are in the project TOOLS.md). No other build is
 qualified for IK work:
 
-- No `blender` is installed on the workstation's PATH and no
+- No `blender` is installed on primo's PATH and no
   system-package Blender exists — a bare `blender` invocation is
   a defect, never a fallback.
 - The formerly staged official builds (the 5.3.0 pin and its
@@ -56,15 +57,15 @@ name; at issuance no other build is installed to verify.
 
 ## Qualification evidence (2026-12-16, AN1)
 
-Brokered on the workstation (heavy broker, cpu class), one job under the
+Brokered on primo (heavy broker, cpu class), one job under the
 broker's class locks; the full record, including the pre-cure
 census of every stale occurrence this descriptor replaces, is
-`records/` (the authoring machine).
+`~/workspace/blender-toolchain-an1-20261216/RECORD.md` (hatch).
 
 - **Version probe:** `/opt/Blender/bin/blender --version` prints
   `Blender 5.3.0` with `build hash: 02f0899d78e3`.
 - **Positive IK control:** a headless load of the IK-carrying
-  fixture `yanagi_rec.blend` (prima-canonical-base ;
+  fixture `yanagi_rec.blend` (prima-canonical-base of record;
   18 objects) under the canonical argv (`-b -Y
   --factory-startup --offline-mode -noaudio
   --python-exit-code 1`), with depsgraph evaluation forced after

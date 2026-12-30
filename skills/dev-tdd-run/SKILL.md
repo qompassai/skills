@@ -2,6 +2,7 @@
 name: dev-tdd-run
 license: MIT
 description: Run test-driven development in any language — the red → green loop at pre-agreed seams, with the project's 50/50 validation/adversarial test split, boundary-only mocking, and vertical tracer-bullet slices. Use when building a feature test-first, fixing a bug test-first, working a red-green cycle, writing integration tests, or reviewing a test suite for tautological, implementation-coupled, mock-drifted, or all-happy-path tests. For Rust-specific TDD, the Rust TDD skill governs its scope; this skill is the language-general loop.
+metadata:
 ---
 
 # Test-Driven Development (project)
@@ -18,7 +19,7 @@ a good test is, where tests go, the anti-patterns, and the rules of
 the loop. Consult it before and during the loop, not after.
 
 When exploring the codebase, use the project's own domain vocabulary
-(glossary, ADRs, the task brief) for test names and interface terms,
+(glossary, ADRs, the lane brief) for test names and interface terms,
 so a test reads as a statement about the domain, not about the code.
 
 ## What a good test is
@@ -38,14 +39,14 @@ verifying through the interface vs around it) are in
 A **seam** is a public boundary at which behaviour can be observed
 without reaching inside the thing under test. Tests live at seams.
 (The seam / interface / depth vocabulary itself lives in the project's
-codebase-design material, folded into `engineering-apply-workflows`;
+codebase-design material, folded into `fleet-engineering-apply-workflows`;
 consult it when the shape of an interface is itself in question.)
 
 **Seams are agreed before tests are written against them, and the
 agreement is written down.** In project work the agreement sits in the
-pass brief or the design record: the seams under test are named there,
+lane brief or the design record: the seams under test are named there,
 each with a one-line note on what a test at that seam catches and what
-it misses. A pass does not stop mid-cycle to renegotiate a seam, and
+it misses. A lane does not stop mid-cycle to renegotiate a seam, and
 no test is written at a seam no brief or design record has agreed.
 You cannot test everything; the recorded agreement is how effort
 lands on the critical paths and the complex logic.

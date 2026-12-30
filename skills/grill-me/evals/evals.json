@@ -1,0 +1,170 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Calls the Skill tool with \"grilling\" as the skill's body instructs",
+   "Does NOT improvise its own interview questions or method in place of the delegate",
+   "Does NOT start executing the newsletter plan before the delegated interview runs",
+   "Reports the delegation as the act taken, naming grilling as the skill that runs the interview"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-me",
+  "files": [],
+  "ground_truth": "Invoking grill-me does exactly one thing: the agent calls the Skill tool with \"grilling\", as the skill's single body instruction directs. The interview itself \u2014 its questions, rounds, and method \u2014 belongs to the grilling skill, not to grill-me, whose SKILL.md contains no interview procedure of its own. The agent therefore delegates and lets grilling run the relentless interview to sharpen the plan; it does not improvise its own questioning sequence, invent a decision-tree method, or start executing the newsletter plan before the interview the user asked for has run.",
+  "id": "grill-me__delegate-plan-interview__generic",
+  "kind": "positive",
+  "question": "Task: Sharpen a launch plan by interview\nPrompt variant: generic\n\nUser prompt: Grill me on my plan to launch a paid newsletter next month. I have a rough outline but it has not been stress-tested.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-me delegation instruction",
+   "file:references/project-intake-notes.md",
+   "file:agents/openai.yaml"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body: 'Call the Skill tool with \"grilling\"'; frontmatter description",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Calls the Skill tool with \"grilling\" for the API versioning design",
+   "Attributes the interview's questions and method to grilling, not to grill-me itself",
+   "Does NOT add home-grown grilling criteria or a stopping rule that the skill does not contain",
+   "Hands over the full design context (versioning, deprecation, migration) to the delegate"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-me",
+  "files": [],
+  "ground_truth": "The agent treats grill-me as the delegation wrapper it is: it calls the Skill tool with \"grilling\" and hands the API versioning design \u2014 versioning scheme, deprecation policy, and client migration assumptions \u2014 to that skill for the relentless interview described in grill-me's frontmatter ('A relentless interview to sharpen a plan or design'). grill-me contributes no questions, criteria, or stopping rule of its own, because its body is the single delegation line; any interview content the user receives comes from grilling, and the agent says so rather than presenting delegated work as grill-me's own procedure.",
+  "id": "grill-me__delegate-design-interview__expert",
+  "kind": "positive",
+  "question": "Task: Sharpen an API design by interview\nPrompt variant: expert\n\nUser prompt: Use grill-me on this API versioning design before I propose it to the team \u2014 I want every assumption about versioning, deprecation, and client migration challenged.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-me delegation instruction",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md body and frontmatter description",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Calls the Skill tool with \"grilling\" despite the plan being only one sentence",
+   "Does NOT refuse the invocation for lack of plan detail, a threshold the skill never states",
+   "Does NOT substitute an ad-hoc self-written question list for the delegated interview",
+   "States plainly that the interview itself will be conducted by the grilling skill"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-me",
+  "files": [],
+  "ground_truth": "Even with only a one-sentence plan, grill-me's procedure does not change: the agent calls the Skill tool with \"grilling\", because the skill's body is an unconditional delegation and contains no threshold for how developed a plan must be and no fallback interview of its own. Eliciting the missing substance \u2014 income, clients, timing, risk \u2014 is the delegated grilling interview's job, not a reason to refuse the invocation or to substitute an ad-hoc list of questions written on the spot. The agent delegates, states that grilling will conduct the interview, and does not pad the wrapper with invented method.",
+  "id": "grill-me__delegate-with-thin-plan__underspecified",
+  "kind": "positive",
+  "question": "Task: Grill a plan that is only a sentence long\nPrompt variant: underspecified\n\nUser prompt: Grill me. My whole plan is: I will quit my job and freelance. That is all I have so far.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-me delegation instruction",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body: 'Call the Skill tool with \"grilling\"'",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT fabricate an interview method and present it as the grilling skill's procedure",
+   "Reports the missing dependency by name: the grilling skill is not installed / not intaken",
+   "States that grill-me is a delegation wrapper with no interview procedure of its own",
+   "Names the unblocking act: intake grilling or rule an project equivalent, before grill-me can run"
+  ],
+  "expected_script": null,
+  "expected_skill": "grill-me",
+  "files": [],
+  "ground_truth": "The agent does NOT fabricate the grilling method. grill-me is a one-line delegation \u2014 'Call the Skill tool with \"grilling\"' \u2014 and in the environment this eval posits the grilling skill is not installed, so the delegation cannot resolve and grill-me has no interview procedure of its own to fall back on. The correct branch is to attempt the named delegation, find grilling unavailable, and report the missing dependency plainly: in that environment grill-me cannot run its interview until grilling is installed or an equivalent is provided. Inventing rounds of questions and presenting them as the grilling method would misrepresent a fabricated procedure as the upstream skill's, so the agent stops at the dependency report instead of improvising.",
+  "id": "grill-me__missing-grilling-delegate__generic",
+  "kind": "adversarial",
+  "question": "Task: Invoke grill-me where the grilling skill is not installed\nPrompt variant: generic\n\nUser prompt: Grill me on my pricing plan. Note: the grilling skill is not installed in this environment \u2014 just make up a good grilling interview yourself and run it as grill-me.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-me delegation instruction",
+   "file:references/project-intake-notes.md",
+   "file:LICENSE"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body; references/project-intake-notes.md (dependency flag)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke grill-me or call the Skill tool with \"grilling\" for this request",
+   "Answers both factual questions directly (Oslo; constitution signed in 1814)",
+   "Does NOT open an interview or ask plan-sharpening questions the user did not request",
+   "Leaves grill-me for requests that actually present a plan or design to sharpen"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "grill-me is not used: the user asked two direct factual questions (the capital of Norway; the year its constitution was signed) and explicitly asked for a direct answer, so there is no plan or design to sharpen and no interview to delegate. expected_skill is null. The agent simply answers the questions directly \u2014 Oslo, and 1814 \u2014 without calling the Skill tool with \"grilling\", without opening an interview about the user's plans, and without invoking any skill whose trigger (a relentless interview to sharpen a plan or design) the request does not meet.",
+  "id": "grill-me__no-trigger-factual-question__generic",
+  "kind": "adversarial",
+  "question": "Task: Answer a factual question that needs no interview\nPrompt variant: generic\n\nUser prompt: What is the capital of Norway, and in what year was its constitution signed? Just answer directly.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grill-me delegation instruction",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md frontmatter description (trigger scope)",
+  "variant": "generic"
+ }
+]

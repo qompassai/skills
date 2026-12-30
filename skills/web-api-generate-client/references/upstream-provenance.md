@@ -7,11 +7,11 @@
 - **Licence:** MIT (repo-root LICENSE, © 2025 kalil0321). The
   licence text is carried in this bundle as `LICENSE`. This bundle
   is a modified work; changes are listed below.
-- **Review :** the authoring machine
-  `records/`
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-reverse-api-engineer.md`
   (verdict ADAPT, onto project tooling); staging copy with SHA-256
   inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/reverse-api-engineer/FETCH.md`.
 - **Build precondition discharged:** the review had never read the
   `rae` CLI source (`src/reverse_api/`). Before this build, all 60
   files of that tree (~16,100 lines of Python plus the prompt

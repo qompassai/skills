@@ -1,6 +1,6 @@
 # Mocking at system boundaries
 
-Project restatement of the upstream mocking guidance (credited in
+Project rprojectment of the upstream mocking guidance (credited in
 `upstream-provenance.md`), with the project's mock-drift rule attached.
 
 ## Where mocks are allowed

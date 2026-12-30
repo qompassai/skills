@@ -1,15 +1,17 @@
 ---
 name: learning-linkedin-study
 description: >-
-  Use Muse together with LinkedIn Learning as a study system: turn a
-  learning goal into a short list of candidate courses, convert a chosen
-  course's syllabus and material into mechanism-level study notes and
-  drills (flashcards, self-quizzes, worked exercises), and track progress
-  across sessions in a durable local file. Use when the user asks to "learn
-  X with LinkedIn Learning", "find me a course on...", "make study
-  notes/drills from this course", "quiz me on what I watched", or wants to
-  resume a LinkedIn Learning study track. Pairs with goal and
-  certification study workflows (e.g. Salesforce cert prep).
+  Pick LinkedIn Learning courses for a stated goal and turn a chosen
+  course into study notes: shortlist at most three candidate courses
+  from the LinkedIn Learning catalogue by syllabus fit, level, and
+  recency, convert the chosen course's syllabus and material into
+  mechanism-level notes files with worked exercises, and track
+  progress across sessions in a durable local tracker file. Use when
+  the user asks to learn X with LinkedIn Learning, wants a course
+  found on a topic, wants notes made from a course they are taking,
+  or wants to resume a LinkedIn Learning track. Pairs with goal and
+  certification workflows (e.g. Salesforce cert prep).
+metadata:
 ---
 
 
@@ -50,7 +52,7 @@ provides in-session. For each section produce a notes file that:
   testing,
 - links claims back to the course section they came from.
 
-Store notes under `~/learning/<track>/<course-slug>.md` unless
+Store notes under `~/workspace/learning/<track>/<course-slug>.md` unless
 the track already has a home (e.g. Salesforce study material lives with
 the Salesforce program files).
 
@@ -71,7 +73,7 @@ tracker — they become the next session's warm-up.
 
 ### 4. Progress tracking
 
-One tracker per track: `~/learning/<track>/TRACKER.md`.
+One tracker per track: `~/workspace/learning/<track>/TRACKER.md`.
 
 | Course | Section | Notes | Drills | Weak spots | Next |
 |---|---|---|---|---|---|

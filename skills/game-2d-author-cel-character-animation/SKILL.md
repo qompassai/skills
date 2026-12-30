@@ -9,19 +9,14 @@ description: >-
   drawing, never crossfaded, poses as angle data on a skeleton, animation on
   twos with snap-and-hold timing, and anime staging (establish, react, impact,
   focus-line emotional beats). Every frame is a pure function of the shot spec
-  — the estate's code-as-animation law. The shading law is shared with
+  — the project's code-as-animation law. The shading law is shared with
   game-3d-blender-cel-shading. Use when building or animating a 2D cel
-  character in an estate renderer, adding a character or expression to a rig,
+  character in an project renderer, adding a character or expression to a rig,
   or staging a drawn-anime shot. Trigger keywords: 2D cel character, drawn
   anime rig, character design spec, expression system, on twos, cel shadow
   crescent, anime staging, code-drawn anime.
 metadata:
   category: animation-2d
-  content_label: sfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
 # Drawn cel characters — the rig is a spec, the frame is a function
@@ -30,7 +25,7 @@ A drawn anime character that animates well is not drawn per scene. It is
 *specified* once — proportions, hair, clothes, expressions, poses — and
 then rendered by a deterministic function of the shot's time and staging
 data. Scenes pose characters; they never draw body parts. This skill is
-that discipline for the estate's 2D renderers.
+that discipline for the project's 2D renderers.
 
 ## 0. Lane and provenance
 
@@ -43,8 +38,8 @@ that discipline for the estate's 2D renderers.
   source is a working JavaScript/Canvas renderer with two built-in
   characters. What is adapted here is its *discipline* — the rig spec
   shape, the cel rule, the timing and staging grammar — rewritten for
-  estate renderers. The source engine is **not adopted**: estate
-  animation ships on estate engines under the frozen-spec law
+  project renderers. The source engine is **not adopted**: project
+  animation ships on project engines under the frozen-spec law
   (D-1397), and external engines are study material, not production
   homes. No source code or text is reproduced.
 - **Shading folds to the sibling cel skill.** The cel *shading law*
@@ -60,7 +55,7 @@ that discipline for the estate's 2D renderers.
   randomness, no state carried between frames. Random-looking
   variation comes from keyed hash functions of stable IDs.
 - Deterministic double-render is the admission test for any rig or
-  scene change (estate code-as-animation law): same spec, byte-equal
+  scene change (project code-as-animation law): same spec, byte-equal
   frames.
 - Springs and follow-through are functions of time (evaluated, not
   simulated statefully), so any frame can be rendered in isolation.
@@ -111,7 +106,7 @@ an explicit light vector):
    on the side away from the light, thin and tapered inside (folds,
    strands, lashes). One line colour per character, never pure black.
 
-**Proof of record:** the estate intake driver implemented exactly this
+**Proof of record:** the project intake driver implemented exactly this
 rule and censused the result — 5 distinct values total in frame
 (background + line + base + shadow + rim), **zero** intermediate
 values, shadow crescent and rim band both present

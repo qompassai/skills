@@ -2,6 +2,7 @@
 name: learning-codebase-teach
 license: MIT
 description: Explain a body of work — a subsystem, a change, a codebase — so the user actually understands what it is, how it works, and why it is built that way, in one plain account. Use for teach me this, help me really understand X, or explain this change or subsystem to me. The how and the why are investigated directly in the work itself; the answer opens with the smallest complete statement, then gives the mechanism layer in the same reply.
+metadata:
 ---
 
 # Teach — understanding a body of work (project)
@@ -97,6 +98,6 @@ in-memory data are evicted."
 
 ## Intake addendum 2026-12-24 — Two-layer rule for codebase explanation
 
-Method adapted clean-room from KnowifyLab/Understand-Anything (MIT; the tool itself is not adapted — TypeScript plugin, paid cloud upsell, symlink installer), link intake 2026-12-24. Record: link intake 2026-12-24.
+Method adapted clean-room from KnowifyLab/Understand-Anything (MIT; the tool itself is not adapted — TypeScript plugin, paid cloud upsell, symlink installer), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Two-layer rule for explaining an unfamiliar codebase: first pass is mechanical — enumerate files, definitions, imports and call edges with a parser/LSP-grade tool and treat that enumeration as the only structural truth. The explanatory pass may attach plain-language summaries, domain names and a guided reading order to those nodes, but may not add a node or an edge the first pass did not produce. When the codebase changes, re-derive only the changed files' neighbourhood and re-label that; a full re-read is for first contact only. If a claim about structure cannot be traced to the mechanical pass, it is presented as a hypothesis, not a fact.

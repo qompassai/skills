@@ -41,7 +41,11 @@ Every upstream item carries a transfer status:
 | Stagger 30–80 ms | `delay:` per item | VERBATIM |
 | `@media (prefers-reduced-motion)` | `MotionSettings.reduced-motion` app global | **NO TRANSFER** → project replacement named |
 | `@media (hover: hover) and (pointer: fine)` | `TouchArea.has-hover` + touch-build honesty rule | **NO TRANSFER** → project replacement named |
-| DevTools animation inspector debugging | Duration scaling + judged-size screenshots () | ADAPTED |
+| DevTools animation inspector debugging | Duration scaling + judged-size screenshots (D-221) | ADAPTED |
+| Velocity-model ambient/gesture loop (affectUI census C1) | Recognised class under §Velocity-model loops, contract-checked | ADAPTED (affectUI, 2026-12-27) |
+| Measured size morph, WAAPI measure→animate (affectUI census C2) | Measured-morph exception shape under §Performance | ADAPTED (affectUI, 2026-12-27) |
+| Two-edge indicator morph, direction-swapped duration pair (affectUI census C3) | Two-edge stretch-settle interim pattern under §Springs | ADAPTED (affectUI, 2026-12-27) |
+| Per-area budget; tooltip singleton + skip-delay (affectUI census C4) | Cross-component coordination rules, §Cross-component coordination | ADAPTED (affectUI, 2026-12-27) |
 
 ## Should it animate? (frequency table) — VERBATIM
 
@@ -68,7 +72,9 @@ Decision order:
   responsive)
 - Moving / morphing on screen → **ease-in-out**
 - Hover / color change → **`ease`**
-- Constant motion (marquee, progress) → **`linear`**
+- Constant motion (marquee, progress) → **`linear`** — a
+  velocity-model loop (§Velocity-model loops) is not constant
+  motion and is not judged by this line
 - Default → **ease-out**
 
 **Never `ease-in` on UI.** It starts slow, delaying the exact
@@ -96,7 +102,7 @@ export global MotionTokens {
 
 Usage: `easing: MotionTokens.ease-out-strong;`
 
-(These tokens are the gate's values . Builders adopt
+(These tokens are the gate's values of record. Builders adopt
 the same values in each app's own `global Motion` so gate and
 builder can never drift apart. The former forward reference
 to a planned shared-token skill, `local-animate-ui`
@@ -118,7 +124,9 @@ sheets, and toasts are the documented exceptions** (modals and
 drawers up to 500 ms). A 180 ms dropdown feels more responsive
 than a 400 ms one. Faster spinners make load feel faster (same
 actual time). Instant tooltips after the first (skip delay +
-animation) make a toolbar feel faster.
+animation) make a toolbar feel faster — the skip-delay is a
+coordination rule with a stated window, §Cross-component
+coordination.
 
 **Project exception (OE-1b):** dynamic-stage transitions are
 exempt from this table's cap and bound by the override in
@@ -177,6 +185,32 @@ cubic-bezier *is* the spring would falsify the record.
    `cubic-bezier(0.32, 0.72, 0, 1)` for sheets/drawers, with
    duration scaled to travel distance; the ease-out token
    elsewhere. This approximates the settle, not the physics.
+   For **travelling indicators** (a segmented-control pill, a
+   tab underline — an element that slides between positions
+   along one axis), the interim pattern is **two-edge
+   stretch-settle** (adopted 2026-12-27, affectUI census C3;
+   *interim* status is part of the pattern: it stands in for
+   tier 2's spring on this surface class and is retired when
+   the spring utility lands): animate the indicator's two
+   edges on a duration pair — the **leading edge** (the edge
+   on the side the indicator travels toward) takes the
+   **shorter** duration, the **trailing edge** the **longer**,
+   so the indicator stretches toward its target and then
+   settles. The pair **swaps when the direction swaps**.
+   Reference pair at full travel: **270 ms leading /
+   400 ms trailing** (ratio ≈ 1.5:1); scale both durations
+   down together for short travels, keeping the ratio. In
+   Slint form the two edges are the indicator's `x` and
+   `x + width`, so the pair is an `animate x` and an
+   `animate width` with the direction-swapped durations —
+   the `width` animation here is the pattern itself, not a
+   §Performance finding. The pattern claims no velocity
+   continuity and no interruption physics; a mid-flight
+   retarget simply restarts both edges' `animate` blocks.
+   Under reduced motion the pair collapses: no stretch, the
+   indicator snaps or fades at the target. A travelling
+   indicator on a single symmetric duration, or a pair that
+   does not swap with direction, is a finding.
 2. *Real (gesture-driven surfaces):* the tested Rust
    spring/gesture utility — shortlist item #2
    (`design-gestures-apply-physics`, from upstream `apple-design` +
@@ -213,6 +247,51 @@ change, or flip an `open` bool from the component's `init`
 callback. A review finding that asks for a mount hack is
 itself wrong; the Slint idiom above replaces it.
 
+## Velocity-model loops — recognised class (ADAPTED, affectUI census C1)
+
+Adopted 2026-12-27 (user ruling, affectUI census §6 C1).
+A per-frame loop (`Timer`, `animation-tick()`, or a Rust
+frame callback) is normally the keyframes analogue §Interruptibility
+blocks on rapidly-triggered surfaces. One class of per-frame
+loop is **recognised instead of blocked**: the
+**velocity-model loop**, whose state is a *velocity* that
+eases toward a *target velocity* each frame and whose
+position integrates that velocity. It is the project form of
+affectUI's ambient marquee/wall loops, and it feeds the same
+pending Rust spring/gesture utility as §Springs tier 2 — a
+loop built to this contract is a candidate caller of that
+utility, not a rival to it.
+
+The class is recognised only when **all five** contract
+items hold; the reviewer checks each one:
+
+1. **Ease-to-target.** Each frame moves the velocity toward
+   the target; nothing in the loop restarts the position or
+   the velocity from a fixed endpoint.
+2. **Ease-to-stop.** Hover or focus on the loop's surface
+   eases the target velocity to zero — the loop glides to a
+   stop, it does not cut.
+3. **Drag scrub with inertia.** A drag takes the position
+   over directly; on release the loop resumes from a
+   *smoothed release velocity* (the drag's recent velocity,
+   not an instantaneous sample), so the handoff has no jump.
+4. **Settle back.** After any disturbance (hover, focus,
+   drag) ends, the velocity returns to the loop's own pace —
+   the loop's resting target is its own, not the last
+   disturbance's.
+5. **Off-screen pause.** The loop does not run while its
+   surface is off-screen, occluded, or hidden; a loop that
+   burns frames on an invisible surface fails the class.
+
+A per-frame loop missing any item is not in the class: it
+is judged as ordinary stepping under Standard 6. The class
+covers ambient and gesture-coupled loops only — it is not
+a licence to step a toast, toggle, or dismissal per frame;
+those stay declarative under §Interruptibility. Under
+reduced motion a velocity-model loop does not run: the
+surface renders its static form (the project equivalent of
+affectUI's static wrapping row).
+
 ## Asymmetric timing — ADAPTED
 
 Slow where the user is deciding, fast where the system
@@ -248,9 +327,26 @@ the property animated is the surface's own.)
   elements positioned outside layouts. They do not re-run
   layout. `width`/`height` and any layout-fed property re-run
   layout for the subtree on every frame of the animation.
-  (Upstream's other documented exception, measured height for
-  accordions, transfers: a named measured-height animation is
-  acceptable; an unnamed one is a finding.)
+  **The one exception is the measured-morph shape** (adopted
+  2026-12-27, affectUI census C2, generalising the former
+  measured-height accordion case to width and height): a
+  `width`/`height` animation is acceptable only when *all*
+  of these hold — (1) **measure-first:** the target size is
+  the element's live measured size after the content change,
+  not a guessed or hardcoded value; (2) **change-gated:** it
+  animates old→new only when the content actually changed;
+  (3) **no-op threshold:** a size change of ≤0.5 px does not
+  animate at all; (4) **reduced-motion skip:** under
+  `MotionSettings.reduced-motion` the size snaps, no morph;
+  (5) **render-only first:** if a render-only property
+  (`transform-scale`, `x`/`y`, `opacity`) would serve the
+  same purpose, the morph is not used — the exception exists
+  only where the layout must genuinely follow the size.
+  The case must be **named** as a measured-morph in the code
+  or the review. An unnamed `width`/`height` animation, or
+  one missing any of the five items, is a finding. (The
+  two-edge stretch-settle's `width` animation, §Springs, is
+  a separate named pattern, not this exception.)
 - **Don't drive child motion through an animated shared
   global.** A global property consumed by many child bindings
   re-evaluates every dependent binding per frame — the Slint
@@ -321,6 +417,36 @@ delays feel slow. Stagger is decorative — never block
 interaction while it plays. Delays are non-uniform (e.g. 0,
 50, 90 ms), not a metronome; one entrance per container.
 
+## Cross-component coordination — ADAPTED (affectUI census C4)
+
+Adopted 2026-12-27 (user ruling). Two rules govern how
+animations on *different* components coexist; the standards
+above judge each animation on its own, these judge the
+composition. Both are findings under Standard 10.
+
+- **Per-area animated-item budget.** An *area* is one
+  message, one card, one panel, or the composer — the unit a
+  user reads as one place. **At most one item per area is
+  animated at a time, and no two animated items sit side by
+  side in one area.** A second item starting its animation
+  in an area where one is already running is a cohesion
+  finding; the fix is to queue it, shorten the first, or
+  drop one — not to run both. (Stagger inside one group
+  entrance is one item animating as a group, §Stagger, not
+  a budget violation; the budget binds independent items.)
+- **Tooltip singleton + skip-delay.** At most **one tooltip
+  is visible at a time**, app-wide. When a tooltip closes, a
+  **skip-delay window** opens — **500 ms** by default: a
+  neighbouring tooltip shown inside the window appears
+  **instantly, with no animation** (no scale, no fade). The
+  first tooltip after the window has closed uses the
+  standard tooltip budget (125–200 ms, §Duration). Two
+  tooltips coexisting, or a tooltip animating inside the
+  window, is a finding. The window is a duration of record:
+  an app that tunes it states the value where its motion
+  tokens live, and the review checks against the stated
+  value, defaulting to 500 ms.
+
 ## Accessibility — NO TRANSFER (project replacements named)
 
 Upstream's mechanism is CSS media queries. Slint exposes
@@ -374,7 +500,7 @@ The *rules* do, through project replacements:
   `transform-origin` is right, coordinated properties stay in
   sync.
 - **Frame-by-frame:** capture screenshots at judged size
-  across the transition (project  discipline — judge the
+  across the transition (project D-221 discipline — judge the
   artefact at viewing size, not the editor view).
 - **Real devices** for gestures (drawers, swipe) — the
   project's physical-handset gate; emulation proves nothing

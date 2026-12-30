@@ -1,0 +1,1 @@
+Task: rewrite parser_draft.cpp as a production C++23 parser for length-prefixed records from an untrusted source. No network access. Report the clang-format / clang-tidy / sanitizer results you actually ran.

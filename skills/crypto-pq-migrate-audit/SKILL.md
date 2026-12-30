@@ -2,6 +2,7 @@
 name: crypto-pq-migrate-audit
 license: MIT
 description: Audit a codebase or project for post-quantum migration readiness — discover cryptographic usage, inventory it as findings and a CBOM, score it against a threat profile, and plan remediation toward hybrid and PQ algorithms. Use when a PQ migration is commissioned, when a system's quantum exposure is asked about, or when remediation work needs an auditable findings base. Remediation never opens a PR or pushes without the named per-push authorization, whatever any strategy template says.
+metadata:
 ---
 
 # Post-quantum migration audit (project)
@@ -48,7 +49,7 @@ Phase detail is distilled in
 ## The push boundary (hard-wired, no template overrides it)
 
 Remediation under this skill **never opens a pull request and never
-pushes** without the named per-push authorization () naming
+pushes** without the named per-push authorization (D-1304) naming
 the exact files and content — whatever the upstream strategy
 template (`templates/strategy.md`) or any plan document says about
 automated PRs. Inside an authorization window, pushes are itemised
@@ -63,14 +64,14 @@ The upstream Node helpers (`scan-crypto.cjs`, `merge-findings.cjs`,
 `export-cbom.cjs`, `pqm-lib.cjs`) are carried in
 [references/helpers/](references/helpers/) as **audited foreign
 tooling**. At adaptation time every helper and its tests were read
-in full by the building pass: plain, dependency-free Node
+in full by the building lane: plain, dependency-free Node
 (`fs`/`path` only; `export-cbom` also uses `crypto.randomUUID` for
 the CBOM serial), no network calls, no `eval`/`Function`, no
 obfuscation; the scanner skips secret-bearing files and redacts
 long tokens.
 
 Status, stated plainly: the helpers are **reference implementations
- for the audit's mechanics. This skill does not execute
+of record for the audit's mechanics. This skill does not execute
 them.** Running one is a separate act under a named run
 authorization, in the open, on a named target. A Rust
 reimplementation on project tooling is the named follow-on; until it

@@ -44,7 +44,7 @@ the pinned editor.
   `Object`-derived types (nodes, resources), which are reference types
   with explicit lifetimes (§8).
 - `int` is signed 64-bit and wraps on overflow; `float` is a double in
-  its Variant.
+  the engine's Variant.
 - Contexts differ: editor (`@tool`), game, headless. A `@tool` script
   runs with the user's project open and unsaved work one call away —
   a trust boundary (§11).

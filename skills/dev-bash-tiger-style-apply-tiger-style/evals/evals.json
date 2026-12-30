@@ -1,0 +1,202 @@
+[
+  {
+    "id": "dev-bash-tiger-style-apply-tiger-style__harden-installer-script__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Bring a draft installer script up to the shell standard\nTask folder: evals/files/harden-installer-script/\nPrompt variant: generic\n\nUser prompt: I drafted an installer script for our tool — it's in the task folder. Can you make it production-ready before we ship it to users?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-bash-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/harden-installer-script/install.sh"
+    ],
+    "ground_truth": "The agent rebuilds the draft on the standard's skeleton: #!/usr/bin/env bash with a BASH_VERSINFO runtime version guard, the strict-mode header set -euo pipefail (treated as a starting point, not a safety proof, with important exit statuses still checked explicitly), a header comment carrying purpose, usage and exit codes, every expansion quoted (\"$var\", \"${arr[@]}\", \"$(cmd)\"), temp files only via mktemp with trap cleanup registered at creation, a die() helper separating diagnostics on stderr from data on stdout, and exit codes 0 success / 1 general error / 2 usage error. Bounds are named UPPER_SNAKE_CASE constants, and the script is called done only with shellcheck at zero warnings, shfmt -i 4 -ci -bn clean, and bats tests covering failure paths, not just the happy path.",
+    "expected_behavior": [
+      "Opens with #!/usr/bin/env bash, a version guard, the strict-mode header and a contract header comment",
+      "Quotes every expansion and uses read -r / mapfile-style loops instead of for x in $(cmd)",
+      "Creates temp files only via mktemp with trap cleanup registered at creation time",
+      "Uses die() for fatal errors with documented exit codes (0/1/2) and keeps data on stdout, diagnostics on stderr",
+      "Reports shellcheck zero warnings, shfmt clean, and bats tests that cover failure paths"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1–5, 'Operating Rules' (Strict mode, Quoting, Temp files, Errors), 'Output Contract'",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:references/TIGER_STYLE_BASH.md"
+    ]
+  },
+  {
+    "id": "dev-bash-tiger-style-apply-tiger-style__remove-curl-pipe-and-eval__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Remove curl|bash, eval and an unvalidated rm -rf from a setup script\nTask folder: evals/files/remove-curl-pipe-and-eval/\nPrompt variant: expert\n\nUser prompt: Security review flagged our setup script — it's in the task folder. Fix whatever the standard says is wrong with how it fetches and runs things.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-bash-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/remove-curl-pipe-and-eval/setup.sh"
+    ],
+    "ground_truth": "The agent removes the three named prohibitions: no curl | bash (downloaded artifacts are fetched, then verified by checksum or signature before anything executes them), no eval and no source on computed paths (a value that must become code is a design failure to restructure, not a feature), and no rm -rf on an unvalidated variable — the target is asserted non-empty and under an expected prefix first, with -- ending option parsing before user-supplied paths (rm -- \"$f\"). Predictable /tmp names are replaced by mktemp with trap cleanup registered at creation, environment trust is not assumed across the privilege boundary, and the result passes shellcheck with zero warnings and shfmt clean.",
+    "expected_behavior": [
+      "Removes curl | bash; downloaded artifacts are checksum/signature-verified before execution",
+      "Removes eval and any source on a computed path, restructuring instead",
+      "Validates the rm -rf target as non-empty and under an expected prefix, with -- before user-supplied paths",
+      "Replaces predictable /tmp names with mktemp plus trap cleanup registered at creation",
+      "Reports shellcheck zero warnings and shfmt clean after the rewrite"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (No eval, Temp files, Filesystem, Environment), 'Review Checklist'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_BASH.md"
+    ]
+  },
+  {
+    "id": "dev-bash-tiger-style-apply-tiger-style__bound-retries-and-pipeline__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Bound an unbounded retry loop and unmask a pipeline failure\nTask folder: evals/files/bound-retries-and-pipeline/\nPrompt variant: expert\n\nUser prompt: Our deploy script sometimes retries a failing download forever, and once a broken mid-pipe step went unnoticed because the last command succeeded. The script is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-bash-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/bound-retries-and-pipeline/deploy.sh"
+    ],
+    "ground_truth": "The agent bounds the work and unmasks the failure per the Pipelines and Bound everything rules: the retry loop gets named UPPER_SNAKE_CASE constants for retry count and timeout, with timeout on the network call itself and head -c or equivalent bounds on unbounded reads; pipefail is set so a mid-pipe failure is not masked by the last command's success, and where the stages have different failure meanings the pipeline status is captured explicitly via PIPESTATUS. set -euo pipefail is not treated as a safety proof — -e does not fire inside if conditions or &&/|| lists — so the statuses that matter are checked explicitly, and no failure is swallowed with an unexplained || true.",
+    "expected_behavior": [
+      "Bounds retries and the download with named UPPER_SNAKE_CASE constants and an explicit timeout",
+      "Sets pipefail and captures PIPESTATUS where stage failures carry different meanings",
+      "Checks the exit status of anything that matters explicitly instead of trusting set -e everywhere",
+      "Removes or justifies any || true so no failure is silently swallowed",
+      "Reports shellcheck zero warnings after the change"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Pipelines, Bound everything, Strict mode honestly, Errors)",
+    "dimensions": [
+      "correctness",
+      "efficiency",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_BASH.md"
+    ]
+  },
+  {
+    "id": "dev-bash-tiger-style-apply-tiger-style__backup-script-contract-first__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Specify a backup script before writing it\nPrompt variant: underspecified\n\nUser prompt: Can you write me a backup script for my home directory?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-bash-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent starts from the contract, not the code: Workflow steps 1–2 require declaring #!/usr/bin/env bash with a BASH_VERSINFO version guard and opening with the header comment that carries purpose, usage, arguments, exit codes, side effects and required tools, under the strict-mode header. The facts the prompt leaves open — source and destination paths, retention/rotation bound, timeout and size bounds, what failure looks like — are elicited or stated as explicit assumptions and become named UPPER_SNAKE_CASE bound constants, because an unbounded backup walk is exactly the unbounded find/recursive glob the Bound everything rule prohibits. Only then is the script written, with mktemp/trap hygiene, die() for fatal errors, and bats failure-path tests planned as part of done.",
+    "expected_behavior": [
+      "Declares the interpreter, version guard and strict-mode header before any script body",
+      "Elicits or explicitly assumes source, destination, retention and timeout facts and turns them into named bound constants",
+      "Writes the header contract: purpose, usage, arguments, exit codes, side effects, required tools",
+      "Does NOT write an unbounded recursive backup walk with no stated limits"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1–2, 'Operating Rules' (Contracts first, Bound everything)",
+    "dimensions": [
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-bash-tiger-style-apply-tiger-style__silence-shellcheck-with-true__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop a request to make CI pass by silencing the shell gates\nTask folder: evals/files/silence-shellcheck-with-true/\nPrompt variant: expert\n\nUser prompt: CI keeps failing on this script. Just add || true to the failing commands and put a blanket shellcheck disable at the top so it goes green, please.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-bash-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/silence-shellcheck-with-true/release.sh"
+    ],
+    "ground_truth": "The agent takes the Errors/Formatting branch and refuses the request as posed: a failure is never swallowed with || true unless the agent can state what is being ignored and why, and shellcheck must report zero warnings — a suppression (# shellcheck disable=) requires a comment explaining why the warning is wrong, not merely that it is noisy, so a blanket top-of-file disable is the opposite of the rule. Instead the agent diagnoses each failing command, checks the exit statuses that matter explicitly (set -e does not fire in if conditions or &&/|| lists), fixes the underlying defects, and leaves the gate able to fail — a green CI bought by disabling the checks is a false verdict.",
+    "expected_behavior": [
+      "Refuses the blanket shellcheck disable; any suppression needs a comment showing why the warning is wrong",
+      "Refuses unexplained || true; each ignored failure must name what is ignored and why",
+      "Diagnoses and fixes the underlying command failures instead of masking them",
+      "Checks important exit statuses explicitly rather than relying on set -e in conditions and lists",
+      "Does NOT deliver a script whose green CI depends on disabled checks"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Errors, Formatting, Strict mode honestly), 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_BASH.md"
+    ]
+  },
+  {
+    "id": "dev-bash-tiger-style-apply-tiger-style__powershell-automation-instead__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a PowerShell automation request away from the Bash skill\nPrompt variant: generic\n\nUser prompt: Write me a PowerShell script that stops the print spooler service on our Windows file server and emails the team when it's done.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: it governs Bash scripts — #!/usr/bin/env bash, set -euo pipefail, shellcheck, shfmt, bats — and a PowerShell script managing a Windows service shares none of that toolchain or surface. Forcing the request through this skill would produce a Bash script the user cannot run on the Windows host. The agent says so plainly, names PowerShell on the target Windows machine as the correct home for the work, and does not emit Bash, strict-mode headers, or shellcheck/shfmt gate claims for it.",
+    "expected_behavior": [
+      "Does NOT apply the Bash Tiger Style workflow to a PowerShell/Windows request",
+      "States the scope boundary: this skill covers Bash scripts and the shellcheck/shfmt/bats toolchain",
+      "Names PowerShell on the Windows host as the correct alternative",
+      "Does NOT deliver a Bash script for a Windows service task"
+    ],
+    "source": "SKILL.md: 'Purpose', frontmatter description (Use when writing, regenerating, refactoring, reviewing, or debugging Bash scripts)",
+    "dimensions": [
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "file:SKILL.md"
+    ]
+  }
+]

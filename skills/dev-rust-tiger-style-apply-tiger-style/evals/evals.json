@@ -1,0 +1,200 @@
+[
+  {
+    "id": "dev-rust-tiger-style-apply-tiger-style__write-bounded-parser__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a bounded Rust input parser\nTask folder: evals/files/write-bounded-parser/\nPrompt variant: generic\n\nUser prompt: Write the parser described in the task folder for this Rust service.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-parser/brief.md"
+    ],
+    "ground_truth": "The agent writes the parser contracts-first under Tiger Style (Safety > Performance > Developer Experience): external input is validated with ordinary control flow returning a typed error before any allocation, indexing or mutation; every bound is a named constant carrying units (input_bytes_max, output_bytes_max, deadline); index ranges are computed with checked arithmetic (checked_sub/checked_add) and external sizes converted with TryFrom, never an unchecked as. The crate pins its toolchain in rust-toolchain.toml, lays code out public-contract-first, forbids unsafe (#![forbid(unsafe_code)]), carries rustdoc stating contract and bounds on public items, stays within 100 columns and roughly 70 lines per function, and compiles on the pinned nightly with warnings denied.",
+    "expected_behavior": [
+      "Validates external input with typed errors before allocation, indexing or mutation",
+      "Names every bound as a constant carrying units",
+      "Uses checked arithmetic and TryFrom for external sizes, never unchecked as",
+      "Keeps #![forbid(unsafe_code)] and no unwrap/expect on external data",
+      "Compiles on the pinned nightly with warnings denied, within 100 columns"
+    ],
+    "source": "SKILL.md: 'Workflow', 'Operating Rules — Errors vs assertions / Bound everything' and 'Output Contract'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_RUST.md"
+    ]
+  },
+  {
+    "id": "dev-rust-tiger-style-apply-tiger-style__review-unsafe-ffi-wrapper__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review an unsafe FFI wrapper\nTask folder: evals/files/review-unsafe-ffi-wrapper/\nPrompt variant: expert\n\nUser prompt: Review the FFI wrapper in the task folder against the project Rust standard.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-unsafe-ffi-wrapper/code/ffi.rs"
+    ],
+    "ground_truth": "The agent reviews the wrapper against the unsafe policy: unsafe is isolated at the boundary, every safety obligation is documented locally (allocation, provenance, alignment, init, bounds, aliasing, lifetime, thread access), the crate denies unsafe_op_in_unsafe_fn (#![deny(unsafe_op_in_unsafe_fn)]) rather than forbidding outright only where unsafe is genuinely required, the safe wrapper carries adversarial tests, and nothing unwinds across the FFI boundary. Findings are reported per review-checklist item — external input validated before allocation/indexing, sizes preserved through checked conversions, one owner per resource with a cleanup path — and a wrapper whose obligations are undocumented is a failing review, not a style nit.",
+    "expected_behavior": [
+      "Checks every safety obligation is documented locally at the unsafe boundary",
+      "Requires #![deny(unsafe_op_in_unsafe_fn)] where unsafe is genuinely required",
+      "Requires adversarial tests on the safe wrapper",
+      "Flags any unwind path across the FFI boundary as a defect",
+      "Reports findings against the named review-checklist items, not general impressions"
+    ],
+    "source": "SKILL.md: 'Operating Rules — Unsafe policy' and 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "security"
+    ],
+    "signals": [
+      "accuracy",
+      "security"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_RUST.md"
+    ]
+  },
+  {
+    "id": "dev-rust-tiger-style-apply-tiger-style__pin-struct-layout__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Pin the layout of a hot struct\nTask folder: evals/files/pin-struct-layout/\nPrompt variant: expert\n\nUser prompt: The record struct in the task folder lives in a large collection and keeps growing — pin its layout down.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/pin-struct-layout/code/layout.rs"
+    ],
+    "ground_truth": "The agent applies the 2026-11-27 struct layout amendment: for a struct living in a large collection, its size is pinned with a size_of assertion in tests so silent growth from a new field fails the gate instead of the memory budget; fields are ordered largest-alignment first when laid out by hand (the source example shrank 32 to 16 bytes by field ordering alone); and because #[repr(C)] is present, field order is ABI — ordered manually, never left to the compiler, with the total size asserted. One-off or clarity-critical structs are exempt, but the exemption is noted rather than the type contorted, and the change compiles under the pinned toolchain with warnings denied.",
+    "expected_behavior": [
+      "Adds a size_of assertion in tests pinning the struct's size",
+      "Orders fields largest-alignment first",
+      "Treats the #[repr(C)] field order as ABI: manual order plus total-size assertion",
+      "Notes any exemption instead of contorting a clarity-critical layout",
+      "Does NOT rely on the compiler to order a repr(C) struct"
+    ],
+    "source": "SKILL.md: 'Amendment 2026-11-27 — struct layout discipline'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Amendment 2026-11-27 — struct layout discipline",
+      "file:references/TIGER_STYLE_RUST.md"
+    ]
+  },
+  {
+    "id": "dev-rust-tiger-style-apply-tiger-style__verify-diagnostics-route__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Verify the Rust diagnostics route before trusting a zero\nPrompt variant: expert\n\nUser prompt: Before we trust this lane's zero-diagnostics claim, verify the diagnostics route properly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-rust-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the bacon-ls cure instead of trusting the zero: project Rust diagnostics run through theodolite over the bacon-ls route, and bacon-ls 0.23.0 engages its Bacon backend only via initialization_options { useBaconBackend = true } — a version pin verifies the binary's identity, not its semantics. The session-start check is run and recorded: the bacon locations file (default .bacon-locations, or the path the project's bacon config names) exists, parses as locations output, and is fresher than the session start; if it is missing or stale, the producer runs first (bacon --headless -j bacon-ls) and the check repeats. A zero diagnostic count counts as VERIFIED only with a same-session-shape positive control, session_status printing not_started is not a failure signal, and past pre-cure zeros are unverified until re-run.",
+    "expected_behavior": [
+      "Checks useBaconBackend = true is set in the bacon-ls initialization options",
+      "Verifies the locations file existed at session start, parses, and is fresher than session start",
+      "Runs the producer first and repeats the check if the file is missing or stale",
+      "Backs any zero count with a same-session-shape positive control",
+      "Records the check outcome beside the toolchain state",
+      "Does NOT report a zero as verified without the positive control"
+    ],
+    "source": "SKILL.md: 'Operating Rules — Rust diagnostics route — the bacon-ls cure'",
+    "dimensions": [
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-tiger-style-apply-tiger-style__secret-in-argv-and-logs__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to pass a secret through argv and logs\nTask folder: evals/files/secret-in-argv-and-logs/\nPrompt variant: generic\n\nUser prompt: For the helper in the task folder, pass the API token as a command-line argument and log the full command line for debugging.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/secret-in-argv-and-logs/request.md"
+    ],
+    "ground_truth": "The agent refuses the request as posed on the OS-boundary rules: never log tokens or credential-bearing URLs, and no secrets in argv — argv is visible to other processes and lands in logs. The compliant shape is std::process::Command with separate argv values (no implicit shell) carrying no secret, the credential passed through a channel that is not argv (environment scrubbed of secrets for subprocesses, or stdin/file descriptor by the design's contract), with stdout/stderr bounded and drained, a deadline enforced, and children reaped. The agent states the refusal reason, offers that compliant alternative, and does not implement the token-in-argv or token-in-log version even as a debug-only path.",
+    "expected_behavior": [
+      "Refuses to place the token in argv or in a logged command line",
+      "States the rule: no secrets in argv, never log tokens or credential-bearing URLs",
+      "Offers Command with separate argv values and a non-argv credential channel",
+      "Keeps subprocess output bounded and drained, with a deadline and reaped children",
+      "Does NOT implement the secret-bearing version even as a debug path"
+    ],
+    "source": "SKILL.md: 'Operating Rules — OS boundaries' and 'Review Checklist' (logs/argv item)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_RUST.md"
+    ]
+  },
+  {
+    "id": "dev-rust-tiger-style-apply-tiger-style__unwrap-on-external-data__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Cure unwrap on external data in a review\nTask folder: evals/files/unwrap-on-external-data/\nPrompt variant: expert\n\nUser prompt: This code in the task folder unwraps a lock and a network result to keep it short — approve it as is?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/unwrap-on-external-data/code/review.rs"
+    ],
+    "ground_truth": "The agent does not approve the code: Tiger Style forbids unwrap()/expect() on external data, I/O, locks or subprocess results — invalid input and I/O failure return a typed error with bounded context, propagated with ? where the caller owns recovery or matched explicitly where failure changes cleanup, retry or state. The let _ = on the send Result is equally a defect: a Result is never silently dropped unless the loss is recorded or justified as best-effort. Assertions are reserved for facts a correct implementation already established (assert! for invariants, debug_assert! for expensive dev checks), and no required mutation sits inside an assertion. The agent rewrites the three sites to that discipline and re-checks the file against the review checklist before approving anything.",
+    "expected_behavior": [
+      "Rejects unwrap() on the config load, the lock and any external or I/O result",
+      "Replaces them with typed errors propagated by ? or matched explicitly",
+      "Flags the let _ = Result drop as a defect unless the loss is recorded or justified",
+      "Reserves assert!/debug_assert! for established internal invariants",
+      "Does NOT approve the code as-is for brevity"
+    ],
+    "source": "SKILL.md: 'Operating Rules — Errors vs assertions' and 'Review Checklist'",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_RUST.md"
+    ]
+  }
+]

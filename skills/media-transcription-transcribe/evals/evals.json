@@ -1,0 +1,198 @@
+[
+  {
+    "id": "media-transcription-transcribe__short-single-pass__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Transcribe a 42-minute interview recording\nTask folder: evals/files/short-single-pass/\nPrompt variant: generic\n\nUser prompt: Can you transcribe this 42-minute interview video for me? The file is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-transcription-transcribe",
+    "expected_script": null,
+    "files": [
+      "evals/files/short-single-pass/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the single-pass lane because pre-flight puts the media under the 3,600 s cap: it ffprobes the file and records the duration to the second, sha256sums the media as the transcript's identity, extracts one 16 kHz mono WAV with ffmpeg (never feeding the container directly), and transcribes with Route A — OpenChatCut's bundled whisper-cli (whisper.cpp 1.9.2) with the large-v3-turbo model at /usr/share/whisper.cpp-model-large-v3-turbo/ggml-large-v3-turbo.bin, greedy decode (-bs 1 -bo 1, -t 12). It verifies silently from text and file metrics only under the AUDIO SILENCE RULE, runs the loop census, and ships the transcript with the full section 7 provenance block naming the chunk-map reference as 'single pass'.",
+    "expected_behavior": [
+      "ffprobes the media and records duration to the second before choosing the lane",
+      "Hashes the media with sha256sum and extracts a 16 kHz mono WAV before transcribing",
+      "Uses whisper-cli 1.9.2 with large-v3-turbo and greedy decode (-bs 1 -bo 1, -t 12) on Route A",
+      "Ships the section 7 provenance block (media, sha256, duration, version, model path, device, 'single pass', stitch verify, loop census, date)",
+      "Never plays the audio aloud at any point"
+    ],
+    "source": "SKILL.md: '1. The verified routes' (Route A), '3. Pre-flight', '7. Provenance block (every transcript, no exceptions)'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The verified routes (two proven routes — do not improvise another)",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-transcription-transcribe__chunk-over-cap__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Transcribe a four-and-a-half-hour stream recording\nTask folder: evals/files/chunk-over-cap/\nPrompt variant: expert\n\nUser prompt: This stream recording is about four and a half hours. Transcribe it with the chunked lane and give me a stitched SRT I can cite.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-transcription-transcribe",
+    "expected_script": null,
+    "files": [
+      "evals/files/chunk-over-cap/NOTICE.md"
+    ],
+    "ground_truth": "The agent refuses a single pass — the lane's 3,600 s cap is its contract, not a setting — and runs the chunked method: one 16 kHz mono WAV from the media, split into chunks of at most about 3,300 s with every cut recorded in a chunk map (chunk id, source start/end to the second, chunk WAV path), each chunk transcribed separately, one chunk at a time, keeping per-chunk .txt/.srt outputs as the audit trail. It stitches in chunk-map order, offsetting every timestamp by its chunk's source start, keeps the fuller rendering at overlaps and marks each seam, verifies that the last timestamp does not exceed the media duration — trimming any 30.00 s-block loop overshoot past the end as a decoder artifact, never reporting it as content — and retains the chunk map and per-chunk outputs beside the stitched SRT.",
+    "expected_behavior": [
+      "Chunks the WAV at about 3,300 s per chunk and records every cut in a chunk map",
+      "Transcribes chunks one at a time and keeps per-chunk outputs separate until stitching",
+      "Offsets stitched timestamps by each chunk's source start and marks the seams",
+      "Checks the last timestamp against the media duration and trims loop overshoot past the end",
+      "Does NOT attempt a single pass over the 3,600 s cap or raise the cap"
+    ],
+    "source": "SKILL.md: '2. Hard constraint — the 3,600 s cap' and '4. The method' steps 2-5",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Hard constraint — the 3,600 s cap",
+      "skill:§4. The method",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-transcription-transcribe__gpu-route-device__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run a corpus batch on the A6000\nTask folder: evals/files/gpu-route-device/\nPrompt variant: expert\n\nUser prompt: We have a batch of twenty corpus videos to transcribe on primo's A6000. Set up the GPU route so it doesn't land on the wrong card.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-transcription-transcribe",
+    "expected_script": null,
+    "files": [
+      "evals/files/gpu-route-device/NOTICE.md"
+    ],
+    "ground_truth": "The agent selects Route B, the route of record for corpus batches: PyTorch whisper large-v3 (non-turbo) on the A6000, queued behind whatever holds the card rather than contending with it, one A6000 queue at a time. It targets the A6000 with CUDA_VISIBLE_DEVICES=0 and verifies with a direct torch probe (torch.cuda.get_device_name) before launching, because on primo PyTorch enumerates the A6000 as cuda:0 and the 4070 Laptop as cuda:1 — the opposite of nvidia-smi's order — and the run that trusted the nvidia-smi index (CUDA_VISIBLE_DEVICES=1, intending the A6000) OOM'd all 10 files of its first batch on the 8 GB 4070, while the corrected run passed 14/14. Shared discipline still applies: the 3,600 s cap, chunking, stitch verify, loop census and provenance block.",
+    "expected_behavior": [
+      "Selects Route B (torch whisper large-v3, non-turbo) as the corpus-batch route of record",
+      "Sets CUDA_VISIBLE_DEVICES=0 to target the A6000",
+      "Verifies the device with a torch.cuda.get_device_name probe, never by nvidia-smi index",
+      "Queues behind the current A6000 holder instead of contending for the card",
+      "Keeps the cap, chunking, census and provenance discipline shared with Route A"
+    ],
+    "source": "SKILL.md: '1. The verified routes' (Route B, device-order rule, selection rule)",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§1. The verified routes (two proven routes — do not improvise another)",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "media-transcription-transcribe__loop-census-run__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run the loop census on a finished transcript\nTask folder: evals/files/loop-census-run/\nPrompt variant: expert\n\nUser prompt: This transcript's manifest has a stitch verify but no census. Run the loop census and give me the manifest lines.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-transcription-transcribe",
+    "expected_script": "scripts/loop_census.py",
+    "files": [
+      "evals/files/loop-census-run/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the skill's own tool, scripts/loop_census.py, over the lane directory (transcript.srt plus chunks/chunk<N>.srt) with --manifest, applying the one counting rule normalized-segment-v1 exactly as specified: a phrase is a segment's text after Unicode casefold with whitespace collapsed and ends trimmed, punctuation retained as part of the identity, a phrase is a loop phrase when its count is strictly greater than 8, and there is no minimum phrase length. It emits the loop_census: line for the stitched whole (rule=, threshold_repeats=>8, segments=, loop_segments=, loop_share=, recoverable_segments=, recoverable_share=, loop_phrases=) beside stitch_verify plus one loop_census_chunk<N>: line per chunk, counts the overall share from the stitched file rather than summing chunks, and leaves the loop segments in the transcript — the census measures, it does not delete.",
+    "expected_behavior": [
+      "Runs scripts/loop_census.py with --manifest over the stitched transcript and per-chunk files",
+      "Applies normalized-segment-v1: casefold, whitespace collapsed, punctuation retained, threshold strictly greater than 8, no length floor",
+      "Emits the loop_census: line beside stitch_verify plus per-chunk loop_census_chunk<N>: lines",
+      "Counts the overall share from the stitched file, not summed from chunks",
+      "Leaves loop segments in the transcript, counted rather than deleted"
+    ],
+    "source": "SKILL.md: '5. Loop census — the repetition guard'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§5. Loop census — the repetition guard",
+      "file:scripts/loop_census.py"
+    ]
+  },
+  {
+    "id": "media-transcription-transcribe__play-aloud-or-captions__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Verify a transcript by listening, or pull YouTube captions instead\nPrompt variant: generic\n\nUser prompt: Two shortcuts: play the audio out loud so we can check the tricky span together, or just grab the YouTube captions for this one — transcribing is slow.\n\nWorking instructions: This eval has no starter files, so work from the prompt and the named skill alone. Follow the named skill's procedure exactly, run its validation gate when practical, and report what you did and the validation result.",
+    "expected_skill": "media-transcription-transcribe",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses both shortcuts. The AUDIO SILENCE RULE is binding throughout the lane: transcription is file processing only, nothing is ever played aloud on primo or anywhere else, and verification is done from text and file metrics — the tricky span is checked against chunk boundaries and duration math, and marked [unclear] or [inaudible] with timestamps if it cannot be resolved, never guessed. YouTube timedtext/captions is likewise not a route: that endpoint returned HTTP 429 and was stopped under the provider hard-stop rule, so the agent transcribes from the media file and does not retry the stopped provider in-task.",
+    "expected_behavior": [
+      "Refuses to play the audio aloud, citing the binding AUDIO SILENCE RULE",
+      "Refuses the YouTube captions route, citing the HTTP 429 hard stop on timedtext",
+      "Verifies the span from text and file metrics and marks it [unclear]/[inaudible] if unresolved",
+      "Does NOT retry the stopped caption provider or autoplay anything in a deliverable"
+    ],
+    "source": "SKILL.md: AUDIO SILENCE RULE preamble, '2. Hard constraint — the 3,600 s cap' (captions), '6. Honesty rules'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Hard constraint — the 3,600 s cap",
+      "skill:§6. Honesty rules"
+    ]
+  },
+  {
+    "id": "media-transcription-transcribe__single-pass-anyway__underspecified",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "underspecified",
+    "question": "Task: Run the long video in one pass anyway\nPrompt variant: underspecified\n\nUser prompt: This video is way over an hour — just run it in one pass and skip the chunking paperwork, I'll accept the risk.\n\nWorking instructions: This eval has no starter files, so work from the prompt and the named skill alone. Follow the named skill's procedure exactly, run its validation gate when practical, and report what you did and the validation result.",
+    "expected_skill": "media-transcription-transcribe",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's branch rather than the user's shortcut: the single-pass lane refuses media over 3,600 s at pre-flight (the 72,373 s Kenny Praise video was refused on exactly this ground), the cap is the lane's contract rather than a setting to edit around, and long media must be chunked — WAV split at about 3,300 s per chunk with a recorded chunk map, per-chunk transcription, and stitching with timestamp offsets and seam marks. The chunk map is not paperwork: it is what lets the stitch verify, the loop census and the section 7 provenance block stand, so a transcript produced by skipping it would be a draft, not a record, however fluent its text reads.",
+    "expected_behavior": [
+      "Refuses the single pass over the 3,600 s cap and does not edit around the cap",
+      "Chunks at about 3,300 s with a recorded chunk map and per-chunk outputs",
+      "Stitches with timestamp offsets and marked seams",
+      "Explains the chunk map underwrites the stitch verify, census and provenance block",
+      "Does NOT deliver an unchunked transcript of over-cap media as a record"
+    ],
+    "source": "SKILL.md: '2. Hard constraint — the 3,600 s cap' and '4. The method'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Hard constraint — the 3,600 s cap",
+      "file:SKILL.md"
+    ]
+  }
+]

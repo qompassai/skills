@@ -1,0 +1,11 @@
+# Frozen pool (12 items, positions 1-12)
+item-01 item-02 item-03 item-04 item-05 item-06
+item-07 item-08 item-09 item-10 item-11 item-12
+
+# Claims as derived by each front (batch size 4)
+- Front A, batch 1: item-01 item-02 item-03 item-04
+- Front B, batch 2: item-05 item-06 item-07 item-08
+- Front C, batch 3: item-05 item-06 item-07 item-08
+
+# Exclusions
+- none

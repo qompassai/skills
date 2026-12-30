@@ -57,6 +57,57 @@ servers, and a server identity without the URI names a
 catalogue, not a skill. Provenance, caching, and trust decisions
 key on the pair.
 
+## Host consent (detail behind §4)
+
+The consumer-side half of the pattern. The contract is
+specified in §4 of the body; this is its substance in one
+place for the first consumer lane that implements it.
+
+- **Runtime declaration first.** A host executes a served
+  skill's scripts only under an explicit runtime declaration
+  it holds: a stable runtime name, an extension allowlist,
+  and the script paths in scope. No declaration, no
+  execution — default deny.
+- **Approval is digest-bound.** An approval names the served
+  skill by its identity pair (server-identity + `skill://`
+  URI, above) and the per-file `sha256:{hex}` digests from
+  the `skills/get` response. Recompute on use: a digest that
+  no longer matches the served bytes is a lapsed approval,
+  not a warning.
+- **Two ceilings, no floors.** The skill's own
+  `allowed-tools` declaration and the host's policy each cap
+  what may run; a restriction at either level always applies,
+  and a grant at one level never lifts a restriction at the
+  other.
+
+Status, stated the way the body states it: specified, not
+built. No project host consumes served skills yet, so nothing
+enforces this today; the first consumer lane carries the
+implementation as its own discipline.
+
+## The per-server record shape (detail behind §7)
+
+Every skills-serving lane — fit or no-fit — lands one entry
+in its commissioning record carrying:
+
+- **Fit verdict** — FIT or NO-FIT, with the §1 reason either
+  way.
+- **Served set** — each skill named by the full identity pair
+  (server identity + `skill://` URI), and the spec revision
+  built against (SEP-2640's Beta-stage drift check, named).
+- **Base commit** and **branch** — in the server's primo
+  mirror (local commits only; no pushes, no /opt refreshes —
+  those are separate acts).
+- **Gate numbers** — the §5 proof results (including the
+  digest recomputation count: files checked, mismatches
+  found), the conformance mapping's per-scenario disposition,
+  battery counts, and the clippy/fmt verdicts, as run, on the
+  machine they ran on.
+- **Degradation proof** — the unnegotiated session's surface
+  compared against the pre-serving server (the comparison
+  actually performed, not asserted by design), and the
+  served-vs-disk digest equality proving §3's no-fork rule.
+
 ## Era-guard audit (do first)
 
 The extension rides the Resources primitive, so the Apps

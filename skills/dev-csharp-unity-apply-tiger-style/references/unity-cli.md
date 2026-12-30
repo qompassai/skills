@@ -2,7 +2,7 @@
 
 Version basis: **unity CLI 1.0.0-beta.13** at `~/.local/bin/unity`
 and **Unity Editor 6000.6.6f1** at
-`~/Unity/Hub/Editor/6000.6.6f1/Editor/Unity`, both on the workstation.
+`~/Unity/Hub/Editor/6000.6.6f1/Editor/Unity`, both on primo.
 Everything in the CLI tables was read from the installed CLI on
 2026-11-02 (`--help` output, `commands --json`, `skill show`) —
 evidence **R** for existence and help text, **D** where the
@@ -12,7 +12,7 @@ plus project-measured runs, and say so per row.
 
 ## Evidence marks
 
-**R** run on the workstation 2026-11-02 · **S** static read of an installed
+**R** run on primo 2026-11-02 · **S** static read of an installed
 file · **D** documentation (installed CLI's bundled text, or
 Azoth's manual citations where marked [A]) · **U** UNVERIFIED.
 
@@ -113,7 +113,7 @@ manifest, not this table, is the census.
 | `env` | Print Hub environment paths and version. | Probe verb (**R**: `editorInstallPath` = `~/Unity/Hub/Editor`; `hubVersion` reports the CLI version string). |
 | `install` / `install-modules` / `uninstall` | Install or remove Editors and modules. | user acts only. Never a pipeline side effect. |
 | `license` | `list` / `status` / `activate` / `return` / `server`. | `list` is a probe verb (**R**: Unity Personal + Asset Store, Assigned). Activation/return are user acts. |
-| `list` | List tools available on a connected Editor (Pipeline). | Needs a connected instance; none exists on the workstation today (**R**). |
+| `list` | List tools available on a connected Editor (Pipeline). | Needs a connected instance; none exists on primo today (**R**). |
 | `logs` | Read and tail the Hub log file. | Diagnostic route. |
 | `mcp` | MCP server + client configuration: bare `unity mcp` starts the stdio server (Pipeline-backed); `configure <client>` writes a client's config file. | `configure` is a live-tree write: staging only, user approval. |
 | `open` | Open a project with the correct Editor version (`--wait` to block). | user-surface (launches the GUI Editor). Agents use batchmode instead. |
@@ -130,7 +130,7 @@ manifest, not this table, is the census.
 | `test` | Run EditMode/PlayMode tests and write a results report. | The test route. See `unity test` flags below. Exit 8 = tests failed. |
 | `version` | Print CLI version and build info as an envelope. | The first probe of any session (**R**). |
 | `vcs` | Version control for projects (git, GitLab, GitHub, UVCS). | Project projects live in git already; do not let the CLI re-home them. |
-| `watch` | Watch a project and re-run a command on file changes. | A daemon-shaped verb: never left running unattended on the workstation. |
+| `watch` | Watch a project and re-run a command on file changes. | A daemon-shaped verb: never left running unattended on primo. |
 
 ### `unity build` — load-bearing flags
 

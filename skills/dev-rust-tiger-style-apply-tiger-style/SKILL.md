@@ -1,6 +1,7 @@
 ---
 name: dev-rust-tiger-style-apply-tiger-style
 description: "Write or review Rust code in the user's Tiger Style: safety-first Rust standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Rust — especially services, CLI tools, the phlow agent runtime, and Neovim helpers. See references/TIGER_STYLE_RUST.md for the full guide."
+metadata:
 ---
 
 # Tiger Style Rust
@@ -47,7 +48,7 @@ is the operational core. When the two disagree, the full guide wins.
   Use fixed-width integers for wire/disk formats; `usize` for native
   indexing only after checked conversion (`TryFrom`, never unchecked
   `as` on external sizes).
-- **Ownership discipline.** Borrow for inspection (`&str`, `&[T]`);
+- **usership discipline.** Borrow for inspection (`&str`, `&[T]`);
   take ownership when retaining or transferring is the contract.
   Treat `.clone()` as an explicit cost decision — cloning an `Arc`
   differs from cloning a buffer. RAII for ordinary resources; name the
@@ -98,7 +99,7 @@ is the operational core. When the two disagree, the full guide wins.
   stale results.
 - **Rust diagnostics route — the bacon-ls cure (AGENTS.md, proven
   2026-11-10):** project Rust diagnostics run through theodolite, the
-  unified LSP bridge, over the bacon-ls route. Three facts a task must
+  unified LSP bridge, over the bacon-ls route. Three facts a lane must
   not re-derive: (1) bacon-ls 0.23.0 flipped its default backend from
   Bacon to Cargo — the Bacon backend engages only via
   `initialization_options { useBaconBackend = true }`; a version pin
@@ -106,20 +107,21 @@ is the operational core. When the two disagree, the full guide wins.
   rule: the bacon locations file must exist and be current WHEN THE
   SESSION STARTS (mid-session creation is not picked up) — producer
   first (run `bacon --headless -j bacon-ls` or editor bacon), then
-  theodolite. The session-start check, run and recorded by the task
-  before diagnostics are trusted: the locations file (default `.bacon-locations`, or the path
+  theodolite. The session-start check, run and recorded by the lane
+  before diagnostics are trusted (user ruling 2026-12-08, proposal
+  P-2): the locations file (default `.bacon-locations`, or the path
   the project's bacon config names) exists, parses as locations
   output, and is fresher than the session start — e.g.
   `test -f .bacon-locations && head -c 1 .bacon-locations >/dev/null`
   plus an mtime comparison against the session's start; a missing or
   stale file means the producer runs first and the check repeats.
-  Record the check's outcome in the task record beside the toolchain
+  Record the check's outcome in the lane record beside the toolchain
   state. (3) A zero diagnostic count counts as VERIFIED only with
   a same-session-shape positive control; `session_status` printing
-  `not_started` is not a failure signal. Past Rust-pass zeros taken
+  `not_started` is not a failure signal. Past Rust-lane zeros taken
   before the cure are unverified until re-run.
 - **Project MCPs in Rust:** build on rmcp and serve the modern era only
-  (2026-07-28) per  — see `ai-mcp-mcp-skill-async-apply-tiger-style`.
+  (2026-07-28) per D-113 — see `ai-mcp-mcp-skill-async-apply-tiger-style`.
 
 ## Output Contract
 
@@ -149,7 +151,7 @@ columns and ~70 lines per function, and pass the review checklist.
 
 ## Amendment 2026-11-27 — struct layout discipline (from Let's Get Rusty, studied 2026-10-08)
 
-Folded in by the tutorial synthesis (records/); the 2026-10-08 review recommended this as a targeted habit and it was never written into this guide until now.
+Folded in by the tutorial synthesis (~/workspace/tutorial-synthesis-20261127/SYNTHESIS.md); the 2026-10-08 review recommended this as a targeted habit and it was never written into this guide until now.
 
 - For any struct that lives in a large collection (ECS components, board/state structs, training/eval loop records), pin its size with a `size_of` assertion in tests so silent growth from a new field fails the gate instead of the memory budget.
 - Order fields largest-alignment first when laying out such structs by hand; padding is a cost you choose, not one you discover. The source example shrank 32 → 16 bytes by field ordering alone.

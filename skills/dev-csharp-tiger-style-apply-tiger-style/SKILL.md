@@ -5,6 +5,12 @@ description: >
 license: Apache-2.0
 compatibility: >
   Requires the .NET 10 SDK (LTS) with the Roslyn language server (Microsoft.CodeAnalysis.LanguageServer), CSharpier pinned as a dotnet tool, and netcoredbg for full LSP, formatting, and DAP support. Built for Neovim with the user's diver config (lsp/roslyn_ls, formatters/csharpier, lua/dap/csharp); usable by any coding agent that can read the guide and invoke the toolchain.
+metadata:
+    language: csharp
+    lsp: roslyn_ls
+    formatter: csharpier
+    dap: netcoredbg
+    scip_indexer: not-configured
 allowed-tools: Read Edit Bash
 ---
 
@@ -22,7 +28,7 @@ file is the operational core. When the two disagree, the full guide wins.
 1. Declare the target framework, language version, and SDK up front:
    `net10.0` / C# 14 for plain .NET, an explicit `LangVersion` pin (never
    `latest` in shipped code), and a `global.json` SDK pin. Engine projects
-   (Unity, Godot) take their ceiling from its compiler — pin to
+   (Unity, Godot) take their ceiling from the engine's compiler — pin to
    what the engine accepts and say so in the project file.
 2. Put shared build policy in `Directory.Build.props`, not per-project
    folklore: `<Nullable>enable</Nullable>`, `TreatWarningsAsErrors` in CI,
@@ -86,9 +92,9 @@ file is the operational core. When the two disagree, the full guide wins.
   Separate decoding, validation, computation, and I/O; return a stable
   shape for similar errors.
 - **Resources:** `IDisposable` is disposed by its creator via `using`;
-  `IAsyncDisposable` via `await using`. Ownership transfer is stated in
+  `IAsyncDisposable` via `await using`. usership transfer is stated in
   the documentation. One long-lived `HttpClient` (or the factory), never
-  one per call. Engine objects are not `IDisposable` — its
+  one per call. Engine objects are not `IDisposable` — the engine's
   destroy discipline stays separate from .NET disposal.
 - **Security:** never `BinaryFormatter` or string-interpolated SQL.
   Parameterized commands, `ProcessStartInfo.ArgumentList` (no shell

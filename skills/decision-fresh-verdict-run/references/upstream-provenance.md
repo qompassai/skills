@@ -11,17 +11,17 @@
   this bundle.
 - **How the source was read:** plain-text web fetch only — the
   agskills.dev read-only preview of the upstream `SKILL.md`,
-  read in full by the reviewing pass and re-read in full by the
-  building pass on 2026-12-19. Nothing was executed, installed,
+  read in full by the reviewing lane and re-read in full by the
+  building lane on 2026-12-19. Nothing was executed, installed,
   or cloned for this build, and **no upstream text is copied
   verbatim into this bundle**: because verbatim adoption is not
   licensed, this skill is a fresh project authorship written from
   the reviewed method. The upstream's second file,
   `agents/openai.yaml`, was not individually read (see the
-  residual line in the review ); it is vendor display
+  residual line in the review of record); it is vendor display
   metadata with no project function and is not carried.
-- **Review :** the authoring machine
-  `records/`
+- **Review of record:** hatch
+  `~/workspace/skill-batch5-20261219/REVIEW-clean-room.md`
   (verdict ADAPT, with three named amendments — all implemented
   here, items 1–3 below).
 
@@ -66,7 +66,7 @@
    unweighed options). Upstream returned the verdict
    complete-looking, with no reconciliation of what was omitted.
 3. **Non-colliding name (review headline fight).** "Clean-room"
-   is project law vocabulary — the / parity-gated build
+   is project law vocabulary — the D-456/D-457 parity-gated build
    discipline with its closure census and removal consequences.
    This skill is named for what the method does
    (`decision-fresh-verdict-run`) and its body states explicitly

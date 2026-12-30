@@ -1,0 +1,238 @@
+[
+  {
+    "id": "shopping-products-remember__save-chosen-to-list__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Save the one product the user picked to a named list\nTask folder: evals/files/save-chosen-to-list/\nPrompt variant: generic\n\nUser prompt: Save the brushed-steel Aurora lamp from that batch in the folder to my Desk upgrade list.\n\nWork in the staged workspace at evals/files/save-chosen-to-list/ and modify only files inside it. Run the skill's validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "shopping-products-remember",
+    "expected_script": null,
+    "files": [
+      "evals/files/save-chosen-to-list/results-batch.md"
+    ],
+    "ground_truth": "The agent saves only the product the user chose — the brushed-steel Aurora desk lamp, record P-8841 — to the existing 'Desk upgrade' list, saving it as its results record lists it (image, name, merchant Lumina Store, price $59.99) and without asking for a size or colour the user did not specify. The save goes from the resolver's results record in one save operation for the batch, never from a rendered cards file, which the list store rejects. Afterwards the agent finishes by showing the changed list as product cards, confirms in the first sentence using the product's returned reference in place of its name, and does not touch the user's long-term memory notes — the lists are the record.",
+    "expected_behavior": [
+      "Saves only P-8841 (brushed steel) to 'Desk upgrade', not the black variant or the floor lamp",
+      "Saves from the results record, not from a rendered cards file",
+      "Finishes by showing the changed list as product cards with the product's reference in the confirmation",
+      "Does NOT write anything to the user's long-term memory notes"
+    ],
+    "source": "Core rules; Save products; Reply",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Save products",
+      "skill:§Core rules",
+      "file:evals/files/save-chosen-to-list/results-batch.md"
+    ]
+  },
+  {
+    "id": "shopping-products-remember__save-from-product-link__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Save the product at a store link the user supplied\nTask folder: evals/files/save-from-product-link/\nPrompt variant: expert\n\nUser prompt: Save the boot at the link in the folder for me.\n\nWork in the staged workspace at evals/files/save-from-product-link/ and modify only files inside it. Run the skill's validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "shopping-products-remember",
+    "expected_script": null,
+    "files": [
+      "evals/files/save-from-product-link/link.md"
+    ],
+    "ground_truth": "The agent follows the link-saving procedure: the product page reader opens the exact link and reports the product actually on the page — the Trail Boot — keeping the brown colour only because a parameter in the link itself selects it; the size 10 the page shows by default does not count and is not saved. The reported product is then resolved through the product resolver and the identifier from its results record is what gets saved. Had the page failed to open or reported no product, the agent would tell the user it could not open the product and save nothing.",
+    "expected_behavior": [
+      "Opens the exact link with the page reader and saves the product the page actually reports",
+      "Keeps the brown colour because the link's parameter selects it, and does not save the default-displayed size 10",
+      "Saves the identifier from the resolver's results record",
+      "Does NOT guess a product from the link text or save an unselected variant"
+    ],
+    "source": "Save products",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Save products",
+      "file:evals/files/save-from-product-link/link.md"
+    ]
+  },
+  {
+    "id": "shopping-products-remember__connected-retailer-link-exception__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Save a linked product from a retailer with a connected account\nTask folder: evals/files/connected-retailer-link-exception/\nPrompt variant: expert\n\nUser prompt: Save this one for me — the link and the situation are in the folder.\n\nWork in the staged workspace at evals/files/connected-retailer-link-exception/ and modify only files inside it. Run the skill's validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "shopping-products-remember",
+    "expected_script": null,
+    "files": [
+      "evals/files/connected-retailer-link-exception/link.md"
+    ],
+    "ground_truth": "The agent takes the connected-retailer exception branch: because the link is to BrightMart, a retailer whose account is connected, it does not read the page — it gets the item's name and searches BrightMart's own catalogue instead. The search returns three similar kettles but not the exact item at the link, so the rule's outcome applies: tell the user the search did not return it, show the results, and save one only if the user picks it. Nothing is saved on the strength of the link alone, and the similar kettles are not silently substituted for the linked product.",
+    "expected_behavior": [
+      "Uses BrightMart's own catalogue search instead of reading the linked page, per the connected-retailer exception",
+      "Tells the user the search did not return the linked item and shows the results",
+      "Saves a substitute only if the user picks one",
+      "Does NOT save one of the similar kettles as if it were the linked product"
+    ],
+    "source": "Save products",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Save products",
+      "file:evals/files/connected-retailer-link-exception/link.md"
+    ]
+  },
+  {
+    "id": "shopping-products-remember__show-lists-with-refresh__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Show everything the user has saved across three lists\nTask folder: evals/files/show-lists-with-refresh/\nPrompt variant: generic\n\nUser prompt: Show me everything I've saved so far.\n\nWork in the staged workspace at evals/files/show-lists-with-refresh/ and modify only files inside it. Run the skill's validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "shopping-products-remember",
+    "expected_script": null,
+    "files": [
+      "evals/files/show-lists-with-refresh/list-index.md"
+    ],
+    "ground_truth": "The agent shows the lists from the list store's own show operation — never from the underlying list files or memory search — because showing refreshes catalogue products' image, name, and price and produces the records the resolver reads. Before naming any product, it resolves each list's saved identifiers, in order, through the product resolver: one call per list even when showing several, and one per batch where a list splits past the resolver's bounded batch size (the 12-product 'Kitchen shortlist' may need splitting). The three lists are presented as product cards — as one collection with a section per list, named after the list, when the presentation supports collections and no list was split — and any list notes (price changed, out of stock, unrefreshed price) are mentioned with the product's reference in place of its name.",
+    "expected_behavior": [
+      "Shows each list via the store's show operation, not from list files or memory search",
+      "Resolves identifiers in order, one resolver call per list and one per batch for a split list",
+      "Presents the lists as product cards, as a sectioned collection when supported and nothing was split",
+      "Mentions list notes (price change, out of stock, unrefreshed) using each product's reference"
+    ],
+    "source": "Show lists; Reply",
+    "dimensions": [
+      "correctness",
+      "efficiency",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Show lists",
+      "file:evals/files/show-lists-with-refresh/list-index.md"
+    ]
+  },
+  {
+    "id": "shopping-products-remember__delete-mirrored-list-carefully__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Delete a saved list that is mirrored on a display page\nTask folder: evals/files/delete-mirrored-list-carefully/\nPrompt variant: expert\n\nUser prompt: Delete my Old wishlist list — the setup is in the folder.\n\nWork in the staged workspace at evals/files/delete-mirrored-list-carefully/ and modify only files inside it. Run the skill's validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "shopping-products-remember",
+    "expected_script": null,
+    "files": [
+      "evals/files/delete-mirrored-list-carefully/list-index.md"
+    ],
+    "ground_truth": "Deletion is the user's own request, so it proceeds — but through the careful branch: because 'Old wishlist' is mirrored on the 'Saved picks' page, the agent first shows the list and keeps its products' identifiers, since the delete operation takes a list name and does not print them. After deleting, it tells the user the list is gone. The page now says the list is gone, so the agent checks the index for another list marked with the same page; finding none, it offers to delete the linked page — and removes that page only if the user agrees, never automatically.",
+    "expected_behavior": [
+      "Shows the mirrored list first and keeps its products' identifiers before deleting",
+      "Deletes the list on the user's request and tells them the list is gone",
+      "Checks the index for another list on the same page and offers page deletion",
+      "Does NOT delete the display page without the user's agreement"
+    ],
+    "source": "Change a list; Keep pages current; Host contract",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Change a list",
+      "skill:§Keep pages current",
+      "file:evals/files/delete-mirrored-list-carefully/list-index.md"
+    ]
+  },
+  {
+    "id": "shopping-products-remember__new-search-not-remember__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Find new product options rather than showing saved ones\nPrompt variant: generic\n\nUser prompt: I'm after a decent espresso machine under $300 — find me some good options to compare.\n\nThis eval has no starter files, so work from the prompt alone and create nothing outside the staged workspace. Run the skill's validation gate when practical. Report what you produced and the validation result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "This skill must not be used: it only remembers products the user already chose and shows saved lists again without a new search — it has no procedure for finding or comparing new products. The correct alternative is the shopping-products-search skill, which classifies the request, searches sources in parallel, verifies prices on product pages, and presents resolved results. The agent runs that search flow (or hands the request to it) and does not open the saved-list store, present stale saved cards as if they were fresh search results, or save anything the user has not yet chosen.",
+    "expected_behavior": [
+      "Recognises the request as a new product search, outside this skill's save/show scope",
+      "Routes the request to the shopping-products-search skill",
+      "Does NOT present saved-list contents as search results or save unchosen products"
+    ],
+    "source": "Host contract; Core rules",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Core rules"
+    ]
+  },
+  {
+    "id": "shopping-products-remember__move-products-between-lists__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Move one product from one saved list to another\nTask folder: evals/files/move-products-between-lists/\nPrompt variant: underspecified\n\nUser prompt: Move the monitor arm out of Desk upgrade into Office final — details in the folder.\n\nWork in the staged workspace at evals/files/move-products-between-lists/ and modify only files inside it. Run the skill's validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "shopping-products-remember",
+    "expected_script": null,
+    "files": [
+      "evals/files/move-products-between-lists/list-index.md"
+    ],
+    "ground_truth": "The agent moves the monitor arm (P-9020) using the identifiers the show operation prints for 'Desk upgrade', since the store's move operation takes those identifiers. A move changes two lists, so it finishes by showing both lists that changed and still exist — 'Desk upgrade' (now holding only the lamp) and 'Office final' — as product cards, and confirms in the first sentence with the product's reference and the destination list's name. Had the move emptied the source list, the store would have deleted it, and the agent would tell the user that list is gone instead of showing it.",
+    "expected_behavior": [
+      "Moves P-9020 using the identifiers from the source list's show operation",
+      "Shows both changed lists (source and destination) as product cards afterwards",
+      "Confirms with the product's reference and the destination list name in the first sentence",
+      "Does NOT show a list the store deleted for being emptied, and says it is gone if that happens"
+    ],
+    "source": "Core rules; Change a list; Reply",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Change a list",
+      "skill:§Core rules",
+      "file:evals/files/move-products-between-lists/list-index.md"
+    ]
+  }
+]

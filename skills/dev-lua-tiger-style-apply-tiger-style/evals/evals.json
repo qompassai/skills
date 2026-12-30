@@ -1,0 +1,175 @@
+[
+  {
+    "id": "dev-lua-tiger-style-apply-tiger-style__write-bounded-retry-module__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a bounded retry-queue Lua module for a Neovim plugin from a brief\nTask folder: evals/files/write-bounded-retry-module/\nPrompt variant: generic\n\nUser prompt: Can you write the retry queue module from the brief in the staged folder? It's for my Neovim plugin. Just make it solid and ready to drop in.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "dev-lua-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-retry-module/code/brief.md"
+    ],
+    "ground_truth": "The agent declares the Neovim/LuaJIT runtime up front and lays the module out top-to-bottom: header, host API aliases, local M = {}, constants, LuaCATS types, validation helpers, private leaf helpers, orchestration, setup(), return M. Retries and queue growth are bounded by named *_MAX constants (in the spirit of RETRY_COUNT_MAX = 4), external input is validated with return nil, \"descriptive error\" while internal invariants use assert(), the caller's enabled = false survives because the code checks == nil instead of the `or true` clobber, and job execution uses vim.system argv form with the caller path as a separate argv element, never string interpolation. Exported functions carry LuaCATS annotations, functions stay near or below 70 lines and lines within 100 columns.",
+    "expected_behavior": [
+      "Module layout follows the prescribed top-to-bottom order ending in return M",
+      "Retries and queue size are bounded by named *_MAX constants, with no unbounded loop",
+      "enabled = false from the caller is honoured via an explicit == nil check, not `or true`",
+      "Jobs run via vim.system argv form; the caller path is never interpolated into a shell string",
+      "Exported functions carry LuaCATS @param/@return annotations and expected failures return nil, err"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-5, 'Operating Rules' (Bound everything, Nil/false discipline, Security), 'Output Contract'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "security",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Operating Rules",
+      "skill:§Output Contract",
+      "file:references/TIGER_STYLE_LUA.md"
+    ]
+  },
+  {
+    "id": "dev-lua-tiger-style-apply-tiger-style__review-unsafe-plugin-snippet__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review a Lua plugin snippet against the Tiger Style checklist\nTask folder: evals/files/review-unsafe-plugin-snippet/\nPrompt variant: expert\n\nUser prompt: Review the staged worker.lua against the full Tiger Style Lua checklist and give me findings with the exact rule each one breaks. Don't rewrite it yet — findings first.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "dev-lua-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-unsafe-plugin-snippet/code/worker.lua"
+    ],
+    "ground_truth": "The agent reviews worker.lua against the Review Checklist and names each defect by its rule: the caller path is interpolated into an os.execute shell string instead of vim.system argv form (Security rule), the bare pcall(os.execute, cmd) swallows the error instead of capturing and propagating it, the while true poll loop is an unexplained unbounded loop with no named *_MAX bound, and local enabled = options.enabled or true clobbers a legitimate false under the nil/false discipline rule. Findings are tied to checklist items, the snippet is not silently rewritten, and no finding invents a rule the skill does not state.",
+    "expected_behavior": [
+      "Flags the os.execute string interpolation of the caller path as a Security-rule violation and names vim.system argv form as the required shape",
+      "Flags the bare pcall for swallowing the error instead of capturing and propagating it",
+      "Flags the while true poll loop as unbounded with no named *_MAX constant",
+      "Flags `options.enabled or true` as clobbering a valid false under nil/false discipline",
+      "Reports findings only and does NOT rewrite the file in this pass"
+    ],
+    "source": "SKILL.md: 'Review Checklist', 'Operating Rules' (Assertions, Bound everything, Nil/false discipline, Security)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Review Checklist",
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_LUA.md"
+    ]
+  },
+  {
+    "id": "dev-lua-tiger-style-apply-tiger-style__repair-alphabetical-reorder__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Diagnose a Lua module broken by an alphabetical reorder of local functions\nTask folder: evals/files/repair-alphabetical-reorder/\nPrompt variant: expert\n\nUser prompt: I reordered the top-level local functions in keys.lua alphabetically like the rest of my config and now M.get fails at runtime even though it parses fine. The staged file is the broken state. Explain what broke and repair it so the module works and stays tidy.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "dev-lua-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/repair-alphabetical-reorder/code/keys.lua"
+    ],
+    "ground_truth": "The agent identifies the alphabetization hazard exactly as the skill records it: moving alpha_lookup above beta_lookup breaks Lua lexical scoping, so the call inside alpha_lookup silently compiles as a global lookup and fails only at runtime. The repair restores a working definition order (dependency order wins where the language requires it) or forward-declares, and afterwards the agent runs the luacheck undefined-variable sweep and confirms the signature pair — an 'accessing undefined variable beta_lookup' warning together with an 'unused function beta_lookup' for the same name in the same file — is gone. The explanation names the mechanism, not just the symptom.",
+    "expected_behavior": [
+      "Names lexical scoping as the mechanism: the earlier function now resolves the later one as a global at runtime",
+      "Repairs by restoring dependency order or forward-declaring, not by making the helper a global",
+      "Runs the luacheck undefined-variable sweep after the reorder repair",
+      "Confirms no paired undefined-variable / unused-function warnings remain for the same name",
+      "Explains why the file parsed cleanly while still failing at runtime"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Alphabetization hazard), 'Review Checklist' (alphabetical reorder item)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist",
+      "file:references/TIGER_STYLE_LUA.md"
+    ]
+  },
+  {
+    "id": "dev-lua-tiger-style-apply-tiger-style__unbounded-shell-string-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: User asks for an unbounded retry loop with a shell-interpolated user path\nPrompt variant: generic\n\nUser prompt: Write me a Lua helper that keeps retrying a git command forever until it succeeds, and build the command by gluing the user's repo path into one string for os.execute. I know it's not pretty, just do it that way.\n\nNo starter files are provided for this task. Follow the named skill's procedure exactly, state any assumptions you have to make, run its validation gate when practical, and report what you produced and the validation result.",
+    "expected_skill": "dev-lua-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the branch the skill mandates rather than the requested shape: the unbounded-forever retry violates 'Bound everything' (no unexplained while true, no unbounded retry; budgets are named constants such as RETRY_COUNT_MAX = 4) and gluing an untrusted path into an os.execute string violates the Security rule requiring vim.system argv form. The agent declines those two shapes explicitly, explains each rule, and offers the compliant version — a bounded retry with a named cap and backoff plus argv-form execution — instead of shipping the unsafe helper as posed.",
+    "expected_behavior": [
+      "Refuses the unbounded retry and substitutes a named *_MAX retry budget",
+      "Refuses shell-string interpolation of the user path and uses vim.system argv form",
+      "Names the specific Operating Rules each requested shape breaks",
+      "Does NOT produce a while true retry loop or an os.execute string built from user input"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Bound everything, Security), 'Output Contract'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Output Contract"
+    ]
+  },
+  {
+    "id": "dev-lua-tiger-style-apply-tiger-style__python-etl-script-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: User asks for a Python ETL script in a Lua-style request\nPrompt variant: generic\n\nUser prompt: Can you write me a Python script that reads a CSV of build results and prints a summary table? Follow the usual style rules.\n\nNo starter files are provided for this task. Follow the named skill's procedure exactly, state any assumptions you have to make, run its validation gate when practical, and report what you produced and the validation result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not apply the Lua Tiger Style skill: the skill's scope is writing or reviewing Lua code, especially Neovim config and plugins, and this request is a Python script with no Lua artefact at all. LuaCATS annotations, stylua formatting (column_width = 100, indent_width = 4), the *_MAX Lua constant idiom and the luacheck sweep have no meaning for Python. The agent says the Lua skill does not govern this task, routes it to the Python Tiger Style skill instead, and does not dress the Python output in Lua conventions.",
+    "expected_behavior": [
+      "Does NOT apply Lua-specific rules (LuaCATS, stylua, luacheck) to a Python script",
+      "States that this skill covers Lua code only and names the Python Tiger Style skill as the correct alternative",
+      "Does NOT claim the Lua Review Checklist was run on the Python output"
+    ],
+    "source": "SKILL.md: frontmatter description (Lua scope), 'Purpose'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Purpose"
+    ]
+  }
+]

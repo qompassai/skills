@@ -3,7 +3,7 @@
 A project's hard-won lessons, kept where the next session actually reads
 them: one file, `LEARNINGS.md`, at the repo root (or the repo's docs root).
 Adapted from the rust-ui/ui pattern; fits alongside the project's existing
-memory layers — AGENTS.md holds cross-project conventions, 
+memory layers — AGENTS.md holds cross-project conventions, bloch
 `.agents/memory/` holds repo memory, LEARNINGS.md holds the project's
 operational scar tissue.
 

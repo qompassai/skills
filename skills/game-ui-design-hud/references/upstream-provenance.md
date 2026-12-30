@@ -8,10 +8,10 @@
   NOTICE carries the same attribution). The licence text is carried
   in this bundle as `LICENSE`. This bundle is a modified work:
   adaptation changes are listed below, per Apache-2.0 §4.
-- **Review :** the authoring machine
-  `records/` (verdict
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-game-ui-ux.md` (verdict
   ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/game-ui-ux/FETCH.md`.
 
 ## Kept
 
@@ -28,7 +28,7 @@ gotcha set.
 1. **Engine rewrite.** Every Godot/Unity/Roblox example, setting and
    snippet was removed. The project realisation is a framework-free
    deterministic core (layout, focus and stack as core state) with a
-   Slint surface, built separately in the engine and lumen with no
+   Slint surface, built separately in torogao and lumen with no
    cross-org shared core (engine-separation doctrine).
 2. **Verification split.** Upstream's screenshot-inspection step is
    split into mechanical gates (focus-owner non-null, geometric
@@ -39,6 +39,6 @@ gotcha set.
 3. **Reference resolution is per-project.** Upstream's 1920×1080
    default becomes a recorded per-project decision in the design
    record.
-4. ** note.** UI motion is governed by the frozen-spec
+4. **D-1397 note.** UI motion is governed by the frozen-spec
    discipline, named in the body; upstream delegated motion to a
    sibling skill the project does not carry in that form.

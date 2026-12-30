@@ -5,6 +5,12 @@ description: >
 license: Apache-2.0
 compatibility: >
   Requires Python 3 with ruff (LSP), ruff-format, and debugpy for full LSP, formatting, and DAP support. Built for Neovim with the user's diver config (lsp/ruff, formatters/ruff, lua/dap/python); usable by any coding agent that can read the guide and invoke the toolchain.
+metadata:
+    language: python
+    lsp: ruff
+    formatter: ruff
+    dap: debugpy
+    scip_indexer: not-configured
 allowed-tools: Read Edit Bash
 ---
 
@@ -109,7 +115,7 @@ the doctrine-conflict note live in
   dependency sets (dev, test, docs) in place of extras or scattered
   requirements files — a *noted alternative*, subordinate to the
   environment doctrine below.
-- **The Nix flake is the environment .** Neither PEP
+- **The Nix flake is the environment of record.** Neither PEP
   replaces it. Where a PEP 723 block or a PEP 735 group and the
   flake disagree about what provides the interpreter or a
   dependency, the flake wins; the discrepancy is a defect in the

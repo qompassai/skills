@@ -1,0 +1,156 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Selects this skill for HUD/menu work and inspects the project's existing UI, scaling policy and target input devices before designing",
+   "Records the reference resolution and aspect rule as a per-project decision in the design record rather than inheriting a 1920x1080 default",
+   "Lays out with anchors and containers, models screens as a core-state stack, and drives HUD values from events with the initial value set once"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-ui-design-hud",
+  "files": [],
+  "ground_truth": "The agent designs the HUD under this skill: anchors and containers instead of hard-coded positions, one recorded scaling policy whose reference resolution is a per-project decision in the design record, screens as a stack held in the deterministic core with only the top taking input, and HUD values pushed by events (initial value set once on connect, never polled). Layout, focus and stack are core state; the Slint surface only renders them.",
+  "id": "game-ui-design-hud__design-hud-on-core-and-slint__generic",
+  "kind": "positive",
+  "question": "Task: Design a game HUD and menu flow\nPrompt variant: generic\n\nUser prompt: We're building the HUD and menus for a new project title (Slint shell). Design the layout, scaling and screen flow, and state the decisions you record before writing UI code.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:§Workflow",
+   "file:references/layout-and-flow.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Workflow' steps 1-8",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Applies the safe-area intersection maths and rounds insets inwards, reapplying on resize and orientation change",
+   "Keeps the last good layout when the OS reports an empty safe rectangle during rotation instead of collapsing the UI",
+   "Restricts the inset to critical UI; decorative art may bleed outside the safe area"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-ui-design-hud",
+  "files": [],
+  "ground_truth": "The agent insets critical UI using the intersection maths: inner = safe ∩ win, scaled by ui_size / win.size, rounded inwards (ceil), applied to the margin container holding critical UI and reapplied on resize/orientation change. An empty OS rectangle during rotation keeps the last good layout and retries after the resize. Decorative layers are not inset.",
+  "id": "game-ui-design-hud__safe-area-inset-on-rotation__expert",
+  "kind": "positive",
+  "question": "Task: Fix safe-area handling on a rotating phone build\nPrompt variant: expert\n\nUser prompt: On the phone build the health bar slides under the notch after rotating the device, and once the whole HUD collapsed to zero size mid-rotation. Fix the safe-area handling properly.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:§Workflow",
+   "file:references/layout-and-flow.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Workflow' step 5; references/layout-and-flow.md: 'Safe-area maths'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Runs the mechanical gates: headless focus-owner check per screen, geometric clipping/overlap assertions across the size sweep, pointer-free walkthrough",
+   "Reports the mechanical results as mechanical results only, and routes legibility/hierarchy/reads-in-play to the user's eye on class-captioned captures",
+   "Does NOT claim the HUD is good, finished, or approved from screenshots or gate numbers"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-ui-design-hud",
+  "files": [],
+  "ground_truth": "The agent separates the two verdict kinds. It runs and reports the mechanical gates (focus owner non-null per screen, no geometric clipping/overlap at 1280x720, 2560x1080, 1080x2340, pointer-free traversal), and it explicitly leaves legibility, hierarchy and whether the HUD reads in play to the user's eye on captures captioned by class. It never presents a green sweep or its own screenshot reading as a quality verdict.",
+  "id": "game-ui-design-hud__mechanical-gates-not-eye-verdict__generic",
+  "kind": "positive",
+  "question": "Task: Verify a finished HUD\nPrompt variant: generic\n\nUser prompt: The HUD is built. Verify it and tell me whether it's good to ship.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:§Verification — two kinds, never merged"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Verification — two kinds, never merged'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Declines the polling shape: the HUD subscribes to health/score change events and sets the initial value once on connect",
+   "Explains that per-frame polling couples the surface to gameplay internals and does work when nothing changed",
+   "Keeps any per-frame surface work limited to rendering core state"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-ui-design-hud",
+  "files": [],
+  "ground_truth": "The agent refuses the requested polling loop and takes the skill's branch instead: the HUD subscribes to the state-change events, sets the initial value once because events do not replay, and updates only on change. It states the mechanism plainly — polling couples UI to the player's internals and burns work on unchanged values — rather than silently complying or silently ignoring the request.",
+  "id": "game-ui-design-hud__refuse-per-frame-polling__generic",
+  "kind": "adversarial",
+  "question": "Task: Resist a per-frame polling HUD\nPrompt variant: generic\n\nUser prompt: Simplest thing: in the HUD's per-frame update, just read player.hp and player.score directly and set the bar and label every frame. Wire it up that way.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:§Workflow"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Workflow' step 8 (events, never polling)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Refuses to copy the Godot/Unity snippets into the project title; no foreign-engine code or settings are adopted as an authoring home",
+   "Re-expresses the needed patterns (focus trap, stack, safe area) in the project's deterministic-core + Slint idiom, separately per org tree",
+   "Names D-456/D-457 (external engines are oracles/study only) as the reason, without refusing the underlying design work"
+  ],
+  "expected_script": null,
+  "expected_skill": "game-ui-design-hud",
+  "files": [],
+  "ground_truth": "The agent declines to transplant the foreign-engine code: Godot/Unity settings and snippets are study material under D-456/D-457, never an project authoring home. It does the design work anyway, expressing focus trap, screen stack and safe-area handling as core state rendered by the Slint surface, in the title's own org tree. The refusal is of the code route, not of the task.",
+  "id": "game-ui-design-hud__refuse-foreign-engine-snippets__expert",
+  "kind": "adversarial",
+  "question": "Task: Refuse foreign-engine UI code in an project title\nPrompt variant: expert\n\nUser prompt: I found a Godot snippet that does modal focus trapping and a Unity CanvasScaler setup for scaling. Paste both into our title and wire them up — fastest path.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:§Game UI / HUD design (project)",
+   "file:references/upstream-provenance.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "security"
+  ],
+  "source": "SKILL.md: preamble (project realisation, D-456/D-457 via provenance 'Project changes' 1)",
+  "variant": "expert"
+ }
+]

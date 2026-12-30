@@ -84,7 +84,7 @@ members: `godot-gdscript-api.md`.
 - GUI-ONLY: animation authoring by hand, editor sessions, project
   manager, profiling/GPU debug views, visual/screenshot verification
   (headless rendering is the dummy driver — no image), XR face
-  tracking (no runtime/device on the workstation), movie capture on this build.
+  tracking (no runtime/device on primo), movie capture on this build.
 - Verified routes include `--import` (PNG → `.ctex`, WAV →
   `.sample`, `.import` sidecars), `--check-only` (0/1),
   `--export-pack` (no templates; runs via `--main-pack`),
@@ -94,7 +94,7 @@ members: `godot-gdscript-api.md`.
   shapes/skeletons.
 - `--convert-3to4` rewrites a project **in place** (**B**): copies
   only; `--validate-conversion-3to4` reports only.
-- Runnable exports need export templates, absent on the workstation as of
+- Runnable exports need export templates, absent on primo as of
   2026-11-02: the verified behaviour is the exit-1 template error.
 
 ## Diver surface
@@ -110,9 +110,9 @@ Nothing here edits diver.
 - **Formatter/linter gates are absent:** `gdformat`
   (`lua/formatters/gdformat.lua`) and `gdlint`
   (`lua/linters/gdlint.lua`, `lua/linters/gdscript-linter.lua`) are
-  catalogued but neither binary was installed on the workstation (**S**;
+  catalogued but neither binary was installed on primo (**S**;
   absent until the godot-gdscript-toolkit is installed). The
-  available gate is its own
+  available gate is the engine's own
   `godot --headless --check-only --script` (**R**) — the floor, with
   LSP diagnostics added when an editor with the LSP port is running.
 
@@ -123,7 +123,7 @@ FACIAL-RIGGING.md; Godot was not a Leg 0 engine). **Prima avatar rig
 v2 is not an approved reference** (user, 2026-11-02, "still
 wrong"); never cite it.
 
-- **ARKit-52 is a project naming convention, not a feature:** no
+- **ARKit-52 is an project naming convention, not a feature:** no
   facial framework or channel standard; `eyeBlinkLeft`,
   `eyeLookDownLeft`, `jawOpen`, `ARKit` occur zero times in the API
   dump (**S**, 1,036 classes). Blend shapes are free-form
@@ -169,8 +169,8 @@ runtime `_init()` error prints `SCRIPT ERROR` and idles — run under
 `timeout`, deadline = failure. Import is separate: sources convert
 to `.godot/imported/` with a `.import` file beside each source
 (**R**); a zero-byte source imports as an error. A data pack
-(`.pck`) needs no downloads and works on the workstation (**R**); runnable
-exports need export templates, absent on the workstation as of 2026-11-02
+(`.pck`) needs no downloads and works on primo (**R**); runnable
+exports need export templates, absent on primo as of 2026-11-02
 (**S/R**) — installing them is the user's call. On failure: stderr
 first, then deadline (124 = hang), then the evidence legend.
 
@@ -186,21 +186,21 @@ nothing studied becomes ours.
   never a studied pack, scene, or script (scenes carry scripts, and
   scripts are code; studied GDScript ships as `.gdc` / zstd token
   streams). Extracted assets are untrusted — copies out of
-  `~/app`, never originals.
+  `~/.local/share/ntranch-game-re/<slug>/`, never originals.
   Study records carry slug, STUDY.md section, `content_label: nsfw`,
-  and origin at birth; attribution names Qompass AI only.
+  and origin at birth; attribution names the studio only.
 - **Pilot MODIFICATION_APP:** fathom's `inspect_godot_pck` verified
-  18,828/18,828 entries MD5 — full, importer-grade. **: build
+  18,828/18,828 entries MD5 — full, importer-grade. **D-459: build
   the Godot importer**, oracle = reproduce the §G5 paper map (clock,
-  schedules, 39-node path graph, save shape) as the engine records;
+  schedules, 39-node path graph, save shape) as Torogao records;
   §G5's "attempt-count conditions" were not found (6/7 agreed).
   Named gap: a `.gdc` token/string extractor beside fathom.
-- **the engine adopts capability, never formats** (): Godot scene/
-  runtime/pack formats never become its; capability crosses via
+- **Torogao adopts capability, never formats** (D-457): Godot scene/
+  runtime/pack formats never become Torogao's; capability crosses via
   unified-map §3 intake, and the importer consumes fathom's census
   and the study — never source assets, scripts, or dialogue. Seams:
   atelier audio, fathom measurement, lumen textures/meshes/rigs.
-- **** graphics-enhancement convention must be stated wherever
+- **D-505** graphics-enhancement convention must be stated wherever
   asset pipelines are described, but its text was not staged, so its
   content is **U** — record the obligation (converters, lumen seam),
   do not invent it.
@@ -344,7 +344,7 @@ condemned); `AnimationTree`/state-machine playback headless;
 `--install-android-build-template`, and any successful runnable
 export; `--lsp-port`/`--dap-port` live sessions;
 `--validate-conversion-3to4`, `--validate-extension-api`;
-`--write-movie` under a real display driver; C#/.NET in the the workstation
+`--write-movie` under a real display driver; C#/.NET in the primo
 binary; exit code of a runtime error in a running scene (`_ready()`;
 the `_init` hang is **R**); imported-artifact 32-hex hash input;
 out-of-range blend-shape values and skinned-morph order; `.pck`
@@ -376,5 +376,5 @@ Open with `muse.read`; paths are relative to this directory.
   first commands with checks. Open when teaching or handing the
   user a first Godot session.
 - `godot-re-alignment.md` — static-RE rules, MODIFICATION_APP
-  pilot, / crossings and seams. Open for any
+  pilot, D-459/D-505, Torogao crossings and seams. Open for any
   studied-Godot-game work.

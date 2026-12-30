@@ -8,10 +8,10 @@
   NOTICE carries the same attribution). The licence text is carried
   in this bundle as `LICENSE`. This bundle is a modified work;
   adaptation changes are listed below, per Apache-2.0 §4.
-- **Review :** the authoring machine
-  `records/` (verdict
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-game-ai.md` (verdict
   ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/game-ai/FETCH.md`.
 
 ## Kept
 
@@ -29,9 +29,9 @@ full gotcha set across FSM, perception, steering and pathfinding.
    core's seeded RNG in fixed order — upstream's unseeded `randf()`
    calls are replaced by the seeded stream — and a determinism gate
    (same seed, same trace) is added.
-2. **Scope line added.** Simulated agents only;  timeline actor
+2. **Scope line added.** Simulated agents only; D-1397 timeline actor
    direction is explicitly out of scope in both directions.
 3. **Movement quality** is named as the user's eye verdict, not a
    gate this skill carries.
-4. Built separately in the the engine and lumen trees; no cross-org
+4. Built separately in the torogao and lumen trees; no cross-org
    shared core (engine-separation doctrine).

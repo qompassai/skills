@@ -1,6 +1,7 @@
 ---
 name: repo-gated-intake-plan-run
-description: "Scan a repository README-first and return the smallest trustworthy plan for working with it — structure summary, documented-command inventory classified inference / evaluation / training / other with an anti-bypass training gate, and the project's intake gates applied (licence/terms recorded, hash manifest, model-artefact gate, pass-brief-shaped output). Use at the start of repo intake or reproduction work, when a fast honest map must exist before anything is run. Scan and plan only — it never installs, downloads assets, executes the target's commands, or decides high-risk patching."
+description: "Scan a repository README-first and return the smallest trustworthy plan for working with it — structure summary, documented-command inventory classified inference / evaluation / training / other with an anti-bypass training gate, and the project's intake gates applied (licence/terms recorded, hash manifest, model-artefact gate, lane-brief-shaped output). Use at the start of repo intake or reproduction work, when a fast honest map must exist before anything is run. Scan and plan only — it never installs, downloads assets, executes the target's commands, or decides high-risk patching."
+metadata:
 ---
 
 # Gated Repo Intake and Plan
@@ -44,7 +45,7 @@ for what was kept, what was widened, and what was bolted on.
    model artefacts identified and routed to the model gate before
    any load; content/§3 flags raised where the material calls for
    them.
-6. **Emit the plan as a task brief, not a recommendation.** The
+6. **Emit the plan as a lane brief, not a recommendation.** The
    output names: the structure summary, the command inventory with
    category counts, the smallest trustworthy next step, the gate
    results, the risk/ambiguity list, and the authorisation scope any

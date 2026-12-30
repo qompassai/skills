@@ -1,11 +1,16 @@
 ---
 name: media-voice-speak
 description: >
-  Send the user a voice note or voice message, narrate text for a document
-  or a scheduled task, or read supplied text aloud as an audio file. Use
-  for short single-voice or dialogue readings. Not for transcribing a
-  recording, a live voice conversation, or a researched multi-voice
-  episode intended for publication.
+  Render text the user has already written into a single short spoken
+  audio file: send a voice note or voice message, narrate a document
+  or a scheduled task, or read supplied wording aloud as given. Input
+  is finished text; output is one audio file, in a single voice or a
+  short dialogue reading. No topic research, no episode script, no
+  series, feed, or catalogue. Not for transcribing a recording or a
+  live voice conversation.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  adapted_from: "platform-bundled skill 'spoken-audio', method-only, 2026-12-17"
 ---
 
 # Spoken Audio
@@ -24,13 +29,13 @@ Bindings:
 - **Supported-language list** (required): the authoritative set of languages the synthesis service can speak, checked before every render.
 - **Audio delivery route** (required): attach the finished file to the user's conversation, or pass it through a document's or scheduled task's own output steps.
 - **Transcription method** (optional): turn an existing recording into text, which is a different task from this skill.
-- **Podcast production method** (optional): research, script and publish a multi-voice episode, which is a different task from this skill.
+- **Podcast production method** (optional): research, script and publish a multi-voice episode, which is a different task from this skill: this skill authors no script and researches no topic — it renders wording that already exists, as given.
 
 Approval discipline: making an audio file does not publish it or authorise sending it to anyone else; delivery beyond the user needs its own approval. Never silently translate, transliterate or drop part of a text to make it synthesisable — each of those is the user's choice.
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `spoken-audio`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `spoken-audio` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `spoken-audio`, method-only: the workflow, checks, and gates were rprojectd in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `spoken-audio` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Decide what to make
 

@@ -1,7 +1,8 @@
 ---
 name: game-ai-design-agents
 license: Apache-2.0
-description: Design and build simulated enemy/NPC agents for project titles — pick FSM, hierarchical FSM, behaviour tree, utility scoring or GOAP by fit; one perception pass writing blackboard facts; A* or flow fields on the coarsest graph that works; priority-truncated steering — all re-implemented in Rust on the project seeded fixed-step core. Use when choosing a decision model, building or debugging agent perception, steering or pathfinding, or diagnosing agents that get stuck, oscillate, or see through walls. Simulated agents only — timeline actor direction under the frozen-spec discipline () is a different system.
+description: Design and build simulated enemy/NPC agents for project titles — pick FSM, hierarchical FSM, behaviour tree, utility scoring or GOAP by fit; one perception pass writing blackboard facts; A* or flow fields on the coarsest graph that works; priority-truncated steering — all re-implemented in Rust on the project seeded fixed-step core. Use when choosing a decision model, building or debugging agent perception, steering or pathfinding, or diagnosing agents that get stuck, oscillate, or see through walls. Simulated agents only — timeline actor direction under the frozen-spec discipline (D-1397) is a different system.
+metadata:
 ---
 
 # Game AI — simulated agents (project)
@@ -19,7 +20,7 @@ the path.
 
 **Scope line.** This skill governs *simulated* agents — entities whose
 behaviour emerges from the simulation at run time. It does not govern
-timeline actor direction: shipped animation under  is a frozen
+timeline actor direction: shipped animation under D-1397 is a frozen
 hashed spec compiled to a timeline, and an "agent" placed on a
 timeline is authored, not simulated. Do not use this skill to make
 timeline playback dynamic, and do not use timeline tooling to fake
@@ -30,7 +31,7 @@ simulation.
 sensor phase draws from the core's seeded RNG stream in a fixed
 order, so a run is reproducible from its seed — upstream's unseeded
 random calls (`randf()` and friends) have no place in it. The
-implementation is built separately in the the engine (NSFW) and lumen
+implementation is built separately in the torogao (NSFW) and lumen
 (SFW) trees; there is no cross-org shared core.
 
 ## Pick the decision model

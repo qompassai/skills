@@ -1,4 +1,4 @@
-# Unreal CLI reference (UE 5.8.0, the workstation)
+# Unreal CLI reference (UE 5.8.0, primo)
 
 Companion to `TIGER_STYLE_UNREAL.md`. Marks: **R** run ·
 **S** source · **D** documentation via Azoth · **A** Azoth claim ·

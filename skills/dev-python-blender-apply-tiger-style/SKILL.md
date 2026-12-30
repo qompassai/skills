@@ -1,6 +1,7 @@
 ---
 name: dev-python-blender-apply-tiger-style
 description: "Drive Blender from the CLI and bpy in the user's Tiger Style: headless census, conversion, renders and rigging gates with explicit contracts, the two-build rule (Arch build segfaults on IK/Rigify; official build pinned for rigging), autoexec discipline (-Y always, -y never), named deterministic converters, static-only RE rules, and the FACIAL-RIGGING cross-reference for facial work. Use when working with .blend or GLB files, Blender scripts, rigs, shape keys, studied-game 3D assets, the custom.blender connector, or the diver games/blender module. See references/TIGER_STYLE_BLENDER.md for the full guide and references/blender-cli.md and references/bpy-scripting-api.md for the flag and API tables."
+metadata:
 license: Apache-2.0
 compatibility: >
   Requires a pinned-by-path Blender build (official 5.3.0 pin for rigging-class work; see Binary choice for the current census) driven headless from the CLI and bpy scripts; usable by any coding agent that can invoke the binary under the canonical argv in this skill.
@@ -15,7 +16,7 @@ allowed-tools: Read Edit Bash
 > scripts.
 >
 > **Terminology:** platform terms follow the project register at
-> `records/` () —
+> `~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655) —
 > Blender's words in Blender text, crosswalks resolved there.
 
 ## Purpose
@@ -32,24 +33,24 @@ IK rule live in one place: `references/TOOLCHAIN-DESCRIPTOR.md`
 (blender-toolchain/1, qualified 2026-12-16 under AN1); this
 paragraph is the summary and the descriptor governs. History of
 the pin: the official build of the same commit was adopted
-2026-11-11 () after the Vivienne textured-GLB gate passed
+2026-11-11 (D-1315) after the Vivienne textured-GLB gate passed
 every item against 5.2.3 (census, shape keys incl. blink,
 texture binding, pose drives, EEVEE render equivalence — gate
-report: `records/`).
-The staged official tree was verified gone from the workstation on
+report: `~/workspace/blender53-gate-20261111/GATE-REPORT.md`).
+The staged official tree was verified gone from primo on
 2026-12-10, and the project full build — first built and
 load-tested IK-clean on both Yanagi files under the 2026-11-26
 full-build record (see Binary choice) — became the pin. It moved to
-`/opt/Blender` on 2026-12-15 and its former
+`/opt/Blender` on 2026-12-15 (user ruling) and its former
 home-directory tree was removed. There is currently **no**
-`blender` on PATH in a non-interactive the workstation shell and no
+`blender` on PATH in a non-interactive primo shell and no
 system-package Blender (`pacman -Q blender` returns nothing),
 so the Arch build is **not** a currently installed rollback,
 and no 5.2.3 rollback tree remains staged (the 2026-12-01
 census's open **U** on that point is resolved: removed).
 5.3.0's embedded Python version was not recorded by the
 adoption gate — **U**. Every claim carries an evidence mark. **R** means
-verified by run on the workstation (2026-11-02 leg; the adoption gate's runs
+verified by run on primo (2026-11-02 leg; the adoption gate's runs
 are **R** dated 2026-11-11 where cited). **S** means static read of an
 installed file (2026-11-02). **H** means the binary's `--help` text
 captured 2026-11-02. **A** means an Azoth draft claim, attributed and
@@ -60,9 +61,9 @@ the verified tables are in `references/blender-cli.md` and
 When it and the full guide disagree, the full guide wins. Project
 stills practice (the NS02 template, the pass contract, the
 NS40-ResolveFirst variant, the framing gate) lives in
-`references/STILLS-PASS.md`. The render-pass verdict checklist
-(NS35 series, ) lives in
-`references/CHECKLIST-RENDER-PASS.md`.
+`references/STILLS-LANE.md`. The render-lane verdict checklist
+(NS35 series, D-1071) lives in
+`references/CHECKLIST-RENDER-LANE.md`.
 
 Official sources (alphabetical):
 
@@ -74,7 +75,7 @@ Official sources (alphabetical):
 
 (Doc links are **D**-class orientation only; every load-bearing claim
 in this package rests on **R**/**S**/**H** evidence from the installed
-tool, because Azoth's staged doc bundle no longer exists on the workstation.)
+tool, because Azoth's staged doc bundle no longer exists on primo.)
 
 ## Workflow
 
@@ -110,7 +111,7 @@ Subsections are alphabetical.
   renders only; conversion scripts live with the task until they
   graduate.
 - **No socket bridges.** Neither the official Blender Lab MCP
-  (IDEA-0084: a consumed upstream in lumen's orbit, never a project
+  (IDEA-0084: a consumed upstream in lumen's orbit, never an project
   server, never merged into `custom.blender`) nor the installed
   third-party `mcp-for-blender` package is an agent route: both are
   unauthenticated localhost sockets that execute received code
@@ -150,7 +151,7 @@ Subsections are alphabetical.
   branch line). A version string alone does not identify the tool:
   the two 5.2.3 builds shared version and commit yet differed in
   crash behaviour, embedded Python (3.14.8 vs 3.13.13), and `.blend`
-  bytes (**R**, 2026-11-02) — and the workstation's current census
+  bytes (**R**, 2026-11-02) — and primo's current census
   (AN1, 2026-12-16) is: one build — the project full build at
   `/opt/Blender`; no Arch build and no staged official tree are
   currently installed.
@@ -189,7 +190,7 @@ Subsections are alphabetical.
 
 - Shape keys, blink construction, the Rigify eye/lid mechanism, gaze,
   and the ARKit-52 mapping live in `references/FACIAL-RIGGING.md`
-  — cite it, never restate it. Its Blender findings are
+  — cite it, never rproject it. Its Blender findings are
   **S**/**R** (Leg 0 + verification finish).
 - This package adds: Damped Track evaluates clean on both builds
   (**R**); the surface-clamp guarantee is at the bone layer only —
@@ -221,10 +222,10 @@ Subsections are alphabetical.
   never `-y`. (Probe-verified mechanism: a registered text block in a
   scratch file executed only under `-y`; plain CLI load and `-Y`
   both refused it, **R**.)
-- Blender is not a game runtime and not a the engine build target; what
-  the engine takes from Blender arrives through lumen as GLB-first
+- Blender is not a game runtime and not a Torogao build target; what
+  Torogao takes from Blender arrives through lumen as GLB-first
   records referenced by id (full guide → RE alignment).
-- 's graphics-enhancement pass is an obligation at the asset
+- D-505's graphics-enhancement pass is an obligation at the asset
   pipelines; its text is not staged anywhere this programme can read
   — **U**, recorded, not invented.
 

@@ -1,0 +1,1 @@
+Title: synthetic IL2CPP title. global-metadata.dat present in il2cpp_data/Metadata. Bundles contain MonoBehaviours whose embedded type trees are stripped; MonoScripts present in the serialized files.

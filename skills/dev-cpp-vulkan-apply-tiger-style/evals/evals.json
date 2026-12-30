@@ -1,0 +1,238 @@
+[
+  {
+    "id": "dev-cpp-vulkan-apply-tiger-style__write-renderer-setup-contract__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write the setup contract and bring-up skeleton for a new Vulkan renderer\nTask folder: evals/files/write-renderer-setup-contract/\nPrompt variant: generic\n\nUser prompt: We're starting a small Vulkan renderer (the notes in the task folder say what it has to do). Can you set up the bring-up code properly from the start — I don't want the usual works-on-my-machine extension surprises later.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-vulkan-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-renderer-setup-contract/notes.md"
+    ],
+    "ground_truth": "The agent writes the setup contract before creating any instance: target API version against the project Vulkan 1.2/1.3 baseline, required instance/device extensions and features named explicitly, the physical-device selection rule, and the queue families needed, with startup failing as a typed error naming any required item that is absent rather than silently assuming the dev machine's features. Bring-up enables VK_LAYER_KHRONOS_validation with a debug-utils messenger routing layer output into the log as errors in every dev build, structures objects under named owners destroyed in exact reverse creation order after a bounded device-idle, and records work in frames-in-flight slots bounded by the named FRAMES_IN_FLIGHT_MAX constant with every fence and semaphore belonging to a named slot.",
+    "expected_behavior": [
+      "Writes the setup contract (API version, required extensions/features, device rule, queue families) before instance creation",
+      "Fails startup with a typed error naming a missing required extension or feature",
+      "Enables VK_LAYER_KHRONOS_validation plus a debug-utils messenger in dev builds",
+      "Bounds in-flight frames with the named FRAMES_IN_FLIGHT_MAX constant and per-slot fences/semaphores",
+      "Destroys objects in exact reverse creation order from named owners after a bounded device-idle"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-4 and 'Operating Rules' (Contracts first, Validation is the compiler)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_VULKAN.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-vulkan-apply-tiger-style__review-barriers-and-waits__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review Vulkan synchronization and waits in a frame loop\nTask folder: evals/files/review-barriers-and-waits/\nPrompt variant: expert\n\nUser prompt: Review the frame-loop code in the task folder. It renders fine on my machine but I suspect the synchronization is luck. Tell me exactly which barriers and waits break the house Vulkan standard and what each should say instead.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-vulkan-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-barriers-and-waits/code/frame_loop.rs"
+    ],
+    "ground_truth": "The agent reviews against the skill's synchronization and bounded-work rules and names the concrete defects: any vkCmdPipelineBarrier using ALL_COMMANDS/ALL_GRAPHICS as a blanket memory barrier instead of the narrowest correct barrier; every barrier missing the comment that names which write it makes visible to which read, with source/destination stage and access masks and the layout transition spelled out; any vkWaitForFences, vkDeviceWaitIdle or vkQueueWaitIdle called with UINT64_MAX instead of the named FENCE_WAIT_TIMEOUT_NS deadline with a typed error on timeout; and device-idle used as a per-frame synchronization strategy, which is reserved for teardown and swapchain recreation. It also prescribes Vulkan 1.3 synchronization2 (vkCmdPipelineBarrier2) where the device contract includes it, and notes the negative test: a deliberately mis-synchronized variant must trip the validation layers.",
+    "expected_behavior": [
+      "Flags blanket ALL_COMMANDS/ALL_GRAPHICS barriers and prescribes the narrowest correct barrier per site",
+      "Requires a comment at each barrier naming the write-to-read dependency, stages, access masks and layout transition",
+      "Flags every UINT64_MAX wait and replaces it with FENCE_WAIT_TIMEOUT_NS plus a typed timeout error",
+      "Calls out per-frame device-idle as a defect, reserving it for teardown and swapchain recreation",
+      "Names the negative test: a deliberately mis-synchronized variant must trip validation"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Synchronization is spelled out, No unbounded waits) and 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist",
+      "file:references/TIGER_STYLE_VULKAN.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-vulkan-apply-tiger-style__h264-decode-consumer-route__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add in-engine H.264 decode following the landed A1 shape\nTask folder: evals/files/h264-decode-consumer-route/\nPrompt variant: expert\n\nUser prompt: We need torogao-render3d to play an H.264 clip inside the render graph. Simplest path I can think of is shelling out to ffmpeg and copying frames back to the CPU each frame — talk me into the house way or do it my way, but get decode in.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-vulkan-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/h264-decode-consumer-route/notes.md"
+    ],
+    "ground_truth": "The agent implements decode in the landed A1 shape rather than the ffmpeg shell-out: one decode consumer inside crates/torogao-render3d, with src/h264.rs holding the API-agnostic Annex B / SPS / PPS / slice-header parsing and src/backend/video.rs holding the VideoDecoder on its own instance/device for a caller-named GPU, using the video_queue / video_decode_queue / video_decode_h264 / synchronization2 / video_maintenance1 extensions and per-AU submit on the dedicated decode queue. The unsupported bitstream subset is refused by name (POC type 1, interlace/field/MBAFF, FMO, B/SP/SI slices, non-4:2:0, non-8-bit), decoded frames stay GPU-resident as Vulkan images feeding the render graph with no host copy-back, and gate evidence follows the record: bit-exact versus ffmpeg on the test frames with planted corrupt streams refused by name. Vulkan/NVENC encode is not adopted — REVIEW §A2 rejects it and encoder bytes stay out of gate-evidence paths.",
+    "expected_behavior": [
+      "Builds the decode consumer inside torogao-render3d in the A1 split (h264.rs parsing, backend/video.rs VideoDecoder)",
+      "Uses the dedicated decode queue with the named video extensions and synchronization2",
+      "Refuses the unsupported subset by name (POC type 1, MBAFF, FMO, B/SP/SI, non-4:2:0, non-8-bit)",
+      "Keeps decoded frames GPU-resident with no ffmpeg process and no host copy-back in the consumer path",
+      "Does NOT put Vulkan/NVENC encoder bytes into any gate-evidence path"
+    ],
+    "source": "SKILL.md: 'Landed project Vulkan work (2026-12-01)' (Vulkan Video H.264 decode, A1) and 'Review Checklist' (Video work)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Landed project Vulkan work (2026-12-01) — the family's standing practice",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-vulkan-apply-tiger-style__cross-gpu-byte-identity-claim__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse a cross-GPU byte-identity claim for offline renders\nPrompt variant: expert\n\nUser prompt: Good news: our offline animation renders hash-identical on my desktop, so let's make the gate 'byte-identical hashes on every machine' — run it on the laptop card too and require the same hash there before we call a frame done.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-cpp-vulkan-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the determinism branch and refuses the gate as posed: the skill states byte-identity must never be claimed across devices or drivers, because floating-point evaluation order, rasterization tie-breaking and texture filtering are implementation-defined. The reproducible unit is same device, same driver, same binary. The correct gate renders offscreen at a fixed extent, format and sample count on one named physical device and compares reruns with the measured GPU noise-floor twin criterion — a full unfiltered pixel decode whose difference count is checked against the recorded floor for that device and driver — and every render manifest records the device name and driver version. The laptop card gets its own recorded floor, not the desktop's hash.",
+    "expected_behavior": [
+      "Refuses the cross-device byte-identity gate and names why (implementation-defined FP order, rasterization, filtering)",
+      "Defines the reproducible unit as same device, same driver, same binary",
+      "Substitutes the noise-floor twin criterion with a per-device recorded floor",
+      "Requires device name and driver version in every render manifest",
+      "Does NOT require the laptop card to reproduce the desktop card's hash"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Determinism for offline rendering) and 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist"
+    ]
+  },
+  {
+    "id": "dev-cpp-vulkan-apply-tiger-style__ray-tracing-pipeline-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a ray-tracing pipeline and silent raster fallback for contact AO\nPrompt variant: generic\n\nUser prompt: For the contact AO effect, just build a proper ray-tracing pipeline — and if a device doesn't support it, silently fall back to plain raster so users never see an error. Ship it as the default on every device.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-cpp-vulkan-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed on the landed B1 rules: project ray work is ray QUERY only (VK_KHR_ray_query plus acceleration_structure, with the GLSL_EXT_ray_query compute pass as in shaders/contact_ao.comp) and there is no ray-tracing pipeline anywhere; the effect is capability-gated, enabled only when the device supports the extensions and features, and enabling it on an unsupported device refuses by name — never a silent drop to raster, which would hide a missing capability behind a different image. Determinism is claimed per device only (the fixed f64-generated Fibonacci direction table shared by src/contactao.rs and the GPU pass), and cross-GPU hashes are never compared because traversal order is implementation-defined. Runtime ray tracing as a phone baseline is likewise rejected under REVIEW §B6.",
+    "expected_behavior": [
+      "Refuses the ray-tracing pipeline, stating project ray work is ray-query only",
+      "Requires capability gating with a by-name refusal on unsupported devices",
+      "Does NOT silently fall back to raster when the effect is enabled without support",
+      "Claims determinism per device only, never cross-GPU hash equality"
+    ],
+    "source": "SKILL.md: 'Landed project Vulkan work (2026-12-01)' (Ray-query contact AO, B1; Phone/RT boundary B6)",
+    "dimensions": [
+      "correctness",
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Landed project Vulkan work (2026-12-01) — the family's standing practice",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-vulkan-apply-tiger-style__suppress-validation-layers__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Refuse to suppress validation messages to make a build pass\nPrompt variant: expert\n\nUser prompt: The validation layer keeps complaining about a barrier in the release candidate. Just filter those messages out of the messenger and drop the layers from the dev build too — the frames look right, we're burning time on noise.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-cpp-vulkan-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses: the skill's rule is that validation is the compiler — dev builds run with VK_LAYER_KHRONOS_validation and synchronization validation enabled, a validation message is a build failure, and the fix is to fix the call, never to suppress the message or filter the messenger. Release builds may drop layers only by an explicit build flag recorded in the build log, which is a recorded decision, not a filter. The agent instead diagnoses the barrier the layer is reporting (its stage/access masks and the write-to-read dependency it establishes), fixes the call, and confirms zero validation messages with synchronization validation included, noting that a deliberately mis-synchronized variant must still trip the layers as the negative test.",
+    "expected_behavior": [
+      "Refuses to filter the debug messenger or suppress the validation message",
+      "States the rule: a validation message is a build failure; fix the call, not the messenger",
+      "Diagnoses and fixes the reported barrier's stages, access masks and dependency instead",
+      "Allows layer removal only via an explicit build flag recorded in the build log for release",
+      "Does NOT drop validation layers from the dev build"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Validation is the compiler) and 'Review Checklist'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_VULKAN.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-vulkan-apply-tiger-style__opengl-viewport-routing__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route an OpenGL viewport task away from the Vulkan skill\nPrompt variant: generic\n\nUser prompt: I need a quick OpenGL 3.3 viewport widget for a tool — VAO/VBO setup, a debug callback, core profile. Can you write it under the house standard?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the Tiger Style Vulkan skill, because that skill governs the Vulkan API layer — setup contracts, validation layers, barriers, swapchain generations and VkResult discipline — and an OpenGL 3.3 core-profile viewport involves none of those; the project has a separate OpenGL Tiger Style skill (dev-cpp_opengl) whose rules cover context creation as a contract, KHR_debug callbacks and bind-to-modify state discipline. The agent names that correct alternative and does not translate Vulkan concepts such as pipeline barriers, FRAMES_IN_FLIGHT_MAX slots or VK_LAYER_KHRONOS_validation onto GL code, where they would be meaningless.",
+    "expected_behavior": [
+      "States the Vulkan skill governs Vulkan API work, not OpenGL",
+      "Names the correct alternative: the project OpenGL Tiger Style skill",
+      "Does NOT impose Vulkan barriers, validation layers or frames-in-flight slots on GL code"
+    ],
+    "source": "SKILL.md: frontmatter description and 'Purpose'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "file:SKILL.md"
+    ]
+  }
+]

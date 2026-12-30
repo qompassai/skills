@@ -127,7 +127,7 @@ value's origin.
 **Never write `AnyOrigin` or `UnsafeAnyOrigin`** in any spelling
 (`MutAnyOrigin`, `ImmAnyOrigin`, `MutUnsafeAnyOrigin`, ...) unless an API's
 function type demands it, and never call `.as_unsafe_any_origin()`. They are
-an unsafe escape the authoring machine slated for removal: they turn off exclusivity checking
+an unsafe escape hatch slated for removal: they turn off exclusivity checking
 and keep every value in scope alive. Function arguments take `_` (see Pointer
 and tensor arguments). Where `_` can't be used, name a concrete origin, the
 `Imm` form for data that is only read:

@@ -22,10 +22,10 @@ var v = SIMD[.float32, 4](1.0, 2.0, 3.0, 4.0)  # literals adapt
 ## SIMD operations
 
 ```mojo
-# Construction and pass access
+# Construction and lane access
 var v = SIMD[.float32, 4](1.0, 2.0, 3.0, 4.0)
-v[0]                              # read pass → Scalar[.float32]
-v[0] = 5.0                        # write pass
+v[0]                              # read lane → Scalar[.float32]
+v[0] = 5.0                        # write lane
 
 # Type cast
 v.cast[.uint32]()                 # element-wise → SIMD[.uint32, 4]
@@ -41,7 +41,7 @@ max(a, b)                          # element-wise max
 # Element-wise ternary via bool SIMD
 var mask = v.gt(0.0)              # SIMD[.bool, 4] — `v > 0.0` is
                                   # Scalar-only and fails to compile
-mask.select(true_case, false_case) # picks per-pass
+mask.select(true_case, false_case) # picks per-lane
 
 # Reductions
 v.reduce_add()                     # horizontal sum → Scalar

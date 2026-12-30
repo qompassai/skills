@@ -48,15 +48,15 @@ freezing — applied to shader modules.
 | --- | --- |
 | Format | SPIR-V 1.0–1.6 (Khronos SPIR-V Specification, unified1) |
 | Role | Frozen interchange artefact between authoring languages and consumers |
-| Front ends | `glslangValidator` 16.6.0, `glslc` (shaderc) 2026.4, `slangc` (per the Slang guide) |
-| Validator | `spirv-val` (SPIRV-Tools v2026.4) — hard gate |
-| Optimizer | `spirv-opt` (SPIRV-Tools v2026.4) — named pass lists only |
-| Cross-compiler / reflection | `spirv-cross` (SPIRV-Cross, Vulkan SDK 1.4.363.0) |
+| Front ends | `glslangValidator` 16.7.0, `glslc` (shaderc) 2026.5, `slangc` (per the Slang guide) |
+| Validator | `spirv-val` (SPIRV-Tools v2026.5) — hard gate |
+| Optimizer | `spirv-opt` (SPIRV-Tools v2026.5) — named pass lists only |
+| Cross-compiler / reflection | `spirv-cross` (SPIRV-Cross, Vulkan SDK 1.4.370.0) |
 | Inspection | `spirv-dis`, `spirv-as` (read-only in the pipeline; §12) |
-| Toolchain pin | Vulkan SDK 1.4.363.0 Arch packages, verified on the workstation 2026-11-26 |
-| Reflection (spirv-reflect) | NOT installed on the workstation — unverified, do not invoke (§8) |
-| Primary platform | Arch Linux (the workstation); consumers per the compile matrix |
-| Document reviewed | 2026-11-26 |
+| Toolchain pin | Vulkan SDK 1.4.370.0 Arch packages, verified on primo 2026-12-22 |
+| Reflection (spirv-reflect) | NOT installed on primo — unverified, do not invoke (§8) |
+| Primary platform | Arch Linux (primo); consumers per the compile matrix |
+| Document reviewed | 2026-12-22 |
 
 ## Contents
 
@@ -68,7 +68,7 @@ freezing — applied to shader modules.
 - [6. Optimization discipline](#6-optimization-discipline)
 - [7. Capabilities and extensions](#7-capabilities-and-extensions)
 - [8. Reflection: interfaces are checked, never assumed](#8-reflection-interfaces-are-checked-never-assumed)
-- [9. Determinism and freezing ()](#9-determinism-and-freezing-d-1397)
+- [9. Determinism and freezing (D-1397)](#9-determinism-and-freezing-d-1397)
 - [10. The compile matrix: bounded work](#10-the-compile-matrix-bounded-work)
 - [11. Cross-compilation consumers](#11-cross-compilation-consumers)
 - [12. Disassembly and debugging](#12-disassembly-and-debugging)
@@ -134,7 +134,7 @@ Three consequences:
   output is re-gated by its own language's rules (§11).
 - **The .spv is the narrow waist.** Freezing at the waist — one
   hashed artefact per (source, stage, target env) — is what lets a
-  scene spec () name its shaders exactly, and lets three
+  scene spec (D-1397) name its shaders exactly, and lets three
   consumers share one proven module instead of three hopeful
   recompiles.
 
@@ -143,21 +143,23 @@ Three consequences:
 Pin the whole toolchain, not just the front end. A version bump in
 spirv-opt changes output bytes as surely as a bump in glslang.
 
-Verified on the workstation, 2026-11-26 (`which` + `--version` per tool;
-Arch packages all `1.4.363.0-1`, binaries at `/usr/bin`):
+Verified on primo, 2026-12-22 (`which` + `--version` per tool;
+Arch packages at `1.4.370.0-1` — epoch `1:` on glslang,
+spirv-tools, spirv-headers — shaderc at `2026.5-1`; binaries at
+`/usr/bin`):
 
 | Tool | Verified version | Source of the number |
 | --- | --- | --- |
-| glslangValidator / glslang | 16.6.0 (GLSL 4.60, ESSL 3.20) | `glslangValidator --version` |
-| glslc (shaderc) | 2026.4 (libshaderc 1.4.363.0) | `glslc --version` |
-| spirv-val / spirv-opt / spirv-as / spirv-dis / spirv-link | SPIRV-Tools v2026.4 | `spirv-val --version` |
-| spirv-cross | Vulkan SDK 1.4.363.0 | `spirv-cross --version` banner |
+| glslangValidator / glslang | 16.7.0 (GLSL 4.60, ESSL 3.20) | `glslangValidator --version` |
+| glslc (shaderc) | 2026.5 (libshaderc 1.4.370.0) | `glslc --version` |
+| spirv-val / spirv-opt / spirv-as / spirv-dis / spirv-link | SPIRV-Tools v2026.5 | `spirv-val --version` |
+| spirv-cross | Vulkan SDK 1.4.370.0 | `spirv-cross --version` banner |
 | spirv-reflect | **not installed** | `which spirv-reflect` — absent |
 
 Rules:
 
 - Record version strings as the tools print them. "Vulkan SDK
-  1.4.363" is a package label; `SPIRV-Tools v2026.4` is what
+  1.4.370" is a package label; `SPIRV-Tools v2026.5` is what
   spirv-val printed. The manifest carries the printed string.
 - The build must fail loudly if a tool is missing or its version
   does not match the pin. A build that silently falls back to
@@ -180,7 +182,7 @@ source:
   sha256: <hash of the source file>
 producer:
   tool: glslangValidator
-  version: "Glslang Version: 11:16.6.0"   # as printed, trimmed per record convention
+  version: "Glslang Version: 11:16.7.0"   # as printed, trimmed per record convention
   flags: ["-V", "--target-env", "vulkan1.3", "-Os"]  # full list, in order
 target_env: vulkan1.3
 spirv_version: "1.6"
@@ -303,11 +305,12 @@ hints at.
   set/binding pairs and their types, push-constant block size,
   specialization constants and their default values, stage I/O
   locations where the consumer wires them manually.
-- On the workstation, reflection runs through **SPIRV-Cross**:
+- On primo, reflection runs through **SPIRV-Cross**:
   `spirv-cross module.spv --reflect` (JSON) or the SPIRV-Cross API
   from the host language. **spirv-reflect is not installed on
-  the workstation** (verified 2026-11-26); build steps must not call it
-  until a task installs it, verifies its version, and updates this
+  primo** (verified 2026-11-26; absence re-verified 2026-12-22);
+  build steps must not call it
+  until a lane installs it, verifies its version, and updates this
   guide's §3 table. Writing a pipeline against an unverified tool
   is how builds pass on one machine and fail on another.
 - A reflection mismatch fails the build cell. It is never resolved
@@ -317,7 +320,7 @@ hints at.
   toolchain change (§13). The interface is a property of the exact
   frozen bytes.
 
-## 9. Determinism and freezing ()
+## 9. Determinism and freezing (D-1397)
 
 The project's shipped-animation rule — a frozen, hashed spec compiled
 deterministically — applies to shaders unchanged:
@@ -399,7 +402,7 @@ flags, and they are recorded).
 ## 13. Toolchain currency
 
 Compiler toolchains drift exactly like MCP servers do, and the
-project's currency rule () adapts directly:
+project's currency rule (D-646) adapts directly:
 
 - Track Khronos releases of glslang, shaderc, SPIRV-Tools, and
   SPIRV-Cross deliberately. An upgrade is a scheduled event with an
@@ -410,7 +413,7 @@ project's currency rule () adapts directly:
   stop), re-freeze with new hashes, and record the version change
   in the build record with the date.
 - Until the procedure completes, the old pin remains the toolchain
-   and builds keep using it. Two half-upgraded states is
+  of record and builds keep using it. Two half-upgraded states is
   the failure mode this section exists to prevent.
 - A toolchain that cannot be upgraded because a module's behaviour
   changes unexplainedly is a finding, reported with the module and
@@ -468,8 +471,8 @@ SRC="shaders/toon.frag"
 SPV="build/shaders/toon_fragment.spv"
 TARGET_ENV="vulkan1.3"
 
-# Pin check: the toolchain , or stop.
-glslangValidator --version | grep -q "16.6.0" \
+# Pin check: the toolchain of record, or stop.
+glslangValidator --version | grep -q "16.7.0" \
     || { echo "glslang pin mismatch"; exit 1; }
 
 mkdir -p "$(dirname "$SPV")"
@@ -514,8 +517,8 @@ Before calling a module (or a pipeline change) done:
       rebuild reproduces it byte-identically.
 - [ ] Both test halves pass (§14).
 
-Validation performed 2026-11-26 (toolchain verification on the workstation,
-via `~/bin/the workstation-ssh`):
+Validation performed 2026-11-26 (toolchain verification on primo,
+via `~/workspace/bin/primo-ssh`):
 
 - `which`: glslangValidator, glslc, spirv-val, spirv-opt,
   spirv-cross, spirv-dis, glslang, spirv-as, spirv-link all at
@@ -534,3 +537,42 @@ Not yet performed (unverified, do not cite as done): a golden-module
 freeze/rebuild cycle under this guide, and the §14 adversarial
 corpus. Those land with the first pipeline that adopts the guide,
 and this section is updated when they do.
+
+Validation performed 2026-12-22 (toolchain upgrade per §13;
+Cure D, user commission 2026-12-22; evidence: P-Stack batch-30
+bundle 11-spirv-tiger + hatch
+`~/workspace/spirv-repin-20261222/RECORD.md`):
+
+- `which`: glslangValidator, glslc, spirv-val, spirv-opt,
+  spirv-cross, spirv-dis, glslang, spirv-as, spirv-link all at
+  `/usr/bin`; spirv-reflect still absent.
+- `glslangValidator --version`: Glslang Version 11:16.7.0;
+  ESSL 3.20; GLSL 4.60.
+- `spirv-val --version` / `spirv-opt --version`: SPIRV-Tools
+  v2026.5 (v2026.5-0-g340b4c41f).
+- `glslc --version`: shaderc 2026.5; libshaderc 1.4.370.0.
+- `spirv-cross --version`: git commit banner, Vulkan SDK
+  1.4.370.0, timestamp 2026-12-19.
+- Packages (pacman): glslang 1:1.4.370.0-1, shaderc 2026.5-1,
+  spirv-tools 1:1.4.370.0-1, spirv-headers 1:1.4.370.0-1,
+  spirv-cross 1.4.370.0-1, vulkan-tools 1.4.370.0-1.
+- Gates at the new pins (primo scratch; sources hash-verified
+  against the eval staged set): §15 pin check on the new literal
+  PASS; the primary cell (lighting.frag × fragment × vulkan1.3)
+  compiles, `spirv-val` clean, reflection entry `main` / output
+  `outColor` at location 0, capabilities `Shader` only, frozen
+  hash `7475c975abfaca2cf953bf3452a485691d1a8f45127e9227a889101518a825f7`
+  — byte-identical across rebuilds and identical to the hash the
+  batch-30 bundle froze on this same live basis; the `glslc` leg
+  validates clean; a named-pass `spirv-opt` leg re-validates
+  clean with an empty reflection-interface diff; blur.comp
+  rebuilds deterministically; truncated and bad-magic modules are
+  rejected by `spirv-val` (rc 1, typed errors, no crash).
+
+This block supersedes the 2026-11-26 block above as the pin of
+record; that block stands as the record of the basis it verified.
+The "not yet performed" note above is discharged in part: a
+golden-module freeze/rebuild cycle under this guide has now been
+performed (the batch-30 bundle and this upgrade). The §14
+adversarial corpus as a corpus is still not performed — only the
+malformed-module spot probes recorded here.

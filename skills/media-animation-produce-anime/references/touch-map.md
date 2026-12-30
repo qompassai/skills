@@ -1,6 +1,6 @@
 # Touch map — media-animation-produce-anime
 
-## Routes (estate-local only)
+## Routes (project-local only)
 
 - **wai** txt2img — keyframe and model-sheet stills.
 - **iris** — face/eye unification.
@@ -11,13 +11,13 @@
 
 ## Proof of record
 
-- Frame-stepping proof (intake lane, estate-authored driver):
+- Frame-stepping proof (intake lane, project-authored driver):
   hatch `~/workspace/anime-intake-batch2-20261223/proof/decimation_proof.py`
   sha256 `9560e488aa3eb0b52593f80c9e6a3a7b9835caa65c9a8cdc980a7ac5bf6225a2`.
   Result: on-twos 12 unique drawings/s, on-threes 8/s, on-fours 6/s,
   uniform holds in every case.
 
-## Adjacent estate skills
+## Adjacent project skills
 
 - `game-authoring-author-animation` — the frozen-spec discipline that
   governs what ships; this skill feeds it candidates.

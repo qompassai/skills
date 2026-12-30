@@ -473,7 +473,7 @@ classes of bugs; they do not prove absence of UB. Tests must not disappear when
 - [ ] Assertions diagnose bugs; external rejection survives release settings.
 - [ ] Numeric domain, units, conversion, and overflow policy are documented.
 - [ ] Collections have both count and byte budgets.
-- [ ] Ownership and borrowing are clear on success and every failure path.
+- [ ] usership and borrowing are clear on success and every failure path.
 - [ ] State is committed only after validation, or partial mutation is documented.
 - [ ] Cancellation stops or joins owned work; a timeout is not mistaken for cleanup.
 - [ ] Stale asynchronous results cannot mutate a newer generation of state.

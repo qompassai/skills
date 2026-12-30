@@ -5,6 +5,8 @@ description: >-
   styled stills first, image-to-video second, disciplined finishing
   third, across paid APIs, free tiers, and local models, with the
   provider chosen per shot instead of by habit.
+metadata:
+  category: animation-motion
 ---
 
 
@@ -29,7 +31,7 @@ bounded retries/timeouts, fail-closed keys, `--dry-run` everywhere).
 | MOTION — Runway | `bin/runway_img2video.py --image-url URL\|--image-file F --prompt "…" --out clip.mp4` |
 | MOTION — Grok | `bin/xai_imagine.py video --image-url URL --prompt "…" --out clip.mp4` |
 | MOTION — fal (any model) | `bin/fal_img2video.py --model <fal-model-id> --image-url URL --prompt "…" --out clip.mp4` |
-| MOTION — local | `bin/local_i2v.py --image still.png --prompt "…" --out clip.mp4` (run on the workstation with `~/img2video-smoke/.venv/bin/python`) |
+| MOTION — local | `bin/local_i2v_ltx25.py --image still.png --prompt "…" --out clip.mp4` (run on primo with `~/img2video-smoke/.venv/bin/python` and `CUDA_DEVICE_ORDER=PCI_BUS_ID` in the environment — the pin that puts the RTX 4070 at `cuda:0`) |
 | FINISH | `bin/assemble_clips.py clip1.mp4 clip2.mp4 --out master.mp4 --contact-sheet sheet.png [--aberration PX]` |
 
 Every script's `--dry-run` prints the exact request (credentials
@@ -58,6 +60,11 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
 2. **Still.** Free drafting: Pollinations. Finals or identity-critical
    frames: an existing canonical asset (e.g. a character portrait) or
    an API still. Pin seeds; save the winning prompt with the file.
+   Any batch that will be iterated toward a keeper runs under
+   `references/refine-loop.md`: output form settled first (R8),
+   rubric written before generating, batched critique in its fixed
+   verdict shape, cheapest-fix routing, one variable per round,
+   regenerate from baseline.
 3. **Reference pack (multi-shot or consistency-critical work).** Before
    motion, build the pack: a character turnaround sheet (face
    front/profile/back + full body front/side/back in one composite),
@@ -72,18 +79,23 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
    Hailuo via fal, MiniMax API). Generate shots separately and trim
    bad stretches in the edit rather than regenerating whole shots.
    Method source: the 2026-10-26 MiniMax H3 bundle review
-   (`records/`) — the pack
+   (`~/workspace/minimax-h3-20261026/SUPPORT-REVIEW.md`) — the pack
    pattern is adopted; the local H3 weights route is not (license —
    see `references/local-models.md`).
 4. **Motion.** Pick the route from `references/provider-matrix.md`:
    Hailuo (MiniMax direct or fal) for anime fidelity, Grok
-   reference-to-video for character consistency, local LTX when the
-   budget is zero or the output must be reproducible. Dry-run first,
-   always.
+   reference-to-video for character consistency, local LTX-2.5 when
+   the budget is zero or the output must be reproducible. Dry-run
+   first, always.
 5. **QA.** Contact sheet via the FINISH step; judge motion on the
    sheet + full-size stills at beat points, per the trailer pipeline's
    existing discipline. Re-roll by changing seed (local) or take
-   (API), not by stacking more prompt.
+   (API), not by stacking more prompt. Multi-take work follows
+   `references/draft-take-review.md`: drafts pay only through
+   discarded takes, defects are timestamped per take, finalists are
+   watched at speed — and a local final is a NEW take re-rendered at
+   full settings, never the draft finalized (the same-take guarantee
+   does not transfer).
 6. **Finish.** `assemble_clips.py` — fixed canvas/fps/codec, silent
    master by default (audio is muxed from the separate audio master,
    as in the trailer harness), optional uniform chromatic-aberration
@@ -101,7 +113,7 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
    which; do not promise a recurring free API tier that is not in it.
    Veo has **no** free API tier — verified against Google's pricing.
 5. **Local claims are hardware claims.** Both GPUs are present on
-   the workstation: RTX 4070 Laptop 8 GiB **and** RTX A6000 46 GiB (Dec-1
+   primo: RTX 4070 Laptop 8 GiB **and** RTX A6000 46 GiB (Dec-1
    records run live work on the A6000 — GEN-REPRO live seat smoke;
    Wan parity runs). Enumeration traps: torch enumerates the
    A6000 as `cuda:0` — the opposite of nvidia-smi order — while
@@ -118,16 +130,42 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
    models carry community licenses (Hunyuan, MiniMax H3, LTX,
    CogVideoX-5B) — check `references/local-models.md` before a clip is
    used commercially.
-8. **Designated local lane: LTX-Video (user ruling 2026-12-21).**
-   LTX-Video 2B via diffusers, driven by `bin/local_i2v.py`, is the
-   designated local path — the route `references/provider-matrix.md`
-   designates and the only local route with a working project script.
-   Wan 2.2, SkyReels, HunyuanVideo, MiniMax H3 and FramePack are
-   planning-only (A6000-class via ComfyUI/GGUF; per-model verdicts in
+8. **Designated local lane: LTX-2.5 via the project driver (user
+   ruling 2026-12-26).** LTX-2.5 (the `sky2274/LTX-2.5-uncensored-
+   v1.1-FP8` split checkpoint, weights of record at primo
+   `~/.local/share/models/LTX-2.5-uncensored-v1.1-FP8/`), driven by
+   `bin/local_i2v_ltx25.py`, is the designated local path — the
+   route `references/provider-matrix.md` designates. The driver is
+   an project script: it assembles the LTX-2.5 pipeline from
+   diffusers/transformers component classes with strict loads and
+   **no ComfyUI dependence**, runs the route's standard job
+   (512×768, 49 frames, 30 steps, seed 42) on the RTX 4070 8 GiB
+   class (peak VRAM 2.76 GiB, wall ≈74 min — text conditioning
+   ≈700 s on CPU is a fixed per-run cost), and is byte-exact: two
+   confirmation runs produced byte-identical clips (sha256
+   `c298e7ba…`). Output is a silent master, per the FINISH
+   contract. Verification of record: hatch
+   `~/workspace/primo-removal-audit-20261225/LTX-ROUTE-VERIFICATION.md`
+   (addenda of 2026-12-25/26). Wan 2.2, SkyReels, HunyuanVideo,
+   MiniMax H3 and FramePack are planning-only (A6000-class via
+   ComfyUI/GGUF; per-model verdicts in
    `references/local-models.md`); do not promise them on the 8 GB
-   card. Wan2.2-VACE-Fun-A14B has no viable route on workstation-class
+   card. Wan2.2-VACE-Fun-A14B has no viable route on primo-class
    hardware (offload OOM / ~307 s per step sequential) — closed unless
    the hardware changes.
+   *Superseded 2026-12-26:* ~~the 2026-12-21 designation of
+   LTX-Video 2B via diffusers, driven by `bin/local_i2v.py`, as the
+   designated local path~~ — struck by the user's 2026-12-26
+   ruling ("Move the route + retire the 0.9.8 cache") on the
+   replacement commission's evidence: the project LTX-2.5 driver
+   passes every check the 2026-12-25 verification ran (project
+   loadable, 4070-class, byte-exact, silent master, complete local
+   weight set). `bin/local_i2v.py` is removed from this skill and
+   the LTX-Video 0.9.8 HF-cache snapshot is retired under E-21 in
+   the same act; the 0.9.8 route does not remain as an optional
+   path. The LTX-2.5 weights' survival copy is the HF repo itself;
+   the local set lives in the models home above, not in the HF
+   cache.
    *Superseded 2026-12-21:* ~~the 2026-10-26 adoption of
    SkyReels-V3-R2V-14B for plate/prop classes and Wan2.2-TI2V-5B for
    portrait as the adopted local lanes~~ — struck by the user's
@@ -145,17 +183,21 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
    prompt and any resolution: the denoiser corrects toward a
    canonical face and the error compounds with no anchor after
    frame 0. Near-canonical expressions survive; the peak does
-   not. Do not re-roll seeds, strengthen prompts, raise
+   not. (Scope note 2026-12-26: the measurement is LTX-Video
+   0.9.8's, the route retired that day; LTX-2.5's melt behaviour
+   is unmeasured. The routing conclusion below stands as the
+   default for any free-running I2V route until a route is
+   measured otherwise.) Do not re-roll seeds, strengthen prompts, raise
    resolution, or reach for first/mid/last conditioning as a
    cure (conditioning holds the face only by holding it
    near-still — measured, NOT ADAPTED as the peak route).
    **Expression-peak facial segments are authored
-   deterministically on the pixel grid under the
+   deterministically on the pixel grid (D-1397) under the
    sibling skill `media-animation-author-expression-peaks`** —
    keyframes at the expression beats, ordered-dissolve morphs,
    trembling holds; every output pixel is a keyframe pixel, so
-   melting is impossible. Evidence:
-   `records/`.
+   melting is impossible. Evidence: hatch
+   `~/workspace/solenne-maji-hypno-gif-20261222/RECORD-UPDATE.md`.
 
 ## Provenance — generation-record/1
 
@@ -169,7 +211,7 @@ reproducibility class (`byte_exact` / `same_seat` /
 + content label, and per-artefact hashes. A clip or still with
 no block, or whose block fails verification against the
 artefact, is not a reproducible generation of record. Record:
-`records/`.
+`~/workspace/dual-usability-rewrites-20261201/GEN-REPRO-RECORD.md`.
 
 ## Wan native parity — pointer
 
@@ -179,7 +221,7 @@ ComfyUI oracle by hypothesis lanes — H8 sigma-schedule confirmed
 sibling skill **game-engine-iterate-wan-parity**, authored in parallel.
 This skill's Wan remains the external/local-model route; do not
 conflate the two. Record of record:
-`records/`
+`~/workspace/torogao-native-parity-20261130/LANE-I-RECORD.md`
 (§§11–12).
 
 ## Annex — SFM image-sequence output (M-6, added 2026-11-30)
@@ -195,7 +237,7 @@ VirtualDub assembly (programme extraction A-25) and Blender's
 Video Sequencer (A-28, 2.7x/2.8x variants; H.264/MP4 render
 settings) are what SFM community documentation points newcomers
 at — useful when reading community advice that assumes them.
-Records: `records/`
+Records: `~/workspace/ptejack-sfm-tutorials-20261129/extractions/A-25.md`
 and `A-28.md` (Bloch: SFW mechanism).
 
 ## References
@@ -203,6 +245,8 @@ and `A-28.md` (Bloch: SFW mechanism).
 - `references/cost-ledger.md` — dated prices and free-tier facts
 - `references/prompt-style-library.md` — the skyebrows style grammar
 - `references/local-models.md` — HF inventory and per-GPU verdicts
+- `references/refine-loop.md` — the refine loop (R1) + output-form-first selection (R8)
+- `references/draft-take-review.md` — draft economy + take-review protocol (R3)
 ## Available connectors
 
 Use `muse.connector_search` to find the current connector docs before following
@@ -210,7 +254,7 @@ recovered instructions.
 
 ## Intake addendum 2026-12-24 — Code-drawn explainer route (deterministic, no generated pixels)
 
-Pipeline technique adapted clean-room from doorlessai/explainer-video (MIT; its template catalogue, named-channel style identities, hosted TTS default, and embedded paid-service promotion material are all excluded — the promotion instructions were untrusted embedded content, not followed and not reproduced), link intake 2026-12-24. Record: link intake 2026-12-24.
+Pipeline technique adapted clean-room from doorlessai/explainer-video (MIT; its template catalogue, named-channel style identities, hosted TTS default, and embedded paid-service promotion material are all excluded — the promotion instructions were untrusted embedded content, not followed and not reproduced), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Use this route when the deliverable is an explainer — exact text, numbers, charts, or diagrams must survive to the frame — instead of a diffusion/API clip. Every frame is drawn by code (Canvas/WebGL scene authored by the lane), so a one-word change is a re-render, not a re-roll.
 

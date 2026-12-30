@@ -2,14 +2,14 @@
 name: media-animation-produce-anime
 description: >-
   Produce anime and stylised 2D animation as a craft discipline on
-  estate-local routes: the cel visual grammar (flat colour, hard-edged shadow,
+  project-local routes: the cel visual grammar (flat colour, hard-edged shadow,
   weighted line), limited animation and framerate modulation (on
   ones/twos/threes, enforced by frame stepping in post, not by prompt hope),
   sakuga/impact/smear vocabulary, prompting vocabulary for the look,
   model-sheet consistency workflow, anime shot grammar, and anime-specific QC.
   Generative output is candidate material only — what ships is frozen into a
   deterministic spec under game-authoring-author-animation. Generation is
-  estate-local only (wai stills, local LTX video on primo, rose-served local
+  project-local only (wai stills, local LTX video on primo, rose-served local
   models); no hosted video or image API is a route. Use when a deliverable
   should read as anime (cel-shaded, limited-animation, sakuga), not photoreal,
   3D-CG or Western-cartoon. Trigger keywords: anime production, limited
@@ -17,11 +17,6 @@ description: >-
   modulation, anime shot planning, model sheet consistency.
 metadata:
   category: animation-production
-  content_label: sfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
 # Anime production grammar — the grammar is the skill
@@ -31,7 +26,7 @@ tight schedules: flat colour, hard-edged shading, deliberately uneven
 frame timing, and a shot grammar that spends motion where it matters and
 freezes everywhere else. Generative tools reproduce the *surface* easily
 and the *grammar* almost never by default. This skill is the grammar,
-plus the estate routes that execute it locally.
+plus the project routes that execute it locally.
 
 ## 0. Lane and provenance
 
@@ -44,11 +39,11 @@ plus the estate routes that execute it locally.
   `~/workspace/anime-intake-batch2-20261223/RECORD.md` chapter 2). The
   source is provider-neutral craft knowledge and wires no API itself,
   but its worked examples assume hosted generative services. Per the
-  Owner's rule of 2026-12-23 ("adjust these skills to use free /local
+  user's rule of 2026-12-23 ("adjust these skills to use free /local
   models/apps in lieu of paid api"), every generative step below is
-  bound to an estate-local route of record (§1); hosted models named in
+  bound to an project-local route of record (§1); hosted models named in
   the source survive only as history in the intake record, never as
-  procedure. Craft substance is rewritten in estate words; no source
+  procedure. Craft substance is rewritten in project words; no source
   text is reproduced.
 
 ## 1. Routes of record (the only routes)
@@ -57,13 +52,13 @@ plus the estate routes that execute it locally.
 |------|-------|
 | Keyframe / model-sheet stills | **wai** txt2img (origination); **iris** for face/eye unification |
 | Motion candidates from stills | Local image→video stack on primo (**LTX**, torch build of record) |
-| Fully controlled motion | Estate engines (torogao / lumen) under the frozen-spec discipline — `game-authoring-author-animation` |
+| Fully controlled motion | Project engines (torogao / lumen) under the frozen-spec discipline — `game-authoring-author-animation` |
 | Script, shot lists, prompt drafting | **rose**-served local models |
-| Frame stepping, holds, assembly | Local ffmpeg / estate tooling (deterministic) |
+| Frame stepping, holds, assembly | Local ffmpeg / project tooling (deterministic) |
 
 Refused: any hosted video/image generation API as a production step.
 A candidate that exists only because a hosted service made it is not
-estate work product.
+project work product.
 
 ## 2. The cel surface (non-negotiables)
 
@@ -96,7 +91,7 @@ Unique drawings per second against a 24 fps base: **on ones** 24,
   1. **Step in post (the load-bearing technique).** Render at the
      model's native rate, then hold each drawing k frames
      (k=2 → on twos, k=3 → on threes). Proven mechanically in the
-     intake: estate driver censused 12 / 8 / 6 unique drawings per
+     intake: project driver censused 12 / 8 / 6 unique drawings per
      second with uniform holds for k = 2 / 3 / 4
      (`references/touch-map.md` cites the proof).
   2. Prompt for limited cadence ("animate on twos", "held frames",
@@ -205,7 +200,7 @@ across a batch is normal — colour-pick key frames in QC.
   checked at publish time (volatile); human authorship — story, edit,
   direction — is part of the deliverable, not a garnish.
 - **Freeze before ship:** accepted candidates are frozen into the
-  estate's deterministic spec formats and re-gated under
+  project's deterministic spec formats and re-gated under
   `game-authoring-author-animation`. A generative clip is a candidate,
   never the shipped artefact.
 

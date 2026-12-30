@@ -64,7 +64,7 @@ through DAP. [C5] [C6]
 - [ ] Numeric domain, units, and overflow policy are documented.
 - [ ] Collections have count and byte budgets; LINQ materializes once,
       at a named point, under a bound.
-- [ ] Ownership and disposal are clear on success, failure, and
+- [ ] usership and disposal are clear on success, failure, and
       cancellation paths.
 - [ ] State commits only after validation, or partial mutation is
       documented with its recovery.
@@ -117,7 +117,7 @@ production code under `src/<Project>/`, and tests under
 contract lives at the root: `Directory.Build.props`,
 `Directory.Packages.props`, `global.json`, `.editorconfig`,
 `.csharpierrc.json`, `.config/dotnet-tools.json`, and `nuget.config`.
-Engine projects keep its generated layout and add only the
+Engine projects keep the engine's generated layout and add only the
 guide's root policy files the engine tolerates.
 
 In this skill, the guide lives in `references/` and the reference source in

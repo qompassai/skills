@@ -2,7 +2,7 @@
 
 Items the user has ruled into the pipeline's future work. Each entry names its trigger; nothing here runs until its trigger fires or the user commissions it.
 
-## LTX-2.5 shot-list pattern (user ruling 2026-11-29)
+## LTX-2.5 shot-list pattern (user ruling 2026-11-29, D-R12 remainder walk)
 
 - **Pattern:** drive LTX-2.5 image-to-video generation from a structured shot list — per-shot framing, motion, and duration as data — rather than one prose prompt per clip. The shot list is the authoring surface; generation consumes it shot by shot; the existing deterministic ffmpeg finishing stage assembles the shots.
 - **Why:** multi-shot pieces (trailers, vignettes, presenter B-roll) currently have no authoring structure above the single clip. The shot list gives the pipeline the same data-first discipline the rest of the project uses, and makes a multi-shot render resumable per shot.

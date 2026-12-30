@@ -2,20 +2,20 @@
 
 Version basis: **Blender 5.3.0** — the qualified project build at
 `/opt/Blender` (blender-toolchain/1;
-`references/TOOLCHAIN-DESCRIPTOR.md`). The workstation's current build
+`references/TOOLCHAIN-DESCRIPTOR.md`). Primo's current build
 census is the AN1 note below; the table under it is the dated
 5.2.3-era record:
 
-> **Census correction (2026-12-01, pass U-TS1; superseded
+> **Census correction (2026-12-01, lane U-TS1; superseded
 > 2026-12-16 by the AN1 census):** the three-build census in the
 > table below is the pre-2026-11-26 state. **AN1 census
-> (2026-12-16):** the workstation carries exactly one Blender build — the
+> (2026-12-16):** primo carries exactly one Blender build — the
 > project full build at `/opt/Blender` (5.3.0, build hash
 > `02f0899d78e3`), qualified in `TOOLCHAIN-DESCRIPTOR.md`
 > (blender-toolchain/1). The staged official tree and the full
 > build's former home-directory tree are removed; there is no
 > system-package Blender and no `blender` on PATH in a
-> non-interactive the workstation shell. The table's rows remain the
+> non-interactive primo shell. The table's rows remain the
 > accurate dated record of the 5.2.3-era builds and their
 > evidence; none of its paths exists today, so the path cells
 > are struck to the AN1 note. The corrected current census
@@ -29,13 +29,13 @@ census is the AN1 note below; the table under it is the dated
 | Official 5.2.3 (staged tarball, rollback) | — (removed; see AN1 note) | built 2026-10-22, branch `blender-v5.2-release` | 3.13.13 |
 | Arch (system, 5.2.3) | — (removed; see AN1 note) | built 2026-10-26, branch `makepkg (modified)` | 3.14.8 |
 
-The pin moved to 5.3.0 on 2026-11-11 () after the Vivienne
+The pin moved to 5.3.0 on 2026-11-11 (D-1315) after the Vivienne
 GLB gate; both 5.2.3 builds remained installed as rollback at
 that census. (Superseded: every staged tree was later removed —
 see the AN1 note above; the current pin is the qualified build
 at `/opt/Blender`.)
 
-Evidence marks: **R** = verified by run on the workstation, 2026-11-02 (this leg;
+Evidence marks: **R** = verified by run on primo, 2026-11-02 (this leg;
 probe logs kept in the leg scratch, cited in `REPORT-blender.md`).
 **H** = the binary's own `--help` text, captured 2026-11-02 from the Arch
 build; the official build's flag set is identical (diff of extracted flag
@@ -183,7 +183,7 @@ use `--python-text` on a studied file.
 `BLENDER_OCIO` / `OCIO` (colour management config — record which one a
 gate used); `TMPDIR` (crash files and temp data land here); plus the
 project's own `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json`
-on the workstation, so the Intel iGPU is never enumerated (connector rule).
+on primo, so the Intel iGPU is never enumerated (connector rule).
 
 ## UNVERIFIED in this file
 

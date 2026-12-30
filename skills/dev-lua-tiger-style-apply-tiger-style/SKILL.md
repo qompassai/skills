@@ -1,6 +1,7 @@
 ---
 name: dev-lua-tiger-style-apply-tiger-style
 description: "Write or review Lua code in the user's Tiger Style: safety-first Lua standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Lua — especially Neovim config and plugins. See references/TIGER_STYLE_LUA.md for the full guide."
+metadata:
 ---
 
 # Tiger Style Lua

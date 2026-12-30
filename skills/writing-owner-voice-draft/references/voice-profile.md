@@ -137,7 +137,7 @@ the corpus pieces themselves (leave-one-out deltas 0.88–1.78; CLOSE ≤
 |---|---|---|
 | JAS paper, held-out 40% (genuine) | 1.196 | CLOSE |
 | Cureus case report, held out whole (genuine) | 1.088 | CLOSE |
-| Synthetic generic-AI passage, same topic (assistant-written, labeled) | 1.253 | CLOSE band, but FARTHER than both genuine pieces |
+| Synthetic generic-AI passage, same topic (Pax-written, labeled) | 1.253 | CLOSE band, but FARTHER than both genuine pieces |
 
 Read it straight: the checker ranks both genuine held-out pieces ahead
 of the synthetic passage — the fingerprint measures something real —

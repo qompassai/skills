@@ -1,7 +1,7 @@
-# A1 gate terms — excerpt 
+# A1 gate terms — excerpt of record
 
-Source: STANDARDS §4.1, Amendment A1 (2026-12-19), the authoring machine
-`records/`. This file excerpts the
+Source: STANDARDS §4.1, Amendment A1 (2026-12-19), hatch
+`~/workspace/skill-evals-20261219/STANDARDS.md`. This file excerpts the
 terms that govern the scan step of `inspect-agent-skills`; the
 STANDARDS text itself is the authority if any wording here diverges.
 
@@ -22,7 +22,7 @@ STANDARDS text itself is the authority if any wording here diverges.
   that several Git revisions report the same package version, so a
   version string alone does not identify the scanner that ran.
 - A scan counts for this skill only when it comes from a pinned
-  install recorded in the project toolchain . A
+  install recorded in the project toolchain of record. A
   `skillspector` binary that merely happens to be on PATH is not a
   pinned install; its presence does not move a review into State A.
 - Installing and pinning the scanner and recording the first run is a
@@ -56,6 +56,6 @@ STANDARDS text itself is the authority if any wording here diverges.
 ## The checklist alongside
 
 - Alongside the scanner, Anthropic's enterprise risk-indicator table
-  is the human checklist  for Tier 1 review, including its
+  is the human checklist of record for Tier 1 review, including its
   combined-capability escalation rule (file-read plus network access
   in one skill escalates its tier).

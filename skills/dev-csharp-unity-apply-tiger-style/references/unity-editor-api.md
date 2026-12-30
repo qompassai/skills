@@ -53,7 +53,7 @@ state lives in `Packages/manifest.json` (+ lock file).
 
 ## Blendshapes (facial subset)
 
-Settled in `FACIAL-RIGGING.md`; restated here only as an index
+Settled in `FACIAL-RIGGING.md`; rprojectd here only as an index
 with its evidence, per the leg instruction to build on the
 facial leg's findings and cite them.
 
@@ -156,5 +156,5 @@ Alphabetical; each is also in the full guide's register.
 - Pipeline package APIs (`CliCommand` authoring, command list
   contents) — no instance was reachable to enumerate (**R**:
   zero instances); the CLI's bundled text describes the shape
-  (**D**) but no the workstation project carries the package (**S** for
+  (**D**) but no primo project carries the package (**S** for
   Track B).

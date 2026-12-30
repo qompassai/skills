@@ -2,9 +2,10 @@
 name: writing-for-agents
 description: Reference for writing and editing agent-consumed documents well — skills, AGENTS.md / CLAUDE.md, and documents reached by a pointer — the vocabulary and principles that make a document predictable.
 disable-model-invocation: true
+metadata:
 ---
 
-A document an agent consumes exists to wrangle determinism out of a stochastic system. **Predictability** — the agent taking the same _process_ every run, not producing the same output — is the root virtue; every lever below serves it. The scope is any agent-consumed document: a skill, an `AGENTS.md` / `CLAUDE.md`, a task brief, a doc reached by a pointer. The packaging differs; the writing does not — the same levers make each one predictable. Skill-specific mechanics (invocation, descriptions, splitting by invocation) are stated as the skill case of the general rule.
+A document an agent consumes exists to wrangle determinism out of a stochastic system. **Predictability** — the agent taking the same _process_ every run, not producing the same output — is the root virtue; every lever below serves it. The scope is any agent-consumed document: a skill, an `AGENTS.md` / `CLAUDE.md`, a lane brief, a doc reached by a pointer. The packaging differs; the writing does not — the same levers make each one predictable. Skill-specific mechanics (invocation, descriptions, splitting by invocation) are stated as the skill case of the general rule.
 
 **Bold terms** are defined in [`GLOSSARY.md`](GLOSSARY.md); look them up there for the full meaning.
 
@@ -58,7 +59,7 @@ Where the ladder decides _how far down_ a piece sits, **co-location** decides _w
 
 Keep each meaning in a **single source of truth**: one authoritative place, so changing the behaviour is a one-place edit.
 
-The **environment** is a source of truth too — `package.json` scripts, config files, the directory layout, `--help` output — and a document that restates it is a **cache**: a copy of a lookup, earning its load only when the lookup is expensive. Cache what the agent cannot find by looking: the unwritten convention, the reason behind a choice, the gotcha no config confesses. Leave one-file, one-command lookups to the environment, where they cannot go stale.
+The **environment** is a source of truth too — `package.json` scripts, config files, the directory layout, `--help` output — and a document that rprojects it is a **cache**: a copy of a lookup, earning its load only when the lookup is expensive. Cache what the agent cannot find by looking: the unwritten convention, the reason behind a choice, the gotcha no config confesses. Leave one-file, one-command lookups to the environment, where they cannot go stale.
 
 Check every line for **relevance**: does it still bear on what the document does?
 
@@ -72,10 +73,10 @@ It serves predictability twice. In the body it anchors _execution_: the agent re
 
 Hunt for opportunities to refactor skills to use leading words. A triad spelled out at three sites (**duplication**), a description spending a sentence to gesture at one idea — each is a passage begging to **collapse** into a single token. Examples include:
 
-- "fast, deterministic, low-overhead" -> _tight_ — one quality restated across a phase — into a single pretrained word (a _tight_ loop).
+- "fast, deterministic, low-overhead" -> _tight_ — one quality rprojectd across a phase — into a single pretrained word (a _tight_ loop).
 - "a loop you believe in" -> _red_ — converts a fuzzy gate into a binary observable state (the loop goes _red_ on the bug, or it doesn't).
 
-You win twice over: fewer tokens, _and_ a sharper hook for the agent to hang its thinking on. Assume every skill is carrying restatements that leading words retire — go find them.
+You win twice over: fewer tokens, _and_ a sharper hook for the agent to hang its thinking on. Assume every skill is carrying rprojectments that leading words retire — go find them.
 
 ## Failure modes
 

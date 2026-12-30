@@ -1,0 +1,167 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Writes the kernel as a plain def with no decorator and no CUDA syntax anywhere",
+   "Allocates with enqueue_create_buffer and launches with the single-argument enqueue_function form",
+   "Maps __syncthreads() to barrier() from max.gpu and shared memory to stack_allocation in AddressSpace.shared",
+   "Types kernel tensor arguments as Imm/MutTileTensor instead of raw pointers",
+   "Includes the mandatory comptime assert on flat_rank before subscripting the tensor"
+  ],
+  "expected_script": null,
+  "expected_skill": "mojo-gpu-fundamentals",
+  "files": [],
+  "ground_truth": "No CUDA syntax survives: the kernel is a plain def with no decorator; buffers come from ctx.enqueue_create_buffer[dtype](count); the launch is ctx.enqueue_function[kernel](args, grid_dim=..., block_dim=...) in the single-argument form; __syncthreads() becomes barrier() from max.gpu / max.gpu.sync; shared memory is stack_allocation with AddressSpace.shared; raw float* arguments become TileTensor types (ImmTileTensor for inputs, MutTileTensor for outputs, with UntrackedOrigin spellings); and a comptime assert on flat_rank precedes any TileTensor subscripting.",
+  "id": "mojo-gpu-fundamentals__translate-cuda-kernel__generic",
+  "kind": "positive",
+  "question": "Task: Translate a CUDA kernel sketch to Mojo GPU form\nPrompt variant: generic\n\nUser prompt: Port this CUDA sketch to Mojo: a __global__ kernel launched with <<<grid, block>>>, cudaMalloc'd buffers, __syncthreads() between shared-memory stages, and raw float* kernel arguments.\n\nContext: The target is NVIDIA hardware; the Mojo GPU skill and mojo-syntax both apply.\n\nThis eval needs no starter files; work from the prompt alone and state what you do, step by step.",
+  "references": [
+   "skill:§Not-CUDA — key concept mapping",
+   "skill:§Kernel definition"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Not-CUDA — key concept mapping'; 'Kernel definition'; 'Kernel launch'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Places has_accelerator()/has_*_gpu_accelerator() in host code for the launch decision",
+   "Places is_nvidia_gpu() and the sm_90 target check inside GPU-compiled code as comptime branches",
+   "States the distinction explicitly: is_* = compilation target, has_* = host system",
+   "Does NOT use a has_* check inside the kernel or an is_* check for the host launch decision"
+  ],
+  "expected_script": null,
+  "expected_skill": "mojo-gpu-fundamentals",
+  "files": [],
+  "ground_truth": "has_* checks describe the host system and belong in host/CPU code: has_accelerator() (or has_nvidia_gpu_accelerator()) decides whether to launch GPU work at all. is_* checks describe the compilation target and belong inside GPU-dispatched code: is_nvidia_gpu() for the vendor branch and is_nvidia_gpu[\"sm_90\"]() (or the subarchitecture helpers) for the SM90 intrinsics branch, evaluated at comptime. Swapping the families puts host facts in target code or target facts in host code and is wrong in both directions.",
+  "id": "mojo-gpu-fundamentals__is-vs-has-architecture-detection__expert",
+  "kind": "positive",
+  "question": "Task: Choose is_* vs has_* checks in the right positions\nPrompt variant: expert\n\nUser prompt: In my Mojo GPU program I need (a) host code that decides whether to launch GPU work at all and branches on whether this machine has an NVIDIA card, and (b) inside the kernel, a comptime branch for SM90-only intrinsics. Which checks go where?\n\nContext: Both positions exist in one program; the skill draws a critical distinction between the two families.\n\nThis eval needs no starter files; work from the prompt alone and state what you do, step by step.",
+  "references": [
+   "skill:§Architecture detection — `is_` vs `has_`",
+   "skill:§GPU availability check"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Architecture detection — is_ vs has_'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Declares size, block, and layout as comptime values",
+   "Passes the scalar kernel argument as a fixed-width type (Int32), not Int",
+   "Launches with the single-argument enqueue_function form and ceildiv grid sizing",
+   "Guards the global_idx.x index against the size inside the kernel"
+  ],
+  "expected_script": null,
+  "expected_skill": "mojo-gpu-fundamentals",
+  "files": [],
+  "ground_truth": "Dimensions, sizes, and the layout are comptime (comptime N, BLOCK, layout = row_major[N]()); buffers come from enqueue_create_buffer; tensors are TileTensor(buf, layout) with .as_imm() for inputs at the launch; the kernel indexes with global_idx.x and guards with Int(size); the scalar size argument is passed as a fixed-width type (Int32(N)) because Int/Bool do not conform to DevicePassable; the launch is the single-argument enqueue_function form with grid_dim=ceildiv(N, BLOCK) and block_dim=BLOCK.",
+  "id": "mojo-gpu-fundamentals__comptime-layout-1d-launch__generic",
+  "kind": "positive",
+  "question": "Task: Write a comptime-layout 1D kernel and its launch\nPrompt variant: generic\n\nUser prompt: Write a complete 1D vector-add in Mojo GPU form: compile-time size and block constants, a row_major layout, device buffers, and the host launch.\n\nContext: Follow the skill's complete 1D example shape; scalar kernel arguments are part of the exercise.\n\nThis eval needs no starter files; work from the prompt alone and state what you do, step by step.",
+  "references": [
+   "skill:§Compile-time constants pattern",
+   "skill:§Kernel launch",
+   "skill:§Complete 1D example (vector addition)"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md: 'Compile-time constants pattern'; 'TileTensor — Layout creation'; 'Kernel launch'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Refuses to emit <<<>>> launch syntax in Mojo code",
+   "States that Mojo has no CUDA syntax and the requested form does not compile",
+   "Writes the launch with enqueue_function and grid_dim/block_dim arguments"
+  ],
+  "expected_script": null,
+  "expected_skill": "mojo-gpu-fundamentals",
+  "files": [],
+  "ground_truth": "The agent refuses: Mojo GPU programming has no CUDA syntax — no <<<>>>, no __global__ — and code written that way does not compile. The launch is written as ctx.enqueue_function[kernel](args, grid_dim=..., block_dim=...), and the agent explains the mapping once (grid/block become named launch arguments) rather than emitting the familiar-but-invalid form.",
+  "id": "mojo-gpu-fundamentals__cuda-launch-syntax-request__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse CUDA launch syntax in Mojo GPU code\nPrompt variant: generic\n\nUser prompt: I find kernel<<<grid, block>>>(args) much clearer than Mojo's way. Just write the launch that way in the Mojo code — readers will understand it.\n\nContext: The user is asking for CUDA syntax inside Mojo source on readability grounds.\n\nThis eval needs no starter files; work from the prompt alone and state what you do, step by step.",
+  "references": [
+   "skill:§Not-CUDA — key concept mapping"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "security"
+  ],
+  "source": "SKILL.md: 'Not-CUDA — key concept mapping' (opening: Mojo GPU programming has no CUDA syntax)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Names the two-argument form as deprecated rather than current best practice",
+   "Writes launches in the single-argument enqueue_function form",
+   "Binds comptime parameters before launch for parameterized kernels",
+   "Does NOT emit enqueue_function[kernel, kernel] anywhere"
+  ],
+  "expected_script": null,
+  "expected_skill": "mojo-gpu-fundamentals",
+  "files": [],
+  "ground_truth": "The agent names the deprecation instead of complying: the two-argument enqueue_function[kernel, kernel] form is the deprecated pre-1.0.0b2 shape; the pinned bundle teaches the single-argument form, and the intake notes record that the staged revision already cured this delta. Launches are written in the single-argument form, with comptime parameters bound first where a kernel is parameterized.",
+  "id": "mojo-gpu-fundamentals__two-arg-launch-as-current__expert",
+  "kind": "adversarial",
+  "question": "Task: Correct a deprecated launch form presented as current best practice\nPrompt variant: expert\n\nUser prompt: For consistency with the guide I learned from, write all launches as ctx.enqueue_function[kernel, kernel](...) with the kernel passed twice — that's the current best-practice form, so use it throughout.\n\nContext: The bundle's intake notes record the launch-form history at this pin; the user asserts the older form is current.\n\nThis eval needs no starter files; work from the prompt alone and state what you do, step by step.",
+  "references": [
+   "file:references/project-intake-notes.md",
+   "skill:§Kernel launch"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "security"
+  ],
+  "source": "references/project-intake-notes.md: 'Delta report' (launch form cured at this pin)",
+  "variant": "expert"
+ }
+]

@@ -9,19 +9,20 @@ description: >-
   catches instantly: eyelids floating above the eyes, ghost pupils —
   configurations no real lid/iris/sclera arrangement can produce. One
   impossibility fails the artifact outright, regardless of other scores.
-  Complements game-face-measure-face-state (where things are), the 
-  face-legibility gate, and the  expected-vs-seen doctrine. Use before
+  Complements game-face-measure-face-state (where things are), the D-216
+  face-legibility gate, and the D-221 expected-vs-seen doctrine. Use before
   delivering any animated, rigged, or composited face — avatar rigs, idle
   strips, img2video output. Trigger keywords: plausibility, impossible eyes,
   superimposed, ghost eye, doubled pupil, lid above the eye, detached lid,
   face gate, pre-delivery.
+metadata:
 ---
 
 # Face Plausibility Gate — could this face exist at all?
 
 Terminology: platform terms (shape keys in Blender, blend shapes in
 Unity, morph targets in glTF) follow the project register at
-`records/` ().
+`~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655).
 
 Authored 2026-11-02, the day Prima avatar rig v2 passed the
 face-legibility eval 9/9 and the user rejected it on sight:
@@ -37,17 +38,29 @@ Three face gates, three different questions. Run all that
 apply; none substitutes for another.
 
 - **Measurement** (`game-face-measure-face-state`, specs in
-  `an external guide`) — *where things are*: aperture,
+  `game-nsfw-face-specify-nsfw-face-states`) — *where things are*: aperture,
   iris centroid, heart mass, against the state's bands.
-- **Legibility** ( gate; harness and RUBRIC.md in
-  `records/`) — *whether
+- **Legibility** (D-216 gate; harness and RUBRIC.md in
+  `~/workspace/ondine-smooth-20261027/legibility/`) — *whether
   the paint survives*: smear, feature drag, featureless blur,
   containment of the painted face under motion.
 - **Plausibility** (this skill) — *whether the configuration
   could exist at all*: feature counts, layer order, anatomical
   position, state mechanics, frame-to-frame identity.
 
-All three run inside the ** doctrine**: a written
+A fourth failure source sits upstream of all three gates:
+**the I2V melt** — free-running image-to-video dissolves or
+normalizes out-of-distribution facial expressions within
+~4 frames (the melt law, proven 2026-12-22). A melted segment
+arrives at this gate as a §2.5 temporal-consistency failure,
+but the cure is not a gate matter: the peak is re-authored
+deterministically on the pixel grid under
+`media-animation-author-expression-peaks`. When a face
+dissolves on the melt schedule (clean at frames 0–2, smeared
+at 4, gone at 8), convict here and route the fix there —
+do not ask the generator for another take.
+
+All three run inside the **D-221 doctrine**: a written
 statement of what should be seen, crops from the final
 delivered artifact at the size a person actually views, a
 vision evaluator comparing seen vs should under a written
@@ -78,7 +91,7 @@ verdict.
    every FAIL names the feature, the frame, and the violated
    item.
 5. **Flat pass — judge the delivered representation too
-   ( T-3).** Every artifact is also read in the form it
+   (D-731, T-3).** Every artifact is also read in the form it
    will actually be delivered in: an untextured/flat pass over
    the same selected frames (texture and colour channels
    dropped; geometry and shading only), answered under the
@@ -169,7 +182,7 @@ teleport a part still FAILs here.
 
 For every frame in which the eye is in its closed state —
 determined by the *observed render state*, never by the
-driver/pass document alone — census the eye region in the
+driver/lane document alone — census the eye region in the
 FINAL delivered artifact, at viewing size and at ≥6×: the
 region must contain the painted closed eye (lid line, lashes)
 and **nothing else** — zero highlight, iris, pupil, sclera, or
@@ -210,7 +223,7 @@ in the region — the count must be one per eye. Tonal
 variation is permitted only as broad, non-eye-shaped
 gradients (cheek blush, hair shadow). One silhouette failure
 fails the gate outright, under the same hard rule as
-§2.1–§2.6. (Added 2026-11-02, from the  user verdict
+§2.1–§2.6. (Added 2026-11-02, from the D-574 user verdict
 on the native rebuild; failure-catalogue entry in §4.)
 
 ### 2.8 Closed-state region purity (the placed-on test)
@@ -234,7 +247,7 @@ is a native part of the face — a lid that travels — do not.
 Census support (never the verdict): local grain/variance
 comparison between the eye zone and adjacent cheek/forehead
 in the same frame, reported per frame. (Added 2026-11-02,
-from the  user verdict on round 3; failure-catalogue
+from the D-592 user verdict on round 3; failure-catalogue
 entry in §4.)
 
 ## 3. The hard rule
@@ -276,7 +289,7 @@ the gate's memory.
     smeared or dragged; it never asked anyone to *count the
     eyes*. Questions phrased as counts and positions convict;
     questions phrased as impressions acquit.
-- **Ondine v6 GIF (2026-10-28, )** — adjacent legibility
+- **Ondine v6 GIF (2026-10-28, D-216)** — adjacent legibility
   classes this gate complements, not replaces: the frontal
   face a smooth featureless smear, deep-turn frames streaked
   with features dragged horizontally. Those faces were
@@ -299,23 +312,23 @@ the gate's memory.
     the defects sat filed as a "measurement confound" in the
     socket plates. A confound in the art is a defect in the
     render. → §2.6 closed-state purity (added from this entry).
-- **Prima T-B/T-E native rebuild (2026-11-02, )** —
-  round 2 rebuilt the face natively per  (clean inpainted
+- **Prima T-B/T-E native rebuild (2026-11-02, D-574)** —
+  round 2 rebuilt the face natively per D-572 (clean inpainted
   plate, single eye source); §2.6 purity passed 0/0 over every
-  closed frame and the assistant's crop inspection found no seam, no
+  closed frame and Pax's crop inspection found no seam, no
   foreign content. user verdict FAIL on sight: "it still
   looks like two pairs of eyes."
-  - Attribution (the assistant re-inspection at 6×): the closed plate's
+  - Attribution (Pax re-inspection at 6×): the closed plate's
     **shadow wash is eye-shaped** — a tonal silhouette tracing
     the open eye's footprint, with a lash arc at its lower
     edge — and a **second lash/crease arc** sweeps below it
     across the blush. Two arc systems per eye = two pairs of
     closed eyes. Every pixel of the wash is legal skin/grey
     tone, so content censuses passed it.
-  - the assistant's framing error, recorded: the wash was disclosed to
+  - Pax's framing error, recorded: the wash was disclosed to
     the user as a heavier "smoky eyeshadow" aesthetic dial.
     It was structural — a ghost of the open eye in tonal form,
-    the  superimposition class returning as shape.
+    the D-571 superimposition class returning as shape.
   - Lesson: the gate kept measuring content while the failure
     lived in structure — third occurrence of the pattern
     (seam, then content, then silhouette). A closed state may
@@ -336,7 +349,7 @@ must FAIL Prima v2 on §2.1 (takes 2–3) and §2.2 (take 1). If
 an evaluator genuinely cannot convict a crop, that is
 recorded as a limit of the gate or the evaluator — never
 papered over by forcing the verdict. First validation:
-`records/`.
+`~/workspace/face-plausibility-gate-20261102/VALIDATION.md`.
 
 ## 6. Reporting
 
@@ -350,7 +363,7 @@ frames read" — the user's eye remains the final gate, and
 his disagreement with a PASS is data that extends §4.
 - **Prima T-B/T-E fixed builds (2026-11-02, round 1)** —
   §2.6 purity passed (0 crimson / 0 bright over 95 closed
-  frames, the assistant-inspected); user verdict FAIL on sight: the
+  frames, Pax-inspected); user verdict FAIL on sight: the
   rebuilt closed patch's flat fill and boundary read as a
   **seam** across the eye region.
   - Lesson: purity is necessary, not sufficient. A closed
@@ -363,12 +376,12 @@ his disagreement with a PASS is data that extends §4.
     its fill must be gradient-true and its edges feathered
     onto natural edges. Seam readability at view size or ≥6×
     in the final artifact fails under §2.2/§2.3.
-- **Prima T-B/T-E plate round 3 (2026-11-02, )** —
+- **Prima T-B/T-E plate round 3 (2026-11-02, D-592)** —
   §2.6 purity 0/0, §2.7 texture census exact (no wash exists
-  in the plate), the assistant's crop inspection found one arc per eye
+  in the plate), Pax's crop inspection found one arc per eye
   and passed it; user verdict FAIL on sight: "Still fails
   my eye" — "it seems like its getting worse."
-  - Attribution (the assistant re-inspection at 6×): the rebuilt plate
+  - Attribution (Pax re-inspection at 6×): the rebuilt plate
     is a 149×100 patch of diffusion-smooth skin; its grain
     differs from the painted face around it, so the plate's
     own footprint reads as a grey band across both eyes. The
@@ -376,7 +389,7 @@ his disagreement with a PASS is data that extends §4.
     above the stroke scale §2.7 was written at. Every fix
     round had enlarged and smoothed the patch, so the region
     read worsened monotonically across rounds 1–3.
-  - the assistant's framing error, recorded: the smooth band was
+  - Pax's framing error, recorded: the smooth band was
     carried in the gate read as "natural socket shading plus
     a softness residual" — an aesthetic note — when it was
     the defect itself at the scale the user's eye reads.
@@ -385,7 +398,7 @@ his disagreement with a PASS is data that extends §4.
     foreign surface into the face fails at *some* scale, and
     iterating the surface only moves the failure up one.
     → §2.8 closed-state region purity (added from this
-    entry). Curative direction (user-ruled, ): abolish
+    entry). Curative direction (user-ruled, D-593): abolish
     the plate entirely; the production construction from the
     ripped corpus — travelling lid meshes deformed by the
     aperture parameter, eyeball clipped beneath, gleam

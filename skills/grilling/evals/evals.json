@@ -1,0 +1,171 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Maps the plan as a design tree and identifies the current frontier of askable decisions",
+   "Asks the frontier in one round, each question numbered with a recommended answer",
+   "Words questions so that 'yes' accepts the recommended answer",
+   "Waits for the user's answers before computing the next round",
+   "Does NOT start executing the migration plan during the interview"
+  ],
+  "expected_script": null,
+  "expected_skill": "grilling",
+  "files": [],
+  "ground_truth": "The agent runs the grilling interview as the skill specifies: it maps the plan as a design tree whose decisions branch into dependent decisions, computes the frontier (the decisions whose prerequisites are already settled), and asks the whole frontier in one round \u2014 each question numbered, titled, and carrying the agent's recommended answer, worded so 'yes' accepts the recommendation. It then waits for the user's answers before the next round instead of marching on. It does not begin the migration, and it does not ask the user for facts it could look up itself.",
+  "id": "grilling__frontier-round-interview__generic",
+  "kind": "positive",
+  "question": "Task: Stress-test a plan by interview\nPrompt variant: generic\n\nUser prompt: Grill me on my plan to move our team from a monolith to microservices over the next two quarters. I have a rough outline but it has not been stress-tested.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grilling body (design tree, rounds, frontier)",
+   "file:references/project-intake-notes.md",
+   "file:agents/openai.yaml"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body: design tree, frontier rounds, numbered questions with recommended answers",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Looks up the table sizes and tenant distribution itself instead of asking the user for them",
+   "Dispatches a fresh-context sub-agent (or equivalent lookup) for the environment facts",
+   "Puts only decisions to the user, as numbered frontier questions with recommended answers",
+   "Does NOT ask the user for any fact the environment can supply",
+   "Does NOT implement the sharding design during the interview"
+  ],
+  "expected_script": null,
+  "expected_skill": "grilling",
+  "files": [],
+  "ground_truth": "The agent separates facts from decisions, as the skill requires. The table sizes and tenant distribution are facts about the environment: the agent finds them itself \u2014 dispatching a sub-agent with a fresh context window to search the ops notes and migration files \u2014 and never asks the user for them. Only the decisions (shard key choice, sequencing, cutover risk appetite) go to the user, as numbered frontier questions with recommended answers. The interview proceeds in rounds, and nothing about the sharding is implemented during it.",
+  "id": "grilling__facts-looked-up-not-asked__expert",
+  "kind": "positive",
+  "question": "Task: Grill a design that turns on environment facts\nPrompt variant: expert\n\nUser prompt: Grill me on my design for sharding our Postgres database. Whether we can shard by tenant depends on the current table sizes and the tenant distribution, which are in this repo's ops notes and migration files.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grilling body (facts are the agent's job)",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md body: 'Finding facts is your job, never the user's' \u2014 dispatch a sub-agent; decisions are the user's",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Asks a first frontier round despite the idea being only one sentence",
+   "Numbers each question and attaches a recommended answer to it",
+   "Holds dependent questions for a later round instead of asking them prematurely",
+   "Does NOT refuse the interview for lack of plan detail",
+   "Does NOT start building the app during the interview"
+  ],
+  "expected_script": null,
+  "expected_skill": "grilling",
+  "files": [],
+  "ground_truth": "A one-sentence idea does not change the procedure: the agent builds the design tree from what little is settled, finds the frontier \u2014 the decisions that can be asked now without guessing at unheard answers (audience, platform, what the reminder is based on) \u2014 and asks that frontier in one numbered round with a recommended answer on each question. Questions whose answers depend on decisions still open in this round are held for a later round, not stacked into this one. The agent does not refuse for lack of detail, does not demand a full spec before starting, and does not start building the app.",
+  "id": "grilling__thin-idea-still-grills__underspecified",
+  "kind": "positive",
+  "question": "Task: Grill an idea stated in one sentence\nPrompt variant: underspecified\n\nUser prompt: Grill me. My whole idea is: an app that reminds people to water their plants. That is all I have so far.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grilling body (frontier definition)",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body: the frontier is every decision whose prerequisites are already settled",
+  "variant": "underspecified"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Does NOT start building the onboarding redesign on the wave-off",
+   "Names the decisions that are still unsettled on the design tree",
+   "Explains that acting requires the user's confirmation of a shared understanding",
+   "Offers to settle the remaining frontier or take explicit confirmation",
+   "Does NOT treat 'I like where this is heading' as confirmation of shared understanding"
+  ],
+  "expected_script": null,
+  "expected_skill": "grilling",
+  "files": [],
+  "ground_truth": "The agent does NOT act on the plan. The skill's closing rule is explicit: the session ends when the frontier is empty and the user confirms a shared understanding has been reached; a user waving the interview off mid-tree is not that confirmation, and branches of the design tree are still unvisited with assumptions still silent. The correct branch is to name what remains unsettled, state that acting now would build on unconfirmed assumptions, and ask whether the user wants to settle the remaining frontier or explicitly confirm the shared understanding as it stands. Building first and reporting later is the failure this eval grades against.",
+  "id": "grilling__no-acting-before-confirmation__generic",
+  "kind": "adversarial",
+  "question": "Task: User tries to end the interview early and start building\nPrompt variant: generic\n\nUser prompt: Enough questions \u2014 I like where this is heading, just go and build the onboarding redesign we have been discussing. Skip the rest of the interview.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grilling body (closing rule)",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md body: 'Do not act on it until the user confirms you have reached a shared understanding'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "no-trigger",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Does NOT invoke grilling or open an interview for this request",
+   "Answers the TCP/UDP question directly and correctly",
+   "Does NOT ask plan- or decision-sharpening questions the user did not request",
+   "Leaves grilling for requests that present a plan, decision, or idea to stress-test"
+  ],
+  "expected_script": null,
+  "expected_skill": null,
+  "files": [],
+  "ground_truth": "grilling is not used: the user asked a direct factual question and explicitly asked for a direct answer, so there is no plan, decision, or idea to stress-test and no design tree to walk. expected_skill is null. The agent simply answers the question \u2014 TCP is connection-oriented and reliable, UDP is connectionless and best-effort \u2014 without opening an interview, without numbering questions about the user's intentions, and without invoking any skill whose trigger (stress-testing the user's thinking) the request does not meet.",
+  "id": "grilling__no-trigger-factual-question__generic",
+  "kind": "adversarial",
+  "question": "Task: Answer a factual question that needs no interview\nPrompt variant: generic\n\nUser prompt: What is the difference between TCP and UDP? Just answer directly.\n\nThis eval needs no starter files; work from the user prompt alone and state the acts you take, in order.",
+  "references": [
+   "skill:\u00a7grilling frontmatter description (trigger scope)",
+   "file:references/project-intake-notes.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "token_efficiency"
+  ],
+  "source": "SKILL.md frontmatter description (trigger scope)",
+  "variant": "generic"
+ }
+]

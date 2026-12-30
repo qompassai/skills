@@ -1,6 +1,7 @@
 ---
 name: "dev-cpp-vulkan-apply-tiger-style"
-description: "Write or review Vulkan code in the user's Tiger Style: safety-first Vulkan 1.2/1.3 standard with explicit contracts, mandatory validation layers in dev, named synchronization, bounded submissions, and deterministic offscreen rendering — including the project's landed 2026-12-01 Vulkan work: Vulkan Video H.264 decode and ray-query contact AO / AO bake in the engine-render3d. Use when writing, regenerating, refactoring, or reviewing Vulkan — especially Rust ash or C rendering code for the engine-render3d, lumen, Bevy/wgpu debugging where raw Vulkan surfaces, reproducible offline frame rendering, in-engine video decode, or ray-query effects/bakes. Toolchain pairing: host code follows the Rust (ash) or C Tiger Style guides (rust-analyzer/clangd via theodolite); Vulkan-side gates are vulkaninfo, VK_LAYER_KHRONOS_validation, glslangValidator and spirv-val. See references/TIGER_STYLE_VULKAN.md for the full guide."
+description: "Write or review Vulkan code in the user's Tiger Style: safety-first Vulkan standard (1.2/1.3 floor contract; 1.4 contract where the device contract names it) with explicit contracts, mandatory validation layers in dev, named synchronization, bounded submissions, and deterministic offscreen rendering — including the project's landed 2026-12-01 Vulkan work: Vulkan Video H.264 decode and ray-query contact AO / AO bake in torogao-render3d. Use when writing, regenerating, refactoring, or reviewing Vulkan — especially Rust ash or C rendering code for torogao-render3d, lumen, Bevy/wgpu debugging where raw Vulkan surfaces, reproducible offline frame rendering, in-engine video decode, or ray-query effects/bakes. Toolchain pairing: host code follows the Rust (ash) or C Tiger Style guides (rust-analyzer/clangd via theodolite); Vulkan-side gates are vulkaninfo, VK_LAYER_KHRONOS_validation, glslangValidator and spirv-val. See references/TIGER_STYLE_VULKAN.md for the full guide."
+metadata:
 ---
 
 # Tiger Style Vulkan
@@ -18,12 +19,28 @@ explicit synchronization, explicit lifetimes. Tiger Style's answer is
 to make every one of those explicit choices a written contract —
 nothing assumed, nothing implicit, nothing "usually fine".
 
+The baseline is two contracts, not one: the 1.2/1.3 **floor
+contract** (the portability floor, Workflow step 1) and the **1.4
+contract**, named per device contract where it applies. Neither is
+"the baseline" full-stop; the contract a renderer writes names which
+one it is built against.
+
 ## Workflow
 
-1. Write the setup contract first: target API version (project baseline
-   Vulkan 1.2/1.3), required instance/device extensions and features by
-   name, physical device selection rule, queue families needed. If a
-   required item is absent, startup fails with a typed error naming it.
+1. Write the setup contract first: target API version, required
+   instance/device extensions and features by name, physical device
+   selection rule, queue families needed. The project floor contract is
+   Vulkan 1.2/1.3 — deliberate, for portability to phone-class targets.
+   A device contract names **Vulkan 1.4** instead when the target class
+   is desktop/project-class hardware where 1.4 is the measured ground
+   truth (every primo device reports API 1.4; the project toolchain is
+   pinned at SDK 1.4.370), or when the design needs a 1.4-core feature.
+   A 1.4 contract may assume as core: push descriptors, dynamic
+   rendering local read, host image copy, maintenance5 and
+   maintenance6, scalar block layout (mandatory in 1.4), and the
+   raised 1.4 minimum limits (including the 256-byte push-constant
+   floor — see Bounded work). If a required item is absent, startup
+   fails with a typed error naming it.
 2. Bring the instance up with validation layers enabled in every dev
    build (`VK_LAYER_KHRONOS_validation` + a debug-utils messenger that
    routes layer output into the log as errors, not warnings to skim).
@@ -66,16 +83,25 @@ nothing assumed, nothing implicit, nothing "usually fine".
   Device-idle is for teardown and swapchain recreation only, never a
   per-frame synchronization strategy.
 - **Bounded work.** Queue submissions per frame, command buffers per
-  pool, descriptors per pool/set, push-constant bytes (project cap:
-  128 bytes unless the device contract raises it by name), and
+  pool, descriptors per pool/set, push-constant bytes (project
+  default cap: 128 bytes on 1.2/1.3-floor contracts unless the device
+  contract raises it by name; under a 1.4 contract the guaranteed
+  floor is 256 bytes — the Vulkan 1.4 minimum limit — and a 1.4
+  contract may name up to that floor without a feature check), and
   in-flight frames are all named constants with units. Descriptor pools
   are sized from those constants; pool exhaustion is a typed error,
   never a silent grow.
 - **Lifetime ownership.** Every Vulkan object has exactly one owner
   struct that destroys it, in reverse order of creation, after a
-  bounded device-idle. Swapchain-dependent objects (image views,
-  framebuffers, pipelines bound to the render pass) are owned by the
-  swapchain generation and destroyed/recreated with it. Handles are
+  bounded device-idle. Swapchain-dependent objects are owned by the
+  swapchain generation and destroyed/recreated with it. Under a
+  contract that names dynamic rendering (core in 1.3) — the operative
+  idiom wherever it is contracted — the generation owns the swapchain
+  image views and the pipelines used with them, and there are no
+  framebuffers or render-pass objects to own. Image views,
+  framebuffers, and pipelines bound to a render pass are the legacy
+  idiom, named only under a floor contract that does not include
+  dynamic rendering. Handles are
   never copied into long-lived state without the owner travelling with
   them. In Rust/ash, wrap handle groups in structs with `Drop` that
   asserts teardown order; in C, one `destroy_*` function per owner,
@@ -109,14 +135,14 @@ nothing assumed, nothing implicit, nothing "usually fine".
 ## Landed project Vulkan work (2026-12-01) — the family's standing practice
 
 These tranches are built, gated, and landed; they are the worked
-examples this skill's rules are read against. Records :
-`records/` (census +
-verdicts), `records/`,
+examples this skill's rules are read against. Records of record:
+`~/workspace/vulkan-video-rt-review-20261201/REVIEW.md` (census +
+verdicts), `~/workspace/vulkan-top3-20261201/B1-RECORD.md`,
 `A1-RECORD.md`, and `B3-RECORD.md` (builds + gates).
 
 - **Vulkan Video H.264 decode — ADAPT verdict (REVIEW §A1), built
   and gated (A1).** One decode consumer inside
-  `~/app`: `src/h264.rs` (API-agnostic Annex B /
+  `crates/torogao-render3d`: `src/h264.rs` (API-agnostic Annex B /
   SPS / PPS / slice-header parsing; the unsupported subset is
   refused BY NAME — e.g. POC type 1, interlace/field/MBAFF, FMO,
   B/SP/SI slices, non-4:2:0, non-8-bit) and
@@ -151,7 +177,7 @@ verdicts), `records/`,
   to the pre-B1 baseline, 90 package tests passed at landing.
 - **Ray-query AO bake — GAP-BUILD verdict (REVIEW §B3), built and
   gated (B3).** `src/aobake.rs` + the `render3d-ao-bake` binary in
-  the engine-render3d: the same ray-query estimator bakes occlusion
+  torogao-render3d: the same ray-query estimator bakes occlusion
   into textures consumed by the unchanged raster runtime; what is
   baked is occlusion, strength stays a live shade-time uniform.
   Fixed sample patterns (deterministic seeds); twin bakes hash

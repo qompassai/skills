@@ -1,6 +1,6 @@
 # Tiger Style for Odin — Tests, Packaging, and Editor Integration
 
-Open when setting up test tasks, the full-strength flag set, sanitizers, packaging/signing,
+Open when setting up test lanes, the full-strength flag set, sanitizers, packaging/signing,
 or the ols/odinfmt editor configuration for `TIGER_STYLE_ODIN.md` §14.
 
 Test contracts before implementation details. Include zero, one, limit minus one, exact
@@ -20,7 +20,7 @@ leak checks in `testing.expect_leaks` and bound a test's runtime
 with `testing.set_fail_timeout`. These are the `#config` defineables
 and procedures documented in [core:testing](https://pkg.odin-lang.org/core/testing/).
 
-| Pass | Evidence required before claiming product support |
+| Lane | Evidence required before claiming product support |
 | --- | --- |
 | Linux amd64 | Debug/optimized tests, deployment libc, service installation and recovery |
 | Linux ARM64 / Jetson | Native CPU tests plus actual target GPU/device/thermal tests |
@@ -39,11 +39,11 @@ because optimization can expose assumptions hidden in a debug run.
 gate is `odin check` / `odin build` with `-vet`, `-strict-style`,
 and `-warnings-as-errors`; the editor must agree, passing the same
 flags through ols `checker_args` (the OLS README's Neovim example
-passes `-strict-style` this way). Sanitizer tasks
+passes `-strict-style` this way). Sanitizer lanes
 `-sanitize:address` and `-sanitize:thread` run where the target
 supports them (the Overview records the `-sanitize` switch through
 `ODIN_SANITIZER_FLAGS`: `.Address`, `.Memory`, `.Thread`). A
-per-file `#+vet` adjustment is an escape the authoring machine, and it requires the
+per-file `#+vet` adjustment is an escape hatch, and it requires the
 same exception record as every other waiver in §1 of the main guide: rule,
 need, affected targets, owner, compensating check, and removal
 condition. See [ols](https://github.com/DanielGavin/ols/) and the

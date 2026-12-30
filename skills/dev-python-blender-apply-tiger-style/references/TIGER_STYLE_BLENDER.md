@@ -4,27 +4,27 @@ Blender, driven the project's way: headless first, scripts over clicking,
 every claim tied to evidence, and the machine's Blender builds treated
 as the different tools they measurably are. Plain version first: Blender
 is the project's mesh-and-rig workshop. It is not a game engine and not a
-the engine build target; it makes and inspects the 3D assets that lumen
-carries and the engine references by id.
+Torogao build target; it makes and inspects the 3D assets that lumen
+carries and Torogao references by id.
 
 Version basis: **Blender 5.3.0** — the project full build at
 `/opt/Blender` (source @ v5.3.0, commit `02f0899d78e3`), pinned
 by absolute path (the `custom.blender` connector pins the same
 path). The qualified build, its build
-hash, and the IK rule are  in `TOOLCHAIN-DESCRIPTOR.md`
+hash, and the IK rule are of record in `TOOLCHAIN-DESCRIPTOR.md`
 (blender-toolchain/1, qualified 2026-12-16 under AN1), which
 governs over any build statement elsewhere in this guide.
 Adoption lineage: the official build of the same commit was
-adopted 2026-11-11 after the Vivienne
+adopted 2026-11-11 (user ruling D-1315) after the Vivienne
 textured-GLB adoption gate passed every item against the
 previous pin: import census, 37 shape keys incl. blink
 behaviour, painted texture binding, armature pose drives, and
 EEVEE render equivalence (all **R**, 2026-11-11; gate report:
-`records/`). The 5.3.0
+`~/workspace/blender53-gate-20261111/GATE-REPORT.md`). The 5.3.0
 tarball (`blender-5.3.0-linux-x64.tar.xz`, 406 944 100 B) was
 SHA-256-verified against the published `blender-5.3.0.sha256` list
 before extraction (**R**, gate). The staged official tree was
-verified gone from the workstation on 2026-12-10; the project full build
+verified gone from primo on 2026-12-10; the project full build
 became the pin, moved to `/opt/Blender` on 2026-12-15, and its
 former home-directory tree was removed. 5.3.0's `--version`
 build-branch line and embedded Python version were not recorded
@@ -34,7 +34,7 @@ version 5.3.0, build hash `02f0899d78e3`).
 
 Previous basis (through 2026-11-10), retained as the evidence
 record: **Blender 5.2.3 LTS**, commit `e13b728c6880`, in two builds
-on the workstation — the Arch system build (`/usr/bin/blender`, package
+on primo — the Arch system build (`/usr/bin/blender`, package
 `blender 17:5.2.3-5`, embedded Python 3.14.8) and the official
 tarball staged at
 `~/.cache/azoth/blender-official/blender-5.2.3-linux-x64/`
@@ -45,13 +45,13 @@ version claims, both Python versions, the shared commit hash, and
 the tarball hash are **R** (verified by run, 2026-11-02, this leg).
 Both 5.2.3 builds remained installed, untouched, as rollback at
 that census; both were later removed — neither tree exists on
-the workstation today (see the version basis above).
+primo today (see the version basis above).
 
 ## Evidence legend
 
 In strength order:
 
-- **R** — verified by run on the workstation, 2026-11-02 (this leg's probes;
+- **R** — verified by run on primo, 2026-11-02 (this leg's probes;
   per-probe record in `REPORT-blender.md`).
 - **S** — static read of an installed file, 2026-11-02 (this leg, or
   Leg 0's reads recorded in `FACIAL-RIGGING.md` / `VERIFY-facial.md`).
@@ -68,7 +68,7 @@ Where a claim was Azoth's and this leg verified it, the text says
 ### Broker and connector reality
 
 - **`custom.blender` is the agent route.** It is a connector, not an
-  MCP server: three headless operations over SSH to the workstation — GLB census
+  MCP server: three headless operations over SSH to primo — GLB census
   (no Blender process; parses the file), `.blend` census (Blender,
   autoexec off), embedded-image extraction from GLBs, and single-frame
   renders. It reads and renders; it does not edit, save, or convert
@@ -81,8 +81,8 @@ Where a claim was Azoth's and this leg verified it, the text says
   Azoth read its add-on as an unauthenticated localhost TCP socket
   (port 9876) that `exec`s received code, and ruled it GUI-lab only
   (**A** — his staged copy at `~/.local/share/blender-mcp` no longer
-  exists on the workstation, so the code read could not be repeated; see the
-  UNVERIFIED register). Independently, the workstation has an AUR package
+  exists on primo, so the code read could not be repeated; see the
+  UNVERIFIED register). Independently, primo has an AUR package
   `blender-mcp-git r250.5a3618f-1` installed (`/usr/bin/mcp-for-blender`,
   a different, third-party codebase): its bundled add-on also defaults
   to `localhost` port 9876 and also runs received code with
@@ -95,7 +95,7 @@ Where a claim was Azoth's and this leg verified it, the text says
   afterwards, is the user's call, not an agent's.
 - **tackle (IDEA-0003)** is the live-editor broker programme; its named
   backends are Unity first, Godot later. It has no Blender tools
-  (**A**, Azoth collection read; not re-grepped this leg).
+  (**A**, Azoth fleet read; not re-grepped this leg).
 
 ### Capture and verification discipline
 
@@ -166,7 +166,7 @@ Diver's `lua/games/blender/` module (11 files: actions, batch,
 character, commands, config, export, health, init, render, sprites,
 versions) is the project's in-editor Blender driver (**S**, read
 2026-11-02). Findings, alphabetical; diver was not edited — these are
-proposals for the assistant's pass:
+proposals for Pax's lane:
 
 - **Argv builders are pure and list-shaped.** `character.lua`'s
   `build_argv` returns `{ bin, '-b', [blend], '--python', script }`
@@ -184,7 +184,7 @@ proposals for the assistant's pass:
   Proposal: one shared argv builder emitting the canonical argv
   (below), with the binary as a config value.
 - **Binary config exists.** `config.lua` carries a managed install
-  root (`~/tools/blender`) and a `bin` override field on
+  root (`~/workspace/tools/blender`) and a `bin` override field on
   the character options (**S**). Proposal: pin the official 5.3.0
   build for rigging-class jobs per the Binary choice rule.
 
@@ -220,12 +220,12 @@ This leg adds three verified data to Leg 0's record:
 ## user use
 
 
-> **Census correction (2026-12-01, pass U-TS1):** present-tense
+> **Census correction (2026-12-01, lane U-TS1):** present-tense
 > three-build statements in this guide (including the plain-language
 > opening below) describe the pre-2026-11-26 state and are superseded
 > as a current census by the 2026-11-26 full-build record: there is
-> currently no `blender` on PATH in a non-interactive the workstation shell,
-> and the workstation additionally carries the project full build
+> currently no `blender` on PATH in a non-interactive primo shell,
+> and primo additionally carries the project full build
 > (IK-load-clean on both Yanagi files). The 5.2.3-era evidence in
 > this guide stands as its dated record; the corrected current
 > census lives in SKILL.md (Version basis / Binary choice). Rigify
@@ -247,7 +247,7 @@ command line a file and a small Python script, Blender will do the
 work with no interface at all, and it will print one line saying it
 finished. Three habits keep that safe and honest. First, `-Y`: never
 let a file run code just because you opened it — a `.blend` can carry
-scripts. Second, know which Blender you are running: the workstation carries
+scripts. Second, know which Blender you are running: primo carries
 three builds (the pinned official 5.3.0, the official 5.2.3 rollback,
 and the Arch 5.2.3 build), and the Arch build crashes on rigging work
 (below). Third, never trust "it exited fine" — Blender exits 0 even
@@ -293,7 +293,7 @@ binary a run used is part of its record. Replacing the system package
 is your call, not an agent's.
 
 Since 2026-11-11 the pinned official binary is the 5.3.0 build
-(); the rule above is unchanged and now points at it. The
+(D-1315); the rule above is unchanged and now points at it. The
 5.3.0 gate verified census, shape-key evaluation (incl. blink),
 texture binding, pose drives, and EEVEE renders against 5.2.3 on
 the Vivienne GLB; IK evaluation and Rigify generation were not
@@ -325,9 +325,9 @@ timeout --kill-after=10s 300s /opt/Blender/bin/blender -b -Y --factory-startup \
   -o ~/scratch/out_ -f 1; echo "exit=$?"
 
 # 4. Or use the connector (census, image extraction, one frame):
-python3 ~/custom-connectors/custom.blender/bin/blender_tools.py version
-python3 ~/custom-connectors/custom.blender/bin/blender_tools.py blend-census /abs/path/scene.blend
-python3 ~/custom-connectors/custom.blender/bin/blender_tools.py glb-census /abs/path/model.glb
+python3 ~/workspace/custom-connectors/custom.blender/bin/blender_tools.py version
+python3 ~/workspace/custom-connectors/custom.blender/bin/blender_tools.py blend-census /abs/path/scene.blend
+python3 ~/workspace/custom-connectors/custom.blender/bin/blender_tools.py glb-census /abs/path/model.glb
 ```
 
 (The connector commands are the connector doc's own routes, **S**;
@@ -335,7 +335,7 @@ python3 ~/custom-connectors/custom.blender/bin/blender_tools.py glb-census /abs/
 
 ### Desk techniques (interactive only)
 
-Two repertoire techniques from the four-video review (
+Two repertoire techniques from the four-video review (D-735,
 T-7). Both are **interactive-only**: they depend on the viewport,
 the pointer and a hand on the sculpt brush, so they are desk
 repertoire for the user's own sessions and stay **out of every
@@ -372,7 +372,7 @@ bleeding across the seam between pieces. Face sets are sculpt
 isolation, not mesh structure: they cost the model nothing and
 can be reinitialised whenever the piece layout changes.
 
-**Proof owed.** Per  there is no formal test. Proof is one
+**Proof owed.** Per D-735 there is no formal test. Proof is one
 supervised desk task using each technique; the named occasion is
 the brow placement on the T-5 head build (Face Project drape for
 the brow strip, loose-parts face sets for isolating the pieces
@@ -382,9 +382,9 @@ here rather than implied done.
 
 ## RE alignment
 
-### Graphics-enhancement pass ()
+### Graphics-enhancement pass (D-505)
 
-The brief requires the  graphics-enhancement pass convention to
+The brief requires the D-505 graphics-enhancement pass convention to
 be stated wherever asset pipelines are described. Its text is not in
 any staged source available to this leg (the Aseprite leg recorded
 the same gap). **U**: the obligation is recorded at both asset
@@ -406,23 +406,23 @@ a different kind: Rigify's shipped Python (`face.skin_eye` and
 friends) is read statically to learn mechanisms, exactly as Leg 0
 did. Nothing is executed to learn it.
 
-### the engine: what is adopted, adapted, improved
+### Torogao: what is adopted, adapted, improved
 
 The unified engine map names **no Blender row** (**S**:
-`~/app` read in full; the word does not
-appear). Blender enters its world through the map's §5 lumen
-seam: *lumen owns meshes/rigs/textures; the engine references them by id
+`TOROGAO-UNIFIED-ENGINE-MAP.md` read in full; the word does not
+appear). Blender enters Torogao's world through the map's §5 lumen
+seam: *lumen owns meshes/rigs/textures; Torogao references them by id
 and never embeds them in game records*, and character records convert
 out GLB-first. Within that seam:
 
 - **Adopted (mechanisms, via Leg 0):** the channel separation Blender's
   reference eye rig proves — aperture (lid position on the eyeball
   surface) ≠ gaze (eye rotation) ≠ iris scale (a deliberate, separate
-  channel) — as the engine rig parameters; the corner-falloff lid follow
+  channel) — as Torogao rig parameters; the corner-falloff lid follow
   weights (0.2, 0.7) and `1 − (θ/θc)²` falloff; sampling-safe closed
   holds in blink curves (`export_frame_step` discipline on the
   Blender side). Full treatment: `FACIAL-RIGGING.md` → "Blender — RE
-  study and the engine adoption".
+  study and Torogao adoption".
 - **Adapted:** Rigify's rig *shape* (metarig → generated rig, `DEF-`
   deform set, no runtime dependence on the generator) as the pattern
   for lumen's rig records: a rig is data with a deform set and a rest
@@ -444,8 +444,8 @@ out GLB-first. Within that seam:
   project: GLB-first conversion, rig import, texture handling.
   Blender is lumen's workshop tool, invoked through the connector or
   the canonical argv, never a runtime dependency of a shipped game.
-- **the engine** references the results by id (map §5). It never embeds
-  a `.blend`, and no the engine build step requires Blender to be
+- **Torogao** references the results by id (map §5). It never embeds
+  a `.blend`, and no Torogao build step requires Blender to be
   installed on a player's machine.
 
 ## Tiger Style treatment
@@ -466,7 +466,7 @@ former rollback binary (official 5.2.3, staged under the azoth
 tree; SHA-256 of that binary
 `b8b07a190fb25db76aae6de08dbc6c2b3d64e22e82bed6ba90de9545859f3431`,
 **R**, 2026-11-02) was removed with the staged tree, as was the
- pin (official 5.3.0, pinned 2026-11-11). The staged 5.3.0
+D-1315 pin (official 5.3.0, pinned 2026-11-11). The staged 5.3.0
 binary's own SHA-256 was not recorded by the adoption gate —
 **U**; its tarball was verified against the published checksum
 list instead (**R**, gate). The qualified build's identity of
@@ -595,20 +595,20 @@ Alphabetical. Each item is marked **U** at its point of use as well.
   Arch-only trigger — build flags, system Eigen/GCC, or a degenerate
   Jacobian state — is not yet isolated).
 - Azoth's Blender Lab MCP code read (port, `exec` line, no-auth,
-  online-access refusal) — his staged copy no longer exists on the workstation;
+  online-access refusal) — his staged copy no longer exists on primo;
   the pattern is independently confirmed for a different installed
   MCP package, which does not verify his read of the Lab code.
-- Azoth's collection greps beyond diver (rose/phlow/lumen/tackle/fathom
+- Azoth's fleet greps beyond diver (rose/phlow/lumen/tackle/fathom
   Blender references) — diver re-verified **S**; the rest not
   re-grepped.
 - Azoth's manual/API line citations throughout his drafts — the cited
   doc bundle (`~/.local/share/tiger-style/engine-docs/`) is gone from
-  the workstation; citations cannot be re-checked and were not carried as
+  primo; citations cannot be re-checked and were not carried as
   evidence, only as leads.
 - Cross-build determinism beyond the probe scope (pose hashes, large
   scenes, Cycles output; GLB byte equality was measured on one
   trivial scene only).
--  graphics-enhancement pass convention (text not staged).
+- D-505 graphics-enhancement pass convention (text not staged).
 - FBX / USD / Alembic / OBJ / PLY / STL operator behaviour beyond
   existence.
 - GUI behaviour of every kind, including the autoexec trust prompt
@@ -616,6 +616,6 @@ Alphabetical. Each item is marked **U** at its point of use as well.
 - Physics/simulation baking routes and Cycles gate settings (Azoth
   depth notes only).
 - Skinning/weight-op probe results in Azoth's rigging note (his probe
-  scripts are not on the workstation; the note's §4 summary is **A** here).
+  scripts are not on primo; the note's §4 summary is **A** here).
 - `--disable-crash-handler` effect on the 139 exit code.
 - Timers under a manually pumped event loop.

@@ -1,18 +1,18 @@
 # Skill Card: game-2d-author-cel-character-animation
 
-## Description: The estate discipline for drawn, code-specified 2D cel characters: a parametric design spec (proportions, hair locks, clothes branches, draw order) instead of per-scene drawing; the geometric cel rule (shadow pass, base shifted toward the light, rim band, tapered line) with a value-census proof; expressions as data swapped on a drawing; poses as angle data; on-twos snap-and-hold timing; and anime staging with a render-based review loop. Every frame is a pure function of the shot spec.
+## Description: The project discipline for drawn, code-specified 2D cel characters: a parametric design spec (proportions, hair locks, clothes branches, draw order) instead of per-scene drawing; the geometric cel rule (shadow pass, base shifted toward the light, rim band, tapered line) with a value-census proof; expressions as data swapped on a drawing; poses as angle data; on-twos snap-and-hold timing; and anime staging with a render-based review loop. Every frame is a pure function of the shot spec.
 
-This skill is ready for use within the Owner's estate.
+This skill is ready for use within the user's project.
 
-## Owner — the Owner
+## user — the user
 
 ### License/Terms of Use: MIT (adaptation of edenfunf/reelmimic anime-cel, © 2026 ReelMimic contributors)
 
-## Use Case: Building, extending, and animating 2D cel characters and staging drawn-anime shots in estate renderers.
+## Use Case: Building, extending, and animating 2D cel characters and staging drawn-anime shots in project renderers.
 
 ## Requirements / Dependencies:
 
-- An estate 2D renderer under the frozen-spec law (torogao/lumen paths)
+- An project 2D renderer under the frozen-spec law (torogao/lumen paths)
 - The shared cel shading law: game-3d-blender-cel-shading
 - No external engine, no hosted service, no API key
 

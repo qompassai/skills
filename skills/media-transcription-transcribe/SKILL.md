@@ -1,8 +1,9 @@
 ---
 name: media-transcription-transcribe
 description: >
-  Transcribe long video and audio on the workstation with the project's two
-  proven routes (whisper.cpp CPU and GPU torch large-v3):
+  Convert a long recorded video or audio file into a written text
+  transcript on primo — the input is a recording, the output is text.
+  Two proven routes (whisper.cpp CPU and GPU torch large-v3):
   pre-flight against the 3,600 s single-pass cap,
   chunk media over the cap into ~3,300 s WAV segments with a recorded
   chunk map, transcribe chunk by chunk with whisper-cli and the
@@ -13,12 +14,13 @@ description: >
   especially one over an hour, when a single pass is refused, or
   when a transcript needs to stand as a record. Trigger keywords:
   transcribe long video, whisper chunked, large-v3-turbo,
-  transcript pass, 3600 second cap.
+  transcript lane, 3600 second cap.
+metadata:
 ---
 
-# Chunked Transcription — whisper pass for long media
+# Chunked Transcription — whisper lane for long media
 
-Pass: project-general technique. Proven on NSFW-pass tutorial
+Lane: project-general technique. Proven on NSFW-lane tutorial
 corpora; the method itself is content-neutral and applies to any
 long video or audio the project needs as text. Skill-first per the
 project doctrine (2026-10-21): this workflow is a skill, not an
@@ -27,26 +29,26 @@ MCP server.
 **AUDIO SILENCE RULE is binding throughout:** transcription is
 file processing only. Generation, QC, and verification read
 files, metrics, and text — nothing is ever played aloud, on
-the workstation or anywhere else, and nothing autoplays in a deliverable.
-See `~/MEMORY.md` (AUDIO SILENCE RULE, 2026-10-26 / ).
+primo or anywhere else, and nothing autoplays in a deliverable.
+See `~/MEMORY.md` (AUDIO SILENCE RULE, 2026-10-26 / D-186).
 
 ## 1. The verified routes (two proven routes — do not improvise another)
 
 Two routes are proven. Pick by job shape, not preference:
 the CPU route (Route A) is the default for single files and
-short tasks; the GPU torch route (Route B) is the route of
-record for corpus batches on the workstation's A6000. Both share the
+short lanes; the GPU torch route (Route B) is the route of
+record for corpus batches on primo's A6000. Both share the
 §2 cap, §3 pre-flight, §4 chunk/stitch method, §5 loop
 census, and §7 provenance block — only the engine differs.
 
 ### Route A — whisper.cpp, CPU (proven)
 
 - Binary: OpenChatCut's bundled `whisper-cli` (whisper.cpp
-  **1.9.2**) on the workstation at
-  `~/OpenChatCut/public/whisper-cli/linux-x64/whisper-cli`.
+  **1.9.2**) on primo at
+  `~/.GH/Qompass/OpenChatCut/public/whisper-cli/linux-x64/whisper-cli`.
 - Model: `/usr/share/whisper.cpp-model-large-v3-turbo/ggml-large-v3-turbo.bin`
   (large-v3-turbo). CPU, ~2.16x realtime — budget wall-clock
-  accordingly; this is a heavy the workstation job (one heavy job at a
+  accordingly; this is a heavy primo job (one heavy job at a
   time, interactive headroom preserved).
 - Decode: for media over ~1 h, use greedy decode
   (`-bs 1 -bo 1`, `-t 12`). Beam search ran ~0.76x realtime
@@ -56,30 +58,30 @@ census, and §7 provenance block — only the engine differs.
   first (ffmpeg), then transcribe the WAV — never feed the
   container directly.
 - Proven: the seven-video transcript run
-  (`records/`) and the headhack
-  teaser (85 s; `records/`).
-  Also run verbatim 2026-11-25 (anime-nyan pass,
+  (`~/workspace/video-transcripts-20261102/`) and the headhack
+  teaser (85 s; `~/workspace/headhack-20261102/MANIFEST.md`).
+  Also run verbatim 2026-11-25 (anime-nyan lane,
   `~/memory/2026-11-25.md`): 16 kHz mono WAV, ~3,300 s chunks
   under the 3,600 s cap, whisper-cli large-v3-turbo greedy
   (`-bs 1 -bo 1`, `-t 12`), stitched SRT with seam marks,
   per-video MANIFEST.md.
-- The workstation access: `~/bin/the workstation-ssh`, foreground probes
-  or file-mediated detached runs (: background-exec
+- Primo access: `~/workspace/bin/primo-ssh`, foreground probes
+  or file-mediated detached runs (D-567: background-exec
   completions are not evidence; read `.log` / `.done` files).
 
-### Route B — GPU torch, whisper large-v3 on the workstation (proven 2026-11-28)
+### Route B — GPU torch, whisper large-v3 on primo (proven 2026-11-28)
 
 - Engine/model: PyTorch whisper **large-v3** (non-turbo) on
-  the workstation's A6000. Corpus record:
-  `records/`
-  §Transcription step — the project's chunked whisper pass on
-  the workstation (large-v3, `--language ja` for that corpus), under
+  primo's A6000. Corpus record:
+  `~/workspace/hypnosis-video-corpus-20261128/AUDIO-STUDY.md`
+  §Transcription step — the project's chunked whisper lane on
+  primo (large-v3, `--language ja` for that corpus), under
   A6000 one-heavy-queue discipline: transcriptions queue
   behind whatever queue holds the card; they never contend
   with it.
 - **Device-order rule (exactly as `~/TOOLS.md` states it,
-  "The workstation torch CUDA enumeration ≠ nvidia-smi order",
-  proven 2026-11-28):** On the workstation, PyTorch enumerates the
+  "Primo torch CUDA enumeration ≠ nvidia-smi order",
+  proven 2026-11-28):** On primo, PyTorch enumerates the
   A6000 as `cuda:0` and the 4070 Laptop as `cuda:1` — the
   OPPOSITE of nvidia-smi's index order. A whisper large-v3
   run launched with `CUDA_VISIBLE_DEVICES=1` (intending the
@@ -89,7 +91,7 @@ census, and §7 provenance block — only the engine differs.
   direct torch probe (`torch.cuda.get_device_name`) rather
   than trusting nvidia-smi indices.
 - Proven: corrected run passed **14/14** (video-corpus audio
-  transcription pass, 2026-11-28).
+  transcription lane, 2026-11-28).
 - Selection rule: use Route B for corpus batches where the
   A6000 queue is available; use Route A when the GPU queue
   is held or the job is a single short file. Never select a
@@ -97,12 +99,12 @@ census, and §7 provenance block — only the engine differs.
 
 ## 2. Hard constraint — the 3,600 s cap
 
-- The single-pass pass **refuses media over 3,600 s** at
+- The single-pass lane **refuses media over 3,600 s** at
   pre-flight. Proven: the 72,373 s Kenny Praise video was
   refused on exactly this ground.
 - Long media **must** be chunked (§4). Do not attempt a single
   pass over the cap, and do not raise the cap by editing
-  around it — the cap is the task's contract, not a setting.
+  around it — the cap is the lane's contract, not a setting.
 - **YouTube timedtext / captions is NOT a route:** that endpoint
   returned HTTP 429 and was stopped per the provider hard-stop
   rule. Transcribe from the media file, never from caption
@@ -111,13 +113,13 @@ census, and §7 provenance block — only the engine differs.
 ## 3. Pre-flight
 
 1. `ffprobe` the media: duration, streams, codecs. Record the
-   duration to the second — it decides the task and later
+   duration to the second — it decides the lane and later
    anchors the provenance block.
 2. Hash the media (`sha256sum`). The hash is the transcript's
    identity; a transcript that cannot name its source hash is
    not a record (§7).
 3. Decide: **under 3,600 s → single pass** (§4 steps minus the
-   chunking); **over 3,600 s → chunked pass**, no exceptions.
+   chunking); **over 3,600 s → chunked lane**, no exceptions.
 
 ## 4. The method
 
@@ -126,7 +128,7 @@ census, and §7 provenance block — only the engine differs.
    may be cleaned at task end once transcripts are verified.
 2. **Chunk (over-cap media only).** Split the WAV into chunks
    of **at most ~3,300 s** — under the cap with margin; the
-    headhack brief used the ~55-minute rule of thumb.
+   D-607 headhack brief used the ~55-minute rule of thumb.
    Record every cut in a **chunk map**: chunk id, source
    start/end (to the second), chunk WAV path. Prefer
    silence-adjacent cuts when a silence map is cheap to
@@ -134,7 +136,7 @@ census, and §7 provenance block — only the engine differs.
    stitching carries overlap handling (step 4).
 3. **Transcribe.** Run each chunk through the chosen §1
    route, **one chunk at a time** (one heavy job at a time on
-   the workstation; on Route B, one A6000 queue at a time). Keep per-chunk output separate — `.txt` always,
+   primo; on Route B, one A6000 queue at a time). Keep per-chunk output separate — `.txt` always,
    plus `.srt` / `.json` where timestamps matter. Never merge
    before stitching; per-chunk files are the audit trail.
 4. **Stitch.** Concatenate chunk transcripts in chunk-map
@@ -170,13 +172,13 @@ how much narration a transcript actually holds. The census
 measures the loop share so the manifest can state the
 recoverable share beside the stitch verify.
 
-- **When it runs:** on every transcript this task ships,
+- **When it runs:** on every transcript this lane ships,
   after stitching and verification (§4 steps 4–5), over the
   per-chunk outputs and the stitched transcript alike. It
   takes seconds and reads files only — the silence rule
   applies unchanged.
 - **Tool:** `scripts/loop_census.py` in this skill directory.
-  Give it a task video directory (`transcript.srt` plus
+  Give it a lane video directory (`transcript.srt` plus
   `chunks/chunk<N>.srt`), or `--file` for explicit `.srt` /
   `.txt` / `.json` segment files. `--manifest` emits the
   manifest lines. The tool prints counts and shares only —
@@ -233,7 +235,7 @@ recoverable share beside the stitch verify.
   (`[unclear]` / `[inaudible]` with timestamps where known).
   Whisper hallucinates fluently on silence and noise — a
   fluent span over a silent stretch is a suspect, not a find.
-- Report the task honestly: single-pass results are proven
+- Report the lane honestly: single-pass results are proven
   output; a first chunked run is reported as a first run,
   with its chunk map, until its seams have been checked.
 
@@ -259,14 +261,14 @@ is never cited as one.
   first-batch files on the 8 GB 4070.
 - **Proven:** the chunked path (§4 steps 2–5). First
   end-to-end runs: the six-episode Fitness Girl playlist
-  extraction (2026-11-02/03, the workstation
-  `~/app`; five
+  extraction (2026-11-02/03, primo
+  `~/.local/share/pax/playlist-extraction-20261102/`; five
   videos chunked at ~3,300 s, one single-pass, every stitch
   verify recorded in its MANIFEST.md), alongside the
-  **Anime Nyan** series and the  headhack tutorials.
+  **Anime Nyan** series and the D-607 headhack tutorials.
 - **Loop census proven (2026-11-03, adaptation target
   T-8):** `scripts/loop_census.py` (§5) run over the Fitness
-  Girl playlist's transcripts on the workstation reproduced the
+  Girl playlist's transcripts on primo reproduced the
   hand-measured per-episode loop shares. Where the hand
   pass recorded exact segment counts, the census matches
   them exactly — episodes 2, 3, 5, 6: 890, 2,752, 1,074,
@@ -274,5 +276,5 @@ is never cited as one.
   the hand pass recorded only approximate shares, the
   census lands within half a point — episode 1: 52.5%
   against ≈52%; episode 4: 75.4% against ≈75%. The census
-  lines are recorded in all six episodes' the workstation
+  lines are recorded in all six episodes' primo
   MANIFEST.md files, directly under `stitch_verify`.

@@ -1,0 +1,1 @@
+Renderer brief: offscreen-capable triangle renderer for torogao-render3d tooling; must run on the primo A6000 and the 4070 laptop card; synchronization2 preferred; push constants expected to stay small; no swapchain in the first milestone.

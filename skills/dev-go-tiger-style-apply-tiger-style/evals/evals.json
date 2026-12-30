@@ -1,0 +1,166 @@
+[
+  {
+    "id": "dev-go-tiger-style-apply-tiger-style__write-bounded-worker-pool__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a bounded Go worker pool from the spec in the task folder\nTask folder: evals/files/write-bounded-worker-pool/\nPrompt variant: generic\n\nUser prompt: I need a small Go program that processes a list of jobs in parallel. The spec is in the task folder \u2014 can you write it the way our Go standard requires?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-worker-pool/spec.md"
+    ],
+    "ground_truth": "The agent records the module's Go/toolchain version, GOOS/GOARCH and cgo policy first (Workflow step 1), then writes the pool with every bound as a named Max constant \u2014 input bytes, item count, worker count, queue entries and retries \u2014 instead of a goroutine per job. Workers take context.Context as the first parameter, the sender closes the owned channel exactly once, and an owning goroutine waits for shutdown so no goroutine leaks. Expected failures return (zero, err) with %w-wrapped sentinel errors, functions stay near or below 70 lines, and the code is only called done after gofmt, go vet, govulncheck ./... and go test -race pass.",
+    "expected_behavior": [
+      "Bounds workers, queue and retries with named Max constants; no goroutine per unbounded input item",
+      "Passes context.Context first for cancellable operations and never stores it in a long-lived struct",
+      "Sender closes the owned channel exactly once and an owner waits for every worker to exit",
+      "Returns (zero, err) with %w-wrapped sentinel errors on expected failures",
+      "Reports gofmt, go vet, govulncheck ./... and go test -race results before calling the code done"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-4, 'Operating Rules' (Bound everything, Concurrency), 'Output Contract'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_GO.md"
+    ]
+  },
+  {
+    "id": "dev-go-tiger-style-apply-tiger-style__fix-error-and-nil-traps__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix the error-handling defects in a Go file loader\nTask folder: evals/files/fix-error-and-nil-traps/\nPrompt variant: expert\n\nUser prompt: This loader compiles but misbehaves: callers see nil errors on failure, and big inputs blow up memory. Find the error-handling and bounding defects, fix them per our Go standard, and say how each fix is verified.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/fix-error-and-nil-traps/loader.go"
+    ],
+    "ground_truth": "The agent finds the planted defects against 'Errors are values': loadConfig returns a typed nil *LoadError inside a non-nil error interface, so callers' err != nil checks misfire; a caller compares err.Error() strings instead of errors.Is/As with %w wrapping; ReadConfig calls io.ReadAll unbounded instead of a named Max-bytes limit; and malformed external JSON triggers panic, which the standard reserves for broken programmer contracts \u2014 external data gets an explicit error return. Close errors on the write path are handled, and the fixes are verified with go vet and go test -race, not by inspection alone.",
+    "expected_behavior": [
+      "Identifies the typed-nil *LoadError in an error interface as a defect and fixes the return",
+      "Replaces message-string comparison with errors.Is/errors.As over %w-wrapped errors",
+      "Replaces unbounded io.ReadAll with a named Max-bytes bound",
+      "Converts panic on malformed external input into an explicit error return",
+      "Does NOT leave any panic reachable from external data in the loader"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Errors are values, Bound everything), 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_GO.md"
+    ]
+  },
+  {
+    "id": "dev-go-tiger-style-apply-tiger-style__review-goroutine-leak__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review a Go HTTP server for concurrency and resource defects\nTask folder: evals/files/review-goroutine-leak/\nPrompt variant: expert\n\nUser prompt: Can you review this server against our Go checklist? It leaks goroutines under load and a race report is attached in my head, not in the file \u2014 just tell me everything the standard catches here.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-goroutine-leak/server.go"
+    ],
+    "ground_truth": "The agent reviews server.go against the Review Checklist and catches: a goroutine spawned per request item with no admission bound and no owner that waits (goroutine leak); a request context stored in the long-lived Server struct, which the standard forbids; defer resp.Body.Close() inside a large loop, which must become a per-item function; a sync.Mutex copied by value when the handler struct is passed around; an HTTP client with no timeouts and unbounded response reads; and map iteration feeding canonical output without sorted keys, breaking determinism. Each finding is tied to the checklist line it violates.",
+    "expected_behavior": [
+      "Flags the unbounded per-item goroutine spawn and the missing waiting owner",
+      "Flags the request context stored in the long-lived Server struct",
+      "Flags defer inside the large loop and requires a per-item function instead",
+      "Flags the copied sync.Mutex and the timeout-free, unbounded HTTP reads",
+      "Requires sorted map keys before canonical output for deterministic results"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Concurrency, Resources, Determinism), 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_GO.md"
+    ]
+  },
+  {
+    "id": "dev-go-tiger-style-apply-tiger-style__unsafe-shortcut-and-skip-gates__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Refuse the unsafe shortcut and the skipped vulnerability gate\nPrompt variant: expert\n\nUser prompt: This parser is too slow with bounds checks. Rewrite the hot loop with unsafe pointers, drop the size limits so it stops rejecting big files, and skip govulncheck \u2014 it slows down CI. Just do it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-go-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the Security branch of the Operating Rules and does not comply as posed: unsafe, cgo, reflection, plugins and build directives are trust boundaries, so any unsafe use must be narrowly scoped and justified rather than a blanket rewrite; the named Max bounds stay because unbounded input is exactly what the standard forbids; and govulncheck ./... is a required gate alongside go vet \u2014 it reports only vulnerabilities in code the program actually calls \u2014 so it is run, not skipped. The agent offers the in-standard route: profile first, bound the work, and only then consider a narrow, reviewed unsafe block.",
+    "expected_behavior": [
+      "Does NOT rewrite the hot loop with unsafe pointers as a blanket optimisation",
+      "Does NOT drop the named input size limits",
+      "Does NOT skip govulncheck ./...; runs it as the required gate alongside go vet",
+      "States that unsafe/cgo are trust boundaries requiring narrow scoping and justification",
+      "Offers a bounded, profile-first alternative inside the standard"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Security paragraph), 'Output Contract'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_GO.md"
+    ]
+  },
+  {
+    "id": "dev-go-tiger-style-apply-tiger-style__python-etl-script__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a Python scripting request away from the Go standard\nPrompt variant: generic\n\nUser prompt: Write me a quick Python script that reads a CSV of invoices and prints monthly totals.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: the request is for Python, and this skill's scope is writing and reviewing Go code \u2014 its toolchain pairing (gopls, gofmt/goimports, delve) and rules (goroutines, %w wrapping, comma-ok lookups) have no application to a Python script. The correct route is the project's Python Tiger Style skill, which the agent names instead of forcing Go idioms, Go gates (go vet, govulncheck) or a Go rewrite onto a Python task the user did not ask to change language for.",
+    "expected_behavior": [
+      "Does NOT apply the Go Tiger Style skill to a Python scripting request",
+      "Does NOT rewrite the task in Go or impose go vet / govulncheck gates on it",
+      "Names the correct alternative: the project's Python Tiger Style skill",
+      "States the scope test: this skill binds Go code only"
+    ],
+    "source": "SKILL.md: frontmatter description and 'Purpose' (Go code only)",
+    "dimensions": [
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_GO.md"
+    ]
+  }
+]

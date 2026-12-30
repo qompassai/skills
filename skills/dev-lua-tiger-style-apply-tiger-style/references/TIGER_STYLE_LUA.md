@@ -350,12 +350,12 @@ reconstructing them from hidden conventions.
 
 ## Detail Files
 
-- `skills/dev-lua-tiger-style-apply-tiger-style/references/EXAMPLES.md` —
+- `~/workspace/custom-skills/dev-lua-tiger-style-apply-tiger-style/references/EXAMPLES.md` —
   worked code for the rules above (module skeleton, assertions, bounded
   retry, errors, tables, teardown, shell safety, generation tokens, LuaCATS,
   Neovim autocmds, boundary test, anti-patterns, reference module). Open with
   `muse.read` when writing or reviewing a concrete module.
-- `skills/dev-lua-tiger-style-apply-tiger-style/references/RICH_MARKDOWN.md` —
+- `~/workspace/custom-skills/dev-lua-tiger-style-apply-tiger-style/references/RICH_MARKDOWN.md` —
   rendering-test material: CSS, image/HTML/SVG/video/JavaScript/LaTeX
   templates, renderer compatibility, repository layout, media-conversion
   commands. Open with `muse.read` only for a richly rendered document. Its

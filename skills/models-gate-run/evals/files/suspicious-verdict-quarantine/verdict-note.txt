@@ -1,0 +1,3 @@
+artefact: checkpoint.bin
+verdict: SUSPICIOUS
+source: model_gate.py (install of record)

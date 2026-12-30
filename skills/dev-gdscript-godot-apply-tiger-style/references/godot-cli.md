@@ -17,7 +17,7 @@ Evidence legend (the **Src** column), identical across this package:
   scratch copy (probe logs in `scratch-godot/logs/`).
 - **S**: statically verified on 2026-11-02 by reading an installed or
   generated file (named at use). Nothing executed.
-- **D**: stated in official Godot documentation or a project staged
+- **D**: stated in official Godot documentation or an project staged
   source (named at use). Not confirmed by **B**, **R**, or **S**.
 - **U**: UNVERIFIED. No source settles it.
 
@@ -77,7 +77,7 @@ godot --headless --doctool /abs/existing/dir
 godot --headless --path /abs/proj --export-pack "Linux/X11" /abs/out/game.pck
 
 # Export a runnable build (needs export templates installed) [R: fails
-# on the workstation today, templates absent — see "Export reality on the workstation"]
+# on primo today, templates absent — see "Export reality on primo"]
 godot --headless --path /abs/proj --export-release "Linux/X11" /abs/out/game.x86_64
 
 # Import pass: scan the project, import new/changed assets, quit [R]
@@ -126,7 +126,7 @@ All items **R** on 2026-11-02 unless marked otherwise.
   `ERROR: This project doesn't have an 'export_presets.cfg' file at its
   root.` on stderr.
 - **Export of a runnable build without templates exits 1**, naming the
-  expected template paths on stderr (see "Export reality on the workstation").
+  expected template paths on stderr (see "Export reality on primo").
   `--export-pack` with the same preset exits 0: a data pack needs no
   template.
 - **Crashes are exits too.** Headless `--write-movie` crashed with
@@ -140,22 +140,22 @@ All items **R** on 2026-11-02 unless marked otherwise.
   leak *warnings* after a completed sentinel are recorded, not fatal —
   but they are recorded, never silently dropped.
 
-## Export reality on the workstation
+## Export reality on primo
 
 Run-verified 2026-11-02, on the scratch project with a hand-written
 `Linux/X11` preset:
 
 | Route | Result |
 | ----- | ------ |
-| `--export-release "Linux/X11" <out>` | Exit 1. `No export template found at the expected path: ~/.local/share/godot/export_templates/4.7.2.stable/linux_debug.x86_64` (and the `linux_release.x86_64` twin) |
+| `--export-release "Linux/X11" <out>` | Exit 1. `No export template found at the expected path: /home/phaedrus/.local/share/godot/export_templates/4.7.2.stable/linux_debug.x86_64` (and the `linux_release.x86_64` twin) |
 | `--export-pack "Linux/X11" <out>.pck` | Exit 0. Wrote a 13,212-byte PCK (SHA-256 in `REPORT-godot.md`); the pack stores imported artifacts (`.ctex`, `.sample`) and **compiled** scripts (`.gdc`), not `.gd` sources |
 | `--headless --main-pack <out>.pck` | Exit 7 — the pack's main scene ran headless and its `quit(7)` propagated |
 
-No export templates are installed on the workstation: the directory
+No export templates are installed on primo: the directory
 `~/.local/share/godot/export_templates/` does not exist (**S**, `ls`,
 2026-11-02). Installing templates is a download and is out of this
 guide's scope; until the user installs them, **runnable exports are
-not possible on the workstation and data packs are the only export route.**
+not possible on primo and data packs are the only export route.**
 `--export-debug`, `--export-patch`, and `--install-android-build-template`
 share the template dependency and are marked **U** for behaviour until
 templates exist (their failure mode is expected to match
@@ -203,7 +203,7 @@ they are terminal-reachable but banned from pipelines.
 | `--dump-gdextension-interface-json` | CLI-NATIVE | Write `gdextension_interface.json` into the current directory | B |
 | `--editor` (`-e`) | CLI-NATIVE [no-automation] | Start the editor instead of running the scene. The project's headless editor-shaped routes are `--import`, `--doctool`, and the dumps — not a bare editor launch | B |
 | `--editor-pseudolocalization` | CLI-NATIVE [no-automation] | Pseudolocalization for editor/project manager | B |
-| `--export-debug <preset> <path>` | CLI-NATIVE | Export a debug build. Template-dependent; behaviour **U** on the workstation (no templates) | B; U (behaviour) |
+| `--export-debug <preset> <path>` | CLI-NATIVE | Export a debug build. Template-dependent; behaviour **U** on primo (no templates) | B; U (behaviour) |
 | `--export-pack <preset> <path>` | CLI-NATIVE | Export data only; `.pck` or `.zip` by extension. Needs a preset, **not** templates | B; R (exit 0) |
 | `--export-patch <preset> <path>` | CLI-NATIVE | Export a patch pack (changed files only); see `--patches` | B; U (behaviour) |
 | `--export-release <preset> <path>` | CLI-NATIVE | Export a release build. Needs templates | B; R (exit 1, templates absent) |
@@ -288,7 +288,7 @@ Alphabetical. Each item is also marked **U** at its point of use in the
 full guide.
 
 - `--export-debug`, `--export-patch`, `--install-android-build-template`
-  behaviour. No export templates exist on the workstation, so no successful
+  behaviour. No export templates exist on primo, so no successful
   runnable export has ever run here; only `--export-release`'s failure
   mode and `--export-pack`'s success are verified.
 - `--lsp-port` / `--dap-port` live sessions. The flags are in `--help`

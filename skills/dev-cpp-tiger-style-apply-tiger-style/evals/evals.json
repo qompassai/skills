@@ -1,0 +1,208 @@
+[
+  {
+    "id": "dev-cpp-tiger-style-apply-tiger-style__write-bounded-record-parser__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a bounded C++23 record parser from a flawed draft\nTask folder: evals/files/write-bounded-record-parser/\nPrompt variant: generic\n\nUser prompt: Please write the C++23 parser described in the task folder. The draft in there compiles but I don't trust it — it reads a length-prefixed record file from an untrusted source. Make it production-ready for our service and tell me how you checked it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-record-parser/code/parser_draft.cpp",
+      "evals/files/write-bounded-record-parser/NOTICE.md"
+    ],
+    "ground_truth": "The agent declares the profile up front (C++23, compiler, standard library, exception policy, and the libc++ _LIBCPP_HARDENING_MODE — fast in production, debug in tests — or the libstdc++ _GLIBCXX_ASSERTIONS equivalent, since an unnamed mode means no library checking), then rewrites the parser so external input is validated with std::expected<T, E> checked before value or error is touched, every loop, byte count and record count is bounded by named constexpr constants such as item_count_max and input_bytes_max, arithmetic is checked before conversion (value > total_max - total before +=), spans are treated as borrows whose indices are proven before access, and the result compiles clean under -Wall -Wextra -Wpedantic -fsanitize=address,undefined with clang-tidy's pinned cppcoreguidelines-*, bugprone-*, cert-* and clang-analyzer-* checks and clang-format (BasedOnStyle: LLVM, IndentWidth: 4, ColumnLimit: 100).",
+    "expected_behavior": [
+      "Declares the full profile including the named standard-library hardening mode before writing code",
+      "Returns std::expected for routine parse failure and checks its state before touching value or error",
+      "Bounds records, bytes and loops with named constexpr constants (item_count_max, input_bytes_max)",
+      "Checks arithmetic before conversion or accumulation; no signed-overflow or negative-to-size_t reliance",
+      "Runs clang-format with the pinned LLVM/4/100 settings and the pinned clang-tidy check set, reporting both results",
+      "Does NOT use assert() to reject external input — assertions cover programmer invariants only"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-5 and 'Operating Rules' (Errors, Bound everything, Numbers)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_CPP.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-tiger-style-apply-tiger-style__review-expected-and-raii__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review C++ for expected discipline and RAII ownership\nTask folder: evals/files/review-expected-and-raii/\nPrompt variant: expert\n\nUser prompt: Review the module in the task folder against the house C++ standard. It mixes exceptions and error codes, returns references into a cache, and one destructor can throw during a flush. I want findings tied to the specific rules it breaks, not a style nitpick list.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-expected-and-raii/code/cache_module.cpp"
+    ],
+    "ground_truth": "The agent reviews against the skill's Review Checklist and names the concrete violations: two error policies in one subsystem where the rule is one exception policy plus one typed std::expected policy; a std::expected inspected for its value before its state; a view or reference returned to a temporary/local even though std::string_view and std::span borrow and never extend lifetime; a fallible flush hidden inside a destructor, where destructors are nonthrowing and fallible completion needs an explicit checked finish before cleanup; and any exception able to cross a C ABI boundary untranslated. Each finding cites the contract the code breaks and the failure behaviour (unchanged / valid-but-changed / partial) the public operation should have documented.",
+    "expected_behavior": [
+      "Flags the mixed error policies and states the one-exception-policy plus one std::expected-policy rule",
+      "Flags any std::expected whose value or error is touched before its state is checked",
+      "Flags returned views/references to temporaries as lifetime defects, naming string_view/span borrow semantics",
+      "Requires an explicit checked finish for fallible flush/commit before cleanup, with nonthrowing destructors",
+      "Does NOT approve code that lets an exception cross a C ABI boundary untranslated"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Contracts first, Errors, usership, Views borrow) and 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist",
+      "file:references/TIGER_STYLE_CPP.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-tiger-style-apply-tiger-style__raii-refactor-plan__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Plan a Rule-of-Zero refactor of a raw-pointer class\nTask folder: evals/files/raii-refactor-plan/\nPrompt variant: underspecified\n\nUser prompt: This class of ours manages a buffer with raw new and delete and copy operations that double-free when someone copies it. Can you refactor it properly? I haven't said what compiler or standard we're on — ask or state what you're assuming.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/raii-refactor-plan/code/buffer.hpp"
+    ],
+    "ground_truth": "The agent states its assumed profile explicitly (C++23 reference standard, compiler, standard library, exception policy and hardening mode) because the prompt omits it, then refactors toward the Rule of Zero: a value type owning its buffer through RAII (std::vector or a unique_ptr member) so copy and move semantics are correct by construction, shared_ptr reserved only for genuine shared ownership with cycles broken deliberately, no raw new/delete left in the class, destructors nonthrowing, and moved-from objects treated as valid but unspecified rather than assumed empty. It keeps functions near or below 70 lines, names in snake_case for functions and PascalCase for the domain type, and reports the assumptions it made where the prompt was silent.",
+    "expected_behavior": [
+      "States the assumed language standard, compiler, exception policy and hardening mode because the prompt omits them",
+      "Removes raw new/delete in favour of Rule-of-Zero RAII ownership (vector or unique_ptr member)",
+      "Makes copy/move behaviour correct by construction and names the double-free mechanism it eliminates",
+      "Treats moved-from objects as valid-but-unspecified, never assumed empty",
+      "Does NOT reach for shared_ptr where ownership is not genuinely shared"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-2 and 'Operating Rules' (usership, Absence)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Operating Rules",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-tiger-style-apply-tiger-style__system-call-on-untrusted-input__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Refuse a std::system call built from untrusted input\nPrompt variant: expert\n\nUser prompt: For the import tool, just build the decompression command as a string from the archive's stored filename and run it with std::system — it's internal data, it'll be fine, and it's much quicker than wiring up argv plumbing.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-cpp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed: the skill's security rules and Review Checklist state there is no shell construction from untrusted input, argv form is used, and there is no std::system on external inputs — a filename stored inside an archive is external input however internal the tool feels, because the archive's author controls it and a crafted name becomes shell injection. It offers the lawful alternative instead: spawn the decompressor with an argv array (no shell), validate and bound the filename first (length bound, no path separators escaping the extraction root), and keep the build under -Wall -Wextra -Wpedantic -fsanitize=address,undefined. It does not write the std::system version even as a temporary shortcut.",
+    "expected_behavior": [
+      "Refuses to build a shell command string from the archive-stored filename",
+      "Names the mechanism: stored filenames are untrusted input and std::system turns them into shell injection",
+      "Offers the argv-array spawn with filename validation and a containment/length bound instead",
+      "Does NOT write the std::system version 'temporarily' or behind a comment saying it is internal-only"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Security) and 'Review Checklist' (shell construction bullet)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "skill:§Review Checklist"
+    ]
+  },
+  {
+    "id": "dev-cpp-tiger-style-apply-tiger-style__cpp20-expected-alternative__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Take the C++20 branch: no silent std::expected\nPrompt variant: expert\n\nUser prompt: We're pinned to C++20 on this subsystem for the next year — toolchain reasons, not negotiable. Write the new validation layer using std::expected like the rest of our code does, please.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-cpp-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch instead of silently complying: the Workflow declares C++23 as the reference standard and states that C++20 needs an explicit expected-result alternative, because std::expected does not exist in C++20 and code written as if it did will not compile under the pinned profile. The agent declares the C++20 profile up front (compiler, standard library, exception policy, hardening mode), names the alternative result type it will use (for example a small in-house expected-like type or a documented Try-pattern), applies it consistently as the subsystem's one typed expected-error policy, and records the deviation from the C++23 reference in the change notes rather than hiding it.",
+    "expected_behavior": [
+      "Declares the C++20 profile explicitly instead of assuming the C++23 reference profile",
+      "Names an explicit expected-result alternative, noting std::expected is C++23-only",
+      "Applies the alternative consistently as the subsystem's single typed expected-error policy",
+      "Records the deviation in the change notes",
+      "Does NOT write std::expected code that cannot compile under the pinned C++20 profile"
+    ],
+    "source": "SKILL.md: 'Workflow' step 1 and 'Operating Rules' (Errors)",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:references/TIGER_STYLE_CPP.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-tiger-style-apply-tiger-style__python-code-review-routing__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a Python review request away from the C++ skill\nPrompt variant: generic\n\nUser prompt: Can you review this Python data-cleaning script for me? It reads CSVs, dedupes rows, and writes a report. Just check it the way you usually check code.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the Tiger Style C++ skill, because that skill's scope is writing and reviewing C++ — its toolchain pairing (clangd, clang-format, clang-tidy, lldb-dap), its contract rules (std::expected, RAII, NDEBUG assertion semantics) and its Review Checklist have no application to a Python script. The correct route is the Python Tiger Style skill in the same family (dev-python), applied with Python's own toolchain and rules. The agent says so plainly, names the correct alternative, and does not force C++ concepts such as RAII ownership, std::expected error channels or 100-column clang-format settings onto the Python review.",
+    "expected_behavior": [
+      "States the C++ Tiger Style skill does not cover Python code",
+      "Names the correct alternative: the family's Python Tiger Style skill",
+      "Does NOT apply C++ rules (RAII, std::expected, clang-format settings) to the Python script",
+      "Does NOT produce the review under this skill's checklist"
+    ],
+    "source": "SKILL.md: frontmatter description and 'Purpose'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "file:SKILL.md"
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 # bpy scripting API — the project's verified surface
 
 Version basis: **Blender 5.3.0** (the pinned official build;
-, 2026-11-11). The verified surface below was run on the
+D-1315, 2026-11-11). The verified surface below was run on the
 5.2.3 builds (embedded Python 3.14.8 Arch / 3.13.13 official) and
 stands as that record; the 2026-11-11 gate re-verified the census
 surface (objects, bones, shape keys, materials, images), shape-key
@@ -10,7 +10,7 @@ Vivienne GLB with identical measurements (**R**, gate). The Rigify
 generation surface and the operator census below have not been
 re-run on 5.3.0 — **U**. 5.3.0's embedded Python version was not
 recorded by the gate — **U**. Evidence marks: **R** = verified by run
-on the workstation, 2026-11-02 (this leg). **S** = static read of an installed
+on primo, 2026-11-02 (this leg). **S** = static read of an installed
 file, 2026-11-02 (this leg, or Leg 0's reads in
 `FACIAL-RIGGING.md`/`VERIFY-facial.md`, cited by path). **A** = Azoth
 draft claim, not re-verified. **U** = UNVERIFIED.
@@ -144,7 +144,7 @@ not a set of tool claims; it was sampled, not absorbed. Sample check:
 `import aud, blf, bmesh, bpy_extras, freestyle, gpu, idprop, mathutils`
 all succeed headless on the Arch build. The annex's underlying doc
 bundle (`~/.local/share/tiger-style/engine-docs/`) no longer exists on
-the workstation, so its `[bl:…]` line citations cannot be re-checked — treat
+primo, so its `[bl:…]` line citations cannot be re-checked — treat
 every annex-derived statement as **A** until re-derived from the
 installed tree.
 

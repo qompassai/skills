@@ -14,7 +14,7 @@ not an official Odin or TigerBeetle standard.
 | Memory | Explicit owner, allocator, lifetime, aggregate limit |
 | Formatting | Four-space house style, 100-column target; odinfmt (from ols) via reviewed `odinfmt.json` — house values differ from ols example defaults, set explicitly |
 | Function size | Review ordinary procedures above 70 physical lines |
-| Primary hosts | Arch Linux x86-64; tested Linux aarch64, macOS, Windows tasks as required |
+| Primary hosts | Arch Linux x86-64; tested Linux aarch64, macOS, Windows lanes as required |
 | Product scope | Desktop/native components and services; mobile/browser needs explicit target evidence |
 | Review date | 2026-10-14; target support is a dated snapshot |
 
@@ -38,7 +38,7 @@ affected targets, owner, compensating check, and removal condition; no blanket
 A CPU architecture is not a deployment target: record OS, ABI, object format, libc, minimum
 SDK/runtime, native libraries, graphics/compute APIs, and package format separately. Never
 infer Android from Linux ARM64, iOS from macOS ARM64, or Windows ARM64 from Linux/macOS ARM64.
-Baseline pass Linux x86-64; Linux aarch64 (incl. tested Jetson) and Windows x86-64 (reviewed
+Baseline lane Linux x86-64; Linux aarch64 (incl. tested Jetson) and Windows x86-64 (reviewed
 MSVC/SDK) native with own evidence; Windows ARM64 conditional, not claimed; macOS ARM64
 released (x86-64 source-only, out of CI/releases from dev-2026-10); Android/iOS Kotlin/Swift
 shell + remote service; browser reviewed Wasm or remote API. “Conditional” ≠ impossible — no
@@ -47,7 +47,7 @@ from the pinned target list/help with pinned sysroot/foreign libraries and a dep
 baseline, not the build host's; build success ≠ runtime test, emulation validates no
 GPU/driver/real-time/device behavior. One component owns each stateful device (camera, GPU
 stream, fd, model); IPC (socket/HTTP by trust) to cut coupling, no new transport without need.
-Pass table, full-stack split, client forms: `platforms-and-full-stack.md` (same directory).
+Lane table, full-stack split, client forms: `platforms-and-full-stack.md` (same directory).
 
 ## 3. Toolchains and build trust
 
@@ -55,7 +55,7 @@ Pin compiler release/full commit, matching collections, linker, and external SDK
 revisions; inventory `base`/`core`/`vendor` as one compatibility set, never mix a new
 compiler with an old ODIN_ROOT, and record ODIN_ROOT in reproducibility diagnostics. Use a
 reviewed LLVM/linker compatible with the pin; Windows SDK/MSVC and Apple SDK in their CI
-tasks; never let workstation libraries leak into a cross build
+lanes; never let workstation libraries leak into a cross build
 ([build prerequisites](https://odin-lang.org/docs/install/)). Dated facts (2026-10-14):
 then-current release dev-2026-10 (monthly); source builds LLVM 17–22; Unix links via system
 Clang; Windows needs MSVC + SDK, `radlink` default linker from dev-2026-10; `ols` tracks
@@ -199,7 +199,7 @@ privileges, never root for one device permission. Full: `foreign-security-os.md`
 
 ## 12. Jetson, accelerators, performance — in brief
 
-Linux ARM64 pass for Orin Nano/AGX Orin, validated on the actual board, carrier, Jetson
+Linux ARM64 lane for Orin Nano/AGX Orin, validated on the actual board, carrier, Jetson
 Linux/JetPack, and devices; aarch64 codegen proves neither camera/GPU compatibility nor CUDA
 kernels — use a reviewed CUDA/TensorRT adapter. Async launch returns while the GPU may still
 access memory: completion evidence before reuse/free/arena reset; cancellation may stop
@@ -272,8 +272,8 @@ exceptions, and evidence together.
 
 Sibling files in this `references/` directory; open with `muse.read` when:
 
-- `platforms-and-full-stack.md` — pass/evidence table, full-stack split, client design; choosing a target or splitting languages/clients.
+- `platforms-and-full-stack.md` — lane/evidence table, full-stack split, client design; choosing a target or splitting languages/clients.
 - `foreign-security-os.md` — C ABI contract, JNI/Kotlin-Native/Rust/Lua/Wasm paths, protocol security/persistence, OS/containment/subprocess/durable-update rules; foreign/protocol/OS design.
 - `jetson-and-performance.md` — accelerator ownership/completion, memory-budget formula, board tests, measurement/reproducibility; Jetson work or performance claims.
 - `reference-package.md` — complete `bounded_bytes.odin` + tests/caveats; adapting that pattern.
-- `testing-packaging-editor.md` — pass evidence, `core:testing` defines, flags/sanitizers, packaging/signing, ols/odinfmt; gates, packaging, editor setup.
+- `testing-packaging-editor.md` — lane evidence, `core:testing` defines, flags/sanitizers, packaging/signing, ols/odinfmt; gates, packaging, editor setup.

@@ -1,15 +1,25 @@
 ---
 name: media-podcasts-produce
 description: >
-  Research, script, and produce a podcast episode, briefing, or narrated
-  summary with one or more voices, then deliver, publish, or schedule it
-  within the scope the user authorised. Use for podcast episodes, audio
-  briefings, narrated summaries, recurring shows, and multi-voice audio
-  stories. Use a plain spoken-audio method instead for a single voice
-  message or a word-for-word reading.
+  Produce a finished podcast episode as a publishable programme:
+  research the topic, write a script for one or more named speakers,
+  synthesize the script into episode audio, generate cover art, and
+  enter the episode in the episode catalogue, then deliver it, publish
+  it to a syndication feed, or schedule a recurring series, within the
+  scope the user authorised. Input is a topic or brief; output is a
+  complete episode audio file with its duration and catalogue entry.
+  Not a one-off spoken rendering of text already written, and not
+  converting an existing recording into text.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  adapted_from: "platform-bundled skill 'generate_podcast', method-only, 2026-12-17"
 ---
 
 # Podcast Production
+
+## What this skill makes
+
+A finished episode is a scripted listening programme, not a reading. Named hosts talk the subject through in dialogue — one explains, one asks the listener's questions — in a few segments joined by natural handoffs, closing on the takeaway. The script is written for the ear from the episode's material: a topic, a brief, or the user's own written research or notes. Facts are checked against sources, and written material is re-cast into spoken form — numbers, lists, and links as they should sound — so no part of the source is read aloud as written. Production then synthesises one voice per speaker, adds cover art, and records the episode in the catalogue, ready to deliver privately, publish to a syndication feed, or continue as a recurring series.
 
 ## Host contract
 
@@ -32,7 +42,7 @@ Approval discipline: generation is private by default. Publish only when the use
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `generate_podcast`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `generate_podcast` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `generate_podcast`, method-only: the workflow, checks, and gates were rprojectd in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `generate_podcast` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Plan the episode
 

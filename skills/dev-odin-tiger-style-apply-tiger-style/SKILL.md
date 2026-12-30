@@ -1,6 +1,7 @@
 ---
 name: dev-odin-tiger-style-apply-tiger-style
 description: "Write or review Odin code in the user's Tiger Style: safety-first Odin standard with explicit contracts, assertions, bounded work, and disciplined manual memory management. Use when writing, regenerating, refactoring, or reviewing Odin — especially native services, workers, and cross-platform code. See references/TIGER_STYLE_ODIN.md for the full guide."
+metadata:
 ---
 
 # Tiger Style Odin
@@ -56,7 +57,7 @@ is the operational core. When the two disagree, the full guide wins.
   buffers, and plugin inputs are validated before use: lengths, tags,
   versions, and provenance checked with explicit code, not assumed from
   the producer.
-- **Deployment honesty.** Linux x86-64 is the baseline native pass;
+- **Deployment honesty.** Linux x86-64 is the baseline native lane;
   every other target needs its own evidence (ARM64 libraries and board
   tests, MSVC/SDK compatibility for Windows, signing for Apple). Do not
   infer Android from Linux ARM64 or iOS from macOS ARM64. Prototype and

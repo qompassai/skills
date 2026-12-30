@@ -1,6 +1,7 @@
 ---
 name: fleet-skills-evaluate
-description: Evaluate a project agent skill before it lands or after it changes — validate its structure, benchmark agent performance with and without it on the same tasks, and gate on the delta. Use for the project's custom-skills tree (400+ skills) whenever a skill is proposed, materially revised, or suspected of hurting performance.
+description: Evaluate an project agent skill before it lands or after it changes — validate its structure, benchmark agent performance with and without it on the same tasks, and gate on the delta. Use for the project's custom-skills tree (400+ skills) whenever a skill is proposed, materially revised, or suspected of hurting performance.
+metadata:
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `skillevaluator` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored; no vendor tooling is installed by this draft. -->
@@ -13,12 +14,18 @@ A skill is a claim: "an agent with this text does this task better." Test the cl
 
 Frontmatter parses; name/description present and trigger-shaped (the description says when to use it, not just what it is); body length sane; no instructions to run installers, fetch remote code, or act outside a task's scope (flag verbatim if present); no trigger collision with an existing project skill (search names/descriptions first — a collision means MERGE-or-SKIP, not a second skill).
 
+**Authoring-contract checks (R9, 2026-12-27 — mechanical, run the gate):** `fleet-skills-write/scripts/check_skill_spec.py <skill-dir>` must exit 0. Beyond the spec set it enforces the contract budgets (description ≤1010 parsed chars — paid by every session via the discovery index; SKILL.md body ≤2,500 words, target 1,000 — paid in full by every invoking session) and the script-test rule (a skill shipping `scripts/` with no test suite fails). Budgets derive from the project's own 2026-12-27 measurement (725 skills: median body 1,006 words, p90 2,542), not vendor numbers.
+
 ## Tier 2 — Benchmark (with vs without)
 
 1. Pick 4–8 representative tasks for the skill's claimed surface, half validation / half adversarial, fixed in writing before any run.
 2. Run each task twice: agent with the skill, agent without. Same model, same environment, same task text.
 3. Score both arms on correctness, security, discoverability, effectiveness, efficiency (the five dimensions NVIDIA's BENCHMARK.md uses). Report the delta per dimension, not a single blended number.
 4. A skill that does not beat the no-skill arm on its own claimed surface does not land, however good it reads.
+
+## Tier 2.5 — Clean-room application test (the merge gate, R9)
+
+Distinct from Tier 2's with/without benchmark: a **fresh agent**, given nothing but the skill and a **held-out task** from its claimed surface (not a task the author tuned against), applies the skill cold. The skill lands only if the application succeeds **without the author's help** — no clarifying hints, no mid-run rescue. The application report and its evidence ship with the change, in the skill's record. This gate is judgment-step by nature: an evaluator runs it and reads the report; it is never reduced to a script exit code, and a Tier 1/Tier 2 pass does not substitute for it.
 
 ## Tier 3 — Gate (regression)
 

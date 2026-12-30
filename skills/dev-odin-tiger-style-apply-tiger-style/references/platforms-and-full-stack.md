@@ -2,7 +2,7 @@
 
 Open when choosing a deployment target, splitting responsibilities across languages, or
 designing a desktop, phone, or browser client. Target support is a dated snapshot (reviewed
-2026-10-14); re-verify against the pinned compiler before claiming a task.
+2026-10-14); re-verify against the pinned compiler before claiming a lane.
 
 ## Platforms, hosts, and deployment
 
@@ -19,11 +19,11 @@ support from Linux/macOS ARM64.
 
 | Deployment | Project policy | Evidence required |
 | --- | --- | --- |
-| Linux x86-64 | Baseline native service/worker/desktop pass | Compiler, linker, libc, native dependencies, runtime tests |
-| Linux aarch64 | Native worker/service pass; includes tested Jetson boards | Actual ARM64 libraries, board OS, runtime and hardware tests |
-| Windows x86-64 | Native build/package pass using reviewed Windows toolchain | MSVC/SDK compatibility, DLL loading, installer and service behavior |
+| Linux x86-64 | Baseline native service/worker/desktop lane | Compiler, linker, libc, native dependencies, runtime tests |
+| Linux aarch64 | Native worker/service lane; includes tested Jetson boards | Actual ARM64 libraries, board OS, runtime and hardware tests |
+| Windows x86-64 | Native build/package lane using reviewed Windows toolchain | MSVC/SDK compatibility, DLL loading, installer and service behavior |
 | Windows ARM64 | Conditional target; not claimed by this guide | Exact compiler target/ABI, ARM64 dependencies and native execution proof |
-| macOS ARM64 / x86-64 (x86-64 source-build only) | Released pass is ARM64; x86-64 was removed from CI tests and releases as of dev-2026-10 (still buildable from source on Intel Macs) | Apple SDK, linked frameworks, signing/notarization and runtime evidence |
+| macOS ARM64 / x86-64 (x86-64 source-build only) | Released lane is ARM64; x86-64 was removed from CI tests and releases as of dev-2026-10 (still buildable from source on Intel Macs) | Apple SDK, linked frameworks, signing/notarization and runtime evidence |
 | Android | Kotlin/native platform shell, remote service first | On-device Odin only after target, NDK/ABI, runtime, JNI and packaging proof |
 | iOS/iPadOS | Kotlin/Swift platform shell, remote service first | On-device Odin only after compiler target, Apple SDK, C ABI and signing proof |
 | Browser / mobile browser | Reviewed Wasm module or remote API | Host imports, memory interface, JS bridge, browser testing and delivery |

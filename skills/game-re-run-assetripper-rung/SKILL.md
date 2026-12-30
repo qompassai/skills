@@ -3,43 +3,44 @@ name: game-re-run-assetripper-rung
 description: >
   Extract and census a held Unity title for clean-room remake work. Since
   2026-12-02, the default extraction and census path is the project-native
-  bundle-native crate on the workstation; the AssetRipper rung (AssetRipper 2.0.0
+  bundle-native crate on primo; the AssetRipper rung (AssetRipper 2.0.0
   binary, headless, web-API driven) is retained as the differential oracle
-  (payloads , texture-codec differential). The rung produces a
+  (payloads of record, texture-codec differential). The rung produces a
   deterministic census of every bundle/SerializedFile object (per-collection,
   per-class, script identities resolved), a UnityProject primary-content
   export, and the spec-registered payloads. The asset-side complement to the
-  native IL2CPP rung (): this rung reads serialized data; that one reads
-  native code. Gated batch job under the the workstation heavy-compute policy, not an
+  native IL2CPP rung (D-1202): this rung reads serialized data; that one reads
+  native code. Gated batch job under the primo heavy-compute policy, not an
   MCP tool. AssetRipper is GPL-3.0: tool use against RE material only, never
   linked into or shipped with project code. Trigger keywords: assetripper,
   bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables,
   unity asset export rung.
+metadata:
 ---
 
 # AssetRipper Rung
 
 ## Purpose
 
-Pass D specs measure dynamics from code (IL/native) and from
+Lane D specs measure dynamics from code (IL/native) and from
 *serialized data* — and the serialized half was blocked: fathom's
 census counts serialized files from the metadata walk but parses no
 bundle contents, so tuning values inside bundles and scenes were
-unreachable. This rung ( 2026-11-10) is the batch reader for
+unreachable. This rung (D-1219, 2026-11-10) is the batch reader for
 that half: AssetRipper 2.0.0 official linux-x64 binary (sha256
 recorded in the rung's `downloads/`), driven headlessly over its web
 API by one driver; design and route justification in the rung's
-`DESIGN.md` at the workstation `~/app`.
+`DESIGN.md` at primo `~/.local/share/pax/assetripper-r1-20261110/`.
 
-## Route  — full extraction (user adoption, 2026-12-02)
+## Route of record — full extraction (user adoption, 2026-12-02)
 
-The full-extraction trial (`records/`)
+The full-extraction trial (`~/workspace/bundle-native-full-extraction-20261202/RECORD.md`)
 proved the project-native path against the AssetRipper ground truth
 class by class, and the user adopted its verdict on 2026-12-02
 (RECORD §9):
 
-- **The bundle-native crate** (the workstation
-  `~/app`; its DESIGN.md is
+- **The bundle-native crate** (primo
+  `~/.local/share/pax/bundle-native-20261110/`; its DESIGN.md is
   its record of truth) **is the default extraction and census
   path**: census/stream-tally, serialized values, script
   identities and Mono source (via the local ILSpy route),
@@ -49,7 +50,7 @@ class by class, and the user adopted its verdict on 2026-12-02
   `clip-export` for the Cubism-facing export), audio (class-83
   layout + FSB5 join), hierarchies, TextAssets.
 - **AssetRipper is retained as the differential oracle only** —
-  payloads , the texture-codec differential (next
+  payloads of record, the texture-codec differential (next
   section), and comparison ground truth for new native verbs.
   It is no longer the extraction route; a native result is not
   provisional pending an AssetRipper run.
@@ -58,15 +59,15 @@ class by class, and the user adopted its verdict on 2026-12-02
   absent from the shipped format); IMA ADPCM carved-not-decoded;
   Crunched/BC7 texture coverage gaps; Unity-6000.0 clip curves
   heads-only pending layout arbitration; obfuscated-metadata
-  IL2CPP structure is recoverable offline (de-obfuscation pass
+  IL2CPP structure is recoverable offline (de-obfuscation lane
   2026-12-02: per-section XOR phase map over a stock layout;
   recovered metadata parses end-to-end) but game-code
   identifiers are scrambled by the protector and are not
   recovered by that route.
 
-## Route  ( 2026-11-16; updated 2026-12-01 — codec landed)
+## Route of record (D-1653, 2026-11-16; updated 2026-12-01 — codec landed)
 
-The user ruled this rung the **route  for Unity
+The user ruled this rung the **route of record for Unity
 Texture2D pixels** in fathom's extraction path (tooling audit
 B-04). That ruling predates the codec landing below; the
 post-landing routing is:
@@ -91,12 +92,12 @@ post-landing routing is:
   is linked into or shipped with project code.
 - **Landing note (2026-12-01, per the skill-library audit
   A-RUNG D1):** the clean-room texture codec commissioned
-  under  (2026-11-16; programme home
-  `records/`) has **LANDED
+  under D-1654 (2026-11-16; programme home
+  `~/workspace/fathom-texture-codec-20261116/`) has **LANDED
   on fathom main** — `crates/fathom-native/src/texture_codec.rs`,
   `decode_unity_textures` registered (BC1/BC3; rung 2 added
   uncompressed formats); rung-1 commit `9bb2a08` verified
-  an ancestor of fathom main by the workstation ancestry test;
+  an ancestor of fathom main by primo ancestry test;
   programme record states "LANDED and ls-remote verified",
   differential corpus bit-exact against this rung as oracle.
   The earlier "commissioned… until it lands" framing is
@@ -113,18 +114,18 @@ post-landing routing is:
 ## The one command
 
 **Default path (2026-12-02 adoption):** extraction and census run
-through the bundle-native crate's verbs on the workstation (`stream-tally`,
+through the bundle-native crate's verbs on primo (`stream-tally`,
 `native-values`, `audio-extract`, `mesh-export`, `clip-payloads`,
 `clip-export`, the mono/IL2CPP layout routes — full verb list as of
-2026-12-02 in `an external guide`; the remake-corpus RE
+2026-12-02 in `game-re-read-bundle-native`; the remake-corpus RE
 programme is in flight and may add more) —
 see the route-of-record section above and the crate's DESIGN.md.
 The AssetRipper driver below is the **oracle** route: run it to
-produce or refresh the payloads  a native result is
+produce or refresh the payloads of record a native result is
 checked against, not as the extraction path itself.
 
 ```bash
-~/app \
+~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh \
   run <time-stop|hypnosis-card-v1|hypnosis-card-v2> [--skip-export] [--skip-payloads]
 ```
 
@@ -141,7 +142,7 @@ renders a collection into one server-side string and throws
 `OutOfMemoryException`; Nisekaiju's largest is 5,852,979 objects):
 
 ```bash
-~/app \
+~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh \
   census-chunked <title> <input-dir>
 ```
 
@@ -154,7 +155,7 @@ the 1,000,000-object ceiling are tallied by `bundle-native
 stream-tally`, a bounded-window streaming reader (the giant CAB
 tallied at 70.6 MB peak RSS). Under the 2026-12-02 adoption this
 hybrid stands as the census **comparison** route: a title's
-census  is the native tally, and the chunked run is how
+census of record is the native tally, and the chunked run is how
 an AssetRipper-side identity is produced to check it against —
 the format-2 identity below is the terms of that check. The format-2 identity — per
 collection, Count == tally == class-sum — is defined in the
@@ -234,7 +235,7 @@ cross-check; results land in the rung's `evidence/`.
   GameAssembly.dll); the trial's IL2CPP title is HypnosisApp2,
   whose global-metadata is **obfuscated**. (Trial RECORD §9
   named this a hard blocker; that verdict was struck 2026-12-02
-  by the de-obfuscation pass — RECORD §11: the metadata
+  by the de-obfuscation lane — RECORD §11: the metadata
   structure is recoverable offline and parses end-to-end; the
   surviving limit is scrambled game-code identifiers.)
 - **Free edition.** Primary-content export only; anything outside
@@ -247,7 +248,7 @@ cross-check; results land in the rung's `evidence/`.
 
 Proof titles: Time Stop (QUEUE #8) and Hypnosis Card v1.02 + v2
 Happy Life (rebuild queue 002), all Mono — see `RUNG-REPORT.md` in
-`records/` for the census/accounting
+`~/workspace/assetripper-r1-20261110/` for the census/accounting
 numbers with artifact paths, the suite result, and the theodolite
 transcript (Python route for `census.py`/`payloads.py`; the bash
 driver has no theodolite route and is named not-LSP-validated
@@ -256,7 +257,7 @@ there — theodolite's bridge has no bash server).
 **Wider differential base (2026-12-02 trial).** The three Mono
 proof titles above are this rung's own gate base; the
 full-extraction trial
-(`records/`)
+(`~/workspace/bundle-native-full-extraction-20261202/RECORD.md`)
 then used this rung's outputs as the differential oracle across
 a wider corpus — HC2 values 11,517/11,517 accounted, field
 oracle 2,806/2,806 leaves MATCH, Time Stop clips 87/87 exact,

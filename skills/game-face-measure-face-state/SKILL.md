@@ -1,33 +1,30 @@
 ---
 name: game-face-measure-face-state
 description: >-
-  Measure and gate generated character faces deterministically:
-  the face-state metric set (lid aperture per eye, iris centroid
-  fx/fy, crossing displacement, heart-pupil mass/solidity,
-  pupil-visibility grade, mouth and fluid census), the grid-read
-  manual method with automated-segmentation warning, the
-  display-size small-read gate (wink test, pupil findability,
-  set differentiation), the candidate selection protocol
-  (measure all, reject by spec, name runner-up and swap
-  condition), and the failure-mode diagnosis table mapping wrong
-  reads to channel cause and recipe fix. The 3D method of
-  record: panelbar / key-travel on the 56-key Fac_ panel.
-  Companion to an external guide, which owns the state
-  specs. Use when selecting keepers from a generation series,
-  reviewing face candidates, or diagnosing why a face reads
-  wrong. Trigger keywords: face measurement, aperture, iris
-  centroid, heart mass, small read, 480px, wink test, candidate
-  selection, face gate, panelbar, key travel, Fac_ panel, 3D
-  face measurement.
+  Measure and gate character faces: the face-state metric set (lid aperture
+  per eye, iris centroid fx/fy, crossing displacement, heart-pupil
+  mass/solidity, pupil-visibility grade, mouth and fluid census), the
+  grid-read manual method with automated-segmentation warning, the
+  display-size small-read gate (wink test, pupil findability, set
+  differentiation), the candidate selection protocol (measure all, reject by
+  spec, name runner-up and swap condition), and the failure-mode diagnosis
+  table mapping wrong reads to channel cause and recipe fix. The 3D method of
+  record: panelbar / key-travel on the 56-key Fac_ panel. Companion to
+  game-nsfw-face-specify-nsfw-face-states, which owns the state specs. Use
+  when selecting keepers from a generation series, reviewing face candidates,
+  or diagnosing why a face reads wrong. Trigger keywords: face measurement,
+  aperture, iris centroid, heart mass, small read, 480px, wink test, candidate
+  selection, face gate, panelbar, key travel, Fac_ panel, 3D face measurement.
+metadata:
 ---
 
 # Face-State Measurement — the deterministic gate for generated faces
 
 Terminology: platform terms (shape keys in Blender, blend shapes in
 Unity, morph targets in glTF) follow the project register at
-`records/` ().
+`~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655).
 
-Built 2026-10-26 from the the engine rounds v5–v10. The user's eye
+Built 2026-10-26 from the Torogao rounds v5–v10. The user's eye
 is the final gate; this skill exists so that what reaches his
 eye has already passed every check that numbers can pass — and
 so that when his read disagrees with the numbers (it happened
@@ -77,26 +74,26 @@ produced each number.
 
 Scope split, stated honestly: §2's grid-read is the method for
 **generated (2D) faces**. For **3D artefacts** (rigs / GLBs
-carrying the `Fac_` panel), the method  is
+carrying the `Fac_` panel), the method of record is
 panelbar / key-travel measurement on the artefact itself —
 this is a gate, not a generation target (contrast §7, whose
 "NOT A GATE" status applies only to the 2D corpus-derived
 states F-13…F-18).
 
 - **Panelbar** — the panel-completeness gate over the base
-  panel : 56 `Fac_` keys, each key present and
+  panel of record: 56 `Fac_` keys, each key present and
   proven to move what its name claims (moved-vert set,
   displacement centroid vs its named region, max travel —
   the rule-10 probe shape used in the panel-completion
-  cure). Gate : Alma **PASS 56/56 keys** (0 fail,
+  cure). Gate of record: Alma **PASS 56/56 keys** (0 fail,
   0 unproven), official build, full key travel measured
-  (`records/` §2.5).
+  (`fleet-buildout-20261201/PRINCIPALS-RECORD.md` §2.5).
 - **Key travel** — max displacement per key, measured on the
   artefact (probe files), in mm. Of record:
   `Fac_Exp_Torogao` travel across the six cured girls ranges
   **10.65–20.85 mm** (Maren 10.65 … Sable 20.85; full
   per-key × per-girl table in
-  `records/` §3, travel
+  `panel-completion-cure-20261201/RECORD.md` §3, travel
   table). Travels are recorded, not bar-judged, for keys
   that are sub-5 mm by design on the base too (pupil keys
   ~1–2 mm, Ee2, Smirk) — their panel citizenship is
@@ -111,7 +108,7 @@ states F-13…F-18).
   signals — blend-side zero count **and** GLB joint-count
   mismatch vs the blend — never on GLB weight sums alone
   (rig-lessons L-160,
-  `records/`).
+  `~/workspace/rig-lessons-20261127/LESSONS.md`).
 
 ## 3. The small-read gate
 
@@ -123,7 +120,7 @@ selection:
   a smooth closed arc with no visible iris segment + a relaxed
   brow = wink, regardless of measured aperture. FAIL.
 - **Pupil findability** — per state: peak faces must show
-  half-visible solid pupils at size; the engine hearts must be
+  half-visible solid pupils at size; torogao hearts must be
   FINDABLE; edge faces must show both irises.
 - **Set differentiation** — faces in a set are read side by
   side at size: if two could swap captions, they fail as a set
@@ -134,10 +131,10 @@ selection:
 1. Measure ALL candidates in the series; no pre-filtering by
    thumbnail vibe.
 2. Reject by spec violation first (state bands in
-   `an external guide` references/FACE-STATES.md),
+   `game-nsfw-face-specify-nsfw-face-states` references/FACE-STATES.md),
    recording the violated band per seed.
 3. Among survivors, select on the state's named priority
-   (peak: roll band + crossing + solidity; the engine: solid
+   (peak: roll band + crossing + solidity; torogao: solid
    mass, then slack; edge: shape test, then Δ bands).
 4. Name the **runner-up and its swap condition** ("14206 if
    the no-fluid line is held absolute") — every selection
@@ -156,12 +153,12 @@ selection:
 | "basically the same" (set) | < 3 channels differ, or differences vanish at display size | differentiate on tension + pupil height + fluid axes simultaneously; re-check at size |
 | hearts are outlines / ghosts | whitewash dissolved the iris | drop whitewash a step; select on solidity before height |
 | roll too weak at peak | fy > 0.35, pupils fully visible | raise crossing/whitewash per RECIPES peak variant; select on fy band 0.13–0.30 |
-| tongue reads playful, not slack | tongue thrust forward | negative tongue-out for the engine; select flat/lolling under fluid |
+| tongue reads playful, not slack | tongue thrust forward | negative tongue-out for torogao; select flat/lolling under fluid |
 | hearts reduce to glints at size | hearts too small / too high in half-lidded eyes | tighter crop on the face, or re-roll for larger solid mass (v5 O2 lesson) |
 
 ## 6. Reporting
 
-Candidate tables follow the the engine report format: one row per
+Candidate tables follow the Torogao report format: one row per
 seed — measured values, verdict (pick / runner-up / reject),
 and the rejection reason naming the violated band or read.
 Honesty rules: state the measurement method per table, flag
@@ -173,12 +170,12 @@ data, not defiance: his read adds a row to §5.
 ## 7. Corpus-derived states — measurement status (2026-11-29)
 
 The F-13…F-18 states and new variants in
-`an external guide` (see its `references/
+`game-nsfw-face-specify-nsfw-face-states` (see its `references/
 EXPRESSIONS-CENSUS.md`) were codified from prose inventories,
 not from measured images. Their bands are generation targets
 **in the 2D / generated-face scope only** — this section's
 "NOT A GATE" status does not extend to 3D artefacts, where
-panelbar / key-travel (§2A) is a gate .
+panelbar / key-travel (§2A) is a gate of record.
 What can and cannot be measured today, stated plainly:
 
 - **F-13 Trance, spiral — UNTESTED numerically.** Spiral is a
@@ -203,7 +200,7 @@ What can and cannot be measured today, stated plainly:
 - **F-16 Defiance, F-17 Compelled shock, F-04 gritted
   defiance, F-08 scheming, predator-grin note — bands
   SINGLE-SOURCE, thresholds UNTESTED.** All derive from one
-  work's in-file specs (Marsha, ). The channels they
+  work's in-file specs (Marsha, D-326). The channels they
   use (aperture, brow class, mouth class) are existing §1
   metrics, so the rules are *derivable in form*, but no
   second work has validated the numeric thresholds.

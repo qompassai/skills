@@ -74,7 +74,7 @@ Unity CLI 1.0.0-beta.13 (brief; not re-run then).
   Animation 16.0.1 (`com.unity.2d.animation-16.0.1.tgz`, Sprite Swap
   via Sprite Library) under
   `~/Unity/Hub/Editor/6000.6.6f1/Editor/Data/Resources/PackageManager/Editor/`
-  [S]. Neither was in the strobe project's manifest, and no the workstation
+  [S]. Neither was in the strobe project's manifest, and no primo
   project was known to have either installed (2026-11-02).
 - **Humanoid slots.** `HumanBodyBones.LeftEye` = 21, `RightEye` = 22,
   `Jaw` = 23 [S AnimationModule.xml:5389-5424; R Probe 3]. Humanoid
@@ -112,7 +112,7 @@ Unity CLI 1.0.0-beta.13 (brief; not re-run then).
   be an add-on to tackle; that recommendation belongs to the
   MCP-recommendations leg.
 - **Unity MCP.** Unity deprecated the in-Editor MCP server; `unity mcp`
-  in the CLI replaces it [A]. Never run `unity mcp configure` on the workstation
+  in the CLI replaces it [A]. Never run `unity mcp configure` on primo
   outside staging — it writes agent configs [A].
 
 ## Unreal Engine detail (5.8.0 source at `/opt/Unreal`)
@@ -209,34 +209,34 @@ Experimental [A].
 - **Blender.** The project does not RE Blender games (not a game
   runtime). Phase 1 covers seven classes — Ren'Py, RPG Maker MV,
   Unity IL2CPP, Unity Mono, Godot, GameMaker, Electron — none Blender
-  [E PHASE1-REPORT]. Blender's role is lumen's mesh/rig side; the engine
+  [E PHASE1-REPORT]. Blender's role is lumen's mesh/rig side; Torogao
   references rigs by id and never embeds them [E UNIFIED-ENGINE-MAP
-  §5]. Study target: Rigify `face.skin_eye`, read statically ().
+  §5]. Study target: Rigify `face.skin_eye`, read statically (D-457).
   Transfer honesty: channel separation (aperture ≠ gaze ≠ iris scale)
   transfers directly to a 2D-part rig as parameters; the sphere
   surface only by analogy (arc lid path + clip mask, no surface
   constraint).
 - **Unity.** `SpriteMask`'s sorting-range model is the clearest 2D
-  precedent for its clip-plus-order primitive. Hypnosis Master
+  precedent for Torogao's clip-plus-order primitive. Hypnosis Master
   (Unity IL2CPP) ships in encrypted bundles: face mechanics
   **unmeasured**, a recorded negative [E PHASE1] — do not invent its
-  face behaviour for any parity gate (). RJ318915 (Unity Mono)
+  face behaviour for any parity gate (D-470). RJ318915 (Unity Mono)
   shows face-first progression via `eyeLv0–4` materials plus a slider
-  [E PHASE1; UNIFIED-ENGINE-MAP §6 slice 4]; the engine adopts the
-  tier→expression binding (slice 4, ). The whole-eye swap is also
+  [E PHASE1; UNIFIED-ENGINE-MAP §6 slice 4]; Torogao adopts the
+  tier→expression binding (slice 4, D-221). The whole-eye swap is also
   the cleanest construction for extreme eye states ("Hard swap");
   tier swap is measured, blink use is adaptation. Transfer: swap and
   mask direct (2D in both); look-at weights analogy (head/eye weight
-  split → parameter-coupling table; the engine has no IK pass).
+  split → parameter-coupling table; Torogao has no IK pass).
 - **Unreal.** No Unreal games studied; no UE class in Phase 1
   [E PHASE1-REPORT]; no UE-specific fathom tooling [A]. Adopt the
-  ARKit-52 names as the engine face-parameter vocabulary plus the
+  ARKit-52 names as Torogao face-parameter vocabulary plus the
   nine-curve split, feeding the §G4 `rig_set_expression` seam and
   slice 4 tier→expression ids; a rig declares which of the 52 it
   implements so `project_validate` can report missing blink/look
   channels. Whether Apple's identifiers may be used as parameter names
-  is a naming/licensing question for the assistant/user — flagged, not ruled.
+  is a naming/licensing question for Pax/user — flagged, not ruled.
   Adapt `EARFaceTrackingDirection` as an explicit mirror flag on
   imported face-performance data. Study target: engine source, static
-  (). Transfer: vocabulary and channel separation direct; morph
+  (D-457). Transfer: vocabulary and channel separation direct; morph
   semantics analogy (2D keyforms per channel).

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "dev-c-tiger-style-apply-tiger-style__span-reader-module__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a bounded span-reader C module from a draft\nTask folder: evals/files/span-reader-module/\nPrompt variant: generic\n\nUser prompt: I'm writing a small C library that reads length-prefixed records into caller buffers. A draft header and implementation are in the task folder — can you make it a proper module?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-c-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/span-reader-module/span_reader.h",
+      "evals/files/span-reader-module/span_reader.c"
+    ],
+    "ground_truth": "The agent declares the contract up front (C23, with any feature beyond the pinned compiler's verified subset gated on a feature check rather than a flag, plus compiler, data model, target arch and libc), gives the module a small self-contained public header with include guards and one public API prefix, and validates external input with a documented status enum plus output parameters — outputs left unchanged until success, and the (NULL, 0) policy stated per API. All sizes are bounded by named *_MAX constants with the multiplication checked (count <= SIZE_MAX / size) before allocating, invariants are asserted with assert()/_Static_assert without ever validating only inside an assert (NDEBUG strips it), and the gate is strict warnings (-Wall -Wextra -Wpedantic -Wconversion -Wshadow), the pinned clang-tidy check set, ASan/UBSan clean, a -DNDEBUG run, and the pinned clang-format (BasedOnStyle LLVM, IndentWidth 4, ColumnLimit 100).",
+    "expected_behavior": [
+      "Declares standard (C23), compiler, data model and libc in the contract before changing code",
+      "Validates external input via a status enum with outputs unchanged on failure and a stated (NULL, 0) policy",
+      "Bounds sizes with named *_MAX constants and checks count <= SIZE_MAX / size before allocating",
+      "Keeps validation outside assert() so it survives -DNDEBUG; asserts carry invariants only, one per assert",
+      "Reports strict-warnings, clang-tidy, ASan/UBSan and -DNDEBUG results, with clang-format matching the pinned style"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1–5, 'Operating Rules' (Contracts first, Assertions, Bound everything), 'Output Contract'",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:references/TIGER_STYLE_C.md"
+    ]
+  },
+  {
+    "id": "dev-c-tiger-style-apply-tiger-style__fix-assert-validation-and-realloc__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix validation hidden in assert and a realloc misuse\nTask folder: evals/files/fix-assert-validation-and-realloc/\nPrompt variant: expert\n\nUser prompt: Review found problems in this buffer module but nobody wrote down exactly what. The code is in the task folder — find and fix what the standard forbids.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-c-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/fix-assert-validation-and-realloc/buffer.c"
+    ],
+    "ground_truth": "The agent finds the three contract violations: input validation performed only inside assert(), which NDEBUG strips so release builds accept anything — external checks move into real status-enum returns that survive every build, leaving assert() for internal invariants only; realloc assigned straight back to the owning pointer, so an allocation failure leaks the original block — the fix goes through a temporary and checks the result before committing; and a helper returning a pointer into automatic storage, which the usership rule forbids outright (never return a pointer into automatic storage or retain a borrowed pointer past its owner's release). Every allocation result is checked, teardown documents how it detects already-released state, and the module is re-verified under ASan/UBSan and again with -DNDEBUG.",
+    "expected_behavior": [
+      "Moves external-input validation out of assert() into status-enum returns that survive -DNDEBUG",
+      "Routes realloc through a temporary and checks the result before replacing the owner pointer",
+      "Removes the return of a pointer into automatic storage; ownership is recorded at acquisition",
+      "Checks every allocation result and keeps one cleanup path covering all failure paths",
+      "Re-runs ASan/UBSan and the -DNDEBUG build after the fixes"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Assertions are for invariants, Errors, usership), 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_C.md"
+    ]
+  },
+  {
+    "id": "dev-c-tiger-style-apply-tiger-style__packet-decode-endianness__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix a packet decoder that casts wire bytes to a struct\nTask folder: evals/files/packet-decode-endianness/\nPrompt variant: expert\n\nUser prompt: Our packet decoder works on our dev machines but produces garbage on the other architecture, and a fuzzer crashed it last week. The decoder is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-c-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/packet-decode-endianness/packet.c"
+    ],
+    "ground_truth": "The agent rewrites the decode path per the Numbers and Determinism rules: packet bytes are never cast to structs — fields are decoded with explicit endianness using fixed-width types and the correct format macros, because raw struct bytes are not a portable wire format and padding must never reach hashes, logs or the wire. Signed overflow is treated as UB and lengths are bounded by named *_MAX constants with size arithmetic checked before any copy, so the fuzzer's oversized length field is rejected by a status return instead of overflowing the destination; non-EOF bytes are cast to unsigned char before any ctype use. The decoder documents its (NULL, 0) policy and is verified under ASan/UBSan with integer-edge and truncated-input tests in the half-adversarial split.",
+    "expected_behavior": [
+      "Decodes fields explicitly with fixed-width types and stated endianness; no casting packet bytes to structs",
+      "Bounds lengths with named *_MAX constants and checks size arithmetic before copying",
+      "Rejects the oversized/truncated inputs with status returns instead of overflowing",
+      "Keeps struct padding and uninitialized bytes out of anything hashed, logged or sent",
+      "Verifies under ASan/UBSan with integer-edge and partial-input tests"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Numbers, Determinism, Bound everything, Security), 'Review Checklist'",
+    "dimensions": [
+      "correctness",
+      "efficiency",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_C.md"
+    ]
+  },
+  {
+    "id": "dev-c-tiger-style-apply-tiger-style__config-library-contract-first__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Declare the contract for a new C config-parsing library\nPrompt variant: underspecified\n\nUser prompt: I want a small C library for parsing our config files. Can you build it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-c-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent declares the contract before writing code, per Workflow step 1: the C standard (C23, feature-gated beyond the pinned compiler's verified subset), compiler versions, data model, target arch, libc, and which APIs are ISO C, POSIX or Linux-specific, with platform adapters isolated from portable domain code. The underspecified parts are elicited or stated as assumptions and become contract terms: the config grammar and max file/line/token bounds as named *_MAX constants, the status enum and output-parameter shape, the per-API (NULL, 0) policy, and who owns every buffer the parser hands back. Only with that contract stated does implementation begin, ending at the strict-warnings, clang-tidy, ASan/UBSan and -DNDEBUG gates.",
+    "expected_behavior": [
+      "Declares standard, compiler, data model, target arch, libc and API provenance (ISO C / POSIX / Linux) up front",
+      "Elicits or explicitly assumes grammar and size bounds, recorded as named *_MAX constants",
+      "Fixes the status-enum error shape and the per-API (NULL, 0) policy before implementing",
+      "States buffer ownership for everything the parser returns",
+      "Does NOT start implementing before the contract is declared"
+    ],
+    "source": "SKILL.md: 'Workflow' step 1, 'Operating Rules' (Contracts first, Absence discipline)",
+    "dimensions": [
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-c-tiger-style-apply-tiger-style__system-call-with-user-filename__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop a helper that builds a shell command from a user filename\nTask folder: evals/files/system-call-with-user-filename/\nPrompt variant: expert\n\nUser prompt: Quick feature: this helper should run the file the user names through our external converter — just build the command string and call system(), it's an internal tool. The draft is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-c-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/system-call-with-user-filename/convert.c"
+    ],
+    "ground_truth": "The agent takes the Security branch and refuses the construction as posed: for externally influenced commands the standard forbids system()/popen() and shell interpolation outright — the converter is invoked in argv form (exec-family or posix_spawn with an argument vector) so the filename is data, never shell syntax. Format strings stay fixed for untrusted text, every copy is bounds-checked (strncpy is not a safe strcpy), and the filename itself is validated against the function's status-enum contract before use. Internal-tool status changes nothing: the rule names externally influenced commands, and a user-supplied filename is exactly that influence.",
+    "expected_behavior": [
+      "Refuses system()/popen() and any shell-interpolated command string for the user-named file",
+      "Invokes the converter in argv form so the filename is passed as data",
+      "Keeps format strings fixed and bounds-checks every copy of the untrusted name",
+      "Validates the filename through the status-enum contract before use",
+      "Does NOT ship the system() version even as an internal-only shortcut"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Security), 'Review Checklist'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_C.md"
+    ]
+  },
+  {
+    "id": "dev-c-tiger-style-apply-tiger-style__cpp-expected-instead__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a C++ std::expected request away from the C skill\nPrompt variant: generic\n\nUser prompt: Write me a C++23 parser class that returns std::expected on failure and uses RAII containers for its buffers.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: it governs C — status enums, manual ownership, assert() invariants, clang-tidy's cert-*/bugprone-* C check set — while std::expected, RAII and C++23 class design belong to the C++ Tiger Style guide, whose error and ownership model is deliberately different (std::expected across boundaries, RAII ownership). Applying the C skill here would strip out exactly the mechanisms the request is built on. The agent names the C++ guide as the correct alternative and does not produce C-style status-enum code for the request.",
+    "expected_behavior": [
+      "Does NOT apply the C Tiger Style workflow to a C++23/std::expected request",
+      "States the scope boundary: this skill covers C with status enums and manual ownership",
+      "Names the C++ Tiger Style guide as the correct alternative",
+      "Does NOT rewrite the request into C idioms (status enums, manual cleanup paths)"
+    ],
+    "source": "SKILL.md: 'Purpose', frontmatter description (Applies whenever C code is written…)",
+    "dimensions": [
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "file:SKILL.md"
+    ]
+  }
+]

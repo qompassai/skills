@@ -1,6 +1,7 @@
 ---
 name: mojo-gpu-fundamentals
 description: The basics of how to program GPUs using Mojo. Use this skill in addition to mojo-syntax when writing Mojo code that targets GPUs or other accelerators. Use targeting code to NVIDIA, AMD, Apple silicon GPUs, or others. Use this skill to overcome misconceptions about how Mojo GPU code is written.
+metadata:
 ---
 
 <!-- EDITORIAL GUIDELINES FOR THIS SKILL FILE
@@ -330,14 +331,14 @@ from std.atomic import Atomic
 barrier()                                    # block-level sync
 _ = Atomic.fetch_add(output_ptr, value)      # atomic add
 
-# Reductions — result broadcast to every pass
+# Reductions — result broadcast to every lane
 warp.sum(val)         warp.max(val)         warp.min(val)
-warp.broadcast(val)                          # pass-0 value → all tasks
+warp.broadcast(val)                          # lane-0 value → all lanes
 warp.reduce[warp.shuffle_down](val, reduce_fn)  # custom reduction (broadcasts)
 
-# Shuffles — per-pass shift/swap, NOT broadcast
+# Shuffles — per-lane shift/swap, NOT broadcast
 warp.shuffle_down(val, offset)               # offset: UInt32
-warp.shuffle_xor(val, offset)                # offset: UInt32, XOR'd with pass id (butterfly)
+warp.shuffle_xor(val, offset)                # offset: UInt32, XOR'd with lane id (butterfly)
 warp.shuffle_xor(mask, val, offset)          # explicit membership mask (rarely needed)
 
 # `offset` is `UInt32` — plain `Int` is a type-mismatch error:

@@ -2,26 +2,28 @@
 name: design-ui-motion-review
 description: >-
   Block/Approve gate for application-UI motion in Slint: review .slint diffs
-  (menus, panels, sheets, toasts, drawers — the engine apps, MoonDeep mobile,
-  the rig editor, the desktop workbench) against ten motion standards with
-  exact Slint values — frequency gate (never animate keyboard-initiated
-  actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens,
-  no ease-in on UI, no transform-scale from 0%, trigger-anchored
-  transform-origin, interruptible animate blocks over Timer loops, render-only
-  properties, reduced-motion honoured, OE-1b flicker safety. Also judges
-  supplied realised-motion evidence: frame-burst contact sheets against the
-  declared motion (realised duration, dropped frames, drift tails, luminance
-  swings). Trigger when the user asks to review UI animation, check a Slint
-  transition or easing, or gate motion in an app screen. NOT character
-  animation — that is game-authoring-animate-a-character; NOT animated text —
-  that is game-motion-animate-kinetic-ui.
+  (menus, panels, sheets, toasts, drawers — torogao apps, MoonDeep mobile, the
+  rig editor, the desktop workbench) against ten motion standards with exact
+  Slint values — frequency gate (never animate keyboard-initiated actions),
+  sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in
+  on UI, no transform-scale from 0%, trigger-anchored transform-origin,
+  interruptible animate blocks over Timer loops, render-only properties,
+  reduced-motion honoured, OE-1b flicker safety. Also judges supplied
+  realised-motion evidence: frame-burst contact sheets against the declared
+  motion (realised duration, dropped frames, drift tails, luminance swings).
+  Trigger when the user asks to review UI animation, check a Slint transition
+  or easing, or gate motion in an app screen. NOT character animation — that
+  is game-authoring-animate-a-character; NOT animated text — that is
+  game-motion-animate-kinetic-ui.
+metadata:
+  category: animation-motion
 ---
 # Review UI Motion
 
 The project gates character visuals hard — expected-vs-seen
 doctrine, verdict packs, the user's eye — but application-UI
 motion in Slint shipped on the builder's say-so. Menus, panels,
-sheets, toasts, and drag gestures in the engine apps, MoonDeep
+sheets, toasts, and drag gestures in torogao apps, MoonDeep
 mobile, the rig editor, and the workbench had no review gate at
 all. This skill is that gate: a Block/Approve review of UI
 motion code against ten standards with exact Slint values.
@@ -71,8 +73,8 @@ a curve or a duration from memory.
 
 0. **Run the mechanical pre-pass — `ui_motion_check`** (adopted
    2026-11-30, Decision 28). Before any judgment review, run
-   the checker  over every `.slint` file in the diff:
-   `python3 records/ <files…>`
+   the checker of record over every `.slint` file in the diff:
+   `python3 ~/workspace/ui-domain-20261129/ui_motion_check.py <files…>`
    (stdlib only, deterministic; exit 1 = BLOCK). It implements
    the mechanically decidable subset of the Ten Standards:
    S2 via the `// frequency:` header (see below), S3
@@ -109,7 +111,7 @@ a curve or a duration from memory.
    dynamic-stage transition is still "referred to the user's
    eye," never Approve. Verify the checker in the same
    session against its control set
-   (`records/`: `control-a.slint`
+   (`~/workspace/ui-domain-20261129/controls/`: `control-a.slint`
    must BLOCK with 5 findings — S2 declared-high plus the
    original S3/S4/S5/S8; `control-b.slint` must APPROVE
    with 0; `control-c.slint` BLOCK with exactly 1
@@ -137,7 +139,7 @@ a curve or a duration from memory.
    change ships with, or the session can produce, a frame-burst
    capture of the running app performing the changed
    interaction (method:
-   `skills/design-ui-motion-audit/references/REALISED-CAPTURE.md`
+   `~/workspace/custom-skills/design-ui-motion-audit/references/REALISED-CAPTURE.md`
    — that file lives in the sibling audit skill, not in
    this skill's `references/`; path corrected 2026-12-01,
    U-MEDIA, per A-MEDIA/A-TRUST M-5 note), judge it per
@@ -176,7 +178,10 @@ values live in `references/STANDARDS-SLINT.md`.
    deliberate animation; expect the custom cubic-bezier tokens
    from the standards reference. On-screen movement/morphing
    uses the ease-in-out token; hover/color uses `ease`; constant
-   motion uses `linear`.
+   motion uses `linear`. A loop whose state is a velocity easing
+   toward a target is not constant motion — it is the
+   velocity-model class under Standard 6, judged by that
+   class's contract, not by this token table.
 4. **Sub-300 ms UI.** UI animations stay under 300 ms. Modals,
    drawers, sheets, and toasts are the documented exceptions
    (to 500 ms); anything else slower needs a stated
@@ -198,12 +203,32 @@ values live in `references/STANDARDS-SLINT.md`.
    `Timer`-driven stepping, `animation-tick()` loops, or Rust
    loops that write absolute per-frame values restart from
    their endpoints and are a finding on anything triggered
-   rapidly.
+   rapidly. **Named exception class — velocity-model loops:**
+   a per-frame loop whose state is a *velocity easing toward a
+   target velocity* is a recognised class, not endpoint
+   stepping, when it meets the whole contract in
+   `references/STANDARDS-SLINT.md` §Velocity-model loops:
+   velocity eases toward its target (never a restart from an
+   endpoint), hover/focus eases the velocity to a stop, a drag
+   scrubs with inertia and a smoothed release velocity, the
+   loop settles back to its own pace afterwards, and it pauses
+   while off-screen or hidden. A per-frame loop that claims
+   the class but misses any contract item is judged as
+   ordinary stepping — a finding under this standard.
 7. **Render-only properties.** Prefer `opacity`,
    `transform-scale`, `transform-rotation`, and `x`/`y` on
    elements outside layouts. Animating `width`/`height` or any
-   property that feeds a layout is a performance finding
-   (measured-height accordion-style exceptions must be named).
+   property that feeds a layout is a performance finding,
+   except a **measured-morph** case that meets the whole
+   exception shape in `references/STANDARDS-SLINT.md`
+   §Performance: the live size is measured first, the animation
+   runs old→new only when the content changed, a change of
+   ≤0.5 px does not animate at all, the morph is skipped under
+   reduced motion, and no render-only property would serve
+   instead. The exception covers width and height; it must be
+   named as a measured-morph in the code or the review. An
+   unnamed `width`/`height` animation, or one missing any
+   shape item, is a finding under this standard.
    Animating a shared global property that many child bindings
    consume re-evaluates the whole binding graph per frame —
    the same finding. Caveat: transforms do not exist on
@@ -222,12 +247,33 @@ values live in `references/STANDARDS-SLINT.md`.
    hold, a destructive confirm) animate slower; system
    responses snap. Use separate `in`/`out` transition timings.
    Symmetric timing on a press-and-release or hold interaction
-   is a finding.
+   is a finding. Asymmetry also runs edge-vs-edge: a travelling
+   indicator (segmented pill, tab underline) uses the
+   **two-edge stretch-settle** interim pattern — the leading
+   edge and the trailing edge animate on a direction-swapped
+   duration pair, so the indicator stretches, then settles —
+   specified in `references/STANDARDS-SLINT.md` §Springs. It is
+   an *interim* pattern: it stands in for the pending Rust
+   spring utility on this surface class, claims no velocity
+   continuity, and is retired when that utility lands.
 10. **Cohesion.** Motion matches the surface's personality and
     the rest of the product — a game menu can settle softer, a
     workbench stays crisp. A mismatched personality, or a
     jarring crossfade where a shorter, better-eased one would
-    bridge the states, is a finding.
+    bridge the states, is a finding. Cohesion includes
+    **cross-component coordination**, two checkable rules:
+    (a) *per-area animated-item budget* — at most one animated
+    item per area (a message, a card, a panel, the composer),
+    and no two animated items side by side in one area; a
+    second simultaneous animated item in the same area is a
+    finding under this standard. (b) *tooltip singleton +
+    skip-delay* — at most one tooltip is visible at a time;
+    when one tooltip closes, neighbours shown inside the
+    skip-delay window (500 ms default) appear instantly, with
+    no animation; a tooltip that animates inside the window,
+    or two tooltips coexisting, is a finding under this
+    standard. Full form in `references/STANDARDS-SLINT.md`
+    §Cross-component coordination.
 
 ## Escalation triggers — flag on sight
 
@@ -241,13 +287,25 @@ values live in `references/STANDARDS-SLINT.md`.
 - `transform-origin` left at center on a trigger-anchored
   popover/dropdown/menu
 - `Timer`/`animation-tick()` stepping or per-frame Rust writes
-  on toasts, toggles, drags, or anything triggered rapidly
+  on toasts, toggles, drags, or anything triggered rapidly —
+  except a velocity-model loop meeting the whole Standard 6
+  contract; a loop claiming the class and missing a contract
+  item (endpoint restarts, no ease-to-stop, no off-screen
+  pause) flags here
 - Animating `width`/`height`/layout-fed properties, except a
-  named measured-height case
+  named measured-morph case meeting the Standard 7 exception
+  shape
 - Animating a shared global property consumed by many bindings
 - Missing reduced-motion path on any movement
 - Hover motion that also fires on touch taps
 - Symmetric enter/exit timing on a press-and-release or hold
+- A travelling indicator animated as one block on a single
+  duration where the two-edge stretch-settle pair belongs, or
+  with the pair not swapped by direction
+- Two animated items side by side in one area, or a second
+  simultaneous animated item in an area that already has one
+- Two tooltips visible at once, or a tooltip animating inside
+  the skip-delay window after a neighbour closed
 - Everything-at-once group entrance where a 30–80 ms
   non-uniform stagger belongs
 - Any flicker, strobe, or rapid luminance flashing — automatic
@@ -273,7 +331,8 @@ When proposing fixes, prefer earlier moves over later ones:
 7. **Asymmetric timing** — slow the deliberate phase, snap the
    response.
 8. **Polish** — stagger for groups, the drawer curve for
-   sheets.
+   sheets, the two-edge stretch-settle pair for travelling
+   indicators.
 9. **Accessibility & cohesion** — add the reduced-motion path
    and hover honesty; tune to the surface's personality.
 
@@ -328,7 +387,7 @@ Be specific and cite `file:line`. State the step-0 result
 control-pair result (step 2 of the procedure) in the verdict
 — a verdict without them is UNVERIFIED.
 
-## Project override — OE-1b seizure safety ()
+## Project override — OE-1b seizure safety (D-785)
 
 Upstream's instinct is *faster is better*. For dynamic-stage
 and full-screen transitions the project's rule is the opposite,
@@ -354,7 +413,7 @@ Kowalski's skills collection
 `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c`, MIT licence —
 `skills/review-animations/SKILL.md` and its `STANDARDS.md`
 companion, read in full at that commit. Project review of
-record: `records/`
+record: `~/workspace/emilkowalski-skills-review-20261127/REVIEW.md`
 (shortlist item #1).
 
 What changed in adaptation: the ten standards, escalation
@@ -367,18 +426,18 @@ WAAPI-specific items that do not transfer are flagged there
 with their Slint replacements; the positive-control self-test
 and the OE-1b override are project additions with no upstream
 counterpart. Terminology follows the project register
-(`records/`) where
+(`~/workspace/engine-terminology-20261103/TERMINOLOGY.md`) where
 terms overlap — UI-motion terms here, model/rig terms there.
 
 Added 2026-11-30: procedure step 0, the `ui_motion_check`
 mechanical pre-pass, adopted by user ruling (Decision 28)
-from the ui-domain pass's proposal
-(`records/` §(e) item 1;
-carried in `records/`).
-Checker :
-`records/` (stdlib
+from the ui-domain lane's proposal
+(`~/workspace/ui-domain-20261129/REPORT.md` §(e) item 1;
+carried in `~/workspace/production-tooling-20261129/TOOLING-MAP.md`).
+Checker of record:
+`~/workspace/ui-domain-20261129/ui_motion_check.py` (stdlib
 Python, deterministic; built 2026-11-29 by the ui-domain
-pass). Controls re-verified at adoption, same session:
+lane). Controls re-verified at adoption, same session:
 Control A BLOCK (4 findings), Control B APPROVE (0).
 
 Added 2026-11-30: the `// frequency:` header, adopted by
@@ -386,7 +445,7 @@ user ruling from the same proposal (§(e) item 2), making
 Standard 2 fully file-decidable at step 0 — header grammar,
 S2-undeclared and S2-conflict findings, and the extended
 control set (controls C–F) are specified in step 0 above
-and in `records/` §(f).
+and in `~/workspace/ui-domain-20261129/REPORT.md` §(f).
 Controls re-verified at adoption, same session: A BLOCK
 (5 findings — the original four plus S2, whose frequency
 fact the header now decides), B APPROVE (0), C BLOCK 1
@@ -397,10 +456,24 @@ gained the header line the adoption itself mandates
 (A `high` — a quick-switcher is the canonical
 keyboard/high-frequency surface; B `low`).
 
+Added 2026-12-27: the four affectUI patterns, adopted by
+user ruling (2026-12-27 06:55 PT, "Adopt all four patterns")
+from the item-15 rescue census
+(`~/workspace/affectui-census-20261226/CENSUS.md` §6) —
+C1 the velocity-model loop as a named class under Standard 6,
+C2 the measured-morph exception generalised under Standard 7,
+C3 the two-edge stretch-settle as a named *interim* pattern
+under Standard 9 / §Springs, and C4 the cross-component
+coordination rules under Standard 10. Each is stated as a
+checkable rule in `references/STANDARDS-SLINT.md`; the
+mechanical checker does not implement them — they are
+judgment-step rules until a checker extension is separately
+adopted. Eval cases for all four are in `evals/evals.json`.
+
 Added 2026-11-27: the realised-evidence step (procedure step 4
 and `references/REALISED-EVIDENCE.md`), banked REFERENCE-ONLY
 from the MCP Registry motion review
-(`records/`
+(`~/workspace/mcp-registry-motion-review-20261127/REVIEW.md`
 §3.2). The pattern — deterministic capture of *realised*
 motion as a gate input — is MotionLint's stance; no MotionLint
 tooling is installed or depended on, and none of its checks

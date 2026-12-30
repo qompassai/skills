@@ -9,7 +9,7 @@ in project terms.
 ## Capture contract
 
 A capture artefact records: title and build hash, scene/level id,
-hardware (machine named — the authoring machine vs the workstation class differences matter),
+hardware (machine named — hatch vs primo class differences matter),
 sample count after warm-up exclusion, median frame time, p95 frame
 time, worst 1% cluster summary, and per-system share (render, sim,
 AI, physics, UI, audio — as the title's instrumentation exposes).

@@ -63,11 +63,11 @@ feels "in" the scene rather than pasted on.
 
 ## 4. Screen flash
 
-> **OE-1b fence ( added 2026-12-01, U-MEDIA).** The
+> **OE-1b fence (D-785, added 2026-12-01, U-MEDIA).** The
 > fullscreen rapid flash specified below is a rapid
 > luminance flash: under the OE-1b safety hold it is an
 > automatic Block under `design-ui-motion-review`'s OE-1b
-> override (the gate ), in any surface — not an
+> override (the gate of record), in any surface — not an
 > opt-in accessibility concern. Held until a slower,
 > flicker-free form passes that gate and the user's eye.
 > Retained below as the record of the technique.

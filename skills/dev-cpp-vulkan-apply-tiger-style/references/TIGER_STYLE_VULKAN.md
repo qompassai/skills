@@ -31,7 +31,7 @@ Rendering layers used by this file:
 
 A practical coding standard for Vulkan 1.2/1.3 work on Arch Linux —
 Rust via the `ash` crate first, C second — for the project's own
-renderers (the engine-render3d, lumen) and for the deterministic offline
+renderers (torogao-render3d, lumen) and for the deterministic offline
 rendering the animation pipeline depends on. This is an independent
 interpretation of
 [TigerBeetle's Tiger Style](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md),
@@ -45,13 +45,13 @@ obligation into a written, checkable contract.
 
 | Policy | Baseline |
 | --- | --- |
-| API baseline | Vulkan 1.2 core; 1.3 features (dynamic rendering, synchronization2) only when named in the device contract |
+| API baseline | Floor contract: Vulkan 1.2 core; 1.3 features (dynamic rendering, synchronization2) only when named in the device contract. 1.4 contract: named per device contract where it applies — the 1.4 contract story is in §2 |
 | Primary binding | Rust `ash` (raw Vulkan, explicit loaders); host code under Tiger Style Rust |
 | Secondary binding | C with the Vulkan headers; host code under Tiger Style C |
 | Validation | `VK_LAYER_KHRONOS_validation` mandatory in dev, synchronization validation on, output treated as errors |
 | Determinism unit | Same device + same driver + same binary, compared under the project noise-floor twin criterion |
 | Function size | Review ordinary functions above 70 physical lines (host-code rule) |
-| Primary platform | Arch Linux (the workstation): NVIDIA proprietary 620.73.04 + Mesa 26.3.1 |
+| Primary platform | Arch Linux (primo): NVIDIA proprietary 620.73.04 + Mesa 26.3.1 |
 | Document reviewed | 2026-11-26 |
 
 ## Contents
@@ -116,10 +116,10 @@ the `ash` version (Rust) or header version (C), and the validation
 layer version. A "validation-clean" claim without those five numbers
 is not a claim.
 
-Verified on the workstation, 2026-11-26 (`vulkaninfo --summary`, layer and ICD
+Verified on primo, 2026-11-26 (`vulkaninfo --summary`, layer and ICD
 manifest directories, cargo registry cache):
 
-| Item | The workstation state (verified) |
+| Item | Primo state (verified) |
 | --- | --- |
 | Loader / instance version | Vulkan 1.4.363 |
 | Discrete GPU 1 | NVIDIA GeForce RTX 4070 Laptop GPU, proprietary driver 620.73.04, device API 1.4.357 |
@@ -128,23 +128,41 @@ manifest directories, cargo registry cache):
 | Software device | llvmpipe (LLVM 23.1.5) via Mesa — the headless/CI fallback device |
 | Validation layer | `VkLayer_khronos_validation.json` present in `/usr/share/vulkan/explicit_layer.d` |
 | Shader tools | `glslangValidator` and `spirv-val` on PATH (project SPIR-V guide governs their use) |
-| Rust binding | `ash` 0.38.0+1.3.281 present in the workstation's cargo registry cache |
+| Rust binding | `ash` 0.38.0+1.3.281 present in primo's cargo registry cache |
 
 Unverified at writing time — do not assert these until checked:
 
 - `renderdoc` was not on PATH in the check shell; frame-capture
-  debugging tooling is **unverified** on the workstation.
+  debugging tooling is **unverified** on primo.
 - `VULKAN_SDK` is unset in the check shell and system Vulkan headers
   under `/usr/include/vulkan` were not confirmed; C work must verify
   its header source before relying on it.
 - The exact Khronos validation layer version (the manifest is present;
   its version field was not read).
 
-The project baseline targets Vulkan **1.2/1.3** even though the workstation's
+The project baseline targets Vulkan **1.2/1.3** even though primo's
 devices report 1.4: the contract is written against the oldest API the
 code is allowed to assume, and 1.3 features enter only by being named
 in the device contract (§3). Newer loader/device support is headroom,
 not permission.
+
+**The 1.4 contract (beside the floor contract).** The 1.2/1.3 floor
+above is the *floor* contract — deliberate, for portability to
+phone-class targets — not the project baseline full-stop. A device
+contract names **Vulkan 1.4** instead when either holds: (a) the
+target class is desktop/project-class hardware where 1.4 is the
+measured ground truth — every primo device reports API 1.4 (§2 table:
+loader 1.4.363, device APIs 1.4.357/1.4.363) and the project toolchain
+is pinned at SDK 1.4.370; or (b) the design needs a feature 1.4 made
+core. A contract that names 1.4 may assume as core, with no extension
+or feature check beyond the 1.4 version itself: push descriptors,
+dynamic rendering local read, host image copy, maintenance5 and
+maintenance6, scalar block layout (mandatory in 1.4), and the raised
+1.4 minimum limits — including a guaranteed push-constant floor of
+256 bytes (§8), `maxBoundDescriptorSets` ≥ 7, and
+`maxComputeWorkGroupInvocations` ≥ 256. A 1.4 contract is written
+down like any other (§1, §3): naming 1.4 in the contract is what
+promotes these from headroom to assumption.
 
 ## 3. Instance and device setup: the contract
 
@@ -249,12 +267,16 @@ and the synchronization validation layer must complain.
 ## 6. Resource lifetime and ownership
 
 - **One owner per object.** Each `Vk*` handle is created by exactly
-  one owner struct and destroyed by that same struct. Ownership is by
+  one owner struct and destroyed by that same struct. usership is by
   class and scope: instance-level (instance, messenger, surface),
   device-level (device, pools, pipelines, persistent buffers),
   swapchain-generation (swapchain, its image views, framebuffers,
-  generation-bound pipelines), frame-slot (command buffers, per-frame
-  uniforms and descriptor sets).
+  generation-bound pipelines — under dynamic rendering, the image
+  views and generation-bound pipelines only: dynamic rendering has
+  no framebuffers or render-pass objects, and is the operative idiom
+  wherever the contract names it; framebuffers/render-pass-bound
+  pipelines are the legacy floor-contract path), frame-slot (command
+  buffers, per-frame uniforms and descriptor sets).
 - **Reverse-order destruction.** Teardown destroys in the exact
   reverse of creation order, children before parents, after a bounded
   device-idle. In ash this is a hand-written `destroy` sequence per
@@ -323,7 +345,7 @@ before the object that enforces it is created:
 | Command buffers per pool | sized from slots × passes | Pool created with the count, not grown |
 | Descriptors per pool | sized from set layouts × slots | Pool exhaustion = typed error |
 | Descriptor sets per frame | `DESCRIPTOR_SETS_PER_FRAME_MAX` | — |
-| Push constants | `PUSH_CONSTANT_BYTES_MAX` (bytes) | Project cap 128 B unless the device contract raises it by name (the spec guarantees only 128 B) |
+| Push constants | `PUSH_CONSTANT_BYTES_MAX` (bytes) | Project default cap 128 B on 1.2/1.3-floor contracts unless the device contract raises it by name (the floor spec guarantees only 128 B); under a 1.4 contract the guaranteed floor is 256 B (the Vulkan 1.4 minimum limit) |
 | Staging uploads per frame | bytes + count caps | Upload batching is planned, not incidental |
 | Swapchain recreations | 1 per presented frame | Debounce bound (§7) |
 
@@ -356,7 +378,7 @@ initialization waits, each commented as such.
 
 ## 10. Determinism and offline rendering
 
-The animation pipeline's shipped frames are code (project rule ):
+The animation pipeline's shipped frames are code (project rule D-1397):
 a frozen scene spec renders to frames that must be reproducible. What
 Vulkan does and does not promise:
 
@@ -497,7 +519,7 @@ message, or any adversarial-half test fails to fail.
 - Shader sources feeding Vulkan pipelines are GLSL/SPIR-V work: the
   project GLSL and SPIR-V Tiger Style guides govern them, with
   `glslangValidator` + `spirv-val` as their gates (both verified on
-  the workstation, §2).
+  primo, §2).
 - `vulkaninfo` output is the ground truth for device claims in code
   comments and contracts; paste its summary into the validation record
   rather than paraphrasing it.
@@ -519,11 +541,45 @@ Before calling Vulkan work done:
 Validation performed 2026-11-26 (environment facts only; this guide
 ships no renderer code):
 
-- the workstation `vulkaninfo --summary`: loader 1.4.363; RTX 4070 Laptop GPU
+- primo `vulkaninfo --summary`: loader 1.4.363; RTX 4070 Laptop GPU
   and RTX A6000 on NVIDIA 620.73.04 (device API 1.4.357); Intel RPL-P
   iGPU on Mesa 26.3.1; llvmpipe present.
 - `VkLayer_khronos_validation.json` confirmed present in
   `/usr/share/vulkan/explicit_layer.d`.
 - `glslangValidator`, `spirv-val` confirmed on PATH; `renderdoc` not
   found on PATH (marked unverified, §2).
-- `ash` 0.38.0+1.3.281 confirmed in the workstation's cargo registry cache.
+- `ash` 0.38.0+1.3.281 confirmed in primo's cargo registry cache.
+
+## Amendments — cure record
+
+- **2026-12-25 — X1 cured** (strike X1 in the Vulkan skills intake
+  record of record, hatch
+  `~/workspace/vulkan-skills-intake-20261225/RECORD.md` §2, from
+  finding S1). Struck text: the presentation of "Vulkan 1.2/1.3" as
+  *the* project baseline full-stop (SKILL.md Purpose / Workflow
+  step 1; this guide's baseline table). Cured text: the 1.2/1.3
+  floor contract stays as the portability floor, and the 1.4
+  contract story now stands beside it — §2 above ("The 1.4
+  contract"), the baseline table row, SKILL.md Purpose, and
+  Workflow step 1 — naming when a device contract should name 1.4
+  (every primo device reports API 1.4; toolchain pinned at SDK
+  1.4.370) and what a 1.4 contract may assume as core (push
+  descriptors, dynamic rendering local read, host image copy,
+  maintenance5/6, mandatory scalar block layout, raised minimum
+  limits).
+- **2026-12-25 — X2 cured** (strike X2, same record, from finding
+  S2). Struck text: SKILL.md's lifetime rule framing
+  swapchain-dependent objects in the render-pass/framebuffer idiom
+  ("image views, framebuffers, pipelines bound to the render
+  pass"). Cured text: SKILL.md's lifetime rule and §6 above now use
+  the dynamic-rendering idiom this guide sanctions (§5 rule 6) —
+  dynamic rendering (core 1.3) is the operative idiom under
+  contracts that name it; render passes/framebuffers are named as
+  the legacy floor-contract path.
+- **2026-12-25 — X3 cured** (strike X3, same record, from finding
+  S3). Struck text: "128 bytes" written as the push-constant
+  portable ceiling (SKILL.md Bounded work; §8 table). Cured text,
+  the surviving form: 128 B remains the project default cap for
+  1.2/1.3-floor contracts; under a 1.4 contract the guaranteed
+  floor is 256 B (the Vulkan 1.4 minimum limit) — stated in both
+  SKILL.md and the §8 table above.

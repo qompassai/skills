@@ -339,7 +339,7 @@ the concept" without reading, rationalises under pressure, or treats
 the material as reference rather than requirement. Expected gradient:
 NULL takes the fastest path; soft suggestion checks only unpressured;
 directive checks sometimes and rationalises easily; the stronger forms
-trade rigidity for compliance — which point on that gradient a project
+trade rigidity for compliance — which point on that gradient an project
 skill wants is a form-matching decision (main file), not a default.
 
 ---

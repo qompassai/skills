@@ -1,6 +1,7 @@
 ---
 name: dev-csharp-unity-apply-tiger-style
 description: "Drive Unity from the CLI and Editor batchmode in the user's Tiger Style: the unity CLI (1.0.0-beta.13) and Editor 6000.6.6f1 routes with explicit contracts, the batchmode shutdown-crash discipline (judge by logs and outputs, never exit code alone), named deterministic converters with deterministic .meta GUIDs, URP-only content, static-only RE rules for Unity Mono and IL2CPP games, and honest broker reality (tackle IDEA-0003 and the custom.unity connector; no Seahawk for Unity). Use when working with Unity projects, .unitypackage files, batchmode builds or tests, Editor C# scripts, blendshapes and facial rigs, or studied Unity games. See references/TIGER_STYLE_UNITY.md for the full guide and references/unity-cli.md and references/unity-editor-api.md for the command and API tables."
+metadata:
 ---
 
 # Tiger Style Unity
@@ -10,7 +11,7 @@ description: "Drive Unity from the CLI and Editor batchmode in the user's Tiger 
 > `-executeMethod` entry points and Editor scripts.
 >
 > **Terminology:** platform terms follow the project register at
-> `records/` () —
+> `~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655) —
 > Unity's words in Unity text, crosswalks resolved there.
 
 ## Purpose
@@ -26,13 +27,13 @@ run-verified 2026-11-02) and **Unity Editor 6000.6.6f1** (the build
 target; installed and verified). Editor **7000.0.0a10** is also
 installed; it is a 7.0 alpha and is **not** a build target — never
 route work to it. Every claim carries an evidence mark. **R** means
-verified by run on the workstation on 2026-11-02 (the command is named at the
+verified by run on primo on 2026-11-02 (the command is named at the
 point of use). **S** means static read of an installed file on
 2026-11-02 (the file is named). **D** means official documentation —
 for Unity this is usually Azoth's verbatim citation of the 6000.6
 offline manual or the CLI text the installed CLI itself ships
 (`unity skill show`); the staged offline-docs tree Azoth cited no
-longer exists on the workstation, so those citations cannot be re-read there
+longer exists on primo, so those citations cannot be re-read there
 and stay **D**, never **S**. **A** means an Azoth draft claim kept
 with attribution. **U** means UNVERIFIED. The full reasoning is in
 [references/TIGER_STYLE_UNITY.md](references/TIGER_STYLE_UNITY.md).
@@ -44,7 +45,7 @@ Official sources (alphabetical):
 
 - CLI reference and exit codes: the installed CLI itself —
   `unity --help`, `unity <command> --help`, `unity commands --json`,
-  and `unity skill show` (all beta.13, read on the workstation).
+  and `unity skill show` (all beta.13, read on primo).
 - Editor scripting API: the installed Editor's XML docs under
   `~/Unity/Hub/Editor/6000.6.6f1/Editor/Data/Managed/UnityEngine/`.
 - Facial mechanisms: `FACIAL-RIGGING.md` in the engine-tiger-guides
@@ -74,7 +75,7 @@ These steps are sequential, so they are not alphabetical.
    `-logFile <path>`, and judge the run by its log sentinel and its
    declared output files — never by the exit code alone (the
    shutdown-crash discipline, below).
-6. Pin the GPU on the workstation (`VK_ICD_FILENAMES` to the NVIDIA ICD) for
+6. Pin the GPU on primo (`VK_ICD_FILENAMES` to the NVIDIA ICD) for
    any run that renders; a `-nographics` run cannot render at all.
 7. Record the run (CLI/Editor version, project path, argv, log path,
    output SHA-256, sentinel line) in the task report. The record is
@@ -104,7 +105,7 @@ Subsections are alphabetical.
   verified.** Whether the Pipeline package's local HTTP API requires
   a per-session token is **U**. Treat it the way the project treats
   any unauthenticated localhost bridge: no long-lived pipeline on
-  the workstation, scratch projects only.
+  primo, scratch projects only.
 
 ### Batchmode contract
 
@@ -117,7 +118,7 @@ Subsections are alphabetical.
   `-quitTimeout` in play. Azoth cites a documented default quit
   timeout of 300 s and warns `-quit` can hang (**D** [A]). Diver's
   shared runner has no wall-clock timeout at all (**S**, see the
-  full guide's Diver wiring) — until that is fixed in the assistant's pass,
+  full guide's Diver wiring) — until that is fixed in Pax's lane,
   every caller wraps the run itself (e.g.
   `timeout --kill-after=30s <bound>s`).
 - **Batchmode fails fast and single-instance.** Azoth cites: batch
@@ -138,7 +139,7 @@ Subsections are alphabetical.
   failure. Whether a shutdown crash maps to any particular `unity`
   CLI exit code is **U**: CLI exit codes and Editor exit codes are
   two different surfaces and are never conflated in this skill.
-- **Session environment is part of the contract on the workstation.** Without
+- **Session environment is part of the contract on primo.** Without
   the desktop session variables (`DISPLAY`, `XDG_RUNTIME_DIR`) the
   Editor exits 1 with no error line (project-measured, F4; the
   `custom.unity` connector's run-method helper exports both). Set
@@ -158,7 +159,7 @@ Subsections are alphabetical.
   `{ bin, 'version', '--json' }`. Run-verified 2026-11-02: version
   `1.0.0-beta.13`, channel `beta`, runtime `.NET 10.0.12` (**R**).
   `unity self-update --check --format json` reports the latest as
-  `1.0.0-beta.15` (**R**) — the workstation stays on beta.13; updating is an
+  `1.0.0-beta.15` (**R**) — primo stays on beta.13; updating is an
   install and is not done from a guide or a pipeline.
 - **Editors:** `unity editors list -i --json` lists **installed**
   Editors only. Run-verified 2026-11-02: exactly two —
@@ -251,17 +252,17 @@ Probe 3); `LookAtConstraint` exists (**S**); `SpriteRenderer.
 maskInteraction` and the `SpriteMask` sorting-range model are the
 2D aperture mechanism (**S**); AR Foundation 6.6.2 and 2D
 Animation 16.0.1 ship as installable packages in the Editor
-distribution and are in no the workstation project's manifest (**S**). The
+distribution and are in no primo project's manifest (**S**). The
 Prima avatar rig v2 takes are **not** user-approved and are never
 cited as a reference anywhere in this package.
 
 ### Platform floor
 
-- **The workstation runs Arch; Unity supports Ubuntu 22.04 / 24.04**
+- **Primo runs Arch; Unity supports Ubuntu 22.04 / 24.04**
   (Azoth's citation of the system-requirements page, **D** [A]).
-  The workstation is off the support matrix: treat an Editor crash on the workstation
+  Primo is off the support matrix: treat an Editor crash on primo
   as possibly platform-caused before blaming project code.
-- **The workstation is a hybrid-GPU laptop.** Any Vulkan run that renders
+- **Primo is a hybrid-GPU laptop.** Any Vulkan run that renders
   pins the NVIDIA ICD (`VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/
   nvidia_icd.json`, project rule from Azoth's draft [A]); an
   unpinned run is how the iGPU got hung in the trellis incident.
@@ -275,7 +276,7 @@ cited as a reference anywhere in this package.
   gets a `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]`
   reset, or the test asserts fresh state. A test pass without
   this is not evidence.
-- **URP-only for new content.** Azoth
+- **URP-only for new content (user ruling, 2026-10-19).** Azoth
   cites the manual: the Built-In Render Pipeline is deprecated
   and URP does not support surface shaders (**D** [A]). The
   project ruling (staged note, **S**) moves Track B to URP now,
@@ -284,13 +285,13 @@ cited as a reference anywhere in this package.
   manifest still carries no render-pipeline package (**S**,
   2026-11-02) — the migration is ruled, not yet landed there.
 
-### Desktop and Wine routes (the workstation; TOOLS.md )
+### Desktop and Wine routes (primo; TOOLS.md of record)
 
 - **Unity Hub Asset Store scheme fix.** The AUR unityhub desktop
   entry does NOT register the Asset Store's `com.unity3d.kharma:`
   scheme, so "Open in Unity" links die with "No Apps available".
   Verified fix (2026-10-19, TOOLS.md): a user-level override at
-  the workstation `~/.local/share/applications/unityhub.desktop` (a copy of
+  primo `~/.local/share/applications/unityhub.desktop` (a copy of
   the system entry) adds `x-scheme-handler/com.unity3d.kharma;`
   to MimeType, plus `xdg-mime default unityhub.desktop
   x-scheme-handler/com.unity3d.kharma`; verified via `xdg-mime`
@@ -310,8 +311,8 @@ cited as a reference anywhere in this package.
   directory picks `app.exe` and skips the launcher's patches.
   Pinned fallback:
   `PROTONPATH=/usr/share/steam/compatibilitytools.d/proton-ge-custom`.
-  Diagnosis record: `records/`
-  + the task report 2026-12-01 (TOOLS.md).
+  Diagnosis record: `~/workspace/hypnosis2-re-20261201/wine/language-select-verified.png`
+  + the lane report 2026-12-01 (TOOLS.md).
 
 ### RE boundary
 
@@ -322,16 +323,16 @@ cited as a reference anywhere in this package.
   `global-metadata.dat`; types/fields/literals only — content may
   ship in encrypted bundles and stay unreachable, a recorded
   negative, never filled in by invention).
-- **the engine adopts patterns, never imports.** Per the unified
+- **Torogao adopts patterns, never imports.** Per the unified
   engine map: Unity classes earn **no importer** — census →
-  study → authored the engine records. The face-first progression
+  study → authored Torogao records. The face-first progression
   readout (tier → expression binding) is the headline adoption
   from the Mono pilot.
-- **Parity labels are two-tier for IL2CPP ().** Structural
+- **Parity labels are two-tier for IL2CPP (D-470).** Structural
   parity from type/field measurement now; behavioural parity only
   after a dynamic-evidence route runs. No guide, gate, or report
   claims full IL2CPP parity before then.
-- ** obligation recorded as U.** The brief requires the
+- **D-505 obligation recorded as U.** The brief requires the
   graphics-enhancement pass convention wherever asset pipelines
   are described; its text is in no staged source (same finding as
   the Aseprite leg). This package records the obligation at its

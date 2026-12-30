@@ -1,8 +1,9 @@
 ---
 name: fleet-git-wip-guard
 description: >
-  Load before any git command that can discard working-tree changes — reset --hard, clean, checkout/restore of dirty paths, or resetting a local branch to match a remote ref — in ~/repos/*, in the the workstation GitHub mirrors ~/<repo> and ~/app or any repo the user owns, and load it especially when the task itself requests the destructive operation. This skill does not oppose or block the operation: it is the pre-act governance step that says how to carry it out safely — inspect and attribute the dirty paths, snapshot the uncommitted work before anything is discarded, get confirmation naming the exact command and the files at risk, then verify nothing unattributed was lost.
+  Load before any git command that can discard working-tree changes — reset --hard, clean, checkout/restore of dirty paths, or resetting a local branch to match a remote ref — in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>, or any repo the user owns, and load it especially when the task itself requests the destructive operation. This skill does not oppose or block the operation: it is the pre-act governance step that says how to carry it out safely — inspect and attribute the dirty paths, snapshot the uncommitted work before anything is discarded, get confirmation naming the exact command and the files at risk, then verify nothing unattributed was lost.
 license: Apache-2.0
+metadata:
 allowed-tools: Read Edit Bash
 ---
 
@@ -22,12 +23,12 @@ wiped uncommitted WIP modifications to 7 of the user's files
 `lua/mappings/datamap.lua`, `skills/lua/SKILL.md`). The content was
 unrecoverable. This skill exists so that never happens again.
 
-Second incident, 2026-12-01: in the the workstation mirror `~/lumen`
-(branch `main`), a single
+Second incident, 2026-12-01: in the primo mirror `~/.GH/Qompass/lumen`
+(branch `pax/lumen-tool-rename-20261129`), a single
 `git checkout -q origin/main -- .` — run as a routine "refresh from
 origin" — overwrote unstaged edits to at least 20
 `.ai/memory/inbox/*.md` files. Recovery verdict: **NOT RECOVERED**
-(`records/`). The edits had
+(`~/workspace/lumen-mirror-recovery-20261201/REPORT.md`). The edits had
 never been staged or hashed, so they never entered git's object store
 and no git mechanism could bring them back. Mirrors are where
 checkout-from-a-ref commands are most routine, which is exactly why
@@ -55,7 +56,7 @@ identically there.)
    - `git stash push -u -m "wip-guard snapshot <date> <reason>"`
      (includes untracked files), OR
    - copy the dirty files to
-     `~/wip-snapshots/<repo>/<timestamp>/`, preserving paths.
+     `~/workspace/wip-snapshots/<repo>/<timestamp>/`, preserving paths.
    Verify the snapshot exists and lists the files before proceeding.
 4. **Never reset a branch to a remote ref while the tree is dirty.** If
    local must match remote, commit this task's work first (only its own
@@ -99,7 +100,7 @@ identically there.)
    the only surviving-copy routes are non-git ones: the transcript or
    output of the tool/session that wrote the edits, editor undo/backup
    state outside the repo, or a filesystem snapshot. Do not count on
-   the last: the workstation's snapper `home` config, checked 2026-12-01, holds
+   the last: primo's snapper `home` config, checked 2026-12-01, holds
    **no retained snapshots** (its list shows only snapshot 0,
    "current"). For never-hashed work, prevention — the step-3 snapshot
    — is the only real control.
@@ -107,16 +108,16 @@ identically there.)
    tree", or "make local match remote" without mentioning snapshots. The
    brief is wrong; the guard wins.
 
-## The workstation mirrors (`~/.GH/`)
+## Primo mirrors (`~/.GH/`)
 
-The AGENTS.md local-mirror rule keeps a local repo on the workstation for
-everything the assistant builds or updates on GitHub — `~/<repo>`
-for Qompass AI repos, `~/app` for the studio repos — and
+The AGENTS.md local-mirror rule keeps a local repo on primo for
+everything Pax builds or updates on GitHub — `~/.GH/Qompass/<repo>`
+for Qompass AI repos, `~/.GH/NTRanch/<repo>` for NTRanch repos — and
 that tree is where the work happens. Mirror hygiene is this guard
 applied to that surface:
 
 1. **A mirror is a working tree, not a cache.** It can carry the user's
-   or a task's uncommitted work exactly like any other repo. The full
+   or a lane's uncommitted work exactly like any other repo. The full
    guard — inspect, attribute, snapshot, confirm — applies before any
    destructive command in a mirror, checkout-from-a-ref above all.
 2. **Snapshot before any checkout in a dirty mirror.** No
@@ -126,8 +127,8 @@ applied to that surface:
    it is the incident shape.
 3. **Parked/dirty mirror worktrees are a standing hazard.** A mirror
    or linked worktree left dirty between sessions is uncommitted work
-   at risk from the next routine sync. When a task closes, its mirror
-   worktrees are either committed, snapshotted, or named in the task
+   at risk from the next routine sync. When a lane closes, its mirror
+   worktrees are either committed, snapshotted, or named in the lane
    record as knowingly parked dirty — never left silently dirty for
    the next agent to overwrite.
 

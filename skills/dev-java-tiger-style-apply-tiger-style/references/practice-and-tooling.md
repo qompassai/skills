@@ -102,7 +102,7 @@ examples; a sample drifted from the compiler teaches errors confidently.
 
 Supported Arch install, coherent full-system updates, no partial upgrades.
 Project JDKs are 17 and 21 (per shell/project via `archlinux-java`); JDK 25
-is present on the workstation as `java-25-openjdk` (verified October 2026), so new
+is present on primo as `java-25-openjdk` (verified October 2026), so new
 services start on it directly. Project Gradle is 9.8.1, invoked through each
 project's wrapper (§25). Prefer distribution packages (`jdk25-openjdk`,
 `jdk21-openjdk`, `jdk17-openjdk`, rolling `jdk-openjdk`) meeting the

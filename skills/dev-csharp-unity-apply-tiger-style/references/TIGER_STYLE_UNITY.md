@@ -1,7 +1,7 @@
 # Tiger Style Unity — full guide
 
 Version basis: **unity CLI 1.0.0-beta.13** (`~/.local/bin/unity`) and
-**Unity Editor 6000.6.6f1** (the build target), both on the workstation.
+**Unity Editor 6000.6.6f1** (the build target), both on primo.
 Editor 7000.0.0a10 is installed alongside; it is a 7.0 alpha, is not
 a build target, and no route in this guide targets it. Where a
 section rests on a different version, the section says so.
@@ -17,7 +17,7 @@ the end. Facial mechanisms: `FACIAL-RIGGING.md`
 
 Strongest first; the order carries meaning.
 
-- **R**: run on the workstation on 2026-11-02, command named at point of
+- **R**: run on primo on 2026-11-02, command named at point of
   use. Batchmode **R** via `VERIFY-facial-runs.md` Probe 3 ran
   2026-11-02 on a scratch copy, judged by logs and outputs.
 - **S**: static read on 2026-11-02 of an installed file (Editor
@@ -28,7 +28,7 @@ Strongest first; the order carries meaning.
   exactly the installed version; (b) Azoth's verbatim 6000.6
   manual / ScriptReference citations. His staged docs tree
   (`~/.local/share/tiger-style/engine-docs/unity/`) no longer
-  exists on the workstation (checked 2026-11-02), so (b) stays **D** [A]
+  exists on primo (checked 2026-11-02), so (b) stays **D** [A]
   and never carries a gate alone.
 - **A**: Azoth draft claim (`un-guide.md` / `un-depth.md`,
   2026-10-27). Provenance, not evidence: only as strong as the
@@ -84,7 +84,7 @@ Checked on 2026-11-02; present-tense claims are as of then.
   equivalent exists in the project and none is proposed here.
 - **Pipeline package.** The CLI drives a *running* Editor through
   the project's `com.unity.pipeline` package (`status`,
-  `command`, `list`, `recompile`, `unity mcp` stdio). On the workstation on
+  `command`, `list`, `recompile`, `unity mcp` stdio). On primo on
   2026-11-02 it reached nothing: `unity status --json` exited 6
   with `STATUS_NO_INSTANCES`, `unity pipeline list --json`
   reported zero instances (**R**), and Strobe Track B carried no
@@ -133,7 +133,7 @@ A run without a record did not happen.
 `unity mcp configure <client>` writes an AI client's MCP config
 and `unity skill install <client>` installs the CLI's bundled
 skill into a client (both **R**, `--help` 2026-11-02; mutation
-consequence **D** [A]). On the workstation those are live agent
+consequence **D** [A]). On primo those are live agent
 configuration: neither runs outside staging without the user's
 approval. Same for `unity setup`, `unity projects import`, and
 `unity config` writes — read verbs are free, write verbs are
@@ -149,7 +149,7 @@ Named limits; a route needing more names the reason in the run record.
 | `CLI_OUTPUT_BYTES_MAX` | 1 MiB | Captured stdout per CLI call; use `--format json` + `--quiet` past it. |
 | `EDITOR_RUN_TIMEOUT_S` | 900 s | Outer batchmode bound (facial census used 600 s). |
 | `EDITOR_KILL_AFTER_S` | 30 s | Grace between TERM and KILL in the outer `timeout` wrapper. |
-| `HEAVY_JOBS_MAX` | 1 | The workstation good-neighbour rule: one heavy job at a time; interactive work wins. |
+| `HEAVY_JOBS_MAX` | 1 | Primo good-neighbour rule: one heavy job at a time; interactive work wins. |
 | `LOG_TAIL_LINES` | 200 | Log tail quoted; full log kept by path as evidence. |
 | `TEST_RETRIES_MAX` | 0 | Gates never retry failing tests into a pass. |
 
@@ -186,11 +186,11 @@ The converter set, each pinning Editor 6000.6.6f1 and CLI
 `unity-asset-census@1`, `unity-build@1`, `unity-fbx-intake@1`,
 `unity-meta-audit@1`, `unity-package-census@1`.
 
-** obligation.** The FBX-intake and asset-census pipelines
-are asset pipelines, so the  graphics-enhancement pass
+**D-505 obligation.** The FBX-intake and asset-census pipelines
+are asset pipelines, so the D-505 graphics-enhancement pass
 convention applies to them — and its text is not staged anywhere
 available to this leg (**U**). The converters record provenance
-and hashes so a  pass can be inserted without re-specifying
+and hashes so a D-505 pass can be inserted without re-specifying
 them; nothing stronger is claimed.
 
 ### Determinism
@@ -266,25 +266,25 @@ cites or uses them as a reference.
 
 ## RE alignment — summary
 
-Full treatment, including what the engine adopts item by item, is in
-`unity-re-alignment.md`. Sources: `~/app`
+Full treatment, including what Torogao adopts item by item, is in
+`unity-re-alignment.md`. Sources: `sources/TOROGAO-UNIFIED-ENGINE-MAP.md`
 and `sources/PHASE1-REPORT.md` in the engine-tiger-guides workdir.
-the engine is the singular build engine (); Unity is a study
+Torogao is the singular build engine (D-457); Unity is a study
 target and a build/measurement tool for project projects that
-still live in Unity (Strobe Track B), never a the engine dependency.
+still live in Unity (Strobe Track B), never a Torogao dependency.
 
 Rules for every Unity study:
 
 - **Static RE only; nothing executed.** Studied games are never
   run. Census tooling reads files; it does not load the game.
 - **Provenance at birth.** Every study record carries origin,
-  `content_label`, and evidence from birth (project policy). Unity
-  pilots in Phase 1 run on adult-title study material.
+  `content_label`, and evidence from birth (lane law). Unity
+  pilots in Phase 1 are NTRanch-lane material.
 - **Spec-level translation only.** fathom census → STUDY.md
-  (measured facts) → BUILD-BRIEF (spec) → authored the engine
+  (measured facts) → BUILD-BRIEF (spec) → authored Torogao
   records → `project_validate` → `game_simulate` evidence. No
   importer reads a source game's scripts, dialogue, or assets
-  into a the engine project (unified map §4) — for either Unity
+  into a Torogao project (unified map §4) — for either Unity
   class. A future importer proposal needs a new ruling, not a
   converter.
 - **Unmeasured stays unmeasured.** A dynamic the census cannot
@@ -297,7 +297,7 @@ minutes. **IL2CPP** (pilot Hypnosis Master) — Partial: a
 hand-built `global-metadata.dat` v29 parser censused 12,261
 types, but content/logic ship in 3,804 encrypted hot-update
 bundles, statically unreachable — a recorded negative. Parity is
-two-tier (): structural from type/field measurement,
+two-tier (D-470): structural from type/field measurement,
 behavioural only after a dynamic-evidence route; no behavioural
 claims from metadata alone.
 
@@ -313,7 +313,7 @@ Safety > performance > developer experience.
   call. An unbounded run is the known diver failure mode: as read
   on 2026-11-02, `lua/games/shared/output.lua` had no wall-clock
   timeout and decided success by exit code alone (detail file);
-  the fix is the assistant's pass.
+  the fix is Pax's lane.
 - **Deterministic converters.** Named, versioned, golden-tested,
   GUID-pinned; a conversion that cannot state its converter
   version has not happened yet.
@@ -327,7 +327,8 @@ Safety > performance > developer experience.
   verbs outside staging, deprecated in-Editor MCP server, or test
   retries masking flakes (project `--retries` default 0; raw
   `-retry` banned in gates, `-repeat` hunts flakes, **D** [A]).
-- **No surface shaders; URP for new content**. A cel look needs a
+- **No surface shaders; URP for new content** (user ruling
+  2026-10-19; Platform floor in `SKILL.md`). A cel look needs a
   custom shader on either pipeline; building on the deprecated
   pipeline builds it twice.
 - **Play-mode state is explicit.** Statics reset on subsystem
@@ -365,8 +366,8 @@ Each item is marked **U** at its point of use; reasons are in the
 register in `unity-owner-diver-unverified.md`. The items:
 `-consistencyCheck` as a run; Azoth U-1…U-7 (lost with his
 draft, recorded as such, not silently dropped); batchmode
-rendering reliability on the workstation (Arch, pinned NVIDIA ICD); the
- graphics-enhancement pass convention; the raw Editor
+rendering reliability on primo (Arch, pinned NVIDIA ICD); the
+D-505 graphics-enhancement pass convention; the raw Editor
 exit-code table; Pipeline package presence in a "tackle project"
 (Azoth U-10) beyond the Track B negative; Pipeline localhost
 HTTP authentication (Azoth U-9) — until settled, lab-only,
@@ -374,7 +375,7 @@ scratch projects, no long-lived pipeline; the SHUTDOWN-CRASH →
 CLI exit-code mapping (Azoth U-8); `unity doctor` / `unity
 changelog` timing and output shape; Unity 6000.6.7f1's release
 date and "latest supported" status; unity CLI beta.14's
-changelog claims (the workstation runs beta.13; the self-update check
+changelog claims (primo runs beta.13; the self-update check
 reported beta.15 as latest, **R**).
 
 ## Detail Files
@@ -384,7 +385,7 @@ reported beta.15 as latest, **R**).
   classifying an operation, specifying a converter, or citing a
   golden case, with `muse.read`.
 - `unity-re-alignment.md` — full RE alignment: rules, Mono/IL2CPP
-  classes and pilots adoptions with parity gates, and
+  classes and pilots, Torogao adoptions with parity gates, and
   what it does not take. Open when studying a Unity game, with
   `muse.read`.
 - `unity-owner-diver-unverified.md` — user's first commands with

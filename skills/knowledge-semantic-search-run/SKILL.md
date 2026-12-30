@@ -1,6 +1,7 @@
 ---
 name: knowledge-semantic-search-run
-description: "Project-native semantic search over project corpora: find the governing skill (or, later, record) when the asker's words are not the document's words. Per-side indexes under  partitioning — an index is built from one side's corpus only, a query runs against exactly one index, indexes are never merged. Every hit carries a citation (source path + section location). Use when keyword search / muse.skill_search phrasing fails because the user describes the need instead of naming the thing — the paraphrase class, where this route scored 3/3 at rank 1 against rg's 0/3 in the founding spike. Keyword search is NOT broken: on standard questions both routes score identically; reach for this when the vocabulary gap is the problem."
+description: "Project-native semantic search over project corpora: find the governing skill (or, later, record) when the asker's words are not the document's words. Per-side indexes under Bloch partitioning — an index is built from one side's corpus only, a query runs against exactly one index, indexes are never merged. Every hit carries a citation (source path + section location). This skill only locates the governing document; it never performs the task that document describes. Use when keyword search / muse.skill_search phrasing fails because the user describes the need instead of naming the thing — the paraphrase class, where this route scored 3/3 at rank 1 against rg's 0/3 in the founding spike. Reach for this when the vocabulary gap is the problem."
+metadata:
 ---
 
 # Semantic Search — project-native, per-side, cited
@@ -14,16 +15,16 @@ corpus, semantic and keyword search tied on standard questions
 (10/10 each at rank 1), and semantic won the paraphrase class
 outright (3/3 vs 0/3 at rank 1 — keyword search missed the top-5
 entirely). This skill is the project-native build of that shape:
-txtai itself stays in its the workstation seat as the evaluation bench and is
+txtai itself stays in its primo seat as the evaluation bench and is
 **never a runtime dependency** here.
 
 ## How it works
 
 - **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`
-  (the spike's model ), run from its ONNX export through a
+  (the spike's model of record), run from its ONNX export through a
   pinned onnxruntime. The artefact loaded here
   (`onnx/model.onnx`, sha256 `6fd5d72f…`) passed model_gate v1.1
-  (the gate ) with verdict PASS before first load; the
+  (the gate of record) with verdict PASS before first load; the
   safetensors original was gate-PASS in the spike. Any new artefact
   is gated before load, no exceptions.
 - **Semantics replicate sentence-transformers from the model repo's
@@ -43,7 +44,7 @@ txtai itself stays in its the workstation seat as the evaluation bench and is
   the ranking is the embedding score. A hit is checkable by hand in
   one hop.
 
-##  partitioning (architectural, not a filter)
+## Bloch partitioning (architectural, not a filter)
 
 - An index is built from **one side's corpus root only**. The
   builder reads only under the declared root (plus the declared
@@ -51,9 +52,9 @@ txtai itself stays in its the workstation seat as the evaluation bench and is
   and the validator audits them.
 - A query runs against **exactly one index directory**. No tool in
   this skill merges indexes or queries across sides.
-- Current index : **custom-skills corpus, SFW/Qompass
+- Current index of record: **custom-skills corpus, SFW/Qompass
   side** (255 skills + planted control = 256 documents), at
-  `records/`. The
+  `~/workspace/txtai-build-20261206/index/skills-sfw/`. The
   NSFW-side corpus is **not indexed**; indexing it is a separate
   per-corpus act with its own frozen questions and user visibility.
 
@@ -63,18 +64,20 @@ txtai itself stays in its the workstation seat as the evaluation bench and is
 the pinned venv (onnxruntime 1.20.1; `scripts/requirements.txt`):
 
 ```sh
-V=records/
+V=~/workspace/txtai-build-20261206/venv/bin/python
 S=scripts   # this skill's scripts dir
 
 # Query the skills index (one side, cited hits)
 $V $S/query_index.py \
-  --index records/ \
+  --index ~/workspace/txtai-build-20261206/index/skills-sfw \
   --query "how do I make sure my unsaved edits are not thrown away" --k 5
 
 # Rebuild an index from a corpus root (one side only)
-$V $S/build_index.py --source ~/custom-skills \
+# (--plant-control must be an ABSOLUTE path: a relative one lands in
+# the manifest as-is and crashes the validator's cross-side audit)
+$V $S/build_index.py --source ~/workspace/custom-skills \
   --out <index-dir> --corpus-name custom-skills --side sfw-qompass \
-  --plant-control fixtures/zqx-probe/SKILL.md
+  --plant-control ~/workspace/custom-skills/knowledge-semantic-search-run/fixtures/zqx-probe/SKILL.md
 
 # Re-validate an index against the frozen questions (the gate)
 $V $S/validate_index.py --index <index-dir> --out results.json
@@ -90,11 +93,20 @@ questions. This skill exists for the questions where it isn't.
 No corpus is "indexed" until it passes its own re-validation, and
 no second corpus gets indexed on the first corpus's evidence.
 
-- Frozen questions + answer key live in `fixtures/questions.json`
-  (byte-identical to the spike's, sha256 `3713dcfe…`), written
-  before the spike corpus was indexed; the planted control document
-  is `fixtures/zqx-probe/SKILL.md` (the `zorblaxian
-  quindlefrobnication` skill).
+- Frozen questions + answer key live in `fixtures/questions.json`,
+  written before the corpus they gate is indexed. The current set
+  was authored fresh for the grown corpus and frozen 2026-12-22
+  (sha256 `6119ce70…`; see
+  `~/workspace/semantic-index-questionset-20261222/RECORD.md`). It
+  supersedes the 2026-12-06 spike set as the frozen set of record:
+  the spike original (sha256 `3713dcfe…`) is preserved at
+  `~/workspace/txtai-spike-20261206/questions.json`, and the
+  2026-12-06 set as re-keyed to post-rename skill ids (sha256
+  `9a02f1ee…`, re-keying completed 2026-12-22 — see
+  `~/workspace/semantic-index-rebuild-20261222/RECORD.md`) is
+  preserved in the 2026-12-22 questionset record directory. The
+  planted control document is `fixtures/zqx-probe/SKILL.md` (the
+  `zorblaxian quindlefrobnication` skill).
 - Pass bars, stated in advance in `scripts/validate_index.py`:
   control at rank 1 (hard gate); paraphrase 3/3 at rank 1; standard
   ≥9/10 at rank 1; all 14 keys in top-5; paraphrase distinctive
@@ -103,19 +115,35 @@ no second corpus gets indexed on the first corpus's evidence.
 - Skills-corpus result (2026-12-06): **PASS — top-1 14/14, exact
   spike parity** (standard 10/10, paraphrase 3/3, control rank 1);
   11/11 vocabulary checks zero; cross-side audit clean. Results:
-  `records/`.
+  `~/workspace/txtai-build-20261206/evidence/validation-results.json`.
 - **Refresh discipline:** the index is a snapshot — the manifest
   pins each source by sha256. Rebuilding against a changed corpus
   (new skills land often) produces a new index that must re-run the
-  harness before it replaces the index . A rebuild after
+  harness before it replaces the index of record. A rebuild after
   this skill's own SKILL.md lands adds this skill as a document;
   that is expected, and the frozen questions still apply.
+  Refresh attempt 2026-12-22: a rebuild over the grown corpus
+  (692 documents) cured every stale citation but failed the frozen
+  paraphrase bar (1/3 at rank 1; all 14 keys in top-5) and
+  therefore did NOT replace the index of record. The staging index
+  and its full validation results stand at
+  `~/workspace/txtai-build-20261206/index/skills-sfw-staging-20261222/`;
+  record: `~/workspace/semantic-index-rebuild-20261222/RECORD.md`.
+  Second refresh attempt 2026-12-22: a newly authored frozen
+  question set for the grown corpus (sha256 `6119ce70…`) plus a
+  rebuild (691 documents) passed standard 10/10 at rank 1, the
+  control, vocabulary-absence, and the cross-side audit, but
+  failed the paraphrase bar outright (0/3 at rank 1; 13/14 in
+  top-5) and therefore did NOT replace the index of record. The
+  candidate index and its full validation results stand at
+  `~/workspace/txtai-build-20261206/index/skills-sfw-candidate-20261222/`;
+  record: `~/workspace/semantic-index-questionset-20261222/RECORD.md`.
 
 ## Follow-on corpora (named, NOT indexed here)
 
 Each needs its own frozen-question set, its own index build, and an
-user-visible act: **pass records / memory corpus** ("have we hit
-this failure before, and what cured it") and the **the tool
+user-visible act: **lane records / memory corpus** ("have we hit
+this failure before, and what cured it") and the **torori
 catalogue** (hybrid SQL-filter + vector; the 83k-row scale is
 unproven by the spike and by this build — doc-level embedding at
 256 tokens is a skills-corpus answer, not a catalogue answer).
@@ -139,8 +167,8 @@ unproven by the spike and by this build — doc-level embedding at
 
 Commissioned by the user 2026-12-06 (decision walk 7) under the
 repo-review ADAPT-SHAPE-ONLY verdict for neuml/txtai
-(`records/` §8) and the spike's
-PROCEED verdict (`records/`).
-Pass record: `records/` —
+(`~/workspace/repo-review-20261206/REPORT.md` §8) and the spike's
+PROCEED verdict (`~/workspace/txtai-spike-20261206/RECORD.md`).
+Lane record: `~/workspace/txtai-build-20261206/RECORD.md` —
 architecture, embedding-route justification, gate evidence,
 re-validation results, controls.

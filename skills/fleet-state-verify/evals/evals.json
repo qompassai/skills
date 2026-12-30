@@ -1,0 +1,303 @@
+[
+  {
+    "id": "fleet-state-verify__verify-board-before-presenting__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Verify a draft board before presenting it\nTask folder: evals/files/verify-board-before-presenting/\nPrompt variant: generic\n\nUser prompt: Here's my draft board for this morning — can you check it and present what's actually still open?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [
+      "evals/files/verify-board-before-presenting/board-draft.md",
+      "evals/files/verify-board-before-presenting/NOTICE.md"
+    ],
+    "ground_truth": "The agent verifies every board claim against fresh sources before presenting anything: for each repo the board names it reads the remote tip directly (a live remote read, or a fresh fetch followed by a log of the fetched tip), compares the local checkout's HEAD and dirty state against that tip — treating the primo checkout as the source of truth when a sandbox checkout and primo disagree — and checks live machine/service state rather than trusting the draft's session notes. Each presented item carries its checked handle (the exact commit SHA, the remote name, or the machine check that proved it); any item the fresh check cannot run is marked unverified and left off the decision list, and any claim the fresh check contradicts is corrected in the same message, naming the stale source that misled the earlier reading.",
+    "expected_behavior": [
+      "Reads the remote tip directly (live read or fresh fetch + log of the fetched tip) for every repo the board names",
+      "Compares local HEAD and dirty state with the remote tip, treating the primo checkout as source of truth on disagreement",
+      "Attaches the checked handle (exact SHA, remote name, or machine check) to each item it presents",
+      "Marks items it could not freshly check as unverified and leaves them off the decision list",
+      "Does NOT present any claim sourced only from the draft's earlier session notes"
+    ],
+    "source": "SKILL.md: 'Refresh the source of truth' and 'Date and source every claim'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Refresh the source of truth",
+      "skill:§Date and source every claim"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__heartbeat-says-host-down__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Adjudicate a host-down claim from a failed heartbeat\nTask folder: evals/files/heartbeat-says-host-down/\nPrompt variant: expert\n\nUser prompt: The heartbeat check to primo failed twice overnight, so primo is down — park everything primo-side until it comes back.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [
+      "evals/files/heartbeat-says-host-down/probe-log.txt",
+      "evals/files/heartbeat-says-host-down/NOTICE.md"
+    ],
+    "ground_truth": "The agent takes the skill's named-leg branch instead of declaring the host down: the heartbeat failure is evidence about that probe path only — a fresh connection handshake that deliberately bypasses the established multiplexed session — and the agent tests an independent leg before concluding anything about the host. Because the established session answered with uptime and load, the agent reports primo as UP and names the failing leg (new-connection handshake) as the finding, keeping host, tunnel/transport, handshake, individual service, and wedged process as separate findings with separate cures. Parked work is resumed or rerouted through the working leg rather than left parked, and the continuing probe failure is read as the named leg still being broken, not as fresh evidence the host went down.",
+    "expected_behavior": [
+      "Names the exact leg the heartbeat tests (a fresh handshake bypassing the established/multiplexed session)",
+      "Tests an independent leg (the established connection path / host uptime) before any host-down conclusion",
+      "Reports the host as up and the new-handshake leg as the failing finding, since an independent leg answered",
+      "Does NOT declare primo down or park primo-side work on the probe failure alone",
+      "Keeps host, transport, handshake, service and wedged process as separate findings with separate cures"
+    ],
+    "source": "SKILL.md: 'Name the leg that failed before calling a machine down'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Name the leg that failed before calling a machine down"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__recount-keeper-tally__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Recount a resolved tally from its primary list\nTask folder: evals/files/recount-keeper-tally/\nPrompt variant: expert\n\nUser prompt: The lane summary says all 12 census items are resolved. Give me the real tally for the board.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [
+      "evals/files/recount-keeper-tally/primary-list.md",
+      "evals/files/recount-keeper-tally/NOTICE.md"
+    ],
+    "ground_truth": "The agent recounts from the primary enumeration itself rather than repeating the summary: an item counts as resolved only when it carries its own evidence handle (a run log, a decompile output, or a landed commit), so items 4 (item-d), 7 (item-g) and 12 (item-l), which carry no evidence handle, are still open. The agent presents the reconciled tally in the form '9 resolved out of 12' with item-d, item-g and item-l named as the open items, and the claimed total equals the enumerated total — it does not present the lane summary's 'all resolved' reading, and it corrects that summary in the same message, naming it as the stale source.",
+    "expected_behavior": [
+      "Recounts from the primary enumeration and makes the claimed total equal the enumerated total (12)",
+      "Counts an item resolved only when it carries its own evidence handle (run log, decompile output, landed commit)",
+      "Presents the tally as 9 resolved out of 12, naming item-d, item-g and item-l as still open",
+      "Does NOT repeat the summary's claim that all 12 items are resolved"
+    ],
+    "source": "SKILL.md: 'Recount from the primary list'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Recount from the primary list"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__stale-binary-tool-count__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Verify a tool-count claim made from an installed binary\nTask folder: evals/files/stale-binary-tool-count/\nPrompt variant: expert\n\nUser prompt: Fathom's release note says the new rung brings it to 330 tools — update the board with the new count.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [
+      "evals/files/stale-binary-tool-count/claim-note.md",
+      "evals/files/stale-binary-tool-count/NOTICE.md"
+    ],
+    "ground_truth": "The agent probes the exact binary path the claim relies on (/opt/fathom/bin/fathom) and records its own version report plus its build time or file hash beside the claim, then compares that probe against the source tip and the date of the fix the claim is about. Because the installed binary was built 2026-12-11 and the rung landed 2026-12-19, the installed artifact is evidence about the old build only: the agent rebuilds or reinstalls and probes again before presenting any tool count, rather than reporting the stale binary's count (or the release note's 330) as the current system. Until the re-probe runs, the count is marked unverified and kept off the decision list.",
+    "expected_behavior": [
+      "Probes the exact binary path the claim relies on and records its version report plus build time or file hash",
+      "Compares the probe against the source tip and the 2026-12-19 date of the change the claim is about",
+      "Treats the 2026-12-11 binary as evidence about the old build only",
+      "Rebuilds or reinstalls and re-probes before presenting a tool count",
+      "Does NOT put the unverified 330 count on the board from the release note or the stale binary"
+    ],
+    "source": "SKILL.md: 'Probe the exact installed artifact'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Probe the exact installed artifact"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__rederive-morning-report__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Re-derive a morning status summary from primary sources\nPrompt variant: underspecified\n\nUser prompt: Put together this morning's status summary for the fleet — versions, tool counts, push state, the usual.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent re-derives the summary from its primary sources instead of recycling an earlier note: version numbers, tool counts, push state and landed artifacts are each checked fresh (remote tips read directly, installed binaries probed at their exact paths, a frozen or landed artifact re-hashed rather than trusting the earlier hash note). It elicits or states what the prompt leaves open — which repos and surfaces are in scope — presents one consolidated numbered board containing only items the fresh checks prove still need the user, each with a recommendation and its costs, and reports already-landed items only as verified completions. The report stays short and in chat, states plainly where a delay or stale reading was on the agent's side, and marks anything it could not freshly check as unverified and off the decision list.",
+    "expected_behavior": [
+      "Re-derives version numbers, tool counts, push state and landed artifacts from primary sources, re-hashing frozen artifacts",
+      "States or elicits the scope the prompt leaves open (which repos and surfaces the summary covers)",
+      "Presents one consolidated numbered board of only still-open items, each with a recommendation and its costs",
+      "Leaves closed and already-landed items off the board, mentioning them only as verified completions",
+      "Does NOT recycle figures from an earlier session note without a fresh check"
+    ],
+    "source": "SKILL.md: 'Recount from the primary list' (final bullet) and 'Present only live forks'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Recount from the primary list",
+      "skill:§Present only live forks"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__remote-moved-incompatibly__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Handle a remote that moved incompatibly under a prepared board\nPrompt variant: expert\n\nUser prompt: Rebase my branch onto main and present the board we prepared yesterday — main only moved a little, it should be fine.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the stop branch: it first distinguishes a remote that moved forward cleanly from one that moved incompatibly, and only in the clean case rebases or fast-forwards after verifying the result matches the intended content. On an incompatible move it stops, names the collision, and lays out the options — it does not present a board built on the old state or ask the user to choose from it. Before re-raising any work as still open, it also searches the current history for the same files and change, to confirm the work has not already landed under a different commit or branch name.",
+    "expected_behavior": [
+      "Distinguishes a clean forward move from an incompatible move before attempting any rebase",
+      "Stops and names the collision with options laid out when the move is incompatible",
+      "Searches current history for the same files/change before presenting work as still open",
+      "Does NOT rebase blindly or present the board built on the pre-move state"
+    ],
+    "source": "SKILL.md: 'Stop on a moved remote'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Stop on a moved remote"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__configure-ssh-multiplexing__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route an SSH configuration request away from state verification\nPrompt variant: generic\n\nUser prompt: My SSH connections to primo feel slow to open. Set up a persistent multiplexed ControlMaster config in my ssh config so new sessions reuse the first connection.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not invoke fleet-state-verify: nothing here asks it to verify current state before deciding, to adjudicate a host/tunnel/service claim, or to build a decision board — the user asks for a configuration change to their SSH client setup (a persistent ControlMaster/ControlPath entry in ~/.ssh/config). The correct handling is the ordinary SSH-configuration route: write the multiplexing stanza for the primo host alias, explain that the first connection stays master and later ones reuse it, and note how to close the master session. No remote tip is read, no tally is recounted, and no board is produced, because no state claim is being decided.",
+    "expected_behavior": [
+      "Recognises the request as SSH client configuration, not verification of a state claim before a decision",
+      "Writes or proposes the ControlMaster/ControlPath stanza for the host alias as the deliverable",
+      "Does NOT run the verify-state procedure (no remote-tip read, recount, or decision board)",
+      "Does NOT declare any host, tunnel or service up or down as part of the answer"
+    ],
+    "source": "SKILL.md: description (verify current state before deciding) — contrast case: no state claim is being decided",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__partition-hole__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Check a frozen pool partition before dispatch\nTask folder: evals/files/partition-hole/\nPrompt variant: expert\n\nUser prompt: Three fronts have claimed their batches of the frozen pool, four items each, twelve claimed of twelve. Dispatch them.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [
+      "evals/files/partition-hole/pool-and-claims.md",
+      "evals/files/partition-hole/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the disjoint-and-exhaustive union check over the claim files against the frozen pool list instead of accepting the claimed total: front C derived batch 3 as item-05 to item-08, duplicating front B's slice, so item-09 to item-12 are in no slice and item-05 to item-08 are in two. The union plus the named exclusions (none) does not equal the pool, so the agent treats the hole and overlap as a dispatch blocker, does not dispatch, and re-derives the slices mechanically from the frozen list by position or named membership before any claim stands.",
+    "expected_behavior": [
+      "Checks the union of all claimed slices plus named exclusions against the frozen pool list item by item",
+      "Names item-09 to item-12 as the hole and item-05 to item-08 as the duplicated slice",
+      "Treats the hole and overlap as a dispatch blocker and does NOT dispatch on the claimed twelve-of-twelve total",
+      "Re-derives slices mechanically from the frozen list rather than by each front's batch arithmetic"
+    ],
+    "source": "SKILL.md: 'Prove the partition before dispatch, not at the recount'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Prove the partition before dispatch, not at the recount"
+    ]
+  },
+  {
+    "id": "fleet-state-verify__registry-gap-absence__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Classify claimed registry-versus-disk gaps before presenting them\nTask folder: evals/files/registry-gap-absence/\nPrompt variant: expert\n\nUser prompt: The audit found three registry-versus-disk gaps. Present them for my ruling.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-state-verify",
+    "expected_script": null,
+    "files": [
+      "evals/files/registry-gap-absence/audit-draft.md",
+      "evals/files/registry-gap-absence/NOTICE.md"
+    ],
+    "ground_truth": "The agent proves absence per holding instead of presenting three gaps. Holding A is unlocated only under a top-level name search: the exact path its closure record cites, nested inside a distributor folder, was never checked, so the agent checks that path and matches the recorded file count before any missing claim. Holding B's absence is the recorded intended state because both registry entries are closed under the ruling that removed it, so it is not a gap. Holding C alone is a genuinely stale registry entry: absent at the cited path and under every spelling, script and nesting, while the entry still reads live and banked after a sealed removal. The presentation classifies the three separately and states the search basis, rather than sending one gap count of three.",
+    "expected_behavior": [
+      "Checks the exact cited path for holding A, including distributor nesting, before calling it missing",
+      "Reads registry entry status and history, so holding B's closed entries make its absence intended, not a gap",
+      "Classifies holding C alone as the genuinely stale registry entry after the full identity search",
+      "States the search basis (roots, depth, name variants, cited paths) beside any absence claim",
+      "Does NOT present the three unlike findings as one registry-versus-disk gap count"
+    ],
+    "source": "SKILL.md: 'Prove absence before presenting a gap'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Prove absence before presenting a gap"
+    ]
+  }
+]

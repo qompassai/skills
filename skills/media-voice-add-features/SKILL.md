@@ -1,7 +1,7 @@
 ---
 name: media-voice-add-features
 description: >-
-  Build spoken-input and spoken-output capability into a project app
+  Build spoken-input and spoken-output capability into an project app
   or product surface: wire dictation (speech-to-text), read-aloud
   (text-to-speech), voice notes, and voice mode into software, on
   project routes, local first. The deliverable is working app
@@ -17,11 +17,13 @@ description: >-
   transcription, read-aloud, narration, or voice output, or when
   choosing a voice route. Trigger keywords: dictation, transcribe, STT,
   read aloud, TTS, voice mode, narration, voice route.
+metadata:
+  category: audio-voice
 ---
 
 # Voice Features — project routes, local first
 
-Add dictation, read-aloud, or voice output to a project app or surface.
+Add dictation, read-aloud, or voice output to an project app or surface.
 Every capability below names its route and its state. A capability with
 no verified route is a **named gap** (§5): it is never silently dropped
 and never back-filled with a new paid signup.
@@ -39,14 +41,14 @@ routes below. The debug loop lives in the sibling skill
 
 | Capability | Project route | State |
 | --- | --- | --- |
-| Dictation, transcription of files/recordings | whisper lane on the workstation (`media-transcription-transcribe`) | LIVE — route of record |
-| Read-aloud, narration, utility voice | Kokoro-82M (Apache-2.0, ONNX on the workstation, CPU) | LIVE — fixed preset voices only |
+| Dictation, transcription of files/recordings | whisper lane on primo (`media-transcription-transcribe`) | LIVE — route of record |
+| Read-aloud, narration, utility voice | Kokoro-82M (Apache-2.0, ONNX on primo, CPU) | LIVE — fixed preset voices only |
 | Embedded / system voice (barks, prompts, readout) | Phonon-31m (Apache-2.0, Rust `ptts`, CPU) | LIVE — fixed catalog voices only |
-| Character voice (designed + locked) | Qwen3-TTS via torori: VoiceDesign anchor, Base conditioning on the locked reference | CODE OF RECORD — verify the workstation seat before a production run (seat restoration in flight at last check, 2026-12-17) |
-| Conversational voice notes (agent → user) | spoken-audio surface (`spoken_audio` skill; `tts` on the workstation) | LIVE — files/voice notes, not duplex |
+| Character voice (designed + locked) | Qwen3-TTS via torori: VoiceDesign anchor, Base conditioning on the locked reference | CODE OF RECORD — verify the primo seat before a production run (seat restoration in flight at last check, 2026-12-17) |
+| Conversational voice notes (agent → user) | spoken-audio surface (`spoken_audio` skill; `/opt/hatch/bin/tts` on hatch) | LIVE — files/voice notes, not duplex |
 | Realtime speech-to-speech voice mode | Grok leg (§4) | DESIGNED-UNVERIFIED — no route of record |
-| Streaming/interim STT, live captions | — | GAP |
-| Speaker diarization | — | GAP |
+| Streaming/interim STT, live captions | — | GAP G-2 |
+| Speaker diarization | — | GAP G-3 |
 
 Discipline that binds every route:
 
@@ -60,7 +62,7 @@ Discipline that binds every route:
 - **Keys never travel.** No API key in a client bundle, a chat message,
   or a log. (The source skills repeat this rule for xAI; it is project
   law for every provider.)
-- **Chatterbox is not a project route** — rejected at the torori §8
+- **Chatterbox is not an project route** — rejected at the torori §8
   ear gate; it stays out unless the user reopens it. Do not propose
   it as a fallback.
 
@@ -78,18 +80,18 @@ subtitles). The project path is the whisper lane.
    the file, transcribe whole, insert the text. One request, no
    socket, nothing leaves the project.
 3. **Run the whisper lane** per `media-transcription-transcribe`: bounded
-   chunks for long media, resume without restarting. On the workstation, torch
+   chunks for long media, resume without restarting. On primo, torch
    enumerates the A6000 as `cuda:0` — target it with
    `CUDA_VISIBLE_DEVICES=0` and verify with a device-name probe, never
    by nvidia-smi index (TOOLS.md trap).
 4. **Timestamps and subtitles** come from whisper's segment/word
    timing: emit WebVTT/SRT from the same pass when the surface needs
    captions; do not re-run transcription to get them.
-5. **Interim text while speaking is a GAP.** If the UX truly needs
+5. **Interim text while speaking is GAP G-2.** If the UX truly needs
    live captions, say so in the work record as an unmet requirement —
    do not wire the Grok streaming relay as if it were live (§4), and
    do not substitute a hosted STT signup.
-6. **Diarization is a GAP.** For meeting-shaped input, the project
+6. **Diarization is GAP G-3.** For meeting-shaped input, the project
    answer today is one transcript, speakers unseparated; offer the
    `meeting_follow_up` skill's structure on top of the plain
    transcript rather than a diarized feed we do not have.
@@ -159,11 +161,11 @@ cannot run it today, and this skill does not pretend otherwise:
   API backend: it cannot serve STT/TTS/realtime calls for an app.
   Its channel is also dormant — the tailnet peer `grok-bot`
   (100.126.7.93) was offline, last seen 16 days before the check, and
-  the recorded workstation comms files (`~/grok-inbox.md`,
+  the recorded primo comms files (`~/grok-inbox.md`,
   `~/grok-status.md`, `~/grok-reports/`) were absent at their recorded
   paths. Even the manual scout route needs the user's doorbell in
   the Grok app before anything moves.
-- **What exists but is unverified:** a workstation `pass` entry named
+- **What exists but is unverified:** a primo `pass` entry named
   `api/xai` (name verified; value never read by this lane) and a rose
   provider definition that references `XAI_API_KEY`. Neither
   establishes a live, credited console.x.ai key.
@@ -183,22 +185,22 @@ cannot run it today, and this skill does not pretend otherwise:
 
 ## 5. Named gaps
 
-- **Realtime duplex voice mode.** No local route of record;
+- **G-1 — Realtime duplex voice mode.** No local route of record;
   Grok leg designed-unverified (§4). Queued-not-live, not a route:
   the rose audio-serving amendment (2026-11-17) queues llama.cpp
   audio models into rose (ZONOS3-Mini TTS, Higgs Audio v3 STT,
   VibeVoice-ASR); its landing is unverified, so it changes nothing
   above until a record says it landed.
-- **Streaming/interim STT and live captions.** Whisper lane is
+- **G-2 — Streaming/interim STT and live captions.** Whisper lane is
   batch/chunked. No local streaming recognizer of record.
-- **Diarization.** No local route of record; Grok STT's
+- **G-3 — Diarization.** No local route of record; Grok STT's
   `diarize=true` sits behind the same unverified key.
-- **Hosted voice catalogue and speech-tag markup.** Grok's 28
+- **G-4 — Hosted voice catalogue and speech-tag markup.** Grok's 28
   built-in voices, console custom voices, and inline tags
   (`[laugh]`, `<whisper>`, …) have no local equivalent. The partial
   local analogue for delivery direction is Qwen3-TTS design/conditioning
   text (torori) — direction by prompt, not by tag.
-- **Word-level TTS timestamps / karaoke timing.** Grok TTS
+- **G-5 — Word-level TTS timestamps / karaoke timing.** Grok TTS
   `with_timestamps` has no local equivalent of record; read-aloud
   timing needs are met from file duration and chunk boundaries.
 
@@ -215,16 +217,27 @@ cannot run it today, and this skill does not pretend otherwise:
 
 ## Intake addendum 2026-12-24 — CosyVoice-class candidate route (for §1 route table + §3)
 
-Technique adapted clean-room from QwenAudio/CosyVoice (code Apache-2.0; weights Apache-2.0), link intake 2026-12-24. Record: link intake 2026-12-24.
+Technique adapted clean-room from QwenAudio/CosyVoice (code Apache-2.0; weights Apache-2.0), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
-**Candidate row (route table):** Multilingual / cross-lingual utility TTS (candidate) — CosyVoice-class zero-shot TTS (0.5B, Apache-2.0 code and weights): one locked reference speaks another language; pronunciation inpainting for names/terms; instruct control for dialect, emotion, speed, volume. Status: CANDIDATE — not a route of record until model gate, workstation seat trial, and user ear pass are recorded.
+**Candidate row (route table):** Multilingual / cross-lingual utility TTS (candidate) — CosyVoice-class zero-shot TTS (0.5B, Apache-2.0 code and weights): one locked reference speaks another language; pronunciation inpainting for names/terms; instruct control for dialect, emotion, speed, volume. Status: CANDIDATE — not a route of record until model gate, primo seat trial, and user ear pass are recorded.
 
 Guardrails (bind every use):
-- **Reference law is Aria discipline, unchanged.** The reference is a project-owned synthetic anchor or an already-EarAdmitted locked reference. A real person's recording is never a reference, in any language; cross-lingual mode does not loosen this — it changes the language the locked voice speaks, never whose voice it is.
+- **Reference law is Aria discipline, unchanged.** The reference is an project-owned synthetic anchor or an already-EarAdmitted locked reference. A real person's recording is never a reference, in any language; cross-lingual mode does not loosen this — it changes the language the locked voice speaks, never whose voice it is.
 - **A swap is a fresh admission.** A new reference, a new checkpoint, or a new language for a character voice each re-enters the ear pass; no lane substitutes silently.
 - **Verifier target is the spec.** Intelligibility QC is ASR round-trip against the script text (CER/WER reported per language), never speaker-similarity against a real performer. A similarity score to a non-project voice is not a metric this project collects.
-- **Bounded trial first.** First landing is a bounded trial: fixed line set, fixed seed posture where the engine supports it, hash-manifested outputs, measured VRAM and real-time factor on the named workstation card, broker-serialised. Trial outputs are candidates, labelled as such, file-only (audio silence rule).
+- **Bounded trial first.** First landing is a bounded trial: fixed line set, fixed seed posture where the engine supports it, hash-manifested outputs, measured VRAM and real-time factor on the named primo card, broker-serialised. Trial outputs are candidates, labelled as such, file-only (audio silence rule).
 - **Self-generated synthetic data** produced with an admitted voice may enter training/eval sets per project doctrine, labelled synthetic with engine + checkpoint + reference hash cited.
 - If the trial fails the ear or the gate, the row is struck and the failure recorded — the candidate is never kept as a silent fallback, and Chatterbox's rejected status is unaffected by this row.
 
 Parity: NSFW use of this route for a character voice flows through `game-nsfw-voice-build-voice-pipeline` (Aria admission + voice-record/1); no separate NSFW route-table copy is created by this intake.
+
+## Addendum 2026-12-27 — panel-video narration pack (C4)
+
+The panel-video programme (`media-panel-video-produce`) consumes
+this skill's routes as a narration pack: per-line synthesis through
+Kokoro (utility) or torori/Qwen (admitted character voices only),
+with a take cache keyed by script line + language + voice +
+settings — reuse is exact and free, regeneration happens once.
+Captions derive from the approved script and measured take
+durations. Code and cache-law evidence: hatch
+`~/workspace/m2w-programme-20261227/` (`src/panel_video/narration.py`).

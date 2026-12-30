@@ -102,7 +102,7 @@ function exportCbom(findings, options = {}) {
       };
       components.set(key, component);
     }
-    for (const item .evidence) component.evidence.occurrences.push(occurrence(record, item));
+    for (const item of record.evidence) component.evidence.occurrences.push(occurrence(record, item));
     component.properties.push(
       { name: 'migrate-post-quantum:fingerprint', value: record.fingerprint },
       { name: `migrate-post-quantum:severity:${record.fingerprint}`, value: record.severity.level },

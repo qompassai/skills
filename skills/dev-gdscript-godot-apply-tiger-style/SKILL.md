@@ -1,6 +1,7 @@
 ---
 name: dev-gdscript-godot-apply-tiger-style
 description: "Drive Godot from the CLI and GDScript in the user's Tiger Style: headless imports, exports and tool scripts with explicit contracts, exact exit-code discipline (runtime errors can hang, not fail), named deterministic converters, blend-shape/skeleton discipline measured against FACIAL-RIGGING.md, static-only RE rules for studied Godot games, and version guards. Use when working with Godot projects, project.godot, .tscn/.tres files, GDScript tool scripts, .pck packs, studied-game Godot assets, or the diver Godot LSP/DAP wiring. See references/TIGER_STYLE_GODOT.md for the full guide and references/godot-cli.md and references/godot-gdscript-api.md for the flag and API tables."
+metadata:
 license: Apache-2.0
 compatibility: >
   Requires Godot 4 (reference build 4.7.2) driven headless from the CLI and GDScript tool scripts; usable by any coding agent that can invoke the godot binary and honour the exit-code discipline in this skill.
@@ -119,7 +120,7 @@ Subsections are alphabetical.
 - **Exports need their inputs named.** `--export-*` requires
   `export_presets.cfg` at the project root (exit 1 without it, **R**).
   Runnable exports additionally require export templates, which are
-  **not installed on the workstation** (verified: the templates directory does
+  **not installed on primo** (verified: the templates directory does
   not exist; `--export-release` exits 1 naming the missing template
   paths). `--export-pack` needs no templates and works (**R**).
 - **Never `--convert-3to4` on an original.** It rewrites a project
@@ -197,16 +198,16 @@ Godot's surface in one screen.
 - **Extracted assets are untrusted input.** Work on copies outside
   the extraction tree. A project's scripts are code; opening an
   untrusted project in Godot executes them. Census as text/bytes.
-- **Studied-game content never becomes project assets or the engine
+- **Studied-game content never becomes project assets or Torogao
   records.** Census output is measurement with provenance and
   `content_label: nsfw` stamped at birth.
-- **its Godot ruling is : build the importer** (path
+- **Torogao's Godot ruling is D-459: build the importer** (path
   graph, clock, schedules, save shape as the parity oracle). Godot's
-  formats never become the engine formats; the importer consumes
+  formats never become Torogao formats; the importer consumes
   fathom's census and the study, per the unified map §4.
-- ** is stated wherever asset pipelines are described.** Its
+- **D-505 is stated wherever asset pipelines are described.** Its
   text is not staged for this guide, so its content is **U** until
-  the assistant supplies it.
+  Pax supplies it.
 
 ### Tool-script contract (summary)
 
@@ -242,7 +243,7 @@ Alphabetical:
 - [ ] Converter named and versioned; goldens normalized
       (`unique_id` stripped, pack census compared, config bytes
       compared); suite half validation, half adversarial.
-- [ ] Export claims match the workstation's reality: presets present,
+- [ ] Export claims match primo's reality: presets present,
       templates absent, `--export-pack` the only verified export.
 - [ ] GUI-ONLY work handed to the user by name, not clicked by an
       agent; no broker claimed for Godot (tackle is Unity-first).

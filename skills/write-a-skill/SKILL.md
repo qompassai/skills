@@ -2,6 +2,7 @@
 name: write-a-skill
 description: Create a new agent skill with proper structure, progressive disclosure, and bundled resources.
 disable-model-invocation: true
+metadata:
 ---
 
 # Writing Skills
@@ -25,7 +26,7 @@ disable-model-invocation: true
    - Should any section be more/less detailed?
 
 4. **Spec gate (blocking)** - run
-   `skills/fleet-skills-write/scripts/check_skill_spec.py <skill-dir>`.
+   `~/workspace/custom-skills/fleet-skills-write/scripts/check_skill_spec.py <skill-dir>`.
    The skill is not done until the gate exits 0; any finding means stop
    and cure, never ship (see fleet-skills-write, "Spec-conformance
    gate").

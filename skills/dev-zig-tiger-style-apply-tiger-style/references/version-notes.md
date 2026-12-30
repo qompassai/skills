@@ -7,13 +7,13 @@ actionable rules are in §2 itself and in the per-pin delta files.
 ## Verification of the 0.16/0.17 rows
 
 Facts in the 0.16 and 0.17 rows of the §2 table were verified against
-the real toolchains in the 2026-10-15 version-awareness pass: the workstation's
+the real toolchains in the 2026-10-15 version-awareness pass: primo's
 Zig 0.16.0 standard library (where `DebugAllocator`, `std.Io`, and
 `b.addTranslateC` are present and `GeneralPurposeAllocator` is gone) and
 a checksum-verified official Zig 0.17.0 tarball (whose bundled language
 reference contains no `@cImport` and whose `zig test --help` lists the
 `-ffuzz` instrumentation flag). The guide's "verified on 0.17.0"
-statements are records of that pass; the current the workstation pin is in the
+statements are records of that pass; the current primo pin is in the
 guide header.
 
 The error-union, optional, and `defer`/`errdefer` model the core

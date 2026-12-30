@@ -7,21 +7,21 @@
   `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`.
 - Licence: **MIT**, © 2025-2026 Cloudflare, Inc. (repo-root LICENSE;
   a copy is staged with the upstream artefact).
-- Upstream artefact  (verbatim, 85 files + LICENSE):
-  the authoring machine `records/`
-  with `FETCH.md`. Review :
-  the authoring machine `records/`.
+- Upstream artefact of record (verbatim, 85 files + LICENSE):
+  hatch `~/workspace/skill-batch2-20261219/sources/security-audit/`
+  with `FETCH.md`. Review of record:
+  hatch `~/workspace/skill-batch2-20261219/REVIEW-security-audit.md`.
 
 ## What this project skill is
 
 An **adaptation**, not a copy: the upstream method (four modes,
 finding standard, coverage ledger, read-only delegated review,
-schema-validated output) restated in project terms and project pass
+schema-validated output) rprojectd in project terms and project lane
 discipline. The upstream Node script suite is **not** ported; where
 the project runs this skill, the coordinator performs the packet,
 merge, and validation steps with project tooling. If a scripted
 implementation is ever commissioned, the upstream scripts (read in
-full or characterised in the review ) are the specification.
+full or characterised in the review of record) are the specification.
 
 ## Changes made in adaptation — each named
 
@@ -36,7 +36,7 @@ full or characterised in the review ) are the specification.
    same sentence as the permission, so the two cannot be quoted apart.
 3. **Scale bounded.** Upstream's six-phase default (120–150 agents,
    6–9 hours) is replaced by: unit review is the default full mode;
-   any multi-pass launch states unit count, pass count, and estimated
+   any multi-lane launch states unit count, lane count, and estimated
    cost and takes the user's approval for exactly that set.
 4. **Project reconciliation.** The project already fields
    `security-asvs-commission-review` (ASVS-scoped reviews),
@@ -53,6 +53,6 @@ full or characterised in the review ) are the specification.
 
 ## Update path
 
-The upstream pin above is the version . Re-intake on an
+The upstream pin above is the version of record. Re-intake on an
 upstream move is a loop proposal (skill-improvement loop, update leg),
 never a silent refresh.

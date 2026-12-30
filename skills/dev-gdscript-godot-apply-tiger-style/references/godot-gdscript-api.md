@@ -96,7 +96,7 @@ live on the mesh resource, the values live on the mesh instance, and
 the names are free-form strings — there is **no built-in ARKit-52 name
 set**: the strings `eyeBlinkLeft`, `eyeLookDownLeft`, `jawOpen`, and
 `ARKit` occur **zero times** in the dumped `extension_api.json` (**S**).
-Any ARKit-52 discipline in a Godot project is a project naming
+Any ARKit-52 discipline in a Godot project is an project naming
 convention enforced by lint, never by the engine. This is the Godot
 counterpart of FACIAL-RIGGING.md's per-engine mapping sections: where
 Blender, Unity, and Unreal each ship a facial framework, Godot ships
@@ -147,8 +147,8 @@ the raw mechanism and no framework.
 | `SkeletonIK3D` | Exists: two-bone IK solver node. Solving behaviour headless **U** | R (existence); U |
 | `SkeletonModifier3D` | Exists: the 4.x modifier-stack base class (replaces Godot 3's `SkeletonModificationStack3D` pattern in 3D). Evaluation not probed | R (existence); D |
 | `SpringBoneSimulator3D` | Exists: spring-bone physics modifier (hair/cloth secondary motion). Not probed | R (existence); U |
-| `XRFaceModifier3D` | Exists in the API dump: applies face-tracking weights to blend shapes (**D** for the mechanism). No XR runtime exists on the workstation, so behaviour is **U** | S (existence); U |
-| `XRFaceTracker` | Exists in the API dump (the class the brief's `FaceTracker` guess names — plain `FaceTracker` does **not** exist; `ClassDB.class_exists("FaceTracker")` = `false`). Behaviour **U**: no XR runtime or face-tracking device on the workstation | S; R (absence) |
+| `XRFaceModifier3D` | Exists in the API dump: applies face-tracking weights to blend shapes (**D** for the mechanism). No XR runtime exists on primo, so behaviour is **U** | S (existence); U |
+| `XRFaceTracker` | Exists in the API dump (the class the brief's `FaceTracker` guess names — plain `FaceTracker` does **not** exist; `ClassDB.class_exists("FaceTracker")` = `false`). Behaviour **U**: no XR runtime or face-tracking device on primo | S; R (absence) |
 | `XRInterface` / `XRPositionalTracker` | Exist (runtime list). No XR session was or could be probed headless | R (existence); U |
 
 ## Facial and rigging surface — summary against FACIAL-RIGGING.md
@@ -198,4 +198,4 @@ Alphabetical. Each item is also marked **U** at its point of use.
 - The 18-class difference between the runtime class list (1,054) and
   the extension API dump (1,036). Counted, not diffed.
 - `XRFaceTracker` / `XRFaceModifier3D` behaviour. No XR runtime or
-  tracking device exists on the workstation.
+  tracking device exists on primo.

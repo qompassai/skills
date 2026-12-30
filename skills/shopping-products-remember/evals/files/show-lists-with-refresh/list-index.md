@@ -1,0 +1,1 @@
+Saved-list index: 'Desk upgrade' (4 products), 'Kitchen shortlist' (12 products), 'Gift ideas — Dad' (2 products). The user asks: 'Show me everything I've saved.' Note: showing refreshes catalogue products' image, name and price; the resolver takes a bounded number of identifiers per call.

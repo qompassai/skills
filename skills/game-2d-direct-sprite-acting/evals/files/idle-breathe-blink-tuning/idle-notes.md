@@ -1,0 +1,1 @@
+Character: human, standing idle during dialogue close-ups. Feet stay planted. Dialogue lines end at irregular intervals (state changes available as blink triggers). No gesture required except one excited reaction beat.

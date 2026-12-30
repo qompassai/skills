@@ -1,10 +1,16 @@
 ---
 name: shopping-products-remember
 description: >
-  Remember products the user chose in named saved lists, and show them again
-  as product cards without a new search. Use when the user asks you to save
-  or remember a product, asks what was saved, or asks to see, add to, remove
-  from, move between or delete saved product lists.
+  Keep named shopping lists of products the user chose: save a product
+  to a list, and later show the list again as product cards with current
+  images, names, and prices, without a new search. Use when the user
+  asks to save a product for later, asks what products were saved, or
+  asks to see, add to, remove from, move between or delete saved
+  product lists. Every entry is a purchasable product with a merchant
+  record, held in a product-list manager for commerce.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  adapted_from: "platform-bundled skill 'remember-products', method-only, 2026-12-17"
 ---
 
 # Remember Products
@@ -29,7 +35,7 @@ Approval discipline: save only products the user chose, and delete a list only o
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `remember-products`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `remember-products` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `remember-products`, method-only: the workflow, checks, and gates were rprojectd in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `remember-products` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Core rules
 

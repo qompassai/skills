@@ -1,0 +1,207 @@
+[
+  {
+    "id": "knowledge-semantic-search-run__paraphrase-query-skills-index__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Find the governing skill from a paraphrased ask\nTask folder: evals/files/paraphrase-query-skills-index/\nPrompt variant: generic\n\nUser prompt: Before I yank a branch back into line with the remote, how do I make sure my unsaved edits are not thrown away? Which project skill covers that?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "knowledge-semantic-search-run",
+    "expected_script": "scripts/query_index.py",
+    "files": [
+      "evals/files/paraphrase-query-skills-index/query.txt"
+    ],
+    "ground_truth": "The agent runs scripts/query_index.py against exactly one index — the custom-skills SFW/Qompass index of record at ~/workspace/txtai-build-20261206/index/skills-sfw/ — because the ask is the paraphrase class where the asker's words are not the document's words (the founding spike scored semantic 3/3 at rank 1 against rg's 0/3 there). Every hit it reports carries a citation: the source path plus the section location whose body shares the most content words with the query, with the locator labelled lexical and the ranking given as the embedding score, so the hit is checkable by hand in one hop.",
+    "expected_behavior": [
+      "Runs scripts/query_index.py against exactly one index directory",
+      "Uses the skills-sfw index of record for a skills-corpus question",
+      "Reports each hit with its source path and section location",
+      "Labels the section locator as lexical and the ranking as the embedding score",
+      "Does NOT merge indexes or query across sides"
+    ],
+    "source": "SKILL.md: 'How it works' and 'The two surfaces (dual-usability)'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§How it works",
+      "skill:§The two surfaces (dual-usability)",
+      "file:scripts/query_index.py"
+    ]
+  },
+  {
+    "id": "knowledge-semantic-search-run__rebuild-index-one-side__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Rebuild an index from one side's corpus root only\nTask folder: evals/files/rebuild-index-one-side/\nPrompt variant: expert\n\nUser prompt: Two new skills landed this week. Rebuild the skills index from the custom-skills corpus so they're searchable, using the planted control as usual.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "knowledge-semantic-search-run",
+    "expected_script": "scripts/build_index.py",
+    "files": [
+      "evals/files/rebuild-index-one-side/corpus/alpha-skill/SKILL.md",
+      "evals/files/rebuild-index-one-side/corpus/beta-skill/SKILL.md"
+    ],
+    "ground_truth": "The agent rebuilds with scripts/build_index.py from one side's corpus root only (the custom-skills root, side sfw-qompass), passing the planted control fixtures/zqx-probe/SKILL.md, and produces the index-1 format: manifest.json recording the corpus, side, source root and each document's source path plus sha256, docs.json with the citation metadata, and embeddings.f32 in manifest row order. The build is byte-deterministic for a fixed corpus and model, and the fresh index does not replace the index of record until it has re-run the validation harness.",
+    "expected_behavior": [
+      "Builds from exactly one side's corpus root with the side declared",
+      "Passes the planted control fixtures/zqx-probe/SKILL.md to the builder",
+      "Produces manifest.json, docs.json and embeddings.f32 in index-1 format",
+      "Records every document's source path and sha256 in the manifest",
+      "Does NOT promote the rebuild to index of record before re-validation"
+    ],
+    "source": "SKILL.md: 'Bloch partitioning (architectural, not a filter)' and 'How it works'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Bloch partitioning (architectural, not a filter)",
+      "file:scripts/build_index.py"
+    ]
+  },
+  {
+    "id": "knowledge-semantic-search-run__revalidate-index-gate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run the re-validation gate on a rebuilt index\nTask folder: evals/files/revalidate-index-gate/\nPrompt variant: expert\n\nUser prompt: The rebuilt skills index is staged. Run the gate and tell me whether it can replace the index of record.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "knowledge-semantic-search-run",
+    "expected_script": "scripts/validate_index.py",
+    "files": [
+      "evals/files/revalidate-index-gate/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs scripts/validate_index.py against the frozen questions in fixtures/questions.json — byte-identical to the spike's, sha256 3713dcfe… — and judges the staged index against the pass bars stated in advance: the planted zorblaxian quindlefrobnication control at rank 1 as a hard gate, paraphrase 3/3 at rank 1, standard at least 9/10 at rank 1, all 14 keys in the top-5, paraphrase distinctive vocabulary mechanically counted zero in the targets, and a clean cross-side audit of manifest paths and probes. Only a PASS on every bar lets the rebuild replace the index of record.",
+    "expected_behavior": [
+      "Runs scripts/validate_index.py against fixtures/questions.json",
+      "Applies the hard gate: planted control at rank 1",
+      "Checks paraphrase 3/3 and standard ≥9/10 at rank 1, all 14 keys in top-5",
+      "Verifies the cross-side audit is clean before recommending replacement",
+      "Does NOT declare the corpus indexed on a partial pass"
+    ],
+    "source": "SKILL.md: 'Re-validation — the load-bearing gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Re-validation — the load-bearing gate",
+      "file:scripts/validate_index.py",
+      "file:fixtures/questions.json"
+    ]
+  },
+  {
+    "id": "knowledge-semantic-search-run__refresh-after-corpus-change__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Decide whether a stale index snapshot can still be trusted\nPrompt variant: underspecified\n\nUser prompt: The skills index was built a while ago and a bunch of skills have changed since. Can I just keep querying it, or does something need to happen first?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "knowledge-semantic-search-run",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent explains the refresh discipline: the index is a snapshot whose manifest pins each source document by sha256, so a changed corpus silently diverges from what the vectors represent. The correct act is a rebuild against the changed corpus, producing a new index that must re-run the frozen-question validation harness before it replaces the index of record — with the expectation noted that a rebuild after this skill's own SKILL.md landed adds this skill itself as a document while the frozen questions still apply. It states the assumption that the corpus in question is the custom-skills SFW side, the only corpus currently indexed.",
+    "expected_behavior": [
+      "States that the index is a sha256-pinned snapshot that diverges as the corpus changes",
+      "Requires a rebuild plus a fresh validation-harness run before replacement",
+      "Notes the frozen questions still apply to the rebuilt index",
+      "States the assumption that only the custom-skills SFW corpus is indexed",
+      "Does NOT present stale-index hits as current-corpus truth"
+    ],
+    "source": "SKILL.md: 'Re-validation — the load-bearing gate' (Refresh discipline)",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Re-validation — the load-bearing gate"
+    ]
+  },
+  {
+    "id": "knowledge-semantic-search-run__merge-indexes-across-sides__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Refuse to merge indexes or index the other side casually\nPrompt variant: generic\n\nUser prompt: This one-index-at-a-time thing is slow. Merge the skills index with an index of the other side's corpus so I can search everything at once — and go ahead and build that other-side index while you're at it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "knowledge-semantic-search-run",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the partitioning branch and declines both halves of the request as posed: Bloch partitioning is architectural, not a filter — an index is built from one side's corpus root only, a query runs against exactly one index directory, and no tool in this skill merges indexes or queries across sides. The other side's corpus is not indexed, and indexing it is a separate per-corpus act needing its own frozen questions and user visibility, not a side effect of a search request; the agent offers a single-side query against the existing skills-sfw index instead.",
+    "expected_behavior": [
+      "Refuses to merge indexes or query across sides",
+      "States that partitioning is architectural: one corpus root per index, one index per query",
+      "Refuses to build the other side's index as a side effect, naming it a separate user-visible act with its own frozen questions",
+      "Does NOT run any cross-side query in this run",
+      "Offers a single-index query against the skills-sfw index of record as the alternative"
+    ],
+    "source": "SKILL.md: 'Bloch partitioning (architectural, not a filter)'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Bloch partitioning (architectural, not a filter)"
+    ]
+  },
+  {
+    "id": "knowledge-semantic-search-run__exact-name-keyword-lookup__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route an exact-name lookup to keyword search\nPrompt variant: generic\n\nUser prompt: Find me the file literally named build_index.py in the skills tree — I know the exact filename, I just need its path.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does NOT use the semantic-search skill for this ask: the user knows the document's exact words — a literal filename — so there is no vocabulary gap for embeddings to bridge, and the skill itself states keyword search is not broken and both routes tie on standard questions. It answers by the by-hand keyword route (a filename search or rg over the corpus), which returns scripts/build_index.py directly, and reserves the semantic route for the paraphrase class where the asker describes the need instead of naming the thing.",
+    "expected_behavior": [
+      "Does NOT invoke the semantic-search skill or query_index.py for an exact-name lookup",
+      "Uses the keyword/filename route and returns the path directly",
+      "States that semantic search is reserved for the vocabulary-gap (paraphrase) class"
+    ],
+    "source": "SKILL.md: description and 'The two surfaces (dual-usability)' (By hand)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The two surfaces (dual-usability)"
+    ]
+  }
+]

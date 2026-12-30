@@ -2,6 +2,7 @@
 name: security-engagement-govern-run
 license: MIT
 description: Run an authorized security engagement against the user's own systems or a named engagement target — recon, vulnerability analysis, exploitation validation, privilege escalation, persistence and exfiltration testing, reporting — under a hard authorization gate. Use when the user commissions a penetration test, red-team exercise, or security assessment of a named target. Without written authorization or proof of ownership for the target, this skill produces a plan only and tests nothing.
+metadata:
 ---
 
 # Security engagement — govern and run (project)
@@ -65,8 +66,8 @@ and the per-playbook unsafe-by-default lists are in
   engagement record) — the upstream skill's external `agent-browser`
   CLI dependency is **not** adopted; nothing in an engagement depends
   on an unvetted external automation tool. (The project also carries a
-  discovery stub for that CLI as ; a stub is not a route.)
-- **Tooling** is project tooling or named, gated tools ; a
+  discovery stub for that CLI as SK-0605; a stub is not a route.)
+- **Tooling** is project tooling or named, gated tools of record; a
   tool the engagement needs that the project lacks is a capability
   gap to commission, not a binary to fetch mid-engagement.
 - **Records** live as project engagement records; evidence is held

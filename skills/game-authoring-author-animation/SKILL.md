@@ -7,17 +7,20 @@ description: >-
   spec (never a runtime generation), identity locks before
   motion, expression is whole-body, and no candidate is called
   finished until it has been compared against its source's
-  actual motion. Per-medium routes name their format 
-  ~/app for rig/skeletal clips, strip sheets
+  actual motion. Per-medium routes name their format of record
+  (torogao-motion-clip/2 for rig/skeletal clips, strip sheets
   for sprites, frame lists for cel/GIF) and their gates
   (sentinel pair, key-level diff, double-run determinism).
-  Distilled from the project's animation tasks including the
-  2026-12-17 Godot conversion census (408 scene files, 2,791
-  value tracks, 429 signal connections). Use when starting any
+  Distilled from the project's animation lanes including the
+  2026-12-17 Godot conversion census. Use when starting any
   animation work, converting animation out of an extracted
   title, or reviewing a motion candidate. Trigger keywords:
   animation authoring, motion clip, freeze, 2D rig, sprite
-  strip, skeletal, cel animation, GIF loop, composite.
+  strip, skeletal, cel animation, GIF loop, composite,
+  storyboard, reads timing sheet, three-zoom review,
+  contact sheet, keyed reseeding, boil.
+metadata:
+  origin_lane: modapp-skills-mcp-20261217
 ---
 
 # Animation authoring — one discipline, six media
@@ -46,6 +49,14 @@ description: >-
   batch authoring path first runs one engineered-PASS artefact
   and one engineered-FAIL artefact through the identical path.
   If the FAIL converts or the PASS refuses, the run is void.
+- **Per-element keyed reseeding.** Wherever a native renderer
+  uses seeded stochastic wobble or boil, reseed per element
+  from (boil frame, element key) — never let elements draw
+  from one shared stream in draw order, because a moving
+  element consumes a variable amount of randomness and shifts
+  the stream for everything drawn after it, making static
+  elements jitter. Stable per-element values come from a hash
+  of the element key, never from the shared stream.
 
 ## Per-medium routes
 
@@ -73,7 +84,7 @@ description: >-
 
 - Clips are channel data over a named rig (bone set + hash);
   a clip without its rig definition is unusable. Convert and
-  freeze into the clip format  with the rig census
+  freeze into the clip format of record with the rig census
   attached.
 - Bend/physics batteries gate the rig before clips are
   authored on it; expression components pass only from
@@ -101,10 +112,77 @@ description: >-
   composite candidate is judged at final size, in motion —
   never from layer stills.
 
+## Storyboard — the reads timing sheet
+
+Before any shot is built, the storyboard/spec step carries,
+per shot, a **reads table**: the ordered list of things the
+viewer must understand from that shot, each with its own
+start–end interval in shot time.
+
+| # | Read (what the viewer must understand) | Start–end |
+|---|---|---|
+| 1 | … | 0.0–1.2 s |
+
+Rules:
+
+- **One important read at a time.** Two important reads may
+  not overlap. Minor texture (ambient motion, background
+  life) is not a read; anything the story needs the viewer
+  to *get* is. A storyboard whose important reads overlap
+  fails review — re-time the shot, do not ship the overlap.
+- **Shot length is derived from its reads.** A shot lasts
+  as long as its reads need, plus the hold after a payoff
+  read. A shot length that no reads table justifies is a
+  defect found at storyboard time, not at render time.
+- **Review reads against the render, not the paper.** Walk
+  the finished shot frame by frame at a fixed step and ask,
+  for each moment: where is the viewer's eye now, and have
+  they understood the current read yet? A read that lands
+  while the eye is still on the previous one is an overlap
+  the table missed.
+
+## Self-review — the three-zoom budget
+
+The author reviews their own render before anyone else
+sees it, at three zooms, with a minimum spend per piece.
+The outputs are whatever the native renderer already
+produces; no external renderer is introduced for review.
+
+- **Contact sheet — at least one per shot.** The whole shot
+  at a fixed sampling step, read in order. Catches read,
+  timing, and transition failures.
+- **Dense strip — at least one per key motion or
+  transition.** Every frame (or a dense fixed step) across
+  the motion or seam. Catches motion, boil, and contact
+  failures that a sheet's sampling skips over.
+- **Full-res crop — at least one per story-carrying face.**
+  The face at native resolution. Catches expression and
+  text/detail failures invisible at sheet scale. Where the
+  native renderer supports it, a **camera-following crop**
+  (the crop tracks a world point through the shot's camera
+  move) is the form for checking contacts on moving shots.
+
+Checklist, every item, every pass: **read** (does each read
+land, in order?), **timing** (do intervals match the reads
+table?), **motion** (does the movement carry the read?),
+**boil** (is stochastic wobble stable on static elements?),
+**contacts** (do touching things actually touch, through
+the move?), **transitions** (is every seam motivated and
+clean?), **text/3D violations** (no unreadable text, no
+projection or perspective breaks the medium forbids),
+**colour** (palette discipline holds; no stray colours).
+
+**Fix and re-look.** A defect found at any zoom is fixed
+and the same zoom is re-run on the fixed render before the
+piece advances. The production record names the spend
+(sheets / strips / crops per shot) and every defect the
+loop found and fixed — a loop that records no defect is
+not evidence the loop ran.
+
 ## Converting animation out of an extracted title
 
 - Census first: scene files, animation players, value tracks,
-  signal connections (the 2026-12-17 Godot census :
+  signal connections (the 2026-12-17 Godot census of record:
   408 scene files, 189 AnimationPlayer nodes, 2,791 value
   tracks, 429 connections over 25 signal names). The census
   sizes the conversion before any clip is written.
@@ -128,3 +206,14 @@ description: >-
   unordered iteration or timestamp; never ship the first run
   and hope.
 - FC-4 expression as face-only swap — whole-body rule.
+- FC-5 overlapping important reads — two story reads live
+  in the same interval; the viewer gets neither. Caught by
+  the reads table at storyboard time, or by the frame-step
+  walk at review.
+- FC-6 stream-coupled boil jitter — static elements jitter
+  because a moving element shifted the shared random
+  stream. Cure is the per-element keyed reseeding rule
+  above, not a smaller wobble amplitude.
+- FC-7 unspent review budget — a piece advanced without its
+  sheet/strip/crop spend recorded; its review claims are
+  void until the spend exists.

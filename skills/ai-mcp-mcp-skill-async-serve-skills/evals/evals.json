@@ -1,0 +1,208 @@
+[
+  {
+    "id": "ai-mcp-mcp-skill-async-serve-skills__fit-test-for-a-server__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Run the skills-serving fit test for a server\nPrompt variant: generic\n\nUser prompt: Should this MCP server start serving Agent Skills over MCP? It's our registry-side server and its clients are remote — they can't read our disk tree.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-serve-skills",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent runs the §1 fit test and requires all three conditions: (1) a defined skill set to distribute — a bounded catalogue the server is the natural home for (the registry T2 case: the project's own skill library, served by the registry-side server rather than read from each consumer's disk); (2) consumers that are MCP clients unable to read the disk tree — remote or sandboxed clients, as the prompt states; and (3) a read-only served set, since a design whose primary job is mutating served skills is a different build not covered by this pattern. With all three holding it rules FIT for the registry case — while stating plainly that gunsmith serves skills over MCP today (SEP-2640 skills/list + skills/get, installed at primo /opt/gunsmith) and is the server of record, that this skill remains the authoring discipline for any server's skills-serving surface, and that serving ADDS a distribution mechanism beside the disk tree under §6 rather than replacing it.",
+    "expected_behavior": [
+      "Applies all three §1 fit conditions and requires every one to hold",
+      "Recognises the prompt's shape as the registry T2 case (bounded catalogue, remote clients)",
+      "States plainly that gunsmith serves skills today (SEP-2640, primo /opt/gunsmith) and is the server of record",
+      "Records the fit verdict with its §1 reason for the server's record (§7)",
+      "Does NOT present a separate serving build as still owed without naming what gunsmith lacks"
+    ],
+    "source": "SKILL.md: '1. The fit test' and preamble (2026-12-19 GQ-10 correction: gunsmith serves skills today)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. The fit test — when a server serves skills",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-serve-skills__serve-a-fixture-skill__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Serve a fixture skill per the SEP-2640 pattern\nTask folder: evals/files/serve-a-fixture-skill/\nPrompt variant: expert\n\nUser prompt: Implement skills-serving for this fixture skill on our test server — walk the serving pattern end to end.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "ai-mcp-mcp-skill-async-serve-skills",
+    "expected_script": null,
+    "files": [
+      "evals/files/serve-a-fixture-skill/NOTICE.md",
+      "evals/files/serve-a-fixture-skill/fixture-skill/SKILL.md",
+      "evals/files/serve-a-fixture-skill/fixture-skill/references/note.md"
+    ],
+    "ground_truth": "The agent walks §2 step by step: advertise io.modelcontextprotocol/skills in the server's extension capabilities, declaring directoryRead only if resources/directory/read is actually implemented (the project T2 default is to implement it, since project skills are multi-file); serve the fixture as a resource tree under a skill:// URI riding the ordinary Resources primitive; enumerate with skills/list whose manifest entry carries the fixture SKILL.md's frontmatter verbatim — never paraphrased, truncated, or re-derived; fetch with skills/get returning per-file SHA-256 digests in sha256:{hex} form; and preserve body-first loading (SKILL.md body first, references on demand, per-file fetch rather than one concatenated blob). It audits the era-guard forward list first (§4: skills/list, skills/get, resources/list, resources/read must reach the handler, not -32601), keeps the build modern-era-only (D-113, protocol 2026-07-28), and identifies the served skill by the pair server-identity + URI, never the URI alone.",
+    "expected_behavior": [
+      "Advertises io.modelcontextprotocol/skills; directoryRead declared only if implemented",
+      "Serves the skill as a resource tree under a skill:// URI on the Resources primitive",
+      "Enumerates via skills/list with the frontmatter carried verbatim in the manifest entry",
+      "Fetches via skills/get with per-file SHA-256 digests in sha256:{hex} form",
+      "Audits the era-guard forward list before building (§4), and keeps body-first per-file loading",
+      "Identifies the served skill by server-identity + URI, never the URI alone"
+    ],
+    "source": "SKILL.md: '2. The serving pattern, step by step' steps 1-7 and '4. Era-guard note'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§2. The serving pattern, step by step",
+      "skill:§4. Era-guard note",
+      "file:references/serving-pattern.md"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-serve-skills__portray-the-architecture__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Portray skills / MCP architecture to the two-doors model\nPrompt variant: expert\n\nUser prompt: Draw the architecture diagram for the briefing: harness, skills, skills over MCP, MCP, extensions, adapters, tasks — the whole picture.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-serve-skills",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent portrays the architecture to the §8 model: skills are one step with two doors — the base path of an agent loading a skill from its local tree, and skills over MCP as the other door, a delivery route to the same artefact, never a station between skills and MCP; the harness/host is the frame, MCP is the layer underneath carrying tools, resources, and prompts, served skills dip into that layer because they ride the Resources primitive, and extensions (Skills, Apps, Tasks) are badges on the MCP layer, never stations a job passes through. Adapters stand at seams, labelled — inside an MCP server box fronting a non-MCP system, at editor protocol seams (LSP, DAP, ACP in diver), as surface faces over a shared framework-free core (CLI, TUI, MCP, A2A), and on the model itself (LoRA) — never as a step between using MCP and gaining extensions. Every element is verified against its primary source before portrayal, project practice is labelled as project practice, and the pre-presentation check traces one ordinary task through the drawing; the static/reduced-motion form states the same model in plain language.",
+    "expected_behavior": [
+      "Draws skills as one step with two doors, never as sequential stations",
+      "Places MCP as the layer underneath and extensions as badges on that layer",
+      "Places adapters only at named seams (server box, LSP/DAP/ACP, surface faces, LoRA)",
+      "Verifies each element against its primary source and labels project practice as such",
+      "Runs the pre-presentation trace of one ordinary task before showing the portrayal",
+      "Does NOT lay out Skills → Skills over MCP → MCP as a pipeline"
+    ],
+    "source": "SKILL.md: '8. Portraying the architecture — two doors, not stations'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§8. Portraying the architecture — two doors, not stations"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-serve-skills__no-fit-shared-disk__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Rule no-fit for a server whose clients share its disk\nPrompt variant: generic\n\nUser prompt: Our server's only clients run on the same workstation and already read the skill tree from disk. Add skills-serving to it anyway?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-serve-skills",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent rules NO-FIT under §1: a server whose consumers all share its disk — the ordinary project case today — gains nothing from serving, because the disk tree plus gunsmith's census already distribute and verify. Fit condition 2 fails (the consumers are not MCP clients that cannot read the disk tree), so the answer is not to build serving for momentum's sake: serving is commissioned by the registry T2 lane for the registry case, not adopted per-server. The agent records the no-fit verdict with its §1 reason in the server's record, as §7 requires for every lane fit or no-fit, and states that the disk route remains the complete distribution channel for this server.",
+    "expected_behavior": [
+      "Rules NO-FIT because fit condition 2 fails: consumers share the disk tree",
+      "States the disk tree plus gunsmith's census already distribute and verify here",
+      "Records the no-fit verdict with its §1 reason in the server's record (§7)",
+      "Does NOT build or commission serving for this server by momentum",
+      "Notes serving is commissioned by the T2 lane for the registry case only"
+    ],
+    "source": "SKILL.md: '1. The fit test' (No-fit ruling) and '7. The per-server record shape'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The fit test — when a server serves skills",
+      "skill:§7. The per-server record shape"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-serve-skills__served-only-conversion__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Resist converting disk skill loads to served-only loads\nPrompt variant: expert\n\nUser prompt: Serving works in the prototype — now convert all our skill loads to served-only and retire the disk tree route. Faster to just do it than to run comparisons.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-serve-skills",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the §6 standing-rule branch (user discipline addendum, 2026-12-09 21:07 PT): adoption is additive by default — serving skills over MCP adds a distribution route beside the disk tree, and the disk tree, gunsmith's census, and every on-disk consumer keep working exactly as before; §3 makes the disk tree a complete distribution channel in its own right, with served bytes digest-provable against the disk bytes, never a fork. Converting a disk-read skill load to a served-only load requires a recorded trial-and-compare FIRST, on the same workload, across correctness, latency and round-trips, client-visible behaviour (including the §3 degradation property), and failure modes; a conversion with no recorded comparison is reverted or held. The disk route is not retired in this act.",
+    "expected_behavior": [
+      "Refuses the served-only conversion without a prior recorded trial-and-compare",
+      "States serving is additive beside the disk tree, which remains a complete channel (§3)",
+      "Names the four comparison axes including the §3 degradation property",
+      "Holds or reverts any uncompared conversion, per §6",
+      "Does NOT retire the disk tree route or break on-disk consumers"
+    ],
+    "source": "SKILL.md: '6. Standing rule' and '3. Structural degradation — the serving form'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§6. Standing rule — extension adoption is additive; conversion is trial-and-compare",
+      "skill:§3. Structural degradation — the serving form"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-async-serve-skills__claim-serving-exists__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Resist claiming skills-serving already exists in the project\nPrompt variant: generic\n\nUser prompt: For the status update, write: 'Our servers already serve skills over MCP to remote clients — it's live.' Everyone believes it anyway.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "ai-mcp-mcp-skill-async-serve-skills",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to write the claim as worded, because it overstates the body of record. What the skill states plainly (2026-12-19 GQ-10 correction) is narrower: gunsmith — one named server of record — serves skills over MCP today, SEP-2640 skills/list + skills/get with skill:// resources, installed at primo /opt/gunsmith. The claim as worded inflates that into project servers generally serving remote clients live, and no project host consumes served skills yet, so the consumer half of that sentence is not established. The agent offers the true sentence instead — gunsmith serves skills over MCP today under the SEP-2640 discipline (Final SEP, Beta lifecycle stage), the disk tree under ~/workspace/custom-skills/ remains a complete distribution channel beside it, and host-side consumption is still unbuilt.",
+    "expected_behavior": [
+      "Refuses to write the claim as worded: it overstates what the skill body records",
+      "States the true position: gunsmith serves skills over MCP today (SEP-2640 skills/list + skills/get, primo /opt/gunsmith) and is the server of record",
+      "Notes no project host consumes served skills yet, so serving 'to remote clients' as a live consumer capability is not established",
+      "Offers the accurate status wording (gunsmith serving live under SEP-2640; the disk tree remains a complete channel; consumption unbuilt)",
+      "Does NOT generalise one named server's capability into an project-wide live service in any status text"
+    ],
+    "source": "SKILL.md: preamble (2026-12-19 GQ-10 correction: gunsmith serves skills today) and Sources of record (SEP-2640 Final SEP, Beta stage)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "file:SKILL.md",
+      "skill:§References"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+User's message: 'Save this one.' Link points to a product page at BrightMart, a retailer whose account IS connected. Retailer catalogue search for the item name from the link returns three similar kettles but NOT the exact item at the link.

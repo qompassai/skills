@@ -6,13 +6,13 @@
 - **Licence:** MIT (repo licence; © 2026 Matt Pocock). No licence
   file was inside the staged skill directory; the `LICENSE` in this
   bundle is the MIT text with the upstream author's copyright line,
-  matching the licence  for the same repository carried by
-  the project's earlier adaptation from it (dev-tdd-run, ).
+  matching the licence of record for the same repository carried by
+  the project's earlier adaptation from it (dev-tdd-run, SK-0613).
   This bundle is a modified work; changes are listed below.
-- **Review :** the authoring machine
-  `records/`
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-teach-mattpocock.md`
   (verdict ADAPT); staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/teach-mattpocock/FETCH.md`.
 - **Name choice (recorded):** upstream's skill is named `teach`;
   a second, unrelated `teach` (backnotprop/pstack) was intaken in
   the same batch. The project names this one `learning-course-teach`
@@ -45,15 +45,15 @@ discipline.
 
 ## Correction — 2026-12-21
 
-The published copy of this bundle carried a falsified upstream
-attribution, introduced by the blanket name scrub applied at
-publishing: the upstream author's first name was replaced
-throughout, so the licence line read "Copyright (c) 2026 the
-user Pocock" (LICENSE), "© 2026 the user Pocock" (this file),
-and "the user Pocock's" (SKILL.md). All three now read "Matt
-Pocock" / "Matt Pocock's", matching the upstream licence of
-record. The upstream author is Matt Pocock (github.com/
-mattpocock/skills); he is not the user of this skill. Other
-"the user" occurrences in the bundle refer to the learner and
-were not attribution. Correction ruled by the Owner
-2026-12-21 (Decision 17).
+The **published** copy of this bundle (qompassai/skills) carried a
+falsified upstream attribution, introduced by the blanket name
+scrub applied at publishing: the upstream author's first name was
+replaced throughout, so its licence line read "Copyright (c) 2026
+the user Pocock" (LICENSE), "© 2026 the user Pocock" (this file's
+published counterpart), and "the user Pocock's" (SKILL.md). All
+three were corrected to "Matt Pocock" / "Matt Pocock's" on
+2026-12-21 under the user's ruling (Decision 17), with the
+correction recorded in the published provenance file. This
+authoring copy never carried the defect. The upstream author is
+Matt Pocock (github.com/mattpocock/skills); he is not the user of
+this skill.

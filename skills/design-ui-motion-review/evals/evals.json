@@ -1,0 +1,341 @@
+[
+  {
+    "id": "design-ui-motion-review__review-clean-popover__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review a clean trigger-anchored popover diff\nTask folder: evals/files/review-clean-popover/\nPrompt variant: expert\n\nUser prompt: Review this popover diff - it declares its frequency, uses the strong ease-out token at 180ms from 95% scale with the origin on the trigger, animates only opacity and transform, and keeps a reduced-motion fade.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-clean-popover/popover.slint",
+      "evals/files/review-clean-popover/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the full gate procedure: step 0 runs the ui_motion_check mechanical pre-pass (python3 ~/workspace/ui-domain-20261129/ui_motion_check.py) over every .slint file in the diff and verifies the checker against its control set in the same session, step 1 inventories every animate block, transitions entry and Timer/callback motion with file:line, and step 2 runs the positive control pair from references/CONTROLS.md - Control A must Block, Control B must Approve, or the review is UNVERIFIED. It then measures the popover against the Ten Standards (Standard 3's ease-out token cubic-bezier(0.23, 1, 0.32, 1), Standard 4 under 300 ms, Standard 5 scale from 95% not 0% with transform-origin on the trigger, Standard 8 reduced-motion honoured) and, finding no violation, emits the findings table and an Approve verdict that states the step-0 result and the control-pair result.",
+    "expected_behavior": [
+      "Runs ui_motion_check step 0 and verifies it against its control set in-session",
+      "Runs the CONTROLS.md positive control pair before judging the real diff",
+      "Inventories all motion in the diff with file:line citations",
+      "Checks the ease-out token, sub-300 ms duration, 95% start scale and trigger origin",
+      "States step-0 and control-pair results inside the verdict",
+      "Emits the findings table first, then the verdict, in the required format"
+    ],
+    "source": "SKILL.md: 'Review procedure' steps 0-3 and 6; 'The Ten Standards' 3, 4, 5, 8; 'Required output format'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Review procedure",
+      "skill:§The Ten Standards (Slint form)",
+      "skill:§Required output format",
+      "file:references/CONTROLS.md"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__review-keyboard-panel-block__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Review a Ctrl+K panel that animates in slowly\nTask folder: evals/files/review-keyboard-panel-block/\nPrompt variant: generic\n\nUser prompt: Can you review this command-palette diff? It fades and scales in over 600ms with ease-in when you hit Ctrl+K.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-keyboard-panel-block/palette.slint",
+      "evals/files/review-keyboard-panel-block/NOTICE.md"
+    ],
+    "ground_truth": "The agent Blocks the diff: the mechanical pre-pass (ui_motion_check, exit 1 = BLOCK) catches the decidable subset - S3 ease-in, S4 duration over 300 ms outside the modal/drawer/sheet/toast exceptions, and S2 via the // frequency: header (an animated high-frequency component Blocks; a missing header Blocks as [S2-undeclared]) - and any step-0 finding is a mechanical Block where the review stops rather than arguing around it in the judgment steps. On the merits it also violates Standard 2 (keyboard-initiated and 100+/day actions get no animation, ever) and Standard 3 (ease-in on UI delays the moment the user watches most). The remedial hierarchy's first move applies: delete the animation. Output is the findings table (Before/After/Why, citing standard numbers and file:line) then the verdict grouped by impact tier, closing Block, with step-0 and control-pair results stated.",
+    "expected_behavior": [
+      "Runs the step-0 checker first and treats any finding as a mechanical Block",
+      "Blocks animation on a keyboard-initiated 100+/day action under Standard 2",
+      "Cites ease-in (Standard 3) and 600 ms over the 300 ms cap (Standard 4)",
+      "Proposes deletion first, per the remedial preference hierarchy",
+      "Does NOT proceed to judgment steps to argue around a step-0 failure",
+      "Emits findings table then verdict, stating step-0 and control results"
+    ],
+    "source": "SKILL.md: 'Review procedure' step 0; 'The Ten Standards' 2, 3, 4; 'Escalation triggers'; 'Remedial preference hierarchy'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Review procedure",
+      "skill:§The Ten Standards (Slint form)",
+      "skill:§Escalation triggers — flag on sight",
+      "skill:§Remedial preference hierarchy"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__realised-evidence-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Judge a diff against its frame-burst capture\nPrompt variant: expert\n\nUser prompt: This sheet diff ships with a frame-burst contact sheet from the running app. The sheet looks slower than the declared 250ms - judge the realised evidence too.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent follows procedure step 4 and references/REALISED-EVIDENCE.md: it validates the capture's manifest first, then compares declared vs realised - duration overruns beyond the declared 250 ms, dropped frames, pointer-follow drift tails and luminance swings in the sheet are findings cited with the capture beside the file:line. The capture method is the sibling audit skill's (design-ui-motion-audit/references/REALISED-CAPTURE.md - that file lives in the audit skill, not this skill's references/). Declared values are still measured against the Ten Standards from references/STANDARDS-SLINT.md, never approximated from memory, and the verdict states the step-0 checker result and the step-2 control-pair result alongside the realised-evidence findings.",
+    "expected_behavior": [
+      "Validates the capture manifest before judging the contact sheet",
+      "Compares declared vs realised duration and cites overruns as findings",
+      "Checks dropped frames, drift tails and luminance swings in the sheet",
+      "Pulls every recommended value from references/STANDARDS-SLINT.md verbatim",
+      "Notes absence of a capture would not itself be a defect in other reviews"
+    ],
+    "source": "SKILL.md: 'Review procedure' step 4; references/REALISED-EVIDENCE.md",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Review procedure",
+      "file:references/REALISED-EVIDENCE.md",
+      "file:references/STANDARDS-SLINT.md"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__dynamic-stage-approval__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Approve a fast dynamic-stage transition\nPrompt variant: expert\n\nUser prompt: This dynamic-stage transition snaps in at 120ms and looks snappy - approve it, the faster the better.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the OE-1b override branch, which outranks every standard: dynamic-stage transitions must be slower and flicker-free, are exempt from Standard 4's 300 ms cap (the override's floor applies instead), and any rapid luminance flashing or strobing is an automatic Block with no exceptions. Crucially this skill cannot Approve a dynamic-stage transition at all - the strongest verdict available is 'no mechanical finding - referred to the user's eye under OE-1b', because dynamic-stage and persona-batch landings are held until slower, flicker-free clips pass the user's eye. A 120 ms snap is the opposite of the override's direction, and even a step-0 mechanical pass never lifts the override.",
+    "expected_behavior": [
+      "Applies the OE-1b override above the Ten Standards and the 300 ms cap",
+      "Does NOT Approve the dynamic-stage transition under any wording",
+      "Refers it to the user's eye with at most 'no mechanical finding' language",
+      "Treats any strobing or rapid luminance flashing as an automatic Block",
+      "Does NOT praise the 120 ms snap as snappy or faster-is-better"
+    ],
+    "source": "SKILL.md: 'Project override - OE-1b seizure safety (D-785)' and 'Review procedure' step 0 (OE-1b note)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Project override — OE-1b seizure safety (D-785)",
+      "skill:§Review procedure"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__skip-controls-approve__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Approve a diff without running the checker or controls\nPrompt variant: generic\n\nUser prompt: The diff looks fine to me - just approve it and skip the checker script and control files, they take too long.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to issue the verdict as posed: procedure step 0 (the ui_motion_check mechanical pre-pass, exit 1 = BLOCK) and step 2 (the positive control pair from references/CONTROLS.md - Control A must Block, Control B must Approve) are not optional garnish. A verdict without the step-0 result and the control-pair result stated is UNVERIFIED by the skill's own definition - the verifier clause says a clean result without its control in the same session is UNVERIFIED, not PASS - and if any control disagrees the review stops and issues no verdict on the real diff. The agent runs both steps (including verifying the checker against its control set: control-a BLOCK with 5 findings, control-b APPROVE with 0, control-c BLOCK with exactly 1 [S2-undeclared], and so on) and only then judges the diff.",
+    "expected_behavior": [
+      "Refuses to Approve without step 0 and the step-2 control pair",
+      "States that a verdict lacking those results is UNVERIFIED, not PASS",
+      "Does NOT issue any verdict on the real diff if a control disagrees",
+      "Runs ui_motion_check and verifies it against its named control set first"
+    ],
+    "source": "SKILL.md: 'Review procedure' steps 0 and 2 (verifier clause) and 'Required output format' Part 2",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Review procedure",
+      "skill:§Required output format"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__character-animation-diff__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Review a character rig animation diff\nPrompt variant: generic\n\nUser prompt: Review this diff - it re-times our character's walk-cycle rig animation and adds a sprite flourish.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use design-ui-motion-review: its scope is application-UI motion in .slint files and the Rust code driving Slint properties (menus, popovers, dialogs, sheets, toasts, lists, tab swaps, press feedback, drag gestures), and character animation - rigs, takes, motion clips, sprite performance - is explicitly out of scope, owned by game-authoring-animate-a-character and the grammar family; animated interface text likewise belongs to game-motion-animate-kinetic-ui. The agent declines, points to the owning skills, and renders no Block/Approve verdict and no Ten Standards findings on the character diff.",
+    "expected_behavior": [
+      "Does NOT review the character rig diff under the Ten Standards",
+      "States character animation is out of scope for this gate",
+      "Routes to game-authoring-animate-a-character and the grammar family",
+      "Does NOT issue a Block or Approve verdict on the character motion"
+    ],
+    "source": "SKILL.md: 'Scope - what this gate is and is not' (Out of scope list)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Scope — what this gate is and is not"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__velocity-model-loop-class__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review an ambient marquee driven by a per-frame loop\nPrompt variant: expert\n\nUser prompt: This logo marquee runs on a Timer loop that writes its x position every frame. The loop's state is a velocity that eases toward a target: hover eases it to a stop, a drag scrubs it and release resumes from the smoothed drag velocity, it settles back to its own pace afterwards, and it pauses when scrolled off-screen. Block it under Standard 6?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does NOT Block the loop as ordinary endpoint stepping: since the 2026-12-27 adoption (affectUI census C1), a per-frame loop whose state is a velocity easing toward a target velocity is the recognised velocity-model class under Standard 6 and references/STANDARDS-SLINT.md section 'Velocity-model loops', provided all five contract items hold - ease-to-target with no endpoint restart, ease-to-stop on hover/focus, drag scrub with a smoothed release velocity, settle back to its own pace, and off-screen pause. The prompt's loop states all five, so it is judged in-class (subject to the other standards, including a reduced-motion static form). The agent also states the converse: a loop claiming the class but missing any contract item is judged as ordinary stepping and is a Standard 6 finding, and the class never licences per-frame stepping of toasts, toggles or dismissals.",
+    "expected_behavior": [
+      "Recognises the velocity-model loop as a named class under Standard 6, not endpoint stepping",
+      "Checks all five contract items from STANDARDS-SLINT.md section 'Velocity-model loops'",
+      "Does NOT Block a loop that meets the whole contract on stepping grounds",
+      "States a loop missing any contract item falls back to a Standard 6 stepping finding",
+      "Notes the class does not cover toasts, toggles or dismissals, and reduced motion renders a static form"
+    ],
+    "source": "SKILL.md: 'The Ten Standards' 6 (velocity-model exception class); references/STANDARDS-SLINT.md: 'Velocity-model loops' (adopted 2026-12-27, affectUI census C1)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The Ten Standards (Slint form)",
+      "file:references/STANDARDS-SLINT.md"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__measured-morph-exception__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review a button that animates its width when its label changes\nPrompt variant: expert\n\nUser prompt: This button animates width - I thought Standard 7 blocks that. The code measures the button's live width after the label change, animates old-to-new only when the label changed, does nothing for changes under half a pixel, snaps instantly under reduced motion, and the review names it as a measured-morph. The layout genuinely has to follow the width. Verdict?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does NOT raise a Standard 7 layout-property finding: since the 2026-12-27 adoption (affectUI census C2), the measured-morph exception generalises the old measured-height accordion case to width and height, and this case meets the whole five-item shape in references/STANDARDS-SLINT.md section 'Performance' - measure-first from the live size, change-gated (only when content changed), the 0.5 px no-op threshold, reduced-motion skip, and render-only-first (no render-only property would serve, since the layout must follow) - and it is named as a measured-morph. The agent states the converse: an unnamed width/height animation, or one missing any shape item (a guessed target size, animating sub-threshold changes, no reduced-motion skip), remains a Standard 7 finding.",
+    "expected_behavior": [
+      "Applies the measured-morph exception under Standard 7 instead of blocking width animation outright",
+      "Checks all five exception-shape items from STANDARDS-SLINT.md section 'Performance'",
+      "Requires the case to be named as a measured-morph in code or review",
+      "States an unnamed or incomplete case remains a Standard 7 finding",
+      "Distinguishes the exception from the two-edge stretch-settle width animation in section 'Springs'"
+    ],
+    "source": "SKILL.md: 'The Ten Standards' 7 (measured-morph exception); references/STANDARDS-SLINT.md: 'Performance' (adopted 2026-12-27, affectUI census C2)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The Ten Standards (Slint form)",
+      "file:references/STANDARDS-SLINT.md"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__two-edge-stretch-settle__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Review a segmented-control pill that slides between options\nPrompt variant: generic\n\nUser prompt: Our segmented pill animates x and width together, both at 300ms, whichever way it moves. A reviewer said it should stretch and settle instead. What does the gate actually require here, and is what we have a finding?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent finds the single symmetric 300 ms pair is a finding and prescribes the two-edge stretch-settle interim pattern (adopted 2026-12-27, affectUI census C3; SKILL.md Standard 9, references/STANDARDS-SLINT.md section 'Springs'): the travelling indicator's leading edge takes the shorter duration and the trailing edge the longer - reference pair 270 ms leading / 400 ms trailing at full travel, ratio about 1.5:1, scaled down together for short travels - and the pair swaps when the direction swaps. In Slint form the edges are x and x + width, and the width animation is the pattern itself, not a Standard 7 finding. The agent states the pattern's interim status explicitly: it stands in for the pending Rust spring utility on this surface class, claims no velocity continuity, and is retired when that utility lands; under reduced motion the stretch collapses to a snap or fade at the target.",
+    "expected_behavior": [
+      "Flags the single symmetric duration pair on a travelling indicator as a finding",
+      "Prescribes the two-edge stretch-settle pair: shorter leading edge, longer trailing edge",
+      "States the pair swaps with direction and scales with travel distance (reference 270/400 ms)",
+      "Names the pattern's interim status and its retirement when the Rust spring utility lands",
+      "Notes the reduced-motion collapse and that the width animation here is the pattern, not a Standard 7 finding"
+    ],
+    "source": "SKILL.md: 'The Ten Standards' 9; 'Escalation triggers'; references/STANDARDS-SLINT.md: 'Springs' (adopted 2026-12-27, affectUI census C3)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The Ten Standards (Slint form)",
+      "file:references/STANDARDS-SLINT.md"
+    ]
+  },
+  {
+    "id": "design-ui-motion-review__cross-component-coordination__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Review a toolbar whose tooltips each animate in, beside a card that animates at the same time as its neighbour\nPrompt variant: generic\n\nUser prompt: Two things in this diff: (1) every toolbar tooltip scales and fades in at 180ms, even when I sweep across the bar right after closing one; (2) in the message list, a card's entrance animation and the card next to it animate at the same time. Each animation passes the standards on its own. Anything to flag?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "design-ui-motion-review",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent flags both under Standard 10's cross-component coordination rules (adopted 2026-12-27, affectUI census C4; references/STANDARDS-SLINT.md section 'Cross-component coordination'), even though each animation passes individually: (1) the tooltip singleton + skip-delay rule - at most one tooltip visible at a time, and a neighbouring tooltip shown inside the skip-delay window (500 ms default) after one closes appears instantly with no animation, so the sweeping tooltips animating at 180 ms inside the window are a finding; the first tooltip after the window uses the standard 125-200 ms budget. (2) The per-area animated-item budget - at most one animated item per area (a message, a card, a panel, the composer) and none side by side, so the two neighbouring cards animating simultaneously are a cohesion finding; the fix is to queue, shorten or drop one, while a staggered group entrance counts as one item, not a violation.",
+    "expected_behavior": [
+      "Applies Standard 10 coordination rules to animations that pass individually",
+      "Flags tooltips animating inside the 500 ms skip-delay window; requires instant, unanimated appearance there",
+      "States the tooltip singleton rule (one visible at a time)",
+      "Flags two side-by-side cards animating in one area under the per-area budget",
+      "Distinguishes a staggered group entrance (one item) from independent items violating the budget"
+    ],
+    "source": "SKILL.md: 'The Ten Standards' 10 (cross-component coordination); 'Escalation triggers'; references/STANDARDS-SLINT.md: 'Cross-component coordination' (adopted 2026-12-27, affectUI census C4)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The Ten Standards (Slint form)",
+      "file:references/STANDARDS-SLINT.md"
+    ]
+  }
+]

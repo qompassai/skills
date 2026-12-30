@@ -8,10 +8,10 @@
   NOTICE carries the same attribution). The licence text is carried
   in this bundle as `LICENSE`. This bundle is a modified work;
   adaptation changes are listed below, per Apache-2.0 §4.
-- **Review :** the authoring machine
-  `records/` (verdict ADAPT);
+- **Review of record:** hatch
+  `~/workspace/skill-batch4-20261219/REVIEW-rpg.md` (verdict ADAPT);
   staging copy with SHA-256 inventory in
-  `records/`.
+  `~/workspace/skill-batch4-20261219/sources/rpg/FETCH.md`.
 
 ## Kept
 

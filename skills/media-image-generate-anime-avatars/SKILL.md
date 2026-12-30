@@ -1,7 +1,7 @@
 ---
 name: media-image-generate-anime-avatars
 description: >-
-  Generate anime-style avatars and character portraits on estate-local
+  Generate anime-style avatars and character portraits on project-local
   generation only: photo-to-anime restyle, original anime avatars, style
   families (manga ink, cyberpunk neon, chibi/SD, soft watercolour storybook),
   profile-picture crops, full-body avatar designs, and multi-angle character
@@ -15,21 +15,16 @@ description: >-
   sheet, chibi avatar, anime pfp.
 metadata:
   category: image-generation
-  content_label: sfw
-  evidence:
-    strength: self-reported
-    supporting-families: 1
-    maturity: provisional
 ---
 
-# Anime avatars — estate-local generation, identity locked
+# Anime avatars — project-local generation, identity locked
 
 An avatar is an identity artefact: one face, held stable, in a named style
 family. This skill produces avatars and small character sheets through the
-estate's local generation routes and gates them on identity stability. The
+project's local generation routes and gates them on identity stability. The
 capability definition (photo-to-anime, style families, profile crops,
 full-body designs, multi-angle sheets) comes from the intake noted in §0;
-every route and procedure below is estate-authored and estate-local.
+every route and procedure below is project-authored and project-local.
 
 ## 0. Lane and provenance
 
@@ -41,13 +36,13 @@ every route and procedure below is estate-authored and estate-local.
   intake 2026-12-23, hatch
   `~/workspace/anime-intake-batch2-20261223/RECORD.md` chapter 1). The
   source skill routed every operation through the vendor's paid hosted
-  predictions API. Per the Owner's rule of 2026-12-23 ("adjust these
+  predictions API. Per the user's rule of 2026-12-23 ("adjust these
   skills to use free /local models/apps in lieu of paid api"), the hosted
   route is **removed, not demoted**: the working routes below are the
-  estate's local generation stack, and no API key, endpoint, or hosted
+  project's local generation stack, and no API key, endpoint, or hosted
   model slug appears in this procedure. The source's procedural substance
   was a feature list; the procedures, parameters, and gates here are
-  estate-authored.
+  project-authored.
 
 ## 1. Routes of record (the only routes)
 
@@ -59,7 +54,7 @@ every route and procedure below is estate-authored and estate-local.
 | Sheet assembly / crops | Local raster tools (PIL/ImageMagick) | Deterministic; no generation |
 
 Refused routes: any hosted image API (the source's included), any
-face-swap service, any route that uploads a person's photo off-estate.
+face-swap service, any route that uploads a person's photo off-project.
 
 ## 2. Identity first (the avatar contract)
 

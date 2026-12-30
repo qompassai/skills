@@ -7,9 +7,13 @@ formatter and the project artefacts below are the documented basis.
 ## External sources
 
 - **StyLua (JohnnyMorganz/StyLua)** — the formatter this skill is the
-  operating procedure for, named in `SKILL.md`. The project's diver
-  adoption rides the branch  `main`
-  (StyLua 2.6.0); `sort_requires` is a StyLua 2.x option. No other
+  operating procedure for, named in `SKILL.md`. The project pin of
+  record is StyLua 2.7.0 (user ruling 2026-12-21; A/B
+  re-verification against 2.6.0 byte-identical on project code —
+  record: hatch `~/workspace/stylua-pin-20261221/RECORD.md`); the
+  2.6.0 adoption rode the branch of record
+  `pax/stylua-260-adoption-20261208`; `sort_requires` is a StyLua
+  2.x option. No other
   external source is cited in the skill.
 
 ## Internal basis (named in `SKILL.md`)

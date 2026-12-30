@@ -1,12 +1,13 @@
 ---
 name: decision-fresh-verdict-run
-description: "Get one independent verdict on one decision from a fresh, isolated agent that receives only a neutral, evidence-only brief — never the current conversation, a prior verdict, or the hoped-for answer. Use when a decision needs an unsteered second opinion: a contested call, a consequential or hard-to-reverse choice, or any point where the conversation so far may have biased the answer. The verdict is returned unsteered, with its strongest opposing case, why that case loses, what would change it, and a residual line. Not the project's clean-room build discipline (/), which this skill never invokes."
+description: "Get one independent verdict on one decision from a fresh, isolated agent that receives only a neutral, evidence-only brief — never the current conversation, a prior verdict, or the hoped-for answer. Use when a decision needs an unsteered second opinion: a contested call, a consequential or hard-to-reverse choice, or any point where the conversation so far may have biased the answer. The verdict is returned unsteered, with its strongest opposing case, why that case loses, what would change it, and a residual line. Not the project's clean-room build discipline (D-456/D-457), which this skill never invokes."
 disable-model-invocation: true
+metadata:
 ---
 
 # Fresh Verdict
 
-A project-native independent-verdict protocol, authored fresh from
+An project-native independent-verdict protocol, authored fresh from
 the method reviewed in
 [references/upstream-provenance.md](references/upstream-provenance.md).
 No upstream text is copied; the provenance reference states the
@@ -20,7 +21,7 @@ with no stake in, and no sight of, the conversation that produced
 the question.
 
 It is **not** the project's clean-room build discipline. In project
-law, "clean-room" names the / parity-gated build method
+law, "clean-room" names the D-456/D-457 parity-gated build method
 — closure census, parity-or-better proven by gates, native
 validation by making and playing the build. This skill builds
 nothing, proves no parity, and validates nothing against reality.
@@ -62,7 +63,7 @@ as such instead of being dispatched in disguise.
 
 ### 3. Dispatch to a genuinely fresh session
 
-Start a new agent, session, task, or pass with **no inherited
+Start a new agent, session, task, or lane with **no inherited
 conversation**: never a fork, a continuation, or a handoff that
 carries this conversation with it. Use the most capable isolated
 option available, and a stronger agent where the decision is

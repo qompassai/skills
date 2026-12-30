@@ -18,6 +18,12 @@ description: >
 license: Apache-2.0
 compatibility: >
   Requires Godot 4 (reference build 4.7.2) with its editor language server for LSP and DAP support; gdformat/gdlint from the godot-gdscript-toolkit are the catalogued formatter and linter where installed. Built for Neovim with the user's diver config (lsp/gdscript_ls.lua, formatters/gdformat.lua, linters/gdlint.lua, lua/dap/godot.lua); usable by any coding agent that can read the guide and invoke the toolchain.
+metadata:
+    language: gdscript
+    lsp: gdscript
+    formatter: gdformat
+    dap: godot
+    scip_indexer: not-configured
 allowed-tools: Read Edit Bash
 ---
 
@@ -55,7 +61,7 @@ guide wins.
   inputs, rejected inputs and their outcome, max work (including per
   frame), what state changes, failure behaviour.
 - **Errors:** return `Error` codes or a documented result shape for
-  expected failures, in its own idiom; use
+  expected failures, in the engine's own idiom; use
   `push_error`/`push_warning` for diagnostics that must reach the
   debugger. Never fail silently: a function that cannot do its job
   says so in a channel the developer will see.
@@ -117,15 +123,15 @@ and keep frame callbacks auditable at a glance.
 ## Godot pack adaptation — reading and callback discipline (added 2026-12-16)
 
 > **Marked extension section.** Added by the skills-adaptation
-> tranche 2 pass (the authoring machine `records/`),
+> tranche 2 lane (hatch `~/workspace/skills-adaptation-20261216/tranche2-godot/`),
 > adapting in the project's own words the `godot-gdscript-mastery`
-> skill from the the workstation Godot skills pack (`~/.godot/skills`
-> on the workstation, a the workstation path), per the review in the authoring machine
-> `records/` (verdict ADAPT-AS-SKILL,
+> skill from the primo Godot skills pack (`/home/phaedrus/.godot/skills`
+> on primo, a primo path), per the review in hatch
+> `~/workspace/godot-skills-review-20261216/` (verdict ADAPT-AS-SKILL,
 > rank (b)3, whose ruling was to fold this material into this existing
 > skill rather than create a duplicate). Licence: none found anywhere
 > in the source pack; treated as most permissive under the project
-> NO-LICENCE standard; the terms ledger
+> NO-LICENCE standard (user ruling 2026-12-16); the terms ledger
 > records "licence: none found". No source prose or code copied. The
 > rules below add to — and do not replace — the standard above; where
 > they overlap, the stricter reading wins.

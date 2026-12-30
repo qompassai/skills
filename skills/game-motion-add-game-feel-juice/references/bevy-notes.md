@@ -175,7 +175,7 @@ their `dt` by; UI/dialogue systems use unscaled dt so text keeps typing.
 
 ## Flash quad
 
-> **OE-1b fence ().** The fullscreen flash this sketch
+> **OE-1b fence (D-785).** The fullscreen flash this sketch
 > drives is fenced in `../SKILL.md` Operating Rule 5 and
 > `techniques.md` §4: an automatic Block under
 > `design-ui-motion-review`'s OE-1b override, the gate of

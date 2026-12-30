@@ -4,7 +4,7 @@
 > **Safety first. Performance second. Developer experience third.**
 
 **Guide version:** 1.2 · **Baseline:** Zig 0.17 (authored/verified on
-0.17.0; the workstation 0.17.1, probed 2026-12-01); version-sensitive APIs must
+0.17.0; primo 0.17.1, probed 2026-12-01); version-sensitive APIs must
 match the pin. Older-pin (0.13–0.16) deviations live in
 `references/deltas/`: resolve the pin (SKILL.md "Version resolution"),
 apply this guide, then its delta (§2). **Review targets:** 100 columns,
@@ -334,7 +334,7 @@ runs time-bounded (§5). (Pre-0.16: no built-in fuzzer; delta, §28.)
 - [ ] Compiler/platform/build modes explicit; external bytes bounded pre-decode.
 - [ ] Assertions for bugs; external rejection survives release settings.
 - [ ] Numeric domain, units, conversions, overflow policy documented.
-- [ ] Collections: count and byte budgets. Ownership/borrowing clear on all paths.
+- [ ] Collections: count and byte budgets. usership/borrowing clear on all paths.
 - [ ] Commit only after validation, or partial mutation documented.
 - [ ] Cancellation joins owned work; timeout ≠ cleanup; stale async results
       cannot mutate a newer generation.

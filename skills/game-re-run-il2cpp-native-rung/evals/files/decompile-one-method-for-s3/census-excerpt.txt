@@ -1,0 +1,5 @@
+il2cpp-native-census 1
+fn 0x000000000014a2c0 184 ShopKeeper.ComputePrice
+edge 0x000000000014a2c0 -> 0x000000000009f110 Inventory.CountOf
+edge 0x000000000014a2c0 -> 0x00000000000b87e0 Economy.RarityMultiplier
+(Excerpt only — the full census lives in the title workdir.)

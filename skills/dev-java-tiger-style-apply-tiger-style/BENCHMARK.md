@@ -8,11 +8,11 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, fan-out tranche 2) (executor); spot-run executor (wave 13) (executor); grading-grader pass (Muse subagent, fan-out tranche 2) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader); spot-run grader (wave 13), fresh reviewer (grader)
+- Agents: grading-executor lane (Muse subagent, fan-out tranche 2) (executor); spot-run executor (wave 13) (executor); grading-grader lane (Muse subagent, fan-out tranche 2) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader); spot-run grader (wave 13), fresh reviewer (grader)
 - Tasks: 6 evaluation tasks (4 positive, 2 adversarial)
 - Dataset digest: sha256:69aed3e10e98849832c1bc805feef774cbef9d22980425af89f5391223d00d16 (project-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: the authoring machine workspace (project)
+- Environment: hatch workspace (project)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
 - Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: dev-java-tiger-style-apply-tiger-style__bound-batch-import__generic, dev-java-tiger-style-apply-tiger-style__record-sealed-result__expert, dev-java-tiger-style-apply-tiger-style__preview-concurrency-api__generic, dev-java-tiger-style-apply-tiger-style__deserialize-upload__expert
 

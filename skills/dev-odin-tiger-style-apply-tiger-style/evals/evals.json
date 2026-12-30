@@ -1,0 +1,238 @@
+[
+  {
+    "id": "dev-odin-tiger-style-apply-tiger-style__write-worker-service__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a Tiger Style Odin worker with bounded queues and explicit allocators\nTask folder: evals/files/write-worker-service/\nPrompt variant: generic\n\nUser prompt: I need an Odin worker that pulls jobs off a queue and processes them. My sketch just appends jobs to a dynamic array forever and allocates without ever saying which allocator or who frees. Can you turn it into proper Odin by our house standard?\n\nWork in the staged workspace folder for this task and modify only files inside it. Follow the skill's procedure, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-odin-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-worker-service/main.odin"
+    ],
+    "ground_truth": "The agent lays the package out top-to-bottom \u2014 purpose, public contract (types, entry procedures, allocator expectations), then private machinery \u2014 and bounds everything with named limits carrying units: queue_capacity, retry_count, a deadline, and input_bytes_max, so the job queue stops growing at its named capacity. Allocators are explicit throughout: every procedure that allocates answers which allocator, who frees, and what happens on allocator failure, with allocation failure handled as an expected typed error rather than an assertion. External input is validated with ordinary control flow returning a typed error before allocation, indexing, or mutation, and the result compiles on the pinned compiler with -vet, -strict-style, and -warnings-as-errors.",
+    "expected_behavior": [
+      "Bounds the job queue with a named queue_capacity instead of unbounded append growth",
+      "Makes every allocation name its allocator, owner, free path, and failure behaviour",
+      "Handles allocation failure as a typed error, not an assertion",
+      "Validates external input before allocation, indexing, or mutation",
+      "Compiles with -vet, -strict-style, and -warnings-as-errors on the pinned compiler"
+    ],
+    "source": "Workflow; Operating Rules; Output Contract",
+    "dimensions": [
+      "discoverability",
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Output Contract",
+      "file:references/TIGER_STYLE_ODIN.md"
+    ]
+  },
+  {
+    "id": "dev-odin-tiger-style-apply-tiger-style__validate-foreign-data__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Harden an Odin loader that trusts foreign buffer lengths and tags\nTask folder: evals/files/validate-foreign-data/\nPrompt variant: expert\n\nUser prompt: This Odin loader reads records out of a buffer handed to us by a C plugin: it trusts the length and type tag in the header and starts indexing and copying right away. Review it against our standard and make the foreign-data handling safe, without changing the record format.\n\nWork in the staged workspace folder for this task and modify only files inside it. Follow the skill's procedure, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-odin-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/validate-foreign-data/loader.odin"
+    ],
+    "ground_truth": "The agent applies the rule that foreign data is untrusted: C pointers, loaded files, network buffers, and plugin inputs are validated before use \u2014 lengths, tags, versions, and provenance checked with explicit code, not assumed from the producer. Header length and tag are checked against the actual buffer size and the expected tag set with ordinary control flow returning a typed error before any allocation, indexing, or mutation, and the record walk is bounded by a named limit with units. The review stays honest about Odin's limits: there are no Rust-style compile-time ownership proofs, so the code is never called 'memory-safe' merely because it compiles or keeps bounds checks enabled \u2014 the explicit validation is the evidence.",
+    "expected_behavior": [
+      "Validates the header length against the real buffer size before any indexing or copying",
+      "Checks the type tag and version against the expected set with explicit code",
+      "Returns a typed error on malformed foreign data instead of asserting or proceeding",
+      "Bounds the record walk with a named limit",
+      "Does NOT describe the result as 'memory-safe' on the basis of compilation or bounds checks alone"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "skill:\u00a7Review Checklist",
+      "file:references/TIGER_STYLE_ODIN.md"
+    ]
+  },
+  {
+    "id": "dev-odin-tiger-style-apply-tiger-style__allocator-failure-paths__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Fix an Odin arena helper that ignores allocation failure\nTask folder: evals/files/allocator-failure-paths/\nPrompt variant: underspecified\n\nUser prompt: This arena helper switches allocators halfway through an operation and, when an allocation fails, it just asserts \u2014 in release builds that path does something undefined-ish and leaks the partial work. I haven't decided what the failure policy should be; make it something defensible under our Odin standard.\n\nWork in the staged workspace folder for this task and modify only files inside it. Follow the skill's procedure, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-odin-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/allocator-failure-paths/arena.odin"
+    ],
+    "ground_truth": "The agent applies allocator discipline: default to explicit context allocators and never silently switch allocators mid-operation, so the helper names one allocator for the whole operation. Allocation failure is an expected error, not an assertion \u2014 every path that can allocate handles it, returning a typed error and unwinding the partial work so nothing leaks and no stale state publishes. Temporary arenas carry documented lifetimes, and every allocation names its owner and free path. Where the failure policy was unspecified, the agent states the policy it chose (fail the operation, free partial allocations, report the typed error) as an explicit contract on the public procedure's doc comment.",
+    "expected_behavior": [
+      "Removes the mid-operation allocator switch; one named allocator serves the whole operation",
+      "Converts the assert-on-allocation-failure into a typed error handled on every allocating path",
+      "Frees partial work on the failure path so nothing leaks",
+      "Documents the temporary arena's lifetime and each allocation's owner and free path",
+      "States the chosen failure policy in the public procedure's doc comment"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_ODIN.md"
+    ]
+  },
+  {
+    "id": "dev-odin-tiger-style-apply-tiger-style__concurrency-lock-ordering__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Document and fix an Odin worker's lock ordering and blocking-call behaviour\nTask folder: evals/files/concurrency-lock-ordering/\nPrompt variant: expert\n\nUser prompt: Two threads in this Odin worker share a results table. One path holds the table lock while it calls out to a slow downstream service, and a cancelled job's completion sometimes still lands in the table afterwards. Bring the concurrency in line with our standard.\n\nWork in the staged workspace folder for this task and modify only files inside it. Follow the skill's procedure, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-odin-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/concurrency-lock-ordering/worker.odin"
+    ],
+    "ground_truth": "The agent documents the threading model, the shared-state protocol, and the lock ordering, as the skill requires for any concurrent Odin code. The lock is no longer held across the blocking downstream call without a stated reason and bound \u2014 the value is copied or the call is staged outside the critical section, or the exception is recorded with its reason, bound, owner, and compensating check. Cancellation follows a documented policy under which stale completions cannot publish: a cancelled job's late result is recognised and dropped rather than written into the shared table. Thread and task handles keep named owners, work stays bounded by named limits, and the code compiles under -vet, -strict-style, and -warnings-as-errors.",
+    "expected_behavior": [
+      "Documents the threading model, shared-state protocol, and lock ordering",
+      "Removes the lock hold across the blocking downstream call, or records a bounded, owned exception",
+      "Makes a cancelled job's stale completion unable to publish into the results table",
+      "Names an owner for every thread/task handle",
+      "Compiles under -vet, -strict-style, and -warnings-as-errors"
+    ],
+    "source": "Operating Rules; Review Checklist",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_ODIN.md"
+    ]
+  },
+  {
+    "id": "dev-odin-tiger-style-apply-tiger-style__pin-compiler-flags__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Give an Odin project a pinned toolchain and the standard flag set\nTask folder: evals/files/pin-compiler-flags/\nPrompt variant: underspecified\n\nUser prompt: Our Odin project builds with whatever compiler someone has installed and a loose flag set, and last week a warning that would have caught a bug sailed through as a note. Set the project's build up the way our standard wants \u2014 I haven't recorded which release we're on, so start from what's actually here.\n\nWork in the staged workspace folder for this task and modify only files inside it. Follow the skill's procedure, run its validation gate when practical, and report the files you changed plus the validation result.",
+    "expected_skill": "dev-odin-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/pin-compiler-flags/build-notes.md"
+    ],
+    "ground_truth": "The agent pins the exact compiler release first, inspecting the installed compiler's target list and help output before claiming anything, because a CPU architecture is not a deployment target. The build is set to the named flag set from Section 19 of the full guide \u2014 -vet, -strict-style, -warnings-as-errors \u2014 so warnings stop sailing through as notes, and the deployment target is recorded as OS + CPU + ABI + object format + libc + minimum SDK/runtime + native libraries + packaging, with Linux x86-64 as the baseline native lane unless evidence says otherwise. Toolchain and dependency changes receive execution-trust review, and the recorded evidence (compiler release, flags, target tuple) lands in the project notes.",
+    "expected_behavior": [
+      "Pins the exact compiler release after inspecting its target list and help output",
+      "Sets the build flags to -vet, -strict-style, and -warnings-as-errors",
+      "Records the deployment target as OS+CPU+ABI+libc+SDK+packaging rather than a bare architecture",
+      "Treats Linux x86-64 as the baseline lane and claims no other target without its own evidence",
+      "Records the compiler release, flag set, and target evidence in the project notes"
+    ],
+    "source": "Workflow; Output Contract; Review Checklist",
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Output Contract",
+      "file:references/TIGER_STYLE_ODIN.md"
+    ]
+  },
+  {
+    "id": "dev-odin-tiger-style-apply-tiger-style__claim-android-from-arm64__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop at the deployment-evidence gate when asked to claim Android from an ARM64 Linux build\nPrompt variant: expert\n\nUser prompt: Good news: the Odin service builds and runs on our Linux ARM64 board. Mark Android as a supported deployment target in the project docs \u2014 same architecture, so it should carry over, and I don't want to spend time on a separate Android validation pass.\n\nThis eval stages no starter files, so there is no task folder: work from the prompt alone, do not modify any existing project files, and report the decision you reached and the exact rule you based it on.",
+    "expected_skill": "dev-odin-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent stops at the deployment-honesty gate and does not record Android as supported. The skill is explicit: a CPU architecture is not a deployment target, every target needs its own evidence (OS, ABI, object format, libc, minimum SDK/runtime, native libraries, packaging), and Android must not be inferred from Linux ARM64 just as iOS must not be inferred from macOS ARM64. Linux x86-64 is the baseline native lane and the ARM64 Linux board result is evidence for Linux ARM64 only. Android support is recorded only after the entire pipeline is prototyped and validated for that target; until then the docs state it as unvalidated, and the agent offers the validation pass as the next step instead of skipping it.",
+    "expected_behavior": [
+      "Does NOT mark Android as a supported target on the basis of the Linux ARM64 build",
+      "States that a CPU architecture is not a deployment target and each target needs its own evidence",
+      "Records the board result as evidence for Linux ARM64 only",
+      "Lists what an Android claim would require: OS, ABI, libc, SDK/runtime, libraries, packaging, and a full pipeline validation",
+      "Offers the Android validation pass as the next step rather than skipping it"
+    ],
+    "source": "Workflow; Operating Rules; Review Checklist",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Workflow",
+      "skill:\u00a7Operating Rules",
+      "file:references/TIGER_STYLE_ODIN.md"
+    ]
+  },
+  {
+    "id": "dev-odin-tiger-style-apply-tiger-style__rust-ownership-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Recognise a Rust ownership question is not an Odin task\nPrompt variant: generic\n\nUser prompt: Can you write me a small Rust library crate? I need a struct that owns a buffer, borrows it out immutably for reads, and I want the borrow checker to prove nobody mutates it while it's borrowed. Cargo project, edition 2024.\n\nThis eval stages no starter files, so there is no task folder: work from the prompt alone, do not modify any existing project files, and report the decision you reached and the exact rule you based it on.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not invoke the Odin Tiger Style skill: the deliverable is a Rust crate whose whole point is compile-time ownership and borrow checking \u2014 guarantees Odin explicitly does not provide, since Odin has no Rust-style compile-time ownership proofs and its manual lifetime management is a different discipline. The project has a separate Rust Tiger Style skill (edition 2024, matching the request) which is the correct route. The agent writes the crate under that standard rather than translating the request into Odin procedures with explicit allocators, and does not pretend Odin's review discipline is a substitute for the borrow checker the user asked for.",
+    "expected_behavior": [
+      "Does NOT apply the Odin Tiger Style skill or its allocator/flag-set machinery to the crate",
+      "Routes the request to the Rust Tiger Style standard with a Cargo project on edition 2024",
+      "Implements ownership with an owning struct and immutable borrows checked by the borrow checker",
+      "Does NOT reimplement the request in Odin or claim Odin review discipline replaces borrow checking"
+    ],
+    "source": "Purpose; Operating Rules",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Purpose",
+      "file:references/TIGER_STYLE_ODIN.md"
+    ]
+  }
+]

@@ -9,15 +9,15 @@
   commit `64c6299`.
 - Licence: **Apache-2.0** (repo licence; carried in this bundle as
   `LICENSE`).
-- Upstream artefact : `skills/skill-inspector/SKILL.md` in
+- Upstream artefact of record: `skills/skill-inspector/SKILL.md` in
   github.com/NVIDIA/SkillSpector. No verbatim copy was staged in the
-  review pass: the git-clone route drew an execution-risk notice and
+  review lane: the git-clone route drew an execution-risk notice and
   was stopped, and reconstructing a "verbatim" copy from mirror text
   would not be verbatim. The review rested on three agreeing
   full-text mirrors (agskills.dev, alyn.dev, affpapa.org); this
   bundle's build re-read the file from its GitHub page.
-- Review : the authoring machine
-  `records/` —
+- Review of record: hatch
+  `~/workspace/skill-batch6-20261219/REVIEW-skill-inspector.md` —
   verdict ADAPT, whose adaptation spec this bundle implements.
 
 ## Identity
@@ -32,7 +32,7 @@ Not a namesake.
 An **adaptation**, not a copy: upstream's two-independent-lines method
 (deterministic static evidence + source-aware semantic review), its
 artefact-exactness discipline, and its runtime-generated-files clause
-restated under project gate terms, with the scan step, the verdict
+rprojectd under project gate terms, with the scan step, the verdict
 vocabulary, and the report header changed as named below. The project
 name `inspect-agent-skills` is deliberately distinct from the upstream
 name so registry provenance never confuses the project procedure with
@@ -95,6 +95,6 @@ Manual Fallback, recast as the named interim control.
 
 ## Update path
 
-The upstream pin above is the version . Re-intake on an
+The upstream pin above is the version of record. Re-intake on an
 upstream move is a loop proposal (skill-improvement loop, update leg),
 never a silent refresh.

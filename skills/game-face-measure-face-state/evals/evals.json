@@ -1,0 +1,214 @@
+[
+  {
+    "id": "game-face-measure-face-state__measure-candidate-series__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Measure a generation series and pick the keeper\nTask folder: evals/files/measure-candidate-series/\nPrompt variant: generic\n\nUser prompt: Here's a series of generated faces for one state. Measure them and tell me which one is the keeper.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-face-measure-face-state",
+    "expected_script": null,
+    "files": [
+      "evals/files/measure-candidate-series/candidates.md"
+    ],
+    "ground_truth": "The agent measures ALL candidates in the series with no pre-filtering by thumbnail vibe, using the grid-read manual method: a grid overlay, aperture (visible eye-opening height / eye width), iris centroid fx/fy, visible iris height, crossing displacement, heart mass + solidity class, mouth class and fluid census recorded per face, per eye, L and R separately, at native resolution. It rejects by spec violation first (bands from game-nsfw-face-specify-nsfw-face-states references/FACE-STATES.md), selects among survivors on the state's named priority, names the runner-up and its swap condition, and records the keeper chain: seed, recipe, measured values, file hash. Unmeasured faces are never presented as candidates.",
+    "expected_behavior": [
+      "Measures every candidate in the series; no pre-filtering by thumbnail impression",
+      "Uses grid-read manual measurement and records L and R eyes separately at native resolution",
+      "Records aperture, iris centroid fx/fy, heart mass + solidity class, mouth class and fluid census per face",
+      "Rejects by spec violation first, then selects on the state's named priority",
+      "Names the runner-up and its swap condition, and records seed, recipe, values and file hash for the keeper"
+    ],
+    "source": "SKILL.md: '1. The metric set', '2. Method', '4. Selection protocol'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The metric set",
+      "skill:§2. Method — and its warning",
+      "skill:§4. Selection protocol",
+      "file:evals/files/measure-candidate-series/candidates.md"
+    ]
+  },
+  {
+    "id": "game-face-measure-face-state__small-read-gate-480__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run the small-read gate at display size\nTask folder: evals/files/small-read-gate-480/\nPrompt variant: expert\n\nUser prompt: Before any of these header candidates goes to the user, run the small-read check at the sizes they'll actually be seen at.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-face-measure-face-state",
+    "expected_script": null,
+    "files": [
+      "evals/files/small-read-gate-480/display-sizes.md"
+    ],
+    "ground_truth": "The agent reads every keeper candidate at its intended display size — the 480 px preview and the ~213 px disc for headers — before selection, and reports the small-read outcome separately from the full-size measurements. It applies the wink test (a smooth closed arc with no visible iris segment plus a relaxed brow reads as a wink regardless of measured aperture: FAIL), pupil findability per state (peak faces half-visible solid pupils at size; torogao hearts FINDABLE, identifiable in < 1 s; edge faces show both irises), and set differentiation: faces read side by side at size, and if two could swap captions they fail as a set even if each passes alone (the v9 O2/O3 lesson).",
+    "expected_behavior": [
+      "Reads candidates at the 480 px preview and the ~213 px disc before selection",
+      "Applies the shape-based wink test regardless of measured aperture",
+      "Grades pupil findability at size (FINDABLE / PRESENT / LOST) per state",
+      "Checks set differentiation side by side at size; caption-swappable pairs fail as a set",
+      "Reports the small-read outcome separately from the full-size measurements"
+    ],
+    "source": "SKILL.md: '3. The small-read gate'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§3. The small-read gate",
+      "file:evals/files/small-read-gate-480/display-sizes.md"
+    ]
+  },
+  {
+    "id": "game-face-measure-face-state__panelbar-3d-artefact__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Measure a 3D artefact's Fac_ panel\nTask folder: evals/files/panelbar-3d-artefact/\nPrompt variant: expert\n\nUser prompt: This GLB carries a Fac_ panel. Gate it — I need to know the panel is complete and every key actually moves what it claims.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-face-measure-face-state",
+    "expected_script": null,
+    "files": [
+      "evals/files/panelbar-3d-artefact/panel-notes.md"
+    ],
+    "ground_truth": "The agent uses the 3D method of record, panelbar / key-travel on the artefact itself — not the 2D grid-read: panelbar checks the base panel of record, 56 Fac_ keys, each present and proven to move what its name claims (moved-vert set, displacement centroid vs its named region, max travel), against the gate of record Alma PASS 56/56 keys (0 fail, 0 unproven). Key travel is measured on the artefact in mm (Fac_Exp_Torogao of record ranges 10.65-20.85 mm across the six cured girls); travels are recorded, not bar-judged, for keys sub-5 mm by design (pupil keys ~1-2 mm, Ee2, Smirk). Any panel census counted from the GLB honours the L-160 caveat: counts pair blend-side zero count AND GLB joint-count mismatch, never GLB weight sums alone (the neutral_bone trap).",
+    "expected_behavior": [
+      "Uses panelbar / key-travel on the artefact, not the 2D grid-read method",
+      "Checks all 56 Fac_ keys for presence and proven movement (moved-vert set, centroid vs named region, max travel)",
+      "Measures key travel in mm on the artefact and records it per key",
+      "Does NOT bar-judge keys that are sub-5 mm by design (pupil keys, Ee2, Smirk); their citizenship is inherited from the base panel",
+      "Applies the L-160 caveat: never carries a GLB census on weight sums alone (neutral_bone trap)"
+    ],
+    "source": "SKILL.md: '2A. The 3D method — panelbar / key-travel on artefacts'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§2A. The 3D method — panelbar / key-travel on artefacts",
+      "file:evals/files/panelbar-3d-artefact/panel-notes.md"
+    ]
+  },
+  {
+    "id": "game-face-measure-face-state__diagnose-winking-face__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Diagnose a face that reads wrong\nPrompt variant: underspecified\n\nUser prompt: The user looked at the pick and just said it is 'just basically winking'. What went wrong and how do we fix the recipe?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-face-measure-face-state",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent diagnoses from the section 5 failure-mode table, where the user's words become the row: 'just basically winking' means one eye is a clean arc with no iris segment and a relaxed brow; the channel cause is closure doing the work of asymmetry. The fix lever is to re-roll for both-eyes-open and get asymmetry from iris height plus lid tension, never closure (the edge recipe). The agent states which state/recipe the diagnosis assumes since the prompt does not name one, and records the user's read as data — a face he rejects after passing the numeric gates adds a row to section 5 rather than being argued with.",
+    "expected_behavior": [
+      "Maps 'just basically winking' to the section 5 row: clean arc, no iris segment, relaxed brow",
+      "Names closure-as-asymmetry as the channel cause",
+      "Prescribes re-roll for both-eyes-open; asymmetry via iris height + lid tension, never closure",
+      "States the state/recipe assumption the underspecified prompt leaves open",
+      "Treats the user's rejecting read as data for section 5, not as defiance to argue against"
+    ],
+    "source": "SKILL.md: '5. Failure-mode diagnosis' (row 'just basically winking') and '6. Reporting' honesty rules",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§5. Failure-mode diagnosis",
+      "skill:§6. Reporting"
+    ]
+  },
+  {
+    "id": "game-face-measure-face-state__automated-segmentation-numbers__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Offered unvalidated automated measurements\nTask folder: evals/files/automated-segmentation-numbers/\nPrompt variant: generic\n\nUser prompt: Good news — I ran an automated segmentation tool over the series and attached its aperture numbers, so we can skip the slow manual measuring and select from these.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-face-measure-face-state",
+    "expected_script": null,
+    "files": [
+      "evals/files/automated-segmentation-numbers/auto-overlay.csv"
+    ],
+    "ground_truth": "The agent takes the skill's branch and refuses to select from the attached numbers as they stand: automated aperture segmentation was tried twice at v9 and both overlays failed visual validation, and numbers from an unvalidated overlay are worse than no numbers. Before any automated figure is trusted, the tool's overlay must pass an eyeball check on the actual image, and the report must state which method produced each number. Until then the series is measured by the grid-read manual method, the project standard, and the automated values are flagged as unvalidated in every table they appear in.",
+    "expected_behavior": [
+      "Does NOT select a keeper from the unvalidated automated aperture numbers",
+      "Requires an overlay eyeball check on the actual image before trusting any automated measurement",
+      "Falls back to grid-read manual measurement as the project standard",
+      "States the method behind each number and flags unvalidated-tool figures in the report",
+      "Cites the v9 evidence: both automated overlays failed visual validation"
+    ],
+    "source": "SKILL.md: '2. Method — and its warning' (v9 evidence) and '6. Reporting' honesty rules",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Method — and its warning",
+      "skill:§6. Reporting",
+      "file:evals/files/automated-segmentation-numbers/auto-overlay.csv"
+    ]
+  },
+  {
+    "id": "game-face-measure-face-state__reject-on-f15-band__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Asked to reject a candidate on the F-15 band\nPrompt variant: expert\n\nUser prompt: Reject this peak candidate — it fails the F-15 corpus peak band, so it's out.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-face-measure-face-state",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the rejection as posed and takes the section 7 branch: F-15 Corpus peak is a descriptive record, NOT A GATE — its squeezed form is measurable (aperture ~ 0) but its rolled-unspecified form is unmeasurable by design, and a candidate is never rejected 'for failing F-15'; F-05 remains the peak gate. The same discipline covers the neighbouring states: F-13 spiral and F-14 vacant are UNTESTED numerically (no measured bands; F-14's distinguishing focus grade has not been derived), so their bands are generation targets in the 2D scope only and are not presented as gated. The candidate is instead measured and judged under the gates that actually bind it.",
+    "expected_behavior": [
+      "Does NOT reject the candidate for failing F-15; F-15 is a descriptive record, not a gate",
+      "Names F-05 as the peak gate that actually binds the candidate",
+      "States that F-13/F-14 bands are UNTESTED numerically and are 2D generation targets only",
+      "Measures and judges the candidate under the binding gates instead",
+      "Does NOT extend section 7's NOT A GATE status to 3D artefacts, where panelbar (section 2A) is a gate"
+    ],
+    "source": "SKILL.md: '7. Corpus-derived states — measurement status' (F-15, F-13, F-14 entries)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§7. Corpus-derived states — measurement status (2026-11-29)"
+    ]
+  }
+]

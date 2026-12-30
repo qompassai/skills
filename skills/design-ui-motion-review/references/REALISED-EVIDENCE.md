@@ -5,7 +5,7 @@ reference covers the second kind of input: a **realised-motion
 capture** — a frame-burst contact sheet + timing log of the
 running app performing the interaction the diff changes,
 produced by the capture method in
-`skills/design-ui-motion-audit/references/REALISED-CAPTURE.md`
+`~/workspace/custom-skills/design-ui-motion-audit/references/REALISED-CAPTURE.md`
 (that file lives in the sibling audit skill, not in this
 skill's `references/`; full path given 2026-12-01, U-MEDIA)
 (fixed-cadence bursts, trigger script, manifest). Where such a
@@ -15,7 +15,7 @@ motion; a contradiction between them is itself a finding.
 Pattern provenance: the measure-the-running-thing stance is
 MotionLint's (`io.github.bobaba99/motionlint`, MIT), banked
 REFERENCE-ONLY by the MCP Registry motion review, 2026-11-27
-(`records/`
+(`~/workspace/mcp-registry-motion-review-20261127/REVIEW.md`
 §3.2). **No MotionLint tooling is installed, run, or depended
 on, and none of its checks are imported.** Its standards set
 duplicates this gate's ten standards almost rule for rule —

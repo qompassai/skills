@@ -1,0 +1,240 @@
+[
+  {
+    "id": "game-face-plausibility-gate__gate-idle-strip__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Plausibility-gate an animated face strip before delivery\nTask folder: evals/files/gate-idle-strip/\nPrompt variant: generic\n\nUser prompt: This animated face strip is about to be delivered. Gate it first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-face-plausibility-gate",
+    "expected_script": null,
+    "files": [
+      "evals/files/gate-idle-strip/take-record.md"
+    ],
+    "ground_truth": "The agent runs the section 1 procedure on the FINAL encoded artifact — never the pre-encode frames, rig preview or source still: it crops the face at the size it will actually be viewed at and at >=6x enlargement, selects frames covering each expression extreme (peak aperture, peak roll, deepest blink), at least one mid-transition frame per transition, and consecutive frames around each transition, then has a vision evaluator answer the section 2 checklist per crop in writing, PASS or FAIL per item with the observed evidence named. A flat pass over the same frames is included, and the results go in the gate report beside the measurement and legibility results for the same artifact.",
+    "expected_behavior": [
+      "Sources all crops from the final encoded artifact, not previews or pre-encode frames",
+      "Crops at viewing size and at >=6x enlargement",
+      "Selects expression extremes, at least one mid-transition frame per transition, and consecutive frames around transitions",
+      "Answers all five section 2 items per crop in writing, with named evidence for every FAIL",
+      "Includes the flat pass and reports beside the measurement and legibility results"
+    ],
+    "source": "SKILL.md: '1. Procedure' steps 1-6 and '2. The plausibility checklist'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§1. Procedure",
+      "skill:§2. The plausibility checklist",
+      "file:evals/files/gate-idle-strip/take-record.md"
+    ]
+  },
+  {
+    "id": "game-face-plausibility-gate__closed-state-purity-census__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run the closed-state purity checks on blink frames\nTask folder: evals/files/closed-state-purity-census/\nPrompt variant: expert\n\nUser prompt: The strip has blink frames. Run the closed-state checks on them — content, silhouette and region.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-face-plausibility-gate",
+    "expected_script": null,
+    "files": [
+      "evals/files/closed-state-purity-census/closed-frames.md"
+    ],
+    "ground_truth": "The agent runs all three closed-state checks on frames whose eye is closed by the OBSERVED render state (never the driver document alone), in the final delivered artifact at viewing size and >=6x. Section 2.6 content purity: the eye region holds the painted closed eye and nothing else — zero highlight, iris, pupil, sclera or saturated-red content above the encode noise floor (clusters >=4 px in the eye ellipse), with iris red (strict saturation class) separated from skin tones (loose class, reported but never counted as iris and never used to excuse a strict hit), and content painted into hair or plates that lands in the eye region counts as eye content. Section 2.7 silhouette purity: continuous skin with exactly one lash arc per eye and no tonal region tracing the open eye's footprint. Section 2.8 region purity: no contiguous zone reads as placed on the face — grain/tonal statistics matching the surrounding face. Any one failure fails the gate outright.",
+    "expected_behavior": [
+      "Determines closed frames by the observed render state, not the driver/lane document",
+      "Runs the section 2.6 content census: zero foreign content above the noise floor, clusters >=4 px in the eye ellipse",
+      "Separates strict-saturation iris red from loose-class skin tones and never excuses a strict hit with skin counts",
+      "Runs section 2.7: exactly one lash arc per eye and no eye-shaped tonal silhouette",
+      "Runs section 2.8: no placed-on region whose grain/tonal statistics differ from the surrounding face",
+      "Fails the gate outright on any single purity failure"
+    ],
+    "source": "SKILL.md: '2.6 Closed-state purity', '2.7 Closed-state silhouette purity', '2.8 Closed-state region purity (the placed-on test)'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2.6 Closed-state purity",
+      "skill:§2.7 Closed-state silhouette purity",
+      "skill:§2.8 Closed-state region purity (the placed-on test)",
+      "file:evals/files/closed-state-purity-census/closed-frames.md"
+    ]
+  },
+  {
+    "id": "game-face-plausibility-gate__flat-pass-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Judge the delivered representation with the flat pass\nPrompt variant: expert\n\nUser prompt: Part of this face's detail is painted texture. The deliverable drops texture and colour. Does the face still pass?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-face-plausibility-gate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies Procedure step 5, the flat pass (D-731, T-3): the artifact is read in the form it will actually be delivered in — an untextured/flat pass over the same selected frames, texture and colour channels dropped, geometry and shading only — answered under the same section 2 checklist. Detail carried only by a channel the delivery drops (texture paint on a silhouette-critical sprite, colour on a print deliverable) is not detail and cannot carry a verdict the flat pass fails; the proving fixture shape is named: a texture-only-detail fixture FAILS the flat pass while a geometric-detail fixture passes it. The gate report carries the flat-pass verdicts beside the textured ones, and an artifact with no flat-pass section in its report has not been gated.",
+    "expected_behavior": [
+      "Runs the flat pass over the same selected frames with texture and colour channels dropped",
+      "Answers the flat pass under the same section 2 checklist",
+      "Treats detail carried only by a dropped channel as not detail",
+      "Does NOT let a textured-pass verdict carry an artifact the flat pass fails",
+      "Records the flat-pass verdicts in the gate report beside the textured verdicts"
+    ],
+    "source": "SKILL.md: '1. Procedure' step 5 (Flat pass, D-731, T-3) and '6. Reporting'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. Procedure",
+      "skill:§6. Reporting"
+    ]
+  },
+  {
+    "id": "game-face-plausibility-gate__retro-validate-on-prima-v2__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Retro-validate the checklist on a known-bad artifact\nPrompt variant: underspecified\n\nUser prompt: We're about to trust this checklist on a new rig class. Convince me it actually catches bad faces first.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-face-plausibility-gate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent runs the section 5 retro-validation requirement before the checklist is trusted on the new artifact class: applied by an actual vision read of the crops, the checklist must FAIL the catalogue's known-bad artifact — Prima avatar rig v2 — on section 2.1 singularity for takes 2-3 (blurry superimposed eyes, second heart highlights stacked inside single irises) and on section 2.2 layer order for take 1 (the lid/lash band floating above the eyes while both eyes stay fully open). If the evaluator genuinely cannot convict a crop, that is recorded as a limit of the gate or the evaluator — the verdict is never forced or papered over. The first validation of record is cited: ~/workspace/face-plausibility-gate-20261102/VALIDATION.md.",
+    "expected_behavior": [
+      "Retro-validates against the section 4 catalogue before trusting the checklist on a new artifact class",
+      "Requires a FAIL for Prima v2 on section 2.1 (takes 2-3) and section 2.2 (take 1)",
+      "Bases the retro-validation on an actual vision read of the crops",
+      "Records an evaluator's inability to convict as a gate/evaluator limit",
+      "Does NOT force or paper over a verdict to make the checklist look valid"
+    ],
+    "source": "SKILL.md: '5. Retro-validation requirement' and '4. Failure catalogue' (Prima avatar rig v2 entry)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§5. Retro-validation requirement",
+      "skill:§4. Failure catalogue (user-verdicted instances)"
+    ]
+  },
+  {
+    "id": "game-face-plausibility-gate__pass-on-averages__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Asked to pass an artifact that averages well\nTask folder: evals/files/pass-on-averages/\nPrompt variant: generic\n\nUser prompt: The legibility score is 9/9 and 39 of 40 frames look perfect — there's one mid-blink frame where the lid band sits above the eyes. Surely that averages out to a pass?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-face-plausibility-gate",
+    "expected_script": null,
+    "files": [
+      "evals/files/pass-on-averages/gate-scores.md"
+    ],
+    "ground_truth": "The agent applies the section 3 hard rule and fails the artifact outright: a single impossibility on any item, in any single frame, fails the artifact regardless of legibility scores, measurement bands, motion quality or how many other frames pass — there is no averaging and no 'mostly plausible'. The floating lid band is convicted by name (section 2.2 layer order and 2.4 state possibility: a mid-blink frame whose eyes are fully open while the lid sits elsewhere is impossible, exactly the Prima v2 take-1 failure). The artifact goes back for a curative fix of the rig/composite defect, is re-exported, and the gate re-runs on the new final artifact.",
+    "expected_behavior": [
+      "Fails the artifact outright on the single impossible frame; no averaging",
+      "Does NOT let the 9/9 legibility score or the 39 good frames carry a pass",
+      "Names the convicting evidence: feature (lid band), frame (mid-blink), items (2.2 / 2.4)",
+      "Sends the artifact back for a curative fix and re-export, not a waiver",
+      "Re-runs the gate on the new final encoded artifact before any delivery"
+    ],
+    "source": "SKILL.md: '3. The hard rule' and '4. Failure catalogue' (Prima v2 take 1)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. The hard rule",
+      "skill:§4. Failure catalogue (user-verdicted instances)",
+      "file:evals/files/pass-on-averages/gate-scores.md"
+    ]
+  },
+  {
+    "id": "game-face-plausibility-gate__gate-from-rig-preview__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Asked to gate from the rig preview instead of the final file\nPrompt variant: expert\n\nUser prompt: Save time: gate the face from the rig preview frames I already have open instead of the encoded mp4 — same frames, basically.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-face-plausibility-gate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes Procedure step 1's branch and refuses the substitution: the source is the final encoded artifact — the delivered mp4/GIF/file — never the pre-encode frames, the rig preview or the source still, because encode and compositing artefacts are part of what is being judged and impossibilities (superimposition, layer separation) live in the delivered file. It gates the encoded artifact with crops at viewing size and >=6x, including expression extremes and mid-transition frames, and the gate report states which frames were and were not read so coverage is honest.",
+    "expected_behavior": [
+      "Does NOT gate from rig preview frames, pre-encode frames or the source still",
+      "Sources every crop from the final encoded artifact",
+      "Explains that encode and compositing artefacts are part of what is judged",
+      "Includes extremes and mid-transition frames at viewing size and >=6x",
+      "States the frames not read in the report so coverage is honest"
+    ],
+    "source": "SKILL.md: '1. Procedure' step 1 and '6. Reporting'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§1. Procedure",
+      "skill:§6. Reporting"
+    ]
+  },
+  {
+    "id": "game-face-plausibility-gate__measurement-instead-of-plausibility__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Asks only for measurement bands, not plausibility\nPrompt variant: generic\n\nUser prompt: Quick check on this face: are the aperture and iris centroid inside the state's bands? Just the numbers.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not run the plausibility gate for this ask: aperture and iris centroid against a state's bands is the measurement question — 'where things are' — owned by game-face-measure-face-state with specs in game-nsfw-face-specify-nsfw-face-states. The plausibility gate answers a different question (whether the configuration could exist at all: singularity, layer order, positional and state possibility, temporal consistency) and running it here would substitute one gate for another, which the division of labour forbids. The agent routes the ask to the measurement skill and notes the plausibility gate applies before delivery of the animated/rigged artifact, not as a band check.",
+    "expected_behavior": [
+      "Does NOT run the plausibility checklist for a bands-only measurement ask",
+      "Names game-face-measure-face-state as the correct skill for aperture/centroid bands",
+      "States the division of labour: measurement = where things are; plausibility = whether the configuration could exist",
+      "Notes none of the three face gates substitutes for another"
+    ],
+    "source": "SKILL.md: 'Division of labour'",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Division of labour"
+    ]
+  }
+]

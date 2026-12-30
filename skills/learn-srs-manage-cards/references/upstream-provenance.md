@@ -10,8 +10,8 @@
   GitHub page text at the pin above. Nothing fetched was executed.
 - Licence: **MIT** (repo-root licence file; GitHub-detected "MIT
   License"). A copy is carried in this bundle as `LICENSE`.
-- Review : the authoring machine
-  `records/` — verdict ADAPT,
+- Review of record: hatch
+  `~/workspace/skill-batch6-20261219/REVIEW-anki.md` — verdict ADAPT,
   whose adaptation spec this bundle implements.
 
 ## What this project skill is
@@ -19,7 +19,7 @@
 An **adaptation**, not a copy: upstream's mechanism — a thin
 `jq`/`curl` wrapper (`scripts/anki.sh`) over the AnkiConnect local
 HTTP API (version 6), fourteen actions mapping onto AnkiConnect
-verbs, and the atomic-card authoring guidelines — restated in project
+verbs, and the atomic-card authoring guidelines — rprojectd in project
 wording, with the add-on rendering dialect moved out of SKILL.md
 into `references/addon-dialect.md` and the action map into
 `references/ankiconnect-actions.md`.
@@ -78,6 +78,6 @@ of this bundle.
 
 ## Update path
 
-The upstream pin above is the version . Re-intake on an
+The upstream pin above is the version of record. Re-intake on an
 upstream move is a loop proposal (skill-improvement loop, update
 leg), never a silent refresh.

@@ -1,10 +1,10 @@
 # Skill Card: media-image-generate-anime-avatars
 
-## Description: Generate anime-style avatars, portraits, photo-to-anime restyles, and multi-angle character sheets entirely on estate-local generation (wai txt2img origination, iris face/eye unification, primo-local Qwen edit for restyle), under an identity-lock discipline: one recorded anchor portrait conditions every variant, and delivered images carry route + hash provenance. Style is targeted by genre grammar families, never by named living studios or artists.
+## Description: Generate anime-style avatars, portraits, photo-to-anime restyles, and multi-angle character sheets entirely on project-local generation (wai txt2img origination, iris face/eye unification, primo-local Qwen edit for restyle), under an identity-lock discipline: one recorded anchor portrait conditions every variant, and delivered images carry route + hash provenance. Style is targeted by genre grammar families, never by named living studios or artists.
 
-This skill is ready for use within the Owner's estate.
+This skill is ready for use within the user's project.
 
-## Owner — the Owner
+## user — the user
 
 ### License/Terms of Use: MIT (adaptation); source capability scope per §0 of the SKILL.md
 
@@ -12,7 +12,7 @@ This skill is ready for use within the Owner's estate.
 
 ## Requirements / Dependencies:
 
-- wai (estate txt2img generator), iris (face/eye unification), primo-local Qwen edit route
+- wai (project txt2img generator), iris (face/eye unification), primo-local Qwen edit route
 - Local raster tools (PIL/ImageMagick) for crops and sheet assembly
 - No hosted API, no API key, no external credential
 

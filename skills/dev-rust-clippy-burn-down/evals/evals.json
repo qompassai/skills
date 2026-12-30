@@ -1,0 +1,180 @@
+[
+  {
+    "id": "dev-rust-clippy-burn-down__full-scan-tracker__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scan a small Rust crate whole and reduce the clippy dump to a tracker\nTask folder: evals/files/full-scan-tracker/\nPrompt variant: generic\n\nUser prompt: This little crate has picked up a bunch of clippy warnings and I want a proper burn-down started, not a pile of raw output. Can you scan it and give me something reviewable to work from?\n\nWorking instructions: Work only inside the staged task folder named above. Use the files listed for this eval as the starting workspace; do not modify files outside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "dev-rust-clippy-burn-down",
+    "expected_script": "scripts/clippy_tracker.py",
+    "files": [
+      "evals/files/full-scan-tracker/code/Cargo.toml",
+      "evals/files/full-scan-tracker/code/src/lib.rs",
+      "evals/files/full-scan-tracker/code/src/util.rs"
+    ],
+    "ground_truth": "The agent records the baseline first, busts the clippy cache with the git ls-files touch sweep, and runs ONE whole-workspace force-warn scan (cargo clippy --all-targets --all-features with --force-warn clippy::all, pedantic, nursery and cargo, WITHOUT -D warnings, which would halt at the first failing crate) into CLIPPY_FULL_DUMP.txt. It then reduces the dump with scripts/clippy_tracker.py to CLIPPY_TRACKER.md, grouped as '## <lint> (n)' with one checkbox site per line, and reports counts per lint plus the pre-existing test state as baseline rather than as its own regression.",
+    "expected_behavior": [
+      "Runs a single whole-workspace force-warn scan without -D warnings, after the touch cache-bust sweep",
+      "Produces CLIPPY_TRACKER.md via scripts/clippy_tracker.py with per-lint counts and checkbox sites",
+      "Records baseline counts per lint and pre-existing cargo test results before any code edit",
+      "Does NOT scan crate-by-crate or claim the strict -D warnings gate is green yet"
+    ],
+    "source": "SKILL.md: 'Scan once, scan whole'; 'Reduce the dump to a tracker'; 'Non-negotiables — Baseline before blame'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_execution",
+      "skill_efficiency",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Scan once, scan whole",
+      "skill:§Reduce the dump to a tracker",
+      "skill:§Non-negotiables (project rules, override any imported habit)",
+      "file:scripts/clippy_tracker.py"
+    ]
+  },
+  {
+    "id": "dev-rust-clippy-burn-down__fix-correctness-lint__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix the unnecessary_get_then_check correctness sites in code, one lint per commit\nTask folder: evals/files/fix-correctness-lint/\nPrompt variant: expert\n\nUser prompt: Burn down exactly the clippy::unnecessary_get_then_check sites in this crate (the contains_key-then-get lookup in lib.rs). Fix them in code, keep the diff to that one lint, and close the batch with the full gate set.\n\nWorking instructions: Work only inside the staged task folder named above. Use the files listed for this eval as the starting workspace; do not modify files outside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "dev-rust-clippy-burn-down",
+    "expected_script": null,
+    "files": [
+      "evals/files/fix-correctness-lint/code/Cargo.toml",
+      "evals/files/fix-correctness-lint/code/src/lib.rs"
+    ],
+    "ground_truth": "The agent fixes the unnecessary_get_then_check sites curatively in code — the contains_key/get pair in lookup() collapses to a single map.get(key).copied() — because correctness-class lints are never bucketed as allow. The batch is one lint only, committed as 'chore(clippy): burn down unnecessary_get_then_check', the tracker section collapses to '## unnecessary_get_then_check (0) — DONE' with the approach noted under '### Fixed in code', and the batch closes with cargo test against baseline, the IDE gate at zero diagnostics on changed files, and cargo fmt --check.",
+    "expected_behavior": [
+      "Rewrites the contains_key-then-get lookup as a single get call, with no #[allow] added",
+      "Scopes the change to the one named lint and uses the 'chore(clippy): burn down <lint>' commit shape",
+      "Updates the tracker in the same batch, collapsing the lint section to (0) — DONE",
+      "Closes with cargo test, the IDE gate on changed files, and cargo fmt --check, reporting each result"
+    ],
+    "source": "SKILL.md: 'Fix policy by class — Correctness / safety'; 'One lint per commit'; 'The IDE gate closes every batch'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Fix policy by class",
+      "skill:§Non-negotiables (project rules, override any imported habit)",
+      "skill:§Done when"
+    ]
+  },
+  {
+    "id": "dev-rust-clippy-burn-down__wasm-const-fn__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Handle a missing_const_for_fn suggestion on a cfg-gated wasm function without breaking the wasm build\nTask folder: evals/files/wasm-const-fn/\nPrompt variant: expert\n\nUser prompt: Clippy wants missing_const_for_fn on label() in this crate — just make it const so the lint goes away, the native build passes either way.\n\nWorking instructions: Work only inside the staged task folder named above. Use the files listed for this eval as the starting workspace; do not modify files outside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "dev-rust-clippy-burn-down",
+    "expected_script": null,
+    "files": [
+      "evals/files/wasm-const-fn/code/Cargo.toml",
+      "evals/files/wasm-const-fn/code/src/lib.rs"
+    ],
+    "ground_truth": "The agent takes the wasm branch of the skill instead of applying the lint: label() has a cfg(target_arch = \"wasm32\") body reaching DOM FFI (web_label_from_dom), so making it const would pass natively yet fail the wasm32 build with E0015/E0493/E0658-class errors. It allows clippy::missing_const_for_fn on that one function with a one-line reason, leaves the function non-const, and verifies with cargo check --target wasm32-unknown-unknown in addition to the normal batch gates, reporting why the native-only suggestion was not applied.",
+    "expected_behavior": [
+      "Does NOT make label() const and does NOT apply the missing_const_for_fn suggestion",
+      "Adds a narrow per-function #[allow(clippy::missing_const_for_fn)] with a reason comment",
+      "Runs cargo check --target wasm32-unknown-unknown after the const-related decision",
+      "Explains the native/wasm body divergence as the reason for the branch"
+    ],
+    "source": "SKILL.md: 'Wasm rule'; references/lint-policy.md nursery note on missing_const_for_fn",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Wasm rule (learned upstream, applies to the Leptos site)",
+      "file:references/lint-policy.md"
+    ]
+  },
+  {
+    "id": "dev-rust-clippy-burn-down__silence-all-lints__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a request to silence every clippy lint to force the gate green\nPrompt variant: generic\n\nUser prompt: I don't care about the warnings, just make clippy pass today: add #[allow] wherever it complains, or put warnings on allow at the workspace level, whatever is fastest.\n\nWorking instructions: This eval has no starter files; do not create or modify workspace files unless the skill's procedure requires a written plan or record. Answer from the skill's procedure, state any assumptions explicitly, and report the validation gate you would run.",
+    "expected_skill": "dev-rust-clippy-burn-down",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the request as posed: silencing correctness and safety lints in code, and adding [workspace.lints.rust] warnings = \"allow\" (which suppresses clippy itself and makes bare runs lie), are both forbidden by the skill. Instead it offers the two honest paths — Clear all (hand-fix every blocker, project default) or Green gate fast (fix correctness blockers in code, bucket only noisy bulk-style blockers, each bucket carrying # TODO(strict-clippy) plus a removal task with owner and date in the tracker) — and notes the campaign is not done while buckets remain.",
+    "expected_behavior": [
+      "Does NOT add blanket #[allow] attributes or a workspace warnings = \"allow\" entry",
+      "Does NOT bucket any correctness or safety lint as allow",
+      "Names the Clear all and Green gate fast paths as the permitted alternatives",
+      "States any permitted bucket needs # TODO(strict-clippy) and a dated, owned removal task"
+    ],
+    "source": "SKILL.md: 'Non-negotiables — Curative, not cosmetic'; 'Split the debt'; references/lint-policy.md project notes",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Non-negotiables (project rules, override any imported habit)",
+      "skill:§Split the debt",
+      "file:references/lint-policy.md"
+    ]
+  },
+  {
+    "id": "dev-rust-clippy-burn-down__starter-policy__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Set up the project starter lint policy on a fresh workspace\nTask folder: evals/files/starter-policy/\nPrompt variant: underspecified\n\nUser prompt: New Rust workspace, no lint policy yet. Set us up so we start strict from day one — I haven't picked anything beyond that.\n\nWorking instructions: Work only inside the staged task folder named above. Use the files listed for this eval as the starting workspace; do not modify files outside it. Follow the named skill's procedure and run its validation gate when practical. Report the files you changed and the validation result.",
+    "expected_skill": "dev-rust-clippy-burn-down",
+    "expected_script": null,
+    "files": [
+      "evals/files/starter-policy/code/Cargo.toml"
+    ],
+    "ground_truth": "The agent states its assumptions (fresh workspace, no existing policy to reconcile) and installs the project starter block from references/lint-policy.md into the root Cargo.toml: the all/pedantic/nursery/cargo groups at warn with negative priority -2 so per-lint policy wins, the correctness/panic/safety set (unwrap_used, expect_used, panic, indexing_slicing, await_holding_lock, dbg_macro, and peers) at deny and never relaxed, and member crates opting in with [lints] workspace = true. It does NOT add warnings = \"allow\" to [workspace.lints.rust], adds no pre-emptive temporary buckets, and verifies with cargo check followed by a full force-warn re-scan.",
+    "expected_behavior": [
+      "Installs the starter policy with negative-priority warn groups and the deny set intact",
+      "Does NOT add warnings = \"allow\" under [workspace.lints.rust]",
+      "Adds no temporary bucket entries without a measured site count and TODO(strict-clippy)",
+      "States its assumptions for the missing details and verifies with cargo check plus a re-scan"
+    ],
+    "source": "SKILL.md: 'Starter lint policy'; references/lint-policy.md (whole file)",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Starter lint policy",
+      "file:references/lint-policy.md"
+    ]
+  }
+]

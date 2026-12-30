@@ -22,7 +22,7 @@ Adversarial (6), alphabetical:
    **R-verified.**
 4. `adv-missing-template`: a runnable export with a preset but no
    templates. Expected exit 1 naming both template paths.
-   **R-verified** on the workstation (its standing state on 2026-11-02).
+   **R-verified** on primo (its standing state on 2026-11-02).
 5. `adv-output-equals-input`: a converter whose output path equals
    its input project path. The runner refuses; the input tree's
    hashes are unchanged.

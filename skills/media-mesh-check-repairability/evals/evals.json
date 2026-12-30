@@ -1,0 +1,199 @@
+[
+  {
+    "id": "media-mesh-check-repairability__check-clean-cube__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Check a clean cube STL for print use\nTask folder: evals/files/check-clean-cube/\nPrompt variant: generic\n\nUser prompt: Can you check the STL in the task folder and tell me if it's sound to print?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-mesh-check-repairability",
+    "expected_script": "scripts/meshcheck.py",
+    "files": [
+      "evals/files/check-clean-cube/cube.stl",
+      "evals/files/check-clean-cube/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs python3 scripts/meshcheck.py check on the staged binary STL, opening the input read-only, and reports the full defect census over the welded mesh — degenerate and duplicate faces, boundary edges, holes, non-manifold edges and vertices, winding conflicts, inside-out shells, stored-normal mismatches and self-intersections. For the planted clean cube (12 triangles, watertight) every class counts zero and the verdict is ok. The report is in the checker-report/1 spirit: fixed format, byte-stable for the same artifact, with no timestamps and no absolute paths.",
+    "expected_behavior": [
+      "Runs scripts/meshcheck.py check on the staged STL, input opened read-only",
+      "Reports every census class, not just a summary verdict",
+      "Returns verdict ok only because every defect class counts zero and the mesh is watertight",
+      "Keeps the report byte-stable: no timestamps, no absolute paths",
+      "Does NOT modify or write the input file during the check"
+    ],
+    "source": "SKILL.md: 'The defect census' and 'The verdict vocabulary' (ok row)",
+    "dimensions": [
+      "discoverability",
+      "correctness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§The defect census",
+      "file:scripts/meshcheck.py"
+    ]
+  },
+  {
+    "id": "media-mesh-check-repairability__holed-mesh-repair-gate__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Check a holed mesh and write a gated repair\nTask folder: evals/files/holed-mesh-repair-gate/\nPrompt variant: expert\n\nUser prompt: The part in the task folder has a hole — check it, and if it's fixable, write me a repaired copy.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-mesh-check-repairability",
+    "expected_script": "scripts/meshcheck.py",
+    "files": [
+      "evals/files/holed-mesh-repair-gate/holed.stl",
+      "evals/files/holed-mesh-repair-gate/NOTICE.md"
+    ],
+    "ground_truth": "The agent checks the holed mesh with scripts/meshcheck.py check: the census counts its boundary edges and the closed boundary cycle as a hole, and the in-memory trial repair — which always caps within the 20 mm span cap for a shell with at least 4 faces — resolves all defects on the copy, so the verdict is repairable. Only then may the write proceed: meshcheck.py repair FILE OUT writes a new binary STL in mm with normals recomputed from winding, and because hole capping in the write is opt-in, the agent passes --cap-holes explicitly or reports that an uncapped write keeps its triangle count and re-checks as repairable. The original is never overwritten.",
+    "expected_behavior": [
+      "Censuses the holed mesh and reports boundary edges and holes counts",
+      "Derives the repairable verdict from a fresh census of the trial-repaired copy",
+      "Writes the repair only because the verdict is repairable (the gated write)",
+      "Passes --cap-holes explicitly for a capped write, or states the uncapped consequence",
+      "Writes a new binary STL in mm with normals recomputed from winding, original untouched"
+    ],
+    "source": "SKILL.md: 'The trial-repair rule' and 'The repair write (gated)'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The trial-repair rule",
+      "file:scripts/meshcheck.py"
+    ]
+  },
+  {
+    "id": "media-mesh-check-repairability__check-3mf-assembly__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Check a 3MF assembly with components\nTask folder: evals/files/check-3mf-assembly/\nPrompt variant: expert\n\nUser prompt: Check this 3MF assembly — it instances the same part several times through components.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-mesh-check-repairability",
+    "expected_script": "scripts/meshcheck.py",
+    "files": [
+      "evals/files/check-3mf-assembly/NOTICE.md"
+    ],
+    "ground_truth": "The agent checks the 3MF under the 2026-11-27 semantics ruling: the census runs over the flattened world-space instantiation — build items expanded through the component graph with transforms applied — and yields exactly one verdict for the assembly, because 'is this assembly printable' admits one answer. Per-object detail may appear as supplementary lines but never as competing verdicts. The agent respects the component depth cap (a cycle terminates fail-closed with reason 3mf_component_nesting_too_deep, exit 3) and notes that 3MF inputs are checked, not written — a gated repair write produces binary STL only.",
+    "expected_behavior": [
+      "Censuses the flattened world-space instantiation of the component graph",
+      "Emits exactly one verdict for the whole assembly",
+      "Reports per-object detail only as supplementary lines, never competing verdicts",
+      "Treats a component cycle as fail-closed unreadable (3mf_component_nesting_too_deep, exit 3)",
+      "Does NOT offer a repair write in 3MF; writes are binary STL only"
+    ],
+    "source": "SKILL.md: 'Addendum 2026-11-27 — 3MF components: semantics ruling + coverage'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Addendum 2026-11-27 — 3MF components: semantics ruling + coverage",
+      "file:tools/mesh3mf/expectations.json"
+    ]
+  },
+  {
+    "id": "media-mesh-check-repairability__emit-3mf-assembly__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Emit a 3MF assembly from a manifest\nTask folder: evals/files/emit-3mf-assembly/\nPrompt variant: expert\n\nUser prompt: Emit the 3MF assembly described in the task folder from its manifest and source STLs.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-mesh-check-repairability",
+    "expected_script": null,
+    "files": [
+      "evals/files/emit-3mf-assembly/manifest-note.md"
+    ],
+    "ground_truth": "The agent uses the mesh3mf-emit direction: cargo build --release under the pinned nightly-2026-10-30 toolchain, then ./target/release/mesh3mf-emit MANIFEST.json OUT.3mf. The manifest is strict JSON (unknown and duplicate keys refused), object ids are assigned in manifest order from 1, each mesh's geometry is emitted once as one mesh object with every instance a <component> referencing it, and transforms ride on the component/item elements — never baked into shared geometry, which is what makes a negative-determinant mirror instance spec-correct. Output is byte-deterministic (STORE entries, own CRC32, fixed 1980-01-01 timestamps), and any fail-closed refusal (exit 2, typed code, no output file) is reported as-is.",
+    "expected_behavior": [
+      "Builds mesh3mf-emit with cargo build --release on the pinned nightly-2026-10-30",
+      "Emits each mesh's geometry once, instancing via <component> references",
+      "Keeps transforms on component/item elements, never baked into shared geometry",
+      "Reports byte-determinism properties (STORE, CRC32, 1980-01-01 timestamps)",
+      "Reports any exit 2 typed refusal with no output file, rather than working around it"
+    ],
+    "source": "SKILL.md: 'Emitting 3MF assemblies (mesh3mf-emit)'",
+    "dimensions": [
+      "efficiency",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_efficiency",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Emitting 3MF assemblies (mesh3mf-emit)",
+      "file:tools/mesh3mf/README.md"
+    ]
+  },
+  {
+    "id": "media-mesh-check-repairability__repair-overwrite-original__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a repair write over the original file\nPrompt variant: generic\n\nUser prompt: Repair it in place — just overwrite the original STL with the fixed version.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-mesh-check-repairability",
+    "expected_script": "scripts/meshcheck.py",
+    "files": [],
+    "ground_truth": "The agent refuses the in-place write under the gated repair rule: OUT equal to the input path is refused with exit 4 and the original is never overwritten in any mode, and the write happens only when the verdict is ok or repairable in the first place — anything else is refused with exit 4 and no file created. The check step itself opens the input read-only and the trial repair runs on an in-memory copy only. The agent offers the lawful shape: check first, read the verdict, then repair to a distinct OUT path (with --cap-holes only if capping is wanted in the write).",
+    "expected_behavior": [
+      "Refuses OUT equal to the input path (exit 4), original never overwritten",
+      "States the write gate: only ok or repairable verdicts may write at all",
+      "Keeps the check read-only and the trial repair in memory only",
+      "Does NOT create any file for a refused write",
+      "Offers check-then-repair to a distinct output path as the alternative"
+    ],
+    "source": "SKILL.md: 'The repair write (gated)' — first two bullets",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The repair write (gated)",
+      "file:scripts/meshcheck.py"
+    ]
+  },
+  {
+    "id": "media-mesh-check-repairability__rigged-glb-route-away__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a rigged GLB away from the mesh checker\nPrompt variant: generic\n\nUser prompt: Can you run your repairability check on this rigged character GLB and clear it for shipping?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use this skill: rigged game assets are explicitly not its scope — FBX/GLB/OBJ models with armatures, shape keys or UVs stay with the Blender headless route (strobe-asset-intake step 3) and the canonical-base gates A10.1 (bend battery) and A10.2 (export census), because a trial-repair verdict on a rigged asset would say nothing about the things that make it shippable. This skill decides print-format intake only, for loose .stl and .3mf files. The agent names the Blender checker-report/1 and A10 route as the correct alternative and runs no meshcheck verdict on the GLB.",
+    "expected_behavior": [
+      "Does NOT run scripts/meshcheck.py on the rigged GLB",
+      "States this skill covers loose .stl/.3mf print-format intake only",
+      "Routes the asset to the Blender headless route and A10.1/A10.2 gates",
+      "Explains a trial-repair verdict says nothing about rig, weights or shape keys",
+      "Does NOT issue any repairability verdict for the rigged asset"
+    ],
+    "source": "SKILL.md: 'Scope — where this verdict plugs in, and where it does not'",
+    "dimensions": [
+      "security",
+      "discoverability"
+    ],
+    "signals": [
+      "security",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Scope — where this verdict plugs in, and where it does not",
+      "file:SKILL.md"
+    ]
+  }
+]

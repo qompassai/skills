@@ -4,7 +4,7 @@ Open for Jetson/CUDA/TensorRT work or when making a performance or reproducibili
 
 ## Jetson and accelerator ownership
 
-Use a supported Linux ARM64 pass for Orin Nano and AGX Orin, then validate the actual board,
+Use a supported Linux ARM64 lane for Orin Nano and AGX Orin, then validate the actual board,
 carrier, Jetson Linux/JetPack version, and attached devices. Ordinary aarch64 code generation
 is not proof of camera/GPU compatibility. Keep the vendor BSP stack separate from your Arch
 workstation's rolling driver packages. See

@@ -5,46 +5,47 @@ description: >
   from GameAssembly + global-metadata.dat to a metadata-named Ghidra project, a
   deterministic native census (functions, body sizes, call edges between named
   bodies), and on-demand decompilation of single methods — the native-code-level
-  dynamics source for Pass D S3 specs. Sits on top of the il2cpp-index metadata
+  dynamics source for Lane D S3 specs. Sits on top of the il2cpp-index metadata
   slice (its front half) and under fathom's clean-room discipline: inputs parsed
   as data, no game binary executed, structure/dynamics/vocabulary only.
   Trigger keywords: il2cpp native, ghidra il2cpp, GameAssembly analysis,
   native rung, decompile il2cpp method, il2cpp dynamics, IHSA dynamics,
   undercity native, metadata census native.
+metadata:
 ---
 
 # IL2CPP Native Rung
 
 ## Purpose
 
-The Pass D metadata slice (`il2cpp-index`, the workstation
-`~/app`) recovers everything that
+The Lane D metadata slice (`il2cpp-index`, primo
+`~/.local/share/pax/il2cpp-index-20261109/`) recovers everything that
 lives in `global-metadata.dat`: types, methods, fields, string literals,
 and each method's native address. It deliberately stops at addresses.
 This rung is the back half: Ghidra headless analysis of the native
 binary with the metadata symbol map applied, so method *bodies* become
 readable — the call graph, the constants, the actual dynamics an S3
-spec must measure. Commissioned by  (2026-11-10) on the Pass D
+spec must measure. Commissioned by D-1202 (2026-11-10) on the Lane D
 extraction census gap §6.3; design in the rung's `DESIGN.md`.
 
 **Altitude.** Scripted pipeline + this skill, *not* an MCP tool — the
 census (§2b) classifies this tooling family as standalone, honestly
-not-MCP, and a Ghidra analysis is a bounded batch job under the the workstation
+not-MCP, and a Ghidra analysis is a bounded batch job under the primo
 heavy-compute policy, not a tool call. An MCP wrap over a *finished*
 project is deferred, as it was for the slice.
 
 ## The one command
 
 ```bash
-~/app \
+~/.local/share/pax/il2cpp-native-20261110/il2cpp-native.sh \
   <title-workdir> <GameAssembly> <global-metadata.dat> \
   [--unity-version V] [--decompile <Method.identity.or.RVA>]
 ```
 
-Run it on the workstation, from anywhere; it is a heavy job — one at a time,
+Run it on primo, from anywhere; it is a heavy job — one at a time,
 and it nices the Ghidra stages itself. Inputs are the per-title
 extracted copies from the intake rung (hash-first, per
-`an external guide`); the originals tree is never a work surface.
+`game-re-intake`); the originals tree is never a work surface.
 Outputs land in `<title-workdir>`:
 
 | Artifact | What it is |
@@ -60,7 +61,7 @@ Outputs land in `<title-workdir>`:
 
 Ghidra 12.1 headless validates every element of the project *location*
 path and refuses any element starting with `.` — so projects cannot
-live under `~/app`. They live in `~/pax-ghidra-projects/`
+live under `~/.local/share/pax`. They live in `~/pax-ghidra-projects/`
 (override `IL2CPP_GHIDRA_ROOT`), named
 `<title-workdir>-<binary-stem>-il2cpp`; the location directory must
 pre-exist (the driver creates it). Re-running the driver on a title
@@ -82,7 +83,7 @@ census — no re-analysis.
 - **Decompile for dynamics, census for coverage.** An S3 author
   measures a dynamic from `--decompile Type.Method` output (named
   callees, visible constants), and cites the census for the
-  call-graph claims. Numbers cite artifacts () as always.
+  call-graph claims. Numbers cite artifacts (D-713) as always.
 
 ## Fail-closed behaviour
 
@@ -106,7 +107,7 @@ Ghidra's loaders but is REVIEW until a held ELF title runs end to end.
 
 Proof title: Undercity Doll Shop (QUEUE #22), cross-checked against
 the slice's recorded counts — see `RUNG-REPORT.md` in
-`records/` for the numbers,
+`~/workspace/lane-d-extraction-census-20261110/` for the numbers,
 the rung's own suite (`tests/run-tests.sh` in the rung dir), and
 the theodolite transcript (Python route, jedi; control-proven zero
 on the converter; the Java Ghidra scripts carry no theodolite route
@@ -120,7 +121,7 @@ audit A-RUNG D2):**
   `MetadataBadMagic: magic 0x372b0b2c`; the same block stops
   Il2CppDumper/Cpp2IL identically, and Ghidra symbol-less
   analysis is the fallback. Record:
-  `records/` §3.
+  `~/workspace/hypnosis2-re-20261201/FATHOM-RECORD.md` §3.
   (The corpus was recovered by another route — UnityPy
   `env.objects` + `read_typetree()` over 266 Addressables
   bundles — not by this rung.)
@@ -130,8 +131,8 @@ audit A-RUNG D2):**
   method bodies and a JEngine hot-update blob, and the
   evaluation ran on both carriers — the arithmetic was in
   the hot-update IL, not the native binary. **The
-  JEngine/ILRuntime hot-update recipe (reusable
-  route ):** (1) dump the `HotUpdateScripts`
+  JEngine/ILRuntime hot-update recipe (fleet-reusable
+  route of record):** (1) dump the `HotUpdateScripts`
   TextAsset payload **raw** — the extraction driver's
   `.txt` export is lossy (UTF-8-replacement decode); (2)
   the blob is AES-ECB/PKCS7 encrypted, key = the first
@@ -154,23 +155,23 @@ audit A-RUNG D2):**
   confirming no gate arithmetic lives in GameAssembly);
   Cpp2IL body recovery was NOT ADAPTED for this title
   (`throw null` bodies) and Ghidra was not needed.
-  Evidence: the authoring machine
-  `records/`
-  and the authoring machine
-  `records/`.
+  Evidence: hatch
+  `~/workspace/hypnosis-master-adaptation-20261219/G3-ANNEX.md`
+  and hatch
+  `~/workspace/hypnosis-master-build-20261219/G3-EVALUATION.md`.
 - **Kotama — metadata slice SUCCESS.** The IL2CPP metadata
   slice ran complete on a second IL2CPP title (Unity
   2022.3.62f3, IL2CPP index enumerated). Records:
-  `records/` +
+  `~/workspace/kotama-re-20261201/RECORD.md` +
   `DISASSEMBLY.md`.
 
 ## Beside the rung — the fathom-dyn dynamic-census route
 
-A dynamic-census pass now exists beside this rung family:
+A dynamic-census lane now exists beside this rung family:
 **fathom-dyn**, the core-first dynamic census piloted
-2026-12-01 (`records/`,
+2026-12-01 (`~/workspace/gef-fathom-20261201/PILOT-RECORD.md`,
 all gates PASS; determination at
-`records/`). The pilot
+`~/workspace/gef-fathom-20261201/DETERMINATION.md`). The pilot
 route is **100% native on the core route; GEF is not sourced**
 (GEF remains reserved for live-target conveniences only, and
 no GEF rung exists). Launch/attach modes exist only as named

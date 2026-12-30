@@ -4,12 +4,17 @@ description: >
   Write or review Zig code in the user's Tiger Style: safety-first Zig standard with explicit contracts, error-union handling, bounded work, and disciplined allocator ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Zig - especially systems code, cross-platform libraries, and comptime-heavy designs. Toolchain pairing: zls for LSP (diagnostics, completions, code actions), zig fmt for formatting, lldb-dap for DAP debugging. Covers contract-first design, explicit allocators, exhaustive error sets, bounded buffers, and half-adversarial test splits. Trigger keywords: allocators, error unions, comptime, undefined behavior, packed structs. See references/TIGER_STYLE_ZIG.md for the full guide.
 license: Apache-2.0
 compatibility: >
-  Requires Zig with zls (LSP), zig fmt, and lldb-dap (DAP). Guide baseline: Zig 0.17.1, the
-  workstation's actual toolchain (probed 2026-12-01); authored against 0.17.0 — its 'verified on
-  0.17.0' statements are records of that pass, not the current pin. Older pins (0.13–0.16) are
-  served by per-version delta files under references/deltas/. Built for Neovim with the user's
-  diver config (lsp/z_ls, zig_fmt, dap/zig); usable by any coding agent that can invoke the
-  toolchain.
+  Requires Zig with zls (LSP), zig fmt, and lldb-dap (DAP). Guide baseline: Zig 0.17.1, primo's
+  actual toolchain (probed 2026-12-01); authored against 0.17.0 — its 'verified on 0.17.0'
+  statements are records of that pass, not the current pin. Older pins (0.13–0.16) are served by
+  per-version delta files under references/deltas/. Built for Neovim with the user's diver
+  config (lsp/z_ls, zig_fmt, dap/zig); usable by any coding agent that can invoke the toolchain.
+metadata:
+    language: zig
+    lsp: zls
+    formatter: zig fmt
+    dap: lldb-dap
+    scip_indexer: not-configured
 allowed-tools: Read Edit Bash
 ---
 
@@ -32,9 +37,9 @@ order:
    build-manifest) field if the project carries one.
 2. Otherwise, the version of the `zig` binary the project will build
    with (`zig version`).
-3. Otherwise, assume the baseline: Zig 0.17.1 (the workstation's actual).
+3. Otherwise, assume the baseline: Zig 0.17.1 (primo's actual).
 
-Compose the standard as: the full guide (the 0.17 baseline, authored at 0.17.0; the workstation runs 0.17.1) first;
+Compose the standard as: the full guide (the 0.17 baseline, authored at 0.17.0; primo runs 0.17.1) first;
 then, when the resolved version is older than the baseline, the one
 delta file for that version line (`references/deltas/0.16.md`,
 `0.15.md`, `0.14.md`, or `0.13.md`), which states only how that
@@ -44,10 +49,10 @@ baseline wins.
 
 ## Workflow
 
-1. Pin the toolchain (Zig 0.17.1 on the workstation, target triple, libc, optimization mode).
+1. Pin the toolchain (Zig 0.17.1 on primo, target triple, libc, optimization mode).
    Copy signatures from *that* version's standard library; never transplant
    older `std.fs` or child-process snippets across releases. Resolve the
-   pin first (Version resolution, above): work from the 0.17 baseline (0.17.1 on the workstation)
+   pin first (Version resolution, above): work from the 0.17 baseline (0.17.1 on primo)
    plus the matching delta file when the pin is older. Pair ZLS by its own rule — a tagged
    ZLS release with the same tagged Zig release; no ZLS 0.17.0 tag was
    verified in the 2026-10-15 pass, so on 0.17.0 expect ZLS build
@@ -80,7 +85,7 @@ baseline wins.
 - **`unreachable` is a correctness claim**, never a fallback. Never route
   malformed input, OOM, timeouts, or user configuration to
   `catch unreachable`; it may become unchecked UB in unsafe builds.
-- **Ownership is explicit.** `defer` immediately after acquisition; `errdefer`
+- **usership is explicit.** `defer` immediately after acquisition; `errdefer`
   while constructing an owned result, then transfer ownership on success.
   Document which allocator must free each returned allocation. Slices borrow,
   they do not own — never return a stack slice. One owner per mutable object.

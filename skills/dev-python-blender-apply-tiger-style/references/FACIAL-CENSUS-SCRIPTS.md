@@ -2,19 +2,19 @@
 
 Detail file for `FACIAL-RIGGING.md`: the three census procedures
 (2026-11-02, run-verified where tagged), with Blender paths updated to
-the current the workstation build. Open when running or adapting a shape-key /
+the current primo build. Open when running or adapting a shape-key /
 blendshape / morph-target census. Evidence tags are defined in
 `FACIAL-RIGGING.md`; canonical Blender argv and banned flags live in
 the skill `SKILL.md` and win over anything here.
 
 ## Blender — shape-key census
 
-Blender binary: the project full build at the workstation
+Blender binary: the project full build at primo
 `/opt/Blender/bin/blender` (source @ v5.3.0, IK-load-clean, the
 `custom.blender` connector pin; qualified 2026-12-16 under AN1 —
 see `TOOLCHAIN-DESCRIPTOR.md` in this skill's references). The
 Arch build and official builds the original procedure named no
-longer exist on the workstation.
+longer exist on primo.
 
 Plain version: you will run Blender with no window, give it a small Python
 script, and read one JSON line it prints. Three habits keep this safe and
@@ -159,7 +159,7 @@ sed -n '265,322p' /opt/Unreal/Engine/Source/Runtime/AugmentedReality/Public/ARTr
   | grep -cE '^\s+[A-Z][A-Za-z]+,$'
 ```
 
-The line numbers are for the workstation's 5.8.0 tree. If the count is not 52, the
+The line numbers are for primo's 5.8.0 tree. If the count is not 52, the
 file changed: read lines 261-335 by eye.
 
 **2. Run a headless morph census.** Flags are per Azoth's 5.8 doc citations
@@ -184,7 +184,7 @@ unreal.log("OK ue_morph_census")
 ```bash
 timeout --kill-after=60s 1800s /opt/Unreal/Engine/Binaries/Linux/UnrealEditor-Cmd \
   /abs/scratch/ProjCopy/ProjCopy.uproject -run=pythonscript \
-  -script=~/scratch/facial/ue_morph_census.py \
+  -script=/home/phaedrus/scratch/facial/ue_morph_census.py \
   -nullrhi -unattended -stdout -abslog=/abs/scratch/facial/ue.log; echo "exit=$?"
 ```
 

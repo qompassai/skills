@@ -2,6 +2,7 @@
 name: web-api-generate-client
 license: MIT
 description: Turn a website's private HTTP API into a typed, runnable client from a captured HAR — capture under a named authorization, inventory and exposure-check the capture with fathom's web stand-in tools, generate the client with project tooling, verify it before it runs. Use when the user wants to call a site programmatically and it has no public API, or the public one lacks what the browser can do. Skip it when an official API or SDK already covers the task. The upstream reverse-api-engineer CLI is not adopted; this skill is the project route to the same capability.
+metadata:
 ---
 
 # Web API — capture and generate a client (project)

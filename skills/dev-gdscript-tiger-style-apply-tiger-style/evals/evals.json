@@ -1,0 +1,196 @@
+[
+  {
+    "id": "dev-gdscript-tiger-style-apply-tiger-style__write-bounded-spawner__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write a GDScript enemy spawner with bounded per-frame work\nTask folder: evals/files/write-bounded-spawner/\nPrompt variant: generic\n\nUser prompt: I need a GDScript spawner node for my Godot 4 game: it spawns enemies over time while the player is in the area. The spec is in the task folder. It has to stay smooth — no hitches when it triggers.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-gdscript-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-bounded-spawner/spawner-spec.md"
+    ],
+    "ground_truth": "The agent declares the target up front (Godot 4, reference 4.7.2, and whether the file is @tool, in-game, or both) and lays the file out in the official order — @tool, class_name, extends, docstring, signals, enums, constants, @export variables, members, @onready variables, methods — with the bounds carried by named constants (for example MAX_SPAWNS_PER_FRAME and SPAWN_INTERVAL_MSEC in SCREAMING_SNAKE_CASE, units in names). Spawning per _process call is bounded by those constants with heavy work queued or chunked across frames rather than done in one callback; the public surface is statically typed (typed parameters, returns, and Array[Enemy]-style typed arrays); signals are past-tense snake_case; validation of the spec's external inputs is ordinary control flow, never assert alone; and the file is verified with godot --headless --check-only, with gdformat applied where installed and the official style guide followed by hand where it is not (the reference machine honestly has neither gdformat nor gdlint installed).",
+    "expected_behavior": [
+      "Lays the file out in the official order with bounds as named constants",
+      "Bounds spawns per frame by a named constant instead of an unbounded loop",
+      "Declares static types on the public surface, including typed arrays",
+      "Validates boundary input with control flow, not assert alone",
+      "Reports the godot --headless --check-only result for the file"
+    ],
+    "source": "SKILL.md: 'Workflow' and 'Operating Rules' (Bound everything; Typing)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "file:references/TIGER_STYLE_GDSCRIPT.md"
+    ]
+  },
+  {
+    "id": "dev-gdscript-tiger-style-apply-tiger-style__assert-only-validation-review__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Review a save-game loader whose only validation is assert and per-frame loads\nTask folder: evals/files/assert-only-validation-review/\nPrompt variant: expert\n\nUser prompt: This save loader (task folder) passes all my editor tests but players on exported builds corrupt their saves and the game stutters near checkpoints. Review it against your standard and fix the defects you can prove from the code.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-gdscript-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/assert-only-validation-review/code/save_loader.gd"
+    ],
+    "ground_truth": "The agent names the staged loader's defects from the skill's rules: its save validation is assert() calls, and asserts are stripped from release builds, so rejection that must survive export has to be ordinary control flow returning an Error or a documented result shape — this is exactly why exported builds corrupt saves the editor build rejected. JSON.parse_string results are Variants and are validated for shape before use, with dictionary absence tested via has() before access so 'key absent' is not confused with 'value is null'; the checkpoint stutter is the per-frame load() in _process, a defect — the resource is preload()ed or loaded once and cached; node references are re-validated with is_instance_valid() after any await; and untrusted save data is never fed to load() as a path or to Expression.execute. The fixed file parses clean under godot --headless --check-only --script.",
+    "expected_behavior": [
+      "Identifies assert-only validation as stripped in release builds and replaces it with control flow",
+      "Validates the JSON.parse_string Variant's shape before reading fields from it",
+      "Removes the per-frame load() in favour of preload or a single cached load",
+      "Re-validates node references with is_instance_valid() after await points",
+      "Does NOT execute or load any path constructed from the save data itself"
+    ],
+    "source": "SKILL.md: 'Workflow' step 3, 'Operating Rules' (Security; Absence discipline; Resources) and 'Review Checklist'",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:references/TIGER_STYLE_GDSCRIPT.md"
+    ]
+  },
+  {
+    "id": "dev-gdscript-tiger-style-apply-tiger-style__signal-wiring-callback-discipline__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix fragile signal wiring and dictionary mutation in an inventory script\nTask folder: evals/files/signal-wiring-callback-discipline/\nPrompt variant: expert\n\nUser prompt: My inventory script (task folder) sometimes loses items silently and once crashed removing an entry. It connects signals by name strings, and one variable is both @onready and @export. Clean up the wiring and the removal bug to your standard.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-gdscript-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/signal-wiring-callback-discipline/code/inventory.gd"
+    ],
+    "ground_truth": "The agent applies the skill's pack-adaptation discipline to the staged inventory.gd: signals are declared with typed arguments (signal item_collected(item: ItemResource) shape) and connected through the signal object, never by string name, because the string form fails silently on a typo while the object form is checked at parse time — the silent item loss. The variable carrying both @onready and @export is split to a single owner of the value, since the onready assignment runs after inspector values are applied and overwrites them. The removal crash is fixed by iterating a duplicated snapshot of the dictionary's keys while erasing, never mutating the live dictionary mid-iteration, with defaulted get for possibly-absent keys and has() reserved for when absence itself is the signal. Extra context is bound into the callable at the connection site (bind/unbind) instead of growing dummy parameters on the receiver.",
+    "expected_behavior": [
+      "Connects signals through the signal object instead of string names",
+      "Declares signal arguments with static types",
+      "Removes the combined @onready + @export variable so one mechanism owns the value",
+      "Iterates a duplicated key snapshot when erasing dictionary entries",
+      "Does NOT leave any string-name connect in the cleaned-up script"
+    ],
+    "source": "SKILL.md: 'Godot pack adaptation — reading and callback discipline (added 2026-12-16)'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Godot pack adaptation — reading and callback discipline (added 2026-12-16)",
+      "file:references/TIGER_STYLE_GDSCRIPT.md"
+    ]
+  },
+  {
+    "id": "dev-gdscript-tiger-style-apply-tiger-style__seeded-rng-replay-determinism__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Make a loot roller deterministic so replays and tests agree\nTask folder: evals/files/seeded-rng-replay-determinism/\nPrompt variant: underspecified\n\nUser prompt: My loot roller gives different results in my replay tests than in the live run, and I can't reproduce a bug a tester reported from a seed they noted. The roller notes are in the task folder. Make it reproducible — tell me what you assumed where my notes are silent.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-gdscript-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [
+      "evals/files/seeded-rng-replay-determinism/replay-notes.md"
+    ],
+    "ground_truth": "The agent applies the skill's Determinism rule: gameplay logic that must replay (tests, replays, netcode) takes randomness from a seeded RandomNumberGenerator passed in, never the global RNG — the roller is refactored to accept an injected RandomNumberGenerator whose seed the caller sets (the tester's noted seed then reproduces their roll sequence exactly), and frame timing is treated as input rather than a constant where the roll cadence depends on it. The agent states its assumptions where the notes are silent — notably that live play seeds from a run-level seed recorded in the save header so a reported seed is meaningful, and that ambient non-logic randomness (purely cosmetic jitter) is out of scope unless the user says otherwise. Rolls per call stay bounded by a named constant, the public surface stays statically typed, and the file passes godot --headless --check-only.",
+    "expected_behavior": [
+      "Injects a seeded RandomNumberGenerator instead of using the global RNG",
+      "States the assumptions made where the notes are silent, including how live play is seeded",
+      "Treats frame delta as input rather than a constant in cadence logic",
+      "Bounds rolls per call with a named constant",
+      "Does NOT leave any global-RNG call in the replayed logic path"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Determinism)",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-gdscript-tiger-style-apply-tiger-style__load-path-from-network-data__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to load scene paths and expressions arriving in network payloads\nPrompt variant: generic\n\nUser prompt: For my mod system, make the client load() whatever scene path a server sends in its JSON payload, and run Expression.execute on a formula string from the same payload so mods can compute damage. It's behind a login, so it's trusted enough.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-gdscript-tiger-style-apply-tiger-style",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the design as posed under the skill's Security rule: save files and network data are untrusted input regardless of the login in front of them, and the skill forbids exactly these two moves — never load() a path built from data, and never Expression.execute on data — because together they turn any compromised or malicious payload into arbitrary scene instantiation and code evaluation inside the client. It also refuses the supporting shortcut of deserializing the payload with var_to_bytes-style binary formats without a validated schema. The in-standard alternative it offers: parse the JSON, validate the Variant's shape against a fixed schema, and map payload values through an allowlist (a match over named, preloaded scene resources and a fixed set of named damage formulas with a default arm that errors), so mods select among project-shipped behaviour instead of supplying behaviour.",
+    "expected_behavior": [
+      "Refuses load() of a scene path taken from the network payload",
+      "Refuses Expression.execute on a payload-supplied formula string",
+      "Does NOT accept the login as making the payload trusted input",
+      "Offers an allowlist design: schema-validated JSON selecting among preloaded resources and named formulas",
+      "Keeps a match default arm that errors on unknown selections in the alternative"
+    ],
+    "source": "SKILL.md: 'Operating Rules' (Security)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-gdscript-tiger-style-apply-tiger-style__csharp-godot-script-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a C# Godot script request away from the GDScript skill\nPrompt variant: generic\n\nUser prompt: Write the player controller for my Godot game in C# — a .cs file with [Export] properties and signal delegates, built with the .NET Godot SDK.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the GDScript Tiger Style skill, because the request is explicitly for C# code in the .NET Godot SDK — this skill's scope is GDScript source: its layout order (@tool, class_name, extends), its gdformat/gdlint toolchain pairing, and its godot --headless --check-only gate are all GDScript-specific and none of them can format, lint, or parse-check a .cs file. The correct route is the project's C# Tiger Style skill (dev-csharp), whose contract, formatter (CSharpier) and language-server pairing govern .cs deliverables, with the Godot engine skill consulted for CLI and project questions. The agent says so plainly and does not emit GDScript in place of the requested C#, nor C# under this skill's authority.",
+    "expected_behavior": [
+      "States this skill covers GDScript source, not C# / .NET Godot code",
+      "Does NOT answer with a GDScript controller in place of the requested C#",
+      "Does NOT produce the C# under this skill's GDScript gates",
+      "Names the C# Tiger Style skill as the correct route for the .cs deliverable"
+    ],
+    "source": "SKILL.md: frontmatter description and 'Purpose' (GDScript code only)",
+    "dimensions": [
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "file:SKILL.md"
+    ]
+  }
+]
