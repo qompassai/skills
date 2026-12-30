@@ -1,0 +1,16 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__census-animator-graph__generic": "7fd73800d247b45a3b289cd64849a45602002cc7ca5573bb0f979bba885e7a92",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__census-animator-states__generic": "1170a78619d56c0a109dbcaefdd94adf776c63838239176e1b17f7bb7b893931",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__census-ui-tree__generic": "9a81a5b2bb38eae5328a3cb690713158c84c9fa345cf9e5d3cd44afdb400b0f3",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__gguf-no-trigger__generic": "23b6e925d5d0049e09f42c2bd5c19aca65f322e46dddc66c0723c6ac81b08970",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__graph-dangling-named__generic": "ae1e3d8e76002ef12a60e4b69f3933198cde5d50ea309e265d46c8bc1cbcc495",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__graph-file-target__generic": "9438b2c82acb07d14a1f1ef18f904896950b9f1869450948820737a1e4936146",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__states-drop-gaps__generic": "2ebca370d5eb770ff0b00919ceff9d10d43dffdddcd99e1640876008f8f62b70",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__states-no-serializedfiles__generic": "0af17c1a8a89b9fe4afcadbc6f7f2dc7a964b0c24de1158c5a945d7547ce953c",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator__ui-tree-limits__generic": "e02cbae23291a2e6422761a87cedc34263618d0e64a9436715e8b7f988327dca"
+  },
+  "format": "grade-seal/1",
+  "seal": "b1e8defb2d27327173dc28ed49f61d88a84bff234dfd90f8851c5c4349a8c145",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-animator"
+}

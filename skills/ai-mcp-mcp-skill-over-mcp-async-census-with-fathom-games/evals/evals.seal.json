@@ -1,0 +1,16 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__asset-tree-classes__generic": "6d49f8e63e24c781803c2d7c4a9ea038d2b8c75d9138e4fd046fe79f4b58a5f7",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__bundle-inspect__generic": "9530417ea83316600675b8d3d8f60523dfb07ea09ce0617a8bf13ecbdfcb1c0d",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__game-tree-fingerprint__generic": "0e6ab19010d06a4185cb1c71bba3e9b1b86ec77302a3a76ac742a09b8be2f0ab",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__gguf-no-trigger__generic": "ff388cc1f16e681f8c320037e168f31e81d98bbce62d9cb7d4a9211d18ccdcec",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__intake-artifact-routing__generic": "2f6f0de8bb8786c812a85b355f796902b791bcb1c75d869d0e3aad3fa32f4d23",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__media-census-file-target__generic": "d4e474454dc21044da6bb807272c6269edc4b379cbb5376c4f3d0f93dce0bbf8",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__media-objects-census__generic": "84114042611ce8c163c24e37b9c5d388ff003397c481abf2c9ffdc0529913d81",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__missing-tree-refusal__generic": "c700a1a70fcea092c51559baa9b4ec4885e7f2cbf36fce10d2fabeb54c5f1da1",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games__size-lie-is-fact__generic": "6afb05c41227369b1058b502c4106bf5d8db4b795afc95622a1e80fd730c11df"
+  },
+  "format": "grade-seal/1",
+  "seal": "ad2fa6d609068a1ab32da0d471131e83ca025aef3a1e577cee4c4c55580dd803",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-games"
+}

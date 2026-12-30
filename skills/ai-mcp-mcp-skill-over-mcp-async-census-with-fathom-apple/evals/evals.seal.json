@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple__census-boundary-refusals__generic": "453853a3fe9850f347505fa37d73f3b03af5a87695b818b39114ffd9c14bd369",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple__census-fail-closed__generic": "3c2108da141bed8830323477699cea74ebff7b5236b877908b52485b84846cb3",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple__census-macho__generic": "6108d348d45a8e03f20346e703c44336ee298f053a63358a05d5a34183d1fb03",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple__census-plist-and-archive__generic": "2ef7b067d1c95dd81650c8477d9e274da341841ef978569afa452d61f1847a23",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple__census-summary-view__generic": "afdcdb5c06891e5727f5ba6f09b0a98a8160fb8614ab93bbc061d55d461051a6",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple__demangle-known__generic": "fdda034e3506b3df5eba3537e2129bd6c563c6bbe9f4250d7151a31b7e1eead8",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple__demangle-mixed-batch__generic": "4b270db511ea8748393db83a1f4a6500e8a63113393296477835328205e76977"
+  },
+  "format": "grade-seal/1",
+  "seal": "cf6e304ba99c4671683dae8e4e24a2d0f026ed6540a21886d3e0d5ebd4ba673b",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple"
+}

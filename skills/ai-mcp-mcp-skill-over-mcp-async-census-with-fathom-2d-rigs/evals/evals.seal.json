@@ -1,0 +1,17 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__census-cubism-model__generic": "f595ec72c7ba6889dee71f8b3f7300e739d7616c2f8c3e96e63df4e4cc2cd0a9",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__census-dragonbones__generic": "d55a016eab39cd954a59e587ed46261bc418d88062da02a48124def297bd0376",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__census-spine-interaction-grammar__generic": "adc7fa91c4112f863dadb794cbab378706e90cf00ac71faefe14af3abbf118c7",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__census-spine-json__generic": "e7b3fa250e499cae10ca230304c6ad06d4971a81e6c22d358a68d110db0c1b0b",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__cubism-no-moc3__generic": "f3f29b7de0773dd218d81f4d7db2c3de61e2264cf7e38262404f5e77639eb2ae",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__read-spine-skel__generic": "a9f0f0a955e6240277362c312bc61a604694fb227b7eefe7ca9b08a6baeb72e7",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__recover-cubism-models__generic": "6a78a44dbec826fe599e7bd96b0e8fb0407e5b8738009fe5bce789d719636151",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__recover-no-execution__generic": "d37317731ae922e3f8149710fef27e1dc17171a6565c1bd2cf9c0069baacc8e9",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__skel-json-input__generic": "16f641afb5e574f344ffe5e02b58f0b8af4fe8b18e69df6b79f921164b3184f3",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs__spine-version-gate__generic": "471d3db9447a9ce54416c0aa60ec1f43583cd29886a66c302708c233aa3dd3ee"
+  },
+  "format": "grade-seal/1",
+  "seal": "9c06a78738919004fdbb7d63334df2e9d4118c9c34f65b25dc6c357dfd28f65e",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-2d-rigs"
+}

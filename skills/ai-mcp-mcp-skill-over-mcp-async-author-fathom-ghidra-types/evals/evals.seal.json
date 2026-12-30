@@ -1,0 +1,16 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__category-and-apply__generic": "e652457b57cf015e53846348f0e275f40891a96eeb7191c39e491ccd0df61878",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__delete-type-blind__generic": "6e4b85ba20bd5c202f76fd679ec5c1a828f3a2263d707c9655afe5c9ce253d38",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__derived-constructors__generic": "256e7a7f99c6e49053d5670396fcf0feb8ecac06a11e07a70a31d951e9af3010",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__modify-field-fit-rollback__generic": "b57d2af8f08070d7dee98905a94fbe653fe23b498564f8a224560ffdb6c3c189",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__rename-overwrite-blind__generic": "fc2d02acfaa77a9d0e8e55fbb13244a809416dbb21822dec90f37ba0feeb7e43",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__struct-lifecycle__generic": "056ee27d0632b3d9cb062156099b0d0af3d5a84035d3651ff881b59a1a765493",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__type-size-not-authoring__generic": "aeaca3e0f4f8bf376258928debc5eba366008c3c2dfcb10717848175303d3af6",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__typedef-lifecycle__generic": "3234a071bac3db721e5d0f75745b2260d0cb65f024a86ec4c0c5331a4e56aa06",
+    "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types__typedef-over-int-f1__generic": "f89dfaa7b60086ddb659cc81caa425e145f2c8ae22e99febdde62f139084915a"
+  },
+  "format": "grade-seal/1",
+  "seal": "83e88268de5f72c47f599afdbf6ce64f491d42f8b34894adb0e8943428558aa4",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types"
+}

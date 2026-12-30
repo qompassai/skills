@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names__calling-conventions__generic": "0c3ab5a750dce15ef27167cbc1a712be8f9de29f385e7fb8b4074e0acbdd0c23",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names__class-members-absence__generic": "ec9a99486819cfbdca1594760dc653d37c0b91fde09cb964d4fc96db3c52d494",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names__externals-census-and-lookup__generic": "c364ab5985f2e115fddf926d95fbde86d3012322d3b49f57492af287094c7710",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names__internal-not-external__generic": "82e7b1b4ab787468390650fcc6c87ab72be9072ea5ac03a9a47e44ef1c6351c0",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names__no-imports-means-clean__generic": "4460e8743c8205cc9fed31c482bf7fe2bc0e1f1dd1c5a6179c3197baab4edadf",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names__structure-census__generic": "1a5eca7c843fffd2efdd636981135ea0bbe683d1156e3c363eb6acb2454d968a",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names__symbol-inventory__generic": "69bb2e2ed2d41830447e2d7f6fa2a58dec10765a82b82d0fb36ef3fddadfa449"
+  },
+  "format": "grade-seal/1",
+  "seal": "229269e323fea6775b1f9065466a46bf240c83d8dceba9ee2f2289b115632bfe",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-ghidra-names"
+}
