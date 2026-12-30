@@ -1,19 +1,31 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-run-fathom-memory-scans
 description: >-
-  Run fathom's live-process memory scans over a seat target: wildcard AOB pattern search, typed value scan sessions (open, narrow, page), and the project session-table artefact that binds a target's scans, chains, structures, watchpoints, and patch records into one deterministic file. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `scan_aob`, `scan_new`, `scan_next`, `scan_results`, `session_table`. Use when a live seat target's memory must be searched by byte pattern or by typed value, a scan session must be narrowed or paged, or a session table must be written, read, or diffed as the record of a seat session's work. Trigger keywords: scan_aob, scan_new, scan_next, scan_results, session_table, AOB pattern, memory scan session, scan-<16 hex>, session table, value scan.
+  Run fathom's live-process memory scans over a seat target: wildcard AOB pattern search, typed value scan sessions (open, narrow, page), and the estate session-table artefact that binds a target's scans, chains, structures, watchpoints, and patch records into one deterministic file. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `scan_aob`, `scan_new`, `scan_next`, `scan_results`, `session_table`. Use when a live seat target's memory must be searched by byte pattern or by typed value, a scan session must be narrowed or paged, or a session table must be written, read, or diffed as the record of a seat session's work. Trigger keywords: scan_aob, scan_new, scan_next, scan_results, session_table, AOB pattern, memory scan session, scan-<16 hex>, session table, value scan.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - scan_aob
+    - scan_new
+    - scan_next
+    - scan_results
+    - session_table
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom memory scans — AOB patterns, value scan sessions, and the session table
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-The scan family works a live process through a seat-session handle — never a bare PID. Two search shapes live here: `scan_aob` finds bytes by wildcard pattern in one call, while the value-scan trio is a session lifecycle (`scan_new` opens and persists a session, `scan_next` narrows it by re-reading hits live, `scan_results` pages the survivors). `session_table` is the family's record: the deterministic artefact everything else in the observe pack writes into. Honesty rule for the whole family: every tool here is observe-class and default-deny without an allow_tools entry, and in the eval suite these tools carry refusal-contract-only coverage (no live seat target exists in the sandbox) — the contracts are proven, the live success paths are stated from the schemas and are not claimed as run-proven. The pre-existing pass skill `ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory` is a different artefact (seat-side memory-scanning practice); this folded skill is the tool-coverage record and cross-references it rather than duplicating it.
+The scan family works a live process through a seat-session handle — never a bare PID. Two search shapes live here: `scan_aob` finds bytes by wildcard pattern in one call, while the value-scan trio is a session lifecycle (`scan_new` opens and persists a session, `scan_next` narrows it by re-reading hits live, `scan_results` pages the survivors). `session_table` is the family's record: the deterministic artefact everything else in the observe pack writes into. Honesty rule for the whole family: every tool here is observe-class and default-deny without an allow_tools entry, and in the eval suite these tools carry refusal-contract-only coverage (no live seat target exists in the sandbox) — the contracts are proven, the live success paths are stated from the schemas and are not claimed as run-proven. The pre-existing lane skill `ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory` is a different artefact (seat-side memory-scanning practice); this folded skill is the tool-coverage record and cross-references it rather than duplicating it.
 
 ## The workflow — how the family composes
 
@@ -24,7 +36,7 @@ The scan family works a live process through a seat-session handle — never a b
 5. **Page with `scan_results`** (offset / count, count capped by the results-page bound): values are re-read live, and a null value means the address no longer reads — report it as unreadable, never as 0 and never as a stale earlier value.
 6. **`session_table` is the exit record**: op write binds the seat target's identity and embeds the session's scan sessions, pointer chains, structures, watchpoints, and patch records in one deterministic file under the state dir; op read returns a table (a non-table file refuses artifact_integrity_mismatch — integrity, not parse-and-guess); op diff of two tables over identical target state is empty, and an empty diff is evidence only when both tables bind the same target identity. Read a written table back before citing it.
 
-Seat-side scanning practice (harness discipline, watchpoint/scan interplay) lives in the task skill `ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory`; this skill is the per-tool contract record for the five verbs above.
+Seat-side scanning practice (harness discipline, watchpoint/scan interplay) lives in the lane skill `ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory`; this skill is the per-tool contract record for the five verbs above.
 
 ## `scan_aob`
 
@@ -47,11 +59,11 @@ Scan a seat target for a wildcard byte pattern (hex tokens, ? per nibble), optio
 | `target` | string | yes | Seat-session handle issued for the target (seat-<16 hex>); a bare PID is never accepted |
 | `unique` | boolean | no | Error unless exactly one hit exists; default false |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_aob({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "pattern": "48 8B ?? 05"
 })
 ```
@@ -79,7 +91,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_aob 2/2 PASS: the access_denied refusal for a well-formed pattern against an unrecorded seat handle, and the invalid-pattern refusal firing before the seat check. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_aob 2/2 PASS: the access_denied refusal for a well-formed pattern against an unrecorded seat handle, and the invalid-pattern refusal firing before the seat check. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `scan_new`
@@ -104,11 +116,11 @@ Open a memory scan session over a seat target: first scan (exact, between, bigge
 | `value` | — | no | The value to match (exact / bigger_than / smaller_than); a number, or a decimal string for 64-bit magnitudes |
 | `value_type` | string (enum: u8, i8, u16, i16, u32, i32, u64, i64, f32, f64) | yes | Value width/type to scan for (aliases byte, word, dword, qword, float, double accepted) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_new({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "value_type": "u32",
   "scan_option": "exact",
   "value": 42
@@ -140,7 +152,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_new 4/4 PASS: the access_denied refusal for valid arguments against an unrecorded handle, the bare-PID refusal, the unsupported value_type refusal, and the between-without-range refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_new 4/4 PASS: the access_denied refusal for valid arguments against an unrecorded handle, the bare-PID refusal, the unsupported value_type refusal, and the between-without-range refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `scan_next`
@@ -163,11 +175,11 @@ Filter a scan session's hits by re-reading them live: differential options (incr
 | `session` | string | yes | Scan-session id from scan_new (scan-<16 hex>) |
 | `value` | — | no | Match value (exact / bigger_than / smaller_than) or the delta (increased_by / decreased_by) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_next({
-  "session": "records/",
+  "session": "scan-0000000000000000",
   "scan_option": "exact",
   "value": 42
 })
@@ -196,7 +208,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_next 2/2 PASS: the no-artefact invalid_request refusal for a well-formed session id, and the malformed-id refusal naming the scan-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_next 2/2 PASS: the no-artefact invalid_request refusal for a well-formed session id, and the malformed-id refusal naming the scan-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
 
 ---
 ## `scan_results`
@@ -218,11 +230,11 @@ Page (address, current value) pairs from a scan session; values are re-read live
 | `offset` | integer | no | First hit index to return; default 0 |
 | `session` | string | yes | Scan-session id from scan_new (scan-<16 hex>) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_results({
-  "session": "records/"
+  "session": "scan-0000000000000000"
 })
 ```
 
@@ -239,7 +251,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`scan_next (this skill)`** — filters the session's hits. Reading the current pairs without filtering is this tool.
-- **`session_table (this skill)`** — the project session-table artefact that embeds scan sessions whole. Paging one session's live pairs is this tool.
+- **`session_table (this skill)`** — the estate session-table artefact that embeds scan sessions whole. Paging one session's live pairs is this tool.
 
 ### Failure modes
 
@@ -248,12 +260,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_results 2/2 PASS: the no-artefact invalid_request refusal for a well-formed session id, and the malformed-id refusal naming the scan-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). scan_results 2/2 PASS: the no-artefact invalid_request refusal for a well-formed session id, and the malformed-id refusal naming the scan-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
 
 ---
 ## `session_table`
 
-Write, read, or diff the project session-table artefact (target identity + scan sessions + pointer chains + structures + watchpoints + patch records in one deterministic file). Write binds a seat target and stays under the state dir; diff of two runs over identical target state is empty
+Write, read, or diff the estate session-table artefact (target identity + scan sessions + pointer chains + structures + watchpoints + patch records in one deterministic file). Write binds a seat target and stays under the state dir; diff of two runs over identical target state is empty
 
 - Provider: `process` · class: `observe` ·
   profile packs: `observe` (and `full`)
@@ -276,7 +288,7 @@ Write, read, or diff the project session-table artefact (target identity + scan 
 | `target` | string | no | Seat-session handle whose target identity the table binds (write only) |
 | `watchpoints` | array | no | Watchpoint-census entries to record (write only) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 session_table({
@@ -289,7 +301,7 @@ Suite call args (observe suite, RUN 2026-12-19) used op read on a missing @state
 
 ### Output and verification
 
-The project session-table artefact verb: write binds a seat target's identity and records scan sessions, pointer chains, structures, watchpoints, and patch records in one deterministic file under the state dir; read returns a table; diff of two tables over identical target state is empty. No outputSchema is published on the wire. Class fact (live schema): observe-class — default-deny without an allow_tools config entry naming the tool; the class check precedes argument validation, so an access_denied answer is a policy fact, not an argument error.
+The estate session-table artefact verb: write binds a seat target's identity and records scan sessions, pointer chains, structures, watchpoints, and patch records in one deterministic file under the state dir; read returns a table; diff of two tables over identical target state is empty. No outputSchema is published on the wire. Class fact (live schema): observe-class — default-deny without an allow_tools config entry naming the tool; the class check precedes argument validation, so an access_denied answer is a policy fact, not an argument error.
 
 Verify:
 - A diff is evidence only when both tables bind the same target identity — check the binding before reading an empty diff as 'nothing changed'.
@@ -310,4 +322,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). session_table 5/5 PASS: the missing-path read refusal, the write refusal against an unrecorded seat handle (nothing written), the unknown-op and write-without-target validation refusals, and the malformed-table integrity refusal. The write/read/diff success paths over a live seat target are NOT proven by this suite. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). session_table 5/5 PASS: the missing-path read refusal, the write refusal against an unrecorded seat handle (nothing written), the unknown-op and write-without-target validation refusals, and the malformed-table integrity refusal. The write/read/diff success paths over a live seat target are NOT proven by this suite. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+
+## Guardrails
+
+- Preconditions: a seat-session handle issued for the target is in hand — never a bare PID — and the scan shape (byte pattern versus typed value) matches the question asked.
+- Forbidden: reporting 'no hits' from an access_denied or invalid_request refusal — neither refusal is a scan result; reporting a null re-read value as 0 or as a stale earlier value; inventing a tool, argument, or schema — call shapes come from the server's live registry.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the scan acts of record — AOB hit addresses, the value-scan session artefact and its narrowed counts, paged results re-read live, and the session_table exit record binding the seat session's scans, chains, structures, watchpoints and patch records.
+- Homes: the session-table artefact lands under the server's state dir as the skill states; readings land in the calling lane's record home.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: a written session table is read back before it is cited, and an op diff cited as empty evidence only when both tables bind the same target identity; the latest narrowed count is the count quoted.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

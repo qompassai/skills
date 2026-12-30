@@ -1,7 +1,7 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-run-godot-pipeline
 description: >-
-  Run a Godot title through the project pipeline: re-home census
+  Run a Godot title through the estate pipeline: re-home census
   and inventory gates, PCK extraction, GST2 texture transcode to
   PNG via fathom decode_godot_textures under a seat config, the
   res://-path remap index, the three-target skeleton battery
@@ -17,6 +17,10 @@ description: >-
   build. Trigger keywords: godot pipeline, GST2, ctex,
   scaledtex, decode_godot_textures, re-home, skeleton battery,
   remap index, check_game_home.
+compatibility: Requires the gantry MCP tools and fathom's decode_godot_textures under a seat config, with the title's re-home census available before any pipeline step runs.
+metadata:
+  origin_lane: modapp-skills-mcp-20261217
+  content_label: sfw
 ---
 
 # Godot pipeline — census, transcode, skeleton, inventory
@@ -25,9 +29,9 @@ description: >-
 
 One title at a time, in rung order: census → extraction →
 texture transcode → game-logic reimplementation → scene
-runtime → behavioural parity → removal (user-gated). This
+runtime → behavioural parity → removal (Owner-gated). This
 skill covers the mechanical rungs; each rung's outputs land in
-the title's re-home at the workstation `~/data<key>/` and
+the title's re-home at primo `/mnt/bulk2/re-homes/<key>/` and
 are validated by the inventory checker before the next rung
 starts.
 
@@ -54,7 +58,7 @@ starts.
   names a state dir, the target roots the tool may touch, and
   an allow-list with exactly that one tool. No config, no run.
 - The decode emits a manifest (per-file source → PNG, digests)
-  and the task derives a **remap index**: source `res://` path
+  and the lane derives a **remap index**: source `res://` path
   → container → PNG. The clean-room build consumes the remap,
   never the raw extraction tree.
 - Sentinel discipline: before the full decode, run one known
@@ -89,9 +93,9 @@ starts.
 
 ## Inventory validation
 
-- The checker  is `check_game_home.py` in the
+- The checker of record is `check_game_home.py` in the
   re-homes `_meta/` (full mode: `--full`). It is the gate; no
-  pass re-implements it, and a rung is not done until the
+  lane re-implements it, and a rung is not done until the
   checker says CLEAN in the mode the rung requires.
 - Re-pins go through `tools/repin_game_home.py` (deployed
   beside the checker in `_meta/`): it computes both manifests
@@ -108,11 +112,11 @@ starts.
 The behavioural-parity rung's instruments, codified by the
 between-games consolidation after Modification App closed
 (45/45 resources, 16,764 lines, walks 43/44 with the sole
-divergence user-tabled):
+divergence Owner-tabled):
 
-- **The differ is the harness , and it lives in
+- **The differ is the harness of record, and it lives in
   the title's re-home** (`build/parity-harness/`), not in
-  this skill. Promotion to a collection tool is deferred until a
+  this skill. Promotion to a fleet tool is deferred until a
   second title exercises it — one title's evidence does not
   promote a harness. What this skill carries is the
   derivation and census instruments around it.
@@ -122,7 +126,7 @@ divergence user-tabled):
   prediction of a walk's end state, derived from the shipped
   sources by a mechanical classifier and checked against the
   walk before the walk's verdict means anything. Calibration
-  : intro_4's sheet predicted 7/7 seeded lines;
+  of record: intro_4's sheet predicted 7/7 seeded lines;
   AssExpansion-1's sheet derived 50 all-arms end-state lines
   against 49 walked. The differ's classifier and the
   derivation classifier are one rule living in two files —
@@ -152,3 +156,18 @@ divergence user-tabled):
 - FC-3 cross-target green-but-no-op: see the trap above.
 - FC-4 checker not CLEAN: the rung is open; downstream rungs
   do not start on an unclean home.
+
+## Guardrails
+
+- Preconditions: the title in hand entered through its re-home census and the census is read before anything runs — census before anything is this pipeline's first rule; the seat config for texture decode is the one the task names.
+- Forbidden: running transcode, skeleton or inventory steps on an uncensused title; treating the skeleton battery's freshness no-op as a build result — the freshness trap is named in the body and a no-op is never reported as a pass; authoring estate product in Godot — Godot titles are pipeline inputs and study targets, and estate products are built in the estate engines.
+- Stop conditions: a census, transcode, skeleton or inventory gate fails, or a battery target does not build — stop the pipeline at that step and name the verdict; later steps are not run on an unverified hand-off.
+- Owner-escalation acts: admitting a title past its census gate, and any §3-class determination for a title, are Owner acts, never lane acts.
+
+## Outputs
+
+- Artefacts: the pipeline run of record — the re-home census and inventory gate results, transcoded PNG textures, the res://-path remap index, and the three-target skeleton battery results (Linux, Windows PE32+, Android aarch64).
+- Homes: the calling lane's record home for the run record; transcoded and skeleton artefacts land in the destinations the gantry calls name.
+- Formats: the gantry and fathom tools' own result shapes, with counts (textures, battery targets, checker verdicts) quoted exactly as returned.
+- Verification: each step's artefact verifies before the next step starts; texture counts reconcile against the census, and the battery verdict reconciles per target, never as an aggregate alone.
+- Failure output: the failing step's refusal or gate verdict verbatim, naming the step and the artefact it failed on.

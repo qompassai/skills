@@ -7,18 +7,22 @@ description: >-
   unknown-value workflows, differential narrowing, AOB
   signature scans, and the session discipline that keeps a
   scan resumable and its artefact deterministic. Use when a
-  pass needs a runtime value census — finding the address of
+  lane needs a runtime value census — finding the address of
   a value that changes, identifying an unknown field by how
   it moves, or locating a byte signature in a live process.
   Trigger keywords: scan_new, scan_next, scan_results,
   scan_aob, seat session, memory scan, unknown initial value,
   increased by, AOB, fathom_memscan.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory — memory scanning over the seat
 
 The orchestration layer over fathom's scan family (CE
-programme pass L1, landed 2026-12-18, fathom 0.3.0). The
+programme lane L1, landed 2026-12-18, fathom 0.3.0). The
 tools are composite; this skill carries the procedure:
 which scan to open, how to narrow it, and the discipline
 that keeps sessions honest.
@@ -44,14 +48,14 @@ is that naming, and it travels with the handle.
 Posture requirements of the seat itself:
 
 - The scanning process must be able to ptrace-read the
-  target. The workstation runs Yama scope 1: the reader must be an
+  target. Primo runs Yama scope 1: the reader must be an
   ancestor of the target (the seat supervisor launches
   targets under the server), or the supervisor grants
   `PR_SET_PTRACER`. A refusal that says "the seat must run
   with ptrace access" is this, not a scan failure.
 - Scan tools are observe-class: the operator config must
   name `scan_new`, `scan_next`, `scan_results`, `scan_aob`
-  in allow_tools (the the workstation live config does, since
+  in allow_tools (the primo live config does, since
   2026-12-18). Profile: the family is provider `process`,
   served by `--profile observe` and by `full`.
 
@@ -157,7 +161,7 @@ When the value itself is not directly known:
   instance. Restart the target and you restart the scan —
   the handle refuses the recycled PID, by design. (Finding
   the address *again* after a restart is the pointer
-  family's job, the pointer-family skill that lands with pass L2.)
+  family's job, the pointer-family skill that lands with lane L2.)
 - Page `scan_results` (≤ 10 000 per call); never try to
   pull an unknown_initial hit list into context — narrow
   first.
@@ -179,3 +183,18 @@ When the value itself is not directly known:
 - Zero hits on `exact` for a value you can see — wrong
   representation (see encoded values, above) or wrong
   protection filter; change one variable at a time.
+
+## Guardrails
+
+- Preconditions: a seat-session handle for the running target is in hand — never a bare PID — and the scan type (known value, unknown value, or AOB signature) is chosen from the selection matrix before the first scan opens.
+- Forbidden: reporting a refusal (access_denied, invalid_request) as an empty scan result; breaking session discipline so a scan cannot resume — the session artefact is the record, and a scan whose artefact is lost is re-opened as a new act, never reconstructed from memory; inventing a tool, argument, or schema.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the scan readings of record — first-scan results by chosen type, differential narrowing counts, AOB hit addresses, and the deterministic session artefact that keeps the scan resumable.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: narrowing claims quote the latest session count, and a resumed scan reconciles against its persisted session artefact before any new narrowing is reported.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

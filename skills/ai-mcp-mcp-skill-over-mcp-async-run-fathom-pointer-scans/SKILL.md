@@ -2,18 +2,31 @@
 name: ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans
 description: >-
   Work fathom's pointer and watchpoint family over a seat target: snapshot the pointer graph as a deterministic pointermap, scan it backwards for restart-surviving pointer chains, re-resolve chains against a live target or a second map, and arm, read, and clear hardware data watchpoints. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `pointer_rescan`, `pointer_scan`, `pointermap_snapshot`, `watch_clear`, `watch_hits`, `watch_set`. Use when an address found in a live target must be turned into a restart-surviving pointer chain, chains must be re-validated after a restart or against a second snapshot, or a memory address must be watched for writes/accesses with an exact hit census. Trigger keywords: pointer_rescan, pointer_scan, pointermap_snapshot, watch_clear, watch_hits, watch_set, pointermap, ptrmap-, pointer chain, watchpoint, watch-<16 hex>, hardware watch.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - pointer_rescan
+    - pointer_scan
+    - pointermap_snapshot
+    - watch_clear
+    - watch_hits
+    - watch_set
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom pointer scans and watchpoints — pointermaps, chains, and hardware watches
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-Two lifecycles share this family. The pointer lifecycle turns a volatile address into a durable fact: `pointermap_snapshot` freezes the target's pointer graph, `pointer_scan` walks maps backwards to chains rooted as {module, base_offset, offsets} — the form that survives a restart — and `pointer_rescan` checks whether those chains still resolve after the target moves. The watchpoint lifecycle is arm → observe → disarm: `watch_set` arms a hardware watchpoint through ptrace debug registers (no software fallback exists), `watch_hits` reads its persisted hit census, `watch_clear` disarms and persists the final census. All six tools are observe-class and default-deny without allow_tools entries; in the eval suite they carry refusal-contract-only coverage (pointermaps, chains, and watch artefacts can only be created by a live seat session), so the contracts are proven and the live success paths are stated from the schemas, not claimed as run-proven. The pre-existing pass skill `ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains` carries the seat-side chain-tracing practice; this folded skill is the tool-coverage record and does not duplicate it.
+Two lifecycles share this family. The pointer lifecycle turns a volatile address into a durable fact: `pointermap_snapshot` freezes the target's pointer graph, `pointer_scan` walks maps backwards to chains rooted as {module, base_offset, offsets} — the form that survives a restart — and `pointer_rescan` checks whether those chains still resolve after the target moves. The watchpoint lifecycle is arm → observe → disarm: `watch_set` arms a hardware watchpoint through ptrace debug registers (no software fallback exists), `watch_hits` reads its persisted hit census, `watch_clear` disarms and persists the final census. All six tools are observe-class and default-deny without allow_tools entries; in the eval suite they carry refusal-contract-only coverage (pointermaps, chains, and watch artefacts can only be created by a live seat session), so the contracts are proven and the live success paths are stated from the schemas, not claimed as run-proven. The pre-existing lane skill `ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains` carries the seat-side chain-tracing practice; this folded skill is the tool-coverage record and does not duplicate it.
 
 ## The workflow — how the family composes
 
@@ -24,7 +37,7 @@ Two lifecycles share this family. The pointer lifecycle turns a volatile address
 5. **`watch_hits`** reads the armed watch's census: per accessing instruction (address + disassembly) exact hit counts with register/stack snapshots per hit; the call persists the census artefact and returns its hash — cite counts with that hash. **`watch_clear`** ends the lifecycle: disarms the one watch, detaches the target when its last watch clears (state that consequence when reporting), and persists the final census. After a clear, hits are read from the final artefact, never presented as live.
 6. **Refusal discipline**: a well-formed artefact id with nothing under the state dir refuses invalid_request (the no-artefact contract); a malformed id refuses naming its shape (ptrmap-<16 hex> / watch-<16 hex>); an unrecorded seat handle refuses access_denied. None of these is an empty result.
 
-Chain-tracing practice over the seat lives in the task skill `ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains`; this skill is the per-tool contract record.
+Chain-tracing practice over the seat lives in the lane skill `ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains`; this skill is the per-tool contract record.
 
 ## `pointer_rescan`
 
@@ -44,11 +57,11 @@ Re-resolve pointer chains against a live seat target or a second pointermap: rep
 | `chains` | array | yes | A pointer chain {module, base_offset, offsets} as returned by pointer_scan |
 | `target` | string | yes | A seat-session handle (live resolution) or a pointermap id (resolution through the recorded edges) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 pointer_rescan({
-  "target": "records/",
+  "target": "ptrmap-0000000000000000",
   "chains": [
     {
       "module": "m",
@@ -84,7 +97,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). pointer_rescan 3/3 PASS: the no-artefact invalid_request refusal (pointermap form), the malformed-chain refusal firing before the artefact check, and the access_denied refusal for an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). pointer_rescan 3/3 PASS: the no-artefact invalid_request refusal (pointermap form), the malformed-chain refusal firing before the artefact check, and the access_denied refusal for an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
 
 ---
 ## `pointer_scan`
@@ -107,13 +120,13 @@ Find pointer chains to a target address by walking one or more pointermaps backw
 | `pointermaps` | array | yes | Pointermap ids from pointermap_snapshot; all must bind the same target binary |
 | `target_address` | — | yes | The address to find chains to: a number, or a 0x… / decimal string |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 pointer_scan({
   "target_address": "0x1000",
   "pointermaps": [
-    "records/"
+    "ptrmap-0000000000000000"
   ]
 })
 ```
@@ -140,7 +153,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). pointer_scan 2/2 PASS: the no-artefact invalid_request refusal for a well-formed ptrmap id, and the malformed-id refusal naming the ptrmap-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). pointer_scan 2/2 PASS: the no-artefact invalid_request refusal for a well-formed ptrmap id, and the malformed-id refusal naming the ptrmap-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
 
 ---
 ## `pointermap_snapshot`
@@ -161,11 +174,11 @@ Snapshot a seat target's pointer graph as a deterministic pointermap artefact: e
 | `protection_filter` | string (enum: writable, executable, copy_on_write, all_readable) | no | Region filter by protection; default all_readable (a pointer graph spans read-only data too) |
 | `target` | string | yes | Seat-session handle issued for the target (seat-<16 hex>); a bare PID is never accepted |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 pointermap_snapshot({
-  "target": "records/"
+  "target": "seat-0000000000000000"
 })
 ```
 
@@ -190,7 +203,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). pointermap_snapshot 1/1 PASS: the access_denied refusal for an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). pointermap_snapshot 1/1 PASS: the access_denied refusal for an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `watch_clear`
@@ -210,11 +223,11 @@ Disarm one watchpoint, detach the target when its last watch clears, and persist
 |---|---|---|---|
 | `watch_id` | string | yes | Watch id from watch_set (watch-<16 hex>) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 watch_clear({
-  "watch_id": "records/"
+  "watch_id": "watch-0000000000000000"
 })
 ```
 
@@ -240,7 +253,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). watch_clear 2/2 PASS: the no-artefact invalid_request refusal for a well-formed watch id, and the malformed-id refusal naming the watch-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). watch_clear 2/2 PASS: the no-artefact invalid_request refusal for a well-formed watch id, and the malformed-id refusal naming the watch-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
 
 ---
 ## `watch_hits`
@@ -260,11 +273,11 @@ Return one watchpoint's hit census: per accessing instruction (address + disasse
 |---|---|---|---|
 | `watch_id` | string | yes | Watch id from watch_set (watch-<16 hex>) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 watch_hits({
-  "watch_id": "records/"
+  "watch_id": "watch-0000000000000000"
 })
 ```
 
@@ -290,7 +303,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). watch_hits 2/2 PASS: the no-artefact invalid_request refusal for a well-formed watch id, and the malformed-id refusal naming the watch-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). watch_hits 2/2 PASS: the no-artefact invalid_request refusal for a well-formed watch id, and the malformed-id refusal naming the watch-<16 hex> shape. REFUSAL-CONTRACT-ONLY coverage: the input artefact can only be created by a live seat session, which the eval sandbox cannot launch, so the suite proves the no-artefact invalid_request refusal and the id/argument validation legs only — the success path over a real artefact is unproven by this suite and is not claimed here.
 
 ---
 ## `watch_set`
@@ -313,11 +326,11 @@ Arm a hardware data watchpoint (kind write|access, size 1/2/4/8, size-aligned ad
 | `size` | integer (enum: 1, 2, 4, 8) | yes | — |
 | `target` | string | yes | Seat-session handle issued for the target (seat-<16 hex>); a bare PID is never accepted |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 watch_set({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "address": "0x1000",
   "kind": "write",
   "size": 4
@@ -347,4 +360,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). watch_set 4/4 PASS: the access_denied refusal for valid arguments against an unrecorded handle, and the misaligned-address, bad-size, and bad-kind validation refusals. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). watch_set 4/4 PASS: the access_denied refusal for valid arguments against an unrecorded handle, and the misaligned-address, bad-size, and bad-kind validation refusals. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+
+## Guardrails
+
+- Preconditions: a seat-session handle for the target and the address to chain from are in hand, and the pointermap the scan walks is the snapshot the task names.
+- Forbidden: presenting a chain as restart-surviving before a rescan against a live target or a second map has re-resolved it; clearing or re-arming watchpoints the task did not name; inventing a tool, argument, or schema — call shapes come from the server's live registry.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the pointer and watchpoint acts of record — the deterministic pointermap snapshot, the chains found by backwards scan, rescan re-resolutions, and watchpoint arm, hit and clear records with their exact hit census.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: chains reconcile against the pointermap they were scanned from, and a restart-survival claim reconciles against the rescan result, never the original scan alone.
+- Failure output: the tool's refusal verbatim, naming the target it failed on
