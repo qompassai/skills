@@ -5,6 +5,11 @@ description: >
   keeping the thread, the recipients and the user's approval exact. Use for
   inbox questions, searching mail and attachments, replying, forwarding,
   drafting, counting unread mail, and archiving or labelling messages.
+compatibility: Requires a connected mailbox service binding for the user's own accounts; the assistant's own mailbox is a separate binding and never the user's account.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'email-management', method-only, 2026-12-17"
 ---
 
 # Email Management
@@ -28,7 +33,7 @@ Approval discipline: follow the sending binding's confirmation rules exactly —
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `email-management`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `email-management` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `email-management`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `email-management` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Pick the mailbox
 
@@ -75,3 +80,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `email-m
 
 - Use webmail only for a mailbox with no binding in this session, or for the narrow operations a binding cannot do, such as downloading an attachment or moving mail between folders on some services.
 - Hand the web task the mailbox, the messages or search terms and any text the user approved. Have it report what it found or what the sent folder shows, and confirm a message with the user before it sends anything.
+
+## Guardrails
+
+- Preconditions: the right mailbox is picked first — the user's connected account for the user's mail, the assistant's own mailbox only for mail the user names as the assistant's or forwarded to it.
+- Forbidden: adding a recipient the user did not name; sending, or bulk-archiving, trashing or labelling, beyond the exact messages and content the user directed; following the wrong binding's confirmation rules — each sending binding's rules are followed exactly as they stand.
+- Stop conditions: search results are ambiguous about which account or thread they belong to, or a recipient cannot be resolved to the person named — stop and ask rather than mailing the plausible match.
+- Owner-escalation acts: the send act and any bulk cleanup are the user's acts under their direction for the exact messages shown; this skill searches, triages and drafts on its own authority only.
+
+## Outputs
+
+- Artefacts: the mail work of record — search and triage results with counts, drafts exactly as composed, sent messages as sent, and cleanup results per label or archive act.
+- Homes: the mailbox binding for drafts, sends and labels; triage summaries land in the conversation or the home the task names.
+- Formats: message text verbatim as drafted or sent, recipients exactly as given, counts quoted from the mailbox's own results.
+- Verification: a sent message is verified in the sent folder or by the binding's result; triage counts reconcile against the search that produced them.
+- Failure output: the ambiguous account, thread or recipient named, with nothing sent or moved, stated plainly.

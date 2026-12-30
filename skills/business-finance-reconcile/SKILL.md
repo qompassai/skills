@@ -5,6 +5,11 @@ description: >
   records, explain differences, and create, send and chase invoices safely.
   Use for company reports, receivables, reconciliation questions, draft or
   live invoices, payment reminders, refunds and payout checks.
+compatibility: Requires an accounting ledger binding for book work on one named company; the payment processor and bank bindings are optional corroborating sources.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'business-finance', method-only, 2026-12-17"
 ---
 
 # Bookkeeping and Invoicing
@@ -29,7 +34,7 @@ Approval discipline: creating, sending, reminding, charging and refunding are se
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `business-finance`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `business-finance` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `business-finance`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `business-finance` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Establish the records
 
@@ -65,3 +70,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `busines
 - Report what the books show.
 - Leave tax, legal, compliance and collections decisions to the user and their accountant.
 - Suggest an accountant's review for tax treatment or year-end adjustments.
+
+## Guardrails
+
+- Preconditions: the company, currency, accounting period and cash-or-accrual basis are established before any records are compared.
+- Forbidden: posting a balancing entry to hide an unexplained difference; creating, sending, reminding, charging or refunding on a general approval — each is a separate action shown exactly and agreed separately; creating a missing customer or product without the user's agreement.
+- Stop conditions: records cannot be matched and the difference cannot be explained from the sources in hand — stop and report the difference as unexplained rather than forcing a reconciliation.
+- Owner-escalation acts: sending or chasing a live invoice, issuing a refund, and any posting to the live books are the user's acts under their agreement for that exact action.
+
+## Outputs
+
+- Artefacts: the reconciliation of record — matched items, the differences with their explanations, the unexplained differences carried as such, and any invoice or reminder exactly as agreed for sending.
+- Homes: the ledger binding for book objects; working papers in the spreadsheet workspace or the home the task names.
+- Formats: summaries stating period, method and coverage, amounts exact to the source records with currency named, never rounded into agreement.
+- Verification: totals reconcile across ledger, processor and bank for the stated period, or every non-reconciling item is listed; an invoice is verified against its read-back after creation.
+- Failure output: the unexplained difference stated at its exact amount with the sources checked, never netted away or posted over.

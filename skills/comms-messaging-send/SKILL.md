@@ -5,6 +5,11 @@ description: >
   and carry a delegated conversation through to its result. Use when the user
   asks you to text, message or reply to a specific person or group, or to
   conduct an exchange on their behalf.
+compatibility: Requires a connected messaging account binding that sends as the user, or a paired sending endpoint for the user's own number; a contacts source resolves names where several people share one.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'messaging', method-only, 2026-12-17"
 ---
 
 # Messaging Other People
@@ -28,7 +33,7 @@ Approval discipline: send only when the user asked you to message a specific per
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `messaging`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `messaging` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `messaging`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `messaging` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Choose the account and channel
 
@@ -104,3 +109,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `messagi
 - Message people separately when replies should stay private; use a group
   when everyone needs the same thread.
 - For a quick decision with a business, a call can beat a long thread.
+
+## Guardrails
+
+- Preconditions: the service, account and exact person or group are settled before drafting — a message goes out as the user, under their name, on the account the user named or normally uses for that person.
+- Forbidden: adding commitments, promises, payment arrangements or personal details the user did not give; sending when the request is too unclear about recipient or content to act on without asking; switching to email or another channel as a silent fallback when the chosen service cannot reach the person.
+- Stop conditions: the name resolves to several people and the contacts source cannot disambiguate, or the conversation history contradicts the assumed recipient — stop and ask rather than messaging the plausible match.
+- Owner-escalation acts: the send is the user's act under their request naming the person and the settled content; where the route shows no approval preview, the exact text and recipient are shown first.
+
+## Outputs
+
+- Artefacts: the messaging of record — the exact text as sent, the recipient and service it went on, the send result, and, for a delegated conversation, the exchange carried through to its outcome with each reply reported.
+- Homes: the messaging account for the messages themselves; reports land in the calling conversation.
+- Formats: message text verbatim, recipient identified by the disambiguating detail used (number or username where names collide), results quoted from the service's own response.
+- Verification: a send is verified by the service's result or the conversation read-back; a delegated exchange is reported complete only when its outcome, not just its last message, is in hand.
+- Failure output: the failed send or unresolved recipient named, with nothing sent, stated plainly — a failed send is never reported as sent.

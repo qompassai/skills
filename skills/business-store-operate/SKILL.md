@@ -4,6 +4,11 @@ description: >
   Run an online store day to day: catalog, inventory, orders, refunds, and
   fulfillment. Use for store operations, product changes, stock changes,
   order handling, partial refunds, print-on-demand listings, and freight.
+compatibility: Requires a storefront system binding for the one named store; the payment processor, print-on-demand and digital storefront bindings are optional per operation.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'store-operations', method-only, 2026-12-17"
 ---
 
 # Store Operations
@@ -27,7 +32,7 @@ Approval discipline: show the exact change and get the merchant's approval befor
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `store-operations`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `store-operations` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `store-operations`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `store-operations` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Identify before you act
 
@@ -90,3 +95,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `store-o
   and report only what those records support.
 - If no binding covers an operation, say so and name the missing role
   rather than improvising a route.
+
+## Guardrails
+
+- Preconditions: the store and the exact product, variant, order or customer are identified, and the current record is read before any change is proposed — never work from memory of a record.
+- Forbidden: creating, editing, publishing or deleting products, changing stock or prices, issuing any refund, or submitting a fulfillment or freight order that can charge the merchant without showing the exact change and getting the merchant's approval for it; treating visibility, stock on hand and reserved stock as one state; letting a partial refund or cancellation stand in for the separate approval each of cancellation, refund and fulfillment needs.
+- Stop conditions: the live record differs from the record the change was drafted against, or totals and states do not reconcile — stop and re-read rather than applying a stale change.
+- Owner-escalation acts: each of cancellation, refund and fulfillment is the merchant's own approval act; this skill prepares exact change summaries and applies only what was approved.
+
+## Outputs
+
+- Artefacts: the store acts of record — the exact change summaries as approved, the applied changes read back, order and refund handling results, and discrepancy reports where records disagree.
+- Homes: the storefront system for store objects; summaries and reports land in the home the task names.
+- Formats: change summaries naming record identifiers, before and after values, and amounts with currency; reports quoting the store's own state names, not paraphrases.
+- Verification: every applied change is read back from the storefront and reconciled against its approved summary; a refund reconciles against the payment record for the same order.
+- Failure output: the discrepancy or refused change named with the record it failed on, and the store left unchanged, stated plainly.

@@ -2,6 +2,11 @@
 name: azure-diagnostics
 description: "Debug Azure production issues using AppLens, Azure Monitor, resource health, and safe triage, including evidence-only diagnosis without live access. WHEN: debug production issues, troubleshoot app service, app service high CPU, app service deployment failure, troubleshoot container apps, container app 503 or target port mismatch, troubleshoot functions, function telemetry missing or stopped after a config/connection-string change, troubleshoot AKS, VM RDP, Linux SSH, VM black screen, can't connect to VM, reset VM password, NSG or firewall blocking, kubectl cannot connect, kube-system/CoreDNS failures, pod pending, crashloop, node not ready, upgrade failures, analyze logs, KQL, insights, image pull failures, cold start issues, health probe failures, resource health, root cause of errors, troubleshoot event hubs, troubleshoot service bus, messaging SDK error, AMQP connection failure, message lock lost, lock renewal during long-running processing, service bus dead letter."
 license: MIT
+compatibility: Requires an Azure subscription context for live work, or supplied evidence (logs, metrics, a timeline) for evidence-only diagnosis; the bundled scripts need bash or PowerShell on the host that runs them.
+metadata:
+  content_label: sfw
+  author: Microsoft
+  version: "1.2.16"
 ---
 
 # Azure Diagnostics
@@ -164,3 +169,18 @@ If the resource type is unsupported, the status is unavailable, permission is de
 - [Function Apps Troubleshooting](references/functions/README.md)
 - [VM Connectivity Troubleshooting](troubleshooting/compute/vm-troubleshooting.md)
 - [Messaging Troubleshooting](troubleshooting/messaging/README.md)
+
+## Guardrails
+
+- Preconditions: the target service and symptom are named, and the evidence mode is settled first — supplied evidence, or live access the user has permitted; resource health is checked before deep log work.
+- Forbidden: querying or modifying Azure when the user asked for evidence-only analysis or prohibited live access; changing production configuration as a diagnostic step — diagnosis and remediation are separate acts, and remediation follows its own approval; running a bundled script against an identifier that has not been verified as the intended resource.
+- Stop conditions: the evidence cannot distinguish between the candidate causes, or live access is required but not permitted — stop and name the missing evidence rather than guessing a root cause.
+- Owner-escalation acts: any production change, credential reset, or network-rule change the diagnosis recommends is an Owner/user act under their Azure authorization, never a lane act inside a diagnosis.
+
+## Outputs
+
+- Artefacts: the diagnosis of record — the symptom, the evidence examined, the root cause or the bounded candidate set, the smallest safe fix, and the recovery verification steps.
+- Homes: the calling conversation or the record home the task names; this skill writes nothing to Azure as part of a diagnosis.
+- Formats: plain structured prose with service, resource, timestamps and quoted log or metric values kept exact, never paraphrased into different numbers.
+- Verification: every claim traces to a named evidence item (a log line, metric, health state or script output); a fix is reported recovered only on the recovery check the report names, not on the change alone.
+- Failure output: the bounded candidate set with the evidence that is missing to decide between them, named as undecided — never a single guessed cause presented as found.

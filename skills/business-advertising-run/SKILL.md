@@ -5,6 +5,11 @@ description: >
   channel choice, creative, budget, staged approval and performance analysis.
   Use for any request to write, create or improve an ad, and for whether an
   image, claim, logo, likeness or copy may be used in advertising.
+compatibility: Requires a connected ad platform account binding for account work and the channel's current policy source for claims and regulated categories; drafting and analysis need no account binding.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'advertising-campaigns', method-only, 2026-12-17"
 ---
 
 # Advertising Campaigns
@@ -29,7 +34,7 @@ Approval discipline: strategy, creative, preview and publishing are separate app
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `advertising-campaigns`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `advertising-campaigns` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `advertising-campaigns`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `advertising-campaigns` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Start from the business result
 
@@ -88,3 +93,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `adverti
 - Find the bottleneck among delivery, creative, audience, destination page, checkout, offer and measurement. Read the actual creative before recommending new copy, and inspect the destination when its behaviour may explain the result. A falling click rate alone is not fatigue; pair it with frequency, conversion or cost movement.
 - Attribute a difference to a setting only after reading that setting for every object compared. A competitor's public ad proves only that it ran.
 - Tie each recommendation to a retrieved figure, the goal and the budget, and separate evidence-supported changes from experiments. Stopping unproductive spend is a valid recommendation. Change one factor at a time when you can.
+
+## Guardrails
+
+- Preconditions: the business, what is advertised, and the result needed are named, and every product fact in the copy is verified before creative work starts.
+- Forbidden: publishing or increasing budget on a carried-over choice — only publishing spends, and each of strategy, creative, preview and publishing is a separate approval covering only its own step; using an image, claim, logo or likeness whose advertising use has not been cleared; inventing product facts, prices or results for copy.
+- Stop conditions: the account binding returns a different advertiser than the one named, a claim cannot be verified, or the policy source prohibits the category or claim — stop that campaign element and name it.
+- Owner-escalation acts: the publish act itself and any budget are the user's acts under their approval; this skill plans, drafts and analyses, and spends nothing on its own authority.
+
+## Outputs
+
+- Artefacts: the campaign work of record — the plan (goal, audience, channel, budget as approved), the creative as approved, the preview, and the performance analysis with its figures and periods.
+- Homes: the ad platform account for campaign objects; drafts and analyses land in the home the task names.
+- Formats: copy as final text ready for the platform, figures in tables with source, period and currency named, and derived numbers with their arithmetic shown.
+- Verification: before publish, the exact creative, audience and spend are shown and approved as one preview; after publish, the live campaign is read back and reconciled against that preview.
+- Failure output: the element that failed (unverified claim, policy refusal, mismatched account) named with the campaign stopped at draft, never published on assumption.

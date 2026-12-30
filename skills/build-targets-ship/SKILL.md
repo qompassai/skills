@@ -1,7 +1,7 @@
 ---
 name: build-targets-ship
 description: >-
-  Build and ship project games/apps for Android, Linux, and
+  Build and ship estate games/apps for Android, Linux, and
   Windows from one deterministic core: where the three targets
   genuinely differ (windowing and input, packaging, GPU API,
   perf budgets, filesystem rules) and where a single practice
@@ -13,6 +13,10 @@ description: >-
   packaging route, or writing per-target UI/input guidance.
   Trigger keywords: cross-target, Android build, Windows PE,
   aarch64, rustup target, packaging, three-target proof.
+compatibility: Requires rustup with the std components for every target the battery names, and a host able to run the Linux, Windows and Android cross-compile checks the body proves.
+metadata:
+  origin_lane: modapp-skills-mcp-20261217
+  content_label: sfw
 ---
 
 # Cross-target build — Android / Linux / Windows
@@ -49,7 +53,7 @@ description: >-
 ### Packaging
 
 - **Linux:** a plain directory or tarball with a launcher
-  script is the project default; no installer framework.
+  script is the estate default; no installer framework.
 - **Windows:** a portable directory with the `.exe` at its
   root; PE32+ x86-64. Do not write to the install directory at
   runtime — per-user state goes to the user's data dirs.
@@ -62,7 +66,7 @@ description: >-
 ### Performance budgets
 
 - **Linux/Windows desktop:** budget against the weakest
-  desktop GPU the project supports; a scene that only runs on
+  desktop GPU the estate supports; a scene that only runs on
   the flagship card is not done.
 - **Android:** budget memory first (per-app caps are hard
   kills, not slowdowns), then thermals: a sustained-load scene
@@ -107,3 +111,18 @@ description: >-
   Windows (permissions) and Android (read-only) while passing
   on a Linux dev tree; surfaces must route state to per-user
   dirs from the first commit.
+
+## Guardrails
+
+- Preconditions: the title's frozen spec and census-gated inventory are in hand before any target build runs — content is spec-driven, and a build on ungated inventory proves nothing about what ships.
+- Forbidden: treating a freshness no-op as a cross-compile result — the trap is named in the body and a no-op is never reported as a pass; letting a target surface generate content at runtime where the other targets ship the frozen artefact; reporting one target's result as the three-target verdict.
+- Stop conditions: any target's check fails, or the census does not reconcile — stop the battery at that target and name it; later targets are not reported on an unverified hand-off.
+- Owner-escalation acts: choosing a new packaging route or store submission for a title is an Owner act; this skill builds and proves, it does not submit.
+
+## Outputs
+
+- Artefacts: the three-target build of record — per-target build and check results (Linux, Windows PE, Android aarch64 as the battery names them), the rustup target std check, and the shipped inventory with its hashes.
+- Homes: the title's own build and record homes as its project names them; readings land in the calling lane's record home.
+- Formats: per-target verdicts quoted separately, with counts and hashes exact as the tools returned them, never as an aggregate alone.
+- Verification: each target's artefact is produced by a real compile in this run (no freshness no-op), and the shipped inventory reconciles against the census before the build is reported.
+- Failure output: the failing target and step named verbatim, with the targets not run listed as not run, never passed by implication.

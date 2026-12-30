@@ -6,6 +6,11 @@ description: >
   best posting times, audits, drops, and what to post next. Use also for
   quick caption or hashtag requests for those accounts. Not for paid
   advertising, publishing, or simple lookups of a post or follower list.
+compatibility: Requires a social analytics service binding for performance questions on accounts the user owns or manages; writing help (captions, hashtags) needs no analytics binding.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'social-content-performance', method-only, 2026-12-17"
 ---
 
 # Social Content Performance
@@ -30,7 +35,7 @@ Approval discipline: analysis authorises nothing outward. It does not authorise 
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `social-content-performance`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `social-content-performance` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `social-content-performance`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `social-content-performance` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Route writing requests first
 
@@ -79,3 +84,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `social-
 - This data cannot predict earnings, views or followers, including where a young post will end up. When asked, or when a forecast is tempting, show past numbers and the period they cover instead.
 - If you cannot see or share what was asked for, say so and still help as far as you can, with a clearly labelled partial or similar answer, or a way for the user to find out.
 - Without shared business records, report engagement as engagement rather than business impact. Offer a follow-up review when results need time to mature, such as a video's views over its first week.
+
+## Guardrails
+
+- Preconditions: the account and the question are scoped first, and writing requests are routed as writing before any performance analysis starts.
+- Forbidden: analysing paid advertising, publishing, or looking up a single post or follower list under this skill — the description names those as other skills' work; claiming a cause from correlational performance data; retrying a consent, account-linking or eligibility denial, or working around it through another route — such errors are reported as they are.
+- Stop conditions: metrics arrive without their definitions, periods or counting conditions, or like cannot be compared with like — stop that comparison and name why the numbers are not comparable.
+- Owner-escalation acts: acting on a finding — publishing, editing a post, changing a campaign — needs its own request and approval; analysis authorises nothing outward.
+
+## Outputs
+
+- Artefacts: the analysis of record — the answer to the scoped question with reach, views, engagement or growth figures, the ranking or audit behind it, and the recommendation for what to post next where asked.
+- Homes: the calling conversation or the home the task names; nothing is published or changed by an analysis.
+- Formats: concise prose, tables and simple charts showing only the numbers a conclusion needs, each metric under the name, definition and period the service returned it with.
+- Verification: every derived number shows its arithmetic, rankings compare like with like, and each figure traces to the account and period it was returned for.
+- Failure output: the incomparable metric or access error named as returned, with the analysis issued as bounded to the comparable evidence.

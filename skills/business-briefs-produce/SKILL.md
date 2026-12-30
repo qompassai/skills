@@ -5,6 +5,11 @@ description: >
   that changes what the owner should do next, with date, source and next step.
   Use for a one-off business brief, a preview, or setting up and running a
   recurring brief on an approved schedule.
+compatibility: Requires a connected business account source for the one exact business briefed; recurring runs additionally require the scheduler binding and the recorded schedule choices.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'business-brief', method-only, 2026-12-17"
 ---
 
 # Business Brief
@@ -29,7 +34,7 @@ Approval discipline: the brief itself is read-only — no drafting for publicati
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `business-brief`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `business-brief` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `business-brief`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `business-brief` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Pin one business
 
@@ -84,3 +89,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `busines
 - Stay quiet only when every required source was checked, nothing useful changed, and the user chose quiet days. A required source that could not be checked is not a quiet success: report what could not be checked without implying all is well. When a required connection is missing, report the run as blocked on that connection and pause the brief until it is reconnected.
 - Change nothing about the schedule during a run. Schedule changes follow the setup flow and update the same job.
 - End an interactive brief with a few tappable next steps drawn from supported business work that follows from the finding — for example a post, comment replies, post results or advertising — plus recurring setup when no equivalent job exists. A tap is a chat reply; the schedule still needs its separate approval afterwards.
+
+## Guardrails
+
+- Preconditions: one exact-reference business is pinned, with at least one concrete fact about its offer, customers or goal, before any source is read.
+- Forbidden: saving live results to long-term memory, drafting for publication, sending, publishing or changing a budget from inside a brief — the brief is read-only; starting a recurring schedule from a preview — a schedule starts only on approval of the exact recorded choices; comparing figures whose source, item, measure, window, unit, currency or attribution differ.
+- Stop conditions: the sources disagree on which business they describe, or a figure's provenance cannot be stated — stop and name it rather than briefing on mixed records.
+- Owner-escalation acts: approving a recurring schedule's exact choices (business, sources, cadence, time, time zone, days, delivery) is the user's act; this skill proposes and, once approved, runs it.
+
+## Outputs
+
+- Artefacts: the brief of record — one short, decision-first brief per run, the finding that changes what the owner should do next, with date, source and next step; for recurring briefs, the per-run history the differ classifies.
+- Homes: the delivery home the approved choices name; run history in the scheduler binding's store.
+- Formats: a short scannable summary in the brief's established shape, figures only where fully comparable, each with its source and date.
+- Verification: every figure traces to its named source and run, and successive-run comparisons carry the differ's classification (new, unchanged, changed, incomparable, recorded) rather than a hand-made delta.
+- Failure output: the source or provenance gap named, with the brief issued as evidence-insufficient on that point instead of a finding.

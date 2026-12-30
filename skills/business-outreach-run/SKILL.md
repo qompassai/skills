@@ -5,6 +5,11 @@ description: >
   channel choice, consent and opt-out handling, message drafting, test sends,
   delivery reporting and follow-up. Use for newsletters, email or text
   campaigns, automations, win-back messages and small personal mailings.
+compatibility: Requires a customer records system binding holding contacts, consent and suppression state; sending additionally requires the mailbox or campaign platform binding for the approved channel.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'customer-outreach', method-only, 2026-12-17"
 ---
 
 # Customer Outreach
@@ -28,7 +33,7 @@ Approval discipline: show the user the final audience with its size, the exact c
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `customer-outreach`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `customer-outreach` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `customer-outreach`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `customer-outreach` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Choose the audience and channel
 
@@ -70,3 +75,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `custome
 - Read replies promptly and route each one to the person or tool that should answer it. Use a support inbox route only to send a customer reply that the customer-records binding cannot send.
 - Win back lapsed customers only within the consent they gave, and offer an easy way to update preferences rather than only unsubscribing.
 - Keep customer records inside the business's own tools. A general lesson about what worked may improve reusable instructions, but individual customer details do not belong in them.
+
+## Guardrails
+
+- Preconditions: the business account, the outcome wanted, and the audience are established, and the actual recipients are checked in the records system — membership in one segment or list does not prove membership in another.
+- Forbidden: sending, scheduling or activating anything before the final audience with its size, the exact content, the sender and the send time with its time zone are shown and approved; contacting anyone whose consent is unclear without checking with the user first; moving an audience to a new platform as a fallback for a failed send — that move is the user's decision.
+- Stop conditions: consent or suppression state cannot be established for part of the audience, or the platform's recipient set differs from the approved set — stop the send and name the discrepancy.
+- Owner-escalation acts: the send approval itself, and any audience move between platforms, are the user's acts; this skill prepares, and sends only inside an approval that names the exact send.
+
+## Outputs
+
+- Artefacts: the outreach of record — the approved audience with its size, the exact message as sent, the sender and send time, and the delivery report with replies and conversions at their correct denominators.
+- Homes: the campaign platform or mailbox binding for the send; drafts and reports land in the home the task names.
+- Formats: the message as final text, audience and delivery figures as counts with their denominators and periods named.
+- Verification: the sent set is read back from the platform and reconciled against the approved audience; delivery measures quote the platform's own counts, not the draft's.
+- Failure output: the failed or stopped send named with its stage (audience, consent, approval, platform) and nothing sent, stated plainly.
