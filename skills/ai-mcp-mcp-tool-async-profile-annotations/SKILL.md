@@ -1,14 +1,14 @@
 ---
 name: ai-mcp-mcp-tool-async-profile-annotations
 description: >-
-  Profile and cure MCP tool annotations on project MCP servers: the four hints
+  Profile and cure MCP tool annotations on estate MCP servers: the four hints
   (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with spec
   meanings and omitted-defaults (readOnly false, destructive true, idempotent
   false, openWorld true — so an unannotated pure read presents as a
   destructive open-world write), deriving each tool's true profile from its
   handler (filesystem writes and overwrites, network reach, repeat-call
-  effects), the collection failure shapes (blanket write profiles marking
-  deletes non-destructive, posture formulas whose idempotent rule degenerates,
+  effects), the fleet failure shapes (blanket write profiles marking deletes
+  non-destructive, posture formulas whose idempotent rule degenerates,
   read-only tools that write), and the caveat that annotations are hints,
   never guarantees. Use when annotating MCP tools, auditing or curing a
   server's annotation profile, writing a capability doc's §3 table, or
@@ -16,11 +16,14 @@ description: >-
   tools, tool annotations, readOnlyHint, destructiveHint, idempotentHint,
   openWorldHint, ToolAnnotations, annotation profile, spec defaults.
 license: Apache-2.0
+compatibility: Requires an estate MCP server under audit or authoring, with each tool's handler source available — a profile is derived from the handler, never from the tool's name or description alone.
+metadata:
+  content_label: sfw
 ---
 
 # MCP Tool Annotations — the profiling method
 
-One job: every tool on a project server carries all four annotation
+One job: every tool on an estate server carries all four annotation
 hints, set explicitly, and each hint's value is **derived from what
 the handler actually does** — never inherited from a blanket
 profile, a naming guess, or a posture formula nobody checked
@@ -30,25 +33,25 @@ against the code.
 
 Load this body first; open references on demand.
 
-- `references/failure-shapes.md` — the failure catalogue from
-  the 2026-12-11 collection capability-doc rollout (~40 servers probed
-  live): each failure shape with its named instances (
-  slipway-session, fathom, blender-gate, pratique,
+- `references/fleet-failure-shapes.md` — the failure catalogue from
+  the 2026-12-11 fleet capability-doc rollout (~40 servers probed
+  live): each failure shape with its named instances (bloch,
+  slipway, torogao-session, fathom, blender-gate, duenna, pratique,
   tackle, spina, meister, and the no-annotation cohort). Read it
   when auditing a server — match the server against the catalogue
   before profiling tool by tool.
 
-Sources : the capability-doc format spec §3
-(`~/user/files/format-bulleted.md` — the four hints' spec
+Sources of record: the capability-doc format spec §3
+(`~/workspace/user/files/format-bulleted.md` — the four hints' spec
 wording, defaults-when-omitted, and the hints-are-not-guarantees
 caveat, each with its MCP schema citation) and the rollout record
-(`records/`).
+(`~/workspace/mcp-capability-docs-rollout-20261211/RECORD.md`).
 Spec citations: [MCP schema —
 `ToolAnnotations`](https://modelcontextprotocol.io/specification/2026-07-28/schema)
 and [MCP —
 Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools).
 Companion skills: `ai-mcp-mcp-skill-async-apply-tiger-style` Rule 5 states the
-project's annotate-from-birth mandate and the declared-vs-detected
+estate's annotate-from-birth mandate and the declared-vs-detected
 gate; this skill owns the per-tool profiling method that produces
 values satisfying it.
 
@@ -59,7 +62,7 @@ values satisfying it.
 | `readOnlyHint` | If true, the tool does not modify its environment. | **false** |
 | `destructiveHint` | If true, the tool may perform destructive updates to its environment; if false, the tool performs only additive updates. Meaningful only when `readOnlyHint` is false. | **true** |
 | `idempotentHint` | If true, calling the tool repeatedly with the same arguments will have no additional effect on its environment. Meaningful only when `readOnlyHint` is false. | **false** |
-| `openWorldHint` | If true, the tool may interact with an "open world" of external entities; if false, its domain of interaction is closed. (The schema's own example: a web search tool's world is open; a memory tool's is not.) | **true** |
+| `openWorldHint` | If true, the tool may interact with an "open world" of external entities; if false, the tool's domain of interaction is closed. (The schema's own example: a web search tool's world is open; a memory tool's is not.) | **true** |
 
 **The consequence that makes this skill necessary:** the defaults
 are the worst-case reading. An unannotated tool presents as
@@ -68,8 +71,8 @@ readOnly **F** / destructive **T** / idempotent **F** / openWorld
 that annotates nothing presents **every pure read it serves** as
 exactly that, indistinguishable from its most dangerous write.
 The 2026-12-11 rollout found this on server after server: lupin,
-gunsmith, qonfig, broadside,
-theodolite, eigenstyle, and the engine (138 tools) carried no
+gunsmith, boudoir, netorare, qonfig, phaedrus, broadside,
+theodolite, eigenstyle, and ardor (138 tools) carried no
 annotations at all, so e.g. `broadside_status` (a pure read) was
 indistinguishable from `broadside_deploy` (an `rsync --delete` to
 the production target), and `config_parse` from `config_apply`
@@ -102,12 +105,12 @@ Any one of them → **F**. Traps the rollout caught:
 
 - A "verify" that appends a receipt on every call — and whose
   failed-verify receipt marks a hash ineligible for signing — is
-  a write (slipway_verify, annotated read-only: the collection's most
+  a write (slipway_verify, annotated read-only: the fleet's most
   dangerous single misannotation, because a client auto-approving
   read-only tools waves a state-changing call through on a
   certification gate).
 - A "classify" that stores its batch as session state is a write
-  (the tool classify_batch).
+  (duenna classify_batch).
 - An "export" that atomically overwrites a project file is a
   write even though it "reads the scene" (blender-gate
   scene_spec_export).
@@ -144,17 +147,17 @@ that refuse when the target exists. The spec's own contrast is
 
 **T** only when the repeat converges silently to the same state:
 re-applying the same replacement and landing on the same record
-( editrecord_replace — creation stamp preserved, no error,
+(bloch editrecord_replace — creation stamp preserved, no error,
 no additional effect). **F** when the repeat does anything more:
 
-- registers/files a second artefact under a fresh id (
+- registers/files a second artefact under a fresh id (bloch
   idea_register, memory_propose — a retry is a second entry);
 - appends another record, receipt, or audit line;
 - or **fails where the first call succeeded**. A repeat that
   returns a named refusal (`editrecord_not_found` on a second
   delete) is *not* idempotent under the spec wording — the
   refusal is information the caller must see, not a silent no-op
-  ( editrecord_remove stays F).
+  (bloch editrecord_remove stays F).
 - A mechanism can *earn* T: a server-side idempotency store keyed
   by caller-supplied keys makes repeat calls genuinely effect-free
   (tackle's 12 writes, mechanism-verified). The mechanism is the
@@ -168,7 +171,7 @@ sessions, loaded pack. **T** when it may reach an open set of
 external entities: arbitrary URLs, web search, remote hosts,
 third-party APIs, fetching caller-supplied addresses (eigenstyle
 ingest_sample can fetch an arbitrary URL — open). Borderline cases
-are decided by reach, not by where the code runs: its arm path
+are decided by reach, not by where the code runs: ache's arm path
 is openWorld T because it makes wire contact with a device, while
 its disarm path was justified the other way in its doc — record
 the reasoning either way; the rollout accepted per-tool reasoned
@@ -176,22 +179,22 @@ splits and rejected only unreasoned blanket values.
 
 ## Profiles, helpers, and the blanket trap
 
-Named profiles as code helpers are the project's working shape —
-'s `read()` = T/F/T/F and `write()` = F/F/F/F — and they are
-also the collection's most productive defect source. The rules:
+Named profiles as code helpers are the estate's working shape —
+bloch's `read()` = T/F/T/F and `write()` = F/F/F/F — and they are
+also the fleet's most productive defect source. The rules:
 
 1. **A blanket profile is a hypothesis per tool, not a verdict.**
    Every tool assigned a helper profile is individually checked
-   against the four questions. 's blanket `write()` was
+   against the four questions. bloch's blanket `write()` was
    right for five of seven writes — and wrong for the two that
    mattered most: editrecord_remove (deletes) and
    editrecord_replace (overwrites) both carried destructive F.
 2. **When one tool breaks the profile, add the profile it needs**
-   ('s cure: a third, destructive-write profile F/T/·/F) or
+   (bloch's cure: a third, destructive-write profile F/T/·/F) or
    a per-tool override. Never stretch the blanket to cover it.
 3. **A formula is a blanket with better PR.** Posture formulas
    that compute hints from a tool's class/posture degenerate
-   where a class is missing: the engine-session's formula, with no
+   where a class is missing: torogao-session's formula, with no
    export posture in its registry, reduced its idempotent rule to
    always-T and annotated the server's one mutation path
    (session_apply_op) idempotent T + destructive F. Any computed
@@ -223,7 +226,7 @@ also the collection's most productive defect source. The rules:
    order, one justification sentence per tool citing the code
    behaviour (the capability-doc §3 table's shape: tool, four
    values, justification).
-3. Match the server against `references/failure-shapes.md`
+3. Match the server against `references/fleet-failure-shapes.md`
    before concluding — the shapes repeat.
 4. Cure in code: explicit four-hint annotation per tool; helpers
    only where the per-tool check passed for every member.
@@ -234,5 +237,20 @@ also the collection's most productive defect source. The rules:
    a read declared as a write still teaches callers the wrong
    safety model (tiger-style Rule 5).
 6. Record the counts and every changed value (old → new) in the
-   server's capability doc §3 / pass record — a cure without the
+   server's capability doc §3 / lane record — a cure without the
    per-tool justifications is unverifiable later.
+
+## Guardrails
+
+- Preconditions: every tool in scope has its handler read before its profile is proposed, and all four hints are considered per tool — an omitted hint is a profile decision with the spec defaults named, not an oversight.
+- Forbidden: the blanket trap — assigning one profile formula across a server without per-handler derivation, or marking a deleting tool non-destructive; treating annotations as guarantees — they are hints, and no cure in this skill claims enforcement from them; profiling from names or descriptions without the handler.
+- Stop conditions: a handler cannot be read, or a tool's effects cannot be determined from its handler — stop that tool's profile and name it undetermined rather than guessing a profile.
+- Owner-escalation acts: changing a deployed server's annotation profile in production is an Owner act under that server's own authorization; this skill derives and proposes the profile.
+
+## Outputs
+
+- Artefacts: the annotation profile of record — per tool, the four hints with the handler evidence each value rests on, the omitted-default consequences where a hint is left unset, and the cure diff where a profile is corrected.
+- Homes: the calling lane's record home, or the server's capability doc §3 table where the audit serves one.
+- Formats: the four spec hint names and values exactly as specified, in a per-tool table a machine or reviewer can reconcile against tools/list output.
+- Verification: the proposed profile reconciles tool by tool against the server's live tools/list and each value traces to a named handler behaviour; a blanket assignment is itself a failing verification.
+- Failure output: the undetermined tool named with the handler evidence that was missing, never a guessed profile.

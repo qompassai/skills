@@ -2,7 +2,7 @@
 name: ai-mcp-mcp-task-async-author-task-surfaces
 description: >-
   Author MCP Tasks surfaces (the io.modelcontextprotocol/tasks
-  extension, SEP-2663, Stable 2026-07-28) on project MCP servers:
+  extension, SEP-2663, Stable 2026-07-28) on estate MCP servers:
   task-augmented tools/call returning CreateTaskResult with
   resultType "task", server-sole-decider negotiation, the -32021
   missing-capability refusal, the five-state lifecycle driven by
@@ -11,16 +11,20 @@ description: >-
   of an existing synchronous call to task-shape is never a
   default: it requires the standing rule's recorded
   trial-and-compare on the same workload first. Use when adding,
-  reviewing, or ruling fit for a Tasks surface on any collection MCP
+  reviewing, or ruling fit for a Tasks surface on any fleet MCP
   server, or when a call's duration or approval-wait shape is
   being considered for task conversion. Trigger keywords: MCP
   Tasks, SEP-2663, io.modelcontextprotocol/tasks, CreateTaskResult,
   task-augmented, tasks/get, long-running tool call.
+compatibility: Requires an estate MCP server under authoring or review, with the SEP-2663 specification and schema of record (Stable 2026-07-28) available as the primary source.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
-# MCP Tasks — the project authoring discipline (SEP-2663)
+# MCP Tasks — the estate authoring discipline (SEP-2663)
 
-One job: every task-shaped surface in this project is built the
+One job: every task-shaped surface in this estate is built the
 same way — a task is an augmentation of an ordinary `tools/call`,
 decided by the server per request, visible only to clients that
 declared the extension on that request, and driven through one
@@ -28,35 +32,35 @@ five-state lifecycle — and no existing synchronous call is
 converted to task-shape without the recorded trial-and-compare
 of §6 first.
 
-**Collection state (corrected 2026-12-12, MCP Tasks wiring pass;
-record: `records/`).**
-The paragraph this replaces claimed no project server was
+**Fleet state (corrected 2026-12-12, MCP Tasks wiring lane;
+record: `~/workspace/mcp-tasks-wiring-20261212/RECORD.md`).**
+The paragraph this replaces claimed no estate server was
 task-shaped; a firsthand census disproved it. Task-shaped and
 advertised: **fathom** (37 extraction-class tools; no approval
 hold — its policy engine gates before any task exists),
 **phlow** (`phlow_run`; operator-approval hold via
-`input_required`), **the engine** (localization jobs; the collection's
-one DURABLE store), **the tool** (finetune-class tools). The
+`input_required`), **ardor** (localization jobs; the fleet's
+one DURABLE store), **netorare** (finetune-class tools). The
 wannier template (rmcp/mcp-app-repo cell) ships the mechanism
 wired over rmcp 3.8.0's native `TaskManager` with a
 no-augmentation shipped policy and the two-shape comparison
-harness as gate tooling. One wide defect was found and
+harness as gate tooling. One fleet-wide defect was found and
 cured the same day: all four hand-rolled stores minted
 sequential task ids, contrary to SEP-2663's unguessable-id
 requirement; ids are now `task-` + 128-bit random hex
-everywhere. its named heavy tools are fit but unwired
+everywhere. Torogao's named heavy tools are fit but unwired
 (blocked on its MCP-features landing); model-gate/gguf-radar
 have no MCP server (CLIs) — no-fit; bunker is last (HTTP).
 
-Sources : the primary-source review of
+Sources of record: the primary-source review of
 `modelcontextprotocol/ext-tasks` in the sibling Apps skill
-(`skills/ai-mcp-mcp-app-async-author-app-surfaces/references/primary-sources.md`
+(`~/workspace/custom-skills/ai-mcp-mcp-app-async-author-app-surfaces/references/primary-sources.md`
 §6) — SEP-2663, Stable schema/spec revision 2026-07-28,
 `specification/2026-07-28/tasks.md` (911 lines), the 350-line
 schema per revision, and the TypeScript package
 `@modelcontextprotocol/ext-tasks` (requester/receiver halves,
-read for shape only; the project is Rust/rmcp). Licence:
-Apache-2.0; this skill's text is re-derived into project wording,
+read for shape only; the estate is Rust/rmcp). Licence:
+Apache-2.0; this skill's text is re-derived into estate wording,
 never copied, except for protocol identifiers, method names,
 and field names (facts, not expression). Where this skill and
 the Stable spec ever disagree, the spec governs and the
@@ -70,13 +74,13 @@ Load this body first; open references on demand.
   negotiation sequence, the `CreateTaskResult` shape, each of
   `tasks/get` / `tasks/update` / `tasks/cancel` and the status
   notifications, the five statuses and their transitions, the
-  TTL/poll discipline, and the error-handling chapter's project
+  TTL/poll discipline, and the error-handling chapter's estate
   reading (including `-32021` and the HTTP routing headers).
 - `references/conformance-tasks.md` — the acceptance mapping in
   depth: the TEN dedicated conformance scenarios named one by
   one, what each asserts, their `not_scored` status under
-  SEP-1730, and the project proof that substitutes until a suite
-  run against a task-shaped project server exists.
+  SEP-1730, and the estate proof that substitutes until a suite
+  run against a task-shaped estate server exists.
 
 ## 1. The fit test — when a call is task-shaped
 
@@ -113,7 +117,7 @@ calls convert only through §6.
    the extension **on the request** it wants task-eligible.
    Negotiation is per-request, not per-session: the same client
    may task one call and not the next. Modern-era-only: the
-   collection is modern-era-only ( protocol 2026-07-28); never
+   fleet is modern-era-only (D-113, protocol 2026-07-28); never
    implement a pre-2026 negotiation shape.
 2. **The server is the sole decider, per request.** A
    task-augmented `tools/call` (currently the ONLY task-eligible
@@ -138,7 +142,7 @@ calls convert only through §6.
    client-to-server updates (including multi-round-trip input,
    the MRTR composition), `tasks/cancel` requests cancellation.
    Statuses are exactly: `working`, `input_required`,
-   `completed`, `failed`, `cancelled`. No project-coined status
+   `completed`, `failed`, `cancelled`. No estate-coined status
    values; a state that does not fit the five is a design error,
    not a sixth status.
 6. **Carry the TTL/poll discipline on every task.** Each task
@@ -161,8 +165,8 @@ calls convert only through §6.
    link on the tool definition, unchanged. Nothing in Tasks
    changes a read-only surface, its CSP, or its degradation
    rule. HTTP transports additionally carry the spec's routing
-   headers for task requests; project servers are stdio today,
-   so that part binds the first HTTP-serving pass, which names
+   headers for task requests; estate servers are stdio today,
+   so that part binds the first HTTP-serving lane, which names
    it in its record.
 
 ## 3. Structural degradation — the Tasks form
@@ -183,7 +187,7 @@ failure-mode axis.)
 
 ## 4. Era-guard note
 
-Modern-era-only project servers sit behind an era guard that
+Modern-era-only estate servers sit behind an era guard that
 answers non-forwarded methods itself (see the Apps skill §5 for
 the guard's history). A Tasks build adds three methods plus
 notifications to the surface: audit the guard's forward list
@@ -202,7 +206,7 @@ frozen requirement sets, and Tasks is no exception: all ten of
 its dedicated conformance scenarios sit `not_scored`/extension
 in the 2026-07-28 requirement set, pending against the reference
 fixture. `not_scored` does not mean unproven — it means the
-project proof substitutes, and the substitution is named.
+estate proof substitutes, and the substitution is named.
 
 A Tasks surface is done when **all** of these pass, with the
 numbers recorded (§7):
@@ -214,12 +218,12 @@ numbers recorded (§7):
    `tasks-mrtr-input`, `tasks-request-headers`,
    `tasks-dispatch-and-envelope`, `tasks-status-notifications`,
    `tasks-required-task-error`, `tasks-mrtr-composition`. The
-   pass's record states, per scenario, whether it was run
+   lane's record states, per scenario, whether it was run
    against the official harness (a separate harness act — the
-   suite speaks HTTP to a URL endpoint; project servers are
-   stdio and era-guarded) or covered by the project proof below,
+   suite speaks HTTP to a URL endpoint; estate servers are
+   stdio and era-guarded) or covered by the estate proof below,
    and never claims a suite run that did not happen.
-2. **The project two-shape protocol proof** — a scripted stdio
+2. **The estate two-shape protocol proof** — a scripted stdio
    client driving the real binary, in the Apps proof's shape:
    a *negotiated session* (declares the extension: the call
    returns `CreateTaskResult`, the lifecycle walks
@@ -238,7 +242,7 @@ numbers recorded (§7):
 
 ## 6. Standing rule — extension adoption is additive; conversion is trial-and-compare
 
-(user discipline addendum, 2026-12-09 21:07 PT: "if it
+(Owner discipline addendum, 2026-12-09 21:07 PT: "if it
 makes sense to change tool calls to extensions/tasks/etc with
 the mcp app please trial and compare first." This rule binds
 the whole extensions-skill family, not only this skill; every
@@ -266,7 +270,7 @@ the conversion the addendum's "tasks/etc" names first.)
   and disconnect; for Tasks this includes the `-32021`
   missing-capability path and task TTL / polling behaviour).
 - **The comparison is recorded BEFORE the conversion**, in the
-  pass's record, and the conversion happens only where the
+  lane's record, and the conversion happens only where the
   comparison favours it. A conversion with no recorded
   comparison is not a completed conversion; it is reverted or
   held until the comparison exists.
@@ -280,7 +284,7 @@ the conversion the addendum's "tasks/etc" names first.)
 
 ## 7. The per-server record shape
 
-Every Tasks pass — fit or no-fit — lands one entry in its
+Every Tasks lane — fit or no-fit — lands one entry in its
 commissioning record carrying:
 
 - **Fit verdict** — FIT or NO-FIT, with the §1 reason either
@@ -288,7 +292,7 @@ commissioning record carrying:
 - **Task-eligible calls** — the calls made task-eligible, and
   for each, whether it is new (additive) or a conversion (with
   the §6 comparison cited by name).
-- **Base commit** and **branch** — in the server's the workstation mirror
+- **Base commit** and **branch** — in the server's primo mirror
   (local commits only; no pushes, no /opt refreshes — those are
   separate acts).
 - **Gate numbers** — the §5 proof results and battery counts,
@@ -299,5 +303,20 @@ commissioning record carrying:
   byte-identical (the comparison actually performed, not
   asserted by design).
 - The **template/skill state built from** — this skill and the
-  family templates where they exist; a task that predates them
+  family templates where they exist; a lane that predates them
   says so.
+
+## Guardrails
+
+- Preconditions: the call being shaped has passed the fit test in the body — it is genuinely long-running or approval-held — and the trial-and-compare standing rule has been honoured before any existing synchronous call is converted to task shape.
+- Forbidden: converting a synchronous call to task shape by default or by habit — conversion requires the standing rule's recorded trial-and-compare on the same workload first; weakening the -32021 missing-capability refusal or the server-sole-decider negotiation to make a surface pass; presenting an extension surface as core-protocol required.
+- Stop conditions: the fit test fails, or the conformance acceptance scenarios do not pass — stop and name it; the surface stays synchronous or unshipped rather than shipping an unproven task shape.
+- Owner-escalation acts: adopting a new protocol extension into the estate baseline is an Owner act under the standing rule; this skill authors surfaces under the extensions already adopted.
+
+## Outputs
+
+- Artefacts: the authored surface of record — the task-augmented tool definition (CreateTaskResult with resultType task), its five-state lifecycle wiring (tasks/get, tasks/update, tasks/cancel), ttlMs and pollIntervalMs values, the era-guard note, and the per-server record in the shape the body names, plus the conformance acceptance result.
+- Homes: the server tree under authoring, in the homes its own record names; the per-server record lands beside that server's capability record.
+- Formats: the MCP Tasks wire shapes exactly as specified (method names, resultType, lifecycle states), with the conformance result filed as structured evidence, not prose alone.
+- Verification: the conformance acceptance scenarios pass against the authored surface, and every wire identifier reconciles against the specification of record before the surface is reported done.
+- Failure output: the failing scenario or fit-test verdict verbatim, naming the call or state it failed on.

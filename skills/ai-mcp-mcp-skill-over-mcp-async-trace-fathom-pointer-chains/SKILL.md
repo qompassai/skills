@@ -9,18 +9,22 @@ description: >-
   the snapshot → scan → rescan workflow that survives a
   target restart, module-relative chain forms, and the
   determinism discipline of pointermap artefacts. Use when
-  a task needs a stable route to a value whose address
+  a lane needs a stable route to a value whose address
   moves every run — a field that must be re-found after
   relaunch, or a chain to hand to the dissect (L3) or
-  patch (L6) tasks. Trigger keywords: pointermap_snapshot,
+  patch (L6) lanes. Trigger keywords: pointermap_snapshot,
   pointer_scan, pointer_rescan, session_table, pointer
   chain, pointermap, rescan, fathom_pointers.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains — pointer chains over the seat
 
 The orchestration layer over fathom's pointer family (CE
-programme pass L2, landed 2026-12-18, fathom 0.4.0). The
+programme lane L2, landed 2026-12-18, fathom 0.4.0). The
 tools are composite; this skill carries the procedure: how
 a chain is found, why it survives a restart, and how it is
 carried between sessions.
@@ -31,7 +35,7 @@ Every target is a **seat-session handle** (`seat-…`) issued
 by the operator for a process running in the isolated
 seat; a bare PID is never a target and refuses. Pointer
 work observes — the pointer family never writes target
-memory (writes belong to the patch pass, L6, through its
+memory (writes belong to the patch lane, L6, through its
 own discipline).
 
 ## The workflow
@@ -107,3 +111,18 @@ survive anything.
   admits genuine alternate routes through unrelated
   structures. Tighten the window before doubting the
   engine; exactness claims belong to tight windows.
+
+## Guardrails
+
+- Preconditions: a seat-session handle for the running target is in hand — never a bare PID — and the workflow order is held (snapshot, then scan, then rescan) because a chain's claim rests on that order.
+- Forbidden: presenting a chain as stable before the rescan leg has run, or conflating via-core and backing-file stamps where the family distinguishes them; carrying a chain between sessions in anything but the fathom-session-table/1 artefact the skill names; inventing a tool, argument, or schema.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the chain acts of record — the deterministic pointermap snapshot, scanned chains in module-relative form, rescan re-resolutions after a restart, and the session-table artefact carrying chains between sessions.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: a chain's stability claim reconciles against its rescan result; pointermap determinism is verified by re-derivation or hash before a chain built on it is handed on.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

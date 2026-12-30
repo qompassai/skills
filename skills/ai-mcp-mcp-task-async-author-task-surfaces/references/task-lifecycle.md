@@ -2,10 +2,10 @@
 
 Detail behind §2 of the body. Source: the primary-source review
 of `modelcontextprotocol/ext-tasks` recorded in the Apps skill's
-`references/primary-sources.md` §6 (spec
+`~/workspace/custom-skills/ai-mcp-mcp-app-async-author-app-surfaces/references/primary-sources.md` §6 (spec
 `specification/2026-07-28/tasks.md`, 911 lines; schema 350 lines
 per revision; TS package `@modelcontextprotocol/ext-tasks`).
-Re-derived project wording; protocol identifiers, method names,
+Re-derived estate wording; protocol identifiers, method names,
 and field names are facts, not expression.
 
 ## Negotiation
@@ -26,7 +26,7 @@ and field names are facts, not expression.
 - `tools/call` is currently the ONLY task-eligible method.
 - A task-shaped response is a `CreateTaskResult` with
   `resultType: "task"` in place of the ordinary tool result.
-  The polymorphic result type is the wire change; its
+  The polymorphic result type is the wire change; the tool's
   eventual result payload is unchanged in kind.
 
 ## Lifecycle methods and notifications
@@ -63,9 +63,9 @@ be there when it arrives.
 ## HTTP routing headers
 
 The spec's error/routing chapter defines HTTP routing headers
-for task requests. Project servers are stdio and era-guarded
+for task requests. Estate servers are stdio and era-guarded
 today, so this binds no current build; the first HTTP-serving
-Tasks pass implements it and names it in its record (the
+Tasks lane implements it and names it in its record (the
 conformance scenario `tasks-request-headers` is the mapping
 point).
 

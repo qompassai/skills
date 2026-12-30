@@ -2,11 +2,24 @@
 name: ai-mcp-mcp-skill-over-mcp-async-trace-fathom-ghidra-xrefs
 description: >-
   Trace cross-references in a Ghidra program through fathom: read references into and out of an address, census defined data items (plain and ranked by referencedness), and assert or retract memory references by exact from/to pair. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `add_memory_reference`, `get_xrefs_from`, `get_xrefs_to`, `list_data_items`, `list_data_items_by_xrefs`, `remove_reference`. Use when references into or out of an address must be read, defined data items must be censused or ranked by how referenced they are, or a memory reference must be added or removed in a Ghidra program through fathom. Trigger keywords: get_xrefs_to, get_xrefs_from, list_data_items, list_data_items_by_xrefs, add_memory_reference, remove_reference, ghidra xrefs, cross-references.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - add_memory_reference
+    - get_xrefs_from
+    - get_xrefs_to
+    - list_data_items
+    - list_data_items_by_xrefs
+    - remove_reference
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom ghidra xrefs — references and data items
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +57,7 @@ Add a memory reference between two addresses (Execute; transactional G2 mutation
 | `to` | string | yes | — |
 | `type` | string | no | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 add_memory_reference({
@@ -76,7 +89,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). add_memory_reference 1/1 PASS: the self-reference recorded commits with 'reference=401000->401000'.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). add_memory_reference 1/1 PASS: the self-reference recorded commits with 'reference=401000->401000'.
 
 ---
 ## `get_xrefs_from`
@@ -99,7 +112,7 @@ References recorded from one address (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 get_xrefs_from({
@@ -130,7 +143,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_xrefs_from 1/1 PASS: the from-census at entry is empty with matched 0 — the honest negative.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_xrefs_from 1/1 PASS: the from-census at entry is empty with matched 0 — the honest negative.
 
 ---
 ## `get_xrefs_to`
@@ -153,7 +166,7 @@ References to one address, with referencing functions (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 get_xrefs_to({
@@ -175,7 +188,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`get_xrefs_from`** — the opposite direction; entry's to-census holds the EXTERNAL + header DATA refs while its from-census is empty.
-- **`get_function_xrefs (ghidra read family, sibling pass)`** — function-scoped both-directions census; this tool is address-scoped, one direction.
+- **`get_function_xrefs (ghidra read family, sibling lane)`** — function-scoped both-directions census; this tool is address-scoped, one direction.
 
 ### Failure modes
 
@@ -184,7 +197,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_xrefs_to 1/1 PASS: the to-census at entry holds exactly the EXTERNAL entry-point ref and the DATA ref from 00400018 (matched 2).
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_xrefs_to 1/1 PASS: the to-census at entry holds exactly the EXTERNAL entry-point ref and the DATA ref from 00400018 (matched 2).
 
 ---
 ## `list_data_items`
@@ -206,7 +219,7 @@ Defined data items with types, values, and reference counts (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_data_items({
@@ -235,7 +248,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_data_items 1/1 PASS: the fixture holds exactly 2 defined data items (Elf64_Ehdr 64 B; Elf64_Phdr[1] with 1 reference).
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_data_items 1/1 PASS: the fixture holds exactly 2 defined data items (Elf64_Ehdr 64 B; Elf64_Phdr[1] with 1 reference).
 
 ---
 ## `list_data_items_by_xrefs`
@@ -257,7 +270,7 @@ Defined data items ranked by references to them (paged)
 | `offset` | integer | no | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_data_items_by_xrefs({
@@ -286,7 +299,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_data_items_by_xrefs 1/1 PASS: the ranking is by descending reference count: the 1-reference phdr array precedes the 0-reference header.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). list_data_items_by_xrefs 1/1 PASS: the ranking is by descending reference count: the 1-reference phdr array precedes the 0-reference header.
 
 ---
 ## `remove_reference`
@@ -308,7 +321,7 @@ Remove the references between two addresses (Execute; transactional G2 mutation 
 | `target` | string | yes | Path under a configured target root |
 | `to` | string | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 remove_reference({
@@ -340,4 +353,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). remove_reference 1/1 PASS: the setup-added self-reference removed commits with 'reference!=removed:401000->401000'.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). remove_reference 1/1 PASS: the setup-added self-reference removed commits with 'reference!=removed:401000->401000'.
+
+## Guardrails
+
+- Preconditions: a real Ghidra program is open under the server's configured roots, and any reference asserted or retracted names its exact from/to pair before the call.
+- Forbidden: asserting or retracting a reference by approximate address, or presenting a data-item census ranking as a reference proof — the census ranks by referencedness and the xref reads are the proof; inventing a tool, argument, or schema.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the xref readings and acts of record — references into and out of an address, the defined-data-item census plain and ranked by referencedness, and memory-reference add and remove results by exact pair.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: an added or removed reference is verified by re-reading the xrefs for that pair; census counts reconcile against the program's data-item listing.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

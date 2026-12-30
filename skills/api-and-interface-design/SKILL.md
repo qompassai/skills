@@ -1,6 +1,9 @@
 ---
 name: api-and-interface-design
 description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
+compatibility: Requires the codebase or module under design to be available for reading — boundaries are designed against the real callers and contracts, not in the abstract.
+metadata:
+  content_label: sfw
 ---
 
 # API and Interface Design
@@ -27,7 +30,7 @@ This means: every public behavior — including undocumented quirks, error messa
 
 - **Be intentional about what you expose.** Every observable behavior is a potential commitment.
 - **Don't leak implementation details.** If users can observe it, they will depend on it.
-- **Plan for deprecation at design time.** Removing something users depend on is itself a design act: announce it, provide the migration path, and keep the old behaviour alive until consumers have moved. (This bullet previously pointed at a `deprecation-and-migration` companion skill; no such artefact exists in the project, so the reference was removed on 2026-12-01 — see PROVENANCE.md.)
+- **Plan for deprecation at design time.** Removing something users depend on is itself a design act: announce it, provide the migration path, and keep the old behaviour alive until consumers have moved. (This bullet previously pointed at a `deprecation-and-migration` companion skill; no such artefact exists in the estate, so the reference was removed on 2026-12-01 — see PROVENANCE.md.)
 - **Tests are not enough.** Even with perfect contract tests, Hyrum's Law means "safe" changes can break real users who depend on undocumented behavior.
 
 ### The One-Version Rule
@@ -365,3 +368,18 @@ After designing an API:
 - [ ] A reused key with a different payload fails loudly rather than replaying the wrong response
 - [ ] The in-flight-duplicate response is a deliberate choice (409, wait, or 202) rather than whatever falls out
 - [ ] Key retention outlives the longest retry path, including dead-letter replay
+
+## Guardrails
+
+- Preconditions: the interface's consumers are identified before the contract is proposed, and the design follows the body's core principles for the API style in question (REST, GraphQL, or module type contracts).
+- Forbidden: breaking a published contract silently — a breaking change is named as breaking with its migration, never slipped in as a refinement; designing a boundary that leaks an internal type or storage shape as the public contract; presenting a rationalization the body lists under Common Rationalizations as a design reason.
+- Stop conditions: a red flag from the body's list appears and cannot be designed out — stop and name it rather than shipping the flagged shape; consumer impact of a change cannot be established from the code available.
+- Owner-escalation acts: breaking or retiring a public interface other teams or users depend on is an Owner act; this skill designs and proposes, and names the break where one is unavoidable.
+
+## Outputs
+
+- Artefacts: the design of record — the proposed interface or endpoint contract (paths, methods, type contracts, error shapes as the body's patterns name them), the boundary rationale, and any breaking-change notice with its migration.
+- Homes: the calling project's design record or the destination the task names; no artefact is published by this skill itself.
+- Formats: the contract in the notation the codebase uses (typed signatures, endpoint tables, schema blocks), precise enough for a consumer to code against without reading the implementation.
+- Verification: the design passes the body's Verification checklist, and every contract element traces to a named consumer need; an element no consumer needs is removed, not kept speculatively.
+- Failure output: the red flag or unverifiable consumer impact named verbatim, with the design stopped at that element.

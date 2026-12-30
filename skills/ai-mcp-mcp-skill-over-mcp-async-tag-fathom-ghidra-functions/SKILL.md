@@ -2,18 +2,34 @@
 name: ai-mcp-mcp-skill-over-mcp-async-tag-fathom-ghidra-functions
 description: >-
   Work Ghidra function tags through fathom: define tags, apply and remove them per function or in batch, comment tag definitions, and query both directions — a function's tags, and the functions carrying a tag. Covers 9 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `add_function_tag`, `batch_add_function_tags`, `batch_remove_function_tags`, `create_function_tag`, `get_function_tags`, `list_function_tags`, `remove_function_tag`, `search_functions_by_tag`, `set_function_tag_comment`. Use when functions in a Ghidra program need tagging or untagging, a tag must be defined or commented, the tags on a function must be read, or the functions carrying a tag must be found through fathom. Trigger keywords: create_function_tag, add_function_tag, batch_add_function_tags, search_functions_by_tag, get_function_tags, list_function_tags, ghidra function tags.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - add_function_tag
+    - batch_add_function_tags
+    - batch_remove_function_tags
+    - create_function_tag
+    - get_function_tags
+    - list_function_tags
+    - remove_function_tag
+    - search_functions_by_tag
+    - set_function_tag_comment
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom ghidra tagging — function tags
 
-> Folded family skill. Coverage is per tool — every tool below carries a
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries a
 > one-line summary, and its full section (call shape, worked example,
 > verification, near-miss neighbours, failure modes, proof) lives in
 > `references/tool-catalogue.md`; the layer's coverage index maps each
-> tool to this skill. Generated from the tools' live schemas (fathom 0.9.9,
-> tools/list of 2026-12-19) plus reviewed operator enrichment. Where
-> this file and the live server disagree, the live server wins —
-> re-derive with `session_info` and a fresh tools/list.
+> tool to this skill. Generated from the tools' live schemas (fathom
+> 0.9.9, tools/list of 2026-12-19) plus reviewed operator enrichment.
+> Where this file and the live server disagree, the live server
+> wins — re-derive with `session_info` and a fresh tools/list.
 
 Function tags are this family's one citizen, seen from four sides: definition (create_function_tag, set_function_tag_comment), application (add_function_tag, remove_function_tag, and the batch pair), and the two read directions (get_function_tags from a function to its tags; list_function_tags for the defined roster; search_functions_by_tag from a tag to its functions). The definition/application distinction is the family's spine: a tag can be defined and applied nowhere, applied and later removed while its definition survives, and commented at the definition level where the comment travels with the tag rather than sitting on any one function. Search is exact and case-sensitive — a near-spelling is a different tag with an honestly empty result.
 
@@ -75,3 +91,18 @@ Functions carrying one tag (exact, case-sensitive; paged) Full section: `referen
 ## `set_function_tag_comment`
 
 Set a function tag's comment (Execute; G2) Full section: `references/tool-catalogue.md`.
+
+## Guardrails
+
+- Preconditions: a real Ghidra program is open under the server's configured roots, and each tag acted on is the tag the task names — batch operations name their full function set before they run.
+- Forbidden: tagging or untagging functions outside the named set, or presenting a batch result as per-function verified without reading the tags back; defining a tag that duplicates an existing tag's meaning under a new name without naming the overlap; inventing a tool, argument, or schema.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: deleting or redefining a tag definition in use across a programme is an Owner-escalation act, never a cleanup step inside a tagging run.
+
+## Outputs
+
+- Artefacts: the tagging acts of record — tag definitions and their comments, per-function and batch apply and remove results, and both query directions (a function's tags, and the functions carrying a tag).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: an apply or remove is verified by reading the function's tags back; a batch result reconciles function by function against the named set.
+- Failure output: the tool's refusal verbatim, naming the target it failed on
