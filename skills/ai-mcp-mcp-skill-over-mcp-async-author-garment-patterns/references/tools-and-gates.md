@@ -7,7 +7,7 @@
 - Fit: `PatternDoc::fit` over a `PosedFigure`; bend law ≥20° requires a
   bend line at the joint distance (±2 mm) plus ease coverage; refusals
   `GTM-PATTERN-BEND`, `GTM-PATTERN-FIT`, `GTM-PATTERN-CLASS`.
-- Closed SFW class vocabulary: bodice-front, bodice-back, sleeve,
+- Closed class vocabulary: bodice-front, bodice-back, sleeve,
   skirt-panel, trouser-leg, collar, cuff.
 - Landing gate: package suite green under the project heavy broker,
   including the four adversarial refusals by name.

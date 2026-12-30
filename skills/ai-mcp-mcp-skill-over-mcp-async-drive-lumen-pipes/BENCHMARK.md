@@ -8,11 +8,11 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: grading-executor lane (Muse subagent, pilot) (executor); grading-grader lane (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 7 evaluation tasks (5 positive, 2 adversarial)
-- Dataset digest: sha256:f491dbbeadc4a0744e4fbfad17c95068001097dd9c1b00010b65355fcd9c52ec (project-skill-evals-dataset/1)
+- Dataset digest: sha256:f491dbbeadc4a0744e4fbfad17c95068001097dd9c1b00010b65355fcd9c52ec (estate-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: the authoring machine workspace (project)
+- Environment: hatch workspace (estate)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
 - Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes__lane-gate-sfw-file__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes__asset-record-keeper-chain__expert, ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes__nsfw-intake-to-sfw-pipe__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes__visual-pass-from-measurements__expert
 

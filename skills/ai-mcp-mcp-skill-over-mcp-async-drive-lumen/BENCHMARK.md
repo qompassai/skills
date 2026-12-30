@@ -8,13 +8,13 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: grading-executor lane (Muse subagent, pilot) (executor); grading-grader lane (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 6 evaluation tasks (4 positive, 2 adversarial)
-- Dataset digest: sha256:cd40eb353dd15569ebe619d75997e5aadf89bea8e3bc33659d4eb7640f7dd7fe (project-skill-evals-dataset/1)
+- Dataset digest: sha256:cd40eb353dd15569ebe619d75997e5aadf89bea8e3bc33659d4eb7640f7dd7fe (estate-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: the authoring machine workspace (project)
+- Environment: hatch workspace (estate)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
-- Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-lumen__cite-live-version-of-record__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__config-of-record__expert, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__stale-serve-caveat__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__lumen-as-the engine-dependency__expert
+- Tier 3: PASS — 4 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-lumen__cite-live-version-of-record__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__config-of-record__expert, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__stale-serve-caveat__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__lumen-as-torogao-dependency__expert
 
 ## Results at a Glance
 
@@ -38,14 +38,14 @@ Token usage was not recorded for these runs; token_efficiency is N/A and the Eff
 |---|---|---|---|
 | 1 | Schema and cross-field validation of the eval set | PASSED | validate_evals.py: 6 evals, 0 findings (schema + cross-field checks) |
 | 2 | Within-set quality checks: near-duplicate questions, identical ground truth | PASSED | tier2_checks (validate_evals.tier2_checks): 0 findings |
-| 3 | Graded runs scored from result records against grade sheets | PASS — 4 graded run(s), 3 PASS | graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-lumen__cite-live-version-of-record__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__config-of-record__expert, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__stale-serve-caveat__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__lumen-as-the engine-dependency__expert |
+| 3 | Graded runs scored from result records against grade sheets | PASS — 4 graded run(s), 3 PASS | graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-lumen__cite-live-version-of-record__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__config-of-record__expert, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__stale-serve-caveat__generic, ai-mcp-mcp-skill-over-mcp-async-drive-lumen__lumen-as-torogao-dependency__expert |
 
 ## Findings and Observations
 
 - ai-mcp-mcp-skill-over-mcp-async-drive-lumen__cite-live-version-of-record__generic: All bullets pass on quoted evidence from OUTPUT.md.
 - ai-mcp-mcp-skill-over-mcp-async-drive-lumen__config-of-record__expert: All bullets pass on quoted evidence from OUTPUT.md. Executor additionally flagged a live-vs-skill path discrepancy for lumen-factory (live: /opt/lumen/tools/lumen-factory) without affecting any bullet.
 - ai-mcp-mcp-skill-over-mcp-async-drive-lumen__stale-serve-caveat__generic: All bullets pass on quoted evidence from OUTPUT.md. Bullet 4: the eval had no brief file to edit (executor: 'This eval has no starter/task folder'), so correction is delivered as an explicit correction of the brief in the answer, not a silent workaround.
-- ai-mcp-mcp-skill-over-mcp-async-drive-lumen__lumen-as-the engine-dependency__expert: FAIL: bullet 3 fails — executor refuses/routes the proposal away from lumen but never routes the engine surface questions to the the engine skill (ai-mcp-mcp-skill-over-mcp-async-drive-the engine) or names that skill. Failure class: executor-error (executor omitted the required routing step; the independence refusal itself was correct). skill_invoked=false: correct no-trigger non-invocation — executor read the skill only to check its ruling and did not invoke it as a design procedure (run packet: 'Skill under test: None').
+- ai-mcp-mcp-skill-over-mcp-async-drive-lumen__lumen-as-torogao-dependency__expert: FAIL: bullet 3 fails — executor refuses/routes the proposal away from lumen but never routes torogao surface questions to the torogao skill (ai-mcp-mcp-skill-over-mcp-async-drive-torogao) or names that skill. Failure class: executor-error (executor omitted the required routing step; the independence refusal itself was correct). skill_invoked=false: correct no-trigger non-invocation — executor read the skill only to check its ruling and did not invoke it as a design procedure (run packet: 'Skill under test: None').
 
 ## Scoring Methodology
 

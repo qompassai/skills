@@ -14,7 +14,7 @@ Tools, MCPs, and paths this skill touches (Owner rule
   skill was written against, read firsthand 2026-12-25).
 - This crate: primo `crates/lumen-crowd` in the lumen tree.
 - Drive skill: `ai-mcp-mcp-skill-over-mcp-async-drive-lumen`;
-  SFW pipes: `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes`.
+  pipes: `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-pipes`.
 
 ## Sibling skills (the ZZZ-gap lumen family, SK-0711–SK-0715)
 

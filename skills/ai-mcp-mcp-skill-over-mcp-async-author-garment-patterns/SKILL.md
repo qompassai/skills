@@ -1,7 +1,7 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns
 description: >-
-  Author garment patterns as data for lumen characters: panels in absolute millimetres under the garment-pattern/1 format, sew pairs verified for edge-length agreement at parse time, a per-panel bind-or-simulate placement decision, and bend-at-joint fit checks over a posed figure. The panel class vocabulary is closed and SFW-only. Use when a garment must be specified, sewn, and fitted measurably instead of sculpted by eye. Trigger keywords: lumen-garment, garment-pattern/1, PatternDoc, GTM-PATTERN, sew pair, bend line, bind simulate.
+  Author garment patterns as data for lumen characters: panels in absolute millimetres under the garment-pattern/1 format, sew pairs verified for edge-length agreement at parse time, a per-panel bind-or-simulate placement decision, and bend-at-joint fit checks over a posed figure. The panel class vocabulary is closed. Use when a garment must be specified, sewn, and fitted measurably instead of sculpted by eye. Trigger keywords: lumen-garment, garment-pattern/1, PatternDoc, GTM-PATTERN, sew pair, bend line, bind simulate.
 compatibility: Requires the lumen-garment crate (garment-pattern/1 format; crates/lumen-garment in the lumen tree) for the PatternDoc parse and fit gates.
 metadata:
   content_label: sfw
@@ -30,7 +30,7 @@ decisions are spec data that either parses and fits, or refuses by name.
   garment-wide default to hide behind.
 - The panel-class vocabulary is closed: bodice-front, bodice-back,
   sleeve, skirt-panel, trouser-leg, collar, cuff. Any other class refuses
-  by name (`GTM-PATTERN-CLASS`). The vocabulary is SFW-only, completely —
+  by name (`GTM-PATTERN-CLASS`). The vocabulary is closed, completely —
   no other garment class exists in this tree in any form.
 
 ## Procedure
@@ -71,7 +71,7 @@ attached in this system.
 - Preconditions: the pattern is authored as garment-pattern/1 data in absolute millimetres and the posed figure it fits is the one the task names.
 - Forbidden: sculpting a garment by eye instead of specifying it as data; converting units silently inside the workflow (a panel in any unit but mm is a defect); using a panel class outside the closed vocabulary; presenting the posed-figure abstraction as a skinned factory mesh.
 - Stop conditions: a sew pair disagrees in edge length beyond 1 mm, or a panel covering a chain bent ≥20° declares no bend line — the document refuses by name and the refusal is the result, not a prompt to relax the gate.
-- Owner-escalation acts: attaching a cloth solver (the `simulate` decision) and pattern-to-mesh draping stay follow-on acts under their own authorization; SFW-only — a pattern outside the SFW scope is not authored under this skill.
+- Owner-escalation acts: attaching a cloth solver (the `simulate` decision) and pattern-to-mesh draping stay follow-on acts under their own authorization; a pattern outside this skill's scope is not authored under this skill.
 
 ## Outputs
 

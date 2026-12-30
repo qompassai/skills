@@ -5,7 +5,7 @@ Moved verbatim from SKILL.md (2026-12-24, maintenance-suite SKILL_TOO_LONG cure)
 
 The Nov-3 pipes above are the content layer. Lumen is also an
 engine, and the engine era is now the larger surface. **Lumen's
-version  is 0.4.0** — the installed binary's live
+version of record is 0.4.0** — the installed binary's live
 probe (2026-12-16; binary sha256 `80613b68…`, unchanged since;
 `--version` re-read as 0.4.0 on 2026-12-19). ~~The 0.2.0
 "dev register" figure this section previously carried~~ is
@@ -17,29 +17,29 @@ at lumen main `29b0174` — the /opt reinstall that closes it
 has not run. Serve state, 2026-12-19: a fresh stdio probe of
 the installed binary was refused at startup by the live
 config (`ProfileRootInvalid` — the profile roots in
-the workstation `~/.config/lumen/lumen.toml` were migrated 2026-12-16
+primo `~/.config/lumen/lumen.toml` were migrated 2026-12-16
 from `~/.local/share/atelier/…` to `~/.local/share/lumen/…`,
 a tree that does not exist); the binary itself starts and
 answers under a clean config. Tool counts below therefore
-rest on the 2026-12-16 probe , not a fresh probe.
+rest on the 2026-12-16 probe of record, not a fresh probe.
 
-### Lumen is its SFW sibling — and independent of it
+### Lumen is torogao's sibling — and independent of it
 
-- **SFW sibling:** lumen is the
-  project's SFW game engine's SFW sibling — the shared
+- **Sibling (Owner ruling, 2026-11-29):** lumen is the
+  estate's game engine, torogao's sibling — the shared
   animation core (deterministic evaluator semantics,
   motion-clip/2 freeze format, rig/constraint model, facestate)
-  is carried into lumen as SFW mechanism under  law;
-  its NSFW-pure content, assets, and worked examples
-  never cross. The pass wall in "Pass law" above is this
+  is carried into lumen as mechanism under Bloch law;
+  torogao's NSFW-pure content, assets, and worked examples
+  never cross. The lane wall in "Lane law" above is this
   ruling's intake face and is unchanged.
-- **Independence:** lumen and
-  the engine must each be usable independently of the other —
+- **Independence (Owner ruling, 2026-12-01):** lumen and
+  torogao must each be usable independently of the other —
   both are published as free desktop/phone apps. Shared
   mechanisms therefore land as **self-contained shared-core
   crates that each app bundles and consumes on its own;
   neither engine may become a runtime dependency of the
-  other.** A design that makes lumen call the engine at runtime
+  other.** A design that makes lumen call torogao at runtime
   (or the reverse) violates the ruling, however convenient.
 
 ### `engine-session/1` — freeze / replay (29 tools)
@@ -77,21 +77,21 @@ took the registered surface **27 → 29 tools**:
 - Freeze and replay are themselves not logged
   (self-reference exclusion). Bounds are typed refusals:
   100 000 calls, 128 clip documents, 64 MiB record size.
-- Record :
-  `records/`
+- Record of record:
+  `~/workspace/dual-usability-rewrites-20261201/SESSION-RECORDS-RECORD.md`
   (landed lumen main `9755650`; gates incl. tamper and
   removed-call controls TRIPPED both directions).
 
-### The  bridge — GLB → `lumen-rig/1` (`gltf_rig`)
+### The G-1 bridge — GLB → `lumen-rig/1` (`gltf_rig`)
 
 The engine session opens **only** a `lumen-rig/1` JSON
 document (`engine_session_open` refuses a GLB by name,
 `LMN-PATH`). A factory GLB enters through the bridge:
 **`gltf_rig <file.glb> [out.json]`** (lumen-factory bin,
 beside `gltf_ingest`; exit 0/1/2 as there). The lowering
-follows the user's  rulings (2026-12-01, adopting the
+follows the Owner's G-1 rulings (2026-12-01, adopting the
 F20 proposal in
-`records/`):
+`~/workspace/skill-card-audit-20261201/buildout/F20.md`):
 nodes are the **skin joints only**, rest transforms
 re-expressed relative to the nearest joint ancestor;
 per-mesh morph target names flatten to unique rig ids
@@ -105,7 +105,7 @@ face-composed morph weights in the pose (the composed
 values still land in `engine_face_state`); a GLB over the
 **64-morph ceiling is refused whole**, naming cap and
 count; the rig's name is the GLB's **file stem**.
-Admission : the X2a hop-4 re-run on the Cordelia
+Admission of record: the X2a hop-4 re-run on the Cordelia
 GLB (54 joints / 36 morphs) — open → clip → step → pose /
 face → freeze → replay `matches_record: true`, with the
 GLB-refusal and record-tamper controls tripped.
@@ -116,11 +116,11 @@ Every generated artefact's output record carries one uniform
 `provenance` block in format **`generation-record/1`**,
 written by the broker/service that ran the generation —
 never by the caller: seat, models (id, role, version,
-sha256 — the hash is the identity ), workflow
+sha256 — the hash is the identity of record), workflow
 (id + sha256), resolved seed, the full effective parameter
 set, a reproducibility class with its named residue
 (`byte_exact` reserved / `same_seat` / `external_engine` /
-`unclassified`), pass stamps, and the artefacts' hashes and
+`unclassified`), lane stamps, and the artefacts' hashes and
 byte counts. Lumen's seat stamps the block into every
 generation manifest (txt2-img and img2-img share the one
 manifest path); `verify_manifest` re-checks a manifest's
@@ -129,8 +129,8 @@ hash, resolved seed, and output bytes on disk, refusing by
 field name. Lumen's ComfyUI backend class is
 `external_engine` — byte equality of a re-run is bounded to
 the same engine build and device, and the residue says so
-on the artefact. Record :
-`records/`.
+on the artefact. Record of record:
+`~/workspace/dual-usability-rewrites-20261201/GEN-REPRO-RECORD.md`.
 
 ### CLI / MCP parity faces
 
@@ -156,23 +156,23 @@ code callers drive directly. **`engine_session_replay` is
 the stateless exception:** it takes only `{path}`, is
 read-only, and opens no live session, so the session-state
 rationale does not cover it — a CLI face for it has
-since landed under this build-out (pass F7):
+since landed under this build-out (lane F7):
 `lumen engine replay <path>`, on branch
-`main` @ `7359318`,
+`pax/buildout-f7-parity-20261201` @ `7359318`,
 pending merge to main — still pending when re-checked
 2026-12-19 (`merge-base --is-ancestor` against current main
 fails; 18 days unmerged, no landing record). Record
-:
-`records/`
+of record:
+`~/workspace/dual-usability-rewrites-20261201/LUMEN-PARITY-RECORD.md`
 (parity suite 8/8, incl. four adversarial identical-refusal
 cases).
 
-### Lumen's own faces — and the the engine toolbench is not one
+### Lumen's own faces — and the torogao toolbench is not one
 
 Lumen's surfaces are its own, and are censused as such
-(D2, `records/`
+(D2, `~/workspace/skill-card-audit-20261201/buildout/D2.md`
 §1): the **MCP registry** (29 tools at the D2 census;
-**32 tools** on the /opt binary — the count  is
+**32 tools** on the /opt binary — the count of record is
 the 2026-12-16 live probe, with the installed agent card's
 32 tool names agreeing; the binary is unchanged since
 (sha256 `80613b68…`) but a fresh probe on 2026-12-19 was
@@ -181,15 +181,15 @@ the engine-era note above), the
 **CLI faces** in the same binary (the pipeline commands
 plus the parity faces above), the **A2A registry** (next
 section), and the standalone crate binaries (garment
-surface, below). Do not describe lumen through its
-surfaces: the engine has its own hand surface — the Slint
-**toolbench** crate (`~/app`), a generic
-form renderer over its registry — and it is **not**
+surface, below). Do not describe lumen through torogao's
+surfaces: torogao has its own hand surface — the Slint
+**toolbench** crate (`crates/torogao-toolbench`), a generic
+form renderer over torogao's registry — and it is **not**
 a lumen dependency, a lumen surface, or evidence about
 lumen's registry shape. The two engines' benches are
 separate artefacts under the independence ruling above.
-Record  for the the engine side only:
-`~/app`.
+Record of record for the torogao side only:
+`~/workspace/dual-usability-rewrites-20261201/TOROGAO-TOOLBENCH-RECORD.md`.
 
 ### The A2A face — 58 skills, loopback, off by default
 
@@ -228,8 +228,8 @@ a subcommand of the `lumen` binary and none has an MCP face.
   the garment GLB + draft + `garment-fit-report/1`;
   `verify` checks a built GLB against its fit report;
   `hash` freezes a JSON document. It is pinned to the
-  the engine-side `garment-build` CLI (same four verbs) by the
-  **T-G6 byte-agreement gate, PASS ** — a
+  torogao-side `garment-build` CLI (same four verbs) by the
+  **T-G6 byte-agreement gate, PASS of record** — a
   source-level counterpart under the independence ruling,
   not a runtime dependency.
 - **`lumen-garment` catalogue** (crate
@@ -246,20 +246,20 @@ a subcommand of the `lumen` binary and none has an MCP face.
   deterministically as 2D and 3D (canonical skeleton,
   procedural base mesh, skin weights, blendshape
   composition, byte-identical GLB), per the Phase 1 census
-   (the authoring machine
-  `~/app`
+  of record (hatch
+  `~/workspace/character-builder-torogao-lumen-20261219/PHASE1-CENSUS.md`
   §1). The bins **`gltf_ingest`, `gltf_rig`, `pmx_census`,
   `pmx_convert`** are its attached conversion tooling;
-  `gltf_rig` is the  bridge (below). The installed
+  `gltf_rig` is the G-1 bridge (below). The installed
   factory binary is `/opt/lumen/tools/lumen-factory`
   (sha256 `c4986360…`, verified 2026-12-19).
-  This is **not** the  parametric character builder
+  This is **not** the D-654 parametric character builder
   (`build_character.py`); the two factories share only the
-  word. The  builder's invocation lives in
-  `an external guide` and
+  word. The D-654 builder's invocation lives in
+  `game-nsfw-character-build-fleet-parametric` and
   `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d`.
 
-### Bundled canon-core parity (added 2026-12-02, parity-update pass)
+### Bundled canon-core parity (added 2026-12-02, parity-update lane)
 
 Lumen bundles `canon-core` as a workspace member + root
 dev-dependency at `crates/canon-core/` — the mechanism is shared,
@@ -276,8 +276,8 @@ the bundled copy). A parity update touches exactly the vendored
 `canon/README.md`; verify from a pristine export of the landed
 main (tree hash, `--locked` suite, CLI battery through the
 bundled copy — amend without `--ruling` refuses, exit 3).
-Record :
-`records/`
+Record of record:
+`~/workspace/canon-lock-fleet-20261202/PARITY-UPDATE-RECORD.md`
 (lumen landing `3abdc363`; suite at that head 1170/0/8 — re-measure
 before citing, main has since advanced). Meister carries the same
 bundled copy under the same pin — see `ai-mcp-mcp-skill-async-develop-meister`.

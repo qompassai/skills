@@ -1,22 +1,22 @@
 # Weekly two-pass review — the skill-review loop's home
 
-**Provenance.** The canonical shape  is
-`skills/memory-curate/references/TWO-PASS-REVIEW.md`
-(adopted under , user 2026-11-06, from §8.2 of the project's
+**Provenance.** The canonical shape of record is
+`~/workspace/custom-skills/fleet-memory-curate/references/TWO-PASS-REVIEW.md`
+(adopted under D-1065, Owner 2026-11-06, from §8.2 of the estate's
 Harness2 review). That shape names two loops — memory curation and
-skill review — but when  landed, only memory curation had an
+skill review — but when D-1065 landed, only memory curation had an
 editable instruction file; the platform skill loop has none. This
-file closes that gap (user: "fix the gap curatively", 2026-11-07):
-the skill-review loop now runs as the the assistant-owned weekly cron
+file closes that gap (Owner: "fix the gap curatively", 2026-11-07):
+the skill-review loop now runs as the Pax-owned weekly cron
 `skill-two-pass-review`, governed by this instantiation of the shape,
-with `skill-trust.py audit` () as its instrument .
+with `skill-trust.py audit` (D-1068) as its instrument of record.
 
-**Loop records.** The canonical skill tree `skills/`,
-the outcome log `../outcomes.jsonl`, and the friction/ records
+**Loop records.** The canonical skill tree `~/workspace/custom-skills/`,
+the outcome log `../outcomes.jsonl`, and the friction/bloch records
 filed since the last cycle. Inputs are what accumulated since the
-last cycle — not a fresh trawl of the project.
+last cycle — not a fresh trawl of the estate.
 
-## Scope — hygiene + coverage only
+## Scope — hygiene + coverage only (Owner ruling, 2026-12-20)
 
 Re-scoped at the close of cycle 8. The evidence this review audited
 proved to be a ledger reality never writes to: cycle 8's window held
@@ -89,7 +89,7 @@ A finding names the artifacts at both ends or it is not a finding.
 
 ## Pass 2 — Friction
 
-Inputs:  friction records and  candidates filed in the
+Inputs: D-1064 friction records and bloch candidates filed in the
 window, failed runs that touched skills, and the audit's excluded
 bookkeeping (weakly verified outcomes that moved nothing — a pattern
 of exclusions is itself a signal). **Group by cause before
@@ -112,7 +112,7 @@ never a disposition.
 | workflow-gap | skill-workflow | the procedure's order, checks, or state claims are wrong or stale |
 | missing-check | skill-workflow | a verification step the procedure needs does not exist |
 | script-defect | skill-script | code the skill ships is defective |
-| tool-service-defect | platform-engineering | the project tool beneath the skill failed |
+| tool-service-defect | platform-engineering | the estate tool beneath the skill failed |
 | capability-gap | platform-engineering | the capability does not exist; not a skill edit |
 | unclassified | human-review | no cause matched; a human groups it |
 
@@ -152,20 +152,20 @@ Per the canonical shape's §8.3 tier, by file type, not confidence:
   broken-pointer repairs, reference updates after a rename,
   typo-level corrections.
 - **Proposals only, never auto-applied:** evidence-block additions
-  and maturity promotions (declared state is human-gated, ),
+  and maturity promotions (declared state is human-gated, D-1068),
   and — without exception — anything touching guardrails, permission
   boundaries, or safety policy.
 
 ## Review of the cycle's own changes
 
 The cycle runs as a scheduled agent; its record and proposals are
-delivered to the main chat, where the the assistant/user gate is the
+delivered to the main chat, where the Pax/Owner gate is the
 different-agent review the canonical shape requires. The cycle
 record states this each cycle.
 
 ## Cycle record
 
-Filed at `~/skill-reviews/cycle-<YYYY-MM-DD>.md`:
+Filed at `~/workspace/skill-reviews/cycle-<YYYY-MM-DD>.md`:
 
 1. **Coverage headline** — admissible records / total records;
    skills with ≥1 admissible record / total registered skills; the

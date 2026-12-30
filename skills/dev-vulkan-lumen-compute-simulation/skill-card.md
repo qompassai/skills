@@ -1,6 +1,6 @@
 # Skill Card: dev-vulkan-lumen-compute-simulation
 
-## Description: Build or review Vulkan compute and simulation pipelines for lumen, the estate SFW engine — dispatch contracts, scalar-layout memory, fixed-timestep simulation behind timeline semaphores, deterministic reduction patterns, and CPU-reference twin proof for particles, springs, cloth, bakes, and synthesis.
+## Description: Build or review Vulkan compute and simulation pipelines for lumen, the estate's game engine — dispatch contracts, scalar-layout memory, fixed-timestep simulation behind timeline semaphores, deterministic reduction patterns, and CPU-reference twin proof for particles, springs, cloth, bakes, and synthesis.
 
 This skill is ready for use within the Owner's estate.
 

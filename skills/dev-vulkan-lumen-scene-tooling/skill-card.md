@@ -1,6 +1,6 @@
 # Skill Card: dev-vulkan-lumen-scene-tooling
 
-## Description: Build or review Vulkan scene tooling for lumen, the estate SFW engine — render graphs with derived barriers, the four-rung descriptor ladder, determinism-safe pipeline strategy, budgeted streaming, and import conditioning (lightmap UVs included).
+## Description: Build or review Vulkan scene tooling for lumen, the estate's game engine — render graphs with derived barriers, the four-rung descriptor ladder, determinism-safe pipeline strategy, budgeted streaming, and import conditioning (lightmap UVs included).
 
 This skill is ready for use within the Owner's estate.
 

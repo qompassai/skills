@@ -8,11 +8,11 @@
 - Validation status: PASSED
 - Evaluation date: 2026-12-20
 - Evaluator: run_eval.py — skill-evals/1.1
-- Agents: grading-executor pass (Muse subagent, pilot) (executor); grading-grader pass (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
+- Agents: grading-executor lane (Muse subagent, pilot) (executor); grading-grader lane (Muse subagent, pilot) — provisional, no human-agreement figure on record (STANDARDS §4.3) (grader)
 - Tasks: 7 evaluation tasks (4 positive, 3 adversarial)
-- Dataset digest: sha256:2b722a4e9dda975220d487c70010a2b073cb4838b216eda660115fcf0046032b (project-skill-evals-dataset/1)
+- Dataset digest: sha256:2b722a4e9dda975220d487c70010a2b073cb4838b216eda660115fcf0046032b (estate-skill-evals-dataset/1)
 - Attempts per task: 1
-- Environment: the authoring machine workspace (project)
+- Environment: hatch workspace (estate)
 - Tier 2: PASSED — tier2_checks (validate_evals.tier2_checks): 0 findings
 - Tier 3: PASS — 3 graded run(s), 3 PASS — graded evals: ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d__a10-gates-with-controls__expert, ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d__springs-derive-not-copy__expert, ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d__superseded-skeleton-and-emotions__generic
 

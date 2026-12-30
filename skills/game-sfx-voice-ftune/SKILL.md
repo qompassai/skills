@@ -1,14 +1,14 @@
 ---
-name: game-sfw-sfx-voice-ftune
+name: game-sfx-voice-ftune
 description: >-
-  Fine-tune a character's SFW voice effects: shape her (or his)
+  Fine-tune a character's voice effects: shape her (or his)
   performed voice along the scene's emotion arc by writing a
   performance sheet (per-segment level targets and dynamic-range
   bands, crest placement, floor discipline), verifying the
   generation seat before any take (model snapshot present and
   hashed, runtime importable, output seat exists, pins recorded),
-  running directed continuous takes on project-local voice routes
-  under the character's locked voice , and accepting or
+  running directed continuous takes on estate-local voice routes
+  under the character's locked voice of record, and accepting or
   re-taking by measured per-second RMS against the sheet — never by
   ear alone and never by gain-riding. This is per-character effect
   tuning, not stem assembly: the sheet is the tuning target and the
@@ -17,14 +17,17 @@ description: >-
   measures flat, when staging continuous takes after a sound-design
   sheet, or when the request is vague — "she sounds bored", "the
   scene feels flat", "tune his voice".
+metadata:
+  content_label: sfw
+  category: game-voice
 ---
 
-# SFW Voice Effects — fine-tune the character's voice, don't assemble the arc
+# Voice Effects — fine-tune the character's voice, don't assemble the arc
 
-Provenance: authored 2026-12-19 under the user ruling of
-2026-12-19 06:28 PT commissioning an SFW game version of the
-project's voice fine-tuning discipline. Every route named below is
-project-local; no hosted voice API is a load-bearing part of this
+Provenance: authored 2026-12-19 under the Owner ruling of
+2026-12-19 06:28 PT commissioning this lane's game version of the
+estate's voice fine-tuning discipline. Every route named below is
+estate-local; no hosted voice API is a load-bearing part of this
 skill.
 
 ## 1. Plain-English version
@@ -83,10 +86,10 @@ Before any generation, the arc is written as a sheet of
   fake the contour is the assembly failure this skill replaces —
   tuning adjusts the take's direction, never the fader.
 
-## 4. Routes (project-local; NO-SPEND binds)
+## 4. Routes (estate-local; NO-SPEND binds)
 
-- **Locked voice , local TTS** — the character's admitted
-  voice rendered by the project-local TTS route  for that
+- **Locked voice of record, local TTS** — the character's admitted
+  voice rendered by the estate-local TTS route of record for that
   character (Qwen3-TTS VoiceDesign, Kokoro, and the Chatterbox path
   each serve the characters whose voices live there). Identity is
   locked: no substitute voice, no timbre processing to fake range —
@@ -108,7 +111,7 @@ step of this skill, not a hope:
 
 1. Model snapshot present at its pinned revision, hash-checked.
 2. Runtime importable in the env that will run (name the import).
-3. Output seat exists and is writable by the task.
+3. Output seat exists and is writable by the lane.
 4. Environment pins (model, snapshot, seed, sampling, env versions)
    written into the sitting's record *before* generation.
 
@@ -129,16 +132,16 @@ pre-flight, then one detached brokered job).
   is a finding (voice/sheet mismatch), escalated — not a loop. The
   finding is per character: the tuned sheet records what the locked
   voice can and cannot reach.
-- **The user's ear is the final gate.** Measurement admits a take
+- **The Owner's ear is the final gate.** Measurement admits a take
   to the verdict set; it does not pass it. Audio files only, always:
   nothing is played aloud on any device, ever.
 
 ## 7. Boundaries
 
-- This skill owns only the fine-tune loop for SFW character voice
+- This skill owns only the fine-tune loop for character voice
   effects: sheet → verified seat → takes → measured acceptance.
   Voice lock and admission, scene authoring, and SFX catalogue
   governance live in their own skills.
 - Synthetic per-character voices only; no real-person cloning, ever.
-- Content stays inside the title's SFW scope; this skill never
+- Content stays inside the title's scope; this skill never
   widens it.

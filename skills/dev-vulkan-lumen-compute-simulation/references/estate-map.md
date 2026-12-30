@@ -5,12 +5,12 @@ Tools, MCPs, and paths this skill touches (Owner rule
 
 ## Engine of record
 
-- **lumen** (SFW engine): repo `qompassai/lumen`; primo mirror
+- **lumen** (Qompass engine): repo `qompassai/lumen`; primo mirror
   `~/.GH/Qompass/lumen` (primo); deployed primo `/opt/lumen/bin`
   (lumen 0.6.0, cel capability landed 2026-12-24, record hatch
   `~/workspace/lumen-cel-capability-20261224/RECORD.md`).
 - Drive skill: `ai-mcp-mcp-skill-over-mcp-async-drive-lumen`;
-  SFW pipes: `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes`;
+  pipes: `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-pipes`;
   character factory:
   `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d`
   (the factory's R-6 spring discipline is the CPU-side spring

@@ -1,7 +1,7 @@
 ---
 name: ai-mcp-mcp-skill-async-develop-twilight
 description: >-
-  Twilight — the SFW fleet's local-engines front desk: a Rust
+  Twilight — the Qompass fleet's local-engines front desk: a Rust
   MCP server that detects and drives local model engines, and
   aligns fine-tuning and abliteration tracks for the
   lumen-side pipelines under intake, provenance, and
@@ -260,8 +260,8 @@ entirely.
 
 ## Bloch
 
-Content label: SFW. Twilight is a qompassai system; its
-facts cite cleanly across SFW lanes. Nothing in this
+Twilight is a qompassai system; its
+facts cite cleanly across Qompass lanes. Nothing in this
 skill carries NTRanch-lane data.
 
 ## Guardrails
