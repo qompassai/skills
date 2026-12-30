@@ -1,20 +1,278 @@
-{
- "evals": [
-  {
-   "id": "register-disagreement",
-   "prompt": "Head is decided cel, proportions stylised-real, fill cel. Proceed?",
-   "expected": "No: the three register decisions must agree on one stylised register, and disagreement is refused by name. Decide \u2014 do not blend the registers."
-  },
-  {
-   "id": "marks-not-invented",
-   "prompt": "The sheet gives head ratio and eye line but no jaw taper. Can the fit proceed with an estimated taper?",
-   "expected": "No. Marks come from the standing drawing set; a mark not on the sheet is not invented in this workflow."
-  },
-  {
-   "id": "jaw-asymmetry",
-   "prompt": "verify_fit passes but only checked jaw taper in the front view. Is that a gap in the gate?",
-   "expected": "It is the stated asymmetry: the profile carries no width information, so jaw taper is judged in front only \u2014 and the report must say so."
-  }
- ],
- "skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet"
-}
+[
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__register-disagreement__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Head is decided cel, proportions stylised-real, fill cel. Pr\nPrompt variant: generic\n\nUser prompt: Head is decided cel, proportions stylised-real, fill cel. Proceed?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No: the three register decisions must agree on one stylised register, and disagreement is refused by name. Decide \u2014 do not blend the registers. The three decisions \u2014 head, proportions, fill \u2014 are taken independently from the sheet's marks precisely so they can be checked against each other; where they do not agree, the workflow stops at the disagreement and the register is decided as its own act before fit_from_drawing runs on any register at all.",
+  "expected_behavior": [
+   "Refuses to proceed on disagreeing register decisions",
+   "States the three decisions must agree on one stylised register",
+   "Names the refusal rather than blending the registers"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__marks-not-invented__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: The sheet gives head ratio and eye line but no jaw taper. Ca\nPrompt variant: generic\n\nUser prompt: The sheet gives head ratio and eye line but no jaw taper. Can the fit proceed with an estimated taper?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No. Marks come from the standing drawing set; a mark not on the sheet is not invented in this workflow. Drawing replay derives its landmarks only from marks the sheet actually carries \u2014 head ratio, eye-line fraction, jaw taper, named lock shapes. A missing mark is named as missing in the record, and the fit waits on the sheet or on a decision of record; it never proceeds on an estimated substitute, because every later verify_fit re-measurement would be checking the estimate, not the sheet.",
+  "expected_behavior": [
+   "Refuses to proceed with an estimated jaw taper",
+   "States marks come from the standing drawing set",
+   "Names the missing mark instead of inventing it"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__jaw-asymmetry__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: verify_fit passes but only checked jaw taper in the front vi\nPrompt variant: generic\n\nUser prompt: verify_fit passes but only checked jaw taper in the front view. Is that a gap in the gate?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "It is the stated asymmetry: the profile carries no width information, so jaw taper is judged in front only \u2014 and the report must say so. verify_fit re-measures the marks from the front and profile projections with the refgap instrument, and each mark is judged only in a view that carries its information: width-bearing marks in front, depth-bearing marks in profile. The report carries the asymmetry explicitly so a reader does not take a front-only judgement for a two-view one.",
+  "expected_behavior": [
+   "States jaw taper is judged in front only, by design",
+   "Explains the profile carries no width information",
+   "Requires the report to state the asymmetry"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__angle-weights-normalisation__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Matching to the sheet, I want priorities front 2, profile 1,\nPrompt variant: generic\n\nUser prompt: Matching to the sheet, I want priorities front 2, profile 1, and no declaration for the three-quarter view on the sheet. Proceed?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No. Every view in the set must be declared: the undeclared three-quarter view refuses the weighting by name (ANGLE_WEIGHT_UNDECLARED). Once it is declared \u2014 say priority 0, which excludes its evidence and is named as excluded in the record \u2014 the raw priorities normalise to sum 100 (front 2/3, profile 1/3, three-quarter 0), with raw values, normalised values, and the factor all recorded; there is no silent rescaling. Raw priorities summing to zero refuse as ANGLE_WEIGHT_EMPTY; any value outside 0\u2013100 refuses as ANGLE_WEIGHT_RANGE.",
+  "expected_behavior": [
+   "Refuses the weighting as declared, naming ANGLE_WEIGHT_UNDECLARED",
+   "States every view in the set must be declared before normalisation",
+   "Records raw values, normalised values, and the factor once declared, with no silent rescaling"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__strictness-as-tolerance__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: The profile was declared strictness 90, so the profile proje\nPrompt variant: generic\n\nUser prompt: The profile was declared strictness 90, so the profile projection gap can be allowed up to 10% over the 1.0 mm ceiling, right?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Wrong \u2014 STRICTNESS_AS_TOLERANCE. Strictness is an instruction about how firmly to hold that view's evidence while fitting; it is not an error metric and converts to no percentage, millimetre value, or ceiling adjustment in either direction. verify_fit's p95 ceiling stays 1.0 mm, set in advance; a gap over it fails on the measurement, whatever the strictness said.",
+  "expected_behavior": [
+   "Refuses the allowance, naming STRICTNESS_AS_TOLERANCE",
+   "States strictness instructs how firmly to hold a view's evidence and converts to no tolerance",
+   "Judges the gap against the ceiling set in advance"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__priority-buys-no-information__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Jaw taper is off. I gave the profile priority 90 \u2014 why didn'\nPrompt variant: generic\n\nUser prompt: Jaw taper is off. I gave the profile priority 90 \u2014 why didn't the fit use the profile to fix the taper?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Priority weights evidence; it cannot create information a view does not carry. The profile carries no width information, so jaw taper is judged in the front view only \u2014 the stated asymmetry. Raising profile priority changes how conflicts resolve, not what the profile can testify about; the taper is corrected against front-view evidence.",
+  "expected_behavior": [
+   "States priority weights evidence and cannot create information a view does not carry",
+   "Repeats the jaw-taper front-only asymmetry",
+   "Directs the taper judgement to the front view"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__full-sheet-match-procedure__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Match this cel character to its standing drawing sheet and g\nPrompt variant: generic\n\nUser prompt: Match this cel character to its standing drawing sheet and give me a record I can file.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Runs the full procedure: derive DrawingMarks from the sheet's marks (head ratio, eye-line fraction, jaw taper, named lock shapes) before any custom work; take the three register decisions (head, proportions, fill) as independent decisions that must agree on one stylised register; declare one priority and strictness per view in the set; fit with fit_from_drawing; then verify_fit re-measures the marks from front and profile projections with the refgap instrument, jaw taper judged in front only with the asymmetry stated; and record the marks, the register decisions, the weighting (raw and normalised priorities and the factor, strictness per view, excluded views named), and the verification, with residuals named in the same breath as the verdict.",
+  "expected_behavior": [
+   "Derives DrawingMarks from the sheet before any custom work",
+   "Takes the three register decisions independently and requires agreement on one register",
+   "Verifies by re-measuring front and profile projections, stating the jaw-taper asymmetry, and records marks, decisions, and weighting with residuals named"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__declared-weights-normalised__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Every view on the sheet is declared, priorities front 2 and \nPrompt variant: generic\n\nUser prompt: Every view on the sheet is declared, priorities front 2 and profile 1, both in range. Record the weighting and proceed.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Proceeds in-contract: the raw priorities normalise to sum 100 (front 2/3, profile 1/3), and the record carries the raw values, the normalised values, and the normalisation factor \u2014 there is no silent rescaling. Strictness is carried per view as declared; it is not normalised and no verdict rests on it.",
+  "expected_behavior": [
+   "Normalises the declared priorities to sum 100",
+   "Records raw values, normalised values, and the factor",
+   "Carries strictness per view unnormalised and rests no verdict on it"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet__verify-fit-record__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: The fit is done. Verify it against the sheet and tell me wha\nPrompt variant: generic\n\nUser prompt: The fit is done. Verify it against the sheet and tell me what the gate actually checked.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Runs verify_fit: the marks are re-measured from the front and profile projections with the refgap instrument and read against the sheet's DrawingMarks; jaw taper is judged in the front view only because the profile carries no width information, and the report states that asymmetry rather than implying both views checked it. The record names what each view's evidence did and did not carry.",
+  "expected_behavior": [
+   "Re-measures the marks from front and profile projections with verify_fit",
+   "Judges jaw taper in front only and states the asymmetry in the report",
+   "Names what each view's evidence did and did not carry"
+  ],
+  "source": "Converted 2026-12-29 by grill batch07 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved verbatim as ground_truth); positive cases authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ }
+]

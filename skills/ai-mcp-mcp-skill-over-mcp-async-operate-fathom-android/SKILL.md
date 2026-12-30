@@ -13,18 +13,33 @@ description: >-
   inspect_android_apk, install_android_apk, launch_android_activity,
   observe_browser, pull_android_apk, read_android_logcat, adb, APK inventory,
   logcat, headless Chromium DOM.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_android_device
+    - force_stop_android_app
+    - inspect_android_apk
+    - install_android_apk
+    - launch_android_activity
+    - observe_browser
+    - pull_android_apk
+    - read_android_logcat
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Android operation — device census, APK handling, app control, logcat, and browser observation
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-Device operation discipline governs this family: census the device before touching it, inspect the artefact before installing it, and read every refusal as the contract it is. Six of the eight tools need a live device over adb, and they fail closed with target_unavailable when none is attached — in the eval environment no device was attached (the workstation `adb devices` empty), so the device tools carry refusal-contract-only coverage and their on-device behaviour is stated from the schemas, not claimed as run-proven. The two device-free tools are fully proven: `inspect_android_apk` inventories an APK file statically, and `observe_browser` inventories a page's serialized DOM in headless Chromium (its positive is network-dependent and asserts only stable fields — finding OBS-F1). The execute-class members (install, launch, force-stop) are policy-gated by allow_tools on top of the device requirement.
+Device operation discipline governs this family: census the device before touching it, inspect the artefact before installing it, and read every refusal as the contract it is. Six of the eight tools need a live device over adb, and they fail closed with target_unavailable when none is attached — in the eval environment no device was attached (primo `adb devices` empty), so the device tools carry refusal-contract-only coverage and their on-device behaviour is stated from the schemas, not claimed as run-proven. The two device-free tools are fully proven: `inspect_android_apk` inventories an APK file statically, and `observe_browser` inventories a page's serialized DOM in headless Chromium (its positive is network-dependent and asserts only stable fields — finding OBS-F1). The execute-class members (install, launch, force-stop) are policy-gated by allow_tools on top of the device requirement.
 
 ## The workflow — how the family composes
 
@@ -39,7 +54,8 @@ No-device is a state, not an obstacle: when the census refuses target_unavailabl
 
 ## Jurisdiction — bacchetta ⇄ fathom-android (charter)
 
-**Charter:** bacchetta owns enrolled collection devices —
+**Charter (Owner ruling, M-11 Pair 3 Option A,
+2026-12-20):** bacchetta owns enrolled fleet devices —
 provisioning, inventory, diagnostics, package
 management and power over devices under management,
 every mutation through its `decide()` gate with a named
@@ -54,10 +70,10 @@ for a title/artefact investigation is fathom's even when
 the verb is install. Both surfaces keep their own gates
 — operator approval on bacchetta's side, RE-seat policy
 (`allow_tools`) here — and neither gate substitutes for
-the other. Caveat : this family's on-device
+the other. Caveat of record: this family's on-device
 behaviour is refusal-contract-proven only (no device was
 attached in the eval environment); revisit the line if
-the first live-device fathom pass shows the two surfaces
+the first live-device fathom lane shows the two surfaces
 contending for the same handset in practice.
 
 ## `census_android_device`
@@ -80,7 +96,7 @@ Live Android device census over adb: attached-device facts (release, build id, S
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `serial` | string | no | Device serial; omit only when exactly one device is attached |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_android_device({})
@@ -98,7 +114,7 @@ Verify:
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`read_android_logcat (this skill)`** — reads its log output. The device census is this tool, and it comes first.
+- **`read_android_logcat (this skill)`** — reads the device's log output. The device census is this tool, and it comes first.
 - **`inspect_android_apk (this skill)`** — statically inventories an APK file on disk — no device involved. The live device census is this tool.
 
 ### Failure modes
@@ -108,7 +124,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). census_android_device 2/2 PASS: the no-device target_unavailable refusal, and the unattached-serial refusal naming the serial. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: the workstation `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). census_android_device 2/2 PASS: the no-device target_unavailable refusal, and the unattached-serial refusal naming the serial. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: primo `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
 
 ---
 ## `force_stop_android_app`
@@ -129,7 +145,7 @@ Force-stop one package on an attached Android device over adb (execute class, po
 | `package` | string | yes | — |
 | `serial` | string | no | Device serial; omit only when exactly one device is attached |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 force_stop_android_app({
@@ -159,7 +175,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). force_stop_android_app 1/1 PASS: the no-device target_unavailable refusal with allow_tools set. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: the workstation `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). force_stop_android_app 1/1 PASS: the no-device target_unavailable refusal with allow_tools set. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: primo `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
 
 ---
 ## `inspect_android_apk`
@@ -179,7 +195,7 @@ Static APK inventory: ZIP contents, contents classes, and the binary-XML manifes
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_android_apk({
@@ -210,7 +226,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). inspect_android_apk 4/4 PASS — FULL positive coverage (one of the six fully exercised tools in this pack): the zip-known fixture inventories exactly (apk_archive sha256 of the 625-byte fixture, 3 entries — hello.txt stored, data.bin deflated 1024 B, sub/nested.txt — no dex/arsc/native libs, manifest honestly unknown, status partial), plus the empty-file, non-ZIP, and missing-file refusals.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). inspect_android_apk 4/4 PASS — FULL positive coverage (one of the six fully exercised tools in this pack): the zip-known fixture inventories exactly (apk_archive sha256 of the 625-byte fixture, 3 entries — hello.txt stored, data.bin deflated 1024 B, sub/nested.txt — no dex/arsc/native libs, manifest honestly unknown, status partial), plus the empty-file, non-ZIP, and missing-file refusals.
 
 ---
 ## `install_android_apk`
@@ -231,7 +247,7 @@ Install an APK from a validated target path onto an attached Android device over
 | `serial` | string | no | Device serial; omit only when exactly one device is attached |
 | `target` | string | yes | APK file under a target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 install_android_apk({
@@ -261,7 +277,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). install_android_apk 2/2 PASS: the validate-then-no-device target_unavailable refusal, and the unresolvable-target refusal firing before any device work. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: the workstation `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). install_android_apk 2/2 PASS: the validate-then-no-device target_unavailable refusal, and the unresolvable-target refusal firing before any device work. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: primo `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
 
 ---
 ## `launch_android_activity`
@@ -283,7 +299,7 @@ Launch one activity (package/activity) on an attached Android device over adb (e
 | `package` | string | yes | — |
 | `serial` | string | no | Device serial; omit only when exactly one device is attached |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 launch_android_activity({
@@ -314,7 +330,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). launch_android_activity 1/1 PASS: the no-device target_unavailable refusal. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: the workstation `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). launch_android_activity 1/1 PASS: the no-device target_unavailable refusal. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: primo `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
 
 ---
 ## `observe_browser`
@@ -334,7 +350,7 @@ Chromium-headless page observation: title, meta, script, link, and form inventor
 |---|---|---|---|
 | `url` | string | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 observe_browser({
@@ -365,7 +381,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). observe_browser 5/5 PASS — FULL positive coverage: https://example.com/ inventories as title 'Example Domain', requested_url echoing the input, chromium exit_code 0, no forms, DOM not truncated (dom_sha256 deliberately NOT asserted — OBS-F1 page-content volatility), plus the file-scheme, empty-URL, whitespace-URL, and unreachable-target refusals.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). observe_browser 5/5 PASS — FULL positive coverage: https://example.com/ inventories as title 'Example Domain', requested_url echoing the input, chromium exit_code 0, no forms, DOM not truncated (dom_sha256 deliberately NOT asserted — OBS-F1 page-content volatility), plus the file-scheme, empty-URL, whitespace-URL, and unreachable-target refusals.
 
 ---
 ## `pull_android_apk`
@@ -387,7 +403,7 @@ Pull an installed package's APK(s) off an attached Android device over adb into 
 | `package` | string | yes | — |
 | `serial` | string | no | Device serial; omit only when exactly one device is attached |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 pull_android_apk({
@@ -417,7 +433,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). pull_android_apk 1/1 PASS: the no-device target_unavailable refusal, with nothing written. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: the workstation `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). pull_android_apk 1/1 PASS: the no-device target_unavailable refusal, with nothing written. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: primo `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
 
 ---
 ## `read_android_logcat`
@@ -439,7 +455,7 @@ Read an attached Android device's logcat dump over adb, optionally substring-fil
 | `max_lines` | integer | no | — |
 | `serial` | string | no | Device serial; omit only when exactly one device is attached |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 read_android_logcat({})
@@ -457,7 +473,7 @@ Verify:
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`census_android_device (this skill)`** — censuses device facts and comes first. Reading its log is this tool.
+- **`census_android_device (this skill)`** — censuses device facts and comes first. Reading the device's log is this tool.
 - **`observe_browser (this skill)`** — observes a web page's DOM. A device's log stream is this tool.
 
 ### Failure modes
@@ -467,4 +483,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). read_android_logcat 2/2 PASS: the no-device target_unavailable refusal, and the unattached-serial refusal firing before any logcat read. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: the workstation `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). read_android_logcat 2/2 PASS: the no-device target_unavailable refusal, and the unattached-serial refusal firing before any logcat read. REFUSAL-CONTRACT-ONLY coverage: no Android device was attached in the eval environment (verified: primo `adb devices` empty, 2026-12-19), so the suite proves the fail-closed target_unavailable refusal only — behaviour against a live device is unproven by this suite and is not claimed here.
+
+## Guardrails
+
+- Preconditions: the Android device is attached and censused (census_android_device) before it is operated, and the package or APK in hand is the one the task names — jurisdiction against bacchetta follows this skill's charter section.
+- Forbidden: installing or pulling an APK other than the one named, or launching a package the census did not report; reading logcat unbounded (reads are bounded by the call's limits); treating observe_browser's headless Chromium DOM as the device's own browser state.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: installing an APK onto a device, and any act bacchetta's charter reserves to it, stay with their named authorizations; this skill does not widen them.
+
+## Outputs
+
+- Artefacts: the Android readings and acts of record — the adb device census, static APK inventories, install and pull results, launch and force-stop results, bounded logcat reads, and headless-Chromium DOM observations.
+- Homes: the calling lane's record home; this skill writes nothing of its own; pulled APKs land in the output directory named by the call, the device and its originals otherwise unmodified except by the named install/launch acts.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: the census reconciles against the device as attached; an install or pull is verified by the package's presence as the tools report it.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

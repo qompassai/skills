@@ -15,18 +15,31 @@ description: >-
   compare_motion_to_bar, build_animation_original_brief,
   build_animation_rebuild_brief, build_video_guide, animation census, motion
   bar, rebuild brief, original brief, video guide, span_cluster_v1.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - build_animation_original_brief
+    - build_animation_rebuild_brief
+    - build_video_guide
+    - census_animation_techniques
+    - compare_motion_to_bar
+    - measure_reference_motion
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom animation measurement — technique census, motion measure, bar comparison, briefs and guides
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-One chain, three kinds of artefact, and a strict honesty rule at each joint. census_animation_techniques verdicits a clip's technique axes (data kind, groove, secondary motion, face track, camera, shading) and retains the census both briefs read; measure_reference_motion produces numbers whose every value states its method, and compare_motion_to_bar judges those numbers against an authored bar — a numeric proxy that supports a verdict pack and is never itself a visual verdict. The briefs split by intent: the original brief abstracts grammar only and carries no copied motion data; the rebuild brief maps techniques to project replication, naming missing channels and rig-extension needs. build_video_guide is the ingest-side resident: steps over a retained ingest whose evidence locators resolve server-side, with coverage gaps carried as records. Unknowns stay unknown everywhere in this family — an unobserved axis, a missing quantity, and a coverage gap are findings, not blanks to fill.
+One chain, three kinds of artefact, and a strict honesty rule at each joint. census_animation_techniques verdicits a clip's technique axes (data kind, groove, secondary motion, face track, camera, shading) and retains the census both briefs read; measure_reference_motion produces numbers whose every value states its method, and compare_motion_to_bar judges those numbers against an authored bar — a numeric proxy that supports a verdict pack and is never itself a visual verdict. The briefs split by intent: the original brief abstracts grammar only and carries no copied motion data; the rebuild brief maps techniques to estate replication, naming missing channels and rig-extension needs. build_video_guide is the ingest-side resident: steps over a retained ingest whose evidence locators resolve server-side, with coverage gaps carried as records. Unknowns stay unknown everywhere in this family — an unobserved axis, a missing quantity, and a coverage gap are findings, not blanks to fill.
 
 ## The workflow — how the family composes
 
@@ -55,7 +68,7 @@ Build the clean-room original brief over a retained animation census: the source
 |---|---|---|---|
 | `census_id` | string | yes | The retained census id (ac_…) from census_animation_techniques |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 build_animation_original_brief({
@@ -76,7 +89,7 @@ Verify:
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`build_animation_rebuild_brief (this skill)`** — maps the census's techniques to project replication techniques, channels present/missing, rig needs, finishing stages and gates. The clean-room original (grammar only, no copied motion) is this tool; the replication map is that one.
+- **`build_animation_rebuild_brief (this skill)`** — maps the census's techniques to estate replication techniques, channels present/missing, rig needs, finishing stages and gates. The clean-room original (grammar only, no copied motion) is this tool; the replication map is that one.
 - **`census_animation_techniques (this skill)`** — produces the retained census both briefs read. A brief never re-analyzes the video.
 
 ### Failure modes
@@ -85,12 +98,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). build_animation_original_brief 2/2 PASS: the seeded-census original brief (grammar exact, five channels to author, no_copied_motion_data true, digest e60a5689…) and the malformed-id refusal (an ingest-shaped id refused by the census-id validator).
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). build_animation_original_brief 2/2 PASS: the seeded-census original brief (grammar exact, five channels to author, no_copied_motion_data true, digest e60a5689…) and the malformed-id refusal (an ingest-shaped id refused by the census-id validator).
 
 ---
 ## `build_animation_rebuild_brief`
 
-Build the rebuild brief over a retained animation census: each axis's source technique mapped to the project replication technique, channels present/missing/unevidenced, rig-extension needs, finishing stages and gates
+Build the rebuild brief over a retained animation census: each axis's source technique mapped to the estate replication technique, channels present/missing/unevidenced, rig-extension needs, finishing stages and gates
 
 - Provider: `video` · class: `read` ·
   profile packs: `media` (and `full`)
@@ -105,7 +118,7 @@ Build the rebuild brief over a retained animation census: each axis's source tec
 |---|---|---|---|
 | `census_id` | string | yes | The retained census id (ac_…) from census_animation_techniques |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 build_animation_rebuild_brief({
@@ -117,7 +130,7 @@ Suite call args (seeded-census eval). Also proven chained: a census retained by 
 
 ### Output and verification
 
-A fathom-anim-rebuild-brief/1 document (seeded: document_digest d675fae8…, route_to_replicate mmd_class_authored_pipeline): a technique_map entry per axis (six over the seeded census; the groove line locks the beat grid at 152.0 BPM), channels present (5) and missing (empty over the seeded census; over the chained synthetic census the undriven secondary shells are listed under channels.missing), rig_extension_needs (3), the eight finishing stages and four gates. Each technique line maps a source verdict (e.g. dense_estimation) to the project replication technique for it.
+A fathom-anim-rebuild-brief/1 document (seeded: document_digest d675fae8…, route_to_replicate mmd_class_authored_pipeline): a technique_map entry per axis (six over the seeded census; the groove line locks the beat grid at 152.0 BPM), channels present (5) and missing (empty over the seeded census; over the chained synthetic census the undriven secondary shells are listed under channels.missing), rig_extension_needs (3), the eight finishing stages and four gates. Each technique line maps a source verdict (e.g. dense_estimation) to the estate replication technique for it.
 
 Verify:
 - Read channels.missing and rig_extension_needs before planning a rebuild — they are the work the brief exists to surface.
@@ -136,7 +149,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). build_animation_rebuild_brief 4/4 PASS: the seeded-census brief (six technique lines, 5 present / 0 missing channels, 3 rig-extension needs, 8 stages, 4 gates, digest d675fae8…), the chained in-sandbox census brief, and the unknown-census and tampered-census refusals.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). build_animation_rebuild_brief 4/4 PASS: the seeded-census brief (six technique lines, 5 present / 0 missing channels, 3 rig-extension needs, 8 stages, 4 gates, digest d675fae8…), the chained in-sandbox census brief, and the unknown-census and tampered-census refusals.
 
 ---
 ## `build_video_guide`
@@ -163,7 +176,7 @@ Compose, revise, or read a procedure guide over a retained video ingest: caller-
 | `research_system` | string | no | The research system the guide's loop consults (recorded, Y3) |
 | `steps` | array | no | Caller-authored steps: {step_id, action, window, target, parameters?, evidence: [{inventory, key}], conflict_with?} |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 build_video_guide({
@@ -219,7 +232,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). build_video_guide 7/7 PASS: compose-and-read (guide id derived from the ingest digest, coverage 1/1/2), rule-derived steps (span_cluster_v1, closed marker lists), revise-bumps-version with persisted counters, and four refusal legs (unresolvable locator, step spanning a coverage gap, unknown-guide read, duplicate compose).
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). build_video_guide 7/7 PASS: compose-and-read (guide id derived from the ingest digest, coverage 1/1/2), rule-derived steps (span_cluster_v1, closed marker lists), revise-bumps-version with persisted counters, and four refusal legs (unresolvable locator, step spanning a coverage gap, unknown-guide read, duplicate compose).
 
 ---
 ## `census_animation_techniques`
@@ -244,7 +257,7 @@ Census one local video's animation techniques: data kind (sparse hand-authored k
 | `pose_track` | string | no | Optional path to a fathom-pose-track/1 JSON whose channel inventory is censused alongside the video axes |
 | `target` | string | yes | Video file under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_animation_techniques({
@@ -279,7 +292,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). census_animation_techniques 5/5 PASS: the synthetic-clip census (30/30 frames, route and five axis verdicts exact, face/groove honestly unobserved), and refusal legs for a no-video-stream target, a missing file, out-of-range max_seconds, and default-deny.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). census_animation_techniques 5/5 PASS: the synthetic-clip census (30/30 frames, route and five axis verdicts exact, face/groove honestly unobserved), and refusal legs for a no-video-stream target, a missing file, out-of-range max_seconds, and default-deny.
 
 ---
 ## `compare_motion_to_bar`
@@ -300,7 +313,7 @@ Compare a measured motion document (fathom-motion-measure/1 or spina-motion-meas
 | `bar` | object | yes | motion-bar/1: {schema, medium, subject, quantities:[{name, path (JSON pointer), target, tolerance:{abs}\|{rel}, provenance:{source, range, method, measure_digest: sha256:..}, derivation?}]} |
 | `measure` | object | yes | A fathom-motion-measure/1 or spina-motion-measure/1 document, inline |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 compare_motion_to_bar({
@@ -341,7 +354,7 @@ A fathom-motion-compare/1 document (inline inputs, reads no files): per-quantity
 Verify:
 - Report the counts and all_pass, and name every non-pass quantity with its class (fail vs missing vs non_numeric are different findings).
 - Check each quantity's provenance (source, range, method, measure_digest) before trusting a pass — a pass against the wrong measure is not a pass.
-- Never present a compare result as a visual or quality verdict: its own note is the project rule (numeric proxy only).
+- Never present a compare result as a visual or quality verdict: the tool's own note is the estate rule (numeric proxy only).
 
 ### Near-miss neighbours — when NOT to use this tool
 
@@ -355,7 +368,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). compare_motion_to_bar 3/3 PASS: the handler boundary matrix (inclusive rel/abs tolerances at the edge, missing and non_numeric never passing, counts 2/1/1/1 of 5, digests stable across the twin-gate run) and the bad-measure-schema and both-tolerances refusals.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). compare_motion_to_bar 3/3 PASS: the handler boundary matrix (inclusive rel/abs tolerances at the edge, missing and non_numeric never passing, counts 2/1/1/1 of 5, digests stable across the twin-gate run) and the bad-measure-schema and both-tolerances refusals.
 
 ---
 ## `measure_reference_motion`
@@ -380,7 +393,7 @@ Measure one local video's motion in the regions a fathom-motion-roi/1 document n
 | `start_s` | number | no | Range start in seconds (default 0) |
 | `target` | string | yes | Video file under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 measure_reference_motion({
@@ -428,4 +441,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). measure_reference_motion 4/4 PASS: the moving-box measure (cadence, holds, drift and histogram exact, digest sha256:ffc3f961…), the include_track variant (22 samples stepping +6 px per 100 ms, digest sha256:8727e81f…), the bad-ROI-schema refusal, and default-deny.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). measure_reference_motion 4/4 PASS: the moving-box measure (cadence, holds, drift and histogram exact, digest sha256:ffc3f961…), the include_track variant (22 samples stepping +6 px per 100 ms, digest sha256:8727e81f…), the bad-ROI-schema refusal, and default-deny.
+
+## Guardrails
+
+- Preconditions: the reference clip or retained ingest the task names is in hand, and its animation census exists before any brief or guide is built over it — briefs are census-fed, never written from an impression of the clip.
+- Forbidden: reporting a motion measure without its method stated (measures are method-stated documents, span_cluster_v1 of record); comparing a measure against a bar the task did not name; building an original or rebuild brief over a clip that was never censused.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the video-analysis artefacts — the digest-bound technique census of a clip, the method-stated motion measure document, the quantity-by-quantity comparison against an authored motion bar, and the census-fed artefacts (clean-room original briefs, rebuild briefs, procedure guides over retained ingests).
+- Homes: the calling lane's record home; this skill writes nothing of its own; briefs and guides land in the homes their calling lane names.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: the census is digest-bound to the clip it censused; a comparison reads quantity by quantity against the named bar, no aggregate verdict substituted.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

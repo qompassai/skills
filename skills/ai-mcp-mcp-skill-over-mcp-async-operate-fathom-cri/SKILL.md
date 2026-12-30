@@ -2,11 +2,23 @@
 name: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-cri
 description: >-
   Operate fathom's CRI Middleware family: census and extract CRI Atom ACB cue sheets (@UTF tables, AFS2 wave archive), census CRI Sofdec USM containers (chunk walk, stream codecs, encrypted-payload naming), demux USM elementary streams verbatim, and repair USM VP9 streams into IVF. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_cri_acb`, `census_cri_usm`, `demux_cri_usm`, `extract_cri_acb`, `repair_cri_usm_vp9`. Use when a CRI Atom ACB cue sheet must be censused or its AFS2 streams extracted, a Sofdec USM container must be censused or demuxed, or a USM's VP9 streams must be repaired into IVF. Trigger keywords: census_cri_acb, census_cri_usm, demux_cri_usm, extract_cri_acb, repair_cri_usm_vp9, CRI, ACB, AFS2, USM, Sofdec, CRID, @UTF, VP9 repair, HCA.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_cri_acb
+    - census_cri_usm
+    - demux_cri_usm
+    - extract_cri_acb
+    - repair_cri_usm_vp9
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom CRI — ACB cue-sheet census/extraction and USM census, demux, VP9 repair
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -45,7 +57,7 @@ Census one CRI Atom ACB cue sheet: the @UTF tables (cue names and per-waveform C
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_cri_acb({
@@ -76,7 +88,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_cri_acb 4/4 PASS: CONTRACT-ONLY coverage — no cue sheet was censused: the graded contract is the probed artifact_integrity_mismatch @UTF-magic refusal, plus the missing-target, wrong-format, and malformed-args refusals. The @UTF/AFS2 census happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_cri_acb 4/4 PASS: CONTRACT-ONLY coverage — no cue sheet was censused: the graded contract is the probed artifact_integrity_mismatch @UTF-magic refusal, plus the missing-target, wrong-format, and malformed-args refusals. The @UTF/AFS2 census happy path is unproven by this suite.
 
 ---
 ## `census_cri_usm`
@@ -99,7 +111,7 @@ Census one CRI Sofdec USM container (or a tree of them): the chunk walk, per-str
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_cri_usm({
@@ -131,7 +143,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_cri_usm 4/4 PASS: CONTRACT-ONLY coverage — no USM was censused: the graded contract is the probed artifact_integrity_mismatch CRID-header refusal, plus the missing-target, wrong-format, and malformed-args refusals. The chunk-walk census happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_cri_usm 4/4 PASS: CONTRACT-ONLY coverage — no USM was censused: the graded contract is the probed artifact_integrity_mismatch CRID-header refusal, plus the missing-target, wrong-format, and malformed-args refusals. The chunk-walk census happy path is unproven by this suite.
 
 ---
 ## `demux_cri_usm`
@@ -152,7 +164,7 @@ Demux one CRI Sofdec USM container into its elementary streams under an output d
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 demux_cri_usm({
@@ -185,7 +197,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). demux_cri_usm 4/4 PASS: CONTRACT-ONLY coverage — no USM was demuxed: the graded contract is the probed artifact_integrity_mismatch CRID-header refusal, plus the missing-target, wrong-format, and malformed-args refusals. The verbatim-demux happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). demux_cri_usm 4/4 PASS: CONTRACT-ONLY coverage — no USM was demuxed: the graded contract is the probed artifact_integrity_mismatch CRID-header refusal, plus the missing-target, wrong-format, and malformed-args refusals. The verbatim-demux happy path is unproven by this suite.
 
 ---
 ## `extract_cri_acb`
@@ -206,7 +218,7 @@ Extract the embedded AFS2 wave archive's streams from a CRI Atom ACB into an out
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_cri_acb({
@@ -239,7 +251,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_cri_acb 4/4 PASS: CONTRACT-ONLY coverage — no AFS2 streams were extracted: the graded contract is the probed artifact_integrity_mismatch @UTF-magic refusal, plus the missing-target, wrong-format, and malformed-args refusals. The verbatim-extraction happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_cri_acb 4/4 PASS: CONTRACT-ONLY coverage — no AFS2 streams were extracted: the graded contract is the probed artifact_integrity_mismatch @UTF-magic refusal, plus the missing-target, wrong-format, and malformed-args refusals. The verbatim-extraction happy path is unproven by this suite.
 
 ---
 ## `repair_cri_usm_vp9`
@@ -260,7 +272,7 @@ Repair the VP9 streams of one CRI Sofdec USM container: strip the CRI per-packet
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 repair_cri_usm_vp9({
@@ -292,4 +304,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). repair_cri_usm_vp9 4/4 PASS: CONTRACT-ONLY coverage — no VP9 stream was repaired: the graded contract is the probed artifact_integrity_mismatch CRID-header refusal, plus the missing-target, wrong-format, and malformed-args refusals. The framing-strip/tile-prefix-repair happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). repair_cri_usm_vp9 4/4 PASS: CONTRACT-ONLY coverage — no VP9 stream was repaired: the graded contract is the probed artifact_integrity_mismatch CRID-header refusal, plus the missing-target, wrong-format, and malformed-args refusals. The framing-strip/tile-prefix-repair happy path is unproven by this suite.
+
+## Guardrails
+
+- Preconditions: the CRI artefact in hand is the one the task names (an Atom ACB cue sheet or a Sofdec USM container), and its census runs before any extraction, demux, or repair is reported.
+- Forbidden: reporting extracted AFS2 streams the census did not account for; presenting a demuxed stream as re-encoded (demux is verbatim); naming an encrypted USM payload as decrypted — encryption is named, never silently passed; repairing a VP9 stream the census did not identify as VP9.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the CRI readings and artefacts — the ACB cue-sheet census (@UTF tables, AFS2 wave archive) and its extracted streams, the USM container census (chunk walk, stream codecs, encrypted payloads named), verbatim demuxed elementary streams, and USM VP9 streams repaired into IVF.
+- Homes: the calling lane's record home; this skill writes nothing of its own; extracted, demuxed, and repaired artefacts land in the output directory named by the call, originals never modified.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: extracted and demuxed bytes verify against the container's own census (chunk spans and declared sizes); a repaired IVF is carried only for streams the census identified as VP9.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

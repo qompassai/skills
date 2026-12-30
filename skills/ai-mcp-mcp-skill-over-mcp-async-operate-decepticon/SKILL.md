@@ -8,6 +8,10 @@ description: >-
   server and operator skill. Written authorization only. Use when
   planning or running a Decepticon engagement. Trigger keywords:
   Decepticon, autonomous red team, RoE, OPPLAN, Soundwave, Sliver.
+compatibility: Requires Decepticon (BitterSecurity, Apache-2.0) with its two-network Kali sandbox, and a written Rules of Engagement approved by the operator naming the target set.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # Decepticon operations — governed autonomous red teaming
@@ -107,6 +111,57 @@ spawned C2 infrastructure, tmux-driven tool cadence, and the
 telemetry an autonomous chain leaves that a human operator's
 doesn't.
 
+## Named fence — autonomous exploit-production tooling (the Plumb class)
+
+**Plumb** (Exploit-Garbage/Plumb, Apache-2.0) names the class:
+multi-agent systems whose end product is a verified exploit —
+unauthenticated RCE, a standalone PoC, and a report — produced
+unattended against a deployed target product. Tools of this class
+are **studied, never operated**, under this skill:
+
+- Plumb and its class are census-and-reference material only (the
+  estate census of record: hatch
+  `~/workspace/plumb-census-20261225/CENSUS.md`). They are never
+  installed, run, or exercised under Decepticon, in any mode.
+- The class's own authorization control is an operator's assertion
+  (a written goal statement and a lab configuration flag). That is
+  not the written authorization this skill's RoE requires, and a
+  tool's compliance notice is not a substitute for it.
+- Any future hands-on evaluation of any tool of this class requires
+  a named target under written authorization per this skill's
+  existing RoE, ruled as its own act. The 2026-12-25 census and this
+  fence grant no such authorization.
+
+**keytremor** (ds-kimi/keytremor, MIT) names the second class this
+fence covers: covert keystroke capture — recovering what a person
+types through a side channel rather than a keylogger, in
+keytremor's case the MacBook's built-in motion sensor
+(accelerometer + gyroscope, readable on macOS 26/27 by any app at
+800 Hz with no permission prompt or indicator), with key-down
+timing taken from the world-readable `HIDIdleTime` counter. The
+class covers the same capture by any channel — motion, acoustic,
+timing, or other side channel. It is **studied, never operated**,
+under this skill:
+
+- keytremor and its class are census-and-reference material only
+  (the estate census of record: hatch
+  `~/workspace/keytremor-census-20261225/CENSUS.md`). They are
+  never installed, run, or exercised under Decepticon, in any
+  mode.
+- **No estate act captures another person's keystrokes.** There is
+  no RoE under which covert capture of a person's typing is an
+  engagement step; a target's written authorization covers systems
+  and data the authorizer owns, not the keystrokes of the people
+  who type on them.
+- The estate's interest in the class is defensive: the census's
+  mitigations (don't type the secret — autofill, passkeys,
+  hardware keys; type it on a different chassis; audit which
+  processes hold the sensor open) are the deliverable. Any future
+  hands-on evaluation of a tool of this class on the Owner's own
+  typing, on the Owner's own machine, is ruled as its own act;
+  the 2026-12-25 census and this fence grant no such
+  authorization.
+
 ## Companions
 
 - `dev-lua-artex-operate` — the other platform in this set;
@@ -118,6 +173,21 @@ doesn't.
 
 ## Intake addendum 2026-12-24 — Engagement guard checklist
 
-Guard pattern adapted clean-room from ARTEX-Ultra's guard layer (AGPL-3.0 — pattern only; the codebase is not adapted: fork-of-a-fork, no releases, a reported guard bypass), link intake 2026-12-24. Record: link intake 2026-12-24.
+Guard pattern adapted clean-room from ARTEX-Ultra's guard layer (AGPL-3.0 — pattern only; the codebase is not adapted: fork-of-a-fork, no releases, a reported guard bypass), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Engagement guard checklist (applies inside this skill's RoE/sandbox discipline): (1) Policy-gate every tool call at runtime against the engagement's Rules of Engagement before execution — plan-time approval alone does not authorise a call the RoE has since excluded. (2) Fingerprint the target for honeypot / hostile-target signals before engagement, and re-check on anomaly. (3) Keep credentials out of the agent process environment; broker them per call. (4) Treat detection content (Sigma / Suricata / MITRE rule sets) as quarantined intake: versioned, reviewed, and admitted before use — never fetched live mid-engagement. Defensive counterpart: `dev_lua_autonomous_agent_defend`.
+
+## Guardrails
+
+- Preconditions: a written, operator-approved Rules of Engagement naming the target exists before any planning or execution — tools and skill retrieval do not grant target authorization.
+- Forbidden: running any engagement act against a target the RoE does not name; treating Soundwave planning output as authorization to execute (planning and OPPLAN execution are separate governed acts); weakening the two-network sandbox isolation to make a step work.
+- Stop conditions: the RoE is absent, expired, or does not name the target in hand — stop before planning; or an act would cross the named fence around autonomous exploit-production tooling — stop and name it.
+- Owner-escalation acts: approving targets, issuing or widening an RoE, and any act outside the sandbox's isolation model are the operator's and Owner's acts, never the lane's.
+
+## Outputs
+
+- Artefacts: the engagement record — the RoE as approved, Soundwave planning output, the OPPLAN as executed with per-phase specialist results, and the engagement's findings with their evidence.
+- Homes: the engagement's own record home under the operator's governance; nothing from an engagement lands in a general record home.
+- Formats: Decepticon's own plan and report shapes, with targets named exactly as the RoE names them.
+- Verification: every executed act traces to a target the RoE names and a phase in the OPPLAN; the record reconciles planned against executed acts.
+- Failure output: the stop or refusal by name (no RoE, target not named, fence crossed), with the act it stopped.

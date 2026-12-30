@@ -2,11 +2,25 @@
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-specialist
 description: >-
   Route single-format artefacts to fathom's specialist analysers: aotopsy and blutter for Flutter/Dart AOT, jadart for pseudo-Dart decompilation, and the BEAM, GPU code-object, and Fyrox .rgs censuses — with inspect_artifact as the identification step that routes to them. Covers 7 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `aotopsy_analyze`, `blutter_analyze`, `inspect_artifact`, `inspect_beam_module`, `inspect_gpu_code_object`, `inspect_rgs_scene`, `jadart_decompile`. Use when an artefact belongs to one specialist format — a Flutter app (libapp.so pair, APK/IPA), a BEAM module, an AMDGPU/offload code object, a Fyrox .rgs scene — or an unknown artefact must be identified before routing. Trigger keywords: aotopsy_analyze, blutter_analyze, inspect_artifact, inspect_beam_module, inspect_gpu_code_object, inspect_rgs_scene, jadart_decompile, Flutter, Dart AOT, libapp.so, BEAM, AMDGPU, Fyrox.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - aotopsy_analyze
+    - blutter_analyze
+    - inspect_artifact
+    - inspect_beam_module
+    - inspect_gpu_code_object
+    - inspect_rgs_scene
+    - jadart_decompile
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom specialist analysers — Flutter AOT, BEAM, GPU code objects, Fyrox scenes, generic artefacts
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +58,7 @@ Flutter/Dart AOT call-graph analysis with the pinned aotopsy tool (Observe; defa
 | `output_dir` | string | no | Output directory under a configured target root; defaults to the state dir |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 aotopsy_analyze({
@@ -74,7 +88,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). aotopsy_analyze 4/4 PASS: the contract refusal naming the missing libapp.so/libflutter.so pair on a non-Flutter directory, plus the missing-target, not-a-directory, and malformed-args legs. Contract-only coverage: no Flutter app fixture exists; only the pair-validation refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). aotopsy_analyze 4/4 PASS: the contract refusal naming the missing libapp.so/libflutter.so pair on a non-Flutter directory, plus the missing-target, not-a-directory, and malformed-args legs. Contract-only coverage: no Flutter app fixture exists; only the pair-validation refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `blutter_analyze`
@@ -95,7 +109,7 @@ Flutter/Dart AOT analysis with the pinned blutter tool (Observe; default-deny un
 | `output_dir` | string | no | Output directory under a configured target root; defaults to the state dir |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 blutter_analyze({
@@ -125,7 +139,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). blutter_analyze 4/4 PASS: the contract refusal naming the missing pair on a non-Flutter directory, plus the missing-target, not-a-directory, and malformed-args legs. Contract-only coverage: no Flutter app fixture exists; only the pair-validation refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). blutter_analyze 4/4 PASS: the contract refusal naming the missing pair on a non-Flutter directory, plus the missing-target, not-a-directory, and malformed-args legs. Contract-only coverage: no Flutter app fixture exists; only the pair-validation refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_artifact`
@@ -145,7 +159,7 @@ File identity and classification, or a bounded directory inventory
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_artifact({
@@ -175,7 +189,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_artifact 4/4 PASS: the identity inspection exact on the bundle fixture (status complete, exhaustive coverage), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_artifact 4/4 PASS: the identity inspection exact on the bundle fixture (status complete, exhaustive coverage), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `inspect_beam_module`
@@ -195,7 +209,7 @@ BEAM module census: IFF chunk inventory, atom table, imports, exports, locals, a
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_beam_module({
@@ -225,7 +239,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_beam_module 4/4 PASS: the contract FOR1/BEAM header refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no BEAM module fixture exists; only the header-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_beam_module 4/4 PASS: the contract FOR1/BEAM header refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no BEAM module fixture exists; only the header-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_gpu_code_object`
@@ -245,7 +259,7 @@ GPU code-object census: a standalone AMDGPU ELF (target from e_flags, kernel sym
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_gpu_code_object({
@@ -275,7 +289,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_gpu_code_object 4/4 PASS: the contract refusal (unsupported_target naming both accepted forms), plus the missing-target and malformed-args legs. Contract-only coverage: no GPU code-object fixture exists; only the refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_gpu_code_object 4/4 PASS: the contract refusal (unsupported_target naming both accepted forms), plus the missing-target and malformed-args legs. Contract-only coverage: no GPU code-object fixture exists; only the refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_rgs_scene`
@@ -295,7 +309,7 @@ Static Fyrox .rgs scene census: FTAX Visitor text form (node/field-type census, 
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_rgs_scene({
@@ -325,7 +339,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_rgs_scene 4/4 PASS: the scene inspection leg on the fixture (status partial, rgs_archive finding), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_rgs_scene 4/4 PASS: the scene inspection leg on the fixture (status partial, rgs_archive finding), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `jadart_decompile`
@@ -346,7 +360,7 @@ Flutter/Dart AOT pseudo-Dart decompilation with the pinned jadart tool (Observe;
 | `output_dir` | string | no | Output directory under a configured target root; defaults to the state dir |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 jadart_decompile({
@@ -376,4 +390,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). jadart_decompile 4/4 PASS: the contract refusal on a non-Flutter directory target, plus the missing-target, wrong-format, and malformed-args legs. Contract-only coverage: no Flutter artefact fixture exists; only the validation-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). jadart_decompile 4/4 PASS: the contract refusal on a non-Flutter directory target, plus the missing-target, wrong-format, and malformed-args legs. Contract-only coverage: no Flutter artefact fixture exists; only the validation-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+
+## Guardrails
+
+- Preconditions: the artefact is identified first (inspect_artifact) before any specialist analyser is chosen — routing on an extension or a guess is not identification.
+- Forbidden: running a specialist analyser on an artefact its identification did not route to it; presenting a pseudo-Dart decompilation (jadart) as the original source; reporting a census count the analyser did not produce.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the specialist readings — Flutter/Dart AOT analyses (aotopsy, blutter), the jadart pseudo-Dart decompilation, and the BEAM, GPU code-object, and Fyrox .rgs censuses, each preceded by its inspect_artifact identification.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every specialist reading names the identification that routed to it; counts quote the analyser's own output.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

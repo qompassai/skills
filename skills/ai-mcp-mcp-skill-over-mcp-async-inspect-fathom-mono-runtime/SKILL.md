@@ -9,19 +9,23 @@ description: >-
   content-derived census ids, live instance search with
   its mechanism and bound named, and member resolution —
   methods to native addresses, instance fields to byte
-  offsets, static fields to values. Use when a task
+  offsets, static fields to values. Use when a lane
   faces a Unity/Mono/IL2CPP target and needs the
   managed view CE's Mono dissector gives: what classes
   exist, where their instances live, and how their
   fields are laid out. Trigger keywords: mono_attach,
   mono_enum, mono_instances, mono_resolve, mono,
   il2cpp, unity, managed runtime, fathom_mono.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime — managed runtime inspection over the seat
 
 The orchestration layer over fathom's mono family (CE
-programme pass L5, landed 2026-12-18, fathom 0.7.0). The
+programme lane L5, landed 2026-12-18, fathom 0.7.0). The
 tools are composite; this skill carries the procedure:
 how the collector reaches the runtime, what each answer
 means, and where each mechanism stops.
@@ -32,7 +36,7 @@ Every target is a **seat-session handle** (`seat-…`)
 issued by the operator for a process running in the
 isolated seat; a bare PID is never a target and refuses.
 The family observes — it never writes target memory
-(writes belong to the patch pass, L6, through its own
+(writes belong to the patch lane, L6, through its own
 discipline).
 
 ## The collector (design §4)
@@ -190,7 +194,7 @@ installed binary and collector on both backends,
 including the default-deny → admitted transition. The
 Unity-player variant of the gate stands ready
 (`FATHOM_MONO_UNITY_FIXTURE`) and waits on a licensed
-Editor build — the user's account act.
+Editor build — the Owner's account act.
 
 ## Measured (the real player, 2026-12-18, fathom 0.9.4)
 
@@ -254,3 +258,18 @@ MethodInfo address).
   runtime reorders fields (a string reference lands
   before the scalars it was declared after). Trust the
   resolve; the source order is not the layout.
+
+## Guardrails
+
+- Preconditions: the seat target was launched with the seat-only collector, and the seat-session handle in hand is the target the task names — the seat comes first, per this skill's own design section.
+- Forbidden: working around the collector or the seat boundary to reach a target another way; reporting a census id or instance address from a different session than the one named; treating an inferred layout as measured where the mechanism's bound is stated.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the managed-runtime readings — the runtime census with its content-derived census ids, live instance search results with the mechanism and bound named, and member resolutions (methods to native addresses, instance fields to byte offsets, static fields to values).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census ids are content-derived and re-read against the session that produced them; instance counts and offsets quote the tool results exactly.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

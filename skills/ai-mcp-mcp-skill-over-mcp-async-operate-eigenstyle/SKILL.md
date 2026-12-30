@@ -1,7 +1,7 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle
 description: >-
-  Operate the eigenstyle MCP server — the user's measured writing
+  Operate the eigenstyle MCP server — the Owner's measured writing
   fingerprint as a tool: check_draft (CLOSE / DRIFTING /
   OFF-VOICE / UNRELIABLE verdicts with source number/URL
   accounting), get_exemplars, get_profile, ingest_sample,
@@ -11,15 +11,23 @@ description: >-
   recompute. Trigger keywords: eigenstyle, check_draft,
   ingest_sample, recompute_fingerprint, fingerprint bands,
   OFF-VOICE, exemplar bank.
+compatibility: Requires the eigenstyle MCP server (estate build of record, version 1.0.4) serving the fingerprint tools this skill covers.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: qompass
+  content_label: sfw
 ---
 
 # Eigenstyle — the fingerprint server
 
-Source : the workstation `~/eigenstyle` (main
+Source of record: primo `~/.GH/Qompass/eigenstyle` (main
 `24d85841`, workspace/server version **1.0.4**, verified
 2026-12-02 — SERVERS.md's 1.0.0 entry is stale). Census:
 SERVERS.md §eigenstyle. For *drafting in* the voice, use
-`an external guide` (the measured-voice skill); this skill is
+`writing-owner-voice-draft` (the measured-voice skill); this skill is
 for operating the **server** that measures it.
 
 ## Surface (6 tools, rmcp modern-era only)
@@ -30,7 +38,7 @@ for operating the **server** that measures it.
 | `get_exemplars` | Verbatim exemplar paragraphs of one genre — the retrieval bank agents draft against. |
 | `get_profile` | Readable profile + fingerprint summary (effective values, user-corrected flags), bands, avoid list. |
 | `ingest_sample` | Exactly one of `text`/`file_path`/`url`. Title, genre, authorship (`sole`/`blended`) are **required** — attribution is never silently defaulted. Never recomputes the fingerprint. |
-| `list_corpus` | Manifest: metadata, word counts, included flags, totals. Smoke tool  (expect `sample_count`). |
+| `list_corpus` | Manifest: metadata, word counts, included flags, totals. Smoke tool of record (expect `sample_count`). |
 | `recompute_fingerprint` | Recomputes from included samples and re-derives bands. Always `dry_run: true` first — review induced feature deltas and band shifts before applying. |
 
 ## Rules
@@ -57,3 +65,18 @@ for operating the **server** that measures it.
 - Any recompute lands only after its dry-run deltas are read
   and recorded; the pre-recompute fingerprint is the rollback
   reference.
+
+## Guardrails
+
+- Preconditions: the draft or sample in hand is the one the task names, and corpus samples are ingested only with explicit attribution — an unattributed sample never enters the corpus.
+- Forbidden: scoring a draft against the Python reference instead of the server (this skill operates the server; the reference is not the verdict); presenting a check_draft verdict without its source number/URL accounting; recomputing the fingerprint as a side effect of a read (recompute_fingerprint is its own named act).
+- Stop conditions: the server returns UNRELIABLE — stop and report it; the verdict is not averaged into a softer one; or a sample's attribution is unclear — it is not ingested until attribution is explicit.
+- Owner-escalation acts: admitting a new voice or corpus class to the fingerprint, and any drafting-in-the-voice verdict, stay with the Owner and the writing-owner-voice-draft skill respectively.
+
+## Outputs
+
+- Artefacts: the eigenstyle readings — check_draft verdicts (CLOSE / DRIFTING / OFF-VOICE / UNRELIABLE) with source number/URL accounting, exemplar and profile reads, corpus listings, attributed sample ingests, and fingerprint recompute previews.
+- Homes: the calling lane's record home; the corpus itself lives only in the eigenstyle server's store.
+- Formats: the server's own result shapes, quoted exactly as returned.
+- Verification: a verdict carries its source accounting; an ingest reads back in list_corpus before it is reported as landed.
+- Failure output: the server's refusal or UNRELIABLE verdict verbatim, naming the draft or sample it failed on.

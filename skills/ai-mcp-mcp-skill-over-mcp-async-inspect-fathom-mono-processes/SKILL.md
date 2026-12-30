@@ -2,18 +2,29 @@
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-processes
 description: >-
   Inspect the managed runtime inside a seat target with fathom's mono family: attach through the seat-only collector, census the runtime's own metadata (assemblies, classes, fields, methods), find live instances of a class, and resolve one member to its native address, field offset, or static value. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `mono_attach`, `mono_enum`, `mono_instances`, `mono_resolve`. Use when a seat target's managed runtime must be attached, its assemblies/classes/fields/methods censused as the runtime reports them, the live instances of a class found, or one method or field resolved to an address, offset, or value. Trigger keywords: mono_attach, mono_enum, mono_instances, mono_resolve, Mono, IL2CPP, managed runtime census, FINDMONOMETHOD, live instances.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - mono_attach
+    - mono_enum
+    - mono_instances
+    - mono_resolve
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Mono/IL2CPP inspection — attach, runtime census, instances, member resolution
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-The mono family reads a managed runtime (Mono or IL2CPP) the way the runtime itself reports it — metadata first, heap second, members last. The discipline is attach discipline: nothing in this family works until `mono_attach` has bound the session to the runtime through the seat-only collector the target was launched with, and every later answer is read against the runtime kind that attach returned. Names are taken in the census's own form (Namespace.Name) and carried verbatim into the instance and resolve calls — a guessed class name that finds nothing proves nothing. All four tools are observe-class and default-deny without allow_tools entries; in the eval suite they carry refusal-contract-only coverage (no live seat target exists in the sandbox). The pre-existing pass skill `ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime` carries the seat-side runtime-inspection practice; this folded skill is the tool-coverage record and does not duplicate it.
+The mono family reads a managed runtime (Mono or IL2CPP) the way the runtime itself reports it — metadata first, heap second, members last. The discipline is attach discipline: nothing in this family works until `mono_attach` has bound the session to the runtime through the seat-only collector the target was launched with, and every later answer is read against the runtime kind that attach returned. Names are taken in the census's own form (Namespace.Name) and carried verbatim into the instance and resolve calls — a guessed class name that finds nothing proves nothing. All four tools are observe-class and default-deny without allow_tools entries; in the eval suite they carry refusal-contract-only coverage (no live seat target exists in the sandbox). The pre-existing lane skill `ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime` carries the seat-side runtime-inspection practice; this folded skill is the tool-coverage record and does not duplicate it.
 
 ## The workflow — how the family composes
 
@@ -23,7 +34,7 @@ The mono family reads a managed runtime (Mono or IL2CPP) the way the runtime its
 4. **`mono_resolve`** resolves exactly one member of one class: a method to its native code address (the FINDMONOMETHOD step), an instance field to its byte offset from the object base, or a static field to its value read through the runtime's own accessor. Both field and method, or neither, refuses invalid_request. A method address is scoped to this process run — cite it with the attach/census provenance; pair a field offset with a mono_instances result before reading memory at it (the native read itself belongs to the scan/dissect families).
 5. **Refusal discipline**: every refusal here is a contract fact (no seat record, no collector, bad subject, bad member shape) — never an empty census, never 'the class does not exist'.
 
-Seat-side managed-runtime practice lives in the task skill `ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime`; this skill is the per-tool contract record.
+Seat-side managed-runtime practice lives in the lane skill `ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime`; this skill is the per-tool contract record.
 
 ## `mono_attach`
 
@@ -42,11 +53,11 @@ Attach to the managed runtime (Mono or IL2CPP) inside a seat target through the 
 |---|---|---|---|
 | `target` | string | yes | Seat-session handle (seat-<16 hex>) issued for the target; runtime tools take the handle, never a bare PID |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 mono_attach({
-  "target": "records/"
+  "target": "seat-0000000000000000"
 })
 ```
 
@@ -63,7 +74,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`mono_enum (this skill)`** — censuses the attached runtime's metadata. Attaching is this tool, and it comes first.
-- **`ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime (pass skill)`** — the pre-existing pass skill for managed-runtime inspection over the seat — a different artefact; this folded skill covers the mono_* tool contract.
+- **`ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime (lane skill)`** — the pre-existing lane skill for managed-runtime inspection over the seat — a different artefact; this folded skill covers the mono_* tool contract.
 
 ### Failure modes
 
@@ -72,7 +83,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_attach 2/2 PASS: the access_denied refusal for an unrecorded seat handle, and the bare-PID invalid_request refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_attach 2/2 PASS: the access_denied refusal for an unrecorded seat handle, and the bare-PID invalid_request refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `mono_enum`
@@ -94,11 +105,11 @@ Runtime metadata census of a seat target's managed runtime: assemblies, classes,
 | `target` | string | yes | Seat-session handle (seat-<16 hex>) issued for the target; runtime tools take the handle, never a bare PID |
 | `what` | string (enum: assemblies, classes, fields, methods) | yes | The census subject |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 mono_enum({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "what": "assemblies"
 })
 ```
@@ -125,7 +136,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_enum 2/2 PASS: the access_denied refusal for a valid subject against an unrecorded handle, and the unknown-subject refusal listing the four valid subjects. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_enum 2/2 PASS: the access_denied refusal for a valid subject against an unrecorded handle, and the unknown-subject refusal listing the four valid subjects. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `mono_instances`
@@ -146,11 +157,11 @@ Find the live instances of one class on a seat target's managed heap; the answer
 | `class` | string | yes | Full class name as the runtime census reports it (Namespace.Name) |
 | `target` | string | yes | Seat-session handle (seat-<16 hex>) issued for the target; runtime tools take the handle, never a bare PID |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 mono_instances({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "class": "Foo.Bar"
 })
 ```
@@ -176,7 +187,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_instances 1/1 PASS: the access_denied refusal for an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_instances 1/1 PASS: the access_denied refusal for an unrecorded seat handle. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
 
 ---
 ## `mono_resolve`
@@ -199,11 +210,11 @@ Resolve one member of one class in a seat target's managed runtime: a method to 
 | `method` | string | no | Method name; exactly one of field or method |
 | `target` | string | yes | Seat-session handle (seat-<16 hex>) issued for the target; runtime tools take the handle, never a bare PID |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 mono_resolve({
-  "target": "records/",
+  "target": "seat-0000000000000000",
   "class": "Foo.Bar",
   "method": "Baz"
 })
@@ -231,4 +242,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_resolve 2/2 PASS: the access_denied refusal for a well-formed one-member call against an unrecorded handle, and the both-members invalid_request refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). mono_resolve 2/2 PASS: the access_denied refusal for a well-formed one-member call against an unrecorded handle, and the both-members invalid_request refusal. REFUSAL-CONTRACT-ONLY coverage: no live seat target exists in the eval sandbox (seat handles are issued by the external seat harness, which the runner cannot launch), so the suite proves the fail-closed refusal contract and the argument-validation legs only — the live-target success path is unproven by this suite and is not claimed here.
+
+## Guardrails
+
+- Preconditions: the seat target was launched with the seat-only collector this family attaches through, and the target process is the one the task names.
+- Forbidden: attaching to a target outside the seat, or to a process the task did not name; presenting a resolved member's address, offset, or static value from a different class or instance than the one named; inventing a tool, argument, or schema — call shapes come from the server's live registry.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the managed-runtime readings — the runtime census (assemblies, classes, fields, methods as the runtime reports them), the live instances found for a named class, and member resolutions (native address, field offset, or static value).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census counts quote the runtime's own metadata as returned; a resolution is carried only with the class and member it was resolved on.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

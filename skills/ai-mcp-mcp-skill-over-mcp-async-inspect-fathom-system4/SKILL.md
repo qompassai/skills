@@ -2,11 +2,21 @@
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-system4
 description: >-
   Inspect AliceSoft System4 artefacts with fathom: the .afa archive census (encrypted index reported as such, signature carve of plain data), the .ain scenario census (section tiling, MSG layer state), and the EX data-table census (HEAD/DATA tiling, grammar counts, content never emitted). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `inspect_system4_afa`, `inspect_system4_ain`, `inspect_system4_ex`. Use when an AliceSoft System4 title's .afa archive, .ain scenario, or EX data table must be censused — structure, tiling, carve signatures, field families, and counts. Trigger keywords: inspect_system4_afa, inspect_system4_ain, inspect_system4_ex, System4, AliceSoft, AFAH, AIN, AI2, EX HEAD, EXTF.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - inspect_system4_afa
+    - inspect_system4_ain
+    - inspect_system4_ex
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom System4 — AliceSoft AFA, AIN, and EX inspection
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -41,7 +51,7 @@ Census one AliceSoft System4 .afa archive (AFAH v3): header, the encrypted index
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_system4_afa({
@@ -71,7 +81,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_system4_afa 4/4 PASS: the contract AFAH-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no System4 AFA fixture exists; only the AFAH-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_system4_afa 4/4 PASS: the contract AFAH-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no System4 AFA fixture exists; only the AFAH-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_system4_ain`
@@ -91,7 +101,7 @@ Census one AliceSoft System4 .ain scenario: AI2 header, zlib-inflated section ta
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_system4_ain({
@@ -121,7 +131,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_system4_ain 4/4 PASS: the contract AI2-magic refusal, plus the missing-target and malformed-args legs. Contract-only coverage: no System4 AIN fixture exists; only the AI2-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_system4_ain 4/4 PASS: the contract AI2-magic refusal, plus the missing-target and malformed-args legs. Contract-only coverage: no System4 AIN fixture exists; only the AI2-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_system4_ex`
@@ -141,7 +151,7 @@ Census one AliceSoft System4 EX data-table file: the HEAD/DATA chunk walk must t
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_system4_ex({
@@ -171,4 +181,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_system4_ex 4/4 PASS: the contract EX HEAD-chunk refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no System4 EX fixture exists; only the HEAD-chunk refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_system4_ex 4/4 PASS: the contract EX HEAD-chunk refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no System4 EX fixture exists; only the HEAD-chunk refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+
+## Guardrails
+
+- Preconditions: the target is an AliceSoft System4 artefact in hand (.afa, .ain, or EX table), read as data — the census runs before any carve is reported.
+- Forbidden: emitting EX table content (the EX census reports grammar and counts, content never emitted); presenting signature-carved plain data from an encrypted .afa index as index data — the encrypted index is reported as encrypted; reporting section tiling the walk did not produce.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the System4 censuses — the .afa archive census (index state named, plain-data signature carve), the .ain scenario census (section tiling, MSG layer state), and the EX data-table census (HEAD/DATA tiling, grammar counts).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: tiling and counts reconcile against the artefact's own section structures as the tools walk them.
+- Failure output: the tool's refusal verbatim, naming the target it failed on
