@@ -20,20 +20,24 @@ description: >-
   qudit, qudit-mcp, build_quote, build_validate,
   catalog_list_parts, catalog_list_laptops, qudit_status,
   ai.qompass/qudit.
+compatibility: Requires qudit-mcp 0.1.0 (registry identity ai.qompass/qudit) launched with its 13-file TOML catalog resolvable via --catalog or XDG config.
+metadata:
+  origin_lane: qompass
+  content_label: sfw
 ---
 
 # Qudit — the PC/laptop builder, catalog-first
 
 ## What qudit is (live evidence, 2026-12-19)
 
-- Purpose (the workstation `/opt/qudit/specs/agent-card.json` +
+- Purpose (primo `/opt/qudit/specs/agent-card.json` +
   mirror README, read 2026-12-19): "Qompass AI's
   PC/laptop builder for SMB on-prem workstations,
   microservers, and AI rigs" — an MCP server over
   `qudit-core`: the parts catalog with per-record source
   citations, the laptop selector's repairability facts,
   build-script validation against the compatibility
-  engine (socket, memory generation, PCIe pass budget,
+  engine (socket, memory generation, PCIe lane budget,
   PSU headroom, and the rest of the rule family), and
   build-sheet (quote) generation.
 - Version: **0.1.0** on every surface read (agent card,
@@ -66,27 +70,27 @@ description: >-
 ## Invocation — the fail-closed catalog requirement
 
 - **The server needs its catalog.** The launch carries
-  `--catalog <dir>`; the catalog  is the
+  `--catalog <dir>`; the catalog of record is the
   13-file TOML set in the mirror (`catalog/`) and the
-  installed config at the workstation `/opt/qudit/config/`. A
+  installed config at primo `/opt/qudit/config/`. A
   launch without a resolvable catalog is a fail-closed
   startup problem, not a degraded mode — do not invent
   an empty catalog to get the server up.
 - **XDG config defaults** (mirror commits `439de5a`,
-  `dd457df`): config resolves per the collection XDG
+  `dd457df`): config resolves per the fleet XDG
   standard. The `paths` verb is the doctor: a bare
-  `qudit-mcp` run on the workstation (2026-12-19) printed the
+  `qudit-mcp` run on primo (2026-12-19) printed the
   resolution — install_mode user, config
   `~/.config/qudit/qudit.toml` (source: xdg config
   home), data catalog `~/.local/share/qudit/catalog`
   (source: the config file's `catalog_dir`). Read
   `paths` output before arguing about where a given
   install reads its catalog from.
-- Install : the workstation `/opt/qudit/bin/qudit-mcp`
-  (predecessors `records/*`, `records/`,
-  `records/` beside it). Specs pair:
-  the workstation `/opt/qudit/specs/{server.json,agent-card.json}`.
-  Mirror : the workstation `~/qudit`, main
+- Install of record: primo `/opt/qudit/bin/qudit-mcp`
+  (predecessors `.bak-20261211-*`, `.bak-20261215-xdg`,
+  `.bak-20261216-pre-xdg-t2` beside it). Specs pair:
+  primo `/opt/qudit/specs/{server.json,agent-card.json}`.
+  Mirror of record: primo `~/.GH/Qompass/qudit`, main
   HEAD `dd457df` (2026-12-16, "add paths doctor verb").
 
 ## Pricing-provider honesty
@@ -94,10 +98,10 @@ description: >-
 A `build_quote` answer's prices are only as live as
 their provider, and **nothing on the surface says which
 provider priced a quote** (mirror RECORD.md vendor
-census, read in the grill pass):
+census, read in the grill lane):
 
 - **Best Buy**: adapter built, keyed by an
-  user-supplied `QUDIT_BESTBUY_API_KEY`; absent key →
+  Owner-supplied `QUDIT_BESTBUY_API_KEY`; absent key →
   typed `MissingCredential`, not a silent zero.
 - **eBay**: credentialed path is a stub.
 - **Amazon PA-API**: retired 2026-05-15; the stub
@@ -123,7 +127,7 @@ not be established — in the same breath as the number.
    installed binary is the cure; until then the binary's
    usage line outranks the card on verbs.
 2. **Provider state invisible on the surface**: the
-   EVALUATE item  proposes surfacing provider
+   EVALUATE item of record proposes surfacing provider
    state (live/stub/unavailable, price age, STALE flag)
    in `qudit_status`. Until it lands, the Pricing
    section above is the operator's only map.
@@ -135,7 +139,22 @@ not be established — in the same breath as the number.
    the surface rests on the /opt specs pair, the binary
    usage + `paths` output, and the mirror README/RECORD.
 
-## 
+## Bloch
 
 Content label: SFW. Qudit is a qompassai system; its
-catalog and quote data are the caller's own working data.
+catalog and quote data carry no NTRanch-lane material.
+
+## Guardrails
+
+- Preconditions: the server is launched with its catalog resolvable (the 13-file TOML set of record) — a launch without a resolvable catalog is a fail-closed startup problem, and qudit_status is the first call when provider or catalog state is in question.
+- Forbidden: inventing an empty catalog to get the server up; presenting a build sheet whose parts carry no catalog source citations; treating pricing-provider output as catalog fact — provider state is reported as the server reports it, honestly, never smoothed.
+- Stop conditions: the catalog does not resolve, or a build script fails the compatibility engine's rule family — stop and name the failed rule rather than adjusting the build until it passes silently.
+- Owner-escalation acts: admitting new catalog records or pricing providers, and any purchase a build sheet informs, are Owner acts.
+
+## Outputs
+
+- Artefacts: the qudit readings and artefacts — catalog part and laptop listings with per-record source citations and repairability facts, compatibility validation results against the rule family (socket, memory generation, PCIe lane budget, PSU headroom), build sheets (quotes), and server/catalog status.
+- Homes: the calling lane's record home; the catalog itself lives only in the server's catalog directory.
+- Formats: the qudit tools' own result shapes, quoted exactly as returned.
+- Verification: a build sheet reconciles part by part against the catalog records it cites; the paths verb's XDG resolution read-out settles where a given install reads its catalog from.
+- Failure output: the fail-closed refusal verbatim, naming the catalog or rule it failed on.

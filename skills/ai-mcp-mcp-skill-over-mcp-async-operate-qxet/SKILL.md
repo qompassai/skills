@@ -1,11 +1,14 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-operate-qxet
-description: "Qxet — the collection's content-addressed store for large binary artifacts (model weights, datasets, checkpoints): FastCDC chunking, SHA-256-addressed deduplicated chunks, canonical-JSON manifests, hash-verified fail-closed reads. Faces: the qxet CLI (qxet-cli) and qxet-serve (MCP modern era 2026-07-28 + A2A on 127.0.0.1:8735 + CLI verbs over one shared dispatch). Use when storing, fetching, listing, verifying, or garbage-collecting large artifacts with content IDs, or wiring qxet into a pipeline."
+description: "Qxet — the fleet's content-addressed store for large binary artifacts (model weights, datasets, checkpoints): FastCDC chunking, SHA-256-addressed deduplicated chunks, canonical-JSON manifests, hash-verified fail-closed reads. Faces: the qxet CLI (qxet-cli) and qxet-serve (MCP modern era 2026-07-28 + A2A on 127.0.0.1:8735 + CLI verbs over one shared dispatch). Use when storing, fetching, listing, verifying, or garbage-collecting large artifacts with content IDs, or wiring qxet into a pipeline."
+compatibility: Requires the qxet CLI (qxet-cli) or qxet-serve (MCP modern era only, or A2A on loopback) and a store directory holding config.toml or discoverable from the working directory.
+metadata:
+  content_label: sfw
 ---
 
 # Qxet
 
-Qxet (Quality AI eXchange) is the project's local content-addressed
+Qxet (Quality AI eXchange) is the estate's local content-addressed
 store for large binary artifacts — model weights, datasets,
 checkpoints. Its guarantees are the point:
 
@@ -32,7 +35,7 @@ checkpoints. Its guarantees are the point:
 - **`qxet-serve`** — the protocol faces over the same core, one
   shared dispatch:
   - MCP over stdio (`qxet-serve mcp`), modern era 2026-07-28
-    only, behind the collection era guard (legacy `initialize` →
+    only, behind the fleet era guard (legacy `initialize` →
     `-32022`). Tools: `store_init`, `store_put`, `store_get`,
     `store_list`, `store_verify`, `store_gc` (dry-run default),
     `selftest`.
@@ -104,8 +107,8 @@ this skill).
 
 ## Repo and standard
 
-Repo: qompassai/qxet (mirror : the workstation
-`~/qxet`). Crates: `qxet-core` (the store),
+Repo: qompassai/qxet (mirror of record: primo
+`~/.GH/Qompass/qxet`). Crates: `qxet-core` (the store),
 `qxet-cli`, `qxet-serve`. Derived artefacts per the repo
 standard: `server.json` (`ai.qompass/qxet`),
 `.well-known/agent-card.json`, `.well-known/mcp/server-card.json`
@@ -118,7 +121,7 @@ retired in-repo; this skill is the sole operator source.
 ## XDG conformance
 
 qxet-serve's own config (`serve.toml`: bind, default store,
-system-dirs opt-in) resolves per the collection XDG standard:
+system-dirs opt-in) resolves per the fleet XDG standard:
 `$XDG_CONFIG_HOME/qxet/serve.toml` (fallback `~/.config/...`),
 per-user and rootless by default; system-wide XDG dirs are read
 only under `--system-dirs` / `QXET_SYSTEM_DIRS=1`. Serve keeps no
@@ -138,3 +141,18 @@ locations.
 - `selftest` is the health proof for an install: it composes the
   real operations against a throwaway store and touches nothing
   real.
+
+## Guardrails
+
+- Preconditions: the store in hand is the one the task names, resolved by the CLI's own order (explicit path, serve default, discovery from the working directory) before any verb runs against it.
+- Forbidden: reading an artifact from a store that does not verify clean as if it were a source of truth — gets fail closed anyway, verify finds the damage first; running store_gc with apply on a store whose manifests do not all parse (GC refuses by design — a partial mark set could delete live chunks); treating a dry-run GC report as a deletion.
+- Stop conditions: a chunk or manifest fails verification (QX-CORRUPT-CHUNK, QX-CORRUPT-MANIFEST, QX-MISSING-CHUNK) — stop; the typed refusal names the damage and nothing is left behind by a failed get.
+- Owner-escalation acts: applying a GC, and destroying a store, are the store owner's acts; this skill's default GC posture is dry-run.
+
+## Outputs
+
+- Artefacts: the qxet acts of record — store initialisation, put results (content ID qxet:<sha256>, name, sizes, chunk counts, already_present where content dedupes), verified gets (temp-file plus rename, only after the whole artifact verifies), store listings, verify reports (artifacts and chunks checked, corrupt hashes and manifest IDs, clean flag), and GC reports (dry-run by default).
+- Homes: the store the task names; fetched artifacts land at the out path or directory the get call names.
+- Formats: canonical-JSON manifests; content IDs as qxet:<sha256>; typed QX-* failure codes callers can branch on, never bare prose.
+- Verification: store_verify rehashes every chunk referenced by every manifest without stopping at the first problem; a get rehashes every chunk before its rename lands.
+- Failure output: the typed QX-* refusal verbatim, naming the chunk, manifest, or store it failed on.

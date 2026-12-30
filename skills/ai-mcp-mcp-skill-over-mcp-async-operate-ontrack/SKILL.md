@@ -13,18 +13,22 @@ description: >-
   with bearer auth for the mobile bridge and an MCP Apps
   status board. Use when ontrack is named or a stop list
   must become an optimised route. Not the release skill:
-  ontrack-release-publish () governs publishing
+  ontrack-release-publish (SK-0513) governs publishing
   the app and never mentions this server. Trigger
   keywords: ontrack, ontrack-mcp, optimize_route,
   parse_stop_file, geocode_stops, distance_matrix,
   export_route_csv, app_status, ai.qompass/ontrack.
+compatibility: Requires the ontrack MCP server 0.2.0 (registry identity ai.qompass/ontrack) over ontrack-core, modern era only.
+metadata:
+  origin_lane: qompass
+  content_label: sfw
 ---
 
 # OnTrack — stops in, an optimised route out
 
 ## What ontrack-mcp is (live evidence, 2026-12-19)
 
-- Purpose (the workstation `/opt/ontrack/specs/agent-card.json` +
+- Purpose (primo `/opt/ontrack/specs/agent-card.json` +
   mirror source, read 2026-12-19): "Qompass AI's
   route-optimization server: it turns a list of stops
   into an optimized route over ontrack-core — parse
@@ -42,7 +46,7 @@ description: >-
   endpoint.
 - This skill operates the MCP server. The app's release
   process (F-Droid, signed AAB, Play) belongs to
-  `ontrack-release-publish` (), which never
+  `ontrack-release-publish` (SK-0513), which never
   mentions ontrack-mcp — the two skills are
   complementary, not overlapping.
 
@@ -88,25 +92,25 @@ drives: **parse → geocode → distance matrix → TSP solve
   writes Settings, and no tool accepts voice input:
   `voice.rs`/`config.rs` in ontrack-core are app-side
   surfaces the MCP does not expose (recorded as
-  app-only unless a task's use proves otherwise).
+  app-only unless a lane's use proves otherwise).
 
-## Install (the workstation)
+## Install (primo)
 
-- Install : the workstation `/opt/ontrack/bin/ontrack-mcp`
-  (predecessors `records/*`, `records/`).
-  Specs pair: the workstation `/opt/ontrack/specs/`.
-- Mirror : the workstation `~/ontrack`;
+- Install of record: primo `/opt/ontrack/bin/ontrack-mcp`
+  (predecessors `.bak-20261212-*`, `.bak-20261215-xdg`).
+  Specs pair: primo `/opt/ontrack/specs/`.
+- Mirror of record: primo `~/.GH/Qompass/ontrack`;
   the MCP crate is `crates/ontrack-mcp`, its `TOOL_NAMES`
   pinning the six tools in `src/lib.rs`.
 
 ## Known residuals — do not paper over
 
 1. **Release-skill staleness is a different skill's
-   cure**: `ontrack-release-publish` () states a
+   cure**: `ontrack-release-publish` (SK-0513) states a
    one-screenshot gap and an unrun F-Droid proof that
    the repo's TODO.md records as done (two screenshots
    2026-09-29; dry-run twice 2026-09-30, 5/5 PASS). That
-   fix belongs to  under its own rule
+   fix belongs to SK-0513 under its own rule
    ("the checklists win — then fix this skill"); this
    skill records the pointer, not the cure.
 2. **Core capabilities the MCP does not expose**
@@ -120,7 +124,23 @@ drives: **parse → geocode → distance matrix → TSP solve
    + handler validation). No route was optimised against
    a live geocoder/OSRM backend.
 
-## 
+## Bloch
 
 Content label: SFW. OnTrack is a qompassai system; its
-routes and stop data are the caller's own working data.
+routes and stop data are the caller's own working data,
+never NTRanch-lane material.
+
+## Guardrails
+
+- Preconditions: the stop list in hand is the one the task names and within the server's bound (MAX_STOPS = 64) — larger runs are split, never silently trimmed.
+- Forbidden: citing a route or distance without naming its matrix backend (routes are comparable only under the same backend); presenting the app's release process as this server's act (publishing belongs to ontrack-release-publish, SK-0513, which never mentions this server); reading or writing the server's Settings through a tool — no tool exposes them, and the Google key is never a tool output.
+- Stop conditions: an input exceeds 64 stops, a depot_index is out of range, or coordinates fail validation (ranges, NaN/inf) — the typed refusal names the bound; stop and split or correct the input rather than trimming silently.
+- Owner-escalation acts: configuring a Google API key or an OSRM base URL, and any release/publishing act, stay with their own owners and skills.
+
+## Outputs
+
+- Artefacts: the route artefacts — the parsed stops, geocoding results, the distance matrix under its named backend, the optimised route (nearest-neighbour plus 2-opt, open or closed, with navigation links), and the exported route CSV.
+- Homes: the calling lane's record home; the CSV lands at the path the export call names.
+- Formats: the ontrack tools' own result shapes, with the backend named beside every route or distance figure.
+- Verification: the route reconciles against the matrix it was solved from, under the same backend; app_status carries the versions and protocol state the run rests on.
+- Failure output: the typed refusal verbatim, naming the bound or input it failed on.

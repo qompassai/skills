@@ -2,11 +2,23 @@
 name: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-vn-engines
 description: >-
   Operate the visual-novel engine formats with fathom: Ren'Py RPA archive census and extraction, .rpyc decompilation through the restricted pickle interpreter, and KiriKiri XP3 archive census and extraction — manifests throughout, protected and slot-2 content handled by rule, never by exception. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `decompile_rpyc`, `extract_renpy_archive`, `extract_xp3_archive`, `inspect_renpy_archive`, `inspect_xp3_archive`. Use when a Ren'Py RPA archive must be censused or extracted, .rpyc scripts decompiled to .rpy, or a KiriKiri XP3 archive censused or extracted. Trigger keywords: decompile_rpyc, extract_renpy_archive, extract_xp3_archive, inspect_renpy_archive, inspect_xp3_archive, Ren'Py, RPA, rpyc, RPC2, KiriKiri, XP3.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - decompile_rpyc
+    - extract_renpy_archive
+    - extract_xp3_archive
+    - inspect_renpy_archive
+    - inspect_xp3_archive
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom VN engines — Ren'Py RPA/rpyc and KiriKiri XP3 operation
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -22,7 +34,7 @@ Two engine families, each with the census/extraction split, plus the decompiler.
 3. **`decompile_rpyc`** for compiled scripts (RPC2, Ren'Py 8.2 node set): reconstructions are structural .rpy (formatting/comments unrecoverable, stated not smoothed), per-file census + manifest; slot 2 (translation mirror) is censused, never decompiled.
 4. **The pickle rule, absolute**: index and script pickles are read only by the restricted interpreters. A pickle naming types outside the mirror set is refused; there is no real-unpickler fallback in this family, for any reason, under any time pressure.
 
-Cross-reference: dialogue/story structure over the same titles is the dialogue census (another games pass); ZIP archives are the extraction family's `extract_zip_archive` — RPA/XP3 are not ZIPs.
+Cross-reference: dialogue/story structure over the same titles is the dialogue census (another games lane); ZIP archives are the extraction family's `extract_zip_archive` — RPA/XP3 are not ZIPs.
 
 ## `decompile_rpyc`
 
@@ -42,7 +54,7 @@ Decompile Ren'Py .rpyc scripts (RPC2 containers, Ren'Py 8.2 node set) into reada
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decompile_rpyc({
@@ -64,7 +76,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`inspect_renpy_archive`** — censuses an RPA archive's index (restricted data-only interpreter). Compiled scripts are this tool.
-- **`census_dialogue_tree (games pack, another pass)`** — censuses dialogue/story structure incl. .rpyc at strings level. Actual .rpyc decompilation to .rpy is this tool.
+- **`census_dialogue_tree (games pack, another lane)`** — censuses dialogue/story structure incl. .rpyc at strings level. Actual .rpyc decompilation to .rpy is this tool.
 
 ### Failure modes
 
@@ -73,7 +85,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decompile_rpyc 4/4 PASS: the contract RPC2-magic refusal on the text stand-in, plus the missing-target and malformed-args legs. Contract-only coverage: no real RPC2 .rpyc fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decompile_rpyc 4/4 PASS: the contract RPC2-magic refusal on the text stand-in, plus the missing-target and malformed-args legs. Contract-only coverage: no real RPC2 .rpyc fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `extract_renpy_archive`
@@ -94,7 +106,7 @@ Extract the files of a Ren'Py RPA archive (2.0 and 3.0) into an output directory
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_renpy_archive({
@@ -125,7 +137,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_renpy_archive 4/4 PASS: the contract header refusal (unsupported_target naming the accepted RPA lines), plus the missing-target and malformed-args legs. Contract-only coverage: no RPA archive fixture exists; only the header-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_renpy_archive 4/4 PASS: the contract header refusal (unsupported_target naming the accepted RPA lines), plus the missing-target and malformed-args legs. Contract-only coverage: no RPA archive fixture exists; only the header-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `extract_xp3_archive`
@@ -146,7 +158,7 @@ Extract a KiriKiri .xp3 archive's entries into an output directory under a targe
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_xp3_archive({
@@ -177,7 +189,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_xp3_archive 4/4 PASS: the contract XP3-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no XP3 fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_xp3_archive 4/4 PASS: the contract XP3-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no XP3 fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_renpy_archive`
@@ -197,7 +209,7 @@ Ren'Py RPA archive census (RPA-3.0 and RPA-2.0): header and key facts, a restric
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_renpy_archive({
@@ -227,7 +239,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_renpy_archive 4/4 PASS: the contract header refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no RPA archive fixture exists; only the header-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_renpy_archive 4/4 PASS: the contract header refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no RPA archive fixture exists; only the header-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `inspect_xp3_archive`
@@ -247,7 +259,7 @@ Census one KiriKiri .xp3 archive: index form (plain or zlib-compressed), per-ent
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_xp3_archive({
@@ -277,4 +289,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_xp3_archive 4/4 PASS: the contract XP3-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no XP3 fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_xp3_archive 4/4 PASS: the contract XP3-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no XP3 fixture exists; only the magic-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+
+## Guardrails
+
+- Preconditions: the VN artefact in hand is the one the task names (an RPA archive, .rpyc scripts, or an XP3 archive), and its census runs before any extraction or decompilation is reported.
+- Forbidden: reading pickle data with a real unpickler — index and script pickles are read ONLY through the restricted interpreters, for any reason, under any time pressure; decompiling rpyc slot 2 (translation mirror — censused, never decompiled); writing XP3 protected entries (recorded, never written); presenting a structural .rpy reconstruction as the original source (formatting and comments are unrecoverable and stated, not smoothed).
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the VN readings and artefacts — the RPA census (header, key facts, segment SHA-256) and its extraction manifest, the XP3 census (index form, entries, sizes, protection flags) and its extraction manifest with protected entries recorded, and per-file .rpyc decompilation censuses with structural .rpy reconstructions.
+- Homes: the calling lane's record home for readings; extracted and decompiled artefacts land in the output directory named by the call, entry paths confined to it, originals never modified.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: extraction manifests reconcile entry by entry against the census that preceded them; XP3 writes land at exactly the declared size.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

@@ -15,11 +15,24 @@ description: >-
   keywords: inspect_web_capture, web_notion_tree, web_standin_record,
   web_standin_start, web_standin_stop, web_standin_verify, HAR inventory,
   payload exposure, fathom-standin, stand-in recording, mock replay.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - inspect_web_capture
+    - web_notion_tree
+    - web_standin_record
+    - web_standin_start
+    - web_standin_stop
+    - web_standin_verify
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom web stand-in — HAR capture inspection and the record/verify/replay lifecycle
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -56,7 +69,7 @@ HAR capture reading: request/response inventory and payload exposure
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_web_capture({
@@ -87,7 +100,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (the workstation mirror `evals/suites/web.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-web.json`). inspect_web_capture 4/4 PASS: the 2-entry fixture's inventory and all four payload_exposure flags (with entry indexes) are exact, the empty HAR succeeds as a valid zero, and non-HAR JSON / missing file each refuse by name..
+Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (primo mirror `evals/suites/web.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-web.json`). inspect_web_capture 4/4 PASS: the 2-entry fixture's inventory and all four payload_exposure flags (with entry indexes) are exact, the empty HAR succeeds as a valid zero, and non-HAR JSON / missing file each refuse by name..
 
 ---
 ## `web_notion_tree`
@@ -110,7 +123,7 @@ Extract one public Notion page's complete block tree: the root page and every ch
 | `max_pages` | integer | no | Pages to fetch at most (default and hard cap: WEB_PAGES_MAX) |
 | `url` | string | yes | A public Notion page URL (notion.so, notion.site, or a *.notion.site workspace) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 web_notion_tree({
@@ -139,12 +152,12 @@ Verify:
 - Default-deny: observe-class — with no allow_tools entry, access_denied ('tool 'web_notion_tree' is observe-class and default-deny…') before any URL validation or fetch.
 - Non-Notion HTTPS host: invalid_request 'page host "example.com" is not a Notion host (notion.so, notion.site, or a *.notion.site workspace)' before any fetch. Suffix-lookalike host (notion.site.evil.com): the same refusal — host matching is on whole labels, never substrings.
 - Plain HTTP on a genuine Notion host: invalid_request 'web_notion_tree reads public pages over HTTPS only'.
-- URL carrying userinfo: invalid_request 'carries a userinfo or port component; refused' — the task has no credential slot by design.
+- URL carrying userinfo: invalid_request 'carries a userinfo or port component; refused' — the lane has no credential slot by design.
 - max_pages above the hard cap WEB_PAGES_MAX (64): invalid_request "argument 'max_pages' must be within 1..=64 (got 100000)" — a caller may only narrow a bound, never widen it.
 
 ### Proof
 
-Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (the workstation mirror `evals/suites/web.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-web.json`). web_notion_tree 6/6 PASS: REFUSAL-CONTRACT ONLY: all six PASS evals fire before any fetch — the observe-class default-deny, non-Notion host, HTTP scheme, lookalike host, userinfo URL, and the max_pages hard cap. No positive eval exists (a positive run needs live egress to a public Notion page whose content is not hash-pinnable); the extraction happy path is unproven and is not claimed..
+Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (primo mirror `evals/suites/web.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-web.json`). web_notion_tree 6/6 PASS: REFUSAL-CONTRACT ONLY: all six PASS evals fire before any fetch — the observe-class default-deny, non-Notion host, HTTP scheme, lookalike host, userinfo URL, and the max_pages hard cap. No positive eval exists (a positive run needs live egress to a public Notion page whose content is not hash-pinnable); the extraction happy path is unproven and is not claimed..
 
 ---
 ## `web_standin_record`
@@ -166,7 +179,7 @@ Record a site's network answers into a versioned standin.json under the web stat
 | `name` | string | no | Recording file name inside the stand-in dir (plain *.json name; default standin.json) |
 | `requests` | array | yes | Requests to record, in order: {method, path (path-and-query starting with '/'), body (optional text)} |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 web_standin_record({
@@ -206,7 +219,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (the workstation mirror `evals/suites/web.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_record 8/8 PASS: the loopback recording is exact (one entry, 200, 15 B, body SHA-256 pinned, dropped_headers 0), the full record -> verify -> start -> stop lifecycle chain passes in one sandbox, and the six pre-fetch refusals (non-loopback HTTP, relative path, lower-case method, empty requests, traversal name, default-deny) each refuse by name..
+Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (primo mirror `evals/suites/web.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_record 8/8 PASS: the loopback recording is exact (one entry, 200, 15 B, body SHA-256 pinned, dropped_headers 0), the full record -> verify -> start -> stop lifecycle chain passes in one sandbox, and the six pre-fetch refusals (non-loopback HTTP, relative path, lower-case method, empty requests, traversal name, default-deny) each refuse by name..
 
 ---
 ## `web_standin_start`
@@ -226,7 +239,7 @@ Start replaying one verified standin.json as a local mock server bound to 127.0.
 |---|---|---|---|
 | `name` | string | yes | Recording file name inside the stand-in dir (plain *.json name) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 web_standin_start({
@@ -259,7 +272,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (the workstation mirror `evals/suites/web.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_start 5/5 PASS: start binds 127.0.0.1 on an ephemeral port reporting the seeded recording's 2 entries and stop completes the pair, and double-start / tampered / missing / default-deny each refuse by name with no server started..
+Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (primo mirror `evals/suites/web.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_start 5/5 PASS: start binds 127.0.0.1 on an ephemeral port reporting the seeded recording's 2 entries and stop completes the pair, and double-start / tampered / missing / default-deny each refuse by name with no server started..
 
 ---
 ## `web_standin_stop`
@@ -277,7 +290,7 @@ Stop the running stand-in replay server and report how many answers it served an
 
 No arguments. Call with an empty object `{}`.
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 web_standin_stop({})
@@ -304,7 +317,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (the workstation mirror `evals/suites/web.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_stop 3/3 PASS: stop after a setup start reports stopped true with served 0 / refused 0, stop-before-start refuses as a state violation (not a no-op), and the execute-class default-deny fires before the state check..
+Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (primo mirror `evals/suites/web.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_stop 3/3 PASS: stop after a setup start reports stopped true with served 0 / refused 0, stop-before-start refuses as a state violation (not a no-op), and the execute-class default-deny fires before the state check..
 
 ---
 ## `web_standin_verify`
@@ -324,7 +337,7 @@ Verify one recorded standin.json in the stand-in dir: format and version, every 
 |---|---|---|---|
 | `name` | string | yes | Recording file name inside the stand-in dir (plain *.json name) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 web_standin_verify({
@@ -355,4 +368,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (the workstation mirror `evals/suites/web.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_verify 4/4 PASS: the seeded recording verifies clean with its generator-pinned digest, and missing / tampered / traversal-name inputs each refuse by name — a mutated recording is never reported valid..
+Proof: fathom eval suite web.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 31/31 PASS (primo mirror `evals/suites/web.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-web.json`). web_standin_verify 4/4 PASS: the seeded recording verifies clean with its generator-pinned digest, and missing / tampered / traversal-name inputs each refuse by name — a mutated recording is never reported valid..
+
+## Guardrails
+
+- Preconditions: the HAR capture or target site in hand is the one the task names, and a recording is verified (web_standin_verify) before it is replayed — replay serves verified recordings only.
+- Forbidden: recording credential-shaped headers into a stand-in (they are dropped at record time by design — re-adding them defeats the seal); replaying a recording that has not verified, or binding the stand-in beyond loopback; claiming a positive Notion extraction — web_notion_tree is covered on its pre-fetch refusal contracts only, no positive extraction is proven.
+- Stop conditions: verification fails on a recording — stop; it is not replayed on a stale or mismatched digest; or the stand-in's served/refused counts do not reconcile at stop — name the discrepancy.
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the web-pack artefacts — the HAR inventory with its derived payload-exposure flags, the digest-sealed fathom-standin/1 recording (credential-shaped headers dropped at record time), its verification result, and the replay's stop record with served/refused counts.
+- Homes: the calling lane's record home; recordings land in the directory named by the call, originals never modified.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: a recording stands only on its digest seal plus a passing web_standin_verify for that identical recording; the stop record's counts reconcile against what the replay served.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

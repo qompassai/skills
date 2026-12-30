@@ -3,9 +3,9 @@ name: ai-mcp-mcp-skill-over-mcp-async-operate-fathom-godot
 description: >-
   Operate fathom's Godot family: inventory a PCK archive with MD5
   cross-checks, extract its MD5-verified files, census the extracted project
-  tree into project-scene-spec/1 scenes, and read project saves, GST2
-  textures, and audio wrappers to typed documents, PNGs, and transcoded audio.
-  Covers 6 fathom tools with a full section each (call shape, worked example,
+  tree into estate-scene-spec/1 scenes, and read project saves, GST2 textures,
+  and audio wrappers to typed documents, PNGs, and transcoded audio. Covers 6
+  fathom tools with a full section each (call shape, worked example,
   verification, near-miss neighbours, failure modes): `census_godot_project`,
   `decode_godot_save`, `decode_godot_textures`, `extract_godot_pck`,
   `inspect_godot_pck`, `transcode_godot_audio`. Use when a Godot title must be
@@ -14,32 +14,45 @@ description: >-
   legs or as the pack-to-project flow. Trigger keywords: census_godot_project,
   decode_godot_save, decode_godot_textures, extract_godot_pck,
   inspect_godot_pck, transcode_godot_audio, Godot PCK, GDPC, project.godot,
-  project-scene-spec, .ctex, oggvorbisstr, Godot save decode.
+  estate-scene-spec, .ctex, oggvorbisstr, Godot save decode.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_godot_project
+    - decode_godot_save
+    - decode_godot_textures
+    - extract_godot_pck
+    - inspect_godot_pck
+    - transcode_godot_audio
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Godot — PCK inventory and extraction, project census, saves, textures, audio
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-The Godot family is a pipeline in miniature: pack → extract → census → decode. `inspect_godot_pck` inventories the archive (encrypted, sparse, and unreadable entries are explicit unknowns, not silent gaps); `extract_godot_pck` lands only MD5-verified entries, paths confined to the output directory; `census_godot_project` censuses the extracted tree — the exact directory form the extractor produces — into coverage-ledgers and project-scene-spec/1 scenes; and the three decode verbs read what the project holds (saves and resources to typed JSON, .ctex textures to PNG, audio wrappers to Ogg/WAV). Nothing in the family executes project code. The end-to-end composition lives in `ai-mcp-mcp-skill-over-mcp-async-run-godot-pipeline`; this skill is the per-tool operating record it chains. Honesty note: in the RUN games-remainder suite, census_godot_project, decode_godot_save, and transcode_godot_audio are proven happy-path and decode_godot_textures is proven as an honest-zero accounting, while the two PCK verbs are CONTRACT-ONLY — no GDPC fixture exists, so the run proved their magic-refusal contracts and this skill claims nothing more for them.
+The Godot family is a pipeline in miniature: pack → extract → census → decode. `inspect_godot_pck` inventories the archive (encrypted, sparse, and unreadable entries are explicit unknowns, not silent gaps); `extract_godot_pck` lands only MD5-verified entries, paths confined to the output directory; `census_godot_project` censuses the extracted tree — the exact directory form the extractor produces — into coverage-ledgers and estate-scene-spec/1 scenes; and the three decode verbs read what the project holds (saves and resources to typed JSON, .ctex textures to PNG, audio wrappers to Ogg/WAV). Nothing in the family executes project code. The end-to-end composition lives in `ai-mcp-mcp-skill-over-mcp-async-run-godot-pipeline`; this skill is the per-tool operating record it chains. Honesty note: in the RUN games-remainder suite, census_godot_project, decode_godot_save, and transcode_godot_audio are proven happy-path and decode_godot_textures is proven as an honest-zero accounting, while the two PCK verbs are CONTRACT-ONLY — no GDPC fixture exists, so the run proved their magic-refusal contracts and this skill claims nothing more for them.
 
 ## The workflow — how the family composes
 
 1. **`inspect_godot_pck` first** on the .pck: header, directory entries with content hashes and MD5 cross-checks; encrypted / sparse / unreadable entries are explicit unknowns. With the 64-hex `encryption_key`, encrypted directories and entries are decrypted and verified; without it they stay unknowns — never inferred. A file without GDPC magic refuses `unsupported_target`.
 2. **`extract_godot_pck`** into a fresh output directory under a root: every entry MD5-verified before it is written (a mismatch is refused, zero bytes), paths confined to the output directory; `entry` extracts a single named entry; encrypted entries only with the key; removal / delta / sparse entries carry no content by design. The extracted tree is the census's input — do not edit it between legs.
-3. **`census_godot_project`** on the extracted tree: project.godot parsed, project.binary walked with the bounded ECFG reader (stops named at the first unsized value), every .tscn/.tres parsed with its ext_resource table resolved within the project, the script inventory (.gd sources from the optional `scripts_dir` overlay or in-tree; .gdc paired or unpaired, named as such), scenes emitted as project-scene-spec/1. Every file accounted in the coverage ledger; nothing executed.
+3. **`census_godot_project`** on the extracted tree: project.godot parsed, project.binary walked with the bounded ECFG reader (stops named at the first unsized value), every .tscn/.tres parsed with its ext_resource table resolved within the project, the script inventory (.gd sources from the optional `scripts_dir` overlay or in-tree; .gdc paired or unpaired, named as such), scenes emitted as estate-scene-spec/1. Every file accounted in the coverage ledger; nothing executed.
 4. **Decode legs, by deliverable:** `decode_godot_save` for save/state files and resources as typed JSON documents (directory targets walk and account every file; objects decode as resource references, never instantiated); `decode_godot_textures` for .ctex/.scaledtex containers to PNG (manifest per texture — decoded with both hashes, or refused by name: truncated, lying dimensions, unknown/raw/Basis payload); `transcode_godot_audio` for .oggvorbisstr/.sample wrappers to Ogg/WAV (Ogg re-framed from the source packets, never re-encoded; IMA-ADPCM refused by name).
 
 The composition skill `ai-mcp-mcp-skill-over-mcp-async-run-godot-pipeline` chains these legs end to end; this skill's sections are the per-tool contracts it verifies at each hand-off.
 
 ## `census_godot_project`
 
-Census one extracted Godot project tree (the directory form extract_godot_pck produces): the project configuration surface (project.godot parsed; project.binary walked with a bounded ECFG Variant reader that stops named at the first unsized value), every .tscn/.tres text resource parsed to its node tree with script attachments and its ext_resource table resolved within the project, the script inventory (decompiled .gd sources from the optional scripts_dir overlay or in-tree, .gdc bytecode paired or unpaired), and every scene emitted in the project-scene-spec/1 form for the ~/app scene model. Every file is accounted in the coverage ledger; nothing is executed
+Census one extracted Godot project tree (the directory form extract_godot_pck produces): the project configuration surface (project.godot parsed; project.binary walked with a bounded ECFG Variant reader that stops named at the first unsized value), every .tscn/.tres text resource parsed to its node tree with script attachments and its ext_resource table resolved within the project, the script inventory (decompiled .gd sources from the optional scripts_dir overlay or in-tree, .gdc bytecode paired or unpaired), and every scene emitted in the estate-scene-spec/1 form for the torogao/lumen scene model. Every file is accounted in the coverage ledger; nothing is executed
 
 - Provider: `godot` · class: `read` ·
   profile packs: `games` (and `full`)
@@ -55,11 +68,11 @@ Census one extracted Godot project tree (the directory form extract_godot_pck pr
 | `detail` | string (enum: summary, complete) | no | Result view (SPEC 6.1 precedent): 'summary' returns each finding's kind, confidence, location, and facts digest instead of its facts; 'complete' (default) returns the full evidence. Absent = complete, byte-identical to the pre-view result. |
 | `page` | integer | no | Zero-based page of the findings array to return, with 'page_size'. |
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
-| `scene_spec_version` | integer | no | project-scene-spec version to emit: 1 (default) or 2 (parentage by path with stated detachment, per-document script measures) |
+| `scene_spec_version` | integer | no | estate-scene-spec version to emit: 1 (default) or 2 (parentage by path with stated detachment, per-document script measures) |
 | `scripts_dir` | string | no | Optional decompiled-source tree whose .gd files pair against the project's .gdc bytecode by project-relative path |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_godot_project({
@@ -71,7 +84,7 @@ Suite call args (games-remainder, RUN 2026-12-19): target was the godot-project 
 
 ### Output and verification
 
-One extracted Godot project tree (the directory form extract_godot_pck produces) censused: the project configuration surface (project.godot parsed; project.binary walked with a bounded ECFG Variant reader that stops named at the first unsized value), every .tscn/.tres text resource parsed to its node tree with script attachments and its ext_resource table resolved within the project, the script inventory (decompiled .gd sources from the optional `scripts_dir` overlay or in-tree; .gdc bytecode paired or unpaired), and every scene emitted in the project-scene-spec/1 form for the ~/app scene model. Every file is accounted in the coverage ledger; nothing is executed.
+One extracted Godot project tree (the directory form extract_godot_pck produces) censused: the project configuration surface (project.godot parsed; project.binary walked with a bounded ECFG Variant reader that stops named at the first unsized value), every .tscn/.tres text resource parsed to its node tree with script attachments and its ext_resource table resolved within the project, the script inventory (decompiled .gd sources from the optional `scripts_dir` overlay or in-tree; .gdc bytecode paired or unpaired), and every scene emitted in the estate-scene-spec/1 form for the torogao/lumen scene model. Every file is accounted in the coverage ledger; nothing is executed.
 
 Verify:
 - Reconcile the coverage ledger: every file in the tree is accounted — a file absent from the ledger is a defect, not an oversight to waive.
@@ -94,7 +107,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_godot_project 4/4 PASS: the happy-path census of the godot-project fixture (status complete), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_godot_project 4/4 PASS: the happy-path census of the godot-project fixture (status complete), the file-target refusal, the missing-target refusal, and the malformed-args refusal.
 
 ---
 ## `decode_godot_save`
@@ -114,7 +127,7 @@ Read Godot save/state files to typed JSON documents: JSON-lines saves (user://gl
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_godot_save({
@@ -135,7 +148,7 @@ Verify:
 
 ### Near-miss neighbours — when NOT to use this tool
 
-- **`census_godot_project (this skill)`** — the whole project tree's structural census, scenes in project-scene-spec/1 form. Individual save/state/resource documents are this tool.
+- **`census_godot_project (this skill)`** — the whole project tree's structural census, scenes in estate-scene-spec/1 form. Individual save/state/resource documents are this tool.
 - **`decode_godot_textures (this skill)`** — GST2 texture containers to PNG. Save/state decoding is this tool.
 - **`transcode_godot_audio (this skill)`** — audio wrapper resources to Ogg/WAV files. A .sample's typed document is this tool; its transcoded audio file is that one.
 
@@ -148,7 +161,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_godot_save 4/4 PASS: the primary decode (status complete, coverage examined 1/total 1 exhaustive), the honest-answer wrong-format contract, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_godot_save 4/4 PASS: the primary decode (status complete, coverage examined 1/total 1 exhaustive), the honest-answer wrong-format contract, the missing-target refusal, and the malformed-args refusal.
 
 ---
 ## `decode_godot_textures`
@@ -169,7 +182,7 @@ Decode Godot GST2 texture containers (.ctex CompressedTexture2D and the custom .
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_godot_textures({
@@ -205,7 +218,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_godot_textures 4/4 PASS: the ctex call's honest accounting (status partial, godot_texture_decode + textures findings, coverage examined 0/total 0 exhaustive), the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. The decode-positive PNG path is unproven by this run — stated plainly, not claimed.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). decode_godot_textures 4/4 PASS: the ctex call's honest accounting (status partial, godot_texture_decode + textures findings, coverage examined 0/total 0 exhaustive), the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. The decode-positive PNG path is unproven by this run — stated plainly, not claimed.
 
 ---
 ## `extract_godot_pck`
@@ -228,7 +241,7 @@ Extract the files of a Godot PCK archive (formats 1-4) into an output directory 
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_godot_pck({
@@ -263,7 +276,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_godot_pck 4/4 PASS: the GDPC-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Godot PCK fixture exists, so no entry was extracted in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_godot_pck 4/4 PASS: the GDPC-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Godot PCK fixture exists, so no entry was extracted in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `inspect_godot_pck`
@@ -284,7 +297,7 @@ Godot PCK archive inventory: header, directory entries with content hashes and M
 | `encryption_key` | string | no | Optional Godot script encryption key: 64 hexadecimal characters (0x prefix accepted) |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_godot_pck({
@@ -307,7 +320,7 @@ Verify:
 
 - **`extract_godot_pck (this skill)`** — writes the PCK's MD5-verified files. The read-only inventory is this tool; inspect first.
 - **`census_godot_project (this skill)`** — censuses the EXTRACTED project tree (the directory form extract_godot_pck produces). The packed archive's inventory is this tool.
-- **`inspect_zip_archive (games pack, sibling pass)`** — the ZIP archive census. Godot PCK archives are this tool.
+- **`inspect_zip_archive (games pack, sibling lane)`** — the ZIP archive census. Godot PCK archives are this tool.
 
 ### Failure modes
 
@@ -317,7 +330,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_godot_pck 4/4 PASS: the GDPC-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Godot PCK fixture exists, so no PCK was inventoried in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_godot_pck 4/4 PASS: the GDPC-magic refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Godot PCK fixture exists, so no PCK was inventoried in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `transcode_godot_audio`
@@ -338,7 +351,7 @@ Transcode Godot audio wrapper resources (.oggvorbisstr AudioStreamOggVorbis and 
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 transcode_godot_audio({
@@ -362,7 +375,7 @@ Verify:
 
 - **`decode_godot_save (this skill)`** — reads a .sample resource to a typed JSON document. The transcoded audio FILE is this tool.
 - **`census_audio_tree (game audio skill)`** — header census of a tree's plain audio files. Godot wrapper resources are this tool — they are RSRC resources, not plain audio files.
-- **`transcode_mv_audio (games pack, sibling pass)`** — the RPG Maker MV audio transcode. Godot wrappers are this tool.
+- **`transcode_mv_audio (games pack, sibling lane)`** — the RPG Maker MV audio transcode. Godot wrappers are this tool.
 
 ### Failure modes
 
@@ -373,4 +386,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). transcode_godot_audio 4/4 PASS: the happy-path transcode of the godot-project fixture (status complete), the wrong-format refusal, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). transcode_godot_audio 4/4 PASS: the happy-path transcode of the godot-project fixture (status complete), the wrong-format refusal, the missing-target refusal, and the malformed-args refusal.
+
+## Guardrails
+
+- Preconditions: the Godot artefact in hand is the one the task names (a PCK archive, an extracted project tree, a save, textures, or audio wrappers), and the PCK inventory runs before any extraction is reported.
+- Forbidden: extracting files the inventory did not account for, or reporting an extracted file whose MD5 the inventory did not carry; presenting a decoded save, texture, or audio document as the original artefact rather than the typed reading of it; authoring estate products in Godot — Godot artefacts are study and interop inputs here, estate builds are native.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: extraction destinations beyond the output directory named by the call, and any act on a title beyond the census/extraction the task names, stay with their own authorizations.
+
+## Outputs
+
+- Artefacts: the Godot readings and artefacts — the PCK inventory with MD5 cross-checks, the MD5-verified extracted files, the project-tree census as estate-scene-spec/1 scene documents, decoded saves and GST2 textures as typed documents and PNGs, and transcoded audio.
+- Homes: the calling lane's record home for readings; extracted files land in the output directory named by the call, originals never modified.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: extracted bytes verify against the inventory's MD5s; the project census reconciles against the extracted tree it censused.
+- Failure output: the tool's refusal verbatim, naming the target it failed on
