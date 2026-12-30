@@ -3,23 +3,35 @@ name: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets
 description: >-
   Extract Unreal Engine assets with fathom's write-side Unreal tools:
   BLAKE3-verified IoStore chunk payloads, the deterministic cooked-values
-  document, frozen ~/app spec conversions, SHA-1-verified pak payloads, and
-  the AES-256 key-candidate hunt that reports fingerprints and only
-  pak-verified keys. Covers 5 fathom tools, each with a full section (call
-  shape, worked example, verification, near-miss neighbours, failure modes).
-  Use when assets must come out of an Unreal title — chunk payloads from an
-  IoStore container, cooked values as one JSON document, cooked assets
+  document, frozen torogao-motion-clip/2 spec conversions, SHA-1-verified pak
+  payloads, and the AES-256 key-candidate hunt that reports fingerprints and
+  only pak-verified keys. Covers 5 fathom tools, each with a full section
+  (call shape, worked example, verification, near-miss neighbours, failure
+  modes). Use when assets must come out of an Unreal title — chunk payloads
+  from an IoStore container, cooked values as one JSON document, cooked assets
   converted to frozen spec documents, verified payloads from a pak — or
   AES-256 key candidates must be hunted in a binary and verified against a
   pak. Trigger keywords: convert_unreal_cooked_spec, extract_iostore_chunks,
   extract_unreal_cooked_values, extract_unreal_pak, scan_key_candidates,
   IoStore chunks, cooked values, cooked spec, pak extraction, AES key
   candidates, key hunt.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - convert_unreal_cooked_spec
+    - extract_iostore_chunks
+    - extract_unreal_cooked_values
+    - extract_unreal_pak
+    - scan_key_candidates
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Unreal extraction — IoStore chunks, cooked values, cooked specs, pak payloads, key candidates
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -31,14 +43,14 @@ The Unreal write side. Every verb lands files under a target root and answers wi
 ## The workflow — how the family composes
 
 1. **Census first** (sibling census skill): `inspect_iostore_container` for the chunk directory, `census_zen_package` for the packages, `inspect_unreal_pak` for the pak's verified index. Extraction over an uncensused container has nothing to verify against.
-2. **IoStore flow — chunks, then values, then specs:** `extract_iostore_chunks` on the .utoc (its paired .ucas supplies the bytes; every chunk BLAKE3-verified against its TOC meta hash before writing; Oodle blocks need the operator-configured ooz decoder or are recorded `decoder_unavailable`; `chunk_ids` selects a subset) → `extract_unreal_cooked_values` for the one deterministic cooked-values.json (values claimed only where layouts close exactly; the rest recorded unavailable / `parse_refused`) → `convert_unreal_cooked_spec` for the frozen ~/app documents (CurveFloat schema-free; MovieScene with a supplied .usmap; read the manifest's non-conversion census and its measured quantisation error).
+2. **IoStore flow — chunks, then values, then specs:** `extract_iostore_chunks` on the .utoc (its paired .ucas supplies the bytes; every chunk BLAKE3-verified against its TOC meta hash before writing; Oodle blocks need the operator-configured ooz decoder or are recorded `decoder_unavailable`; `chunk_ids` selects a subset) → `extract_unreal_cooked_values` for the one deterministic cooked-values.json (values claimed only where layouts close exactly; the rest recorded unavailable / `parse_refused`) → `convert_unreal_cooked_spec` for the frozen torogao-motion-clip/2 documents (CurveFloat schema-free; MovieScene with a supplied .usmap; read the manifest's non-conversion census and its measured quantisation error).
 3. **Encrypted IoStore containers** are recorded, never decrypted, unless the operator supplies the AES-256 key at run time (config key or env var) — the key is never recorded, only its operator-supplied provenance.
 4. **Pak flow:** `extract_unreal_pak` writes entries only after their stored bytes SHA-1-verify against the data-area header; Zlib inflates; other compression is recorded, never written; encrypted entries write only when the supplied `encryption_key` decrypts them through the same SHA-1 gate.
 5. **`scan_key_candidates`** when a pak's key is unknown: entropy candidates ranked by AES S-box proximity, reported as SHA-256 fingerprints — NEVER key bytes. With `pak_target`, only a candidate that actually decrypts the pak is reported VERIFIED; an unverified candidate is a lead, not a key, and must never be presented as one.
 
 ## `convert_unreal_cooked_spec`
 
-Convert one Unreal IoStore container's decoded cooked assets into frozen project spec documents ~/app under an output directory, plus a manifest.json censusing every export it did not convert and why. The schema-free leg converts CurveFloat exports from their FRichCurve keys (quantised onto a 1000/1 frame grid, the run's maximum quantisation error measured into the manifest; a frame collision refuses the curve). With an operator-supplied .usmap schema (optional `schema` path, optional `class_overrides` map of export name to schema class), MovieScene exports assemble into sequence clips at their own TickResolution: float channels, nine-axis 3D transform sections sampled into joint TRS channels with Rotator components composed to quaternions, skeletal-animation / audio / camera-cut tracks as exposure columns, and event sections whose shape is recognised. Every document is canonical JSON frozen by SHA-256 over its canonical bytes, so converting the same container twice yields byte- identical output; truncated or corrupt exports refuse by name, never a partial silent spec. Native-serialised payloads (meshes, AnimSequence data, textures, sounds, morph targets, bytecode) are censused in the manifest as not-in-tranche, not converted
+Convert one Unreal IoStore container's decoded cooked assets into frozen estate spec documents (torogao-motion-clip/2) under an output directory, plus a manifest.json censusing every export it did not convert and why. The schema-free leg converts CurveFloat exports from their FRichCurve keys (quantised onto a 1000/1 frame grid, the run's maximum quantisation error measured into the manifest; a frame collision refuses the curve). With an operator-supplied .usmap schema (optional `schema` path, optional `class_overrides` map of export name to schema class), MovieScene exports assemble into sequence clips at their own TickResolution: float channels, nine-axis 3D transform sections sampled into joint TRS channels with Rotator components composed to quaternions, skeletal-animation / audio / camera-cut tracks as exposure columns, and event sections whose shape is recognised. Every document is canonical JSON frozen by SHA-256 over its canonical bytes, so converting the same container twice yields byte- identical output; truncated or corrupt exports refuse by name, never a partial silent spec. Native-serialised payloads (meshes, AnimSequence data, textures, sounds, morph targets, bytecode) are censused in the manifest as not-in-tranche, not converted
 
 - Provider: `unreal` · class: `observe` ·
   profile packs: `games` (and `full`)
@@ -56,7 +68,7 @@ Convert one Unreal IoStore container's decoded cooked assets into frozen project
 | `schema` | string | no | Optional .usmap schema path under a configured target root; enables MovieScene sequence conversion |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 convert_unreal_cooked_spec({
@@ -69,7 +81,7 @@ Suite call args (games-remainder, RUN 2026-12-19): target was the unity-nonbundl
 
 ### Output and verification
 
-One Unreal IoStore container's decoded cooked assets converted into frozen project spec documents ~/app under the output directory, plus a manifest.json censusing every export it did not convert and why. The schema-free leg converts CurveFloat exports from their FRichCurve keys (quantised onto a 1000/1 frame grid, the run's maximum quantisation error measured into the manifest; a frame collision refuses the curve). With an operator-supplied .usmap schema (optional `schema`, optional `class_overrides`), MovieScene exports assemble into sequence clips at their own TickResolution (float channels; nine-axis 3D transform sections sampled).
+One Unreal IoStore container's decoded cooked assets converted into frozen estate spec documents (torogao-motion-clip/2) under the output directory, plus a manifest.json censusing every export it did not convert and why. The schema-free leg converts CurveFloat exports from their FRichCurve keys (quantised onto a 1000/1 frame grid, the run's maximum quantisation error measured into the manifest; a frame collision refuses the curve). With an operator-supplied .usmap schema (optional `schema`, optional `class_overrides`), MovieScene exports assemble into sequence clips at their own TickResolution (float channels; nine-axis 3D transform sections sampled).
 
 Verify:
 - Read manifest.json's non-conversion census: every unconverted export is named with its reason — the converted set alone is not the result.
@@ -80,7 +92,7 @@ Verify:
 
 - **`extract_unreal_cooked_values (this skill)`** — the cooked-values.json document the conversion leg consumes conceptually. Frozen spec documents are this tool.
 - **`extract_iostore_chunks (this skill)`** — raw chunk payloads. Spec conversion is this tool.
-- **`spec_record (core pack)`** — writes fathom-spec/1 documents from cubism census envelopes. ~/app conversion from Unreal cooked assets is this tool.
+- **`spec_record (core pack)`** — writes fathom-spec/1 documents from cubism census envelopes. torogao-motion-clip/2 conversion from Unreal cooked assets is this tool.
 
 ### Failure modes
 
@@ -91,7 +103,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_unreal_cooked_spec 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore fixture exists, so no cooked asset was converted in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_unreal_cooked_spec 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore fixture exists, so no cooked asset was converted in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `extract_iostore_chunks`
@@ -113,7 +125,7 @@ Extract chunk payloads from one Unreal IoStore container (TOC version 8; the .ut
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_iostore_chunks({
@@ -149,7 +161,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_iostore_chunks 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore fixture exists, so no chunk was extracted in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_iostore_chunks 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore fixture exists, so no chunk was extracted in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `extract_unreal_cooked_values`
@@ -172,7 +184,7 @@ Extract cooked values from one Unreal IoStore container's ExportBundleData chunk
 | `schema` | string | no | Optional .usmap schema path under a configured target root; enables unversioned-stream decoding of export payloads |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_unreal_cooked_values({
@@ -195,7 +207,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`extract_iostore_chunks (this skill)`** — raw chunk payloads, BLAKE3-verified. Interpreted cooked values are this tool.
-- **`convert_unreal_cooked_spec (this skill)`** — converts decoded cooked assets into frozen ~/app spec documents. The values document is this tool; the spec conversion is that one.
+- **`convert_unreal_cooked_spec (this skill)`** — converts decoded cooked assets into frozen torogao-motion-clip/2 spec documents. The values document is this tool; the spec conversion is that one.
 - **`census_zen_package (Unreal census skill)`** — one Zen package's census through the shared export core. The whole container's cooked-values document is this tool.
 
 ### Failure modes
@@ -207,7 +219,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_unreal_cooked_values 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore fixture exists, so no cooked values were extracted in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_unreal_cooked_values 4/4 PASS: the .utoc-target refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no IoStore fixture exists, so no cooked values were extracted in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `extract_unreal_pak`
@@ -229,7 +241,7 @@ Extract a pak's verified payloads (versions 11 and 12) into an output directory 
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_unreal_pak({
@@ -265,7 +277,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_unreal_pak 4/4 PASS: the footer refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Unreal .pak fixture exists, so no payload was extracted in the run — the happy path is unproven and this skill does not claim it.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_unreal_pak 4/4 PASS: the footer refusal contract, the wrong-format refusal, the missing-target refusal, and the malformed-args refusal. CONTRACT-ONLY: no Unreal .pak fixture exists, so no payload was extracted in the run — the happy path is unproven and this skill does not claim it.
 
 ---
 ## `scan_key_candidates`
@@ -287,7 +299,7 @@ Hunt AES-256 key candidates in a binary: sliding-window entropy candidates with 
 | `pak_target` | string | no | Optional pak under a configured target root to verify candidates against |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 scan_key_candidates({
@@ -309,7 +321,7 @@ Verify:
 ### Near-miss neighbours — when NOT to use this tool
 
 - **`inspect_unreal_pak / extract_unreal_pak (Unreal census / this skill)`** — consume an operator-supplied encryption_key. Hunting for candidate keys is this tool; using a known key is theirs.
-- **`census_il2cpp_crypto (games pack, sibling pass)`** — the IL2CPP crypto census. AES key-candidate hunting for the Unreal pak world is this tool.
+- **`census_il2cpp_crypto (games pack, sibling lane)`** — the IL2CPP crypto census. AES key-candidate hunting for the Unreal pak world is this tool.
 
 ### Failure modes
 
@@ -320,4 +332,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). scan_key_candidates 4/4 PASS: the happy-path hunt over the ZIP fixture (status partial, key_hunt + entries findings, 625 bytes examined), the honest-answer wrong-format contract, the missing-target refusal, and the malformed-args refusal.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). scan_key_candidates 4/4 PASS: the happy-path hunt over the ZIP fixture (status partial, key_hunt + entries findings, 625 bytes examined), the honest-answer wrong-format contract, the missing-target refusal, and the malformed-args refusal.
+
+## Guardrails
+
+- Preconditions: the Unreal holding is in hand and the sibling census family has run first over it (IoStore container, pak, and cooked census) — extraction over an uncensused target has nothing to verify against.
+- Forbidden: reporting a key candidate as a key — scan_key_candidates reports fingerprints and only pak-verified keys, and an unverified candidate is never used or recorded as a key; writing a payload that failed its verification (BLAKE3 for IoStore chunks, SHA-1 for pak payloads); inventing a tool, argument, or schema — call shapes come from the server's live registry.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the extracted Unreal artefacts — IoStore chunk payloads, the deterministic cooked-values JSON document, frozen torogao-motion-clip/2 spec conversions, and verified pak payloads — each with its manifest.
+- Homes: the output directory under a configured target root named by the call; the original holding is never modified.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every payload verifies before it is written (BLAKE3 chunk hashes, SHA-1 pak hashes); the cooked-values document is deterministic (the same input yields the same document); manifests account for extracted, refused, and not-carried outcomes.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

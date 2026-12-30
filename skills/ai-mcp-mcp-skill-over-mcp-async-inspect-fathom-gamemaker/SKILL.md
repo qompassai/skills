@@ -2,11 +2,20 @@
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-gamemaker
 description: >-
   Work GameMaker data.win files with fathom: the FORM chunk census (GEN8, STRG, chunk counts) and extraction of the AUDO chunk's embedded audio under a declared-size/span check, with a manifest. Covers 2 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `inspect_gamemaker_datawin`, `extract_gamemaker_audio`. Use when a GameMaker data.win must be censused (chunks, GEN8 names, STRG table, counts) or its embedded AUDO audio extracted with a manifest. Trigger keywords: inspect_gamemaker_datawin, extract_gamemaker_audio, GameMaker, data.win, FORM chunk, AUDO, GEN8, STRG.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - inspect_gamemaker_datawin
+    - extract_gamemaker_audio
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom GameMaker — data.win census and AUDO extraction
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -40,7 +49,7 @@ Census one GameMaker data.win: the FORM chunk table (walked exactly to the FORM 
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_gamemaker_datawin({
@@ -70,7 +79,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_gamemaker_datawin 4/4 PASS: the contract FORM-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no GameMaker data.win fixture exists; only the FORM-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_gamemaker_datawin 4/4 PASS: the contract FORM-magic refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no GameMaker data.win fixture exists; only the FORM-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `extract_gamemaker_audio`
@@ -91,7 +100,7 @@ Extract the AUDO chunk's embedded audio files from a GameMaker data.win into an 
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_gamemaker_audio({
@@ -122,4 +131,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_gamemaker_audio 4/4 PASS: the contract FORM-magic refusal (unsupported_target, nothing written), plus the missing-target and malformed-args legs. Contract-only coverage: no GameMaker data.win fixture exists; only the FORM-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_gamemaker_audio 4/4 PASS: the contract FORM-magic refusal (unsupported_target, nothing written), plus the missing-target and malformed-args legs. Contract-only coverage: no GameMaker data.win fixture exists; only the FORM-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+
+## Guardrails
+
+- Preconditions: the target is a GameMaker data.win in hand, read as a FORM container — the chunk census runs before any audio extraction.
+- Forbidden: extracting AUDO audio without the declared-size and span check; reporting chunk counts the FORM walk did not produce; treating a non-FORM target as a data.win variant instead of a refusal.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the data.win census (FORM chunks, GEN8 names, STRG table, counts) and the extracted AUDO audio with its manifest.
+- Homes: the calling lane's record home; this skill writes nothing of its own; extracted audio lands in the output directory named by the call, the original data.win never modified.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: extracted audio verifies against the AUDO chunk's declared sizes and spans, and the manifest reconciles entry for entry against the census.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

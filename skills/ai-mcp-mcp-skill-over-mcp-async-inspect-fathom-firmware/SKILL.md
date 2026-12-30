@@ -2,11 +2,22 @@
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-firmware
 description: >-
   Inspect firmware images and EVM bytecode with fathom: whole-image format/signature/entropy inspection, the header-validated region map, extraction of validated regions with a sha256 manifest, and offline EVM dispatcher/selector inference. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_firmware_regions`, `inspect_evm_bytecode`, `inspect_firmware`, `list_firmware_regions`. Use when a firmware image must be inspected or its regions mapped or extracted, or a blob of EVM bytecode (inline hex or a file) must be scanned for its dispatcher and inferred function selectors. Trigger keywords: extract_firmware_regions, inspect_evm_bytecode, inspect_firmware, list_firmware_regions, firmware regions, entropy profile, EVM bytecode, function selectors, PUSH4 dispatcher.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - extract_firmware_regions
+    - inspect_evm_bytecode
+    - inspect_firmware
+    - list_firmware_regions
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom firmware and EVM inspection — image inspection, region map, region extraction, bytecode selectors
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -42,7 +53,7 @@ Extract every header-validated region of a firmware image into an output directo
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_firmware_regions({
@@ -73,7 +84,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). extract_firmware_regions 3/3 PASS — FULL positive coverage: the zip-known fixture's one validated zip region written (files_written 1, bytes_written 625, refused 0, sha256 manifest present; manifest_sha256 normalized in-suite per OBS-F3), the zero-byte image's honest zero-region extraction, and the outside-roots output refusal.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). extract_firmware_regions 3/3 PASS — FULL positive coverage: the zip-known fixture's one validated zip region written (files_written 1, bytes_written 625, refused 0, sha256 manifest present; manifest_sha256 normalized in-suite per OBS-F3), the zero-byte image's honest zero-region extraction, and the outside-roots output refusal.
 
 ---
 ## `inspect_evm_bytecode`
@@ -94,7 +105,7 @@ Offline EVM bytecode: dispatcher scan and inferred function selectors
 | `bytecode` | string | no | Hex bytecode, optional 0x prefix |
 | `target` | string | no | Or a file under a target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_evm_bytecode({
@@ -125,7 +136,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). inspect_evm_bytecode 8/8 PASS — FULL positive coverage (the deepest set in this pack): the 226-byte dispatcher yields exactly two candidates (0x06fdde03 name() at PUSH4 offset 33, 0x095ea7b3 approve(address,uint256) at offset 44, both followed_by_eq; size 226, sha256 cited in the suite), the no-selector creation stub's honest empty inference, the file-input form, and the empty / bad-hex / both-inputs / neither-input / missing-target refusals.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). inspect_evm_bytecode 8/8 PASS — FULL positive coverage (the deepest set in this pack): the 226-byte dispatcher yields exactly two candidates (0x06fdde03 name() at PUSH4 offset 33, 0x095ea7b3 approve(address,uint256) at offset 44, both followed_by_eq; size 226, sha256 cited in the suite), the no-selector creation stub's honest empty inference, the file-input form, and the empty / bad-hex / both-inputs / neither-input / missing-target refusals.
 
 ---
 ## `inspect_firmware`
@@ -145,7 +156,7 @@ Firmware inspection: header/format detection, embedded-filesystem signature scan
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_firmware({
@@ -174,7 +185,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). inspect_firmware 3/3 PASS — FULL positive coverage: the zip-known fixture inspects as firmware_format 'zip' (625 bytes, exact sha256, zip signatures at offsets 0/53/373, entropy 6.2789 bits/byte, status partial), the zero-byte image's honest 'unknown' inspection, and the missing-file refusal.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). inspect_firmware 3/3 PASS — FULL positive coverage: the zip-known fixture inspects as firmware_format 'zip' (625 bytes, exact sha256, zip signatures at offsets 0/53/373, entropy 6.2789 bits/byte, status partial), the zero-byte image's honest 'unknown' inspection, and the missing-file refusal.
 
 ---
 ## `list_firmware_regions`
@@ -194,7 +205,7 @@ Firmware region identification: header-validated regions (uImage, device tree, s
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 list_firmware_regions({
@@ -223,4 +234,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (the workstation mirror `evals/suites/observe.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-observe.json`). list_firmware_regions 2/2 PASS — FULL positive coverage: the zip-known fixture header-validates as exactly one zip region spanning the whole 625-byte file (offset 0, validated, 3-entry central directory; validated_bytes equals the file size), and a plain-text file's successful zero-region answer.
+Proof: fathom eval suite observe.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 82/82 PASS (primo mirror `evals/suites/observe.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-observe.json`). list_firmware_regions 2/2 PASS — FULL positive coverage: the zip-known fixture header-validates as exactly one zip region spanning the whole 625-byte file (offset 0, validated, 3-entry central directory; validated_bytes equals the file size), and a plain-text file's successful zero-region answer.
+
+## Guardrails
+
+- Preconditions: the firmware image or EVM blob is staged as data and inspected offline — nothing in this family executes target code.
+- Forbidden: extracting a region the header validation did not validate — extraction follows the validated region map only; presenting an inferred EVM selector as a confirmed function identity (selectors are inferred from the PUSH4 dispatcher and named as inference); writing regions without the sha256 manifest.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the firmware readings — whole-image format, signature, and entropy inspection; the header-validated region map; extracted validated regions with a sha256 manifest; and offline EVM dispatcher and selector inference.
+- Homes: the calling lane's record home; this skill writes nothing of its own; extracted regions land in the output directory named by the call with their manifest.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every extracted region verifies against the manifest's sha256 and the region map's declared spans; the entropy and signature readings quote the image bytes as inspected.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

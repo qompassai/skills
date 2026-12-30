@@ -12,18 +12,35 @@ description: >-
   report, or an authoring-side call. Trigger keywords: fathom ghidra data
   types, list_data_types, validate_data_type, get_type_size, struct layout,
   enum values, valid data types, GHIDRA-F1, program types vs builtins.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - get_data_type_size
+    - get_enum_values
+    - get_struct_layout
+    - get_type_size
+    - get_valid_data_types
+    - list_data_type_categories
+    - list_data_types
+    - search_data_types
+    - validate_data_type
+    - validate_data_type_exists
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom Ghidra types — inspect and validate data types
 
-> Folded family skill. Coverage is per tool — every tool below carries a
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries a
 > one-line summary, and its full section (call shape, worked example,
 > verification, near-miss neighbours, failure modes, proof) lives in
 > `references/tool-catalogue.md`; the layer's coverage index maps each
-> tool to this skill. Generated from the tools' live schemas (fathom 0.9.9,
-> tools/list of 2026-12-19) plus reviewed operator enrichment. Where
-> this file and the live server disagree, the live server wins —
-> re-derive with `session_info` and a fresh tools/list.
+> tool to this skill. Generated from the tools' live schemas (fathom
+> 0.9.9, tools/list of 2026-12-19) plus reviewed operator enrichment.
+> Where this file and the live server disagree, the live server
+> wins — re-derive with `session_info` and a fresh tools/list.
 
 Ten read tools, one distinction that governs all of them: the PROGRAM data type manager holds few types (10 on the fixture: pulled-in builtins byte/dword and the /ELF structures), while the read-side validators and the type-expression grammar resolve the wider set including archive builtins (136 valid types; 'int' is a 4-byte builtin that exists and validates). The G2 mutation path resolves only against the program set — finding GHIDRA-F1, proven by the suite's deliberate contract FAIL on create_typedef over 'int' — so a read-side 'valid' is never a write-side promise. This skill teaches both sets and which tool answers from which.
 
@@ -91,3 +108,18 @@ Whether a type expression parses and resolves, with the reason if not Full secti
 ## `validate_data_type_exists`
 
 Whether a data type name exists in the program or Ghidra's built-ins Full section: `references/tool-catalogue.md`.
+
+## Guardrails
+
+- Preconditions: the program under inspection is open in the fathom Ghidra seat and the read is program-side or archive-side as the call names — the program-vs-archive distinction (GHIDRA-F1) is stated wherever it bites.
+- Forbidden: carrying a builtin or archive type reading as a program type reading, or the reverse; using a type name or expression in a prototype, report, or authoring call before validate_data_type or validate_data_type_exists has passed it; reporting a struct layout or enum values from a different type than the one named.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the type readings — the program inventory and categories, the valid-type census, search results, type sizes, struct layouts, enum values, and the two validators' verdicts.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: sizes, layouts, and enum values quote the program's own data-type manager as returned; a validated name is re-read after validation before it is relied on.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

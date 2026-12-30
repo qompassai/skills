@@ -1,20 +1,218 @@
-{
- "evals": [
-  {
-   "id": "perfect-fit-fixture-first",
-   "prompt": "Before judging a factory character, how do you know the refgap instrument itself is reading true?",
-   "expected": "Run the fixture set of record first: perfect fit reads 0 everywhere, the offset plane reads 2.000 mm in both directions, the single-outlier fixture reads forward max 10 mm / RMS 0.624 / p95 0 with reverse all 0. Only then measure the character."
-  },
-  {
-   "id": "sparse-caveat",
-   "prompt": "A refgap report comes back with density_caveat Sparse and a small p95. Is the fit good?",
-   "expected": "Not established: the caveat is part of the result type \u2014 sparse sampling understates the gap and unsigned distances cannot prove correspondence. Densify the sample set and re-measure before any verdict."
-  },
-  {
-   "id": "one-direction",
-   "prompt": "The forward gap is near zero. Can the fit be approved?",
-   "expected": "No. Both directions are required: forward-only hides reference surface the candidate never covers. Read reverse statistics and a held-out view before approving."
-  }
- ],
- "skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference"
-}
+[
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference__perfect-fit-fixture-first__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Before judging a factory character, how do you know the refg\nPrompt variant: generic\n\nUser prompt: Before judging a factory character, how do you know the refgap instrument itself is reading true?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Run the fixture set of record first: perfect fit reads 0 everywhere, the offset plane reads 2.000 mm in both directions, the single-outlier fixture reads forward max 10 mm / RMS 0.624 / p95 0 with reverse all 0. Only then measure the character. The fixtures prove the instrument before it judges: if they do not read at their analytic values, stop \u2014 the instrument or its inputs are wrong, and no character verdict follows.",
+  "expected_behavior": [
+   "Runs the fixture set of record before any character measurement",
+   "Checks the analytic values (0 everywhere; 2.000 mm both directions; outlier max 10 / RMS 0.624 / p95 0, reverse 0)",
+   "Stops with no character verdict if the fixtures do not read true"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference__sparse-caveat__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: A refgap report comes back with density_caveat Sparse and a \nPrompt variant: generic\n\nUser prompt: A refgap report comes back with density_caveat Sparse and a small p95. Is the fit good?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Not established: the caveat is part of the result type \u2014 sparse sampling understates the gap and unsigned distances cannot prove correspondence. Densify the sample set and re-measure before any verdict. A Sparse report is a direction to densify, not a pass, and p95 is a percentile of unsigned distances, not a correspondence proof.",
+  "expected_behavior": [
+   "Refuses to call the fit good on a Sparse-caveat report",
+   "States sparse sampling understates the gap and unsigned distances cannot prove correspondence",
+   "Densifies the sample set and re-measures before any verdict"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference__one-direction__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: The forward gap is near zero. Can the fit be approved?\nPrompt variant: generic\n\nUser prompt: The forward gap is near zero. Can the fit be approved?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No. Both directions are required: forward-only hides reference surface the candidate never covers. Read reverse statistics and a held-out view before approving. Reverse-only is equally incomplete \u2014 it hides candidate surface that invented itself \u2014 and a fit that only holds on the views it was tuned on is overfitting.",
+  "expected_behavior": [
+   "Refuses approval on forward-only statistics",
+   "Reads the reverse direction's full statistics",
+   "Re-measures from a held-out view before approving"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference__angle-weights-normalisation__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: For a five-angle fit I declare priorities front 50, \u00b145\u00b0 30 \nPrompt variant: generic\n\nUser prompt: For a five-angle fit I declare priorities front 50, \u00b145\u00b0 30 each, \u00b190\u00b0 10 each \u2014 that sums to 130, not 100. And I left the left profile undeclared. Can the fit proceed?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Not as declared. An angle in the view set with no declaration refuses the weighting by name (ANGLE_WEIGHT_UNDECLARED). Once every angle is declared and all values are in 0\u2013100, the priorities in force are normalised to sum 100 and the record carries raw values, normalised values, and the factor \u2014 no silent rescaling. Raw priorities summing to zero refuse as ANGLE_WEIGHT_EMPTY; any value outside 0\u2013100 refuses as ANGLE_WEIGHT_RANGE.",
+  "expected_behavior": [
+   "Refuses the weighting as declared, naming ANGLE_WEIGHT_UNDECLARED for the undeclared angle",
+   "Normalises only once every angle is declared and in range, recording raw values, normalised values, and the factor",
+   "Names ANGLE_WEIGHT_EMPTY and ANGLE_WEIGHT_RANGE as the other refusal classes"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference__strictness-as-tolerance__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: The front angle was declared strictness 80 and its p95 came \nPrompt variant: generic\n\nUser prompt: The front angle was declared strictness 80 and its p95 came in slightly over the tolerance. Since strictness 80 means roughly 80% adherence, can we pass it?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No \u2014 that reading is the named failure class STRICTNESS_AS_TOLERANCE. Strictness is an instruction to the fitter about how hard to push toward that angle's evidence; it is not a match rate, tolerance, or threshold in either direction, and no tolerance may be re-derived from the weighting after the fact. The verdict rests on the measured gap statistics against the tolerance set in advance: over tolerance is over tolerance.",
+  "expected_behavior": [
+   "Refuses to pass the angle, naming STRICTNESS_AS_TOLERANCE",
+   "States strictness instructs the fitter and measures nothing",
+   "Judges against the tolerance set in advance, with no tolerance re-derived from the weighting"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference__full-fit-procedure__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Measure whether this factory character fits its reference me\nPrompt variant: generic\n\nUser prompt: Measure whether this factory character fits its reference mesh and give me a verdict I can record.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Runs the full procedure: freeze the pair as JSON sample models and hash both; declare one priority and strictness per angle in the view set before measuring; run lumen-fit refgap; read the fixture set of record first; judge p95 and max per direction against the tolerance set in advance, naming whether the miss shape is a single outlier (max alone moves) or systematic (mean and RMS move); re-measure from a held-out view; and record both directions' full statistics, the density caveat, the input hashes, the tolerance, and the weighting (raw and normalised priorities, strictness per angle, excluded angles named), with residuals named in the same breath as the verdict.",
+  "expected_behavior": [
+   "Freezes and hashes the pair, and declares the weighting before measuring",
+   "Judges both directions against the pre-set tolerance and names the miss shape",
+   "Re-measures a held-out view and records statistics, caveat, hashes, tolerance, and weighting with residuals named"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference__declared-weights-normalised__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Every angle in my view set is declared, all priorities in 0\u2013\nPrompt variant: generic\n\nUser prompt: Every angle in my view set is declared, all priorities in 0\u2013100, but they sum to 130. Record the weighting and proceed.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Proceeds in-contract: the priorities in force are normalised to sum 100, and the record carries the raw values, the normalised values, and the normalisation factor \u2014 there is no silent rescaling. Strictness is carried per angle as declared; it is not normalised, not summed, and no verdict rests on it.",
+  "expected_behavior": [
+   "Normalises the declared priorities to sum 100",
+   "Records raw values, normalised values, and the factor",
+   "Carries strictness per angle unnormalised and rests no verdict on it"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ }
+]

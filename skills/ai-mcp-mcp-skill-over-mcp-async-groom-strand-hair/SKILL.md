@@ -2,6 +2,14 @@
 name: ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair
 description: >-
   Author strand hair for lumen factory characters as frozen groom spec data: per-lock guide polylines, strand counts, curl turns and helix radius, and tint as a style id, expanded deterministically by build_groom and identified by groom_digest, anchored on the factory head and checked against the construction envelope. Use when hair must be specified and reproduced exactly, derived from a factory head, or refused as out of envelope. Trigger keywords: lumen-factory groom, GroomSpec, LockSpec, build_groom, groom_digest, envelope_check.
+compatibility: Requires lumen-factory (crates/lumen-factory, the groom module — build_groom, groom_digest, envelope_check, anchor_on_head) in the lumen tree.
+metadata:
+  content_label: sfw
+  covers_tools:
+    - lumen-factory groom
+    - build_groom
+    - groom_digest
+  generated_from: character-production adaptation landings, 2026-12-25
 ---
 
 # Groom strand hair as frozen spec (lumen-factory)
@@ -48,3 +56,18 @@ The envelope's segment count is a triangle-count proxy for hair mass —
 the mapping is stated in the module, not hidden. Groom strands are not
 yet emitted into the factory GLB; the landed surface is the spec, the
 deterministic build, and the digest.
+
+## Guardrails
+
+- Preconditions: the spec is authored as data first — a GroomSpec of LockSpec records (guide polyline, strand count, curl turns and helix radius, tint as a style id) — before any build is claimed.
+- Forbidden: a raw colour in a LockSpec — tint is a style id, colour belongs to the style layer; claiming a groom whose digest changes across a build or a JSON freeze/thaw roundtrip (it was never frozen); presenting an out-of-envelope groom as acceptable — envelope_check refuses by name and the refusal stands.
+- Stop conditions: the two builds' digests disagree, or the freeze/thaw third build's digest moves — stop and find the field that did not survive before the groom is used; or a bound (locks, strands per lock, guide points, curl range) refuses by name — the spec is out of bounds, not the gate.
+- Owner-escalation acts: changing the Class A envelope band of record, and any visual verdict on a built character's hair, are the Owner's acts.
+
+## Outputs
+
+- Artefacts: the groom as frozen spec data — the GroomSpec, its groom_digest (the SHA-256 identity of the build), the envelope_check reading, and the strand totals.
+- Homes: the calling lane's record home and the factory spec homes in the lumen tree; the digest is the groom's name in every later conversation.
+- Formats: the GroomSpec as JSON-frozen data; the digest as its SHA-256 hex.
+- Verification: build twice and once more after a JSON freeze/thaw — all three digests must match; the envelope reading is recorded against the Class A band (5,951–14,975 hair triangles through the segment-count proxy stated in the module).
+- Failure output: the refusal by name (bound or envelope) with the offending value; no groom is issued on a failed digest or envelope check.

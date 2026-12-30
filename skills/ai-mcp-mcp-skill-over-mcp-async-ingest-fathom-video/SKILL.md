@@ -2,11 +2,23 @@
 name: ai-mcp-mcp-skill-over-mcp-async-ingest-fathom-video
 description: >-
   Run fathom's media-ingest family: ingest one YouTube video into the digest-bound ingest store, read retained ingests by summary, paged inventory, or frame payload, delete ingests as an operator act, and work the Danbooru leg — screen-gated capture into the danbooru-re quarantine, then hash-re-verified observation of a retained capture. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `capture_danbooru_media`, `delete_video_ingest`, `ingest_youtube_video`, `observe_captured_media`, `read_video_ingest`. Use when a YouTube video must be ingested or a retained ingest read, paged, or deleted, or a Danbooru post must be captured behind its screen gate into quarantine or a retained capture observed. Trigger keywords: ingest_youtube_video, read_video_ingest, delete_video_ingest, capture_danbooru_media, observe_captured_media, video ingest, ingest store, danbooru capture, screen gate, danbooru-re quarantine, media observation.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - capture_danbooru_media
+    - delete_video_ingest
+    - ingest_youtube_video
+    - observe_captured_media
+    - read_video_ingest
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom video ingest — YouTube ingest lifecycle and the Danbooru capture quarantine
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -17,18 +29,18 @@ Two stores, one discipline: nothing enters either store unverified, and nothing 
 
 ## The workflow — how the family composes
 
-1. **Ingest — `ingest_youtube_video`** with one URL. The grammar is closed: allowlisted YouTube hosts only, a resolvable 11-character video id, no userinfo, never a playlist. On success the video is retained as a digest-bound ingest document; on this project's probed host the fetcher (yt-dlp) is not installed, so a valid URL ends in provider_unavailable and retains nothing — read the error code, never assume an ingest exists.
+1. **Ingest — `ingest_youtube_video`** with one URL. The grammar is closed: allowlisted YouTube hosts only, a resolvable 11-character video id, no userinfo, never a playlist. On success the video is retained as a digest-bound ingest document; on this estate's probed host the fetcher (yt-dlp) is not installed, so a valid URL ends in provider_unavailable and retains nothing — read the error code, never assume an ingest exists.
 2. **Read — `read_video_ingest`**: summary first (counts per inventory, document_digest, subject sha256, no payloads), then page only the inventory the question needs (`inventory` + `limit`/`offset`, reading examined-vs-total coverage), or pull one frame by `frame_key` (its hash is re-verified before the payload is served). Every load recomputes the document digest; a tampered store refuses evidence_integrity_mismatch instead of serving edited contents.
 3. **Guide hand-off**: a retained ingest is the input to `build_video_guide` (measure skill) — compose there, not here; this family's reader never authors steps.
 4. **Delete — `delete_video_ingest`**, the operator verb: exactly one selector (`ingest_id` XOR media `target`); both or neither refuses and deletes nothing, an unretained subject refuses rather than silently succeeding, and the deletion is confirmed by a re-read that fails 'no retained ingest'. Execute-class and default-deny despite the schema's destructiveHint=false.
 5. **Danbooru capture — `capture_danbooru_media`**: the screen record must live inside the quarantine, the quarantine directory must be named `danbooru-re` under a target root, and the post's verdict must be CLEARED (pin it with `screen_sha256`). Excluded → screen_excluded, unscreened → screen_missing, bad hash → screen_hash_mismatch, unrecognised verdict → screen_malformed, screen outside the fence → screen_outside_quarantine — all before any fetch. Capture identity is timestamp-derived and volatile: never carry a capture_id or media hash from one run into another's record.
-6. **Observe — `observe_captured_media`** over a retained capture_id in its quarantine: the media hash is re-verified first, then the media-observation/1 record is written (motion / character / object / audio classes). Carry its status honestly — pass v1 returns partial with named unknowns, and partial is the finding, not a defect to soften.
+6. **Observe — `observe_captured_media`** over a retained capture_id in its quarantine: the media hash is re-verified first, then the media-observation/1 record is written (motion / character / object / audio classes). Carry its status honestly — lane v1 returns partial with named unknowns, and partial is the finding, not a defect to soften.
 
 Routing: an id that is path-shaped is refused by its validator before any store is touched, in every tool here — never work around an id refusal by passing a path. Observe-class tools (capture, ingest, observe) and the execute-class delete are default-deny without allow_tools entries; an access_denied is a configuration fact, not an argument error.
 
 ## `capture_danbooru_media`
 
-Capture one screen-cleared Danbooru post's media into the named quarantine (danbooru-re) and write its provenance record; the / screen verdict is verified before any fetch, excluded or unscreened posts are refused typed, Danbooru requests are spaced >=2s and stop on HTTP 429
+Capture one screen-cleared Danbooru post's media into the named quarantine (danbooru-re) and write its provenance record; the D-555/D-874 screen verdict is verified before any fetch, excluded or unscreened posts are refused typed, Danbooru requests are spaced >=2s and stop on HTTP 429
 
 - Provider: `video` · class: `observe` ·
   profile packs: `media` (and `full`)
@@ -46,7 +58,7 @@ Capture one screen-cleared Danbooru post's media into the named quarantine (danb
 | `screen_path` | string | yes | Path of the screen record (verdicts JSON) inside the quarantine, absolute or relative to it |
 | `screen_sha256` | string | no | Optional expected SHA-256 of the screen record; a mismatch refuses before any fetch |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 capture_danbooru_media({
@@ -56,7 +68,7 @@ capture_danbooru_media({
 })
 ```
 
-Suite call args (cleared-live-capture eval, RUN 2026-12-19): the fixture screen record clears post 12345. This is the suite's one live-network eval — the fetcher reached danbooru.donmai.us on the workstation; volatile capture identity (capture_id, timestamps, fetched-media hash/size) is normalized away and never asserted.
+Suite call args (cleared-live-capture eval, RUN 2026-12-19): the fixture screen record clears post 12345. This is the suite's one live-network eval — the fetcher reached danbooru.donmai.us on primo; volatile capture identity (capture_id, timestamps, fetched-media hash/size) is normalized away and never asserted.
 
 ### Output and verification
 
@@ -84,7 +96,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). capture_danbooru_media 8/8 PASS: the live cleared capture contract (screen gate CLEARED, coverage 1/1, volatile identity normalized) plus seven offline refusal legs — excluded, unscreened, screen-hash mismatch, malformed screen, screen outside quarantine, wrong quarantine name, and default-deny.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). capture_danbooru_media 8/8 PASS: the live cleared capture contract (screen gate CLEARED, coverage 1/1, volatile identity normalized) plus seven offline refusal legs — excluded, unscreened, screen-hash mismatch, malformed screen, screen outside quarantine, wrong quarantine name, and default-deny.
 
 ---
 ## `delete_video_ingest`
@@ -105,7 +117,7 @@ Delete a retained video ingest by ingest_id, or every ingest of one subject by m
 | `ingest_id` | string | no | — |
 | `target` | string | no | Media path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 delete_video_ingest({
@@ -137,7 +149,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). delete_video_ingest 6/6 PASS: by-id deletion proven real by the failing re-read, by-target deletion (documents_removed 1), both/neither-selector refusals, unknown-subject refusal, and the execute-class default-deny leg.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). delete_video_ingest 6/6 PASS: by-id deletion proven real by the failing re-read, by-target deletion (documents_removed 1), both/neither-selector refusals, unknown-subject refusal, and the execute-class default-deny leg.
 
 ---
 ## `ingest_youtube_video`
@@ -157,7 +169,7 @@ Ingest one public YouTube video: metadata pre-flight, media fetch, caption/ASR t
 |---|---|---|---|
 | `url` | string | yes | A youtube.com /watch, /shorts, /live, or youtu.be URL |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 ingest_youtube_video({
@@ -193,7 +205,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). ingest_youtube_video 6/6 PASS — refusal-contract coverage only, stated plainly: the happy path is EXEMPT-WITH-REASON (yt-dlp not installed on the workstation at the 0.9.9 baseline and the fetch needs network egress); the 6 PASS are the probed provider_unavailable contract on a grammar-valid URL plus five refusal legs (userinfo, non-YouTube host, playlist-only, bad video id, default-deny). No end-to-end ingest is proven.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). ingest_youtube_video 6/6 PASS — refusal-contract coverage only, stated plainly: the happy path is EXEMPT-WITH-REASON (yt-dlp not installed on primo at the 0.9.9 baseline and the fetch needs network egress); the 6 PASS are the probed provider_unavailable contract on a grammar-valid URL plus five refusal legs (userinfo, non-YouTube host, playlist-only, bad video id, default-deny). No end-to-end ingest is proven.
 
 ---
 ## `observe_captured_media`
@@ -214,7 +226,7 @@ Observe one captured Danbooru post inside its quarantine and write a media-obser
 | `capture_id` | string | yes | The capture id returned by capture_danbooru_media |
 | `quarantine_dir` | string | yes | Path of the quarantine directory holding the capture |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 observe_captured_media({
@@ -227,7 +239,7 @@ Suite call args (seeded-capture eval): observation over the seeded capture (synt
 
 ### Output and verification
 
-A media-observation/1 record as the media_observation finding: the media hash is re-verified against the capture record first, then 36 frames are sampled; classes motion / character / object / audio, pass and content_label general, status partial — the two unknowns are honest pass-v1 limits (no face state inferable from the tags; no landmark estimator in pass v1). Motion reads camera wide_or_moving_motion with a 0.5 s loop period; exactly 1 object candidate (the visor_cap tag); audio present false (the clip has no audio stream).
+A media-observation/1 record as the media_observation finding: the media hash is re-verified against the capture record first, then 36 frames are sampled; classes motion / character / object / audio, lane and content_label general, status partial — the two unknowns are honest lane-v1 limits (no face state inferable from the tags; no landmark estimator in lane v1). Motion reads camera wide_or_moving_motion with a 0.5 s loop period; exactly 1 object candidate (the visor_cap tag); audio present false (the clip has no audio stream).
 
 Verify:
 - Carry status partial and its two unknowns explicitly — a partial observation presented as complete is a misreport.
@@ -249,7 +261,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). observe_captured_media 5/5 PASS: the seeded-capture observation (hash re-verified, 36 frames, four classes, honest partial with two pass-v1 unknowns), unknown-capture and malformed-id refusals, the tampered-media integrity refusal, and default-deny.
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). observe_captured_media 5/5 PASS: the seeded-capture observation (hash re-verified, 36 frames, four classes, honest partial with two lane-v1 unknowns), unknown-capture and malformed-id refusals, the tampered-media integrity refusal, and default-deny.
 
 ---
 ## `read_video_ingest`
@@ -273,7 +285,7 @@ Read a retained video ingest: summary (no payloads), one paged inventory, or one
 | `limit` | integer | no | — |
 | `offset` | integer | no | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 read_video_ingest({
@@ -308,4 +320,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (the workstation mirror `evals/suites/media.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-media.json`). read_video_ingest 9/9 PASS: summary with exact inventory counts and no payloads, paged transcript_spans, per-field metadata facts, hash-re-verified frame payload, and five refusal legs (unknown id, malformed/path-shaped id, tampered document, limit 0, bad inventory name).
+Proof: fathom eval suite media.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 60/60 PASS (primo mirror `evals/suites/media.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-media.json`). read_video_ingest 9/9 PASS: summary with exact inventory counts and no payloads, paged transcript_spans, per-field metadata facts, hash-re-verified frame payload, and five refusal legs (unknown id, malformed/path-shaped id, tampered document, limit 0, bad inventory name).
+
+## Guardrails
+
+- Preconditions: the ingest target is named exactly (the YouTube video, or the Danbooru post), and a Danbooru capture passes its screen gate before it enters the danbooru-re quarantine.
+- Forbidden: capturing a Danbooru post the screen gate has not cleared — the quarantine exists because the gate is the contract; deleting an ingest as anything but an operator act (delete_video_ingest is never a cleanup shortcut); observing a retained capture without its hash re-verification.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: deleting a retained ingest is an operator act; widening the capture screen's criteria stays an Owner act.
+
+## Outputs
+
+- Artefacts: the ingest records — the digest-bound ingest of a YouTube video, reads of retained ingests (summary, paged inventory, frame payload), and hash-re-verified observations of retained Danbooru captures in quarantine.
+- Homes: the fathom ingest store of record; Danbooru captures land only in the danbooru-re quarantine, never in a general media home.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: an ingest reads back by its digest; a retained capture is observed only after its hash re-verifies against the capture record.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

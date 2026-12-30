@@ -2,11 +2,23 @@
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-binary-layout
 description: >-
   Inspect native binaries with fathom's layout family: the PE exception-directory census with its divergence verdict, the PE resource census, direct container layout inspection, function matching across two builds, and the no-target number converter. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_pe_exception_directory`, `convert_number`, `inspect_binary_layout`, `inspect_pe_resources`, `match_functions_across_builds`. Use when a PE file's exception directory or resources must be censused, a binary's layout and mitigation candidates read, two builds' functions lined up, or an integer converted across bases and widths. Trigger keywords: census_pe_exception_directory, convert_number, inspect_binary_layout, inspect_pe_resources, match_functions_across_builds, PE resources, RUNTIME_FUNCTION, .pdata, cross-build matching.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_pe_exception_directory
+    - convert_number
+    - inspect_binary_layout
+    - inspect_pe_resources
+    - match_functions_across_builds
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom binary layout — PE directories and resources, binary layout, cross-build function matching, number conversion
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +56,7 @@ PE exception-directory census: the section table (names, sizes, entropy class), 
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_pe_exception_directory({
@@ -52,7 +64,7 @@ census_pe_exception_directory({
 })
 ```
 
-Suite contract eval (games-remainder, RUN 2026-12-19): no PE fixture exists (the project's .exe fixtures are text stand-ins); the graded call handed the tool the unity-nonbundle stand-in and it refused unsupported_target — 'missing MZ signature; not a PE file'.
+Suite contract eval (games-remainder, RUN 2026-12-19): no PE fixture exists (the estate's .exe fixtures are text stand-ins); the graded call handed the tool the unity-nonbundle stand-in and it refused unsupported_target — 'missing MZ signature; not a PE file'.
 
 ### Output and verification
 
@@ -74,7 +86,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_pe_exception_directory 4/4 PASS: the contract MZ-signature refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no PE fixture exists; only the MZ-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_pe_exception_directory 4/4 PASS: the contract MZ-signature refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no PE fixture exists; only the MZ-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `convert_number`
@@ -95,7 +107,7 @@ Hex/decimal/octal/binary/byte views of one integer at a width (no target)
 | `bits` | integer (enum: 8, 16, 32, 64) | no | — |
 | `value` | ['string', 'integer'] | yes | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 convert_number({
@@ -126,7 +138,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_number 5/5 PASS: 5/5: the primary conversion exact, the u64-max boundary, the bad-value and malformed legs, and the honest wrong-format leg.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). convert_number 5/5 PASS: 5/5: the primary conversion exact, the u64-max boundary, the bad-value and malformed legs, and the honest wrong-format leg.
 
 ---
 ## `inspect_binary_layout`
@@ -146,7 +158,7 @@ Container layout and mitigation candidates, read directly (no engine)
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_binary_layout({
@@ -176,7 +188,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_binary_layout 4/4 PASS: the layout inspection on the fixture (status partial, layout finding), the honest wrong-format answer, and the missing/malformed legs.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_binary_layout 4/4 PASS: the layout inspection on the fixture (status partial, layout finding), the honest wrong-format answer, and the missing/malformed legs.
 
 ---
 ## `inspect_pe_resources`
@@ -196,7 +208,7 @@ PE resource census: the .rsrc directory walked to its leaves — RT_DIALOG templ
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_pe_resources({
@@ -226,7 +238,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_pe_resources 4/4 PASS: the contract MZ-signature refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no PE fixture exists; only the MZ-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_pe_resources 4/4 PASS: the contract MZ-signature refusal (unsupported_target), plus the missing-target and malformed-args legs. Contract-only coverage: no PE fixture exists; only the MZ-refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
 
 ---
 ## `match_functions_across_builds`
@@ -247,7 +259,7 @@ Line the functions of two builds of a program up (source = older build, target =
 | `source` | string | yes | Documented binary: path under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 match_functions_across_builds({
@@ -278,4 +290,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). match_functions_across_builds 4/4 PASS: the contract refusal naming the required binary kinds on the text stand-in pair, plus the missing-target and malformed-args legs. Contract-only coverage: no binary fixture pair exists; only the refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). match_functions_across_builds 4/4 PASS: the contract refusal naming the required binary kinds on the text stand-in pair, plus the missing-target and malformed-args legs. Contract-only coverage: no binary fixture pair exists; only the refusal contract was graded — this proof claims the graded refusal/availability contract only, not a positive run.
+
+## Guardrails
+
+- Preconditions: the binary target is the file the task names, read as data — corpus binaries are inventoried and inspected, never executed outside the isolated seat.
+- Forbidden: reporting the PE exception-directory census without its divergence verdict; presenting mitigation candidates from inspect_binary_layout as confirmed mitigations; lining up functions across two builds without the match evidence the tool returns.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the layout readings — the PE exception-directory census with its divergence verdict, the PE resource census, the container layout inspection, cross-build function matches, and number conversions.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: counts and addresses reconcile against the binary's own directory structures as the tools report them; a cross-build match is carried only with its match evidence.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

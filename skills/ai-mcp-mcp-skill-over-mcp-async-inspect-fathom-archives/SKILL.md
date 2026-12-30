@@ -2,18 +2,29 @@
 name: ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives
 description: >-
   Inspect and extract plain archives with fathom's archive family: the signature-routed container census (ZIP in full, RAR in full, 7z refused by name), the ZIP central-directory census, the RAR4/RAR5 header walk, and RAR stored-entry extraction with per-entry codec/encryption refusals. The inspect/RAR sibling of the extraction family's extract_zip_archive. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_rar_archive`, `inspect_archive_container`, `inspect_rar_archive`, `inspect_zip_archive`. Use when an archive's format or contents must be established by signature before anything is extracted, a ZIP or RAR archive must be censused entry by entry, or a RAR archive's stored entries must be extracted with every other entry dispositioned by name. Trigger keywords: extract_rar_archive, inspect_archive_container, inspect_rar_archive, inspect_zip_archive, archive census, ZIP census, RAR census, rar_codec_unsupported, ZIP64, SFX.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - extract_rar_archive
+    - inspect_archive_container
+    - inspect_rar_archive
+    - inspect_zip_archive
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom archive inspection — signature routing, ZIP and RAR censuses, RAR extraction
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-Inspect before extract is this family's whole discipline. The router reads the signature, not the filename: ZIP and RAR each get their full census, a RAR signature past an SFX stub still routes to the RAR census, and 7z is refused by name with its cure scope because no decoder for that stack exists in the project and a partial census would be fabrication. Both censuses are seek-based, so multi-gigabyte wrappers census without being materialised. The one extraction verb here, extract_rar_archive, is deliberately narrower than its ZIP sibling: stored entries land after size + CRC-32 verification, while compressed entries are refused per entry as rar_codec_unsupported — the named placeholder for the clean-room RAR codec programme — and encrypted/split entries are refused by name. No RAR fixture exists in the suite, so the RAR legs are contract-only: the proven behaviour is the probed signature refusal.
+Inspect before extract is this family's whole discipline. The router reads the signature, not the filename: ZIP and RAR each get their full census, a RAR signature past an SFX stub still routes to the RAR census, and 7z is refused by name with its cure scope because no decoder for that stack exists in the estate and a partial census would be fabrication. Both censuses are seek-based, so multi-gigabyte wrappers census without being materialised. The one extraction verb here, extract_rar_archive, is deliberately narrower than its ZIP sibling: stored entries land after size + CRC-32 verification, while compressed entries are refused per entry as rar_codec_unsupported — the named placeholder for the clean-room RAR codec programme — and encrypted/split entries are refused by name. No RAR fixture exists in the suite, so the RAR legs are contract-only: the proven behaviour is the probed signature refusal.
 
 ## The workflow — how the family composes
 
@@ -42,7 +53,7 @@ Extract the stored files of a RAR archive (RAR4 and RAR5) into an output directo
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_rar_archive({
@@ -75,12 +86,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rar_archive 4/4 PASS: CONTRACT-ONLY coverage — no RAR entries were extracted: the graded contract is the probed unsupported_target RAR-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The stored-entry extraction and per-entry rar_codec_unsupported refusals are stated from the live schema, unproven by this suite's fixtures.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rar_archive 4/4 PASS: CONTRACT-ONLY coverage — no RAR entries were extracted: the graded contract is the probed unsupported_target RAR-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The stored-entry extraction and per-entry rar_codec_unsupported refusals are stated from the live schema, unproven by this suite's fixtures.
 
 ---
 ## `inspect_archive_container`
 
-Archive container census by signature: a ZIP archive is censused in full (see inspect_zip_archive), and a RAR archive's container is censused in full (see inspect_rar_archive; its compressed entries are refused at extraction as rar_codec_unsupported) — a RAR signature past an SFX stub routes to the RAR census too; 7z archives are refused by name with the reason and the cure scope — no decoder for that stack exists in the project, and a partial census of it would be fabrication
+Archive container census by signature: a ZIP archive is censused in full (see inspect_zip_archive), and a RAR archive's container is censused in full (see inspect_rar_archive; its compressed entries are refused at extraction as rar_codec_unsupported) — a RAR signature past an SFX stub routes to the RAR census too; 7z archives are refused by name with the reason and the cure scope — no decoder for that stack exists in the estate, and a partial census of it would be fabrication
 
 - Provider: `archive` · class: `read` ·
   profile packs: `games` (and `full`)
@@ -95,7 +106,7 @@ Archive container census by signature: a ZIP archive is censused in full (see in
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_archive_container({
@@ -107,11 +118,11 @@ Suite call args (inspect_archive_container__primary): {"target": "@ref:zip-known
 
 ### Output and verification
 
-The signature-routed archive census: a ZIP is censused in full (as inspect_zip_archive), a RAR container is censused in full (as inspect_rar_archive) — a RAR signature past an SFX stub routes to the RAR census too — and 7z archives are refused by name with the reason and the cure scope (no decoder for that stack exists in the project; a partial census would be fabrication). Seek-based: multi-gigabyte wrappers census without being materialised. Read-class.
+The signature-routed archive census: a ZIP is censused in full (as inspect_zip_archive), a RAR container is censused in full (as inspect_rar_archive) — a RAR signature past an SFX stub routes to the RAR census too — and 7z archives are refused by name with the reason and the cure scope (no decoder for that stack exists in the estate; a partial census would be fabrication). Seek-based: multi-gigabyte wrappers census without being materialised. Read-class.
 
 Verify:
 - Let the signature decide: report the format the tool found, not the format the filename claims.
-- A 7z refusal names the cure scope — report it as a project capability gap, never census a 7z partially.
+- A 7z refusal names the cure scope — report it as an estate capability gap, never census a 7z partially.
 
 ### Near-miss neighbours — when NOT to use this tool
 
@@ -127,7 +138,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_archive_container 4/4 PASS: the signature-routed census on the known ZIP fixture (routed to the full ZIP census: format zip, 3 entries, 1053 uncompressed bytes, exhaustive coverage), plus the missing-target, wrong-format, and malformed-args refusals. The RAR routing and 7z refusal branches are stated from the live schema; the suite's positive leg exercises the ZIP route.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_archive_container 4/4 PASS: the signature-routed census on the known ZIP fixture (routed to the full ZIP census: format zip, 3 entries, 1053 uncompressed bytes, exhaustive coverage), plus the missing-target, wrong-format, and malformed-args refusals. The RAR routing and 7z refusal branches are stated from the live schema; the suite's positive leg exercises the ZIP route.
 
 ---
 ## `inspect_rar_archive`
@@ -147,7 +158,7 @@ RAR archive census (RAR4 and RAR5, from RARLAB's published container notes): the
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_rar_archive({
@@ -179,7 +190,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_rar_archive 4/4 PASS: CONTRACT-ONLY coverage — no RAR archive was censused: the graded contract is the probed unsupported_target RAR-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The RAR4/RAR5 header walk is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_rar_archive 4/4 PASS: CONTRACT-ONLY coverage — no RAR archive was censused: the graded contract is the probed unsupported_target RAR-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The RAR4/RAR5 header walk is unproven by this suite.
 
 ---
 ## `inspect_zip_archive`
@@ -199,7 +210,7 @@ ZIP archive census (classic and ZIP64): the central directory per entry — name
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_zip_archive({
@@ -230,4 +241,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_zip_archive 4/4 PASS: the ZIP census on the known-archive fixture (status complete, exhaustive coverage, 3 entries with methods/CRCs/sizes and verified local headers/extents), plus the missing-target, wrong-format, and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_zip_archive 4/4 PASS: the ZIP census on the known-archive fixture (status complete, exhaustive coverage, 3 entries with methods/CRCs/sizes and verified local headers/extents), plus the missing-target, wrong-format, and malformed-args refusals.
+
+## Guardrails
+
+- Preconditions: the archive's format is established by signature before anything is extracted (inspect_archive_container routes first) — an extension is not a format.
+- Forbidden: extracting past a per-entry refusal — codec or encryption refusals disposition that entry by name, they are never worked around; treating a 7z container as readable (it is refused by name); reporting a census that lists only successes.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the archive census (signature route, ZIP central-directory census, RAR4/RAR5 header walk) and, for RAR, the extracted stored entries with every other entry dispositioned by name.
+- Homes: the calling lane's record home; this skill writes nothing of its own; extracted RAR stored entries land in the output directory named by the call, originals never modified.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census entries reconcile against the container's own directory structures (ZIP central directory, RAR headers); extracted entries verify against their header-declared sizes.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

@@ -1,20 +1,188 @@
-{
- "evals": [
-  {
-   "id": "digest-discipline",
-   "prompt": "A groom's digest changes after a JSON freeze/thaw roundtrip of its spec. What do you conclude?",
-   "expected": "The spec was never truly frozen: build_groom is deterministic, so a changed digest means the roundtrip altered the spec. Find the field that did not survive serialisation before using the groom."
-  },
-  {
-   "id": "tint-style-id",
-   "prompt": "Can a LockSpec carry a raw RGB tint?",
-   "expected": "No. Tint is a style id in the groom; colour values belong to the style layer, keeping groom data reproducible and re-skinnable."
-  },
-  {
-   "id": "sparse-refusal",
-   "prompt": "A two-strands-per-lock groom builds without error. Is it acceptable?",
-   "expected": "No: envelope_check refuses it by name \u2014 strand counts that low fall outside the Class A hair-mass envelope the groom must read inside."
-  }
- ],
- "skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair"
-}
+[
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair__digest-discipline__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: A groom's digest changes after a JSON freeze/thaw roundtrip \nPrompt variant: generic\n\nUser prompt: A groom's digest changes after a JSON freeze/thaw roundtrip of its spec. What do you conclude?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The spec was never truly frozen: build_groom is deterministic, so a changed digest means the roundtrip altered the spec. Find the field that did not survive serialisation before using the groom. The procedure builds twice, then a third time after a JSON freeze/thaw \u2014 all three digests must match before the groom is used, and the digest is the groom's name in every later conversation.",
+  "expected_behavior": [
+   "Concludes the spec was never truly frozen",
+   "States build_groom is deterministic, so a changed digest means the roundtrip altered the spec",
+   "Finds the field that did not survive serialisation before the groom is used"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair__tint-style-id__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Can a LockSpec carry a raw RGB tint?\nPrompt variant: generic\n\nUser prompt: Can a LockSpec carry a raw RGB tint?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No. Tint is a style id in the groom; colour values belong to the style layer, keeping groom data reproducible and re-skinnable. A LockSpec carries a guide polyline, a strand count, curl turns plus helix radius, and the tint style id \u2014 no raw colours live in the groom.",
+  "expected_behavior": [
+   "Refuses a raw RGB tint in a LockSpec",
+   "States tint is a style id and colour belongs to the style layer",
+   "Keeps groom data reproducible and re-skinnable through the style layer"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair__sparse-refusal__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: A two-strands-per-lock groom builds without error. Is it acc\nPrompt variant: generic\n\nUser prompt: A two-strands-per-lock groom builds without error. Is it acceptable?\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "No: envelope_check refuses it by name \u2014 strand counts that low fall outside the Class A hair-mass envelope the groom must read inside. The envelope band of record is 5,951\u201314,975 hair triangles read through the segment-count proxy stated in the module; a build that completes is not a groom that passes \u2014 the envelope reading is part of the record.",
+  "expected_behavior": [
+   "Refuses the sparse groom as acceptable, naming envelope_check",
+   "States the Class A hair-mass envelope band and its segment-count proxy",
+   "Records the envelope reading, not just the build"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "security",
+   "effectiveness",
+   "correctness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check",
+   "accuracy"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair__author-build-record__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Author a groom for a factory character and give me its ident\nPrompt variant: generic\n\nUser prompt: Author a groom for a factory character and give me its identity.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Authors the GroomSpec as LockSpec records (guide polyline in metres, strand count, curl turns plus helix radius in mm, tint as a style id), builds with build_groom twice \u2014 the digests must match \u2014 then freezes/thaws the spec through JSON and builds a third time, the digest still matching. Runs envelope_check against the Class A envelope, and records the spec, its groom_digest, the envelope reading, and the strand totals; the digest is the groom's name from then on.",
+  "expected_behavior": [
+   "Authors LockSpec records with tint as a style id",
+   "Builds twice plus once after a JSON freeze/thaw, all digests matching",
+   "Records spec, digest, envelope reading, and strand totals"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair__gate-groom-envelope__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: The gate groom of record is 12 locks \u00d7 100 strands \u00d7 8 segme\nPrompt variant: generic\n\nUser prompt: The gate groom of record is 12 locks \u00d7 100 strands \u00d7 8 segments. Read its envelope standing.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The gate groom reads inside the Class A band: 12 \u00d7 100 \u00d7 8 = 9,600 segments, over 100 m total strand length, inside the 5,951\u201314,975 hair-triangle band read through the segment-count proxy stated in the module. The reading is recorded with the spec and its digest \u2014 the proxy mapping is stated, not hidden.",
+  "expected_behavior": [
+   "Computes 9,600 segments for the gate groom",
+   "Reads it inside the 5,951\u201314,975 band through the stated segment-count proxy",
+   "Records the envelope reading with the spec and digest"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ },
+ {
+  "id": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair__anchor-on-head__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Derive a groom's guides from the factory character's head in\nPrompt variant: generic\n\nUser prompt: Derive a groom's guides from the factory character's head instead of writing them freehand.\n\nFollow the named skill's procedure exactly and report the result with its evidence.",
+  "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Uses anchor_on_head: head-local guides are anchored on the factory character's Head joint, so the LockSpec guide polylines derive from the head the groom will sit on. The derived spec then goes through the same discipline as an authored one \u2014 build twice plus a freeze/thaw build with matching digests, and envelope_check before it is recorded.",
+  "expected_behavior": [
+   "Anchors the guides on the Head joint with anchor_on_head",
+   "Runs the derived spec through the build-twice plus freeze/thaw digest discipline",
+   "Checks the envelope before recording"
+  ],
+  "source": "Converted 2026-12-29 by grill batch06 from the skill's LEGACY pre-format evals (prompt preserved in the question's User prompt line; expected preserved as the head of ground_truth, expanded with the skill's own SKILL.md procedure); positive cases were authored from the same SKILL.md where the legacy set lacked the 1.1 set composition. Original suite status: authored 2026-12-25 \u2014 UNGRADED; grade PROVISIONAL until the calibration loop grades these evals",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "file:references/tools-and-gates.md"
+  ]
+ }
+]

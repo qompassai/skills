@@ -15,18 +15,27 @@ description: >-
   decode_packed_il2cpp_metadata, inspect_managed_assembly, packed IL2CPP, MHY
   metadata, GameAssembly, global-metadata.dat, ECMA-335, TypeDef, MethodDef,
   ImplMap, NativeAOT screen, managed assembly inventory.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - decode_packed_il2cpp_metadata
+    - inspect_managed_assembly
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom managed code — packed IL2CPP metadata decode and .NET assembly inventory
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-Two managed-binary questions, two instruments, and choosing between them is the routing this skill exists for. A stock .NET assembly's ECMA-335 tables are `inspect_managed_assembly`'s inventory; an IL2CPP GameAssembly from the packed-metadata (MHY) class carries its metadata transformed in companion blobs, and only `decode_packed_il2cpp_metadata` undoes that packing — by locating the descriptor through signature + self-validation, never by build-specific offsets, and by checking every structural identity the format guarantees before a single output byte is written. The packed decoder is also the subject of the pre-existing pass skill `ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata`, a different artefact carrying the packing class's deep record: this folded skill cross-references it for the class's provenance and recovered-spec detail, and does not duplicate or replace it.
+Two managed-binary questions, two instruments, and choosing between them is the routing this skill exists for. A stock .NET assembly's ECMA-335 tables are `inspect_managed_assembly`'s inventory; an IL2CPP GameAssembly from the packed-metadata (MHY) class carries its metadata transformed in companion blobs, and only `decode_packed_il2cpp_metadata` undoes that packing — by locating the descriptor through signature + self-validation, never by build-specific offsets, and by checking every structural identity the format guarantees before a single output byte is written. The packed decoder is also the subject of the pre-existing lane skill `ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata`, a different artefact carrying the packing class's deep record: this folded skill cross-references it for the class's provenance and recovered-spec detail, and does not duplicate or replace it.
 
 ## The workflow — how the family composes
 
@@ -34,7 +43,7 @@ Two managed-binary questions, two instruments, and choosing between them is the 
 2. **Route to the packed decoder only on the packed class's evidence**: a GameAssembly PE accompanied by global-metadata.dat + startup-metadata.dat companions. `inspect_managed_assembly` does not undo packing, and the decoder does not fall back to a stock parse — neither substitutes for the other.
 3. **`decode_packed_il2cpp_metadata`** with all four arguments (target, global_metadata, startup_metadata, output_dir under a target root). Read the three findings in order: descriptor (all 14 directory fields), decode_counts (counts WITH their validation facts at designed values), outputs (decoded.json pinned by SHA-256). Status is partial by design — the assembly_b_field_semantics unknown travels with every citation.
 4. **A refusal is the result, not an obstacle**: integrity mismatch, bad MHY magic, no self-validating descriptor candidate, or an unresolvable input each abort with no output written — never retry by guessing a descriptor offset, and never present a partial decode (the tool writes none).
-5. **Generality discipline**: the positive proof is the synthetic MHY instance; the class's one proven real instance is seat-held. Cite decoded real-world output as its hypothesis being exercised, with the synthetic proof as the graded ground — for the class record itself, see the task skill `ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata`.
+5. **Generality discipline**: the positive proof is the synthetic MHY instance; the class's one proven real instance is seat-held. Cite decoded real-world output as the tool's hypothesis being exercised, with the synthetic proof as the graded ground — for the class record itself, see the lane skill `ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata`.
 
 Stop conditions: an inventory or decode whose subject hash does not match the file on disk, or a decode_counts validation fact off its designed value, stops the leg — the numbers are not cited until the discrepancy is resolved.
 
@@ -65,7 +74,7 @@ Packed IL2CPP metadata decode (miHoYo packing class): locates the format's descr
 | `startup_metadata` | string | yes | The startup metadata file (startup-metadata.dat). |
 | `target` | string | yes | GameAssembly PE carrying the format's descriptor struct. |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_packed_il2cpp_metadata({
@@ -76,7 +85,7 @@ decode_packed_il2cpp_metadata({
 })
 ```
 
-Suite eval call args (managed suite, decode_packed_il2cpp_metadata__synthetic-instance, RUN 2026-12-19): the synthetic MHY instance — descriptor at RVA 0x1000, string blob at global offset 4096, method table 90 B at 8192, 2 images / 2 assemblies / 3 methods / 2 pairs — forward-encoded exactly as the fathom module's own synthetic-fixture unit test builds it. NOTE: this tool is the subject of the pre-existing pass skill `ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata`, a different artefact (the packing-class deep record); this folded skill cross-references it and does not duplicate it.
+Suite eval call args (managed suite, decode_packed_il2cpp_metadata__synthetic-instance, RUN 2026-12-19): the synthetic MHY instance — descriptor at RVA 0x1000, string blob at global offset 4096, method table 90 B at 8192, 2 images / 2 assemblies / 3 methods / 2 pairs — forward-encoded exactly as the fathom module's own synthetic-fixture unit test builds it. NOTE: this tool is the subject of the pre-existing lane skill `ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata`, a different artefact (the packing-class deep record); this folded skill cross-references it and does not duplicate it.
 
 ### Output and verification
 
@@ -100,11 +109,11 @@ Verify:
 - Truncated global blob (1024 B, magic intact): every descriptor candidate fails the self-consistency extent checks → unsupported_target 'no descriptor candidate in the PE passed the format's self-validation'. A PE carrying no MHY descriptor refuses identically — a descriptor offset is never guessed.
 - Missing global_metadata path: target_unavailable ('cannot be resolved') at target resolution, before any input is read.
 - Omitting output_dir (all four arguments are required): invalid_request naming the argument — no default output location is invented.
-- Generality limit, stated plainly: the positive proof exercises the synthetic instance only. The packing class's one proven real instance (the ZZZ seat build) is seat-held and not a fixture; the transform constants are that build's class constants and their generality beyond it is its own stated hypothesis.
+- Generality limit, stated plainly: the positive proof exercises the synthetic instance only. The packing class's one proven real instance (the ZZZ seat build) is seat-held and not a fixture; the transform constants are that build's class constants and their generality beyond it is the tool's own stated hypothesis.
 
 ### Proof
 
-Proof: fathom eval suite managed.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 15/15 PASS (the workstation mirror `evals/suites/managed.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-managed.json`). decode_packed_il2cpp_metadata 7/7 PASS: the synthetic MHY instance decodes byte-exact (decoded.json SHA-256 pinned), and the five refusal contracts — corrupted image identity, bad magic, truncated blob, descriptor-less PE, missing input / missing argument — each refuse by name with no output written..
+Proof: fathom eval suite managed.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 15/15 PASS (primo mirror `evals/suites/managed.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-managed.json`). decode_packed_il2cpp_metadata 7/7 PASS: the synthetic MHY instance decodes byte-exact (decoded.json SHA-256 pinned), and the five refusal contracts — corrupted image identity, bad magic, truncated blob, descriptor-less PE, missing input / missing argument — each refuse by name with no output written..
 
 ---
 ## `inspect_managed_assembly`
@@ -124,7 +133,7 @@ Proof: fathom eval suite managed.json (fathom-evals/1.1), RUN 2026-12-19 against
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_managed_assembly({
@@ -157,4 +166,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite managed.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 15/15 PASS (the workstation mirror `evals/suites/managed.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-managed.json`). inspect_managed_assembly 7/7 PASS: the hand-crafted ECMA-335 inventory is exact (types, methods, signature digests, ImplMap, #US literals), the no-CLI-header native PE returns the managed:false + NativeAOT-screen finding, and missing / non-PE / truncated / malformed-argument inputs each refuse by name..
+Proof: fathom eval suite managed.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 15/15 PASS (primo mirror `evals/suites/managed.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-managed.json`). inspect_managed_assembly 7/7 PASS: the hand-crafted ECMA-335 inventory is exact (types, methods, signature digests, ImplMap, #US literals), the no-CLI-header native PE returns the managed:false + NativeAOT-screen finding, and missing / non-PE / truncated / malformed-argument inputs each refuse by name..
+
+## Guardrails
+
+- Preconditions: the managed target is staged as data, and for the packed IL2CPP verb every structural identity check passes before any output is written — decoded.json and manifest.json are written only on a fully checked decode.
+- Forbidden: writing decode output from a partially checked instance; reporting a native PE as managed — the honest managed false finding (with the NativeAOT screen) is the result, not a failure to fix; recording a key or secret recovered from an assembly anywhere in the report (inventory facts only).
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the managed readings — the packed IL2CPP decode (decoded.json plus manifest.json, every structural identity checked) and the stock .NET assembly inventory (identity, types, methods, P/Invoke, signature digests, user strings), including the managed false finding for a native PE.
+- Homes: the decode output directory named by the call; the inventory in the calling lane's record home.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: the decode's manifest identities reconcile against the source metadata before output stands; the inventory's counts quote the assembly's own ECMA-335 tables as returned.
+- Failure output: the tool's refusal verbatim, naming the target it failed on
