@@ -1,0 +1,14 @@
+name: dev_rust_redteam_attack_code
+title: Rust Red Team — Attack Code
+description: 'Adversarially test the user''s own Rust code: build the threat model, then attack unsafe blocks and their invariants, FFI boundaries, deserialization of untrusted input (truncated, oversized, nested, type-confused), panic surfaces reachable from untrusted input in servers, secret handling, and the cargo supply chain (cargo audit, cargo deny, build scripts, proc macros, --locked builds). Composes dev-rust-security-review-code for the static pass, dev-rust-cargo-fuzz-write-harnesses and dev-rust-cargo-fuzz-fuzz-crates for bounded fuzz campaigns whose crashes become regression tests, dev-rust-zeroize-audit-code and dev-rust-constant-time-audit-code where secrets or crypto are in scope, under the security-* engagement family. Every finding carries a reproduction; fixes land separately, test-first.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills: dev-rust-security-review-code, dev-rust-cargo-fuzz-fuzz-crates, dev-rust-cargo-fuzz-write-harnesses, dev-rust-constant-time-audit-code, dev-rust-zeroize-audit-code; engagement method from the security-* family'
+  basis: 'project-authored playbook composing the named sibling skills; threat categories are standard public practice (OWASP-class) written in project words; no third-party text consulted or carried over'
+  licence: 'MIT (project-authored)'

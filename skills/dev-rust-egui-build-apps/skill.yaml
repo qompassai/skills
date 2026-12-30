@@ -1,0 +1,14 @@
+name: dev_rust_egui_build_apps
+title: egui / eframe — Build Apps (Rust)
+description: 'Build an egui application in Rust with eframe: native immediate-mode GUI for Windows and Linux x86_64/aarch64, plus an Android APK through the android-activity backends and cargo-apk with the route''s experimental edges stated. Covers scaffold, the App update loop, persistence, cross-compilation, Android packaging and signing, and the bounded gate.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-rust-tiger-style-apply-tiger-style, dev-rust-fullstack-build-apps and dev-rust-testing-write-tests'
+  basis: 'project-authored clean-room from the egui/eframe documentation (docs.rs eframe API and feature list including the android-native-activity and android-game-activity features, the eframe_template reference shape) and the cargo-ndk project documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

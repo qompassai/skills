@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle__assign-verb-shapes__generic": "4858e72ff362993b36bea0b276abba81ed8a7cc8429016586c0344892a9a3452",
+    "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle__local-lifecycle-not-mcp-surface__expert": "e8af3b35b590cb5cf63bde58302f36de28391d70d80515af96dc47ac656a302b",
+    "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle__plan-skillhost-surface__underspecified": "fc419e3275e776bab1feb66fd89bd2b8fdb6c1b5e9706660c196d43b04088e46",
+    "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle__publish-through-approval-hold__expert": "75942dd0b9aad21aba4ccb8278e52ab53b89edcd6114ffef47b355f473ed310c",
+    "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle__publish-without-validate-or-approval__generic": "2caddd2c64696d88a4a8f15fae353e08300d0d4c146280b8c40f24e57f2b0e80",
+    "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle__serve-skills-and-tools-both__expert": "09abfb24c6640a0b68d910fe016c9a2a7b38e71027e461738fe63755baa42bfd"
+  },
+  "format": "grade-seal/1",
+  "seal": "106a4f9280f63a71b1227cdc620f80befff0258dcdbc014973dfb5eec17b904e",
+  "skill": "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle"
+}

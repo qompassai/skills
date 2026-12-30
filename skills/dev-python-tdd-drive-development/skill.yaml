@@ -1,0 +1,14 @@
+name: dev_python_tdd_drive_development
+title: Python TDD with pytest
+description: 'Drive Python development test-first in the project shape: adapt dev-tdd-run''s red-green-refactor loop into pytest idiom — write one failing test before the production code that passes it (RED, observed failing for the right reason via a pytest node-id run), make the smallest production change that turns it green (GREEN), and refactor only under a green suite. Covers pytest test placement under tests/, contract-stating test names, typed-exception assertions with pytest.raises, parametrize folded in only after the first case is green, minimal fixtures, the project half-validation / half-adversarial test split, bug-fix-as-reproduction-first, and the bounded uv run pytest / ruff gates. Use when implementing, bug-fixing, or refactoring Python test-first.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-tdd-run (the agnostic loop, adapted not rprojectd) and dev-rust-tdd-drive-development (the language-TDD shape)'
+  basis: 'project-authored clean-room; red-green-refactor is a long-standing public practice; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

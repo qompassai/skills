@@ -1,0 +1,14 @@
+name: dev_wgsl_fullstack_build_apps
+title: WGSL Full-Stack Build — WebGPU Shader Pipeline
+description: 'Build a full-stack application whose shader tier is WGSL on the project WebGPU release target: write the shader contract first, author WGSL under Tiger Style (16-byte alignment, bounded work, portability), gate with naga parse and validation before any host code, bind from the host (Rust/wgpu or Bevy AsBindGroup material) with field-for-field layout match, wire naga/portability/golden-image tests from day one, and verify visually on target with a named fallback material. Composes dev-wgsl-bevy-write-shaders and dev-wgsl-tiger-style-apply-tiger-style. Use when adding a WGSL shader tier to an app or wiring a new render or compute pipeline.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project skills dev-wgsl-bevy-write-shaders and dev-wgsl-tiger-style-apply-tiger-style'
+  basis: 'ADAPT composition — the two named project skills composed into the WebGPU shader-pipeline build shape; no third-party text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_typescript_testing_write_tests
+title: TypeScript Testing
+description: 'Write TypeScript tests in the project shape: vitest by default (jest where the repo already runs it) for unit and integration tests against public interfaces and real test stores, Playwright for the primary browser flows, mocks only at boundaries the project does not own, full async and determinism discipline, and the project split — half validation, half adversarial (bounds and one past, malformed and oversized payloads, dependency failure paths, prototype-polluting keys, unescaped output) — with vitest, Playwright and strict tsc gates.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project discipline family (the half-validation / half-adversarial split as carried by dev-rust-testing-write-tests and dev-tdd-run)'
+  basis: 'project-authored clean-room from public TypeScript testing practice (vitest, jest, Playwright idiom); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

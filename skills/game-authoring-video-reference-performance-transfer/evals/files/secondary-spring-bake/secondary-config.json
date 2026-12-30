@@ -1,0 +1,5 @@
+{
+  "note": "Starter: per-class spring parameters live in the char config, not in scripts/secondary.py.",
+  "classes": {"hair": {"stiffness": null, "damping": null, "deflection_cap": null, "gravity_fraction": null},
+              "skirt": {"stiffness": null, "damping": null, "deflection_cap": null, "gravity_fraction": null, "leg_capsule_pushout": true}}
+}

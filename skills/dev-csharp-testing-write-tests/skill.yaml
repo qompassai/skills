@@ -1,0 +1,14 @@
+name: dev_csharp_testing_write_tests
+title: Local C# Testing
+description: 'Write C# tests in xUnit or NUnit idiom: unit, integration, and end-to-end tests carrying the project half-validation / half-adversarial split, assertions on values and typed exceptions (never message substrings), doubles only at system boundaries, WebApplicationFactory and Testcontainers integration tests against real providers, and bounded dotnet test gates with the split counted and coverlet coverage reported with its run.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skill dev-rust-testing-write-tests (shape) and dev-csharp-tiger-style-apply-tiger-style (code standard)'
+  basis: 'project-authored clean-room from public xUnit/NUnit practice and the named sibling skills; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

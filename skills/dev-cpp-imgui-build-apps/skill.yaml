@@ -1,0 +1,14 @@
+name: dev_cpp_imgui_build_apps
+title: Dear ImGui + SDL3 C++ Build Apps
+description: 'Build an immediate-mode GUI app in C++ with Dear ImGui on SDL3: vendored ImGui with the SDL3 platform backend and one renderer backend, logic separated from ImGui calls, CMake and CTest with a smoke run under ASan/UBSan, Windows and Linux x86_64/aarch64 builds, and Android as a real native app via SDL3 android-project, Gradle and the NDK with verified release signing.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-cpp-tiger-style-apply-tiger-style, dev-cpp-testing-write-tests, dev-cpp-fullstack-build-apps and dev-c-cross-build-apps'
+  basis: 'project-authored clean-room from the SDL3 documentation (wiki.libsdl.org SDL3 README-android: android-project Gradle route, Java shim/JNI model, .aar/prefab option, SDK/NDK requirements; README-cmake) and the Dear ImGui project documentation (backends imgui_impl_sdl3 plus one renderer backend, vendored-source model); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

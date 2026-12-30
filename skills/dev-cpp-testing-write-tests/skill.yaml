@@ -1,0 +1,14 @@
+name: dev_cpp_testing_write_tests
+title: Local C++ Testing
+description: 'Write C++ tests in project idiom: one pinned framework per project (GoogleTest or Catch2) registered with CTest, fixtures and parameterised tables for boundary classes, assertions on typed std::expected results rather than message substrings, the project half-validation / half-adversarial split counted and reported, and separate ASan+UBSan and TSan preset trees whose clean runs are part of the gate. Coverage is a diagnostic for named uncovered regions, never a percentage target.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-cpp-tiger-style-apply-tiger-style, dev-cpp-tdd-drive-development, dev-cpp-fullstack-build-apps; method parallel to dev-rust-testing-write-tests'
+  basis: 'project-authored clean-room from public GoogleTest, Catch2, CTest, and sanitizer practice; no third-party skill text consulted or carried over'
+  licence: 'MIT for this project-authored skill; no third-party text carried over'

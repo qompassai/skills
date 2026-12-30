@@ -1,0 +1,14 @@
+name: dev_gdscript_fullstack_build_apps
+title: GDScript Full-Stack Godot App Building
+description: 'Build a complete Godot 4 game or app in GDScript, full stack: project shape (project.godot, scene tree, autoloads), GDScript scripts under Tiger Style, data and resources (Resource classes, .tres data, validated loaders), save systems with versioned and validated formats, and GUT tests wired in from day one. Adapts and composes the project Godot Tiger Style pair (dev-gdscript-godot-apply-tiger-style, dev-gdscript-tiger-style-apply-tiger-style) and the project Godot scene-builder skill (spec-first scene construction, containers before contents, explicit required properties, run to verify), with headless build/run/test gates judged on exit code, sentinel, and a SCRIPT ERROR-free log together.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project skills dev-gdscript-godot-apply-tiger-style, dev-gdscript-tiger-style-apply-tiger-style, and ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes (the Godot scene-builder skill)'
+  basis: 'ADAPT cell of the language-skills programme census (20261229): the named sibling skills composed into the full-stack build shape; Godot 4 and GUT practice stated in project words'
+  licence: 'MIT (project-authored); sibling skills carry their own provenance in their bundles'

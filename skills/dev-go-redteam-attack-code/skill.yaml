@@ -1,0 +1,14 @@
+name: dev_go_redteam_attack_code
+title: Go Red Team — Attack Code
+description: 'Adversarially test the owner''s own Go code under an authorised engagement: the Go threat model surface by surface (data races and goroutine/resource exhaustion, SSRF through http.Client, text/template vs html/template injection, unsafe and cgo memory surfaces, path/archive traversal and command injection, SQL concatenation and crypto misuse), a bounded attack harness per surface (Go tests/programs, go test -race, bounded native fuzzing), clean-state reproducers for every confirmed finding, and engagement-grade evidence discipline composed from the security-* family. Use when red-teaming, hardening-reviewing, or building an adversarial pass over Go code the owner owns.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project security family (security-engagement-govern-run, security-source-first-audit-run, security-wstg-run-checklist) and dev-go-tiger-style-apply-tiger-style; OWASP-class public threat categories as method'
+  basis: 'project-authored clean-room from public practice and the named sibling skills; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

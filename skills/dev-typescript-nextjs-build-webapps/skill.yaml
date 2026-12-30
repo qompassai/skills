@@ -1,0 +1,14 @@
+name: dev_typescript_nextjs_build_webapps
+title: Next.js Web Applications
+description: 'Build a web application with Next.js and TypeScript on the App Router: Server Components by default with client components at the leaves, route handlers and Server Actions with runtime schema validation at every boundary, vitest and Playwright tests against the production build from day one in the project half-validation / half-adversarial split, and a standalone Node deployment that runs on Windows and on Linux x86_64 and aarch64 hosts. Next.js produces no native Android app; on Android the webapp is a browser page or an installable PWA, and it is reported as exactly that.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-typescript-fullstack-build-apps, dev-typescript-tiger-style-apply-tiger-style and dev-typescript-testing-write-tests'
+  basis: 'project-authored clean-room from the Next.js documentation (nextjs.org/docs — App Router getting started, deployment including the standalone output mode, and the progressive-web-apps guide: a manifest and a service worker make the webapp installable), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_nix_testing_write_tests
+title: Nix Testing — checks, eval, instantiation, VM tests
+description: 'Write Nix tests at the cheapest level that can falsify each claim: flake checks (derivations run by nix flake check), evaluation tests for pure expressions with laziness forced deliberately, instantiation tests across every declared system, and NixOS VM tests only for running-system module behaviour. Every suite is half validation and half adversarial by count of intent: malformed attrsets, absent/null/false/empty confusion, bounds at and past the limit, and specified-way failures. Gate numbers report cases run and passed, split counted, per mechanism.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'none — true gap in the census (AUTHOR cell)'
+  basis: 'project-authored clean-room from standard public Nix testing practice (flake checks, lib.runTests-shaped eval tests, nixosTest) and the project half-validation / half-adversarial split; no third-party skill text carried over'
+  licence: 'MIT for project-authored text; composed sibling skills keep their own licences'

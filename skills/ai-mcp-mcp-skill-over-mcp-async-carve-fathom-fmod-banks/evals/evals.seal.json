@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks__assumed-offset__generic": "5412fbbe012bf3f6cec226402e8f52a5bfaed4c8319507107cb40bb953e6f045",
+    "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks__carve-end-check__generic": "343a4604be5205e9d35371d7d8c460b3cf154687fd79ef5916d141ad035e8b2c",
+    "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks__census-readout__generic": "b30f76ec6e78229d8a4e902792b5bef3c187c4aafc6d4521d589a51e80459556",
+    "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks__census-the-wrapper__generic": "c2ff4f2682d249b2059b603cd1dee92facefd8636f03adfbd86ab056c6f29080",
+    "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks__derive-carve-census__generic": "4956f708509660dc5f8a4d8152cf65afaa2295d0c00fcf53b425987c4d34d776",
+    "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks__hash-carries-census__generic": "fbbec286c7f76823e054bb38da2ff26db5dcd9bf1c2744dce32181fedb3d99ac",
+    "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks__held-not-extracted__generic": "c5bca0e138ee7a955cbcf0fbf1638aae66522b3140a802debf38bf6e60344d3e"
+  },
+  "format": "grade-seal/1",
+  "seal": "f662411e4df3c0d107e3176ef6c97e7e8794a00ae3f2061e78317ca7e020457d",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks"
+}

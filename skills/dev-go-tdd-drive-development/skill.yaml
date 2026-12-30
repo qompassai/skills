@@ -1,0 +1,14 @@
+name: dev_go_tdd_drive_development
+title: Go TDD — Drive Development
+description: 'Drive Go development test-first: dev-tdd-run''s red-green-refactor loop in go test idiom — one failing test or table case per vertical slice, the RED observed via scoped go test -run, the minimum GREEN change, refactoring only under a green uncached suite. Covers Go seams (public functions, httptest against the real router, real store instances), errors.Is/As assertions, the project half-validation / half-adversarial split per cycle, race-detector GREEN for concurrency behaviour, and bug-fix-as-reproduction-first. Use when implementing, bug-fixing, or refactoring Go test-first.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project parent skill dev-tdd-run (the agnostic TDD loop), expressed in Go idiom with dev-go-testing-write-tests and dev-go-tiger-style-apply-tiger-style'
+  basis: 'project-authored clean-room: the method is dev-tdd-run''s, adapted not rprojectd; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_c_cross_build_apps
+title: C Cross-Build Apps
+description: 'Cross-compile C apps with Meson cross files and CMake toolchain files: checked-in per-target files for MinGW Windows, aarch64-linux-gnu with sysroot/pkg-config discipline, and the Android NDK Clang route, with one build directory per target, executor-or-not-run cross tests, and file/readelf artefact verification as the gate.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-c-tiger-style-apply-tiger-style, dev-c-testing-write-tests and dev-c-fullstack-build-apps; this skill is the mechanism source for the GTK, ncurses, Qt, ImGui and NDK skills'
+  basis: 'project-authored clean-room from the Meson documentation (Cross compilation: cross file sections, exe_wrapper), the CMake documentation (cmake-toolchains manual: toolchain files, find-root modes, cross-compiling for Android with the NDK), and the Android NDK guides (android.toolchain.cmake, ANDROID_ABI/PLATFORM/STL); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

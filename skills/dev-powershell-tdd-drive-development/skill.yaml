@@ -1,0 +1,14 @@
+name: dev_powershell_tdd_drive_development
+title: PowerShell TDD with Pester
+description: 'Drive PowerShell development test-first: dev-tdd-run''s red-green loop in Pester idiom — one failing It written before the function that passes it, the RED failure observed via a filtered Invoke-Pester run (FullNameFilter), the minimum GREEN production change, and refactoring only as a named step under a green suite. Covers PowerShell seams (exported functions, mocked boundary cmdlets), mocking at boundaries only, the project half-validation / half-adversarial split per cycle ($null/empty/boundary cases and mocked boundary failures), and bug fixes that start as a failing reproduction test. Gates: observed RED and GREEN per cycle with counts, full Invoke-Pester green and PSScriptAnalyzer at zero findings per landing. Use when implementing, fixing, or refactoring PowerShell test-first.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project-authored; adapts dev-tdd-run (the agnostic loop) into Pester idiom, composing dev-powershell-testing-write-tests and dev-powershell-tiger-style-apply-tiger-style'
+  basis: 'project-authored clean-room; red-green-refactor is a long-standing public practice and Pester 5 usage is public practice, written in project words; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

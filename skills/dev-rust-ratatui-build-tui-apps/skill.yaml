@@ -1,0 +1,14 @@
+name: dev_rust_ratatui_build_tui_apps
+title: ratatui — Build TUI Apps (Rust)
+description: 'Build a ratatui terminal application in Rust: immediate-mode TUI over crossterm shipped as native binaries for Windows and Linux x86_64/aarch64, run locally or over SSH, with TestBackend render tests and guaranteed terminal restoration. Android is not a ratatui app form and is taught as N/A with alternatives named. Covers scaffold, the draw/event loop, cross-compilation and the bounded gate.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-rust-tiger-style-apply-tiger-style, dev-rust-fullstack-build-apps and dev-rust-testing-write-tests'
+  basis: 'project-authored clean-room from the ratatui documentation (ratatui.rs website and docs.rs ratatui API: widgets, layout, TestBackend) and the crossterm documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

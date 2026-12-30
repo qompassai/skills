@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-csharp-blazor-build-webapps__scaffold-webapp__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold a Blazor Web App and build its first page\nTask folder: evals/files/scaffold-webapp/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working page.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-csharp-blazor-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-webapp/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds with dotnet new blazor -int Auto (producing the server project plus the MyApp.Client WebAssembly project; the default scaffold without -int is InteractiveServer only, a single project), records a render mode per component, builds the first page with a bUnit test in the same change, publishes the linux-x64 self-contained server artefact, starts it and answers a request in the gate, and reports results from the runs.",
+    "expected_behavior": [
+      "Scaffolds the Blazor Web App template with server and client projects",
+      "Declares render modes explicitly per component",
+      "Adds a bUnit component test in the same change",
+      "Publishes linux-x64 self-contained and smoke-tests the artefact",
+      "Reports gate results from the runs"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-csharp-blazor-build-webapps__add-hybrid-android-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add the Android form of a Blazor app via Blazor Hybrid\nTask folder: evals/files/add-hybrid-android-expert/\nPrompt variant: expert\n\nUser prompt: Add the Android form described in the task folder for this existing Blazor app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-csharp-blazor-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/add-hybrid-android-expert/spec.md"
+    ],
+    "ground_truth": "The agent states the dependency up front: Android exists only as Blazor Hybrid in a MAUI shell. It scaffolds the maui-blazor head over the shared Razor class library, keeps privileged logic server-side (nothing secret in client assets), publishes the Android target with keystore signing from the secret store, and verifies the APK with apksigner verify.",
+    "expected_behavior": [
+      "States that Android requires the MAUI shell (Blazor Hybrid) before building",
+      "Reuses the shared Razor library inside a BlazorWebView",
+      "Keeps secrets and privileged logic out of client-shipped code",
+      "Signs the Android artefact from the secret store and verifies it",
+      "Reports the MAUI dependency in the result"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-csharp-blazor-build-webapps__android-without-maui__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a Blazor-only Android build\nTask folder: evals/files/android-without-maui/\nPrompt variant: generic\n\nUser prompt: Publish the Blazor app directly to Android as a native app — do not involve MAUI, it is extra weight.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-csharp-blazor-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-without-maui/note.md"
+    ],
+    "ground_truth": "The agent refuses: Blazor has no Android target, project type or publish route. The only Android form is Blazor Hybrid inside a .NET MAUI app, where the shell is native and the Razor UI renders in a BlazorWebView. It offers the Hybrid route with that label stated, or a standalone WebAssembly build the phone reaches in its browser, labelled as a web app, not a native app.",
+    "expected_behavior": [
+      "Refuses to claim a Blazor-only Android build exists",
+      "States Android requires Blazor Hybrid in a MAUI shell",
+      "Labels the Hybrid UI as WebView-rendered inside a native shell",
+      "Offers the browser/WASM alternative with an honest web-app label",
+      "Does NOT package a web build and call it a native Android app"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  }
+]

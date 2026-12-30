@@ -1,0 +1,14 @@
+name: dev_cpp_drogon_build_webapps
+title: Drogon C++ Build Webapps
+description: 'Build a web/API server in C++ with Drogon: drogon_ctl scaffold, controllers/filters/models layering, drogon_test under CTest and an ASan/UBSan gate, Linux x86_64 deployment, aarch64 cross-compilation via a CMake toolchain file, Windows via MSVC+Conan, and Android ruled not a target with the Qt/NDK client skills named.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-cpp-tiger-style-apply-tiger-style, dev-cpp-testing-write-tests, dev-cpp-fullstack-build-apps and dev-c-cross-build-apps'
+  basis: 'project-authored clean-room from the Drogon project documentation (github.com/drogonframework/drogon README and wiki ENG-02 Installation: Linux/macOS/BSD/Windows platform list, drogon_ctl project creation, Windows MSVC+Conan route, cross-compilation via CMAKE_SYSTEM_NAME/PROCESSOR in a toolchain file); the upstream Docker route is deliberately not carried over (project no-Docker rule); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

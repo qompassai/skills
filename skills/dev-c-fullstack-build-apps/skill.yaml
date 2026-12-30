@@ -1,0 +1,14 @@
+name: dev_c_fullstack_build_apps
+title: C Full-Stack Build — Systems and Application Programs
+description: 'Build a complete C application in the project idiom: entry/API, domain, persistence, and IO layers; one build system of record (CMake C23 or Makefile) with strict warnings from the first commit; explicit allocator/arena ownership and status-enum errors in the domain layer; bounded, versioned persistence; POSIX/Linux adapters isolated from portable domain code; tests (ctest plus a unit framework, sanitizer pass) wired in from day one. Composes dev-c-tiger-style-apply-tiger-style for the code standard and dev-c-testing-write-tests / dev-c-tdd-drive-development for the test disciplines.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills: dev-c-tiger-style-apply-tiger-style, dev-tdd-run, dev-rust-testing-write-tests (shape), and the security-* engagement family where named'
+  basis: 'project-authored from the named sibling skills and standard public C/CMake practice; no third-party text consulted'
+  licence: 'MIT — project-authored clean-room from public practice; no third-party skill text carried over'

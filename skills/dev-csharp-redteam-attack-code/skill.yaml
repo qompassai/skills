@@ -1,0 +1,14 @@
+name: dev_csharp_redteam_attack_code
+title: Local C# Red Team
+description: 'Red-team the owner's own C# code: adversarial testing of ASP.NET Core services, .NET libraries, and Unity clients covering unsafe deserialization, SQL and command injection, auth and session abuse, SSRF, path traversal, and Unity-specific surfaces, with a bounded per-finding harness, payload-and-effect evidence discipline, and fix verification by the unmodified harness. Composes the security-* engagement family; authorised own-code work only.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'security-* engagement family (security-engagement-govern-run, security-wstg-run-checklist, security-asvs-commission-review, security-source-first-audit-run) and dev-csharp-tiger-style-apply-tiger-style'
+  basis: 'project-authored clean-room from public OWASP-class threat categories and .NET practice, composed with the named project skills; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

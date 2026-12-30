@@ -1,0 +1,12 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__build-arena-from-spec__generic": "0e5ddce56d62b13630bd9c36772d6357fcbdb224a7cc9c83169a1cfaa6ab38b6",
+    "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__census-not-scene-building__generic": "cf19c0e516b175e0dda2864ec781a880d769f5feaef0e8962410927e9d4fda24",
+    "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__collision-shape-never-null__expert": "9b0a9daa4e4768e6a553104a09d7d2db6b2ff3ab4be8445256ef1b492893ebb4",
+    "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__node-count-overrun-stop__expert": "e30a2e080d476c79182544f3e55636314710348c54c8e99eee2e34ab328f1c34",
+    "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__review-scene-against-draft__underspecified": "d68f095c34ebda6a5bf8c9edf968a9060b8c21ac7cfeb3bf45b6228579855d60"
+  },
+  "format": "grade-seal/1",
+  "seal": "8c4d5b1e1a1fa12ae96808354c3a17e52637cc3a09c896fbfa26a2d85161be82",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes"
+}

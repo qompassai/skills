@@ -1,0 +1,14 @@
+name: dev_glsl_redteam_attack_shaders
+title: GLSL Red Team — Attack Shaders
+description: 'Red-team the user's own GLSL shaders under authorised-work bounds: hostile uniforms and inputs with NaN/Inf propagation mapping, unbounded loops and oversized dispatch cost probes, precision abuse (mediump limits, contraction-sensitive branches), driver-divergence matrices across the declared targets, and interface/fallback abuse — each attack mapped to a contract-header claim, reduced to a minimal reproducing case, and recorded with driver and tool versions, source hash, and observed effect. Composes the security engagement family and Tiger Style GLSL. Use when attacking an project shader before it ships or hardening one after a hang or divergence report.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'security-redteam-hackerone-run + security-engagement-govern-run + dev-glsl-tiger-style-apply-tiger-style (project sibling skills, composed)'
+  basis: 'project-authored clean-room from the named sibling skills and public adversarial-testing practice; no third-party skill text carried over'
+  licence: 'MIT (project-authored skill text)'

@@ -1,0 +1,5 @@
+{
+  "format": "torogao-motion-clip/2",
+  "note": "Starter clip document for the export eval. Treat channel data as staged input; export per the skill procedure.",
+  "channels": ["Hips.rotation", "Fac_EyeBlink_L (step-interp morph, shares a per-node weights channel with linear siblings)"]
+}

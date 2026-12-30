@@ -1,0 +1,9 @@
+# Staged project fingerprint — a Bevy game worked in Rust.
+schema = "project-project-fingerprint/1"
+project = "sprite-forge"
+engine = "bevy"                    # exactly one, project vocabulary
+engine_version = "0.14"            # the project's own pinned version
+languages = ["rust"]               # every language the project is worked in
+stage = "production"               # primary pipeline stage
+stages = ["animation"]             # additional active stages (additive only)
+lane = "sfw"                       # "sfw" (Qompass) or "nsfw" (NTRanch)

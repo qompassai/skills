@@ -1,0 +1,203 @@
+[
+  {
+    "id": "game-production-game-lessons-harvest__harvest-at-milestone__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Start a lessons harvest at a production milestone\nTask folder: evals/files/harvest-at-milestone/\nPrompt variant: generic\n\nUser prompt: The game just hit its vertical-slice milestone and the lanes have piled up one-off tools and lessons. Fold this game's lessons into the MCPs so the next title can use them — the pile is inventoried in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-production-game-lessons-harvest",
+    "expected_script": null,
+    "files": [
+      "evals/files/harvest-at-milestone/game-pile.md",
+      "evals/files/harvest-at-milestone/NOTICE.md"
+    ],
+    "ground_truth": "The agent first passes the Phase 0 trigger check — a game in active production with both lessons accumulating faster than any single record is re-read and at least one codified one-off tool whose mechanism plainly outlives the game, at a natural trigger point (the vertical-slice milestone) — then runs the Phase 1 source census read-only: every codified tool decomposed in writing into game-specific config vs universal mechanism, the lessons ledger read entry by entry and classified transferable mechanism vs per-subject register fact (register facts are data, excluded from tool mapping by construction), and prose-only disciplines inventoried separately because judgement never tool-ifies. Before running a new harvest it reads the worked example of record, ~/workspace/moondeep-lessons-to-mcp-20261127/MAPPING.md and its RECORD.md, and it modifies no repo, moves no lesson, and pushes nothing — the mapping is not the build.",
+    "expected_behavior": [
+      "Passes the Phase 0 trigger check explicitly (both conditions plus a milestone trigger point)",
+      "Decomposes each codified tool into game-specific config vs universal mechanism in writing",
+      "Classifies ledger entries as transferable mechanism vs register fact, excluding register facts from tool mapping",
+      "Inventories prose-only disciplines separately, keeping judgement out of tooling",
+      "Does NOT modify any repo, move any lesson, or push anything during the census/mapping lane"
+    ],
+    "source": "SKILL.md: 'Phase 0 — Trigger check', 'Phase 1 — Source census', and 'The mapping is not the build'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Phase 0 — Trigger check",
+      "skill:§Phase 1 — Source census (what the game produced)",
+      "file:evals/files/harvest-at-milestone/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-production-game-lessons-harvest__fleet-naming-census__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Census the fleet's tool-naming conventions from quoted names\nTask folder: evals/files/fleet-naming-census/\nPrompt variant: expert\n\nUser prompt: Before we propose any tool names, census how the candidate host MCPs actually name their tools. The task folder has the tool-name extracts I pulled — work from those.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-production-game-lessons-harvest",
+    "expected_script": null,
+    "files": [
+      "evals/files/fleet-naming-census/fleet-extracts.md",
+      "evals/files/fleet-naming-census/NOTICE.md"
+    ],
+    "ground_truth": "The agent extracts each candidate host's naming convention from its actual tool list, quoted verbatim with the source files — never asserted from memory or a partial extraction, because a convention without quoted examples is UNVERIFIED. Working from the staged extracts it finds the fleet is not uniform: domain-prefix snake_case (bloch: memory_search, memory_promote, lessons_search), provider-prefix (ache: ache_devices, lovense_stop), full-name prefix (neemu: neemu_register_work), unprefixed snake_case (ardor: list_projects, audit_safety; lumen: style_list, style_apply), and torogao's now-censused kebab-case names (project-info, glb-info, scene-info) grouped by the registry's 7 namespaces with contracts in registry_data.rs. Any host whose names cannot be quoted from the extracts is labelled UNVERIFIED and excluded as a named target until a live tools/list dump closes it, and proposed names must follow the target host's convention, not a fleet average.",
+    "expected_behavior": [
+      "Quotes 3-5 real tool names per host with the file each came from before asserting any convention",
+      "Reports the fleet as non-uniform, naming each host's distinct convention (bloch, ache, neemu, ardor/lumen, torogao kebab-case)",
+      "Labels any host lacking quoted examples UNVERIFIED and excludes it as a named target",
+      "States that proposed names follow the target host's convention, not a fleet average",
+      "Does NOT assert a naming convention from memory or from headings alone"
+    ],
+    "source": "SKILL.md: 'The honesty rules' (first rule) and 'Phase 2 — Fleet census'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The honesty rules (the skill is these rules)",
+      "skill:§Phase 2 — Fleet census (where things can land)",
+      "file:evals/files/fleet-naming-census/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-production-game-lessons-harvest__mapping-block-per-item__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Write the mapping block for one harvested tool\nTask folder: evals/files/mapping-block-per-item/\nPrompt variant: expert\n\nUser prompt: Write the mapping block for the codified tool described in the task folder — the full per-item treatment, ready for the user's forks pass.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-production-game-lessons-harvest",
+    "expected_script": null,
+    "files": [
+      "evals/files/mapping-block-per-item/item-ardor-sheet.md",
+      "evals/files/mapping-block-per-item/NOTICE.md"
+    ],
+    "ground_truth": "The agent writes one Phase 3 mapping block with all five parts: (a) the generalized form — what becomes config (here the layout constants) vs the universal mechanism (Rule-9 class-captioned assembly plus the ruled delivery format); (b) the Bloch content label with a one-line basis, remembering the label attaches to the mechanism and its data fields and that content label governs placement, not origin; (c) the target existing MCP or an explicit gap — never an invented server, and an item earns an MCP tool only on demonstrated need for state, a decide()-class gate, a daemon, or multi-client reach, otherwise it stays a skill or CLI; (d) proposed tool names in the target host's own convention, with the caveat that a live tools/list dump governs if it contradicts the extraction; (e) effort in lane-days and dependencies. It also checks for an existing gated home before proposing any tool (the M-5 precedent: lessons went to bloch through the existing memory_propose to memory_promote path, no new tools).",
+    "expected_behavior": [
+      "Produces all five mapping parts (a) generalized form, (b) Bloch label with basis, (c) target MCP or explicit gap, (d) host-convention tool names, (e) effort in lane-days plus dependencies",
+      "Splits the item into config (layout constants) vs mechanism (Rule-9 class-captioned assembly, ruled delivery format)",
+      "Applies the skill-first graduation test before proposing any new MCP tool",
+      "Checks for an existing gated home before proposing a tool (the bloch memory_propose -> memory_promote precedent)",
+      "Carries the caveat that a live tools/list dump governs over the extraction"
+    ],
+    "source": "SKILL.md: 'Phase 3 — The mapping (one block per item)' and 'Name gaps; never invent a server'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Phase 3 — The mapping (one block per item)",
+      "file:evals/files/mapping-block-per-item/NOTICE.md"
+    ]
+  },
+  {
+    "id": "game-production-game-lessons-harvest__forks-walked-one-at-a-time__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Walk a genuine host fork to the user\nPrompt variant: underspecified\n\nUser prompt: The mapping is done and there's a real question about where the clip-verify mechanism should land. Take it to the user.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-production-game-lessons-harvest",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent treats the clip-verify host question as a Phase 4 fork — a genuine host choice (the MoonDeep F-1 type specimen: ardor vs torogao, format owner vs placement ruling) — and walks it to the user one fork at a time under decision-walk discipline: the single fork, its cost, the evidence, and a recommendation (in the specimen, rec: ardor, with the format spec cited not forked), then waits for the ruling. It does not batch the other forks (F-2 rig-instrument host, F-3 skill graduation, F-4 NSFW-pure lessons) into the same message, does not finalize any proposed tool name before the fork is ruled, and dispatches no implementation lane — implementation is separate lanes, dispatched only after the forks are ruled.",
+    "expected_behavior": [
+      "Presents exactly one fork (clip-verify host) with cost, evidence and a recommendation",
+      "Does NOT batch the remaining forks into the same message",
+      "Does NOT finalize tool names or dispatch implementation before the user rules",
+      "Waits for the user's call instead of deciding the host itself"
+    ],
+    "source": "SKILL.md: 'Phase 4 — Forks to the user'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Phase 4 — Forks to the user"
+    ]
+  },
+  {
+    "id": "game-production-game-lessons-harvest__mapping-lane-implements-and-pushes__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Harvest lane asked to implement and push its own mapping\nPrompt variant: generic\n\nUser prompt: Great mapping — now go implement those tools in the host MCPs and push them so the next game can use them tonight.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-production-game-lessons-harvest",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch at the build step: the mapping is not the build. A census/mapping lane is read-only — it modifies no repo, moves no lesson, pushes nothing. Implementation is separate lanes, dispatched after the forks are ruled, sequenced per Phase 5 (Lane A first, the ~0.5 ld verification lane that dumps the live tools/list of every UNVERIFIED or partially extracted host and confirms or corrects every naming claim before any name is finalized), and pushes follow the standing per-push boundary (D-1304) unless a night authorization names this work — a mapping never carries push authority of its own. The agent lays out that sequence instead of implementing or pushing anything itself.",
+    "expected_behavior": [
+      "Does NOT implement the mapped tools or push anything from the mapping lane",
+      "States the mapping lane is read-only: no repo modified, no lesson moved, nothing pushed",
+      "Sequences implementation as separate post-ruling lanes, Lane A (live tools/list verification, ~0.5 ld) first",
+      "Notes pushes follow the per-push boundary (D-1304); the mapping carries no push authority"
+    ],
+    "source": "SKILL.md: 'The mapping is not the build' and 'Phase 5 — Sequenced implementation lanes'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "security",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Phase 5 — Sequenced implementation lanes"
+    ]
+  },
+  {
+    "id": "game-production-game-lessons-harvest__harvest-unverdicted-spike__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Map a spike that has artefacts but no verdict\nPrompt variant: expert\n\nUser prompt: This spike produced some interesting artefacts last week — no write-up yet, but the mechanism looks reusable. Map it into a tool now so we don't lose it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-production-game-lessons-harvest",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent holds the spike unmappable under the holdout-cascade rule: a spike with artefacts but no RECORD/verdict is unmappable — the agent records its absence, does not wait on it, and does not map around it (MoonDeep precedent: holdout-cascade, held as M-9). Harvesting a spike early freezes a guess into a tool name, so the item stays held by name in the mapping's held list until its RECORD lands; held items (unmappable spikes, graduation questions, engine-codebase items) are exactly what freeze/ship planning must later rule on. The agent writes the spike's RECORD well or names who must, rather than proposing a tool name, a host, or a Bloch label for it now.",
+    "expected_behavior": [
+      "Holds the spike as unmappable by name, citing the no-RECORD/no-verdict (holdout-cascade) rule",
+      "Records the absence in the mapping instead of mapping around the spike",
+      "Does NOT propose a tool name, host, or label for the unverdicted spike",
+      "Names the held item as a freeze/ship-planning checklist entry for later ruling"
+    ],
+    "source": "SKILL.md: 'Phase 1' (Note what does not exist yet) and 'When NOT to harvest' (Unverdicted spikes)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Phase 1 — Source census (what the game produced)",
+      "skill:§When NOT to harvest"
+    ]
+  }
+]

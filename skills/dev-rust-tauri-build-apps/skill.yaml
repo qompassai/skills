@@ -1,0 +1,14 @@
+name: dev_rust_tauri_build_apps
+title: Tauri 2 — Build Apps (Rust)
+description: 'Build a Tauri 2 application in Rust: native Rust core, system-WebView UI, Windows and Linux x86_64/aarch64 desktop installers and bundles, and a real signed Android APK/AAB with mobile as a first-class target. Covers create-tauri-app and Tauri CLI scaffolding, commands and capabilities, cross-compilation with rustup targets and cargo-xwin, Android SDK/NDK setup, bundling and signing, and the bounded scaffold-build-test gate.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-rust-tiger-style-apply-tiger-style, dev-rust-fullstack-build-apps and dev-rust-testing-write-tests'
+  basis: 'project-authored clean-room from the Tauri 2 documentation (tauri.app, v2 docs: prerequisites, mobile development and distribution guides) and the cargo-xwin project documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

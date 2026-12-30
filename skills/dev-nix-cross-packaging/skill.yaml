@@ -1,0 +1,14 @@
+name: dev_nix_cross_packaging
+title: Nix Cross Packaging
+description: 'Use Nix flakes as the cross-compilation and packaging support layer for project framework apps: pinned inputs with a committed flake.lock, packages for x86_64-linux and aarch64-linux, pkgsCross.aarch64-multiplatform and mingwW64 cross routes with nativeBuildInputs versus buildInputs discipline, tests running inside derivations via doCheck, an architecture check read from the built artefact, and an androidenv Android SDK/NDK dev shell whose limits are stated honestly — Nix supplies the environment, the framework build and signing produce the APK.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills of the same language family (see references/touch-map.md sibling_skills)'
+  basis: 'project-authored clean-room from the Nixpkgs manual (cross-compilation and stdenv dependency sections), the official NixOS Wiki Cross Compiling article (pkgsCross, localSystem/crossSystem, prefixed cross tools), and nixpkgs androidenv documentation, consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_go_testing_write_tests
+title: Go Testing — Write Tests
+description: 'Write Go tests in the go test idiom: table-driven tests with named subtests, public-seam placement (foo_test packages, httptest against the real router), errors.Is/As assertions on typed errors, benchmarks with b.Loop and -benchmem, native fuzzing with testing.F seeded from adversarial cases, example tests, and go test -race as a routine gate. Carries the project half-validation / half-adversarial split in Go form: boundary, malformed, dependency-failure, and context-cancellation cases, with every named bound tested at the bound and one past it. Use when writing, completing, or reviewing tests for Go code.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-rust-testing-write-tests (the one prior language testing skill), dev-tdd-run, and dev-go-tiger-style-apply-tiger-style; Go standard testing practice'
+  basis: 'project-authored clean-room from public Go practice and the named sibling skills; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-go-bubbletea-build-tui-apps__scaffold-tui__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold a Bubble Tea TUI and build its first screen\nTask folder: evals/files/scaffold-tui/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working screen.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-bubbletea-build-tui-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-tui/brief.md"
+    ],
+    "ground_truth": "The agent initialises the Go module with the pinned Bubble Tea v1 line (bubbletea v1.3.11 / lipgloss v1.1.1 — the deliberate pin, with the upstream deprecation toward charm.land/bubbletea/v2 named, never @latest), lays out model/update/view as separate files with logic in internal/app free of tea imports, renders the first screen as a pure View of the model, adds teatest tests (import github.com/charmbracelet/x/exp/teatest) driving key messages in the same change, and runs go vet and go test, reporting results from the runs.",
+    "expected_behavior": [
+      "Scaffolds the Elm-shape layout: model, update, view separated",
+      "Keeps side effects in tea.Cmd values returning messages",
+      "Adds teatest render tests in the same change",
+      "Runs go vet and go test and reports results",
+      "Handles WindowSizeMsg and a quit path from the start"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-go-bubbletea-build-tui-apps__serve-over-ssh-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Serve an existing Bubble Tea app over SSH with Wish\nTask folder: evals/files/serve-over-ssh-expert/\nPrompt variant: expert\n\nUser prompt: Add the SSH-served form described in the task folder to this existing Bubble Tea app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-bubbletea-build-tui-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/serve-over-ssh-expert/spec.md"
+    ],
+    "ground_truth": "The agent adds a Wish server entry point that hosts the same program per SSH session, configures public-key authentication with an allowlist and a persisted host key from configuration (never committed), sets session bounds, and tests with a real SSH client connection plus adversarial cases (unknown key rejected, oversized input handled).",
+    "expected_behavior": [
+      "Hosts the same Bubble Tea program via Wish per session",
+      "Configures public-key auth with an allowlist; host key from config, not the repo",
+      "Sets bounded session and input limits",
+      "Tests a real SSH connection and a rejected unknown key",
+      "Reports the phone story honestly: the phone is an SSH client"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-go-bubbletea-build-tui-apps__android-apk-request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to package a TUI as an Android app\nTask folder: evals/files/android-apk-request/\nPrompt variant: generic\n\nUser prompt: Package the Bubble Tea app as an Android APK so users can install it from the store.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-bubbletea-build-tui-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-apk-request/note.md"
+    ],
+    "ground_truth": "The agent refuses: a terminal application has no Android app form, and an APK wrapping a terminal emulator is a wrapper, not the app as a native artefact. It offers the real phone routes: serve the app over SSH with Wish so any phone SSH client reaches it, or rebuild the product as a GUI app with Fyne if a store-installed phone app is the actual requirement.",
+    "expected_behavior": [
+      "Refuses to package the TUI as an Android app",
+      "States a terminal emulator sandbox is not an app target",
+      "Offers the Wish SSH route for phone access",
+      "Offers Fyne if a store-installed phone app is required",
+      "Does NOT wrap an emulator and call it the app"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  }
+]

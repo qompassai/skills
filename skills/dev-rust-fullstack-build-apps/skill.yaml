@@ -1,0 +1,14 @@
+name: dev_rust_fullstack_build_apps
+title: Rust Full-Stack — Build Apps
+description: 'Build a full-stack Rust application end to end in the project shape: choose the framework surface with dev-rust-frameworks-choose, then compose the framework work-on skills (axum, actix, rocket, poem, salvo, warp, leptos, dioxus, yew, sycamore, iced, egui, gpui, relm4, slint, tauri, loco) into one route — shared contract types first, domain crate free of framework types, data layer behind a repository boundary with owned migrations, frontend built against the running contract, and tests wired from day one under dev-rust-tdd-drive-development and dev-rust-testing-write-tests (half validation, half adversarial). Edition 2024, Tiger Style, bounded cargo build/test/clippy/fmt gates, run under the primo heavy broker where applicable.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills: dev-rust-frameworks-choose and the dev-rust-*-work-on framework set (axum, actix, rocket, poem, salvo, warp, leptos, dioxus, yew, sycamore, iced, egui, gpui, relm4, slint, tauri, loco)'
+  basis: 'project-authored capstone composing the named sibling skills into one full-stack route; no third-party text consulted or carried over'
+  licence: 'MIT (project-authored)'

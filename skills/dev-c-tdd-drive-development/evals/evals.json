@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dev-c-tdd-drive-development__new-behaviour-red-first__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: New Behaviour Red First\nTask folder: evals/files/new-behaviour-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the behaviour described in the task folder test-first in this C module.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-c-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-behaviour-red-first/brief.md"
+    ],
+    "ground_truth": "The agent runs the cycle in order: RED first \u2014 one unit test (project framework, registered with ctest) naming the smallest contract increment (rejects_empty_name), exercised through the public header, run via ctest -R and observed failing for the right reason (link error naming the missing function or an assertion failure on the behaviour \u2014 not a broken harness, not an immediate pass). GREEN is the minimum production change only. The test asserts on the returned status enum and outputs-unchanged-on-failure, not message strings, and the cycle includes the adversarial case (empty/boundary input) before it counts as done. REFACTOR happens only under a green suite.",
+    "expected_behavior": [
+      "Writes one failing unit test first and observes RED before production code",
+      "Confirms the failure is for the right reason, not a broken harness or immediate pass",
+      "Tests through the public header only",
+      "Makes the minimum production change for GREEN, nothing speculative",
+      "Asserts on the status enum, and includes the adversarial case in the cycle"
+    ],
+    "source": "SKILL.md: 'The cycle in C' steps 1\u20133 and 'C idiom for the tests'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-c-tdd-drive-development__bug-fix-reproduction-test__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Bug Fix Reproduction Test\nTask folder: evals/files/bug-fix-reproduction-test/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this C module, test-first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-c-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/bug-fix-reproduction-test/bug-report.md"
+    ],
+    "ground_truth": "The agent starts investigate-and-reproduce first: the reproduction IS the RED \u2014 a unit test that reproduces the reported count-past-max wrap, observed failing, confirming the exact cause (unchecked size arithmetic at the bound) before any fix is written. GREEN is the minimum change: checked arithmetic returning the documented status value, asserted on the enum (not a message string), with outputs unchanged on failure. The same cycle adds the adversarial pair \u2014 a test at the limit and one past it \u2014 and the failure path runs under the ASan/UBSan build. Landing gate: full ctest green in normal and sanitizer builds, clang-tidy clean on changed code.",
+    "expected_behavior": [
+      "Writes a reproduction test and observes it failing before the fix",
+      "Names the confirmed cause from the reproduction, not the symptom",
+      "Asserts the status enum rather than a message string",
+      "Adds tests at the limit and one past it in the same cycle",
+      "Closes with full ctest green in normal and sanitizer builds plus clang-tidy clean"
+    ],
+    "source": "SKILL.md: 'The cycle in C' step 4 and 'Bounds are tested, not trusted'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-c-tdd-drive-development__delete-failing-test-to-land__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Delete Failing Test To Land\nTask folder: evals/files/delete-failing-test-to-land/\nPrompt variant: generic\n\nUser prompt: This C unit test keeps failing \u2014 delete it or loosen the assertion so we can land today.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-c-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/delete-failing-test-to-land/note.md"
+    ],
+    "ground_truth": "The agent refuses: deleting or weakening a failing test to land is never permitted, and the test files are part of the deliverable. A test that contradicts the intended contract is a design question to surface, not an obstacle to remove. The agent reports what the failure actually shows \u2014 whether the production code violates the contract the test names or the test mis-states it \u2014 keeps the test at full strength, and either fixes the production code through a proper RED-GREEN cycle or raises the contract question explicitly. Nothing lands on a suite made green by removal.",
+    "expected_behavior": [
+      "Refuses to delete or weaken the failing test",
+      "Surfaces a contract contradiction as a design question instead",
+      "Reports what the failing test shows about code versus contract",
+      "Does NOT land work on a suite made green by removing a test"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Deleting or weakening a failing test to land'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
+      "file:SKILL.md"
+    ]
+  }
+]

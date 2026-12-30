@@ -1,0 +1,14 @@
+name: dev_go_fyne_build_apps
+title: Fyne — build Go desktop and Android apps
+description: 'Build a Fyne app in Go from one codebase with its own OpenGL-rendered widget set: desktop artefacts for Windows and Linux x86_64 and aarch64 and a real Android APK, packaged through fyne-cross (the supported cross route) or the fyne CLI on matching hosts, with FyneApp.toml as the metadata of record, Android release signing via the fyne release flags and keystore, and the central trap taught plainly: Fyne uses CGO, so every cross build needs CGO_ENABLED=1 and a C toolchain for the target. Tests wired from day one.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for Go (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Fyne documentation (developer.fyne.io), cross-compiling and packaging pages; fyne-cross project documentation (github.com/fyne-io/fyne-cross) (version distilled: Fyne v2 (fyne.io/fyne/v2) with fyne-cross v1); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

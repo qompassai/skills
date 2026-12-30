@@ -1,0 +1,14 @@
+name: dev_lua_tdd_drive_development
+title: Lua TDD with Busted
+description: 'Drive Lua development test-first: one failing busted spec before the production change (RED, observed failing for the right reason under the lua5.1 busted CLI), the minimum change that turns it green (GREEN), refactor only under a green suite. Covers the busted idiom (spec/ layout mirroring modules, describe/it, error-value assertions, host-boundary doubles), the half-validation / half-adversarial split inside each cycle, bug-fix-as-reproduction-first, and the gate counts that prove a cycle happened. Adapts dev-tdd-run into Lua idiom.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project skill dev-tdd-run (the agnostic TDD parent) and dev-lua-testing-write-tests (the busted idiom)'
+  basis: 'project-authored adaptation of the project TDD loop into busted idiom; red-green-refactor is a long-standing public practice; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

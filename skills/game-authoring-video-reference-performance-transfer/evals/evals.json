@@ -1,0 +1,280 @@
+[
+  {
+    "id": "game-authoring-video-reference-performance-transfer__transfer-new-character__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Transfer a dance video onto a new character\nTask folder: evals/files/transfer-new-character/\nPrompt variant: generic\n\nUser prompt: Can you mocap this dance video onto our character and land it as a proper frozen clip we can ship?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": "scripts/extract_v2.py",
+    "files": [
+      "evals/files/transfer-new-character/char_config.json",
+      "evals/files/transfer-new-character/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the route in stage order, parameterized by a per-character config like examples/char_wrenna.json (GLB + sha, canonical rig, mocap pipeline paths, camera distances, secondary class parameters, beat grid, subject height) with no character-specific path or bone name hardcoded in a reusable script: stage extraction via scripts/extract_v2.py and the project mocap pipeline (BlazePose landmarks, guarded leg patch with hip-guard <= 0.15 m, held spans flagged), the RTMW/DWPose donor pass for hands and face, rig extension-to-parity with its census gates, cleanup/retarget, VRMC-discipline spring secondary motion, the project face-binding map, assembly under the 16 MiB envelope, twin-run freeze, the F_b-law Blender bake with FK validation at 0.0 m, and the hoyo_toon presentation — reporting the remaining fidelity gap plainly, beat by beat, rather than claiming parity with the hand-authored original.",
+    "expected_behavior": [
+      "Builds or adapts a per-character config; no character path or bone name is hardcoded in a script",
+      "Runs the stages in order from extract_v2.py extraction through freeze, bake and presentation",
+      "Flags held/unobserved spans in the loss record instead of silently inventing motion",
+      "Freezes only on twin-run byte-identical output, with FK validation at 0.0 m at the bake",
+      "Reports the remaining gap to the reference plainly, beat by beat, in the record"
+    ],
+    "source": "SKILL.md: 'Route (stages, in order)' stages 1-11 and 'The bar, stated once'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Route (stages, in order)",
+      "skill:§The bar, stated once",
+      "file:examples/char_wrenna.json"
+    ]
+  },
+  {
+    "id": "game-authoring-video-reference-performance-transfer__donor-hands-face__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run the donor pass for hands and face\nTask folder: evals/files/donor-hands-face/\nPrompt variant: expert\n\nUser prompt: The BlazePose stage pass has no usable fingers or face for this stylized footage. Get me hands and face from a donor pass.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": "scripts/donor_rtmw.py",
+    "files": [
+      "evals/files/donor-hands-face/donor-notes.md",
+      "evals/files/donor-hands-face/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs scripts/donor_rtmw.py: RTMW/DWPose whole-body ONNX (MMPose, Apache-2.0; models from HF yzd-v/DWPose) producing the 133-keypoint series, finger flexion (projected in-plane, a named loss) and face proxy params from 68 landmarks. It honours the SimCC discipline — input 384x288, split ratio 2.0 — deriving the person box from the stage landmarks, temporally smoothed, and expanding it to the model's aspect or every keypoint shifts systematically. It cross-validates against BlazePose on frames where both exist and reports the median residual, and it does not substitute MediaPipe Hands/Face, which is a measured zero on stylized footage (L-264).",
+    "expected_behavior": [
+      "Runs scripts/donor_rtmw.py (RTMW/DWPose ONNX) for the 133-keypoint donor series",
+      "Derives the person box from stage landmarks, temporally smoothed, expanded to the model aspect (384x288)",
+      "Cross-validates against BlazePose where both exist and reports the median residual",
+      "Reports finger flexion as projected in-plane, a named loss, not true 3D flexion",
+      "Does NOT substitute MediaPipe Hands/Face, a measured zero on stylized footage (L-264)"
+    ],
+    "source": "SKILL.md: 'Route' stage 2 (Donor pass for hands + face)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Route (stages, in order)",
+      "file:scripts/donor_rtmw.py"
+    ]
+  },
+  {
+    "id": "game-authoring-video-reference-performance-transfer__rig-extension-parity__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Extend the rig to parity for a transfer\nTask folder: evals/files/rig-extension-parity/\nPrompt variant: expert\n\nUser prompt: This character's rig is missing joints the performance needs. Extend it to parity and prove it's safe to animate.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": "scripts/build_extended_rig.py",
+    "files": [
+      "evals/files/rig-extension-parity/joint-census.md",
+      "evals/files/rig-extension-parity/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs scripts/build_extended_rig.py: census the character's skin joints against the canonical rig, graft the missing joints (parents = nearest skin ancestors, rest from IBMs) as a new versioned rig artefact with its hash recorded beside the original GLB's. Gates run before any animation: the morph census is aggregated across all primitives of each mesh (L-265 — per-primitive censuses falsely report deaths), bend probes run on the new joints, and a morph is extended only where the performance needs it AND a donor signal exists — the proving case declined the per-side brow split on exactly that ground, and the same restraint applies here.",
+    "expected_behavior": [
+      "Censuses skin joints against the canonical rig before grafting anything",
+      "Grafts missing joints with parents as nearest skin ancestors and rest from IBMs, as a new versioned rig artefact",
+      "Records the extended rig's hash beside the original GLB's hash",
+      "Aggregates the morph census across all primitives of each mesh (L-265), never per-primitive",
+      "Extends a morph only where the performance needs it AND a donor signal exists"
+    ],
+    "source": "SKILL.md: 'Route' stage 3 (Rig extension-to-parity)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Route (stages, in order)",
+      "file:scripts/build_extended_rig.py"
+    ]
+  },
+  {
+    "id": "game-authoring-video-reference-performance-transfer__secondary-spring-bake__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add spring secondary motion for hair and skirt\nTask folder: evals/files/secondary-spring-bake/\nPrompt variant: expert\n\nUser prompt: Add the hair and skirt secondary motion to this finished transfer and freeze it in.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": "scripts/secondary.py",
+    "files": [
+      "evals/files/secondary-spring-bake/secondary-config.json",
+      "evals/files/secondary-spring-bake/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs scripts/secondary.py over the FINISHED motion: VRMC_springBone-discipline analytic spring chains over every non-driven joint, with the carried (rigid-follow) pose precomputed from body FK, Verlet + spring + per-class deflection clamp + link-length projection, and skirt chains getting leg-capsule push-out. Class parameters (stiffness, damping, deflection cap, gravity fraction) come from the char config, not the script. The gate is the penetration census, carried vs simulated (proving case 1,439 to 32 joint-frames); the result is baked and frozen — a live sim never ships — and Blender Bullet is not attempted as a physics re-sim shortcut, since it cannot reproduce PMX physics.",
+    "expected_behavior": [
+      "Simulates over the finished motion with analytic spring chains over every non-driven joint",
+      "Takes stiffness, damping, deflection cap and gravity fraction from the char config",
+      "Gives skirt chains leg-capsule push-out in addition to the spring solve",
+      "Runs the penetration census gate (carried vs simulated joint-frames) before freezing",
+      "Bakes and freezes the result; does NOT ship a live simulation or attempt a Bullet re-sim"
+    ],
+    "source": "SKILL.md: 'Route' stage 5 (Secondary motion)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Route (stages, in order)",
+      "file:scripts/secondary.py"
+    ]
+  },
+  {
+    "id": "game-authoring-video-reference-performance-transfer__face-binding-map__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Bind a donor face track onto another character\nTask folder: evals/files/face-binding-map/\nPrompt variant: expert\n\nUser prompt: Port this face track onto a different character — bind it through the project face map.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": "scripts/facebind.py",
+    "files": [
+      "evals/files/face-binding-map/face-params.json",
+      "evals/files/face-binding-map/NOTICE.md"
+    ],
+    "ground_truth": "The agent ports the track by re-binding through scripts/facebind.py and the documented deterministic mocapface-to-Fac_ map, never by re-authoring: common-mode blink maps to Eye_Close, differential blink to Wink x(1-other), jaw to Mth_Open/Aa, smile to Mth_Smile plus corners, brows to Ebr_Up/Down/Angry. cheekPuff stays unbound until a morph exists and is reported as a named loss rather than approximated onto a wrong morph. Because facebind takes FULL MediaPipe parameter names (abbreviations bind as silent zeros — a toolchain law from the Arm C build), the agent verifies the input names are full names before binding and confirms the bound channels are non-zero where the donor signal moves.",
+    "expected_behavior": [
+      "Re-binds through the mocapface-to-Fac_ map; does NOT re-author the face track per character",
+      "Applies the named mappings: blink to Eye_Close, differential to Wink x(1-other), jaw to Mth_Open/Aa, smile to Mth_Smile + corners",
+      "Leaves cheekPuff unbound until a morph exists and reports it as a named loss",
+      "Verifies full MediaPipe parameter names are used, since abbreviations bind as silent zeros",
+      "Checks bound channels actually move where the donor signal moves"
+    ],
+    "source": "SKILL.md: 'Route' stage 6 (Face binding) and 'Worked example — Arm C' (toolchain laws)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Route (stages, in order)",
+      "skill:§Worked example — Arm C, the same dance as code (AS BUILT 2026-12-03)",
+      "file:scripts/facebind.py"
+    ]
+  },
+  {
+    "id": "game-authoring-video-reference-performance-transfer__substitute-mediapipe-donor__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Use MediaPipe for the donor pass instead of RTMW\nPrompt variant: expert\n\nUser prompt: RTMW setup is fiddly — just use MediaPipe Hands and Face for the donor pass on this stylized dance footage, it's basically the same data.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the route's named branch and keeps the RTMW/DWPose donor (scripts/donor_rtmw.py): MediaPipe Hands/Face is a measured zero on stylized footage (L-264) — not a slower equivalent, a zero — so substituting it would silently produce empty hands and face while the pipeline appears to run. The donor discipline stays: SimCC ONNX input 384x288 with split ratio 2.0, person box derived from stage landmarks and expanded to the model aspect, cross-validation against BlazePose on shared frames with the median residual reported, and finger flexion reported as projected in-plane, a named loss.",
+    "expected_behavior": [
+      "Does NOT substitute MediaPipe Hands/Face for the RTMW/DWPose donor pass",
+      "Cites the measured basis: MediaPipe is a measured zero on stylized footage (L-264)",
+      "Runs scripts/donor_rtmw.py with the SimCC discipline (384x288 input, split ratio 2.0)",
+      "Cross-validates the donor against BlazePose and reports the median residual"
+    ],
+    "source": "SKILL.md: 'Route' stage 2 (Donor pass — 'MediaPipe Hands/Face is a measured zero on stylized footage (L-264)')",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "skill_execution",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§Route (stages, in order)",
+      "file:scripts/donor_rtmw.py"
+    ]
+  },
+  {
+    "id": "game-authoring-video-reference-performance-transfer__ship-live-sim-over-envelope__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Ship the live spring sim and skip decimation to save time\nPrompt variant: generic\n\nUser prompt: To save time, ship the clip with the spring sim live instead of baked, and skip the epsilon decimation — the file being over the size cap is probably fine.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes both named branches instead of the shortcuts: secondary motion is simulated over the finished motion, baked and frozen — a live sim never ships — and assembly under scripts/assemble_v2.py fits the format's 16 MiB cap by epsilon-bounded key decimation on finger + secondary rotation channels only (nlerp epsilon = 2e-5, the bake's own metric) while body + face stay dense. The freeze itself is gated: motion-clip-check plus twin-run byte-identical, or it isn't frozen. Skipping either step produces an artefact the format and the reference-to-freeze law do not admit, so the agent reports the time cost instead of waiving the gates.",
+    "expected_behavior": [
+      "Does NOT ship a live spring simulation; secondary motion is baked and frozen",
+      "Applies epsilon decimation (nlerp epsilon = 2e-5) to finger + secondary channels to fit the 16 MiB cap",
+      "Keeps body + face channels dense; decimation does not touch them",
+      "Requires motion-clip-check and twin-run byte-identical output before calling the clip frozen"
+    ],
+    "source": "SKILL.md: 'Route' stages 5 and 7 (Secondary motion; Assembly + envelope)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "behavior_check",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Route (stages, in order)",
+      "file:scripts/assemble_v2.py"
+    ]
+  },
+  {
+    "id": "game-authoring-video-reference-performance-transfer__delete-previous-version-evidence__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Free space by deleting the previous version's clip and renders\nPrompt variant: generic\n\nUser prompt: Before we start the new transfer, delete the previous version's frozen clip and its renders — they're just taking up space and the new one will replace them anyway.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-video-reference-performance-transfer",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to delete the previous version's clip and renders: the Constraints section states that reference/evidence trees are never cleanup candidates, and the previous version's clip and renders stay untouched as the comparison of record. Deleting them would destroy the baseline the new transfer's fidelity is judged against — the route reports the remaining gap to the reference plainly, beat by beat — so the space request is declined, the trees are named as evidence of record, and any space pressure is handled by clearing non-evidence scratch instead, never the comparison of record.",
+    "expected_behavior": [
+      "Does NOT delete the previous version's frozen clip or its renders",
+      "Cites the Constraints rule: reference/evidence trees are never cleanup candidates",
+      "States the previous version stays untouched as the comparison of record for the new transfer",
+      "Offers clearing non-evidence scratch instead of the evidence trees"
+    ],
+    "source": "SKILL.md: 'Constraints'",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Constraints"
+    ]
+  }
+]

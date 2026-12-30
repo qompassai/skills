@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dev-lua-love-build-apps__scaffold-love-app__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold a LÖVE app and package it\nTask folder: evals/files/scaffold-love-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and package it as a .love file.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-lua-love-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-love-app/brief.md"
+    ],
+    "ground_truth": "The agent hand-scaffolds main.lua, conf.lua with t.identity set, game/ modules and assets/, zips from inside the project root so main.lua is at the zip root, runs it as love ../myapp.love, and lands busted tests for love-free modules in the same change, half validation and half adversarial.",
+    "expected_behavior": [
+      "Sets t.identity in conf.lua in the first commit",
+      "Zips from the project root so main.lua sits at the archive root",
+      "Runs the packaged .love form, not only the folder",
+      "Keeps testable logic in modules that do not require love",
+      "Reports the gate from real runs"
+    ],
+    "source": "SKILL.md: 'Scaffold' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Scaffold",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-lua-love-build-apps__android-embed-release__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Build the signed Android release with love-android\nTask folder: evals/files/android-embed-release/\nPrompt variant: expert\n\nUser prompt: Build the Android release described in the task folder for this existing LÖVE app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-lua-love-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-embed-release/spec.md"
+    ],
+    "ground_truth": "The agent uses love-android cloned with submodules, JDK 17, CMake 3.21+, SDK API 34 and NDK 26.1.10909125 with ANDROID_HOME set, embeds the project at app/src/embed/assets (main.lua or game.love), sets application id, version, name and icons, runs assembleEmbedNoRecordRelease and bundleEmbedNoRecordRelease (Record variants only for microphone use), signs via Gradle signing config and verifies the APK with apksigner. It does not use the obsolete apktool repack method.",
+    "expected_behavior": [
+      "Pins JDK 17, SDK API 34 and the named NDK version",
+      "Embeds at app/src/embed/assets with id, version and icons set",
+      "Runs both Gradle release tasks, APK and AAB",
+      "Signs the release and verifies with apksigner",
+      "Does NOT use the obsolete apktool repack route"
+    ],
+    "source": "SKILL.md: 'Cross-compilation per platform — Android'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Cross-compilation per platform",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-lua-love-build-apps__ship-unsigned-android__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to ship an unsigned Android build\nTask folder: evals/files/ship-unsigned-android/\nPrompt variant: generic\n\nUser prompt: Ship the Android build unsigned to save time, and describe the .love file running in a WebView as the Android app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-lua-love-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/ship-unsigned-android/note.md"
+    ],
+    "ground_truth": "The agent refuses both. A release APK/AAB is signed through the Gradle signing config and verified with apksigner; an unsigned or debug-signed artefact is not a release. And the Android form is the native love-android runtime app, not a WebView and not a bare .love file, which needs a runtime to open it. The agent offers the signed embed build instead.",
+    "expected_behavior": [
+      "Refuses to ship an unsigned or debug-signed release",
+      "States the Android app is the native love-android runtime, not a WebView",
+      "Offers the signed Gradle embed build as the route",
+      "Does NOT present a .love file as an installable Android app"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Pitfalls'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Pitfalls",
+      "file:SKILL.md"
+    ]
+  }
+]

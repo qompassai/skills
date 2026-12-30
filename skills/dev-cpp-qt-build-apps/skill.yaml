@@ -1,0 +1,14 @@
+name: dev_cpp_qt_build_apps
+title: Qt 6 C++ Build Apps
+description: 'Build a GUI app in C++ with Qt 6: CMake/qt_add_executable scaffold, Qt Test under CTest offscreen, ASan/UBSan host gate, Windows via windeployqt, Linux x86_64 and aarch64 (host Qt plus target Qt), and Qt for Android as a real native app via qt-cmake with apk/aab targets and verified keystore signing.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-cpp-tiger-style-apply-tiger-style, dev-cpp-testing-write-tests, dev-cpp-fullstack-build-apps and dev-c-cross-build-apps'
+  basis: 'project-authored clean-room from the Qt 6 documentation (doc.qt.io: Building Qt for Android Projects from Command Line — qt-cmake, apk/aab targets; Publishing to Google Play — QT_ANDROID_SIGN_APK/AAB, multi-ABI; Qt for Android building from source — host Qt requirement) and CMake practice; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

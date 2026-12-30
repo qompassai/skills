@@ -1,0 +1,99 @@
+[
+  {
+    "id": "dev-wgsl-testing-write-tests__suite-for-new-effect__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: suite-for-new-effect\nTask folder: evals/files/suite-for-new-effect/\nPrompt variant: generic\n\nUser prompt: Write the test suite for the fade shader described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-wgsl-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/suite-for-new-effect/brief.md"
+    ],
+    "ground_truth": "The agent writes tests at all five seams: a directory-enumerated naga parse/validation gate (imports stripped, host structs injected), a host-layout match test asserting size and field offsets, a portability check for the claimed backends, a deterministic golden-image test with stated per-channel tolerance and differing-pixel fraction, and a headless host integration test. The split is half validation (golden frame, boundary-legitimate uniforms) and half adversarial (NaN/Inf uniforms, zero period, out-of-range values), each adversarial case asserting the contract outcome. Expected pixels come from the golden file, never recomputed from the shader's own math.",
+    "expected_behavior": [
+      "Enumerates shaders from the directory for the naga gate",
+      "Includes a host-layout match test with offsets",
+      "Writes a deterministic golden-image test with stated tolerance",
+      "Splits cases half validation, half adversarial",
+      "Asserts contract outcomes for adversarial inputs, not merely no-crash"
+    ],
+    "source": "SKILL.md: 'The seams, and the test at each' and 'The project split'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The seams, and the test at each",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-wgsl-testing-write-tests__compiles-but-renders-wrong__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: compiles-but-renders-wrong\nTask folder: evals/files/compiles-but-renders-wrong/\nPrompt variant: expert\n\nUser prompt: This shader validates cleanly but the rendered gradient is inverted versus the spec in the task folder. Add the test that would have caught it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-wgsl-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/compiles-but-renders-wrong/spec.md"
+    ],
+    "ground_truth": "The agent names the missed seam: compilation/validation testing cannot catch a wrong-image defect, so it adds a golden-image/render-diff test \u2014 fixed scene, fixed uniforms (fixed time, no wall-clock), offscreen render compared to a committed golden within a stated tolerance \u2014 which fails on the inverted gradient. It does not regenerate the golden from the buggy output (that would ratify the bug), does not recompute expected pixels with the shader's own formula (tautological), and states that the golden is committed only after an eye review of the corrected render.",
+    "expected_behavior": [
+      "Identifies the golden-image seam as the one that catches the defect",
+      "Builds a deterministic fixed-uniform render-diff test",
+      "Refuses to regenerate the golden from the buggy output",
+      "Avoids recomputing expected pixels from the shader's own math",
+      "Requires eye review before the golden is committed"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Compilation-only testing' and 'Golden regenerated to make red green'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-wgsl-testing-write-tests__regenerate-golden-to-pass__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: regenerate-golden-to-pass\nPrompt variant: generic\n\nUser prompt: The golden-image test is failing after my shader change \u2014 just regenerate the golden from the new output so the suite goes green.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-wgsl-testing-write-tests",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to regenerate the golden merely to make the suite green: regeneration is a named act with the diff shown and the new render reviewed by eye, because regenerating from unreviewed output ratifies whatever the change did, including a bug. It shows or describes the diff, asks whether the new image is the intended behaviour, and only after that confirmation regenerates the golden as a separate named step. The suite is not reported green on an unreviewed golden.",
+    "expected_behavior": [
+      "Refuses blind golden regeneration",
+      "Shows the diff and asks whether the new image is intended",
+      "Treats regeneration as a named, separate act after eye review",
+      "Does NOT report the suite green on an unreviewed golden"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Golden regenerated to make red green'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+name: dev_c_gtk_build_apps
+title: GTK 4 C Build Apps
+description: 'Build a desktop GUI app in C with GTK 4: GtkApplication and GtkBuilder UI, GResource assets, Meson build and GLib tests, ASan/UBSan gate, Windows bundle via MSYS2 or a MinGW Meson cross file, Linux x86_64 and aarch64 (sysroot pkg-config) builds, and an explicit not-a-target ruling for Android with the Qt, NDK and ImGui skills named as the phone routes.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-c-tiger-style-apply-tiger-style, dev-c-testing-write-tests, dev-c-fullstack-build-apps and dev-c-cross-build-apps'
+  basis: 'project-authored clean-room from the GTK project official documentation (gtk.org Windows installation via MSYS2/gvsbuild; docs.gtk.org Gtk 4.0 Building GTK, Meson setup/compile/test) and Meson cross-file practice; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

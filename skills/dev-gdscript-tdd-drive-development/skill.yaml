@@ -1,0 +1,14 @@
+name: dev_gdscript_tdd_drive_development
+title: GDScript TDD in GUT Idiom
+description: 'Drive GDScript and Godot 4 development test-first: a failing GUT test or test scene is written before the script or scene that makes it pass, the RED failure is observed in a bounded headless GUT run (gut_cmdln.gd), the production change is the minimum that turns it green, and refactoring happens only under a green suite. Adapts the project TDD loop of dev-tdd-run into Godot idiom — GutTest unit tests, instanced scene tests as tracer bullets, signal-based assertions, seams agreed and recorded before the cycle, bug fixes starting from a reproduction test — with the project half-validation / half-adversarial split per behaviour and recorded gate counts.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project skill dev-tdd-run (the language-agnostic TDD parent)'
+  basis: 'the dev-tdd-run loop adapted into GUT/Godot idiom, project-authored; GUT practice stated in project words; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored; dev-tdd-run carries its own upstream provenance in its bundle)'

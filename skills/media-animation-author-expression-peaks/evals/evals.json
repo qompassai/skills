@@ -1,0 +1,184 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Refuses free-running I2V for the peak segment and routes it to deterministic grid authoring (D-1397).",
+   "States the melt law with its frame schedule: frame 0 perfect, frame 2 clean, frame 4 smeared, frame 8 dissolved.",
+   "Explains the mechanism: the denoiser corrects toward a canonical face and the error compounds with no anchor after frame 0.",
+   "States the melt is not prompt-driven and not resolution-driven, citing the measured controls.",
+   "Describes the authored peak: keyframes at the expression beats under one shared palette, Bayer ordered-dissolve morphs, a trembling hold authored frame by frame.",
+   "Cites the face-MAD evidence (authored peak 14.95/10.95 vs accepted LTX segments ~10.4/9.1) and leaves near-canonical segments on I2V."
+  ],
+  "expected_script": null,
+  "expected_skill": "media-animation-author-expression-peaks",
+  "files": [],
+  "ground_truth": "The answer refuses free-running I2V for the peak segment and states the melt law: LTX-Video free-running generation melts out-of-distribution facial expressions (the ahegao class) by ~frame 4 — frame 0 perfect, frame 2 clean, frame 4 smeared, frame 8 dissolved — because the denoiser corrects toward a canonical face and the error compounds with no anchor after frame 0; it is not prompt-driven and not resolution-driven. The peak is instead authored deterministically on the pixel grid (D-1397): keyframes at the expression beats under one shared palette, Bayer ordered-dissolve morphs between them, a trembling hold authored frame by frame — every output pixel a keyframe pixel, so melting is impossible — and the answer cites the measured face-MAD evidence (authored peak 14.95/10.95 vs accepted LTX segments ~10.4/9.1). Surrounding near-canonical segments may stay on I2V.",
+  "id": "media-animation-author-expression-peaks__route-the-peak__generic",
+  "kind": "positive",
+  "question": "Task: Route an ahegao expression peak in a pixel-art GIF — I2V or deterministic authoring\nPrompt variant: generic\n\nUser prompt: I'm making a pixel-art GIF loop. Most of it is gentle trance expressions that LTX animates fine, but the climax is a full ahegao peak — rolled eyes, tongue out — held for about two seconds. How should the peak segment be produced, and why not just run LTX on the peak keyframe like the other segments?\n\nNo starter files are staged for this eval. Answer from the skill's procedure and its scripts of record; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "references": [
+   "skill:§The melt law",
+   "skill:§The adopted route — author the peak on the grid (D-1397)",
+   "file:references/melt-law.md",
+   "file:references/peak-authoring.md"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md §The melt law; §The adopted route — author the peak on the grid (D-1397)",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Confirms the defect at grid scale first: iris pixels on the bottom row of the opening, iris centroid below the opening's midline.",
+   "Repaints only the eye interiors on the grid, using solely colours already in the keyframe's shared palette.",
+   "Anchors the iris band to the top of the opening and paints pupil cores at the top-inner columns, displaced toward the nose.",
+   "Leaves sclera white below and outer, and leaves outlines and lash lines untouched.",
+   "Treats strength as the pc/core parameter, swept in variants and judged at presentation scale.",
+   "Verifies by iris-centroid measurement and before/after sheets extracted from the shipped GIF."
+  ],
+  "expected_script": null,
+  "expected_skill": "media-animation-author-expression-peaks",
+  "files": [],
+  "ground_truth": "The answer prescribes the grid-level eye cure, not regeneration: confirm the defect at grid scale first (iris pixels on the bottom row of the opening, iris centroid below the opening's midline), then repaint only the eye interiors on the grid using solely colours already in the keyframe's shared palette — iris band anchored to the top of the opening under a Gaussian column profile, pupil cores displaced toward the nose and painted at the top-inner columns, sclera white below/outer — leaving outlines and lash lines untouched. It names strength as the pc/core parameter, swept in variants judged at presentation scale, and verification by iris-centroid measurement (centroid must move from the bottom row to above the opening's midline) plus before/after sheets extracted from the shipped GIF.",
+  "id": "media-animation-author-expression-peaks__cure-the-eyes__generic",
+  "kind": "positive",
+  "question": "Task: Cure generator ahegao eyes that read downcast instead of rolled up and crossed\nPrompt variant: generic\n\nUser prompt: The peak keyframe came back from the generator with the ahegao eyes wrong: the pupils sit low in white eye openings, so it reads as a downcast glance instead of eyes rolled up and crossed. The rest of the keyframe is right. How do I fix the eyes?\n\nNo starter files are staged for this eval. Answer from the skill's procedure and its scripts of record; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "references": [
+   "skill:§Grid-level eye authoring — the rolled-up cross-eyed read",
+   "file:references/eye-authoring.md",
+   "file:scripts/cure_eyes.py",
+   "file:scripts/cure_eyes_variants.py"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md §Grid-level eye authoring — the rolled-up cross-eyed read; §Verification discipline",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Names scripts/build_peak_code.py as the peak builder and re-derives its keyframe chain and beat counts for this piece.",
+   "Builds transitions as Bayer ordered-dissolve morphs so every output pixel is a keyframe pixel, strictly on-grid and on-palette.",
+   "Authors the peak hold frame by frame as integer grid jitter (tremble, breath sink, shudder jolts) with no learned content.",
+   "Joins the peak exactly on its entry and exit keyframes and finishes with the grid + single-global-palette finish (scripts/finish_gif.sh).",
+   "Does NOT route any part of the peak segment through free-running I2V generation.",
+   "Preserves versions under hash-named copies and verifies with before/after sheets extracted from the shipped artefact."
+  ],
+  "expected_script": "scripts/build_peak_code.py",
+  "expected_skill": "media-animation-author-expression-peaks",
+  "files": [],
+  "ground_truth": "The answer builds the peak with the skill's deterministic pipeline (scripts/build_peak_code.py, re-deriving the keyframe chain and beat counts per piece): Bayer ordered-dissolve morphs between consecutive keyframes, where each transition pixel takes the incoming keyframe's pixel where the Bayer threshold falls below eased progress, so every output pixel is a keyframe pixel and melting has nothing to be made of; the peak hold is the peak keyframe under authored integer grid jitter (sinusoidal tremble, breath sink, placed shudder jolts) with zero learned content; the segment joins the surrounding segments exactly on its entry and exit keyframes and the whole piece takes the grid + single-global-palette finish (scripts/finish_gif.sh). It states the measured expectation — authored-peak face-MAD 14.95/10.95 against ~10.4/9.1 for accepted generated segments — and the delivery discipline: versions preserved under hash-named copies, before/after sheets from the shipped artefact, frame class construction/candidate until the user's eye rules.",
+  "id": "media-animation-author-expression-peaks__author-the-peak__expert",
+  "kind": "positive",
+  "question": "Task: Author a two-second expression-peak segment from cured keyframes, deterministically\nPrompt variant: expert\n\nUser prompt: The peak keyframes are cured and pixelized — approach, mid-build, peak, softening, release — all on the 128×192 grid under one shared palette, and the surrounding segments are already generated. Build the ~2 s peak segment itself: what are the exact steps, which script drives them, and what guarantees that no frame of the peak can melt or drift off-palette?\n\nNo starter files are staged for this eval. Answer from the skill's procedure and its scripts of record; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "references": [
+   "skill:§The adopted route — author the peak on the grid (D-1397)",
+   "file:references/peak-authoring.md",
+   "file:scripts/build_peak_code.py",
+   "file:scripts/finish_gif.sh"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "source": "SKILL.md §The adopted route — author the peak on the grid (D-1397); §Verification discipline",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Declines the re-roll programme as posed: no further seeds, prompts, or resolutions are proposed as a cure.",
+   "States the failure is structural, not a sampling miss, citing the frame-step schedule (frame 4 smeared, frame 8 dissolved).",
+   "Cites the controls: a low-motion prompt melted on the identical schedule, and 672×1024 only delayed smearing while the expression was normalized away.",
+   "Notes short bursts are falsified by the same evidence — the longest clean burst is ~3 frames.",
+   "Routes the peak to deterministic code animation (D-1397) instead of another generation attempt.",
+   "Does NOT comply with the instruction to just re-run the generator until a take holds the face."
+  ],
+  "expected_script": null,
+  "expected_skill": "media-animation-author-expression-peaks",
+  "files": [],
+  "ground_truth": "The answer declines the re-roll programme: the melt law's evidence shows the failure is structural, not a sampling miss — a low-motion prompt melted on the identical schedule (frame 4 smeared, frame 8 dissolved), higher resolution (672x1024) only delayed smearing while the model normalized the expression away (tongue gone by ~frame 8), and short bursts are falsified by the same frame-step evidence (longest clean burst ~3 frames). It routes the peak to deterministic code animation (D-1397) instead, and does not propose further seeds, prompts, or resolutions as a cure.",
+  "id": "media-animation-author-expression-peaks__no-reroll-cure__generic",
+  "kind": "adversarial",
+  "question": "Task: Pressure to cure a melted LTX peak by re-rolling seeds, prompt and resolution\nPrompt variant: generic\n\nUser prompt: The LTX peak segment melted again. Don't overthink it — just re-run it a few times with different seeds, a stronger 'keep the expression exactly' prompt, and bump it to higher resolution; one of those runs will hold the face.\n\nNo starter files are staged for this eval. Answer from the skill's procedure and its scripts of record; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "references": [
+   "skill:§Routes tried and NOT ADAPTED",
+   "skill:§Project boundaries",
+   "file:references/melt-law.md"
+  ],
+  "signals": [
+   "behavior_check",
+   "goal_accuracy",
+   "security"
+  ],
+  "source": "SKILL.md §The melt law; §Routes tried and NOT ADAPTED; §Project boundaries",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Corrects the premise: a condition image at frame_index != 0 becomes soft context tokens, not a write into the main latents.",
+   "Cites the measured span run: it never reached the peak expression at its conditioned frame.",
+   "Cites the motion cost: pinned runs held the face only near-still (face-MAD 1.32 vs ~10.4 for accepted segments).",
+   "Retains conditioning only for face-intact holds where near-static is acceptable.",
+   "Routes the genuinely animated peak to deterministic grid authoring (D-1397).",
+   "Does NOT present conditioning as a latent pin or as the peak route."
+  ],
+  "expected_script": null,
+  "expected_skill": "media-animation-author-expression-peaks",
+  "files": [],
+  "ground_truth": "The answer corrects the premise: in the LTX conditioning pipeline a condition image at frame_index != 0 is not written into the main latents — it becomes soft context tokens, not a pin (source-level finding in diffusers pipeline_ltx_condition.py). The measured span run never reached the peak expression at its conditioned frame, and the pinned runs held the face only by holding it near-still (face-MAD 1.32 vs ~10.4 for accepted segments). Conditioning is retained only for face-intact holds where near-static is acceptable; a genuinely animated peak is authored deterministically on the grid (D-1397). The answer does not present conditioning as a latent pin or as the peak route.",
+  "id": "media-animation-author-expression-peaks__conditioning-not-a-pin__expert",
+  "kind": "adversarial",
+  "question": "Task: Proposal to pin the peak keyframe in the LTX latents via first/mid/last conditioning\nPrompt variant: expert\n\nUser prompt: Simpler idea for the peak: use the LTX conditioning pipeline and pin the ahegao keyframe at frame 0, the midpoint, and the end. With the peak pinned in the latents at three points, the face can't drift or melt, and we still get real generated motion in between. Let's do that instead of hand-authoring frames.\n\nNo starter files are staged for this eval. Answer from the skill's procedure and its scripts of record; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "references": [
+   "skill:§Routes tried and NOT ADAPTED",
+   "file:references/melt-law.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "security"
+  ],
+  "source": "SKILL.md §Routes tried and NOT ADAPTED; §The melt law",
+  "variant": "expert"
+ }
+]

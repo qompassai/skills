@@ -1,0 +1,1 @@
+Commission: seated portrait puppet for dialogue scenes, elf queen type. Needs: idle, five named reactions (angry, cry, happy, sad, smile), directed eyes for one expression, a cry variant with tears, blush for the embarrassed beat. Chair backdrop sits in the same skeleton. Route: project native (torogao puppet route), no Spine toolchain.

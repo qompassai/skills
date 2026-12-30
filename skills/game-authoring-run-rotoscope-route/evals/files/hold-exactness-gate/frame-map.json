@@ -1,0 +1,5 @@
+{
+  "note": "Starter: a take clip and its frame_map (take -> source) live here in a real run.",
+  "frame_map_example": {"0": 0, "1": 0, "2": 1},
+  "gate": "evaluate(take, t) == evaluate_stepped(source, frame_map[t]) for every take frame"
+}

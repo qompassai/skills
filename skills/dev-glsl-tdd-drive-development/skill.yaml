@@ -1,0 +1,14 @@
+name: dev_glsl_tdd_drive_development
+title: GLSL TDD — Drive Development
+description: 'Drive GLSL development test-first in the project shape: adapt dev-tdd-run's red-green-refactor loop to the three shader seams (compile matrix under glslangValidator/glslc with spirv-val, golden-image/render-diff with tolerances from a measured noise floor, and host-binding tests), one failing test observed RED before the minimum shader change turns it GREEN, refactoring only under green renders, rendering bugs reproduced as failing goldens first, and the project half-validation / half-adversarial split inside every cycle. Use when implementing, bug-fixing, or refactoring GLSL test-first.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'dev-tdd-run + dev-glsl-testing-write-tests + dev-glsl-tiger-style-apply-tiger-style (project sibling skills, composed)'
+  basis: 'project-authored clean-room adapting the project TDD loop to shader seams; red-green-refactor is a long-standing public practice; no third-party skill text carried over'
+  licence: 'MIT (project-authored skill text)'

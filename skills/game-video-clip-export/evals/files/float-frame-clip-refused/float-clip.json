@@ -1,0 +1,4 @@
+{
+  "format": "torogao-motion-clip/2",
+  "note": "Starter clip whose key frames are float frames (e.g. 12.5) rather than integer frames."
+}

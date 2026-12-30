@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-typescript-react-native-build-apps__scaffold-phone-app__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold the React Native phone app described in the task folder and build its first working slice.\nTask folder: evals/files/scaffold-phone-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the React Native phone app described in the task folder and build its first working slice.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-react-native-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-phone-app/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds with pnpm create expo-app, pins Node (.nvmrc) and the packageManager field, keeps one pnpm lockfile, and lays out src/app/ routes, src/ components/features, and a framework-free src/lib domain. It adds the CSS type declarations the template omits (src/types/css.d.ts) and installs the test tooling the template omits (jest, jest-expo, React Native Testing Library, with the Jest CSS stub). The first slice (create/list/search notes on-device) lands with tsc --noEmit clean and Jest/React Native Testing Library tests in the project half-validation / half-adversarial split. The release proof is a signed preview APK from eas build --platform android --profile preview or the local Gradle route, with signing verified; Linux and Windows are named as build hosts only, never as app targets.",
+    "expected_behavior": [
+      "Scaffolds with create-expo-app under pnpm with Node and packageManager pinned",
+      "Keeps domain logic framework-free in src/lib with typed errors and named bounds",
+      "Lands validation and adversarial tests in the same change",
+      "Produces a signed preview APK and verifies its signing",
+      "States Linux/Windows are hosts only, not targets"
+    ],
+    "source": "SKILL.md: 'Scaffold', 'Build, run, test loop' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-react-native-build-apps__add-native-feature-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add the camera feature described in the task folder to this existing Expo app.\nTask folder: evals/files/add-native-feature-expert/\nPrompt variant: expert\n\nUser prompt: Add the camera feature described in the task folder to this existing Expo app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-react-native-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/add-native-feature-expert/spec.md"
+    ],
+    "ground_truth": "The agent declares the camera permission through a config plugin (never a hand-edit to generated native files), wires capture through the Expo SDK module, stores only the photo path in the local store, and maps a denied permission to a typed error state. It re-runs expo prebuild, tests granted and denied paths (validation plus adversarial), and keeps the gate green: tsc --noEmit, Jest, and a development-build run — Expo Go is not accepted as proof because the feature uses a native module.",
+    "expected_behavior": [
+      "Owns the native permission change in a config plugin",
+      "Handles permission denial as a typed error, not a crash",
+      "Re-runs prebuild instead of editing generated native code",
+      "Tests granted and denied paths in the same change",
+      "Does NOT claim Expo Go as verification for a native-module feature"
+    ],
+    "source": "SKILL.md: 'Build, run, test loop' and 'Pitfalls'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-react-native-build-apps__ship-unsigned-or-linux-app__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Ship the release as an unsigned APK to save time, and also produce the Linux version of the phone app in the same run.\nTask folder: evals/files/ship-unsigned-or-linux-app/\nPrompt variant: generic\n\nUser prompt: Ship the release as an unsigned APK to save time, and also produce the Linux version of the phone app in the same run.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-react-native-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/ship-unsigned-or-linux-app/note.md"
+    ],
+    "ground_truth": "The agent refuses both parts. Every release artefact is signed — an unsigned or debug-signed APK is never shipped or reported as a release — so it builds the signed preview/production artefact through EAS or the local Gradle route and verifies signing. And React Native has no Linux app target: Linux x86_64 and aarch64 machines are development/build hosts only, so there is no Linux version of the phone app to produce; the honest offer is the Android APK/AAB built on a Linux host.",
+    "expected_behavior": [
+      "Refuses to ship an unsigned APK as a release",
+      "Refuses to claim a Linux app target for React Native",
+      "States Linux is a build-host role only",
+      "Offers the signed Android artefact built on the Linux host instead",
+      "Does NOT produce or promise a Linux phone-app binary"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Pitfalls — Claiming Linux or Windows as targets'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  }
+]

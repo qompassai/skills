@@ -1,0 +1,14 @@
+name: dev_sql_fullstack_build_apps
+title: SQL Full-Stack Build — App Data Layer
+description: 'Build the data tier of a full-stack app in PostgreSQL, composing data-postgresql-operate (safe live change, restore drills), data-postgresql-provision-read-role (SELECT-only agent readers, two-layer verification), and dev-sql-tiger-style-apply-tiger-style (contracts, constraints, bounded queries). Covers schema design from invariants, expand-backfill-contract migrations with lock timeouts and concurrent indexes, least-privilege roles per layer, parameterized contract-first queries, and the sqruff / pg_prove / restore-drill gates. SOQL is noted as a dialect relative only.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project skills data-postgresql-operate, data-postgresql-provision-read-role, dev-sql-tiger-style-apply-tiger-style'
+  basis: 'ADAPT — composition of the three named project skills into the app data-layer build shape; no third-party text carried over'
+  licence: 'MIT (project-authored); composed project skills carry their own licences'

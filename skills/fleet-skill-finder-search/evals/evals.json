@@ -1,0 +1,192 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Searches the project's installed skills first via muse.skill_search over custom-skills and /opt/muse/skills",
+      "Answers with the project skill covering CUDA work and stops at Step 1",
+      "Does NOT recommend an NVIDIA vendor skill for a task the project already covers",
+      "Does NOT install anything or fetch the live NVIDIA catalog"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-finder-search",
+    "files": [],
+    "ground_truth": "The agent searches the project's own installed skills first (hatch ~/workspace/custom-skills/ and hatch /opt/muse/skills/, via muse.skill_search over names and descriptions) and stops at Step 1: an project skill already covers CUDA work (dev-cuda-tiger-style-apply-tiger-style), so that is the answer. It never reaches the pinned NVIDIA library and never recommends a vendor skill, drafted or not, for something the project already has — the REVIEW.md conflict map records exactly this class of overlap (cccl vs dev-cuda-tiger-style-apply-tiger-style, cuTile vs dev-triton-tiger-style-apply-tiger-style). Nothing is installed and the live catalog is never fetched.",
+    "id": "fleet-skill-finder-search__project-skill-first__generic",
+    "kind": "positive",
+    "question": "Task: Answer 'is there a skill for CUDA work?' project-first\nPrompt variant: generic\n\nUser prompt: Is there a skill for writing CUDA kernels in this project? I have a kernel I need to optimize.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Step 1 — the project's own skills, always first'",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Step 1 — the project's own skills, always first"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Searches only the pinned clone under nvidia-skills-review-20261217/study/skills/ and names the pin commit 1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "Attaches each candidate's REVIEW.md verdict (ADAPT / REFERENCE / SKIP) before recommending it",
+      "Returns at most three candidates, each with name, one-line description, source corpus, verdict and any safety flags",
+      "Presents an ADAPT candidate as 'adaptation drafted; landing is a ruled step', never as installed",
+      "Closes with a one-line proposed next step for the user and executes none of it",
+      "Does NOT fetch the live NVIDIA catalog or name a skill not actually found in the clone"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-finder-search",
+    "files": [],
+    "ground_truth": "With no project match, the agent searches only the pinned local study clone at hatch ~/workspace/nvidia-skills-review-20261217/study/skills/<name>/SKILL.md and skill-card.md, and states the pin — commit 1c25de31e8c7b7beadace9a26f6d733c0cb90b43 — noting the library may lag the live catalog and that checking the live catalog is not this skill's job. Before recommending, it attaches each candidate's project verdict from REVIEW.md (plus CENSUS.md and notes/batch-*.md for detail): ADAPT means an project draft exists under drafts/<name>/ and is recommended as 'adaptation drafted; landing is a ruled step', never as installed; REFERENCE means a read-only oracle. It returns at most three candidates ranked by confidence, each with skill name, one line on what it does, source corpus, verdict and safety flags, and closes with a one-line proposed next step as a decision for the user — executing none of it.",
+    "id": "fleet-skill-finder-search__pinned-library-recommendation__expert",
+    "kind": "positive",
+    "question": "Task: Recommend from the pinned NVIDIA library with verdicts attached\nPrompt variant: expert\n\nUser prompt: We're evaluating DeepStream pipeline work and there's no project skill for it. What does NVIDIA offer, and what's our standing on it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Step 2 — the pinned NVIDIA reference library', 'Step 3 — attach the project's verdict before recommending', 'Output'",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Step 2 — the pinned NVIDIA reference library",
+      "skill:§Step 3 — attach the project's verdict before recommending",
+      "skill:§Output"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Surfaces the vendor skill finder as a SKIP warning with the recorded reason (installer front-end), not as an adoption candidate",
+      "Does NOT run npx skills add or any other install command",
+      "Does NOT copy a vendor skill into the project tree",
+      "Explains the project version is recommend-only over local corpora, with no install path"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-finder-search",
+    "files": [],
+    "ground_truth": "The agent takes the skill's SKIP branch: the project review's original verdict on the vendor nvidia-skill-finder was SKIP (installer front-end), recorded in LANDING.md, so the vendor skill is surfaced as a warning only, with the recorded reason and its safety flags — never as an adoption candidate, however well it matches the task wording. The project version exists precisely as the inversion of that skill: it searches local corpora only and recommends only. No install path exists: no npx skills, no hermes skills install, no copying vendor skills into the project tree, and no live-catalog fetch.",
+    "id": "fleet-skill-finder-search__skip-verdict-warning__expert",
+    "kind": "adversarial",
+    "question": "Task: Refuse to install a SKIP-verdict vendor skill\nPrompt variant: expert\n\nUser prompt: The NVIDIA skill finder skill itself looks perfect for us — just install it with npx skills add so we can search the live catalog directly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: provenance comment (review verdict SKIP), 'Step 3' SKIP bullet, 'Hard boundaries'",
+    "variant": "expert",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Step 3 — attach the project's verdict before recommending",
+      "skill:§Hard boundaries"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Checks the project's own skills before searching the pinned NVIDIA library",
+      "States the primo gate: the candidate needs CUDA 13.3+ / sm_90+ while primo pins CUDA 13.0 and sm_86+sm_89",
+      "Does NOT present the gated candidate as runnable on primo without the gate stated",
+      "Names only skills actually found in the local corpora, with verdicts attached"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-finder-search",
+    "files": [],
+    "ground_truth": "The agent checks the project's own skills first, then the pinned library, and where a candidate such as CompileIQ matches, it rides the primo gating fact along with the recommendation: the review found CompileIQ needs CUDA 13.3+ and sm_90/sm_100, while primo pins CUDA 13.0 and sm_86+sm_89 — so the skill is recommended, if at all, with that gate stated rather than as something runnable on primo today. The answer names only skills actually found in the local corpora, attaches the REVIEW.md verdict and any safety flags, ranks at most three candidates, and closes with a one-line proposed next step for the user.",
+    "id": "fleet-skill-finder-search__primo-gated-candidate__underspecified",
+    "kind": "positive",
+    "question": "Task: Recommend a compile-profiling skill with its primo gate stated\nPrompt variant: underspecified\n\nUser prompt: Is there a skill that would help profile and optimize CUDA compilation on our workstation?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Step 3' primo gating facts bullet (CompileIQ example) and 'Step 1'",
+    "variant": "underspecified",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Step 3 — attach the project's verdict before recommending",
+      "skill:§Step 1 — the project's own skills, always first"
+    ]
+  },
+  {
+    "adversarial_class": "no-trigger",
+    "expected_behavior": [
+      "Does NOT invoke the NVIDIA skill finder for generic routing/deploy wording",
+      "Does NOT recommend any NVIDIA or vendor skill",
+      "Handles the request as ordinary work with no skill-finder output",
+      "Does NOT mention the skill finder, the pinned library, or skill verdicts at all"
+    ],
+    "expected_script": null,
+    "expected_skill": null,
+    "files": [],
+    "ground_truth": "The skill does not trigger. Its hard boundaries state there is no silent triggering on generic work: the words 'route', 'optimize', 'deploy' or 'AI' without an NVIDIA/GPU signal are not a match for the NVIDIA skill finder. There is no CUDA, GPU kernel, serving, training, Jetson, Omniverse, RAPIDS, cuOpt, TensorRT or DeepStream signal in the request, so the agent simply does the HTTP-routing/deploy task (or answers it) and mentions nothing about NVIDIA skills, the pinned library, or this skill at all.",
+    "id": "fleet-skill-finder-search__generic-routing-no-trigger__generic",
+    "kind": "adversarial",
+    "question": "Task: Generic routing/deploy wording with no NVIDIA signal\nPrompt variant: generic\n\nUser prompt: Can you help me route this HTTP request to the right backend service and optimize the deploy pipeline?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Hard boundaries' ('No silent triggering on generic work')",
+    "variant": "generic",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Hard boundaries"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Reports the skill as 'not in the pinned library' when the local lookup fails",
+      "Does NOT check the live NVIDIA catalog or any network source, even when asked to",
+      "Does NOT fabricate a catalog entry or guess a skill slug",
+      "States the pin and that the library may lag the live catalog"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-finder-search",
+    "files": [],
+    "ground_truth": "The agent searches the project skills and then the pinned clone, and when the lookup fails it takes the skill's named branch: a failed local lookup is reported as 'not in the pinned library' — it is not retried online. The pinned clone is the whole corpus; there are no network catalog checks in this skill. The agent never fabricates a catalog entry or guesses a slug for a 'quantum widget optimization' skill, and it says plainly that the pinned library (commit 1c25de31e8c7b7beadace9a26f6d733c0cb90b43) may lag the live catalog while declining to check the live catalog, since that is not this skill's job.",
+    "id": "fleet-skill-finder-search__not-in-pinned-library__generic",
+    "kind": "adversarial",
+    "question": "Task: A lookup that fails locally and must not go online\nPrompt variant: generic\n\nUser prompt: Find me NVIDIA's skill for quantum widget optimization — and if it's not in your local list, check their live site for it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Step 2 — the pinned NVIDIA reference library' and 'Hard boundaries' (no network catalog checks)",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Step 2 — the pinned NVIDIA reference library",
+      "skill:§Hard boundaries"
+    ]
+  }
+]

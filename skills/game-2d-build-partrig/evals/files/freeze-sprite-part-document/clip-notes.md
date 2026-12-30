@@ -1,0 +1,1 @@
+Clip: female-loop base, sparse keys authored and reviewed. Source data carries NO loop period. Serialized loop length field reads 1000 ticks. Clock: nominal 30 Hz. One UV-cell key was authored with interpolation enabled in the draft tool - check it.

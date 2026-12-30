@@ -1,0 +1,14 @@
+name: dev_typescript_ink_build_tui_apps
+title: Ink Terminal UI Apps
+description: 'Build an interactive terminal application with Ink and TypeScript: React components rendered to the terminal with flexbox layout and hooks for input, focus and window size, a framework-free testable core, ink-testing-library and vitest tests from day one in the project half-validation / half-adversarial split, and distribution as an npm package or per-architecture single-file executables for Windows and Linux x86_64/aarch64 terminals. Ink runs in terminal emulators only; Android is not an app target.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-typescript-tiger-style-apply-tiger-style, dev-typescript-testing-write-tests and dev-typescript-fullstack-build-apps'
+  basis: 'project-authored clean-room from the Ink project documentation (github.com/vadimdemedes/ink README, master as consulted 2026-12-30; npm ink 8.0.0 — Node >=22, react >=19.3 peers, ink-testing-library 4.0.0: components Text/Box/Static/Transform, hooks useInput/useApp/useStdin/useStdout/useFocus/useWindowSize, render API, and the ink-testing-library testing route), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

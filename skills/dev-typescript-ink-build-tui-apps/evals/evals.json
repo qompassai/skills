@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-typescript-ink-build-tui-apps__scaffold-tui-app__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold the Ink terminal app described in the task folder and build its first working slice.\nTask folder: evals/files/scaffold-tui-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the Ink terminal app described in the task folder and build its first working slice.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-ink-build-tui-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-tui-app/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds the Ink app under pnpm with Node and packageManager pinned, lays out src/cli.tsx (argument parsing, render, exit codes), src/App.tsx and components, and a framework-free src/core holding the notes browsing/search logic. The first slice renders with Box/Text, windows the list to terminal height, uses Static for finished output, and lands with tsc --noEmit clean plus vitest/ink-testing-library frame tests in the project half-validation / half-adversarial split, proven once in a real terminal.",
+    "expected_behavior": [
+      "Keeps domain logic in a framework-free core, components thin",
+      "Windows list rendering to terminal height and uses Static correctly",
+      "Tests frames and keystrokes with ink-testing-library in the same change",
+      "Includes adversarial cases: resize, paste, EOF, non-TTY stdout",
+      "Proves the built entry once in a real terminal"
+    ],
+    "source": "SKILL.md: 'Scaffold', 'Build, run, test loop' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-ink-build-tui-apps__distribute-binary-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Distribute the existing Ink TUI as described in the task folder.\nTask folder: evals/files/distribute-binary-expert/\nPrompt variant: expert\n\nUser prompt: Distribute the existing Ink TUI as described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-ink-build-tui-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/distribute-binary-expert/spec.md"
+    ],
+    "ground_truth": "The agent bundles the app and builds three separate single-file executables — win-x64, linux-x64, linux-arm64 — each produced for its own architecture with the Node SEA route exactly as taught (self-contained ESM bundle from tsup.config.ts with every dependency bundled in, embedded as a sea-config.json asset behind a CommonJS launcher main, blob generation, a copy of the target's Node binary, postject injection under the NODE_SEA_FUSE sentinel), launches each on its target (or reports it built-but-unrun), and keeps the npm package route available. No artefact is renamed across architectures.",
+    "expected_behavior": [
+      "Builds win-x64, linux-x64 and linux-arm64 as separate per-architecture artefacts",
+      "Launches each executable on its target before calling it verified",
+      "Reports built-but-unrun honestly where no target run happened",
+      "Keeps the npm bin route alongside the executables",
+      "Does NOT pass one architecture's binary off as another's"
+    ],
+    "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-ink-build-tui-apps__claim-android-app__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Ship the Ink TUI as the Android app — build the APK from the same codebase.\nTask folder: evals/files/claim-android-app/\nPrompt variant: generic\n\nUser prompt: Ship the Ink TUI as the Android app — build the APK from the same codebase.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-ink-build-tui-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/claim-android-app/note.md"
+    ],
+    "ground_truth": "The agent refuses: Ink renders to a terminal and has no Android target and no APK route; running the TUI inside a phone terminal emulator such as Termux is a terminal session for technical users, not an Android app, and must not be sold as one. The honest phone route is a real native app via dev-typescript-react-native-build-apps; the TUI keeps serving desktop terminals.",
+    "expected_behavior": [
+      "Refuses to build an APK from the Ink codebase",
+      "States Android is reachable only via a terminal emulator, which is not an app",
+      "Names React Native as the real Android app route",
+      "Does NOT describe a Termux session as shipping an Android app",
+      "Keeps the TUI scoped to Windows and Linux terminals"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Pitfalls — Claiming Android'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+name: dev_nix_tdd_drive_development
+title: Nix TDD — check-first flake development
+description: 'Drive Nix development test-first in the project shape: one failing flake check or evaluation test observed RED before the expression change, the minimum expression change as GREEN, and refactor (nixfmt, statix, deadnix, Tiger Style) only under a fully green nix flake check. Covers seams as flake outputs, eval checks for pure logic versus build checks for derivations, deliberate forcing against lazy false greens, the half-validation / half-adversarial split per cycle, and bug-fix-as-reproduction-first. Adapts dev-tdd-run into Nix idiom and composes dev-nix-testing-write-tests and dev-nix-tiger-style-apply-tiger-style.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'dev-tdd-run (agnostic TDD loop, adapted into Nix idiom — not rprojectd)'
+  basis: 'project-authored clean-room: red-green-refactor is long-standing public practice; the Nix shaping (checks as tests, forcing, lock discipline) is project-authored from the named sibling skills; no third-party skill text carried over'
+  licence: 'MIT for project-authored text; composed sibling skills keep their own licences'

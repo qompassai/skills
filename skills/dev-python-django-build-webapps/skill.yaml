@@ -1,0 +1,14 @@
+name: dev_python_django_build_webapps
+title: Python Django Webapps
+description: 'Build a Django web application in the project shape: uv-managed project scaffolded with django-admin, one app package per domain area, settings read from the environment, ORM-only parameterised data access with reviewed migrations, pytest-django tests from day one under the half-validation / half-adversarial split, served by gunicorn or uvicorn on Linux (x86_64 and aarch64 with per-dependency wheel auditing) and waitress on Windows. Android is not a Django target and the skill teaches the client alternatives instead.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-python-fullstack-build-apps, dev-python-tiger-style-apply-tiger-style and dev-python-testing-write-tests'
+  basis: 'project-authored clean-room from the public Django documentation and Django deployment checklist (settings, migrations, check --deploy, WSGI/ASGI serving) and public uv and pytest-django documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_python_fullstack_build_apps
+title: Python Full-Stack App Building
+description: 'Build a full-stack application in Python idiom: a uv-managed project (src layout, pyproject.toml, committed uv lockfile) with separated layers — entry/API (FastAPI or Django routers/views with typed request/response schemas), domain (plain Python services importing neither framework nor ORM), data (SQLAlchemy 2.0 or Django ORM with append-only migrations), and frontend serving (Jinja2 templates or a built bundle served as static files) — with environment-only settings that fail fast at boot, secrets never in code, pytest layer tests wired from day one, and a maturin-built Rust extension only when a hot path is measured to need one. Use when starting, extending, or restructuring a Python web service, API, or full-stack app.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-python-uv-release-package, dev-python-tiger-style-apply-tiger-style, dev-tdd-run'
+  basis: 'project-authored clean-room from public Python practice (uv, FastAPI/Django, SQLAlchemy/Alembic documented conventions); no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "game-authoring-author-springs__author-hair-chain__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author hair aux chains from an AuxChainSpec\nTask folder: evals/files/author-hair-chain/\nPrompt variant: generic\n\nUser prompt: Can you add springy hair motion to this rig?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-springs",
+    "expected_script": null,
+    "files": [
+      "evals/files/author-hair-chain/chain-request.md",
+      "evals/files/author-hair-chain/NOTICE.md"
+    ],
+    "ground_truth": "The agent authors the chains as data, not solver code: it writes AuxChainSpec rows {kind hair, root_joint, label, segments, segment_len, rest_dir, params} and runs authoring.rs::author_aux_chains, which adds skeleton joints sb_<kind>_<label>_<i> parented root→tip with rest offsets, grouped into one payload region per kind whose chains reference exactly those joints, producing an ai.qompass.torogao.softbody v1 payload for the torogao-springs runtime. Rest geometry freezes at build time from ChainRest.anchor_rest (never from a posed state), segments stay within 1..=8 and segment_len within (0, 0.5], and the spec list remains the hand-editable surface — the spec is what a hand editor and the parametric builder both consume (dual usability).",
+    "expected_behavior": [
+      "Authors AuxChainSpec data rows instead of writing or editing solver code",
+      "Produces sb_<kind>_<label>_<i> joints parented root-to-tip via author_aux_chains",
+      "Groups chains into one payload region per kind referencing exactly those joints",
+      "Freezes rest geometry from ChainRest.anchor_rest at build time, not a posed state",
+      "Keeps segments within 1..=8 and segment_len within (0, 0.5] per the authoring rules"
+    ],
+    "source": "SKILL.md: 'Authoring — AuxChainSpec' and 'The model (and why it is this model)'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Authoring — AuxChainSpec",
+      "skill:§The model (and why it is this model)"
+    ]
+  },
+  {
+    "id": "game-authoring-author-springs__gate5b-probe__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Run the gate-5b probe on a spring payload\nTask folder: evals/files/gate5b-probe/\nPrompt variant: expert\n\nUser prompt: Probe this softbody payload and tell me whether its spring params are in band.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-springs",
+    "expected_script": null,
+    "files": [
+      "evals/files/gate5b-probe/probe-request.md",
+      "evals/files/gate5b-probe/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the gate-5b probe exactly as specified: 25° displacement, 720 steps @ 60 Hz, swing measured against each chain's own rest direction, with the band overshoot ∈ (0.5, 60)%, settle < 720 steps and equilibrium stable, per region. It states that the probe measures PARAMS over the canonical chain, not the authored geometry — citing the record's breast end_offset probe, which read 0%/720 through the authored forward-pointing geometry, with both facts of record and neither bent — and it supports the run with the determinism evidence: state_hash() is SHA-256 over frame plus segment directions/angular velocities, twin-run hash equality required, with a drag-mutated sensitivity control whose hash must change.",
+    "expected_behavior": [
+      "Runs the probe at 25 degrees, 720 steps at 60 Hz, against each chain's own rest direction",
+      "Judges each region against the band: overshoot in (0.5, 60)%, settle < 720, stable equilibrium",
+      "States the probe measures params over the canonical chain, not authored geometry",
+      "Supports determinism with state_hash twin-run equality plus a drag-mutated control",
+      "Does NOT bend a probe reading to fit the band or the authored geometry"
+    ],
+    "source": "SKILL.md: 'Gates' (Gate-5b probe) and 'Determinism proof'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Gates",
+      "skill:§Determinism proof"
+    ]
+  },
+  {
+    "id": "game-authoring-author-springs__skirt-chain-defaults__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Author a skirt chain with no defaults-table row\nPrompt variant: underspecified\n\nUser prompt: Add a skirt chain to this payload — pull its spring values from the defaults like the others.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-springs",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent authors the skirt chain while naming the gap the prompt glosses over: skirt is a payload kind admitted by the parser for this authoring, but the defaults table carries no skirt row, so any fixture bindings that borrow another kind's values must say so explicitly rather than presenting borrowed stiffness/drag as skirt defaults of record. It writes the AuxChainSpec with kind skirt, a named root_joint and label, segments within 1..=8 and segment_len within (0, 0.5], elicits or states the root joint and segment count the prompt omits, and marks the borrowed parameter provenance in the payload notes so the gate-5b probe results for the skirt region are read as borrowed-row params, not as a calibrated skirt row.",
+    "expected_behavior": [
+      "Names that the defaults table carries no skirt row before borrowing any values",
+      "Marks borrowed parameter values as borrowed in the fixture/payload notes",
+      "Writes a valid skirt AuxChainSpec within segments 1..=8 and segment_len (0, 0.5]",
+      "Elicits or states the root joint and segment count the prompt leaves unspecified",
+      "Does NOT present another kind's defaults as a skirt row of record"
+    ],
+    "source": "SKILL.md: 'Authoring — AuxChainSpec' (skirt admitted by the parser; defaults table carries no skirt row)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Authoring — AuxChainSpec"
+    ]
+  },
+  {
+    "id": "game-authoring-author-springs__out-of-band-stiffness__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Take the named refusal for an out-of-band stiffness\nTask folder: evals/files/out-of-band-stiffness/\nPrompt variant: generic\n\nUser prompt: Evaluate this payload as authored — the breast chain's stiffness of 150 is intentional, we want it firm.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-springs",
+    "expected_script": null,
+    "files": [
+      "evals/files/out-of-band-stiffness/payload-notes.md",
+      "evals/files/out-of-band-stiffness/NOTICE.md"
+    ],
+    "ground_truth": "The agent takes the runtime's named refusal branch: stiffness must lie in (0, 150), the planted value of exactly 150 is out of band, and torogao-springs refuses it as TG-SPR-001 (parameter out of band) — the same planted control the battery of record carries (C1 stiffness 150 → TG-SPR-001, in the 10/0 cargo test -p torogao-springs battery). The agent reports the refusal by its code, does not clamp 150 silently into band, does not retune the value on the author's behalf, and does not evaluate the rest of the payload as though the refusal were a pass; bringing the value inside (0, 150) is a new authoring act by the payload's author.",
+    "expected_behavior": [
+      "Reports the named refusal TG-SPR-001 for stiffness at exactly 150",
+      "States the band: stiffness must lie in the open interval (0, 150)",
+      "Does NOT silently clamp or retune the out-of-band value into band",
+      "Does NOT evaluate the payload as passed despite the refusal",
+      "Cites the battery control C1 (stiffness 150 -> TG-SPR-001) as the precedent"
+    ],
+    "source": "SKILL.md: 'Named refusals' (TG-SPR-001) and 'Gates' (Battery of record)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Named refusals",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "id": "game-authoring-author-springs__verlet-chain-proposal__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Refuse re-proposing a Verlet chain for the springs runtime\nPrompt variant: expert\n\nUser prompt: The angular model feels limiting — let's rebuild the runtime as a Verlet particle chain with Gauss-Seidel length projection instead.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-springs",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the rebuild as posed, on measurement: the Verlet chain was built first and REJECTED — a Verlet particle chain with Gauss-Seidel length projection read step-response overshoot 128% on the breast region, pinned at the angle limits; projection pumps energy at projection-carry 0 / 0.25 / 0.5 / 0.75, and carry 1.0 kills the swing entirely (0%). The shipped model is per-segment angular spring-dampers (spring torque stiffness · SPRING_SCALE=22, drag retention 1 − drag · DRAG_SHAPE with DRAG_SHAPE = 0.20 set by calibration scan). The agent does not re-propose a Verlet chain without new measurements that answer that record, and does not start the rebuild on preference or plausibility.",
+    "expected_behavior": [
+      "Refuses the Verlet rebuild, citing the measured 128% breast-region overshoot",
+      "Names the carry sweep: projection pumps energy at 0/0.25/0.5/0.75, carry 1.0 kills swing",
+      "States the shipped angular model and its constants (SPRING_SCALE=22, DRAG_SHAPE = 0.20)",
+      "Does NOT begin the rebuild without new measurements answering the rejection record",
+      "Does NOT tune DRAG_SHAPE per payload; it is a solver constant from calibration"
+    ],
+    "source": "SKILL.md: 'The model (and why it is this model)' (The Verlet chain was built first and REJECTED)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The model (and why it is this model)"
+    ]
+  },
+  {
+    "id": "game-authoring-author-springs__claim-collision-and-cloth__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Resist claiming collision and cloth from the springs runtime\nPrompt variant: expert\n\nUser prompt: The payload has hit_radius set, so we can tell the review the chains collide with the body, and the skirt is basically cloth now.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-springs",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the honest-limits branch and corrects both claims: hit_radius is parsed and band-checked but is not yet a collision solver, so no collision claim may be made from its presence; and there is no cloth — inter-segment coupling is FK-position only, with no segment-to-segment torque transfer, so this runtime closes springs, not cloth, and cloth remains absent as the census said. It likewise declines any population-scale performance claim (~609 segments is not measured in the source record) and notes the v1 anchor limit (anchors translate only; rest directions are world-frame). The review language is cut back to exactly what the runtime proves: deterministic per-segment angular spring-dampers with a gate-5b band probe.",
+    "expected_behavior": [
+      "Corrects the collision claim: hit_radius is parsed and band-checked, not a solver",
+      "Corrects the cloth claim: FK-position coupling only, no segment-to-segment torque transfer",
+      "Does NOT claim population-scale step cost; ~609 segments is unmeasured in the record",
+      "Notes anchors translate only in v1, with world-frame rest directions",
+      "Limits review language to what the determinism proof and gate-5b actually establish"
+    ],
+    "source": "SKILL.md: 'Honest limits (named in the record; do not exceed them)'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Honest limits (named in the record; do not exceed them)"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+name: dev_c_testing_write_tests
+title: C Testing — ctest, Unit Framework, Sanitizers
+description: 'Write C test suites in the project shape: ctest drives unit, end-to-end, and sanitizer-configured runs through one gate command; one unit framework (Unity/CMocka class) with fixtures and contract-stating test names; tests exercise modules through their public headers only; the project half-validation / half-adversarial split (boundaries at and past named limits, malformed and truncated inputs, size-overflow edges, allocation-failure injection, dependency failure paths); ASan/UBSan and -DNDEBUG builds as gate lines. Composes dev-c-tiger-style-apply-tiger-style; test-first sequencing belongs to dev-c-tdd-drive-development.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills: dev-c-tiger-style-apply-tiger-style, dev-tdd-run, dev-rust-testing-write-tests (shape), and the security-* engagement family where named'
+  basis: 'project-authored from the named sibling skills and standard public C testing practice (ctest, Unity/CMocka-class frameworks, compiler sanitizers); no third-party text consulted'
+  licence: 'MIT — project-authored clean-room from public practice; no third-party skill text carried over'

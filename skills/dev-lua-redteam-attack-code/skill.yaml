@@ -1,0 +1,14 @@
+name: dev_lua_redteam_attack_code
+title: Lua Red Team — Attack the user's Own Lua
+description: 'Red-team the user''s own Lua under written authorization: the Lua threat model (sandbox escapes, load/loadstring and bytecode surfaces, debug-library and FFI reach, hostile metatables, resource exhaustion, memory analysis, the AI-agent embedded-interpreter pattern), the attack harness in Lua pentest idiom, reproduction-first evidence discipline, and the rule that every attack class pairs with its defence entry and a regression spec. Composes dev-lua-pentest-script-engagements, dev-lua-ai-agent-assess-threats, the dev-lua-*-defend* set, and the security-* engagement family.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project skills dev-lua-pentest-script-engagements, dev-lua-ai-agent-assess-threats, dev-lua-interpreter-defend-against-abuse, dev-lua-memory-analysis-defend, dev-lua-ai-agent-defend-against-malware, dev-lua-autonomous-agent-defend'
+  basis: 'project-authored adaptation of the named project skills toward red-teaming the user''s own Lua, under the security-* engagement method; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

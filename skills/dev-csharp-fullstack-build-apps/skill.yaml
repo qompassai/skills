@@ -1,0 +1,14 @@
+name: dev_csharp_fullstack_build_apps
+title: Local C# Full-Stack Build
+description: 'Build full-stack C# applications end to end: ASP.NET Core service, client, and data layer in C# idiom with dotnet tooling, an explicit layered solution shape, EF Core data access with checked-in migrations, configuration and secrets discipline, tests wired in from day one, and bounded locked dotnet build/test gates. Composes C# Tiger Style, and the Unity Tiger Style skill when a Unity client is in scope.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-csharp-tiger-style-apply-tiger-style and dev-csharp-unity-apply-tiger-style'
+  basis: 'project-authored clean-room from public .NET practice and the named sibling skills; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

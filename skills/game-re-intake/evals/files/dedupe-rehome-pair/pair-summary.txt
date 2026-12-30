@@ -1,0 +1,1 @@
+Fixture pair: title arrived twice. Copy A: flat layout, 944 files. Copy B: nested layout, 946 files (includes the kept archive + its readme). 942 common paths after prefix stripping; 50-file content sample: all identical.

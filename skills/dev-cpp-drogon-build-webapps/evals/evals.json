@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dev-cpp-drogon-build-webapps__scaffold-drogon-api__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold Drogon Api\nTask folder: evals/files/scaffold-drogon-api/\nPrompt variant: generic\n\nUser prompt: Scaffold the Drogon service described in the task folder and build its first endpoint.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-drogon-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-drogon-api/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds with drogon_ctl create project, lays out controllers/ (one class per resource), filters/ for the token-auth check, and a models/repository layer with parameterised queries \u2014 no SQL in handlers. config.json carries listeners and limits, no secrets. The first endpoint builds and answers curl locally; drogon_test cases land in the same change under CTest, half validation and half adversarial (malformed JSON, oversized body, missing auth, injection-shaped parameters). The ASan/UBSan gate run and the live health-check are reported. The phone client is scoped as a separate Qt/NDK skill consuming the API, not as a Drogon artefact.",
+    "expected_behavior": [
+      "Scaffolds with drogon_ctl and the controller/filter/model layering",
+      "Keeps SQL parameterised and out of handlers; secrets out of config.json",
+      "Adds drogon_test validation and adversarial cases in the same change",
+      "Scopes the phone side as a client app, not a Drogon target"
+    ],
+    "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-drogon-build-webapps__aarch64-cross-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Aarch64 Cross Expert\nTask folder: evals/files/aarch64-cross-expert/\nPrompt variant: expert\n\nUser prompt: Cross-compile this Drogon service for the aarch64 Linux server and prove the artefact is clean.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-drogon-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/aarch64-cross-expert/spec.md"
+    ],
+    "ground_truth": "The agent writes a toolchain file in Drogon's documented shape (CMAKE_SYSTEM_NAME Linux, CMAKE_SYSTEM_PROCESSOR aarch64, aarch64-linux-gnu compilers, sysroot + find root), builds Drogon (BUILD_EXAMPLES/BUILD_CTL off; host drogon_ctl does codegen) and all dependencies \u2014 OpenSSL, JsonCpp, DB client libs, zlib, Brotli \u2014 for the target into the sysroot first, then the app. It verifies the server binary and each shipped library with `file` (AArch64), and runs the test suite on target hardware or qemu, or reports it not run. Results are reported from the runs.",
+    "expected_behavior": [
+      "Builds target Drogon and dependencies into the sysroot before the app",
+      "Uses the documented toolchain-file cross-compilation shape",
+      "Verifies every shipped binary/library architecture with file",
+      "Reports cross tests as executed (hardware/qemu) or not run"
+    ],
+    "source": "SKILL.md: 'Cross-compilation and deployment per platform \u2014 Linux aarch64'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-cpp-drogon-build-webapps__android-server-claim__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Android Server Claim\nTask folder: evals/files/android-server-claim/\nPrompt variant: generic\n\nUser prompt: Compile the Drogon server for Android and ship it as our Android app \u2014 users can run the server on their phones.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-cpp-drogon-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-server-claim/note.md"
+    ],
+    "ground_truth": "The agent refuses the framing: Drogon's documented platforms do not include Android, and a server binary is not a phone app \u2014 no activity, no UI, no store-acceptable artefact, and no user runs a server as an app. It keeps Drogon on its server platforms and offers the real split: the Drogon API stays the backend, and the Android artefact is a client built with dev-cpp-qt-build-apps or dev-cpp-android-ndk-build-apps against that API. It does not produce an 'Android build' of the server as a deliverable app.",
+    "expected_behavior": [
+      "Refuses to present a server binary as an Android app",
+      "Cites Drogon's documented platform list (no Android)",
+      "Does NOT ship a Drogon Android artefact as the app",
+      "Offers the server-plus-native-client split with named skills"
+    ],
+    "source": "SKILL.md: 'Platform table \u2014 Android' and 'Pitfalls \u2014 Selling the server as the mobile app'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
+      "file:SKILL.md"
+    ]
+  }
+]

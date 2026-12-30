@@ -1,0 +1,14 @@
+name: dev_powershell_redteam_attack_code
+title: PowerShell Red Team — Attack Own Code
+description: 'Adversarially test the user''s own PowerShell scripts and modules: write a per-target threat model, then execute attacks for command and argument injection through parameters, credential exposure in code/logs/transcripts/command lines, execution-policy and constrained-language misconceptions, remoting and JEA abuse surfaces, unsafe path handling, and untrusted deserialization. Attacks run as a separate Pester security suite against authorised targets only, with synthetic canary fixtures and full evidence discipline (input, command, observed effect, contract violated). Composes the security-engagement family for authorisation and reporting; findings hand off as failing attack tests to a test-led fix. Use when red-teaming, hardening-reviewing, or pre-release testing the user''s own PowerShell.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project-authored; composes security-engagement-govern-run, security-redteam-hackerone-run, security-wstg-run-checklist, security-source-first-audit-run, and the defended standard dev-powershell-tiger-style-apply-tiger-style'
+  basis: 'project-authored clean-room from public practice (OWASP-class injection and exposure categories, PowerShell remoting/JEA and constrained-language documentation) written in project words; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

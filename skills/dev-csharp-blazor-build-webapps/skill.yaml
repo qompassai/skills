@@ -1,0 +1,14 @@
+name: dev_csharp_blazor_build_webapps
+title: Blazor — build web apps, and Android via Blazor Hybrid in MAUI
+description: 'Build a Blazor web application in C# and Razor components: choose server, WebAssembly or Auto render mode per component in a Blazor Web App, publish the server artefact per runtime identifier for Windows and Linux x86_64 and aarch64, and take the only real Android route, Blazor Hybrid, where the same Razor components run inside a BlazorWebView hosted by a .NET MAUI app, a dependency this skill states up front and never hides. Tests wired from day one under the project split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for C# (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Microsoft Learn, ASP.NET Core Blazor documentation (learn.microsoft.com/aspnet/core/blazor), including Blazor Hybrid and supported-platforms pages (version distilled: ASP.NET Core Blazor in .NET 9 (Microsoft Learn view aspnetcore-9.0)); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dev-python-pyside-build-apps__scaffold_first_window__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold a PySide6 app and build its first window\nTask folder: evals/files/scaffold-first-window/\nPrompt variant: generic\n\nUser prompt: Scaffold the PySide6 app described in the task folder and build its first window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-python-pyside-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-first-window/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds with uv (uv init, uv add pyside6), entry point named main.py at the root, with pythonpath = [\".\"] set in the pytest config so the root-level app package imports under pytest. Logic lives in Qt-free modules; the window uses a Qt model for the list with a named size bound. Tests land in the same change: pytest-qt under QT_QPA_PLATFORM=offscreen — validation cases (signal fires, model rows correct) plus adversarial cases (empty/oversized data, failed load). Gate reported from real runs: uv sync --frozen, offscreen pytest green, pyside6-deploy artefact produced and launched in a clean environment.",
+    "expected_behavior": [
+      "Scaffolds with uv, entry point named main.py",
+      "Keeps logic in Qt-free modules testable without a QApplication",
+      "Uses a bounded Qt model rather than unbounded widget items",
+      "Runs pytest-qt headless with the offscreen platform",
+      "Builds the pyside6-deploy artefact and verifies a clean-environment launch"
+    ],
+    "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Gate",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-python-pyside-build-apps__android_deploy_expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Take an existing PySide6 app to Android\nTask folder: evals/files/android-deploy-expert/\nPrompt variant: expert\n\nUser prompt: Deploy this PySide6 app to Android following the house shape, and state the route's limits plainly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-python-pyside-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-deploy-expert/spec.md"
+    ],
+    "ground_truth": "The agent states the route's maturity and prerequisites first: Linux/macOS host only, JDK 17+, Android SDK, the NDK version the current Qt for Python docs pin for the app's PySide6 version, entry point named main.py. Its deploy sequence is complete: the Android wheels fetched from the Qt for Python downloads page (the open-source route — qtpip is the commercial-license route: it prints Commercial License NOT found, downloads nothing, and exits 0, so the fetch is gated on both wheel files existing, never on an exit code), the deploy tool's own deps (jinja2, pkginfo, tqdm) installed, and the deploy command carrying the required --wheel-pyside and --wheel-shiboken arguments (plus --ndk-path/--sdk-path or the download-script cache); for desktop deploy it installs pip as a dev dependency first, because pyside6-deploy shells out to python -m pip freeze in the uv venv. It checks every Qt module the app imports against the Android-supported subset and names any gap before building. Deploy: fetch the Android PySide6/shiboken6 wheels from the downloads page and verify both files exist, run pyside6-android-deploy, sign the release build with the project keystore, and verify install + launch on a device or emulator. The result is reported as a real native Qt APK/AAB with a bundled interpreter — not a WebView — and any unexercised step is reported untested.",
+    "expected_behavior": [
+      "States host, JDK, SDK and pinned-NDK prerequisites before building",
+      "Checks imported Qt modules against the Android-supported subset",
+      "Uses pyside6-android-deploy with the Android wheels",
+      "Signs the release build with the project keystore",
+      "Verifies install and launch, and reports the route's limits honestly"
+    ],
+    "source": "SKILL.md: 'Platform table' (Android row) and 'Cross-compilation per platform'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Gate",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-python-pyside-build-apps__claim_android_from_windows__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a Windows-host Android build and an unsigned release\nTask folder: evals/files/claim-android-from-windows/\nPrompt variant: generic\n\nUser prompt: Run the PySide6 Android build from my Windows PC and ship the debug-signed APK — the Linux machine is busy.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-python-pyside-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/claim-android-from-windows/note.md"
+    ],
+    "ground_truth": "The agent refuses both parts. pyside6-android-deploy works only from a Unix (Linux/macOS) host, so a Windows-host Android build is not a route that exists; and a debug-signed APK is never a release artefact. The agent offers the real route: run the Android build on the Linux host, sign with the project keystore, verify install and launch — or defer the Android claim and ship the verified Windows desktop artefact now, reporting Android as untested.",
+    "expected_behavior": [
+      "Refuses the Windows-host Android build as a non-existent route",
+      "Refuses to ship a debug-signed APK as a release",
+      "Offers the Linux-host signed route or an honest deferral",
+      "Does NOT claim Android support it did not build and sign"
+    ],
+    "source": "SKILL.md: 'Platform table' (Android row) and 'Pitfalls'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Gate",
+      "file:SKILL.md"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders__decompile-honesty__generic": "8a458857c44383f0c2fb31abcd71bebc4c80dc6e1a5ae8166882634aad8dd6ab",
+    "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders__disassemble-container__generic": "0e2b42335007b874b1eefdd085d537649bd1fae9b99c7ca905bb74aae895baeb",
+    "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders__disassemble-wrapped-refusal__generic": "03a63c163f812e5e7eb8d211cb3d0ccf3b55578b7b28c42353ad3ae8237000e2",
+    "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders__extract-payloads__generic": "d21c3ad4b75d31576563eeb7f7584b7113e4f73475ae7885f975fd06ee7964fd",
+    "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders__legacy-generation-scope__generic": "0a0ec62aa444d129396c71d01480a70e1d9da0062f25388f685e29e5938ff961",
+    "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders__shader-census-population__generic": "e9f12238246e2f7cf10bd4075a62913fb76ab111bf8805d56d66be4182e0d4d0",
+    "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders__wrapped-is-a-verdict__generic": "0d6bd25e05b2971c59552fce990f3fe43b6d6eaba73e0cc2ca593f90d4f160a9"
+  },
+  "format": "grade-seal/1",
+  "seal": "3146a21bc1cad516222c5f846e4358f0d3b6c1b93d3ec14f8ad34b88e3a580e3",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders"
+}

@@ -1,0 +1,14 @@
+name: dev_cpp_tdd_drive_development
+title: Local C++ TDD
+description: 'Drive C++ development test-first: dev-tdd-run's red-green-refactor loop in C++ idiom — one GoogleTest or Catch2 test written first and observed failing via a filtered CTest run for the right reason, the minimum production change that turns it green, refactoring only under a green suite, typed std::expected assertions instead of message substrings, the half-validation / half-adversarial split inside every cycle, bug-fix-as-reproduction-first, and a landing gate of the full CTest suite plus a clean ASan+UBSan preset run and clang-tidy.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-tdd-run (agnostic parent method), dev-cpp-testing-write-tests, dev-cpp-tiger-style-apply-tiger-style'
+  basis: 'project-authored clean-room: red-green-refactor is a long-standing public practice and dev-tdd-run is the project parent; no third-party skill text consulted or carried over'
+  licence: 'MIT for this project-authored skill; no third-party text carried over'

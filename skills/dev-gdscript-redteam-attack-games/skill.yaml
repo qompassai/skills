@@ -1,0 +1,14 @@
+name: dev_gdscript_redteam_attack_games
+title: GDScript Red Team — Attacking Own Godot Games
+description: 'Adversarially test the user''s own Godot 4 games and apps: save and state tampering (edited user:// saves, replayed old versions, corrupted dictionaries, checksum limits stated honestly), RPC and network abuse from a hostile peer (unauthenticated any_peer calls, forged identity assumptions, replicated-state spoofing, call flooding), and resource and script injection (untrusted .tres or .pck loading, load() of user-controlled paths, Expression evaluation of external strings, OS.execute argument injection). Composes the security-* engagement family for scope and method; evidence discipline throughout — reproduce first on an isolated copy, record build identifier and exact steps, rate the finding, name its fix surface. Own builds only, never third-party games or live services.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'none — project-authored for the language-skills programme (20261229); composes the project security-* engagement family at run time'
+  basis: 'project-authored clean-room from public Godot 4 documentation (multiplayer RPC, ResourceLoader, Expression, OS) and OWASP-class game/network threat categories, stated in project words; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

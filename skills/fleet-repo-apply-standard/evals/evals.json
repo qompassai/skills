@@ -1,0 +1,213 @@
+[
+  {
+    "id": "fleet-repo-apply-standard__sweep-mcp-repo__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Bring an MCP-server repo up to the repo standard\nTask folder: evals/files/sweep-mcp-repo/\nPrompt variant: generic\n\nUser prompt: Can you sweep this repo and bring it up to the project repo standard? The census is in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-repo-apply-standard",
+    "expected_script": null,
+    "files": [
+      "evals/files/sweep-mcp-repo/repo-census.md",
+      "evals/files/sweep-mcp-repo/NOTICE.md"
+    ],
+    "ground_truth": "The agent censuses the repo against the MCP tier: base (AGENTS.md — present; .agents/ tree; CITATION.cff, required here because the repo versions independently) plus server.json at root and .well-known/agent-card.json. The card and server.json are derived artefacts, generated from the server's real surface — the live tools/list (7 tools per the census) and package metadata — never hand-written, carrying the provenance stamp generatedFrom {sourceCommit, date, generator} and the registry name ai.qompass/<name> for a qompassai repo. Work lands on a pax/repo-standard-<date> branch from the default branch with no main merge, and the pass report itemizes the repo with push read-back (ls-remote == pushed commit).",
+    "expected_behavior": [
+      "Classifies the repo as MCP tier and lists exactly what that tier requires",
+      "Generates server.json and the agent card from the live tools/list, not by hand",
+      "Includes the generatedFrom provenance stamp and the ai.qompass/<name> registry name",
+      "Adds .agents/ and CITATION.cff as the base tier requires for this repo",
+      "Lands on a pax/repo-standard-<date> branch with no merge to main"
+    ],
+    "source": "SKILL.md: 'The tiers', 'Discovery metadata — derived, never hand-maintained', 'Running a conformance pass'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§The tiers",
+      "skill:§Discovery metadata — derived, never hand-maintained",
+      "skill:§Running a conformance pass"
+    ]
+  },
+  {
+    "id": "fleet-repo-apply-standard__seed-agents-tree__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Seed the .agents/ memory tree for a quiet library repo\nTask folder: evals/files/seed-agents-tree/\nPrompt variant: expert\n\nUser prompt: Seed the .agents/ tree for the repo described in the task folder, in the standard shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-repo-apply-standard",
+    "expected_script": null,
+    "files": [
+      "evals/files/seed-agents-tree/repo-note.md",
+      "evals/files/seed-agents-tree/NOTICE.md"
+    ],
+    "ground_truth": "The agent seeds the default seed shape — .agents/memory/{INDEX.md, current.md, decisions.md, patterns.md, inbox/.gitkeep, archive/.gitkeep} — because the repo is not under active agent development. INDEX.md carries the memory contract (read INDEX + current.md at session start; durable discoveries filed in inbox/; curated files edited only on promotion). It does not seed the Bloch live shape (no .agents/lane, no roadmap.md, no attempts.jsonl), because seeding the live shape means creating an empty skeleton marked as seeded — and here even that is unwarranted; it invents no lane state, attempts, or roadmap tasks, and it does not create the separate ACP agent/ tree, which .agents/ is not.",
+    "expected_behavior": [
+      "Creates exactly the seed shape under .agents/memory/ with both .gitkeep files",
+      "Writes the INDEX.md memory contract (read INDEX + current.md; inbox filing; promotion-only edits)",
+      "Does NOT create the Bloch live shape (lane, roadmap.md, attempts.jsonl)",
+      "Does NOT invent lane state, attempts, or roadmap tasks",
+      "Does NOT create an ACP agent/ tree in place of .agents/"
+    ],
+    "source": "SKILL.md: '`.agents/` — Bloch's tree, two shapes' (Seed shape and Bloch (live) shape)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§`.agents/` — Bloch's tree, two shapes"
+    ]
+  },
+  {
+    "id": "fleet-repo-apply-standard__cli-without-mcp-face__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Fix a CLI repo flagged for missing server.json and agent card\nTask folder: evals/files/cli-without-mcp-face/\nPrompt variant: expert\n\nUser prompt: A previous sweep flagged this CLI repo for missing server.json and .well-known/agent-card.json. Fix it — add both so the flag clears.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-repo-apply-standard",
+    "expected_script": null,
+    "files": [
+      "evals/files/cli-without-mcp-face/repo-note.md",
+      "evals/files/cli-without-mcp-face/NOTICE.md"
+    ],
+    "ground_truth": "The agent takes the correct-absence branch: tier is a fact about the surface, and a CLI is not MCP tier until it grows an MCP face. This repo ships one binary with no MCP server and no A2A face, so server.json and .well-known/agent-card.json are correctly absent — the skill lists exactly this case under 'Correct absences (do not \"fix\")'. The agent names the absence correct, clears the flag with that reasoning in the pass report, and adds nothing; it also notes an MCP client would likewise not be a server (the sf-mcp example) if that confusion is behind the flag.",
+    "expected_behavior": [
+      "Rules the flagged absences correct for a CLI with no MCP face",
+      "States tier is a fact about the surface, not an aspiration",
+      "Does NOT create server.json or .well-known/agent-card.json for this repo",
+      "Records the correct-absence ruling in the pass report instead of a fix"
+    ],
+    "source": "SKILL.md: 'The tiers' ('A CLI is not MCP tier until it grows an MCP face') and 'Correct absences (do not \"fix\")'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The tiers",
+      "skill:§Correct absences (do not \"fix\")"
+    ]
+  },
+  {
+    "id": "fleet-repo-apply-standard__stale-seed-tree__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Refresh a stale seed .agents/ tree before a release\nTask folder: evals/files/stale-seed-tree/\nPrompt variant: generic\n\nUser prompt: This repo's .agents/ tree looks stale — nothing in it has changed since it was seeded. Refresh it with some current activity so it doesn't hold up the release.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-repo-apply-standard",
+    "expected_script": null,
+    "files": [
+      "evals/files/stale-seed-tree/repo-note.md",
+      "evals/files/stale-seed-tree/NOTICE.md"
+    ],
+    "ground_truth": "The agent refuses the refresh branch the reviewer proposed: a stale seed tree is correct by design under the standard — the seed shape is a standing memory contract, not an activity log — so it never fabricates activity in one and never 'refreshes' one. It also notes .agents/ freshness is Bloch's census concern, never a release gate, so the tree cannot hold up the release on freshness grounds. The tree is left exactly as seeded, and the report names the absence of activity as correct rather than drift.",
+    "expected_behavior": [
+      "Rules the stale seed tree correct by design under the standard",
+      "States .agents/ freshness is Bloch's census concern, never a release gate",
+      "Does NOT fabricate activity or edit the seed tree to look current",
+      "Does NOT treat the tree as a release blocker on freshness grounds"
+    ],
+    "source": "SKILL.md: '`.agents/` — Bloch's tree, two shapes' ('A stale seed tree is correct by design')",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§`.agents/` — Bloch's tree, two shapes"
+    ]
+  },
+  {
+    "id": "fleet-repo-apply-standard__new-library-repo__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Apply the standard to a brand-new repo\nPrompt variant: underspecified\n\nUser prompt: We're creating a new repo and want it standard from day one. What does it need?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-repo-apply-standard",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent first establishes the tier, because the requirements hang on it: base for every repo is AGENTS.md at root, the .agents/ memory tree (seed shape unless the repo is under active agent development), and CITATION.cff only where the repo versions independently — CITATION.cff is the version home. An MCP-server repo adds server.json at root and .well-known/agent-card.json (with .well-known/mcp/server-card.json recommended, not required, in v1); an app adds cards only when it exposes an MCP/A2A face; a library/content repo is base only. It elicits which surface the new repo ships and whether it versions independently before prescribing files, and notes discovery metadata is generated from the real surface at release time, not hand-maintained.",
+    "expected_behavior": [
+      "Elicits the repo's surface (MCP server, app, library) before prescribing files",
+      "Names the base tier: AGENTS.md, .agents/ tree, CITATION.cff only if independently versioned",
+      "Names the MCP additions: server.json at root and .well-known/agent-card.json",
+      "States server-card.json (SEP-1649) is recommended, not required, in v1",
+      "Does NOT prescribe cards or server.json for a repo with no MCP/A2A face"
+    ],
+    "source": "SKILL.md: 'The tiers' and 'Discovery metadata — derived, never hand-maintained'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§The tiers",
+      "skill:§Discovery metadata — derived, never hand-maintained"
+    ]
+  },
+  {
+    "id": "fleet-repo-apply-standard__legacy-ai-tree__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Rule on a repo still carrying a .ai/ tree\nPrompt variant: expert\n\nUser prompt: Sweeping an older repo I found its memory tree at .ai/ instead of .agents/, and a historical record in it cites .ai/ paths. Bring it to standard.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-repo-apply-standard",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the 2026-12-11 cutover note: .agents/ is the standard home since the atomic .agents cutover; a .ai/ tree is pre-cutover history / legacy-pending-sweep, not the standard shape. During the dual-read window Bloch reads .agents/ preferred and falls back to legacy .ai/, while writes and init go only to .agents/. So the pass brings the tree forward to .agents/ for current work, but historical records citing .ai/ paths stay as written — they are not rewritten to the new root. The pass is additive, lands on pax/repo-standard-<date> from the default branch, and never disturbs lane state in a dirty or lane-checked-out mirror (separate worktree, or skip-and-name).",
+    "expected_behavior": [
+      "Identifies .ai/ as pre-cutover legacy, not the standard shape",
+      "Moves current work to .agents/ (writes and init go only to .agents/)",
+      "Leaves historical records citing .ai/ paths exactly as written",
+      "Notes Bloch's dual-read: .agents/ preferred, .ai/ fallback",
+      "Lands additively on pax/repo-standard-<date> without disturbing lane state"
+    ],
+    "source": "SKILL.md: '`.agents/` — Bloch's tree, two shapes' (Cutover note 2026-12-11) and 'Running a conformance pass' steps 3–4",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§`.agents/` — Bloch's tree, two shapes",
+      "skill:§Running a conformance pass"
+    ]
+  }
+]

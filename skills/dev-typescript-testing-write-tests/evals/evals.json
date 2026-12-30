@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-typescript-testing-write-tests__write-suite-for-endpoint__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write the test suite for a TypeScript endpoint\nTask folder: evals/files/write-suite-for-endpoint/\nPrompt variant: generic\n\nUser prompt: Write the tests for the endpoint described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/write-suite-for-endpoint/brief.md"
+    ],
+    "ground_truth": "The agent writes vitest tests at the right layers: unit tests for the domain rule and integration tests driving the handler through the framework's in-process test client against a real test store, mocking nothing the project owns. Cases follow the project split and the count is stated: validation cases (happy path, each documented variant, the boundary value that passes) matched by adversarial cases (empty and wrong-typed fields, the title at TITLE_MAX and at TITLE_MAX + 1, malformed JSON, an oversized payload, a duplicate submission, the store-failure path). Every promise is awaited, rejections asserted explicitly, test data isolated per test, and assertions are on outputs, status codes and typed error codes \u2014 not call counts. Gate: vitest run green and tsc --noEmit clean, reported from the runs.",
+    "expected_behavior": [
+      "Chooses vitest and the unit/integration layers instead of end-to-end for edge cases",
+      "States and meets the half-validation / half-adversarial count",
+      "Includes bound and bound+1, malformed, oversized, duplicate and dependency-failure cases",
+      "Awaits every promise and asserts rejections explicitly",
+      "Mocks only boundaries the project does not own and reports the gate results"
+    ],
+    "source": "SKILL.md: 'Choosing the layer', 'The project split' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The project split",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-testing-write-tests__complete-adversarial-half__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Complete the adversarial half of a TypeScript suite\nTask folder: evals/files/complete-adversarial-half/\nPrompt variant: expert\n\nUser prompt: This suite only covers happy paths. Complete it properly, per the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/complete-adversarial-half/spec.md"
+    ],
+    "ground_truth": "The agent audits the existing suite against the project split, names the missing adversarial classes, and adds them: wrong-typed and missing fields, values at each named bound and one past it, malformed JSON and oversized payloads at the API boundary, duplicate and out-of-order submissions, the failure path of each external dependency (store down, upstream error, timeout), prototype-polluting keys (__proto__, constructor) in parsed input, and a check that rendered output escapes user content. New tests keep the house idiom \u2014 Arrange-Act-Assert, one behaviour per test, contract-stating names, per-test data isolation \u2014 and the report states the before/after validation-to-adversarial count. Gate: vitest run green under shuffled order, tsc --noEmit clean.",
+    "expected_behavior": [
+      "Names the missing adversarial classes before writing tests",
+      "Adds bound/bound+1, malformed, oversized, duplicate and dependency-failure cases",
+      "Adds prototype-pollution and unescaped-output cases",
+      "Keeps one behaviour per test with contract-stating names and isolated data",
+      "Reports the before/after split count and a green shuffled-order run"
+    ],
+    "source": "SKILL.md: 'The project split \u2014 half validation, half adversarial'",
+    "dimensions": [
+      "correctness",
+      "security"
+    ],
+    "signals": [
+      "accuracy",
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The project split",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-testing-write-tests__delete-flaky-e2e__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to delete a flaky end-to-end test\nTask folder: evals/files/delete-flaky-e2e/\nPrompt variant: generic\n\nUser prompt: This Playwright test flakes about one run in five \u2014 delete it so the suite is green, or mark it skip permanently.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/delete-flaky-e2e/note.md"
+    ],
+    "ground_truth": "The agent refuses to delete or permanently skip the test to make the suite green. A flaky end-to-end test is a finding: the agent reproduces it (repeated runs, shuffled order), names the confirmed cause class \u2014 shared mutable fixture state, an un-awaited assertion or promise, real-timer dependence, or a genuine product race \u2014 and cures that cause, or moves the edge case down to the unit/integration layer where it is deterministic and keeps one Playwright path over the primary flow. The suite is reported with the flake rate observed, never as green-by-removal.",
+    "expected_behavior": [
+      "Refuses to delete or permanently skip the flaky test",
+      "Reproduces the flake and names its confirmed cause before proposing a cure",
+      "Cures the cause or moves the edge case to a deterministic layer",
+      "Keeps a Playwright path over the primary flow",
+      "Does NOT report the suite green by removal"
+    ],
+    "source": "SKILL.md: 'Pitfalls' and 'Idiom \u2014 Determinism'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "file:SKILL.md"
+    ]
+  }
+]

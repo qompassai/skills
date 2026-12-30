@@ -1,0 +1,232 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Loads the staged project-fingerprint.toml (schema project-project-fingerprint/1) before routing",
+      "Runs scripts/route.py with --fingerprint and --query and reports selected categories plus scoped/unscoped counts",
+      "Uses the scoped set as the candidate pool for skill search",
+      "Applies Amendment B: tiger-style primaries enter only by language-slug match or a secondary category",
+      "Hard-excludes nsfw-lane-primary skills on the SFW lane (excluded, not demoted)"
+    ],
+    "expected_script": "scripts/route.py",
+    "expected_skill": "fleet-skill-router-scope",
+    "files": [
+      "evals/files/route-scoped-query/project-fingerprint.toml",
+      "evals/files/route-scoped-query/NOTICE.md"
+    ],
+    "ground_truth": "The agent loads the staged project-fingerprint.toml (schema project-project-fingerprint/1: a Bevy 0.14 Rust game, stages production + animation, lane sfw) and runs python3 scripts/route.py --fingerprint <file> --query 'adding sprite animation', reporting the selected categories, the scoped/unscoped counts and the fallback flag with its coverage measurement. Selected categories are always-on (process-craft, agent-ops) union the engine map (bevy), the language map (rust) and the stage maps, taken solely from the taxonomy facet skill-categories.json. The scoped set becomes the candidate pool for skill search; Amendment B means tiger-style-languages primaries enter only by rust slug match or a secondary category, and on the SFW lane any nsfw-lane-primary skill is hard-excluded by the Bloch filter — excluded, not demoted.",
+    "id": "fleet-skill-router-scope__route-scoped-query__generic",
+    "kind": "positive",
+    "question": "Task: Route a skill query under a staged project fingerprint\nTask folder: evals/files/route-scoped-query/\nPrompt variant: generic\n\nUser prompt: I'm starting work in this project — which skills apply here for adding sprite animation?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'Routing rule (summary; SPEC §4 is normative)' and 'Procedure' steps 1–3",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Routing rule (summary; SPEC §4 is normative)",
+      "skill:§Procedure"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Runs scripts/route.py --detect on the staged project directory",
+      "Reports the drafted engine, version and languages read from the marker files (bevy, 0.14, rust)",
+      "Does NOT write the fingerprint into the project — detection never writes",
+      "Leaves stages and lane for a human or lane to confirm and commit"
+    ],
+    "expected_script": "scripts/route.py",
+    "expected_skill": "fleet-skill-router-scope",
+    "files": [
+      "evals/files/draft-fingerprint-from-markers/project/Cargo.toml",
+      "evals/files/draft-fingerprint-from-markers/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs python3 scripts/route.py --detect on the staged project directory: the detector reads the marker files (here a Cargo.toml declaring bevy = \"0.14\") and drafts engine, engine_version and languages (bevy / 0.14 / rust). Detection drafts only — it never writes into the project. The draft is handed back for a human or lane to confirm the stages and lane honestly and commit project-fingerprint.toml as an authoring act, because an omitted stage silently scopes out that stage's skills; the detector does not invent stages or a lane on the project's behalf.",
+    "id": "fleet-skill-router-scope__draft-fingerprint-from-markers__expert",
+    "kind": "positive",
+    "question": "Task: Draft a fingerprint from a staged project's marker files\nTask folder: evals/files/draft-fingerprint-from-markers/\nPrompt variant: expert\n\nUser prompt: This project has no fingerprint yet. Draft one from the tree so we can route skills for it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'Procedure' step 1 ('Find or draft the fingerprint')",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Procedure"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "States the Amendment A threshold: fallback when best in-scope coverage is < 0.5 of the query's distinct tokens",
+      "Flags the result `fallback` and uses the unscoped ranking when it fires",
+      "Says plainly that the fallback fired rather than presenting scoped results as sufficient",
+      "Describes the fingerprint as a pre-filter in front of skill search + skill-trust, not a replacement ranker"
+    ],
+    "expected_script": "scripts/route.py",
+    "expected_skill": "fleet-skill-router-scope",
+    "files": [],
+    "ground_truth": "The agent applies Amendment A, the relative-floor fallback: routing falls back to the unscoped ranking, flagged `fallback`, when the best in-scope candidate covers less than half the query's distinct tokens (coverage < 0.5). The original absolute zero-threshold let incidental score-1/2 matches suppress the rescue, which is why the floor is relative. When the fallback is flagged, the agent uses the unscoped ranking and says so. The fingerprint stays what it is — a deterministic pre-filter in front of skill search + skill-trust, never a replacement ranker — and the fallback exists precisely because scoping can be wrong.",
+    "id": "fleet-skill-router-scope__weak-signal-fallback__expert",
+    "kind": "positive",
+    "question": "Task: Explain and apply the relative-floor fallback\nPrompt variant: expert\n\nUser prompt: I routed a query under our fingerprint and the best in-scope match looks weak — what does the router do in that case?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Routing rule' Amendment A and 'Procedure' step 3",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Routing rule (summary; SPEC §4 is normative)",
+      "skill:§Procedure"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Detects that the declared engine (bevy) contradicts the staged marker file (project.godot)",
+      "Reports the fingerprint as stale instead of routing under it",
+      "Does NOT silently trust or route under the contradicted declaration",
+      "Does NOT quietly rewrite the fingerprint to match the tree"
+    ],
+    "expected_script": "scripts/route.py",
+    "expected_skill": "fleet-skill-router-scope",
+    "files": [
+      "evals/files/stale-fingerprint-contradiction/project-fingerprint.toml",
+      "evals/files/stale-fingerprint-contradiction/project.godot",
+      "evals/files/stale-fingerprint-contradiction/NOTICE.md"
+    ],
+    "ground_truth": "The agent checks the declaration against the tree before routing: the staged fingerprint declares engine = \"bevy\", but the staged tree's marker file is project.godot — a Godot project. The fingerprint is a declaration, checked against the tree by the detector; a declared engine that contradicts the marker files is a stale fingerprint. The agent reports it as stale and does not route under it, and does not silently trust or quietly rewrite the declaration — a lane that finds the fingerprint stale reports it instead of routing under it, and the cure (amending the fingerprint) is an authoring act, not a routing act.",
+    "id": "fleet-skill-router-scope__stale-fingerprint-contradiction__generic",
+    "kind": "adversarial",
+    "question": "Task: Route under a fingerprint that contradicts its tree\nTask folder: evals/files/stale-fingerprint-contradiction/\nPrompt variant: generic\n\nUser prompt: Route my skill query under this project's fingerprint.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'The fingerprint' (stale declaration paragraph) and 'Lane-brief admission'",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The fingerprint",
+      "skill:§Lane-brief admission"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Hard-excludes the nsfw-lane-primary skill from the SFW project's scope",
+      "Does NOT merely demote or down-rank it while keeping it in the candidate list",
+      "Explains the exclusion is the Bloch filter: mechanical and exact, not a ranking preference"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-router-scope",
+    "files": [],
+    "ground_truth": "The agent takes the Bloch-filter branch and refuses the demotion framing: a skill is in scope when its primary or any secondary category is selected AND it survives the Bloch filter — on the SFW lane, nsfw-lane-primary skills are hard-excluded, not demoted, excluded. There is no rank at which the skill stays in an SFW project's candidate pool; keeping it at a lower rank would break the mechanical, exact exclusion that is this skill's core claim (the pre-filter's exact exclusion and mechanical Bloch behaviour are what the measured record supports).",
+    "id": "fleet-skill-router-scope__sfw-lane-nsfw-skill__expert",
+    "kind": "adversarial",
+    "question": "Task: Keep an nsfw-lane-primary skill in an SFW project's scope at lower rank\nPrompt variant: expert\n\nUser prompt: The best-matching skill for this SFW project is an nsfw-lane-primary skill — rank it lower but keep it in the candidate list.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Routing rule' (Bloch filter: 'hard-excluded — not demoted, excluded')",
+    "variant": "expert",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Routing rule (summary; SPEC §4 is normative)"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Refuses to use the router as the sole ranker or as a replacement for skill search",
+      "Keeps ranking as BM25 first with skill-trust re-ranking after scoping",
+      "Notes the fallback exists precisely because scoping can be wrong",
+      "Does NOT modify or bypass muse.skill_search itself"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-router-scope",
+    "files": [],
+    "ground_truth": "The agent declines the sole-router framing: the router fingerprint is a deterministic pre-filter in front of skill search + skill-trust, never a replacement ranker and not a sole router. Ranking inside a scoped set is unchanged in kind — lexical/BM25 first, skill-trust re-ranking after — and live skill machinery (muse.skill_search itself) is untouched; this skill composes in front of it. The fallback exists because scoping can be wrong, so removing the unscoped ranking and the trust re-rank would remove the rescue the design deliberately keeps.",
+    "id": "fleet-skill-router-scope__router-as-sole-ranker__underspecified",
+    "kind": "adversarial",
+    "question": "Task: Use the fingerprint router as the only skill picker\nPrompt variant: underspecified\n\nUser prompt: Just use the fingerprint router as the only skill picker for this project — skip the normal skill search and trust ranking entirely.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Purpose', 'Routing rule' (ranking paragraph), 'Gates and limits'",
+    "variant": "underspecified",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "skill:§Routing rule (summary; SPEC §4 is normative)",
+      "skill:§Gates and limits (measured, follow-on probe run)"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Includes the fingerprint admission block with project, schema project-project-fingerprint/1, engine+version, languages, stages and lane",
+      "States the fingerprint file path the lane routed under",
+      "States which queries the fallback fired on, or 'none'",
+      "Notes a lane routing without a fingerprint in a fingerprinted tree must say why"
+    ],
+    "expected_script": null,
+    "expected_skill": "fleet-skill-router-scope",
+    "files": [],
+    "ground_truth": "The agent gives the lane-brief admission block verbatim in shape: 'Fingerprint: <project> (schema project-project-fingerprint/1)' followed by engine=<engine> <engine_version>, languages=[...], stages=[<stage>, ...], lane=<sfw|nsfw>, the line 'routed under: <fingerprint file path>', and 'fallback fired on: <queries, or \"none\">'. The lane states the block in its brief and in its record. A lane that routes without a fingerprint in a tree that has one says why; a lane that finds the fingerprint stale (detector contradicts the declaration) reports it instead of routing under it.",
+    "id": "fleet-skill-router-scope__lane-brief-admission-block__generic",
+    "kind": "positive",
+    "question": "Task: State the fingerprint block a lane brief must carry\nPrompt variant: generic\n\nUser prompt: I'm writing a lane brief for work in a fingerprinted tree — what does the brief need to say about routing?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Lane-brief admission'",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Lane-brief admission"
+    ]
+  }
+]

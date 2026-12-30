@@ -1,0 +1,5 @@
+{
+  "format": "rotoscope-overlay/1 (starter — fill in)",
+  "shapes": [{"type": "polygon", "role": "shadow", "frames": "all"}, {"type": "line", "role": "line", "frames": "all"}],
+  "raster": "fixed 4x supersample, clip at canvas"
+}

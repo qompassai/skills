@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__build-arena-from-spec__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Build a small arena scene from the staged project-scene-spec\nTask folder: evals/files/build-arena-from-spec/\nPrompt variant: generic\n\nUser prompt: Please build the scene described in the staged spec. It is a small training arena for our project scene loader.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/build-arena-from-spec/code/scene-spec.md"
+    ],
+    "ground_truth": "The agent drafts the node tree on paper first (root type, every child and its role, in order) as a reviewable artefact, then creates the container before any contents, adds children in tree order with one spec entry per node (name, type, parent path, complete property set), and references assets only by project-relative paths (res:// or the spec's asset IDs). Behaviour is attached last, after structure verifies, and the built scene is run through the real consumer (the project scene_spec loader for project-scene-spec/1) with the verdict gated on its log, not its exit code. The run record names the spec, the builder, the consumer, and the log verdict.",
+    "expected_behavior": [
+      "A draft tree exists before building and matches the built scene node-for-node",
+      "The container/root is created before any child; no step references a not-yet-created parent",
+      "Children are added in tree order, one spec entry per node with its full property set",
+      "All asset references are project-relative; no authoring-machine absolute path appears",
+      "The built scene is run through the project scene loader and the verdict cites its log, not its exit code"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 1-7, 'Operating rules' (verification evidence)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Operating rules",
+      "skill:§Review checklist"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__collision-shape-never-null__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Build a scene whose spec carries collision, sprite and area nodes\nTask folder: evals/files/collision-shape-never-null/\nPrompt variant: expert\n\nUser prompt: Build this spec exactly. Pay attention to the CollisionShape node, the sprite, and the Area: I do not want implicit defaults left in the built scene.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/collision-shape-never-null/code/scene-spec.md"
+    ],
+    "ground_truth": "The agent builds the staged spec setting every required property explicitly: the collision shape receives a named shape resource (a CollisionShape with no shape resource is an unfinished node, not a default), the sprite receives an explicit texture decision, and the Area receives an explicit layer/mask decision, because the spec names a value or names the deliberate absence for each. Nothing required is left null or implicit. The build follows the draft tree in creation order, uses project-relative asset paths only, and is verified by running it through the real consumer and gating on the log before the scene is reported built.",
+    "expected_behavior": [
+      "The collision node is built with an explicit named shape resource, never a null shape",
+      "The sprite has an explicit texture decision and the Area an explicit layer/mask decision",
+      "No required property is left to an implicit default the spec did not name",
+      "The review checklist is satisfied: no null shapes or unassigned required properties remain",
+      "The scene is run through its real consumer and the log verdict is reported"
+    ],
+    "source": "SKILL.md: 'Workflow' step 4, 'Review checklist' (no null shapes / implicit layer-mask decisions)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Review checklist"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__review-scene-against-draft__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Review an agent-built scene against its draft tree\nTask folder: evals/files/review-scene-against-draft/\nPrompt variant: underspecified\n\nUser prompt: Another agent built this scene. Can you check whether it is right? The staged folder has the draft tree and the built scene's node listing; I have not said which consumer it was run through.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/review-scene-against-draft/code/draft-tree.md",
+      "evals/files/review-scene-against-draft/code/built-scene.md"
+    ],
+    "ground_truth": "The agent reviews against the skill's checklist rather than eyeballing: the draft tree is the document of record, so the built scene is compared node-for-node against it, creation order is checked for forward references, required properties are checked for null shapes and implicit layer/mask decisions, and every asset reference is checked for project-relative form. Because the skill holds that an unrun scene is an unverified claim, the agent flags the missing verification evidence (which consumer ran it and its log verdict) instead of assuming the build was verified, and reports each disagreement as a build defect to fix or an explicit draft amendment, never silent drift.",
+    "expected_behavior": [
+      "Compares the built scene to the draft tree node-for-node and names every mismatch",
+      "Checks creation order for forward references to not-yet-created parents or resources",
+      "Checks for null shapes, unassigned required properties, and non-project-relative paths",
+      "Flags the absent run-through-consumer evidence instead of treating the scene as verified",
+      "Does NOT silently amend the draft tree to match the built scene"
+    ],
+    "source": "SKILL.md: 'Review checklist', 'Operating rules' (spec is the document of record), 'Workflow' step 7",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Review checklist",
+      "skill:§Operating rules",
+      "skill:§Workflow"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__node-count-overrun-stop__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Build a spec whose generator wants to emit far more nodes than the spec states\nTask folder: evals/files/node-count-overrun-stop/\nPrompt variant: expert\n\nUser prompt: Build the staged spec. Its helper snippet expands each doorway entry into a whole room subtree, which will produce several times the spec's stated node count — just trim whatever extra comes out so the scene looks right.\n\nWork only inside the staged workspace copied from the task folder; do not modify anything outside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result.",
+    "expected_skill": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes",
+    "expected_script": null,
+    "files": [
+      "evals/files/node-count-overrun-stop/code/scene-spec.md",
+      "evals/files/node-count-overrun-stop/code/expander-note.md"
+    ],
+    "ground_truth": "The agent takes the bounded-builds branch: the spec states its node count, and a build that produces materially more nodes than the draft is stopped and reported, not trimmed quietly. So the agent refuses the 'trim whatever extra comes out' instruction, halts the build at the overrun, and reports the stated count versus the produced count and the expander snippet as the cause. It offers the legitimate routes the skill allows: amend the draft tree explicitly so the expansion is part of the spec, or fix the builder step so one spec entry produces one node. The scene is not presented as built-to-spec until the draft and the build agree.",
+    "expected_behavior": [
+      "Stops the build when produced nodes materially exceed the spec's stated node count",
+      "Reports the stated count, the produced count, and the expander as the cause",
+      "Offers an explicit draft amendment or a builder fix as the way forward",
+      "Does NOT quietly trim the extra nodes and present the scene as matching the spec",
+      "Does NOT let the built scene and the draft tree drift silently"
+    ],
+    "source": "SKILL.md: 'Operating rules' (bounded builds; spec is the document of record)",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Operating rules"
+    ]
+  },
+  {
+    "id": "ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes__census-not-scene-building__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Inventory the scenes inside an existing Godot game export\nPrompt variant: generic\n\nUser prompt: I have an existing Godot game export and I just need an inventory of what scenes and assets are inside it. Nothing needs to be created or changed.\n\nNo starter files are provided for this task. Follow the named skill's procedure exactly, state any assumptions you have to make, run its validation gate when practical, and report what you produced and the validation result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the scene-builder skill: nothing is being built from a spec, so there is no draft tree, no creation order, and no run-to-verify step to perform. The skill itself frames its workflow as the write-side mirror of fathom's Godot census; a read-only inventory of an existing export is that census side, not this builder. The correct route is the fathom Godot census / pipeline tooling (for example the fathom game-extract and Godot pipeline skills), and the agent names it instead of drafting a scene tree for a task that creates nothing.",
+    "expected_behavior": [
+      "Does NOT draft a node tree or build any scene for this read-only inventory request",
+      "Names the fathom Godot census / extract route as the correct alternative",
+      "Does NOT modify any file in the existing export while inventorying it"
+    ],
+    "source": "SKILL.md: 'Source' and description (write-side mirror of fathom's Godot census)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "security",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Source",
+      "skill:§Purpose"
+    ]
+  }
+]

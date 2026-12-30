@@ -1,0 +1,14 @@
+name: dev_cpp_android_ndk_build_apps
+title: Android NDK C++ Build Apps
+description: 'Build a real native Android app in C++ on the NDK: NativeActivity/JNI entry, ANativeWindow with Vulkan or GLES, the NDK CMake toolchain file with explicit ABI/platform/STL, Gradle packaging and verified release signing; Linux cells are build-host roles only and Windows is not a target.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-cpp-tiger-style-apply-tiger-style, dev-cpp-testing-write-tests, dev-cpp-fullstack-build-apps and dev-c-cross-build-apps'
+  basis: 'project-authored clean-room from the Android Developers NDK documentation (developer.android.com/ndk: Native APIs and Native Activity references — libandroid, Native Window, Native Activity; CMake toolchain file build/cmake/android.toolchain.cmake with ANDROID_ABI/PLATFORM/STL) and CMake cross-compiling documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

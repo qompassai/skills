@@ -1,0 +1,14 @@
+name: dev_python_testing_write_tests
+title: Python Testing with pytest
+description: 'Write Python tests in pytest idiom under the project split — half validation (each contract proven for legitimate inputs, one behaviour per test, exception types and their data asserted rather than message text) and half adversarial (empty/zero/max/max+1 boundaries via parametrize with ids, malformed and hostile-type input, and the failure path of every external dependency). Covers fixture scope discipline (function scope by default, no shared mutable state), mocking only at boundaries, tmp_path over in-memory filesystem fakes, pytest-asyncio configuration for async code, and Hypothesis property-based tests with domain-matched strategies whose shrunk failures are pinned as regression tests. Use when writing, completing, or reviewing a Python test suite.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-rust-testing-write-tests (shape and project split), dev-tdd-run (what a good test is), dev-python-tiger-style-apply-tiger-style'
+  basis: 'project-authored clean-room from public Python practice (pytest and Hypothesis documented conventions); no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

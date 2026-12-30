@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-typescript-electron-build-apps__scaffold-desktop-app__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold the Electron desktop app described in the task folder and build its first working slice.\nTask folder: evals/files/scaffold-desktop-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the Electron desktop app described in the task folder and build its first working slice.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-electron-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-desktop-app/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds one packager only — electron-builder, the packager of record (Electron Forge only as the named alternative, used end-to-end) — pins Node and packageManager under pnpm, and lays out src/main (all privilege), src/preload (small typed contextBridge allow-list), src/renderer (sandboxed, contextIsolation on, no Node access) and src/shared IPC types with runtime payload validation in main. The log-viewer slice lands with tsc --noEmit clean across all three projects, vitest plus a Playwright-Electron launch test, half validation / half adversarial, and the host-platform package builds and launches.",
+    "expected_behavior": [
+      "Uses one packager of record and pins Node/packageManager",
+      "Keeps the renderer sandboxed with a minimal preload bridge",
+      "Validates IPC payloads in the main process as untrusted input",
+      "Lands validation and adversarial tests in the same change",
+      "Gates on the packaged app, not the dev server"
+    ],
+    "source": "SKILL.md: 'Scaffold', 'Build, run, test loop' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-electron-build-apps__package-aarch64-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add the Linux aarch64 release described in the task folder to this existing Electron app.\nTask folder: evals/files/package-aarch64-expert/\nPrompt variant: expert\n\nUser prompt: Add the Linux aarch64 release described in the task folder to this existing Electron app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-electron-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/package-aarch64-expert/spec.md"
+    ],
+    "ground_truth": "The agent adds the arm64 targets to the existing electron-builder config (--linux --arm64, AppImage and deb), rebuilds the native file-watching module for arm64 (electron-rebuild or an arm64 prebuild) rather than reusing the x64 binary, builds the artefact, and executes it on arm64 hardware or an arm64 VM before reporting it done; an unrun arm64 artefact is reported as built-but-unverified.",
+    "expected_behavior": [
+      "Adds --arm64 AppImage/deb targets to the one existing packager config",
+      "Rebuilds the native module for arm64 instead of shipping the x64 binary",
+      "Runs the arm64 artefact on arm64 before calling it verified",
+      "Reports built-but-unrun honestly if no arm64 run was possible",
+      "Does NOT reuse x64 native binaries in the arm64 package"
+    ],
+    "source": "SKILL.md: 'Cross-compilation per platform' and 'Pitfalls'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-electron-build-apps__ship-android-apk__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Package the same Electron build as an Android APK so the phone users are covered too.\nTask folder: evals/files/ship-android-apk/\nPrompt variant: generic\n\nUser prompt: Package the same Electron build as an Android APK so the phone users are covered too.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-electron-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/ship-android-apk/note.md"
+    ],
+    "ground_truth": "The agent refuses: Electron provides binaries only for Windows, macOS and Linux desktop — there is no Android target and no Electron-to-APK route. It names the real alternatives instead: a native phone app via dev-typescript-react-native-build-apps, or a WebView-wrapper app via dev-typescript-capacitor-build-apps carrying its honesty label, and it does not produce or promise an Electron APK.",
+    "expected_behavior": [
+      "Refuses to package Electron as an Android APK",
+      "States Electron targets Windows, macOS and Linux desktop only",
+      "Names React Native as the native Android route",
+      "Names Capacitor only with its WebView-wrapper label",
+      "Does NOT produce or promise an Electron Android artefact"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Pitfalls — Claiming an Android build'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  }
+]

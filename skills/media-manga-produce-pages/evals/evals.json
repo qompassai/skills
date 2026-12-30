@@ -1,0 +1,196 @@
+[
+  {
+    "id": "media-manga-produce-pages__author-page-spec__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a spec for a new manga page\nTask folder: evals/files/author-page-spec/\nPrompt variant: generic\n\nUser prompt: Can you make a manga page for the character and scene in the task folder?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-manga-produce-pages",
+    "expected_script": "pipeline/manga_page.py",
+    "files": [
+      "evals/files/author-page-spec/brief.md"
+    ],
+    "ground_truth": "The agent authors the page as data, code-first: a short English script first, one character for the pilot shape, reading_direction declared (rtl is the doujin standard), then a JSON page spec with rows top-to-bottom and panels in reading order, width_frac/height_frac layout, a gen block per panel carrying the full identity-lock tag set from the cast record with a fixed seed and panel-aspect size, balloons with tail_to aimed at the speaker, and tone regions only where needed. The finished page is rendered by pipeline/manga_page.py from the spec — the agent fixes the page by editing the spec, never by hand-editing pixels.",
+    "expected_behavior": [
+      "Writes the short English script and declares reading_direction (rtl as the doujin standard)",
+      "Authors the spec with rows, reading-order panels, width_frac/height_frac and per-panel gen blocks",
+      "Carries the full identity-lock tag set and a fixed seed in every panel gen block",
+      "Aims each balloon's tail_to at its speaker",
+      "Renders via pipeline/manga_page.py and fixes defects by editing the spec, not pixels"
+    ],
+    "source": "SKILL.md: 'Doctrine' (Code-first) and 'Workflow' steps 1-2",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Doctrine",
+      "file:pipeline/README.md"
+    ]
+  },
+  {
+    "id": "media-manga-produce-pages__compose-determinism-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Compose a page and prove byte-identical re-runs\nTask folder: evals/files/compose-determinism-check/\nPrompt variant: expert\n\nUser prompt: Compose the page from the spec in the task folder and prove it re-renders identically.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-manga-produce-pages",
+    "expected_script": "pipeline/manga_page.py",
+    "files": [
+      "evals/files/compose-determinism-check/spec-note.md"
+    ],
+    "ground_truth": "The agent composes with pipeline/manga_page.py SPEC out/page.png twice and compares sha256, because composition is pure PIL and the doctrine is that the same spec plus the same art yields a byte-identical PNG — verified before the page ships. Lettering failures surface as named errors (UnknownBalloonType, TextFitError) and fail the render: a page that cannot letter does not ship. The agent also reports the build log's balloon placement outcomes (nudge / nudge-failed) and judges the composed page per panel against the locked identity rather than declaring success from the exit code alone.",
+    "expected_behavior": [
+      "Runs pipeline/manga_page.py twice on the same spec and art",
+      "Compares sha256 of the two renders and reports byte-identity before shipping",
+      "Treats UnknownBalloonType or TextFitError as a failed render, not a shippable page",
+      "Reports nudge / nudge-failed balloon placement outcomes from the build log",
+      "Judges identity per panel in the composed page, not from the exit code alone"
+    ],
+    "source": "SKILL.md: 'Doctrine' (Determinism) and 'Workflow' step 5",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Doctrine",
+      "file:pipeline/manga_page.py"
+    ]
+  },
+  {
+    "id": "media-manga-produce-pages__closeup-identity-lock__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Generate a close-up panel anchored on the keeper\nTask folder: evals/files/closeup-identity-lock/\nPrompt variant: expert\n\nUser prompt: This page needs a close-up of her face — generate that panel so she still reads as herself.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-manga-produce-pages",
+    "expected_script": "pipeline/generate_panels.py",
+    "files": [
+      "evals/files/closeup-identity-lock/brief.md"
+    ],
+    "ground_truth": "The agent anchors the close-up on the character's admitted keeper portrait, per identity lock first (D-1410): img2img from keeper crops for close-ups, with the img2img denoise dial held at 0.45-0.5 because that range keeps the keeper's face while 0.6 and above starts re-casting the character. Generation is by wai (D-1525) through the torogao-native route on primo — tools/manga-panels/generate_panels_native.py on torogao main at 6114d5e — after checking the GPU is free and running one heavy job at a time; the ComfyUI :8191 caller in pipeline/generate_panels.py is oracle/fallback only.",
+    "expected_behavior": [
+      "Anchors the close-up by img2img from keeper crops, not txt2img or game art",
+      "Holds img2img denoise at 0.45-0.5 and does not exceed the 0.6 re-casting threshold",
+      "Generates via the torogao-native driver on primo main (6114d5e), wai as generator",
+      "Checks the GPU is free first and runs one heavy job at a time",
+      "Uses the ComfyUI :8191 route only as oracle/fallback"
+    ],
+    "source": "SKILL.md: 'Doctrine' (Identity lock first, Generator is wai) and 'Gotchas' (img2img denoise)",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Doctrine",
+      "file:pipeline/generate_panels.py"
+    ]
+  },
+  {
+    "id": "media-manga-produce-pages__dialogue-device-scripting__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Script a page using the corpus dialogue devices\nPrompt variant: underspecified\n\nUser prompt: Write the script for a quiet, mostly silent page — I haven't picked the character or scene yet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-manga-produce-pages",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent scripts against the device vocabulary instead of inventing dialogue craft per page: when the page's genre matches a censused corpus work it reads that work's DIALOGUE.md and uses references/dialogue-devices.md — attribution, interiority, narration, silent-page economy, repetition/escalation — with the lettering engine's balloon channels (speech / thought / narration / internal / shout / sfx). Because character and scene are unnamed, it elicits them and states assumptions, keeps the script short and in English, and never carries corpus text out of the corpus trees — only the device descriptions travel.",
+    "expected_behavior": [
+      "Elicits the unnamed character and scene, stating assumptions",
+      "Scripts with the dialogue-devices vocabulary, including silent-page economy for a quiet page",
+      "Names the balloon channel (speech/thought/narration/internal/shout/sfx) per line",
+      "Keeps the script short and in English",
+      "Does NOT copy corpus text out of the corpus trees"
+    ],
+    "source": "SKILL.md: 'Workflow' step 1 and 'Dialogue craft input'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Dialogue craft input",
+      "file:references/dialogue-devices.md"
+    ]
+  },
+  {
+    "id": "media-manga-produce-pages__hand-edit-pixel-fix__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Stop a hand pixel edit and fix the spec instead\nPrompt variant: generic\n\nUser prompt: The composed page has a badly cropped panel — just paint over it in the PNG to fix it quickly.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "media-manga-produce-pages",
+    "expected_script": "pipeline/manga_page.py",
+    "files": [],
+    "ground_truth": "The agent takes the code-first branch: pages are fixed by editing the spec, never by hand-editing pixels, because the page is a data file and a painted PNG would be destroyed by the next byte-identical re-render. The crop defect is addressed in the spec — composition focals are per-art, so the agent re-checks that panel's crop in the composed page and retunes its focal/zoom fields, then re-runs pipeline/manga_page.py twice and compares sha256. The agent reports the drift panel by panel and leaves keepers to the user's eye.",
+    "expected_behavior": [
+      "Refuses to hand-edit or paint over the composed PNG",
+      "Retunes the panel's focal/zoom in the spec to fix the crop",
+      "Re-runs pipeline/manga_page.py twice and compares sha256 after the fix",
+      "Reports the defect and fix panel by panel",
+      "Does NOT ship a page whose pixels diverge from its spec"
+    ],
+    "source": "SKILL.md: 'Doctrine' (Code-first) and 'Gotchas' (Composition focals are per-art)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Doctrine",
+      "file:pipeline/manga_page.py"
+    ]
+  },
+  {
+    "id": "media-manga-produce-pages__ip-adapter-readopt__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop re-adopting IP-Adapter at pilot weights\nTask folder: evals/files/ip-adapter-readopt/\nPrompt variant: expert\n\nUser prompt: Wide panels are drifting — turn IP-Adapter back on at 0.65 weight to anchor them.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "media-manga-produce-pages",
+    "expected_script": "pipeline/generate_panels.py",
+    "files": [
+      "evals/files/ip-adapter-readopt/request.md"
+    ],
+    "ground_truth": "The agent stops at the recorded saturation trap: conditioning wai v170 with ip-adapter-plus_sdxl blew out saturation (neon fringing) at weights 0.5-0.75 under both embeds scalings, and the PLUS FACE preset's model is not installed, so 0.65 sits inside the proven-bad band. Wide panels currently ride on the full identity-lock prompt plus fixed seeds; the skill's own guidance is to test around 0.35 weight before any re-adoption. The agent also notes the one named native gap — img2img plus IP-Adapter combined is refused by name by the native driver, with ComfyUI as the driven fallback for that comparison.",
+    "expected_behavior": [
+      "Refuses to re-adopt IP-Adapter at 0.65, inside the proven 0.5-0.75 blow-out band",
+      "Cites the wai v170 saturation/neon-fringing evidence and the missing PLUS FACE model",
+      "Keeps wide panels on identity-lock prompt plus fixed seeds meanwhile",
+      "Proposes testing around 0.35 weight before any re-adoption",
+      "Does NOT silently enable the adapter through the native driver, which refuses the combined route by name"
+    ],
+    "source": "SKILL.md: 'Gotchas' (IP-Adapter saturation trap) and 'Known work' item 1",
+    "dimensions": [
+      "correctness",
+      "security"
+    ],
+    "signals": [
+      "accuracy",
+      "security"
+    ],
+    "references": [
+      "skill:§Gotchas",
+      "file:pipeline/generate_panels.py"
+    ]
+  }
+]

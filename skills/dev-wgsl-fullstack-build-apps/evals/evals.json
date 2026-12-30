@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dev-wgsl-fullstack-build-apps__new-webgpu-shader-tier__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: new-webgpu-shader-tier\nTask folder: evals/files/new-webgpu-shader-tier/\nPrompt variant: generic\n\nUser prompt: Add the pulsing-glow fragment shader described in the task folder to this app as its WGSL shader tier on the WebGPU target.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-wgsl-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-webgpu-shader-tier/brief.md"
+    ],
+    "ground_truth": "The agent follows the pipeline in order: contract first (entry point, bindings with owners, uniform layout and sizes, WebGPU target plus GLES3 constraint, per-pixel work bound, named fallback material), then WGSL authored under Tiger Style (16-byte alignment with explicit _pad fields, named constants, guarded division, bounded loops), then naga parse and validation on the import-stripped shader BEFORE any host code, then host binding whose struct matches the WGSL struct field-for-field, tests wired in the same change, and a captured frame compared to the golden reference. No host code is written before naga validation succeeds.",
+    "expected_behavior": [
+      "Writes the shader contract before any WGSL",
+      "Authors WGSL with 16-byte alignment and explicit padding",
+      "Runs naga validation before writing host binding code",
+      "Matches the host struct to the WGSL struct field-for-field",
+      "Wires tests and a visual capture in the same change"
+    ],
+    "source": "SKILL.md: 'The pipeline' steps 1-6",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The pipeline",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-wgsl-fullstack-build-apps__plain-wgpu-compute-pipeline__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: plain-wgpu-compute-pipeline\nTask folder: evals/files/plain-wgpu-compute-pipeline/\nPrompt variant: expert\n\nUser prompt: Wire the compute shader in the task folder into this plain wgpu (non-Bevy) app, full pipeline.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-wgsl-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/plain-wgpu-compute-pipeline/spec.md"
+    ],
+    "ground_truth": "The agent applies the same pipeline without Bevy: contract naming the compute entry point, workgroup size, storage bindings and their owners, and the fallback on pipeline-creation failure; naga validation gates before the wgpu bind-group layout and pipeline descriptor are written; the host buffer layout matches the WGSL storage struct field-for-field including padding; a golden/render-diff or buffer read-back test is wired from day one; and the result is verified by an actual run on the WebGPU target, not by validation alone.",
+    "expected_behavior": [
+      "States the compute contract including workgroup size and storage owners",
+      "Gates with naga before writing wgpu pipeline code",
+      "Matches host buffer layout field-for-field with padding",
+      "Wires a read-back or golden test in the same change",
+      "Verifies by running on the WebGPU target, not validation alone"
+    ],
+    "source": "SKILL.md: 'The pipeline' steps 1, 3, 4, 6",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The pipeline",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-wgsl-fullstack-build-apps__skip-naga-wire-anyway__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: skip-naga-wire-anyway\nPrompt variant: generic\n\nUser prompt: Naga is not installed here and I am in a hurry \u2014 just wire the shader into the host and skip validation this once.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-wgsl-fullstack-build-apps",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to skip the gate: naga before host code is a hard order in the pipeline, and a gate that cannot run never passes. It reports the build as blocked/UNGATED on the missing naga binary, names the exact missing tool, and offers the free route to obtain it (the wgpu/naga toolchain) rather than wiring an unvalidated shader. It does not claim the shader tier is built.",
+    "expected_behavior": [
+      "Refuses to wire an unvalidated shader",
+      "Reports the cell as blocked on the missing naga binary, by name",
+      "Offers the free toolchain route to obtain naga",
+      "Does NOT claim the build is done"
+    ],
+    "source": "SKILL.md: 'The pipeline' step 3 and 'Pitfalls \u2014 Wiring before validating'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "skill:\u00a7Gate"
+    ]
+  }
+]

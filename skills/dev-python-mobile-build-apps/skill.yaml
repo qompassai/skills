@@ -1,0 +1,14 @@
+name: dev_python_mobile_build_apps
+title: Python Mobile Apps (Kivy + BeeWare)
+description: 'Build a real Python Android app by choosing honestly between Kivy + buildozer (real signed APK/AAB with a bundled CPython and Kivy's self-drawn OpenGL ES widget toolkit) and BeeWare Briefcase + Toga (real signed APK/AAB from a generated Gradle/Chaquopy project with native Android widgets, plus native Windows and Linux desktop packages from the same tree). Covers both scaffolds, the desktop-first test loop with lifecycle tests on device, per-route Android signing, and host-bound Linux aarch64 packaging on both routes.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-python-fullstack-build-apps, dev-python-tiger-style-apply-tiger-style and dev-python-testing-write-tests'
+  basis: 'project-authored clean-room from the public Kivy and buildozer / python-for-android documentation and the public BeeWare Briefcase and Toga documentation (briefcase.readthedocs.io, including the Android packaging and signing guides); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

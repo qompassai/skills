@@ -1,0 +1,1 @@
+Summary script claims over the extraction: 1 NaN value; one phase ~= 1.38e27; loop lengths serialize 0.0 in all poses. Script decoded @r4/@r8 envelope hex as little-endian bytes. Known code initializers available for control checks.

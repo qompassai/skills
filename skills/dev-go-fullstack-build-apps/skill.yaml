@@ -1,0 +1,14 @@
+name: dev_go_fullstack_build_apps
+title: Go Full-Stack — Build Apps
+description: 'Build a complete Go application end to end in project shape: thin cmd/<name> entry points, net/http services with bounded servers and explicit middleware, a pure domain layer with errors as values, a database/sql data layer with explicit parameterised queries, bounded pool settings and plain-file migrations, bounded worker patterns (fixed workers, bounded queues, errgroup limits) with graceful shutdown, testable CLI run functions, and tests wired from day one in the dev-go-testing-write-tests shape. Use when scaffolding, extending, or restructuring a Go service, CLI, or full-stack app.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-go-tiger-style-apply-tiger-style and dev-tdd-run; Go standard library practice (net/http, database/sql, errgroup)'
+  basis: 'project-authored clean-room from public Go practice and the named sibling skills; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

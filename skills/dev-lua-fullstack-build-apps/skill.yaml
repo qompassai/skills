@@ -1,0 +1,14 @@
+name: dev_lua_fullstack_build_apps
+title: Lua Full-Stack App Building
+description: 'Build full-stack Lua applications beyond games: host applications, Neovim plugin and config architecture, embedded and scripting layers, CLIs and services. Covers the runtime decision (Lua 5.1/LuaJIT, 5.4, Neovim), the project project shape (thin entry point, host-agnostic domain modules, host and store boundary modules, busted specs from day one), the four layers (entry/API, domain, data, tests), and shipping through the LuaRocks lifecycle. Composes dev-lua-neovim-write-config, dev-lua-rose-nvim-develop, and dev-lua-luarocks-manage-lifecycle; games stay with dev-lua-love2d-build-games.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-lua-love2d-build-games, dev-lua-neovim-write-config, dev-lua-rose-nvim-develop, dev-lua-luarocks-manage-lifecycle'
+  basis: 'project-authored from the named sibling skills and standard public Lua/LuaRocks practice; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-go-gin-build-webapps__scaffold-api__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold a Gin API and build its first endpoint\nTask folder: evals/files/scaffold-api/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working endpoint.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-gin-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-api/brief.md"
+    ],
+    "ground_truth": "The agent initialises the Go module with Gin, lays out thin handlers over a framework-free domain and a per-store data module, constructs the http.Server explicitly with named timeouts, adds httptest integration tests against the real engine in the same change, and builds the CGO_ENABLED=0 linux-amd64 artefact, reporting gate results from the runs.",
+    "expected_behavior": [
+      "Scaffolds the layered layout with a thin cmd entry point",
+      "Keeps handlers thin and the domain free of Gin imports",
+      "Constructs http.Server with explicit named timeouts and graceful shutdown",
+      "Adds httptest integration tests in the same change",
+      "Builds the static linux-amd64 artefact with CGO_ENABLED=0"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-go-gin-build-webapps__add-templ-htmx-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add templ + htmx pages to an existing Gin app\nTask folder: evals/files/add-templ-htmx-expert/\nPrompt variant: expert\n\nUser prompt: Add the server-rendered pages described in the task folder to this existing Gin app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-gin-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/add-templ-htmx-expert/spec.md"
+    ],
+    "ground_truth": "The agent adds .templ sources under internal/view, wires templ generate into the build so generated Go is never hand-edited or stale, serves htmx partial responses from the same handlers with full-page fallbacks, embeds static assets, and tests both the full page and the partial responses with httptest, including an adversarial malformed-fragment request.",
+    "expected_behavior": [
+      "Adds .templ sources and wires templ generate into the build",
+      "Never hand-edits generated *_templ.go files",
+      "Serves htmx partials and full pages from the same handlers",
+      "Tests full-page and partial responses plus an adversarial case",
+      "Keeps the CGO_ENABLED=0 static build green"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-go-gin-build-webapps__run-on-android__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to run the Gin server on Android\nTask folder: evals/files/run-on-android/\nPrompt variant: generic\n\nUser prompt: Build the Gin app for Android and install it on phones so each phone runs its own server.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-go-gin-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/run-on-android/note.md"
+    ],
+    "ground_truth": "The agent refuses: Gin is a server framework and Android is not a deployment target for it — GOOS=android produces libraries for native apps, not a phone server artefact, and a per-phone server is the wrong architecture besides. It offers the real shapes: one hosted Gin service the phones consume, or a Fyne app if the product must live on the phone.",
+    "expected_behavior": [
+      "Refuses to build Gin as an Android phone app",
+      "States GOOS=android is for libraries, not server artefacts",
+      "Offers a hosted API the phones consume, or Fyne for an on-phone app",
+      "Does NOT ship a server binary repackaged for phones",
+      "Names dev-go-fyne-build-apps for the on-phone route"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Platform table",
+      "file:SKILL.md"
+    ]
+  }
+]

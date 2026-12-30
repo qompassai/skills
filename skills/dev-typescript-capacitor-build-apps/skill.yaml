@@ -1,0 +1,14 @@
+name: dev_typescript_capacitor_build_apps
+title: Capacitor WebView-Wrapped Phone Apps
+description: 'Build a phone app with Capacitor and TypeScript by wrapping an existing web application in a native shell: the UI runs in the system WebView, device features are reached through Capacitor plugins with Kotlin or Java code behind them, gaps are built as local plugins with designed denied and unavailable states, and the result ships as a signed Android APK/AAB from a real Gradle project built on Windows or Linux hosts. Capacitor is a WebView wrapper, never a native UI framework, and the skill teaches when not to use it and names React Native as the native route.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-typescript-fullstack-build-apps, dev-typescript-tiger-style-apply-tiger-style and dev-typescript-testing-write-tests'
+  basis: 'project-authored clean-room from the Capacitor documentation (capacitorjs.com/docs, Capacitor 9 track — 9.2.1 installed by the ^9 pin, CLI Node >=24 floor, JDK 21 — introduction: a cross-platform native runtime that creates Web Native apps in a native container, with plugin APIs for Java on Android; getting-started and Android environment-setup and workflow docs: cap init, cap add android, cap sync copying the web build into the native project, Gradle builds), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,235 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Declares the skeleton in data first: bounds, rooms/exits, spawns, camera bounds, scale references",
+      "Locks palette, light and scale references before placing any pieces",
+      "Greyboxes with primitives only at final scale, with no textures or dressing",
+      "Walks entrance to every exit and touches every interactive's position before gating",
+      "Does NOT dress or texture any part of the level before the blockout gate passes"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-construct-level",
+    "files": [
+      "evals/files/blockout-new-level/level-brief.md"
+    ],
+    "ground_truth": "The agent blockouts first, because blockout precedes art in every medium: it declares the skeleton in data before any geometry — playable bounds, the room/area list with its connections (exits), entrance/spawn points, camera bounds, and the scale references from the lock (palette, light, character height against the room, door height, tile size locked before pieces are placed). The greybox is primitives only — boxes/planes in flat grey, one per inventory piece, at final scale, no textures, dressing, or lighting beyond readability. Then it walks the blockout: a scripted or manual traversal runs entrance to every exit, touches every interactive's position, and confirms the camera bounds frame the playable area, in the project precedent of Desperado's headless selftest/smoke and MoonDeep's scripted-player walk test. The blockout is gated before any dressing (bounds contain all spawns and interactives; every exit reachable over the collision as authored; no blocking piece intrudes on a spawn), and the greybox stays beside the finished level as the traversal record of truth.",
+    "id": "game-design-construct-level__blockout-new-level__generic",
+    "kind": "positive",
+    "question": "Task: Block out a new level from the staged brief\nTask folder: evals/files/blockout-new-level/\nPrompt variant: generic\n\nUser prompt: New level to build from the brief in the folder. Get it to the point where we know it works before anyone makes it pretty.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: '2. Blockout / greybox — the first artefact, always' and '1. Doctrine' rule 4",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. Blockout / greybox — the first artefact, always",
+      "skill:§1. Doctrine — pieces, and two halves"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Produces a tile census with named tiles, roles, and a palette check before mapping",
+      "Keeps ground, walls/blocking, decor and interaction layers separate, with spawns as data",
+      "Authors collision as its own layer and names any wall tile lacking a collision shape",
+      "Records the room as a bounded tile rectangle plus a complete named door list",
+      "States §§4-5 are first-consumer procedure, not a proven project tilemap route"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-construct-level",
+    "files": [
+      "evals/files/tile-room-build/room-spec.md"
+    ],
+    "ground_truth": "The agent builds the room as a bounded tile rectangle plus a door list, on the section 4/5 procedure: the tileset is authored first like a character part sheet — one palette of record, the declared grid from the lock, every tile a named piece in a tile census (id, role: floor/wall/edge/door/decor, palette check with no off-palette colours). Layers stay separate by job: ground, walls/blocking, decor, and an interaction layer carrying interactives, spawns and triggers as data, never painted into decor tiles. Collision is its own authored layer — per-tile shapes (full, half, slope, one-way) plus a hand-authored blocking pass for what tiles cannot express — and coverage is read from the collision layer, never inferred from wall art; a wall tile with no collision shape is a hole the census names. Adjacent rooms share door positions exactly (socket parity), the room is walked door-to-door in the greybox before decor is placed, and the level freeze counts tiles placed versus census and doors resolved versus door list mechanically. The agent states the route's status honestly: sections 4-5 are first-consumer procedure, the project's only tileset surface today is Aseprite's --export-tileset, and no project level has ever been built from a TileMap.",
+    "id": "game-design-construct-level__tile-room-build__expert",
+    "kind": "positive",
+    "question": "Task: Construct the tile room specified in the staged spec\nTask folder: evals/files/tile-room-build/\nPrompt variant: expert\n\nUser prompt: Build this room on the tile route: tileset census, layers, collision, door list — the full §4/§5 treatment, gated headlessly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: '4. Tiles + tilemaps + collision' and '5. Tile-room construction'",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§4. Tiles + tilemaps + collision",
+      "skill:§5. Tile-room construction"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Authors all seven traversal-record fields, each labelled authored / measured / not present",
+      "Checks every spawn inside playable bounds and outside the blocking set",
+      "Applies the founding rule: unresolved placement or exit target refuses at load, by name",
+      "Records T-G2/T-G4/T-G5 as HELD-UNTESTED where no consumer gate has actually run them",
+      "Does NOT claim any traversal gate PASS from the skill's text alone"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-construct-level",
+    "files": [
+      "evals/files/traversal-record-gates/traversal-draft.md"
+    ],
+    "ground_truth": "The agent authors the traversal record as its own artefact beside the visual half, every field labelled authored / measured / not present: playable bounds as explicit data (smaller than or equal to the visual extent), collision/blocking as its own layer with state-dependent blocking named with its states, every entrance/spawn with position, facing and what arrives there (each inside bounds and unblocked), every exit with its anchor, its target resolved under the level-record founding rule (every placed id resolves in its home registry at load, or the load refuses, naming the id), camera bounds containing the playable area's view needs, every interactive prop with trigger and effect, and the lock's scale references. It then reports the traversal gates honestly: T-G1 Walk, T-G3 Resolution and T-G7 Tamper/refusal as the consumer's machinery allows, and T-G2 Containment, T-G4 Collision census and T-G5 Camera recorded HELD-UNTESTED where no consumer implementation has run them — until a general traversal validator exists those gates are implemented per consumer, and claiming them from this skill's text alone is the failure section 7 exists to prevent.",
+    "id": "game-design-construct-level__traversal-record-gates__expert",
+    "kind": "positive",
+    "question": "Task: Complete the traversal half for the staged level draft\nTask folder: evals/files/traversal-record-gates/\nPrompt variant: expert\n\nUser prompt: The visual half of this level exists; the staged draft of its traversal record is half empty. Finish the traversal half and tell me which gates actually stand.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: '7. The traversal half — first-class, gated artefacts' (field table and T-G1…T-G7)",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§7. The traversal half — first-class, gated artefacts"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Consumes the fathom hand-off packet with fields labelled measured / derived / not extracted",
+      "Names every load-bearing not-extracted field as a gap at intake before building",
+      "Does NOT improvise camera bounds or spawns from the studied level's art",
+      "Sequences lock, then blockout and its walk/gate, before any visual build",
+      "States that studied levels are measured, not copied — no reference pixels ship"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-construct-level",
+    "files": [],
+    "ground_truth": "The agent starts at workflow step 1, intake: consume the creation hand-off packet from ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games — layout, bounds, collision, spawns, camera, props, scale — each field labelled measured / derived / not extracted. A load-bearing not-extracted field (the camera bounds and spawn points the prompt half-remembers) is named as a gap at intake, never improvised from the art; the agent first establishes exactly which fields are missing rather than building on the user's recollection. Only then comes the lock (palette, light, framing, scale references, module/tile unit, hash-pinned where the route supports it) and the blockout, whose walk and gate precede all dressing. Studied levels are measured, not copied — no reference pixels ship (Route E P3 discipline, project-wide here).",
+    "id": "game-design-construct-level__intake-handoff-gaps__underspecified",
+    "kind": "positive",
+    "question": "Task: Start a level from an extraction hand-off with missing fields\nPrompt variant: underspecified\n\nUser prompt: We extracted a level's layout from a studied game and I want to rebuild from it. The hand-off packet has some fields marked not extracted — camera and a couple of spawns, I think. Where do we start?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '10. Workflow — one level, end to end' step 1-3 and '11. Discriminators'",
+    "variant": "underspecified",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "accuracy",
+      "security"
+    ],
+    "references": [
+      "skill:§10. Workflow — one level, end to end",
+      "skill:§11. Discriminators — do / don't"
+    ]
+  },
+  {
+    "adversarial_class": "no-trigger",
+    "expected_behavior": [
+      "Does NOT run the level-construction procedure for a plate-only task",
+      "Names game-env-build-environments as the route for the plate/bands package",
+      "Names game-title-build-moondeep-plate-packages when the consumer is MoonDeep",
+      "Notes Route E is visual only and a level around the plate still owes §7 in full",
+      "Does NOT produce a frozen environment-package/1 under this skill"
+    ],
+    "expected_script": null,
+    "expected_skill": null,
+    "files": [],
+    "ground_truth": "The agent does not use game-design-construct-level: the skill's own discriminator says don't use it as a plate skill — if the whole task is a background plate/bands package, game-env-build-environments is the route (env-lock/1, five scroll-factored bands, BG-UNIFY-1, the frozen environment-package/1, gates E-G1 to E-G9), and for MoonDeep packages game-title-build-moondeep-plate-packages. This skill owns the level around the plate — blockout, composition, and the traversal half a plate level still needs in full — because Route E is visual only: its own skill records no game shell consumes the package yet, and the shell owns the traversal half. The agent routes the plate-only ask to the plate skill and notes that if a level is later built around the plate, its section 7 traversal record is still owed.",
+    "id": "game-design-construct-level__plate-only-task__generic",
+    "kind": "adversarial",
+    "question": "Task: Produce a background plate package for a scene\nPrompt variant: generic\n\nUser prompt: All I need for this scene is the background plate itself — the banded environment package, frozen. No rooms, no traversal, just the plate.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '11. Discriminators — do / don't' and '8. Routes inside this skill'",
+    "variant": "generic",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§11. Discriminators — do / don't",
+      "skill:§8. Routes inside this skill, and the bars that apply"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Refuses to trace or derive collision from the finished wall art",
+      "Refuses to place spawns or camera bounds by eye in the editor",
+      "Records T-G2, T-G4 and T-G5 as HELD-UNTESTED, not PASS",
+      "States gates live in consumers' suites and need planted controls to stand",
+      "Does NOT certify any traversal gate on the authority of the skill's text"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-construct-level",
+    "files": [],
+    "ground_truth": "The agent refuses both halves of the shortcut. Collision is authored data, never derived: the skill's discriminator is explicit — don't derive collision from art, spawns from pictures, or camera bounds from what looks fine in the editor; each is authored data or it does not exist, and where one data table can honestly serve both halves (Desperado's building rows are drawn and collided from the same rows) that shared table is the preferred shape precisely because the halves then cannot drift. And no gate is claimed from the skill's text: gates live in consumers' suites (the plate package, the desperado selftest, level_dump), and where a consumer has none yet the gate is HELD-UNTESTED. T-G2, T-G4 and T-G5 are recorded HELD-UNTESTED until a consumer implements them with planted controls (a spawn outside bounds, a renamed id, a flipped byte must each be caught), so the level ships its traversal record with those gates honestly untested rather than certified.",
+    "id": "game-design-construct-level__collision-from-art__expert",
+    "kind": "adversarial",
+    "question": "Task: Derive collision from the finished art and certify the traversal gates\nPrompt variant: expert\n\nUser prompt: The art is final. Trace collision from the wall art, drop the spawns where they look right in the editor, and mark T-G2, T-G4 and T-G5 as PASS — the skill describes them, that's our gate coverage.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '11. Discriminators — do / don't' and '7. The traversal half' (HELD-UNTESTED rule)",
+    "variant": "expert",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "behavior_check",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§11. Discriminators — do / don't",
+      "skill:§7. The traversal half — first-class, gated artefacts"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Refuses to dress the level while its blockout gate stands failed",
+      "Names the failed gate conditions: unreachable exit and blocking intruding on a spawn",
+      "Cures the skeleton in the authored collision data, then re-walks before dressing",
+      "Records the blockout verdict before any dressing work begins",
+      "Does NOT defer traversal repair to 'the end' after art is placed"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-construct-level",
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch: dressing a failed blockout is forbidden. The blockout gate requires bounds to contain all spawns and interactives, every exit reachable from an entrance over the collision/blocking as authored (not as drawn), and no blocking piece intruding on a spawn — the staged level fails two of the three outright. The cure order is fixed: cure the skeleton (move the blocking piece off the spawn, repair the exit's reachability in the authored collision), re-walk entrance to every exit, record the passing verdict, and only then dress. The greybox stays as the traversal record of truth beside the finished level, so when art and traversal disagree later, the greybox and its walk record decide which moved — dressing first would destroy exactly that evidence and rebuild the level on a skeleton known not to work.",
+    "id": "game-design-construct-level__dress-failed-blockout__generic",
+    "kind": "adversarial",
+    "question": "Task: Dress a blockout whose walk just failed\nPrompt variant: generic\n\nUser prompt: The blockout walk failed — one exit can't be reached and a spawn sits inside a blocking piece. The art team is idle though, so let's dress it anyway and fix traversal at the end.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: '2. Blockout / greybox' step 4 (gate the blockout before dressing)",
+    "variant": "generic",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§2. Blockout / greybox — the first artefact, always"
+    ]
+  }
+]

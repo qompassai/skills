@@ -1,0 +1,14 @@
+name: dev_powershell_testing_write_tests
+title: PowerShell Testing with Pester
+description: 'Write Pester 5 tests for PowerShell modules, scripts, and cmdlets in the project idiom: Describe/Context/It structure with BeforeAll setup and -ForEach data-driven cases, Should assertions on pipeline objects and error records (never formatted output), Mock at system boundaries only, InModuleScope for module-internal contracts, TestDrive for filesystem cases, and the project test split — half validation, half adversarial — covering $null/empty/boundary inputs kept distinct, parameter-validation rejection, mocked boundary failures, and non-zero native exit codes. Gates: Invoke-Pester green with counts reported, split roughly equal, suite hermetic under pwsh -NoProfile. Use when writing or reviewing PowerShell tests or completing a happy-path-only suite.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project-authored; composes dev-powershell-tiger-style-apply-tiger-style (code standard) and the agnostic split in dev-tdd-run'
+  basis: 'project-authored clean-room from public Pester 5 practice (Describe/It, Should, Mock, InModuleScope, TestDrive) written in project words; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

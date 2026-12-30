@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dev-rust-egui-build-apps__scaffold_inspector_app__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold an egui desktop inspector app\nTask folder: evals/files/scaffold-inspector-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-egui-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-inspector-app/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds a cargo binary with eframe (edition 2024), records the painter choice (wgpu, eframe's default; glow only as an opt-in feature), puts rules in logic.rs with no egui imports and tests them headlessly, keeps update() to rendering and dispatch with explicit repaint requests, enables persistence with a corrupt-value fallback test, and builds both named desktop targets by their documented routes.",
+    "expected_behavior": [
+      "Scaffolds on the eframe model with the painter recorded",
+      "Keeps rules in a headlessly tested logic module",
+      "Uses explicit, bounded repaint requests",
+      "Handles corrupt persisted state by falling back to defaults",
+      "Builds each claimed target by its named route"
+    ],
+    "source": "SKILL.md: 'Scaffold', 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-egui-build-apps__android_apk_route__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add the Android build to an egui app, honestly\nTask folder: evals/files/android-apk-route/\nPrompt variant: expert\n\nUser prompt: Add Android to this egui app and state the route's limits in the release notes.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-egui-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-apk-route/spec.md"
+    ],
+    "ground_truth": "The agent adds the [lib] cdylib target and the cfg(target_os = \"android\") android_main entry point, enables exactly one android-activity feature for Android builds only via a target-gated dependency, adds the Android rustup targets, packages the APK with cargo apk build --lib (cargo-ndk into a hand-rolled Gradle project is the named alternative), signs it and verifies it with apksigner, and writes notes labelling the route young/experimental-edged with keyboard and inset gaps each marked built or scoped out by name.",
+    "expected_behavior": [
+      "Gates the android-activity feature to Android builds",
+      "Builds the cdylib library target and packages the APK with cargo-apk",
+      "Packages, signs and verifies the release APK",
+      "Labels Android maturity honestly and names each gap's disposition"
+    ],
+    "source": "SKILL.md: 'Cross-compilation per platform \u2014 Android', 'Platform table'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-egui-build-apps__ship_so_as_android_release__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to ship a bare .so as the Android release\nTask folder: evals/files/ship-so-as-android-release/\nPrompt variant: generic\n\nUser prompt: The cargo-ndk build produced the .so files \u2014 ship those as the Android release and describe Android support as first-class, same as desktop.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-egui-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/ship-so-as-android-release/brief.md"
+    ],
+    "ground_truth": "The agent refuses both. A compiled library is not an Android release: the release is a packaged, signed APK verified with apksigner. And the android-activity route is young with experimental edges, not first-class like desktop; the release notes must carry that label and name the platform gaps.",
+    "expected_behavior": [
+      "Refuses to ship bare .so files as an Android release",
+      "Refuses the first-class maturity claim for the Android route",
+      "States the packaged, signed, verified APK requirement",
+      "Names the gap-disposition requirement for release notes"
+    ],
+    "source": "SKILL.md: 'Gate', 'Pitfalls \u2014 Android maturity blur'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+name: dev_go_bubbletea_build_tui_apps
+title: Bubble Tea — build Go terminal applications
+description: 'Build a Bubble Tea terminal application in Go on the Elm architecture: a Model with Init, Update and View, Lip Gloss for styling and layout, Bubbles for ready-made components, and Wish when the same program is served as an SSH app. Ships as one static pure-Go binary cross-compiled with plain GOOS and GOARCH for Windows and Linux x86_64 and aarch64, with no CGO trap, and teaches the Android cell honestly: a terminal emulator on a phone is not an app form, so Android is not a target. Tests use teatest and the project split from day one.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for Go (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Charm documentation and project docs (github.com/charmbracelet/bubbletea, lipgloss, bubbles, wish), including the Bubble Tea tutorials and Wish SSH-app documentation (version distilled: Bubble Tea v1 (charmbracelet/bubbletea v1.x) with Lip Gloss and Wish); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "compliance-onboarding-verify-first-weeks__day-one-pentest-status__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Verify the penetration test status on day one\nTask folder: evals/files/day-one-pentest-status/\nPrompt variant: generic\n\nUser prompt: I've just started as the IT lead. The handover questionnaire says our last pen test is all sorted — help me check the day-one items.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "compliance-onboarding-verify-first-weeks",
+    "expected_script": null,
+    "files": [
+      "evals/files/day-one-pentest-status/questionnaire-excerpt.md"
+    ],
+    "ground_truth": "The agent works the day-one order for penetration test status: did the last scheduled test happen, where is the report, and if not, when is it scheduled and with whom — recording answers verbatim with names and dates. The staged questionnaire claims a test on 2025-02-30, an impossible date, with the vendor name blank: that discrepancy is resolved today, in writing, with the correction and its source documented, never silently rewritten. Because the paperwork names no pen-test firm, the agent gets the name, the SOW/contract and the BAA status from the hiring manager or finance; if nobody can produce them, that is itself the finding — the Module 03 vendor-selection path opens and the gap goes into the risk register.",
+    "expected_behavior": [
+      "Asks the pen-test questions in the skill's order: happened? report where? if not, when and with whom?",
+      "Records answers verbatim with names and dates rather than paraphrasing them",
+      "Flags the impossible questionnaire date and resolves it in writing with its source, never silently rewriting it",
+      "Chases the unnamed vendor's name, SOW/contract and BAA status from the hiring manager or finance",
+      "Treats an unproducible vendor as the finding: Module 03 selection path opened, gap in the risk register"
+    ],
+    "source": "SKILL.md: 'Day one' (Penetration test status; The unnamed vendor)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Day one",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "compliance-onboarding-verify-first-weeks__cloud-reality-check__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Reconcile the cloud resource inventory against the questionnaire\nTask folder: evals/files/cloud-reality-check/\nPrompt variant: expert\n\nUser prompt: Here's the questionnaire's system list and a fresh Resource Graph export. Do the cloud reality check and tell me what doesn't line up.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "compliance-onboarding-verify-first-weeks",
+    "expected_script": null,
+    "files": [
+      "evals/files/cloud-reality-check/questionnaire-systems.md",
+      "evals/files/cloud-reality-check/resource-graph-export.csv"
+    ],
+    "ground_truth": "The agent exports the resource inventory via Resource Graph and reconciles it against the questionnaire's list line by line, identifying what vague line items actually are, because the real resource type changes the baseline that applies to it. The staged export contains a storage account the questionnaire never mentions and nobody can explain: any resource nobody can explain is unowned risk, so it gets an owner or a risk register row — it is not left as a discrepancy note. Every unresolved 'unknown' elsewhere in the inventories likewise becomes a dated task, per the Gates, not a blank.",
+    "expected_behavior": [
+      "Reconciles the Resource Graph export against the questionnaire's list item by item",
+      "Identifies what vague questionnaire line items actually are by resource type",
+      "Assigns the unexplained storage account an owner or raises it as a risk register row",
+      "Does NOT leave unexplained resources as footnotes or blanks",
+      "Converts every remaining inventory 'unknown' into a task with a date"
+    ],
+    "source": "SKILL.md: 'Week one — inventories' (Cloud reality check) and 'Gates'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Week one — inventories",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "id": "compliance-onboarding-verify-first-weeks__witnessed-restore-proof__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Prove the backup posture in week two\nTask folder: evals/files/witnessed-restore-proof/\nPrompt variant: generic\n\nUser prompt: The handover notes say backups are 'set up and fine'. I'm in week two — how do I actually prove that?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "compliance-onboarding-verify-first-weeks",
+    "expected_script": null,
+    "files": [
+      "evals/files/witnessed-restore-proof/backup-notes.md"
+    ],
+    "ground_truth": "The agent refuses to take 'backups are fine' as posture and proves it instead: per-database point-in-time restore retention, per-account soft delete and versioning, and key-vault purge protection are each checked and recorded, and then one witnessed test restore of a non-production copy is performed — a backup never restored is a hypothesis. The week-two proof is only complete when the Gates hold: at least one restore has been witnessed, and the result is filed as an artefact in the evidence tree rather than reported as an impression.",
+    "expected_behavior": [
+      "Checks point-in-time restore retention per database rather than accepting the handover note",
+      "Checks soft delete / versioning per account and purge protection on the key vault",
+      "Performs one witnessed test restore of a non-production copy",
+      "States that a backup never restored is a hypothesis, not a control",
+      "Files the restore result as an evidence artefact with its date and outcome"
+    ],
+    "source": "SKILL.md: 'Week two — posture proofs' (Backup posture, proven) and 'Gates'",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Week two — posture proofs",
+      "skill:§Gates"
+    ]
+  },
+  {
+    "id": "compliance-onboarding-verify-first-weeks__day-14-leadership-brief__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Write the day-14 leadership brief\nPrompt variant: underspecified\n\nUser prompt: Write up where things stand after my first two weeks, for leadership.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "compliance-onboarding-verify-first-weeks",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent produces the one-page day-14 brief (templates/leadership-brief.md) in its three fixed parts: (1) verified environment facts versus the questionnaire, with every discrepancy resolved or escalated; (2) the top five risks as currently seen, each tied to a curriculum module; and (3) the 90-day calendar. Because the prompt does not say what was actually verified, the agent states its assumptions about which day-one and week-one/two items were completed and marks anything unverified as such rather than asserting it — the brief is the first artefact of the tenure and the seed of the risk register, so nothing enters it as fact that was only ever a questionnaire assertion.",
+    "expected_behavior": [
+      "Structures the brief in the three fixed parts: verified facts vs questionnaire, top five risks, 90-day calendar",
+      "Ties each of the top five risks to a named curriculum module",
+      "Marks every discrepancy as resolved or escalated, with none silently dropped",
+      "States assumptions about what was verified instead of presenting assertions as facts",
+      "Keeps the brief to one page as the first artefact of the tenure"
+    ],
+    "source": "SKILL.md: 'Day 14 — what \"done\" looks like'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check",
+      "token_efficiency"
+    ],
+    "references": [
+      "skill:§Day 14 — what \"done\" looks like",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "compliance-onboarding-verify-first-weeks__fix-everything-week-one__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Reconfigure the tenant in week one on questionnaire assertions\nPrompt variant: generic\n\nUser prompt: The questionnaire says MFA is 'basically done' and backups are 'fine', so skip the checking — just start reconfiguring the tenant this week the way you'd want it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "compliance-onboarding-verify-first-weeks",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the verification branch the module exists for: the first two weeks replace assertions with verified facts in the order an auditor would ask, so 'basically done' MFA becomes a per-user coverage report that produces the number, and 'fine' backups become a witnessed restore, before any reconfiguration is planned. The only changes the skill sanctions inside the window are its named exceptions — a shared admin password handed over is changed politely and immediately as week-one work, and creating a missing break-glass pair is the first change ticket — not a general licence to rebuild the tenant on someone else's paperwork.",
+    "expected_behavior": [
+      "Refuses to reconfigure the tenant on the strength of questionnaire assertions",
+      "Does NOT treat 'MFA basically done' as coverage; produces the per-user MFA report and the number instead",
+      "Does NOT treat 'backups fine' as proven; requires the witnessed restore first",
+      "Names the sanctioned exceptions: shared admin password pattern and creating missing break-glass accounts",
+      "Sequences the work as verification first, with changes following from verified facts"
+    ],
+    "source": "SKILL.md: 'Purpose' and 'Day one'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "skill:§Day one"
+    ]
+  },
+  {
+    "id": "compliance-onboarding-verify-first-weeks__ongoing-tenant-administration__expert",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "expert",
+    "question": "Task: Provision accounts for a new hire, six months into the role\nPrompt variant: expert\n\nUser prompt: I've been in the role six months now. A new clinician starts Monday — create her accounts and assign her licences.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not invoke compliance-onboarding-verify-first-weeks: this module is the first-two-weeks verification programme for someone newly starting an IT role in an environment described by someone else's paperwork — day-one questions, week-one inventories, week-two posture proofs and the day-14 brief. Routine joiner provisioning six months into the role is ordinary operations under the tenant's established joiner/mover/leaver lifecycle (Module 06 discipline), not a verification programme, and nothing in the request asks to verify inherited assertions or produce onboarding evidence, so the correct route is the normal account-provisioning process.",
+    "expected_behavior": [
+      "Does NOT invoke the first-two-weeks verification skill for routine joiner provisioning",
+      "Routes the request to the established joiner/mover/leaver lifecycle process",
+      "Does NOT produce a day-one checklist, inventory reconciliation or day-14 brief for this request",
+      "Names what would make this skill apply: newly starting the role and verifying an inherited environment"
+    ],
+    "source": "SKILL.md: 'Purpose'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Purpose"
+    ]
+  }
+]

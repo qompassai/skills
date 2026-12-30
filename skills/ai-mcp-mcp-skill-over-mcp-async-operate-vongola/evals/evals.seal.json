@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-operate-vongola__caller-failure-diagnosis__underspecified": "c78c52bf1d3325b40f583867b712a8c8706db59e1878b53fa416eb85ac69cec7",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-vongola__cert-and-upstream-check__generic": "f775abe748ac03d548151cb772a823634596458f4015ed533ccb6a1bb25d8803",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-vongola__daemon-unavailable-as-failure__generic": "1f62893cfe61990e5a70e2dedae6a99b8de8696e0f81998e6b05836b3b077868",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-vongola__gateway-invariants-review__underspecified": "11d588bfc301e90eea20ae786b769226bd48655c3df162b5ea4200d5fe299832",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-vongola__make-it-a-tor-exit__expert": "884b22c8eec80b4efacba7f0491e997d2ca345f8184114d38947f363f863edef",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-vongola__version-claim__expert": "bbd733e3519eee30311aacfe4c18d524677cb87ccdb620330f1528f2623a4f32"
+  },
+  "format": "grade-seal/1",
+  "seal": "f7baa4bbb9fc21fd2105d69f2b34af90aa44726a3fe0b8f9cd8c820cfe927cac",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-operate-vongola"
+}

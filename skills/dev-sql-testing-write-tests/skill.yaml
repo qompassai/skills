@@ -1,0 +1,14 @@
+name: dev_sql_testing_write_tests
+title: SQL Testing — pgTAP-Class Tests
+description: 'Write pgTAP-class tests for PostgreSQL: schema shape, constraints exercised as behaviour (violating rows rejected with the named constraint), query contracts compared as ordered results on a hand-known fixture, migration up/down verification at each step, and role/row-security probes run as the roles. The project split applies — half validation, half adversarial, counts reported. Gates: pg_prove zero failures on a throwaway database built from migrations, sqruff lint clean.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'none — project-authored'
+  basis: 'AUTHOR — true gap per programme census; written clean-room from public pgTAP practice and the project half-validation / half-adversarial split, in project words'
+  licence: 'MIT (project-authored)'

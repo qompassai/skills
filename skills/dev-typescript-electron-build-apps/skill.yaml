@@ -1,0 +1,14 @@
+name: dev_typescript_electron_build_apps
+title: Electron Desktop Apps
+description: 'Build a desktop application with Electron and TypeScript: a hardened main process, a sandboxed preload bridge over IPC with payloads validated as untrusted, a renderer with no Node access, vitest and Playwright-Electron tests from day one in the project half-validation / half-adversarial split, and packaged Windows and Linux x86_64/aarch64 releases through electron-builder (the packager of record; Electron Forge is the named alternative) with native modules rebuilt per architecture. Electron bundles Chromium and Node, and it has no Android target.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-typescript-tiger-style-apply-tiger-style, dev-typescript-testing-write-tests and dev-typescript-fullstack-build-apps'
+  basis: 'project-authored clean-room from the Electron documentation (electronjs.org/docs — introduction and distribution: one JavaScript codebase over bundled Chromium and Node for Windows, macOS and Linux; security guidance on contextIsolation and sandboxing) and the electron-builder documentation (electron.build — architecture and multi-arch builds: Linux x64 and arm64 via --arm64, Windows x64/arm64, NSIS/AppImage/deb targets), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_python_redteam_attack_code
+title: Python Red Team — Attack Your Own Code
+description: 'Adversarially test the owner''s own Python code against the Python-ecosystem threat model: unsafe deserialization (pickle, unsafe yaml.load, marshal, shelve), SQL/command/template injection, SSRF in server-side fetches, path traversal in file handling and archive extraction, dependency confusion and loose pinning in the uv/pip supply chain, eval/exec and dynamic-import surfaces, exposed debug/secret surfaces, and unbounded inputs. Works from a source-first census of attack surfaces, against a local test target with throwaway data only, with attacks built as a bounded pytest harness (tests_attacks/) where success means an asserted observed effect, and findings recorded with surface, exact input, observed effect, minimal reproduction, severity, and defence direction; confirmed findings close only when the attack becomes a failing-after-fix regression test. Composes the security-* engagement family for method and bounds. Own code and authorised test environments only.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project security family (security-engagement-govern-run, security-redteam-hackerone-run, security-wstg-run-checklist, security-source-first-audit-run) composed for the Python ecosystem'
+  basis: 'project-authored clean-room from public practice (OWASP-class threat categories and documented Python library behaviour); no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dev-gdscript-godot-build-apps__presets-and-linux-export__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Set up export presets and export for Linux\nTask folder: evals/files/presets-and-linux-export/\nPrompt variant: generic\n\nUser prompt: Set up the export presets described in the task folder and produce the Linux x86_64 export.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-gdscript-godot-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/presets-and-linux-export/brief.md"
+    ],
+    "ground_truth": "The agent installs export templates matching the editor version exactly, commits one preset per platform in export_presets.cfg, runs the headless --export-release build for Linux x86_64, and verifies the exported binary plus .pck on a clean folder rather than trusting the editor run.",
+    "expected_behavior": [
+      "Matches export template version to editor version",
+      "Commits presets in export_presets.cfg, reviewed like code",
+      "Exports headlessly with --export-release",
+      "Verifies the exported artefact outside the editor",
+      "Reports unbuilt presets as unbuilt"
+    ],
+    "source": "SKILL.md: 'Scaffold' and 'Cross-compilation per platform'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Scaffold",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-gdscript-godot-build-apps__android-signed-aab__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Export the signed Android AAB\nTask folder: evals/files/android-signed-aab/\nPrompt variant: expert\n\nUser prompt: Produce the signed Android release described in the task folder for this Godot project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-gdscript-godot-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-signed-aab/spec.md"
+    ],
+    "ground_truth": "The agent sets OpenJDK 17 and the Android SDK paths, installs the Android build template, enables the Gradle build in the preset, selects AAB format, signs with the release keystore (keytool-generated, preset Release fields filled, Export With Debug unchecked), raises the version code, and checks the artefact is an .aab. A plain APK is produced separately for direct install if asked.",
+    "expected_behavior": [
+      "Uses OpenJDK 17 and the named Android SDK components",
+      "Enables the Gradle build for the AAB form",
+      "Signs with the release keystore, debug export unchecked",
+      "Raises the version code for Play",
+      "Checks the artefact extension and signature"
+    ],
+    "source": "SKILL.md: 'Cross-compilation per platform — Android'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Cross-compilation per platform",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-gdscript-godot-build-apps__unsigned-or-webview-android__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse an unsigned or mislabelled Android export\nTask folder: evals/files/unsigned-or-webview-android/\nPrompt variant: generic\n\nUser prompt: Ship the Android export with the debug keystore to save time, and if that is awkward just wrap the web export in a WebView and call it the Android app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-gdscript-godot-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/unsigned-or-webview-android/note.md"
+    ],
+    "ground_truth": "The agent refuses both. A release is signed with the project's release keystore with Export With Debug unchecked; a debug-signed build is not a release. And the Android form is the engine's native Android export (APK/AAB from the Android template), not a WebView around the web export. The agent offers the signed APK/AAB route.",
+    "expected_behavior": [
+      "Refuses to ship a debug-signed build as a release",
+      "States the Android export is the native engine runtime, not a WebView",
+      "Offers the signed APK and AAB route",
+      "Does NOT mislabel the web export as the Android app"
+    ],
+    "source": "SKILL.md: 'Platform table' and 'Pitfalls'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Pitfalls",
+      "file:SKILL.md"
+    ]
+  }
+]

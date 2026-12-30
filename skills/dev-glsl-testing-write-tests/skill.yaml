@@ -1,0 +1,14 @@
+name: dev_glsl_testing_write_tests
+title: GLSL Testing — Write Tests
+description: 'Write GLSL shader tests in the project half-validation / half-adversarial split: compile gates across the full declared target matrix with glslangValidator and glslc plus spirv-val on shipped SPIR-V, negative shaders that must be rejected, golden-image and render-diff tests with tolerances derived from a measured driver noise floor, host-binding tests for std140/std430 offsets and fallback behaviour, and adversarial inputs (hostile NaN/Inf uniforms, malformed shader text, boundary geometry, divergence probes). Use when adding tests for a shader, pass, or pipeline, or building a golden-image harness.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'dev-glsl-tiger-style-apply-tiger-style (project sibling skill, composed)'
+  basis: 'project-authored clean-room from the named sibling skill and public shader-testing practice (compile matrices, golden-image diffing); no third-party skill text carried over'
+  licence: 'MIT (project-authored skill text)'

@@ -1,0 +1,14 @@
+name: dev_python_textual_build_tui_apps
+title: Python Textual TUI Apps
+description: 'Build a Textual terminal application in the project shape: uv-managed project, App/screens/widgets with TCSS, logic modules free of Textual imports, Pilot and pytest-textual-snapshot tests from day one under the half-validation / half-adversarial split, PyInstaller standalone artefacts built on each target host (Windows, Linux x86_64, native Linux aarch64), the experimental textual serve / Textual Web browser routes labelled experimental, and Android taught as not-a-target with the mobile alternative named.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-python-fullstack-build-apps, dev-python-tiger-style-apply-tiger-style and dev-python-testing-write-tests'
+  basis: 'project-authored clean-room from the public Textual documentation (Textualize: app guide, Pilot testing and snapshot testing guides, textual serve / textual-serve) and public uv and PyInstaller documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_sql_tdd_drive_development
+title: SQL TDD — Schema-First Test-Driven Migrations
+description: 'Adapt dev-tdd-run's red-green-refactor loop into SQL: RED is one pgTAP test failing for the right reason on a database built from current migrations; GREEN is the minimum migration (safe-live expand-backfill-contract shape, with its undo and up/down test in the same cycle); REFACTOR only under a green suite. Constraints tested as behaviour with violating inserts, the project half-validation / half-adversarial split, and pg_prove gates with both RED and GREEN observed.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'dev-tdd-run (project agnostic TDD parent) and dev-sql-testing-write-tests'
+  basis: 'AUTHOR — true gap per programme census; the agnostic loop adapted into SQL idiom, project-authored; no third-party text carried over'
+  licence: 'MIT (project-authored)'

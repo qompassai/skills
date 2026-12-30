@@ -1,0 +1,1 @@
+Clips: Normal (10 s long idle, carries events), Normal_Loop (8 s short loop, pure cycle). Eye bones: eyeL_center / eyeR_center carry the eye meshes. No closed-eye artwork exists and none will be drawn.

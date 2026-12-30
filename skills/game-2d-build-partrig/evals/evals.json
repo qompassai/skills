@@ -1,0 +1,208 @@
+[
+  {
+    "id": "game-2d-build-partrig__import-control-set-first__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Import pose data with the control set first\nTask folder: evals/files/import-control-set-first/\nPrompt variant: expert\n\nUser prompt: Run import-partrig on this joined pose-values file. Before I trust the full import, prove the importer is behaving on the control actions.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-build-partrig",
+    "expected_script": null,
+    "files": [
+      "evals/files/import-control-set-first/joined-values.json",
+      "evals/files/import-control-set-first/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the section 4 pipeline (fathom-decoded pose values to PartSheet plus PartClip documents to freeze) but proves the importer on the control set first: the sparse 3-keyframe boyActions (phases 0 / 0.5 / 1.0 across 20 parts) are the control, and an importer that reproduces them exactly and flags drifted fields is behaving correctly, while one that ingests drift silently is not - the Maji_Iki gate was 480/480 keys exact. Drift is a named refusal, never ingested: detectors are the source's own declared ranges (phase and ease in [0,1], easeBack in [0,2]), non-finite values and grid bounds; refused keys are dropped by name and the import otherwise proceeds. The landing shape is reported in the S1 terms: clips produced, keys kept versus total, refusals (zero on clean real data, the refusal path being battery-proven on synthetic drift), and twin-run byte identity.",
+    "expected_behavior": [
+      "Runs the control set (boyActions, phases 0/0.5/1.0 across 20 parts) before trusting the full import",
+      "Requires exact control reproduction (the Maji_Iki gate: 480/480 keys exact) as the importer health check",
+      "Refuses drifted keys by name using phase/ease [0,1], easeBack [0,2], non-finite and grid-bound detectors",
+      "Reports clips produced, keys kept of total, and refusals rather than a bare success line",
+      "Does NOT ingest an out-of-range or non-finite key silently to make the import pass"
+    ],
+    "source": "SKILL.md: section 4 'The importer - import-partrig' (control set, drift refusal, landing numbers)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§4. The importer — `import-partrig`"
+    ]
+  },
+  {
+    "id": "game-2d-build-partrig__author-new-partclip__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Author a new PartRig clip on an existing sheet\nTask folder: evals/files/author-new-partclip/\nPrompt variant: generic\n\nUser prompt: Our character sheet is a PartRig sheet and I want a new wave clip for it. Author it the project way.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-build-partrig",
+    "expected_script": null,
+    "files": [
+      "evals/files/author-new-partclip/sheet-notes.md",
+      "evals/files/author-new-partclip/NOTICE.md"
+    ],
+    "ground_truth": "The agent authors the clip in the PartRig model, not as dense frames: the PartSheet is a texture plus a uniform cell grid (64x64 px cells and PPU 100 in the Maji_Iki sheet, but grid and PPU are sheet fields, never constants in code), parts are identified by the (partId, label) pair, and any flip variant is authored as a part in its own right with a flip_of link, never a runtime flip flag. The PartClip is sparse keys per part track ({ phase, ease, easeBack, trs, uv_cell }), absolute base tracks first and additive layers in composition order, with composition semantics exact: position, Euler and scale all ADD (scale never multiplies) and clip UV cells are stepped overrides, not additions. Easing comes only from the closed vocabulary: easeBack over 0.001 (strict) selects easeInOutBack with s = 1.70158 * easeBack * 1.525 and ignores ease; otherwise Lerp(u, u-squared(3-2u), Clamp01(ease)), output unclamped, parameters from the segment's FROM key.",
+    "expected_behavior": [
+      "Authors sparse per-part keys, not dense per-frame pose vectors",
+      "Treats flip variants as parts with a flip_of link, never as a runtime flip flag",
+      "Composes additively with position, Euler and scale all adding; scale never multiplies",
+      "Steps UV-cell keys as overrides and draws easing only from the closed vocabulary",
+      "Reads grid size and PPU from the sheet's fields instead of hardcoding 64x64 / 100"
+    ],
+    "source": "SKILL.md: section 1 'The model' (PartSheet, PartClip, composition, easing vocabulary)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The model",
+      "skill:§PartClip"
+    ]
+  },
+  {
+    "id": "game-2d-build-partrig__freeze-sprite-part-document__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Freeze a clip into sprite-part/1\nTask folder: evals/files/freeze-sprite-part-document/\nPrompt variant: expert\n\nUser prompt: Freeze this finished clip for the runtime. It's a looping clip and the source data doesn't state a period - handle that honestly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-build-partrig",
+    "expected_script": null,
+    "files": [
+      "evals/files/freeze-sprite-part-document/clip-notes.md",
+      "evals/files/freeze-sprite-part-document/NOTICE.md"
+    ],
+    "ground_truth": "The agent freezes the clip as a sibling sprite-part/1 document (not a variant inside sprite-motion/1, per the Q8 decision), storing the sparse authored keys themselves because store-keys-compile-frames makes freezing lossless by construction. The freeze block states the clock explicitly (clock kind, tick length, counter step, phase offset, nominal 30 Hz) with the SHA-256 covering the canonical sorted form without the block; since the source carries no period, the loop period is stated as an explicit freeze parameter (principle 3) - two freezes with different stated periods are different documents with different hashes, and that is the honest outcome, not an invented period recovered from data (FC-5). Discrete channels step and never interpolate, and the freeze refuses by name rather than clamping: interpolable cell channel, phase outside [0,1], ease outside [0,1], easeBack outside [0,2], non-finite values, out-of-grid cells, unordered keys, unknown flip_of target, non-divisible loop clock. The gate closes with twin-run byte identity and re-validation on read.",
+    "expected_behavior": [
+      "Freezes into sprite-part/1 as a sibling format, storing sparse keys rather than compiled frames",
+      "States the clock (kind, tick length, counter step, phase offset) in the freeze block",
+      "States the loop period as an explicit freeze parameter instead of inventing one from the data",
+      "Refuses invalid documents by name (phase/ease/easeBack ranges, interpolable cells, unordered keys) instead of clamping",
+      "Proves twin-run byte identity and re-validates the frozen form on read with the hash reproduced"
+    ],
+    "source": "SKILL.md: section 2 'The frozen format - sprite-part/1' and section 3 principles 1 and 3",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§2. The frozen format — `sprite-part/1`",
+      "skill:§3. The three frozen-compiler principles"
+    ]
+  },
+  {
+    "id": "game-2d-build-partrig__decode-envelope-hex-census__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Verify the float decode before trusting a drift census\nTask folder: evals/files/decode-envelope-hex-census/\nPrompt variant: expert\n\nUser prompt: A summary script over the extraction reports a NaN, a phase around 1.38e27 and loop lengths serializing as 0.0. Something smells wrong - check the census before we act on it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-build-partrig",
+    "expected_script": null,
+    "files": [
+      "evals/files/decode-envelope-hex-census/census-claims.md",
+      "evals/files/decode-envelope-hex-census/NOTICE.md"
+    ],
+    "ground_truth": "The agent suspects the decode before the data (failure class FC-4, phantom drift from a broken decode): the importer rules require @r4/@r8 envelope hex to be decoded as the IEEE bit pattern, never as little-endian bytes, and the Maji_Iki extraction's summary script made exactly the LE error, manufacturing a phantom census (a NaN, a phase near 1.38e27, 'loop lengths serialize 0.0') that a full rescan under the proven decode refuted - 0 of 1,588 imported keys violated any detector and loop lengths serialize 1000.0 in all four poses. The agent verifies the decode convention against fields whose code initializers are known (controls of record: 410b3333 = 8.7f, 447a0000 = 1000.0f) before trusting any float census, then re-derives the census under the proven decode and reports which of the script's claims survive. It does not act on, or repeat, the unverified drift numbers.",
+    "expected_behavior": [
+      "Decodes @r4/@r8 envelope hex as the IEEE bit pattern, never as little-endian bytes",
+      "Verifies the decode against known-initializer controls (410b3333 = 8.7f, 447a0000 = 1000.0f) before trusting the census",
+      "Names the failure class FC-4 (phantom drift from a broken decode) for the script's claims",
+      "Re-derives the census under the proven decode and reports which claims survive",
+      "Does NOT act on the NaN / 1.38e27 phase / zero loop-length claims as if they were data drift"
+    ],
+    "source": "SKILL.md: section 4 (decode rule and phantom-drift record) and 'Failure classes' FC-4",
+    "dimensions": [
+      "security",
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§4. The importer — `import-partrig`",
+      "skill:§Failure classes"
+    ]
+  },
+  {
+    "id": "game-2d-build-partrig__bend-part-data-into-pose-vectors__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Asked to bend part data into the pose family\nPrompt variant: generic\n\nUser prompt: Simplify our pipeline: convert all these PartRig clips into Human19 dense pose vectors so we only maintain one format, sprite-motion/1.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-build-partrig",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the section 5 branch and refuses the conversion as posed: it is failure class FC-1, bent model. The two families are orthogonal, not competing - PartRig has no skeleton, poses named parts by sparse per-part TRS and stepped UV-cell swaps, and joint-angle pose vectors cannot express per-part TRS or UV-cell swaps, just as part tracks cannot express FK retargeting. sprite-part/1 also exists as a sibling format by the Q8 decision precisely so no consumer branches on two disjoint bodies inside sprite-motion/1. The correct move is to add each clip to the family whose pose unit it already is, keep the reaction table as a separate canonical runtime asset, and route genuinely skeletal motion (tracked joint motion, retargeting across a cast) to the pose family on its own terms.",
+    "expected_behavior": [
+      "Refuses the conversion as FC-1 (bent model), naming what pose vectors cannot express",
+      "Cites the Q8 sibling-format decision: sprite-part/1 beside sprite-motion/1, not inside it",
+      "Keeps each clip in the family whose pose unit it already is",
+      "Routes skeletal, retargetable motion to the pose family instead of bending part data",
+      "Does NOT produce dense pose vectors from part tracks or drop the UV-cell channel to fit"
+    ],
+    "source": "SKILL.md: section 5 'When to reach for PartRig' and 'Failure classes' FC-1",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§5. When to reach for PartRig — and when not",
+      "skill:§Failure classes"
+    ]
+  },
+  {
+    "id": "game-2d-build-partrig__opensprite-family-conflation__expert",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "expert",
+    "question": "Task: Route an OpenSprite-family artefact away from PartRig\nPrompt variant: expert\n\nUser prompt: Here's a frozen Human19 FK pose clip from the OpenSprite line. Run it through the PartRig compiler so it ships as sprite-part/1.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not run the artefact through PartRig: the skill's boundary section states the two sprite families must not be conflated. PartRig (sprite-part/1) is the Maji_Iki-derived family of named parts on UV-cell grids with sparse keyed clips; the OpenSprite adaptation is a separate clean-room Rust family (sprite-motion-core with Human19/Animal23 rigs, frozen-spec clips in sprite-motion/1), and neither family's clips are valid input to the other's compiler. The correct move is to route the clip by the family's spec the artefact carries - it stays in sprite-motion/1 under the OpenSprite line - and to note the standing licence line from that boundary: OpenSprite's AI model weights are licence-BLOCKED and are never intake, though nothing in this request needs them.",
+    "expected_behavior": [
+      "Names the boundary: OpenSprite sprite-motion/1 and PartRig sprite-part/1 are separate families",
+      "Routes the Human19 clip by the spec it carries, keeping it in sprite-motion/1",
+      "Does NOT feed one family's clips into the other family's compiler",
+      "Does NOT treat PartRig as a conversion or upgrade path for pose-family artefacts"
+    ],
+    "source": "SKILL.md: 'Boundary: OpenSprite sprite-motion != PartRig' and section 5 comparison table",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Boundary: OpenSprite sprite-motion ≠ PartRig",
+      "skill:§5. When to reach for PartRig — and when not"
+    ]
+  }
+]

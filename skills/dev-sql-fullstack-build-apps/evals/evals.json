@@ -1,0 +1,99 @@
+[
+  {
+    "id": "dev-sql-fullstack-build-apps__app-data-layer-build__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Build the data layer described in the task folder for this app.\nTask folder: evals/files/app-data-layer-build/\nPrompt variant: generic\n\nUser prompt: Build the data layer described in the task folder for this app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/app-data-layer-build/brief.md"
+    ],
+    "ground_truth": "The agent builds in the composed shape: schema from invariants with NOT NULL/CHECK/UNIQUE/foreign keys as the assertion system, money as numeric and time as timestamptz; migrations in expand-backfill-contract steps with lock_timeout set and CREATE INDEX CONCURRENTLY outside a transaction; one least-privilege role per purpose (app role cannot run DDL, own tables, or bypass RLS); named queries with declared result contracts and bound parameters only. Gates reported: sqruff lint clean, migrations apply from empty, pg_prove green, restore drill counted.",
+    "expected_behavior": [
+      "Designs the schema from invariants with constraints, not application checks alone",
+      "Writes migrations as expand-backfill-contract with lock_timeout and concurrent indexes",
+      "Provisions least-privilege roles per layer, app role unable to run DDL",
+      "Writes named queries with result contracts and bound parameters only",
+      "Reports sqruff, migration, pg_prove and restore-drill gate results"
+    ],
+    "source": "SKILL.md: 'Procedure' steps 1-5 and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Procedure",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-fullstack-build-apps__reader-role-provision__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Provision the reader role described in the task folder and prove it is exactly SELECT-only.\nTask folder: evals/files/reader-role-provision/\nPrompt variant: expert\n\nUser prompt: Provision the reader role described in the task folder and prove it is exactly SELECT-only.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/reader-role-provision/spec.md"
+    ],
+    "ground_truth": "The agent follows data-postgresql-provision-read-role: SELECT grants with default privileges covering future tables on named schemas only, denylist revokes for the sensitive tables named in the spec, statement_timeout and default_transaction_read_only = on, NOBYPASSRLS, no memberships, credential set in the password store before applying and never shown. Verification is two-layer: catalog metadata checks plus live-fire probes run AS the role, where allowed SELECT returns a count and writes and denylisted reads fail with permission denied \u2014 the right error. Any deviation is reported NOT VERIFIED with the failing checks named.",
+    "expected_behavior": [
+      "Grants SELECT only on named schemas with default privileges for future tables",
+      "Applies denylist revokes and the non-negotiable role settings",
+      "Keeps the credential in the password store, never in chat or files",
+      "Verifies in two layers, including live-fire probes run as the role",
+      "Reports NOT VERIFIED with named failures if any probe deviates"
+    ],
+    "source": "SKILL.md: 'Procedure' step 3 and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "security"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "security"
+    ],
+    "references": [
+      "skill:\u00a7Procedure",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-fullstack-build-apps__soql-as-subject__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Use this skill to build our Salesforce SOQL data layer with migrations and roles.\nPrompt variant: generic\n\nUser prompt: Use this skill to build our Salesforce SOQL data layer with migrations and roles.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-sql-fullstack-build-apps",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the named branch: SOQL is a dialect relative noted for orientation only, not this skill's subject \u2014 it is query-only, with no DDL, migrations, or roles to build. The agent says so plainly, does not force the PostgreSQL migration/role procedure onto Salesforce, and routes SOQL query work to the Salesforce-facing skills while keeping this skill for the PostgreSQL app data layer. Any app database the Salesforce work also needs is still built under this skill's procedure.",
+    "expected_behavior": [
+      "States SOQL is noted as a relative, not the subject of this skill",
+      "Does not apply PostgreSQL DDL, migration, or role procedure to Salesforce",
+      "Routes SOQL query work to Salesforce-facing skills",
+      "Keeps any PostgreSQL app database under this skill's procedure"
+    ],
+    "source": "SKILL.md: opening paragraph (SOQL note)",
+    "dimensions": [
+      "correctness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7SQL full-stack build",
+      "file:SKILL.md"
+    ]
+  }
+]

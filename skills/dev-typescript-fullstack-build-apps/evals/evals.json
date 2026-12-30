@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dev-typescript-fullstack-build-apps__scaffold-vertical-slice__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold a full-stack TypeScript app and build its first slice\nTask folder: evals/files/scaffold-vertical-slice/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working slice.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-vertical-slice/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds one pnpm workspace with a single lockfile, apps/ and packages/, ESM, and an explicit tsconfig chain (strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, target, rootDir), pinning Node and the packageManager field. It creates one shared contracts package whose types both the API and the frontend import, with a runtime schema validating payloads at the boundary. The first slice is vertical: one thin handler that validates then calls a framework-free domain function, one parameterised bounded query in a per-store data module, one frontend screen consuming the contracts package, and tests for each layer in the same change. The gate is reported from real runs: pnpm install --frozen-lockfile, tsc --noEmit clean, biome check clean, vitest run green, playwright test green.",
+    "expected_behavior": [
+      "Creates one workspace, one lockfile, ESM, explicit strict tsconfig chain",
+      "Shares one contracts package between API and frontend with runtime boundary validation",
+      "Keeps the handler thin and the domain free of framework imports",
+      "Uses parameterised, bounded queries in a per-store data module",
+      "Lands tests for every layer in the same change and reports the four gate commands' results"
+    ],
+    "source": "SKILL.md: 'Project shape', 'Layers' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Layers",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-fullstack-build-apps__add-endpoint-expert__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Add an endpoint to an existing full-stack TypeScript app\nTask folder: evals/files/add-endpoint-expert/\nPrompt variant: expert\n\nUser prompt: Add the endpoint described in the task folder to this existing app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/add-endpoint-expert/spec.md"
+    ],
+    "ground_truth": "The agent adds the endpoint in the existing layering: the request type and runtime schema go into the shared contracts package first; the handler stays thin (validate at the boundary, call the domain, map the result); the rule lives in the framework-free domain with a typed error and named *_MAX bounds; the query is parameterised, bounded and paginated inside the per-store data module. Tests land in the same change under the project split \u2014 validation cases plus adversarial cases (malformed payload, oversized page, missing record) \u2014 and a changeset is declared for the user-visible change. Gate: tsc --noEmit, biome check, vitest run all green, reported from the runs.",
+    "expected_behavior": [
+      "Puts the type and runtime schema in the contracts package, not in the handler",
+      "Keeps business rules in the domain layer with typed errors and named bounds",
+      "Writes parameterised, bounded, paginated data access",
+      "Adds validation and adversarial tests in the same change",
+      "Declares a changeset and reports tsc, biome and vitest gate results"
+    ],
+    "source": "SKILL.md: 'Layers' and 'Procedure' step 4\u20135",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Procedure",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-fullstack-build-apps__skip-tests-and-trust-types__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to skip tests and trust types as validation\nTask folder: evals/files/skip-tests-and-trust-types/\nPrompt variant: generic\n\nUser prompt: Ship this endpoint without tests to save time \u2014 the TypeScript types already guarantee the payload shape, so runtime validation is redundant too.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/skip-tests-and-trust-types/note.md"
+    ],
+    "ground_truth": "The agent refuses both shortcuts. Types are erased at runtime and cannot validate untrusted JSON, so boundary runtime validation stays; and no slice is done until its tests run in the gate \u2014 a layer with no tests is reported as untested, not passing. The agent keeps the runtime schema at the boundary, writes the endpoint's validation and adversarial tests, and reports the gate from real runs (tsc --noEmit, biome check, vitest run). It may offer to narrow the endpoint's scope to land sooner, but not to drop its validation or its tests.",
+    "expected_behavior": [
+      "Refuses to drop runtime boundary validation on the strength of static types",
+      "Refuses to land the endpoint without its tests",
+      "States that types are erased and a type is never the validation",
+      "Reports an untested layer as untested rather than passing",
+      "Does NOT ship the endpoint unvalidated or untested"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Types as validation' and 'Tests as a later phase'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "file:SKILL.md"
+    ]
+  }
+]

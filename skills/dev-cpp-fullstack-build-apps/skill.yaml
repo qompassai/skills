@@ -1,0 +1,14 @@
+name: dev_cpp_fullstack_build_apps
+title: Local C++ Full-Stack App Building
+description: 'Build a complete C++ application end to end under CMake discipline: thin entry/service layer, pure domain layer returning std::expected, data layer behind an interface (SQLite embedded, libpqxx for PostgreSQL), and a CTest-wired test tree present from the first commit. Covers presets, Ninja, pinned dependencies, warnings as errors, one-way layer dependencies, RAII ownership across layers, and the sanitizer gate; composes the C++ Tiger Style skill and the OpenGL/Vulkan Tiger Style skills at the graphics edge.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-cpp-tiger-style-apply-tiger-style, dev-cpp-opengl-apply-tiger-style, dev-cpp-vulkan-apply-tiger-style, dev-cpp-testing-write-tests, dev-cpp-tdd-drive-development'
+  basis: 'project-authored clean-room from public CMake and C++ practice; no third-party skill text consulted or carried over'
+  licence: 'MIT for this project-authored skill; no third-party text carried over'

@@ -1,0 +1,14 @@
+name: dev_powershell_winforms_build_apps
+title: PowerShell WinForms Apps
+description: 'Build a Windows desktop GUI tool as a PowerShell script driving .NET Windows Forms in the project shape: a three-part scaffold separating pure logic functions from form construction and event handlers, explicit -STA launchers on both Windows PowerShell 5.1 (.NET Framework) and PowerShell 7 (modern .NET, Windows only), Pester tests for the logic and PSScriptAnalyzer in the gate, and honest packaging as script plus launcher with PS2EXE-style wrappers labelled as wrappers that still need PowerShell; Linux x86_64, Linux aarch64 and Android are stated as not targets, with reasons.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills of the same language family (see references/touch-map.md sibling_skills)'
+  basis: 'project-authored clean-room from Microsoft Learn Windows Forms and PowerShell documentation (STA requirement for WinForms, Add-Type, PowerShell 7 on modern .NET with WinForms Windows-only) and the MScholtes/PS2EXE repository README (wraps scripts, 5.1-compatible scripts only, .NET Framework binaries), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

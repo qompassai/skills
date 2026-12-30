@@ -1,0 +1,14 @@
+name: dev_wgsl_tdd_drive_development
+title: WGSL TDD — Test-First Shader Development
+description: 'Drive WGSL development test-first in the project shape: adapt dev-tdd-run''s red-green-refactor loop to the shader seams — a failing naga validation gate, layout-match test, golden-image test, or adversarial contract case is written and observed RED before the minimum WGSL change that turns it GREEN, with refactoring only under a green suite and the half-validation / half-adversarial split owed per effect. Bug fixes start from a reproduction test. Use when implementing or fixing a WGSL effect test-first.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project skill dev-tdd-run (language-agnostic TDD loop)'
+  basis: 'ADAPT in method — dev-tdd-run''s loop adapted to WGSL seams (naga validation, host layout, golden image, contract cases); project-authored text, no third-party text carried over'
+  licence: 'MIT (project-authored)'

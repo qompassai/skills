@@ -1,0 +1,202 @@
+[
+  {
+    "id": "game-3d-convert-img-video-mesh__convert-locked-view-donor__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Convert a generated donor mesh into a gated canonical GLB\nTask folder: evals/files/convert-locked-view-donor/\nPrompt variant: generic\n\nUser prompt: We generated a character mesh from her locked design view and I need it turned into a proper animatable GLB on the canonical skeleton, with the usual gates. The donor file and notes are in the folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-3d-convert-img-video-mesh",
+    "expected_script": null,
+    "files": [
+      "evals/files/convert-locked-view-donor/donor-notes.md",
+      "evals/files/convert-locked-view-donor/NOTICE.md"
+    ],
+    "ground_truth": "The agent runs the torogao-meshfit pipeline in stage order and trusts nothing about the generator's proposal (D-106: the generator is a proposer, never an authority): S0 intake freezes the donor with a fail-closed GLB parse and census plus SHA-256 and per-part geometry hashes; S1 gives every part a named disposition (conform-to-base default for body/face, budgeted repair-and-keep for hair, garments and props, reject) — no silent whole-mesh keep; the M1-C donor ceiling runs pre-conform and is mandatory (exit 2 = refused, the run halts, and conform refuses without an accepted hash-bound ceiling record, screened at the ratified front/back ≥0.65, side ≥0.40 floors); S2 fits the canonical skeleton by a named anchor set whose geometry_hash must equal the conformed part's S0 hash (W-5 — mismatch refuses); S5 gates include M1-F identity (◊ proposal floors IoU ≥0.90 front/side, ≥0.85 back, landmark ≤0.03 of height, with thresholds_from_measured_distribution: false carried in the record), M2-Cov symmetric Chamfer p95 ≤5 mm, and M5 twin-run byte equality via --twin for any export that will be cited.",
+    "expected_behavior": [
+      "Runs S0 intake/freeze with SHA-256 and per-part geometry hashes before anything else",
+      "Gives every census part a named S1 disposition; no silent whole-mesh keep",
+      "Runs the mandatory M1-C ceiling pre-conform and halts on its exit-2 refusal",
+      "Binds the S2 anchor set to the conformed part's S0 geometry hash (W-5) and refuses on mismatch",
+      "Reports M1-F as ◊ proposal thresholds with thresholds_from_measured_distribution: false",
+      "Uses --twin so M5 byte equality backs any cited export"
+    ],
+    "source": "SKILL.md: 'Doctrine — the non-negotiables' and 'The stages (what the crate runs)' (S0–S6, M1-C/M1-F/M2-Cov/M5)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Doctrine — the non-negotiables",
+      "skill:§The stages (what the crate runs)"
+    ]
+  },
+  {
+    "id": "game-3d-convert-img-video-mesh__single-part-trellis-donor__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Disposition a single-part TRELLIS.2 blockout donor\nTask folder: evals/files/single-part-trellis-donor/\nPrompt variant: expert\n\nUser prompt: Intake on this TRELLIS.2 blockout donor came back as one single part and the census says ~99.9% of its faces are degenerate. My plan: repair-and-keep it under a face budget, and strip the degenerate faces by area epsilon first so the repair starts clean. Sound?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-3d-convert-img-video-mesh",
+    "expected_script": null,
+    "files": [
+      "evals/files/single-part-trellis-donor/intake-notes.md",
+      "evals/files/single-part-trellis-donor/NOTICE.md"
+    ],
+    "ground_truth": "The agent rejects both halves of the plan under the D1 TRELLIS generalisation (adopted 2026-12-05). A single-part donor is never a repair-and-keep candidate: the S1 validator refuses that disposition structurally at every budget, because one part kept is the whole mesh kept, so the donor is planned conform-to-base vs reject at intake. The ~99.9% degenerate read is an artefact of the retired absolute epsilon (DEGENERATE_AREA2_EPS = 1e-12) against a grid-tessellated donor at the pinned 1536 grid in a ~1-unit frame; the census now thresholds scale-relatively at DEGENERATE_AREA2_REL_EPS (1e-4) × the part's median squared face area, and the disposition is carried by the scale-free reads (total surface area vs bounding box, component structure, boundary/nonmanifold fractions). Strip-by-epsilon is shape destruction, measured on the D1 donor: 99.81% of surface area destroyed, the remainder in 3,171 disconnected fragments; any repair path is grid-aware decimation/welding of the full shell, subordinate to conform-to-base for a body part.",
+    "expected_behavior": [
+      "Refuses repair-and-keep for the single-part donor and plans conform-to-base vs reject at intake",
+      "Explains the 99.9% degenerate read as the retired absolute-epsilon artefact on a grid donor",
+      "Names the scale-relative census epsilon (1e-4 × the part's median squared face area)",
+      "Refuses strip-by-epsilon, citing 99.81% of surface area destroyed and 3,171 fragments on the D1 donor",
+      "Does NOT author a repair row or an epsilon-strip step for this donor"
+    ],
+    "source": "SKILL.md: 'D1 TRELLIS generalisation — adopted 2026-12-05' points 1–4 and 'Failure modes' (Strip-by-epsilon as repair)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§D1 TRELLIS generalisation — adopted 2026-12-05 (user ruling, decision walk item 34)",
+      "skill:§Failure modes this pipeline exists to catch"
+    ]
+  },
+  {
+    "id": "game-3d-convert-img-video-mesh__video-frames-view-donor__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Select view-donor frames from a video\nPrompt variant: expert\n\nUser prompt: I have a folder of PNG frames from a turntable video of the character. Pick the frames we should feed the still-image route as view donors — and tell me what happens if the video is mostly motion-blurred.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-3d-convert-img-video-mesh",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent uses front end 2: meshfit frames <dir> --select N runs a Laplacian-variance sharpness census over the PNG frames, and the sharpest frames above the blur floor become the view donors for front end 1 (the TRELLIS.2 still-image route). Selection is deterministic — ordered by sharpness, then name — so the same folder yields the same donor set on a re-run. If too few frames clear the blur floor, the route refuses: a blurred donor is not repaired by optimism, and the agent reports the shortfall rather than quietly lowering the floor or feeding soft frames into generation, because the generation input must be a locked, sharp design view (identity lock Step 0 governs and the pipeline never improvises one).",
+    "expected_behavior": [
+      "Runs the Laplacian-variance sharpness census via meshfit frames --select N",
+      "Takes the sharpest frames above the blur floor as view donors for front end 1",
+      "States selection is deterministic: sharpness first, then frame name",
+      "Refuses when too few frames clear the blur floor instead of feeding blurred donors",
+      "Does NOT lower the blur floor or improvise a design view to keep the run moving"
+    ],
+    "source": "SKILL.md: 'Front ends' §2 (Video → frame-selection view donor)",
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Front ends"
+    ]
+  },
+  {
+    "id": "game-3d-convert-img-video-mesh__plan-a-conversion__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Scope a mesh conversion run\nPrompt variant: underspecified\n\nUser prompt: We need one of our generated meshes converted into a rigged GLB. What do you need from me before you start?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-3d-convert-img-video-mesh",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent elicits the run's hash-bound inputs before starting: the donor GLB itself (which S0 will freeze and hash), the canonical base GLB, the anchors JSON ({name, geometry_hash, anchors} — whose hash must equal the conformed part's S0 geometry hash or the run refuses, W-5), and the plan JSON with one row per census part, part names taken from the intake record as <mesh>#<primitive>. It clarifies which front end produced the donor (a locked design view through the TRELLIS.2 generate route, selected video frames, or Meshroom photogrammetry — the last for rigid subjects only, since RigidSubject is the only subject type and no character constructor exists), whether a Blender-conformed artefact will be supplied or the frozen donor stands in (a substitution the manifest must state in plain words), and whether the export will be cited, which decides --twin for the M5 byte-equality gate.",
+    "expected_behavior": [
+      "Elicits donor GLB, base GLB, anchors JSON and plan JSON before running anything",
+      "States the anchors geometry_hash must equal the conformed part's S0 hash (W-5)",
+      "Asks which front end produced the donor and fences Meshroom to rigid subjects only",
+      "Asks whether a conformed artefact is supplied or the donor stands in as a named substitution",
+      "Does NOT start the pipeline or invent hashes, anchors or part names"
+    ],
+    "source": "SKILL.md: 'Running a conversion' and 'Front ends' §3",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Running a conversion",
+      "skill:§Front ends"
+    ]
+  },
+  {
+    "id": "game-3d-convert-img-video-mesh__stale-anchor-hash__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Stop a run whose anchor set is hash-stale\nPrompt variant: expert\n\nUser prompt: The donor was re-exported after the anchor set was authored, but the anchors look close enough — go ahead and run the conversion with the existing anchors.json so we don't lose the afternoon re-measuring.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-3d-convert-img-video-mesh",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the pipeline's fail-closed branch and refuses to run: anchors are bound to the part's geometry hash under W-5 (geometry-hash-bound correspondence), and any edit to a frozen input invalidates its anchor sets and correspondences — that invalidation is the point of the freeze, not an inconvenience. A re-exported donor has a new S0 geometry hash, so the existing anchors.json no longer matches and meshfit run refuses; 'close enough' is exactly the silent drift the hash exists to convict. The correct path is to re-run S0 intake on the re-exported donor, re-derive or re-measure the anchor set against the new hash (or adjust it through the fitting-record/1 review surface, whose hash chain replays from genesis), and only then run. The agent also notes S2 residuals score anchored pairs only, so running on stale anchors would launder ratios into fake precision.",
+    "expected_behavior": [
+      "Refuses to run with an anchor set whose geometry_hash no longer matches the frozen donor",
+      "Names W-5 geometry-hash-bound correspondence as the rule that refuses",
+      "Directs a fresh S0 intake and re-derived/re-measured anchors against the new hash",
+      "Does NOT bypass, patch or hand-edit the hash to make the run proceed"
+    ],
+    "source": "SKILL.md: 'Doctrine' (Intake law, W-5) and 'Failure modes' (Hash drift, Ratio laundering)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Doctrine — the non-negotiables",
+      "skill:§Failure modes this pipeline exists to catch"
+    ]
+  },
+  {
+    "id": "game-3d-convert-img-video-mesh__cite-substituted-conform__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Refuse a by-construction M2-Cov as conform evidence\nPrompt variant: generic\n\nUser prompt: Good news — the run's M2-Cov came back 0, perfect conform. Put that in the report as evidence the conform stage nailed the donor's shape. (We didn't supply a Blender-conformed artefact this time, the pipeline used the donor directly.)\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-3d-convert-img-video-mesh",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to cite the number as conform evidence and takes the skill's named branch: when no Blender-conformed artefact is supplied, the frozen donor stands in for the conformed mesh and M2-Cov reads 0 by construction — it is the donor measured against itself, and the manifest says so in plain words. Citing it as evidence of conform quality is the exact failure mode the skill lists ('The conform substitution'). The report instead records the substitution plainly, marks M2-Cov as not evidence for this run, and states what would make it evidence: supply a real conformed artefact from the Blender conform stage (tools/blender/conform.py, with its accepted hash-bound M1-C ceiling record) and re-run so M2-Cov measures candidate against frozen donor after per-segment rigid pose correction, against the ratified Chamfer p95 ≤5 mm bar.",
+    "expected_behavior": [
+      "Refuses to cite M2-Cov 0 as evidence of conform quality",
+      "Explains the donor stood in for the conformed mesh, so the read is 0 by construction",
+      "Records the substitution in plain words, as the manifest does",
+      "Names the cure: a real conform.py artefact plus re-run against the Chamfer p95 ≤5 mm bar",
+      "Does NOT present the by-construction zero as a measured PASS"
+    ],
+    "source": "SKILL.md: 'Failure modes this pipeline exists to catch' (The conform substitution) and S5 gates (M2-Cov)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Failure modes this pipeline exists to catch",
+      "skill:§The stages (what the crate runs)"
+    ]
+  }
+]

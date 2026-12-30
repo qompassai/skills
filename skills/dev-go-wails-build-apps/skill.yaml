@@ -1,0 +1,14 @@
+name: dev_go_wails_build_apps
+title: Wails — build Go desktop apps with a system-WebView UI
+description: 'Build a Wails desktop application: Go services bound to a web frontend rendered in the system WebView (WebView2 on Windows, WebKitGTK 6 on Linux), never a bundled browser and never sold as native widgets. Desktop artefacts for Windows and Linux x86_64 and aarch64 via the wails CLI with its CGO and platform WebView dependencies named, and the Android cell marked down with the reason: Wails v3 mobile support is experimental and outside the project stability promise, so this skill teaches it as an experiment, not a shipping route. Tests wired from day one.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for Go (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Wails documentation (wails.io and v3.wails.io), including the v3 mobile guide and platform/installation pages; Wails v2 documentation (v2.wails.io) (version distilled: Wails v3.0.0 (desktop stable) and Wails v2 (mature desktop line)); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

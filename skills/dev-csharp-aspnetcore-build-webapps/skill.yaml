@@ -1,0 +1,14 @@
+name: dev_csharp_aspnetcore_build_webapps
+title: ASP.NET Core — build web apps and APIs
+description: 'Build an ASP.NET Core web application or API in C#: thin minimal-API or controller endpoints over a framework-free domain layer, bounded parameterised data access, configuration and secrets kept out of the repo, health checks from day one, and self-contained publishes per runtime identifier for Windows and Linux x86_64 and aarch64 server hosts. Android is taught as not a target: phones consume the API or host Blazor Hybrid, they do not run ASP.NET Core. Tests follow the project half-validation / half-adversarial split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for C# (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Microsoft Learn, ASP.NET Core documentation (learn.microsoft.com/aspnet/core), fundamentals, host-and-deploy and publish pages (version distilled: ASP.NET Core in .NET 9 (Microsoft Learn view aspnetcore-9.0)); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

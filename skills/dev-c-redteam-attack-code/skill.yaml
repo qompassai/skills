@@ -1,0 +1,14 @@
+name: dev_c_redteam_attack_code
+title: C Red Team — Own-Code Adversarial Testing and Fuzzing
+description: 'Adversarially test the user's own C code: census the memory-safety attack surface (input-boundary parsers, integer/size arithmetic, lifetime and ownership, format/injection surfaces, input-driven resource exhaustion); static pass with clang-tidy/Clang Static Analyzer plus source-first audit; libFuzzer or AFL-class harnesses on the real entry points built with -fsanitize=fuzzer,address,undefined; every crash minimised and reproduced on a plain ASan/UBSan build before it counts; findings reported as sanitizer evidence with campaign numbers, confirmed findings landed as regression tests. Authorised own-code/engagement work only, composing the security-* engagement family and dev-c-tiger-style-apply-tiger-style.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills: dev-c-tiger-style-apply-tiger-style, dev-tdd-run, dev-rust-testing-write-tests (shape), and the security-* engagement family where named'
+  basis: 'project-authored from the named sibling skills and standard public practice (OWASP-class threat categories, libFuzzer/AFL fuzzing practice, compiler sanitizers); no third-party text consulted'
+  licence: 'MIT — project-authored clean-room from public practice; no third-party skill text carried over'

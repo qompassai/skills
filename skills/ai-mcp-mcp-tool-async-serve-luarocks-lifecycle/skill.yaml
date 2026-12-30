@@ -1,0 +1,10 @@
+name: ai_mcp_mcp_tool_async_serve_luarocks_lifecycle
+title: Local LuaRocks over MCP
+description: 'Serve the LuaRocks lifecycle as MCP tools and tasks on skillhost: fast verbs as tools, long verbs task-shaped, publish behind an approval hold, skills served under SEP-2640.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

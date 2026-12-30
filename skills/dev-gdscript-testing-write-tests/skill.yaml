@@ -1,0 +1,14 @@
+name: dev_gdscript_testing_write_tests
+title: GDScript Testing with GUT
+description: 'Write tests for GDScript and Godot 4 projects in GUT idiom: GutTest unit tests for scripts and logic, scene tests that instance real scenes with add_child_autofree and drive them through their public surface, watch_signals assertions, parameterized boundary sweeps, and doubles or stubs only at system boundaries (files, network, time, randomness). Carries the project test split — half validation, half adversarial — into Godot: malformed save dictionaries, out-of-range values, wrong-state calls, freed nodes, and missing resources beside the happy path. Headless gut_cmdln.gd runs with recorded pass/fail and orphan counts as the gate.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'none — project-authored for the language-skills programme (20261229)'
+  basis: 'project-authored clean-room from public GUT (Godot Unit Test) practice and the project 50/50 validation/adversarial test discipline in dev-tdd-run; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,14 @@
+name: dev_go_gin_build_webapps
+title: Gin — build Go web apps and APIs, with templ and htmx
+description: 'Build a Gin web application or API in Go: thin handlers that validate at the boundary and call a framework-free domain layer, bounded parameterised data access behind one module per store, templ components compiled to Go for server-rendered pages with htmx interactions, embedded static assets, and a single static binary built with plain GOOS and GOARCH for Windows and Linux x86_64 and aarch64 server hosts, with explicit server timeouts and graceful shutdown. Android is taught as not a target: phones consume the API or load the webapp in a browser. Tests follow the project split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for Go (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Gin documentation (gin-gonic.com) and the Gin GitHub repository examples; templ documentation (templ.guide) (version distilled: Gin v1.10 (gin-gonic/gin v1.10.x) with templ v0.2/v0.3); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

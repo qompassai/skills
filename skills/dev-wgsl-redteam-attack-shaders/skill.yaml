@@ -1,0 +1,14 @@
+name: dev_wgsl_redteam_attack_shaders
+title: WGSL Red Team — Attack Your Own Shaders
+description: 'Adversarially test the user''s own WGSL shaders: map every binding and its writers, drive hostile uniform and storage values (NaN, Inf, denormals, zero divisors, past-maximum), hostile structure (empty/short buffers, out-of-range indices, layout drift), bounded workgroup and resource exhaustion runs on test hardware, and validator-versus-driver divergence checks across every claimed backend — each finding evidenced with exact input, backend, observed output, contract violated, and smallest reproduction. Authorised own-code work only; composes the security-* engagement family. Use before releasing a shader tier that trusts host or user data.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'none — project-authored for this programme'
+  basis: 'project-authored clean-room from public practice (OWASP-class threat categories, fuzzing practice) and the project security-* engagement family; no third-party text carried over'
+  licence: 'MIT (project-authored)'

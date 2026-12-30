@@ -1,0 +1,7 @@
+name,type,resourceGroup
+emr-sql-prod,Microsoft.Sql/servers,rg-emr
+files-share-01,Microsoft.Storage/storageAccounts,rg-it
+legacy-backup-4471,Microsoft.Storage/storageAccounts,rg-legacy
+kv-secrets-prod,Microsoft.KeyVault/vaults,rg-it
+func-grants-01,Microsoft.Web/sites,rg-grants
+vpn-gw-hq,Microsoft.Network/virtualNetworkGateways,rg-net

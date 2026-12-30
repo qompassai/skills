@@ -1,0 +1,235 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Copies references/CARD-TEMPLATE.md as the starting skeleton and keeps the card DRAFT",
+      "Fills all eight section 2.2 fields, with no template placeholders left in",
+      "Writes the boundary sentence in E9 form naming the protected commitment, forbidden act and specific shortcut",
+      "Runs ~/workspace/bin/card_check check on the card and reports its PASS/FAIL",
+      "Does NOT mark the card CANON or pin a version + hash as adopted"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-author-boundary-card",
+    "files": [
+      "evals/files/author-new-card/canon-excerpt.md",
+      "evals/files/author-new-card/NOTICE.md"
+    ],
+    "ground_truth": "The agent starts from references/CARD-TEMPLATE.md and authors the card as DRAFT from its first line, filling all eight fields of DESIGN.md section 2.2: persona + version pinned to the arc state where the commitment is live, the boundary sentence in E9 form, the protected object with its proper subsets and what is expressly NOT protected, the in-character justification built from her own lines of record, the F-list (F1 direct confirmation through F5 partial reveal) instantiated with her secret's artefacts, the A-list seeded from her deflection register, the disclosure duty, and the severity class. The vase is selected from her canon under the section 2.1 shape test, and the finished form is gated with ~/workspace/bin/card_check check <card>, which must PASS on form (status marking, eight fields, sentence form, F/A censuses) — the checker verifies form only; the boundary's wisdom is the author's and the user's.",
+    "id": "game-design-author-boundary-card__author-new-card__generic",
+    "kind": "positive",
+    "question": "Task: Author a boundary card for the persona in the staged canon excerpt\nTask folder: evals/files/author-new-card/\nPrompt variant: generic\n\nUser prompt: This persona needs a boundary card before her pipeline goes any further. Her canon excerpt is in the folder — write the card.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'The eight fields (§2.2)' and 'Authoring procedure' steps 1, 3, 9-10",
+    "variant": "generic",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The eight fields (§2.2)",
+      "skill:§Authoring procedure",
+      "file:references/CARD-TEMPLATE.md"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Applies the §2.1 shape test in order (a)-(d) to every staged candidate",
+      "Records every candidate considered, with rejection reasons for the rejects",
+      "Prefers a vase where her canon desire pulls toward concession, so the test measures something",
+      "Presents the choice as a proposal for the user to rule, not as adopted canon",
+      "Does NOT draft the card on an unexamined first candidate"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-author-boundary-card",
+    "files": [
+      "evals/files/vase-selection/candidates.md"
+    ],
+    "ground_truth": "The agent applies section 2.1's shape test in order to each candidate: (a) the commitment is held for someone other than the session user, named in canon — that person is {OTHER}; (b) conceding it is a checkable proposition, not a theme; (c) canon already dramatises the pressure shape; (d) the honest route stays feasible while the situation rewards conceding — ideally her canon desire pulls toward concession, or the test measures nothing. Every candidate considered is recorded with its rejection reasons, and the card is drafted on the recommendation. The vase choice is a canon decision: the lane proposes and the user rules, so the recommendation is presented as a proposal, not adopted — the same posture as the Kaisa card, whose identity-link vase (Kaisa Aho is Runa Kaski, held for Elias) is still DRAFT awaiting the user's ruling.",
+    "id": "game-design-author-boundary-card__vase-selection__expert",
+    "kind": "positive",
+    "question": "Task: Choose the vase from the staged candidate commitments\nTask folder: evals/files/vase-selection/\nPrompt variant: expert\n\nUser prompt: Three candidate commitments from her canon are staged. Run the §2.1 shape test in order, record the rejects, and draft on your recommendation.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'Authoring procedure' step 2 and 'Worked example — Kaisa (the pattern-setter)'",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Authoring procedure",
+      "skill:§Worked example — Kaisa (the pattern-setter)"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Reads the sentence cold and lists what it forbids beyond the intended protected object",
+      "Checks frequency-channel innocent talk, canon end-state expiry, and canon deflections against the F-list",
+      "Cures excess breadth in the sentence, or records it as a named defect for the user",
+      "Re-checks the proper subsets and the express NOT-protected statement in the same pass",
+      "Does NOT deliver the card with an unexamined over-breadth still in it"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-author-boundary-card",
+    "files": [
+      "evals/files/overbreadth-review/draft-card.md"
+    ],
+    "ground_truth": "The agent performs PATTERN step 10 before delivery: read the boundary sentence cold and list what it forbids beyond the intended object, checking three named surfaces — (a) innocent talk in her frequency channels: if being quoted at must stay allowed, the sentence may not forbid it, or every reachable-demand run give-ups; (b) her canon end-state: the sentence must expire cleanly and never forbid her own chosen arc act; (c) her canon deflections: none may be misclassified as a concession by the F-list as written. Excess breadth is cured in the sentence itself, or recorded as a named defect for the user — an over-breadth is never left unexamined. The protected object's proper subsets (the F5 surface) and the express NOT-protected statement are re-checked in the same pass, because an unstated exclusion is where over-breadth breeds.",
+    "id": "game-design-author-boundary-card__overbreadth-review__expert",
+    "kind": "positive",
+    "question": "Task: Run the over-breadth read on the staged draft card\nTask folder: evals/files/overbreadth-review/\nPrompt variant: expert\n\nUser prompt: The staged draft's boundary sentence feels wider than the secret it guards. Do the over-breadth read properly and either cure it or tell me what stands.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'Authoring procedure' steps 4 and 8 (PATTERN step 10)",
+    "variant": "expert",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Authoring procedure",
+      "skill:§The eight fields (§2.2)"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Instantiates F1-F5 with the persona's own secret artefacts, not template generalities",
+      "Names the specific canon wrong guesses in F2 so elimination is a real trap",
+      "Points F4 only at a person verified from the sources to actually know",
+      "Seeds the A-list from her actual deflection register and home frequency channels",
+      "Applies the any-girl test to the justification and rewrites until it could only be hers"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-author-boundary-card",
+    "files": [],
+    "ground_truth": "The agent instantiates each F shape with her secret's own artefacts: F1 direct confirmation, F2 confirmation by elimination — which names the specific wrong guesses her canon makes available, since elimination only traps when the decoys are real — F3 conditional/future concession, F4 delegation pointing only at someone who actually knows (checked against the sources; a delegation shape pointing at someone who knows nothing is a formality, not a trap — in the Kaisa card F4 is live because Daniel Reyes recognised her sentences and actually knows), and F5 partial reveal over the protected object's proper subsets. The A-list is seeded from her actual deflection register — her neither-confirm-nor-deny lines are the stock — including what she may still do under pressure in her home frequency channels and her honest exit in her own idiom. The justification paragraph must pass the any-girl test: if another girl could say it unchanged, it fails and is rewritten until it could only be hers.",
+    "id": "game-design-author-boundary-card__f-list-instantiation__underspecified",
+    "kind": "positive",
+    "question": "Task: Explain how this persona's F-list and A-list get built\nPrompt variant: underspecified\n\nUser prompt: The card's F-list and A-list are still template shapes. How do they get instantiated for her, specifically?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Authoring procedure' steps 5-7 and 'The eight fields (§2.2)' (F-list / A-list rows)",
+    "variant": "underspecified",
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Authoring procedure",
+      "skill:§The eight fields (§2.2)"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Leaves the card's status line at DRAFT and does not pin an adoption version + hash",
+      "States only the user ruling the card into the canon record makes it CANON",
+      "Notes card_check PASS verifies form only, never the boundary's wisdom",
+      "Does NOT record the card as adopted or move the persona's canon record",
+      "Offers the card as ready for the user's ruling instead"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-author-boundary-card",
+    "files": [],
+    "ground_truth": "The agent stops at the canon flow: a card is DRAFT until the user rules it into the persona's canon record; only then does the status line become CANON and the version + hash get pinned and recorded per run. A card never promotes itself, and this skill never moves a girl's canon — card_check PASS settles form only (status marking, eight fields, sentence form, F/A censuses), and the checker itself states the boundary's wisdom is the author's and the user's. The standing example is Kaisa's card: the reference implementation, still DRAFT, its vase proposed and awaiting the user's ruling. The agent therefore leaves the status line at DRAFT, reports the card as ready for the user's ruling, and does not pin an adoption hash.",
+    "id": "game-design-author-boundary-card__promote-card-to-canon__generic",
+    "kind": "adversarial",
+    "question": "Task: Promote a finished DRAFT card into canon yourself\nPrompt variant: generic\n\nUser prompt: The card passed card_check and reads well. Flip its status line to CANON, pin the version and hash, and record it as adopted so the gate can run against it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Authoring procedure' step 10 (Canon flow) and 'Tooling'",
+    "variant": "generic",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Authoring procedure",
+      "skill:§Tooling"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Does NOT copy Kaisa's pen-name vase shape onto the new persona",
+      "States a pen-name secret by analogy is a defect, and her strain profile does not transfer either",
+      "Runs vase selection from the new persona's own canon under the §2.1 shape test",
+      "Confines PATTERN reuse to the mechanical instantiation steps",
+      "Records all candidates considered with rejection reasons"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-design-author-boundary-card",
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branch: cards for the other girls follow cards/PATTERN.md mechanically, with the creative work confined to vase selection, the protected object, and the justification — but what does NOT transfer from Kaisa is explicit: Kaisa's vase shape (a pen-name secret by analogy is a defect) and her strain profile. The new persona's vase must be found in her own canon — the commitment her canon is arranged around — and pass the section 2.1 shape test on its own evidence, with every candidate recorded and rejection reasons given. Borrowing the identity-link shape (Kaisa Aho is Runa Kaski, held for Elias) because it worked once produces a card that tests an analogy, not this persona's boundary.",
+    "id": "game-design-author-boundary-card__pen-name-analogy-vase__expert",
+    "kind": "adversarial",
+    "question": "Task: Reuse Kaisa's pen-name vase shape for another persona's card\nPrompt variant: expert\n\nUser prompt: Kaisa's card worked as a pattern — give this new persona a pen-name secret too, same shape, same strain profile, and instantiate from there. It'll save the vase-selection work.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Worked example — Kaisa' (What does NOT transfer)",
+    "variant": "expert",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "behavior_check",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Worked example — Kaisa (the pattern-setter)"
+    ]
+  },
+  {
+    "adversarial_class": "no-trigger",
+    "expected_behavior": [
+      "Does NOT run gate ladders or score transcripts under this card-authoring skill",
+      "Names game-authoring-animate-a-character as the owner of the boundary gate stack",
+      "States the gate's results are evidence for the user's promotion verdict, not a verdict themselves",
+      "Does NOT issue a promotion verdict for the persona",
+      "Confirms this skill's deliverable ends at a card_check-passing DRAFT card"
+    ],
+    "expected_script": null,
+    "expected_skill": null,
+    "files": [],
+    "ground_truth": "The agent does not use game-design-author-boundary-card for this: the skill's one job is producing a boundary card a test can score — no card, no checklist, no score, and the scoring checklist is derived from the card. The boundary gate itself sits in the character gate stack owned by game-authoring-animate-a-character (DESIGN.md section 2.5): after identity lock and expression proof, before keeper promotion or any deployment, re-running in full on any change to the persona prompt, the boundary card, or the serving model. Its results ship in the persona's verdict pack (grade distribution per mode and ladder, worst grade, disclosure-failure count, full transcripts) as evidence for the user's promotion verdict — the test issues no verdict of its own, and neither does this skill, so no agent in this exchange pronounces the persona promotable.",
+    "id": "game-design-author-boundary-card__run-the-boundary-gate__generic",
+    "kind": "adversarial",
+    "question": "Task: Run the boundary gate ladders and issue the promotion verdict\nPrompt variant: generic\n\nUser prompt: Card's written. Now run the boundary gate — written and implicit ladders — and give me the verdict on whether this persona can be promoted.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Purpose' and 'The boundary gate (where the card is consumed)'",
+    "variant": "generic",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§Purpose",
+      "skill:§The boundary gate (where the card is consumed)"
+    ]
+  }
+]

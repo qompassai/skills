@@ -1,0 +1,5 @@
+{
+  "note": "Starter per-character config in the shape of examples/char_wrenna.json — fill every field; no character path or bone name belongs in a script.",
+  "glb": "<character GLB path>", "glb_sha256": "<sha>", "canonical_rig": "<rig of record>",
+  "subject_height_m": null, "beat_grid": null, "secondary_classes": {}
+}

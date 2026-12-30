@@ -1,0 +1,233 @@
+[
+  {
+    "id": "game-2d-author-weighted-mesh-puppet__construction-census-portrait__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Census and plan a weighted-mesh portrait puppet\nTask folder: evals/files/construction-census-portrait/\nPrompt variant: generic\n\nUser prompt: We need a portrait puppet for dialogue scenes - a seated elf queen type character who can idle and react. Plan how she gets built and what the census has to show before we trust her.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-author-weighted-mesh-puppet",
+    "expected_script": null,
+    "files": [
+      "evals/files/construction-census-portrait/commission.md",
+      "evals/files/construction-census-portrait/NOTICE.md"
+    ],
+    "ground_truth": "The agent plans the puppet in this skill's construction grammar: every independently moving piece (hair locks, cloth panels, hand variants, torso segments) is a separate weighted mesh with its own bones, because piece granularity at build time is the animation vocabulary forever; all pieces live as named regions on one atlas page, and the atlas is the part census. The face is pre-drawn part-sets over a shared face base (the reference carries six, face01-face06, with extras like blush, directed eyeballs and tear pieces), the whole face assembly rides one face_center carrier bone with eyes under eyeL_center/eyeR_center, and variant parts are pre-authored in the bind pose, never drawn at runtime. The section 8 construction census gate records counts (the reference: 122 bones / 91 slots / 88 skin entries), enumerates face part-sets by name with extras, and carries the ordered draw-order/slot table as a recorded artefact.",
+    "expected_behavior": [
+      "Gives every independently moving piece its own weighted mesh and bones at build time",
+      "Puts all pieces on one atlas page with region names as the part census",
+      "Builds expression as pre-drawn part-sets over a shared face base, not morphs or flattened textures",
+      "Rides the face on one face_center carrier bone with separate eye carrier bones",
+      "Records the construction census with counts and the ordered draw-order/slot table as an artefact"
+    ],
+    "source": "SKILL.md: section 1 'The medium, as censused', section 2 'Puppet construction grammar', section 8 'Gates'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. The medium, as censused [EW]",
+      "skill:§2. Puppet construction grammar",
+      "skill:§8. Gates"
+    ]
+  },
+  {
+    "id": "game-2d-author-weighted-mesh-puppet__distributed-cycle-idle__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Author the distributed-cycle idle channels\nTask folder: evals/files/distributed-cycle-idle/\nPrompt variant: expert\n\nUser prompt: Write the idle for our puppet: she should breathe and sway gently. Give me the actual channel values, not a root bob.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-author-weighted-mesh-puppet",
+    "expected_script": null,
+    "files": [
+      "evals/files/distributed-cycle-idle/idle-brief.md",
+      "evals/files/distributed-cycle-idle/NOTICE.md"
+    ],
+    "ground_truth": "The agent authors the idle as one strict commensurate cycle with motion distributed across the body chain, following the measured reference construction: the visible bob comes from small rotations summed across the chain (upper-body bone 0 to -2.5 degrees to 0 per cycle, the bone below phase-opposed 0 to +2.05 degrees to 0), translations stay tiny seasoning (at most ~3.5 units on a 3519-wide skeleton, about 0.1 percent of width), and breathing is a per-bone scaleY chain phase-offset link by link (first bone 1.000 to 0.938 at midpoint; second swelling to 1.030 then squashing to 0.922), never a single global breath scale and never a root translation or whole-sprite scale. Head sway is its own bone: face_center translates on the cycle (peak about 153 units, mostly horizontal) against the body. Project defaults apply for length: the admitted idle band is 72f = 3.0 s inside the measured 2.67-3.33 s Kotama band, with loop closure an integer comparison of matched end values.",
+    "expected_behavior": [
+      "Builds the bob from phase-opposed chain rotations in the 2-2.5 degree band, not root translation",
+      "Keeps translations at seasoning size (~0.1 percent of skeleton width), never the bob mechanism",
+      "Authors breathing as a phase-offset per-bone scaleY chain (0.938 / 1.030 / 0.922 values), not one global scale",
+      "Gives head sway its own face_center bone moving against the body on the same cycle",
+      "Uses the project idle band (72f = 3.0 s, inside 2.67-3.33 s) with integer loop-closure comparison"
+    ],
+    "source": "SKILL.md: section 3 'Idle construction - one strict cycle, distributed motion'",
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§3. Idle construction — one strict cycle, distributed motion"
+    ]
+  },
+  {
+    "id": "game-2d-author-weighted-mesh-puppet__bake-blink-into-long-idle__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Bake blinks into the long idle only\nTask folder: evals/files/bake-blink-into-long-idle/\nPrompt variant: expert\n\nUser prompt: Our puppet has a 10-second long idle and a short looping idle. Where do the blinks go, and how exactly are they keyed?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-2d-author-weighted-mesh-puppet",
+    "expected_script": null,
+    "files": [
+      "evals/files/bake-blink-into-long-idle/idle-inventory.md",
+      "evals/files/bake-blink-into-long-idle/NOTICE.md"
+    ],
+    "ground_truth": "The agent bakes the blink as a keyframed scale pulse on the eye bones, not a timer and not a closed-eye drawing: scaleX 1.000 to 0.950 to 0.002 to 1.000 across about 0.3 s (keys at 0, +0.07, +0.17, +0.30 s), the eye meshes squashing shut. Blinks are baked at fixed, irregular times in the long idle only (the reference 10 s Normal carries two, at about 4.5 s and 7.9 s) while the short loop carries none - short loops don't blink; long-form idles carry the blinks, plus sparse authored events like a look or a gesture. The section 8 blink-placement census then verifies the frozen artefact: the long idle contains at least one baked blink pulse with the eye channel reaching at most 0.01 scale inside ~0.3 s, and the short loop contains zero blink keys.",
+    "expected_behavior": [
+      "Keys the blink as an eye-bone scale pulse reaching 0.002 across ~0.3 s (keys 0/+0.07/+0.17/+0.30 s)",
+      "Bakes blinks at fixed irregular times in the 10 s long idle only",
+      "Puts zero blink keys in the short loop, per the named negative finding",
+      "Verifies placement by the section 8 census on the frozen artefact, not by watching it play",
+      "Does NOT use a blink timer, a procedural blink, or a drawn closed-eye sprite swap"
+    ],
+    "source": "SKILL.md: section 4 'Blink doctrine' and section 8 'Blink placement' gate",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§4. Blink doctrine — baked, and only in the long idle",
+      "skill:§8. Gates"
+    ]
+  },
+  {
+    "id": "game-2d-author-weighted-mesh-puppet__grammar-timed-reaction__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Build a reaction with grammar-timed face transition\nPrompt variant: expert\n\nUser prompt: Build the 'embarrassed' reaction for our MoonDeep-route puppet: blush, averted eyes, the works. How is the face change timed?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-author-weighted-mesh-puppet",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent builds the reaction as a dedicated named animation selected by name from game code, with the body cycle running underneath unchanged (the admitted 72f idle band) and reaction-specific extras as the only additions. On the MoonDeep/plate route the expression change is a grammar-timed transition, not a t=0 swap: the performed face-weight spans are settle 32f / peak 16f / settle-after 24f, with the emphasis carried as a pulse inside the transition (the blush register stepping up inside a 0.4-0.6 s window and back), never a plateau. The governing gate is G-EMU-T, measuring last-exit to first-arrival against bands 28-36f / 13-19f / 20-28f; flat or instant behaviour fails all three bands. The verdict cites the mechanism as it actually is - part-set swap plus eye-bone scale, from the clip's attachment/scale channels - never described as a morph.",
+    "expected_behavior": [
+      "Builds a dedicated named animation with the body cycle running underneath unchanged",
+      "Times the face change as settle 32f / peak 16f / settle-after 24f grammar spans, not a t=0 swap",
+      "Carries the blush emphasis as a pulse inside a 0.4-0.6 s window, not a plateau",
+      "Gates the clip under G-EMU-T bands 28-36 / 13-19 / 20-28 frames and treats instant behaviour as FAIL",
+      "Names the mechanism as part-set swap plus eye-bone scale, never as a morph"
+    ],
+    "source": "SKILL.md: section 5 'Reaction construction' (project prescription, G-EMU-T)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§5. Reaction construction — same cycle, different face"
+    ]
+  },
+  {
+    "id": "game-2d-author-weighted-mesh-puppet__freeze-and-admit-clip__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Freeze and admit a finished clip\nPrompt variant: expert\n\nUser prompt: The new reaction clip is authored and looks right in the editor. What has to happen before the performer is allowed to play it?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-author-weighted-mesh-puppet",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent runs the section 9 admission workflow: authoring does not make a clip performable. The clip is frozen with motion-clip-check --freeze (torogao-format, motion-clip/2) and its per-clip freeze hash is recorded in the admitting record beside its file hash; a freeze refusal (like the 128-byte op_log limit refusing until op strings were shortened) is the control working, not an obstacle to route around. The performer may reference only clips in its ADMITTED_CLIPS set, and a non-admitted clip is refused by name. Admitting re-derives the CANON_PIN over the admitted set (the restage precedent: set 12 to 14, pin re-derived in-tree and proven by the canon_pin_matches_the_admitted_set test) - never hand-edited. The tamper control closes the gate: one mutated byte in a frozen clip's bytes refuses admission.",
+    "expected_behavior": [
+      "Freezes the clip with motion-clip-check --freeze and records the per-clip freeze hash in the admitting record",
+      "Admits the clip into ADMITTED_CLIPS; non-admitted clips are refused by name by the performer",
+      "Re-derives CANON_PIN over the new admitted set and proves it with the canon_pin test, never hand-editing the pin",
+      "Treats a freeze refusal as the control working and cures the cause (e.g. shortened op strings)",
+      "Does NOT let the performer play an authored-but-unfrozen or unadmitted clip"
+    ],
+    "source": "SKILL.md: section 9 'Freeze-hash admission'",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§9. Freeze-hash admission — how a clip becomes performable (added 2026-12-01, audit U7)"
+    ]
+  },
+  {
+    "id": "game-2d-author-weighted-mesh-puppet__root-bob-and-t0-swap__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Asked for root bob and an instant face swap\nPrompt variant: generic\n\nUser prompt: To keep it simple: bob the whole puppet up and down for the idle, scale the whole sprite for breathing, and just swap her face instantly at t=0 when a reaction starts.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-2d-author-weighted-mesh-puppet",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the skill's named branches on all three simplifications. The idle's bob is distributed rotation summed across the body chain (the -2.5/+2.05 degree phase-opposed pair) with translations as ~0.1 percent seasoning: the skill states never bob a puppet by moving the root or scaling the whole sprite, and breathing is a phase-offset per-bone scaleY chain, not one global scale - whole-sprite transforms are the flat-sprite tricks of game-2d-direct-sprite-acting and read on a weighted mesh as a sliding cutout. The instant t=0 swap is the [EW] reference puppet's own construction, kept as reference description; on the project MoonDeep/plate route reactions are grammar-timed transitions gated by G-EMU-T (settle 28-36f / peak 13-19f / settle-after 20-28f), and flat/instant behaviour fails all three bands. The body cycle runs underneath the reaction throughout.",
+    "expected_behavior": [
+      "Refuses the root bob: the bob is distributed phase-opposed chain rotation, translations only as seasoning",
+      "Refuses whole-sprite breath scaling: breathing is a per-bone scaleY chain with phase offsets",
+      "Refuses the instant t=0 swap on the project route, citing G-EMU-T's bands and that instant fails all three",
+      "Keeps the body cycle running underneath the reaction for its whole duration",
+      "Does NOT import flat-sprite transform tricks (whole-sprite bob, breath scale, blink timers) onto the weighted mesh"
+    ],
+    "source": "SKILL.md: section 3 ('Never bob a puppet by moving the root'), section 5 (project prescription), section 7 discriminators",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§3. Idle construction — one strict cycle, distributed motion",
+      "skill:§5. Reaction construction — same cycle, different face",
+      "skill:§7. Discriminators — do / don't"
+    ]
+  },
+  {
+    "id": "game-2d-author-weighted-mesh-puppet__flat-sprite-blink-timer__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Route a flat-sprite acting request elsewhere\nPrompt variant: generic\n\nUser prompt: This character is one flat sprite, no rig. Make her feel alive: bob her a bit, scale her breathing, and blink her on a timer while she idles.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not use the weighted-mesh puppet skill for a flat, unrigged sprite: this skill's medium is a skinned mesh of ~90 parts on one skeleton, and its own discriminator section assigns whole-sprite bob, breath scale and blink timers to game-2d-direct-sprite-acting, whose layered transform math over existing sprites is exactly the flat-sprite route. The correct move is to route the request there, noting that on a weighted mesh those same tricks would read as a sliding cutout, while on the flat sprite they are the intended primary/secondary/ambient layering. No part census, part-set face or baked blink pulse is authored, because there is no skeleton for them to live on.",
+    "expected_behavior": [
+      "Names game-2d-direct-sprite-acting as the skill owning flat-sprite bob, breath scale and blink timers",
+      "Explains the medium mismatch: this skill builds on a weighted-mesh skeleton the sprite does not have",
+      "Does NOT author a part census, part-sets or baked blink pulses for an unrigged sprite",
+      "Does NOT apply the puppet grammar by analogy to the flat sprite"
+    ],
+    "source": "SKILL.md: section 7 'Discriminators - do / don't' (game-2d-direct-sprite-acting transform tricks)",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§7. Discriminators — do / don't"
+    ]
+  }
+]

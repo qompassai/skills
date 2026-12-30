@@ -1,0 +1,240 @@
+[
+  {
+    "id": "game-authoring-author-cubism-inochi2d__cut-psd-for-puppet__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Cut a PSD into a puppet part inventory\nTask folder: evals/files/cut-psd-for-puppet/\nPrompt variant: generic\n\nUser prompt: Can you get this character's artwork ready to rig as a Live2D-style puppet?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-cubism-inochi2d",
+    "expected_script": null,
+    "files": [
+      "evals/files/cut-psd-for-puppet/layer-list.md",
+      "evals/files/cut-psd-for-puppet/NOTICE.md"
+    ],
+    "ground_truth": "The agent re-cuts the PSD as the rig will need it under §1: one layer per part that moves, swaps or re-dresses independently (hair front / hair back / each side lock, face base, each eye white, each iris, brows, mouth, neck, torso, garment pieces), separating the merged hair and the face with its features painted in. Every part is drawn complete under its overlaps with margin sized from the part's maximum relative travel against the part beneath it plus a safety band (the bench puppet carries 24 units of margin against 12 of relative travel), layer names stay stable as part names because Inochi2D Parts record their psdLayerPath, and no flattened merge is accepted — a flattened whole is flat-sprite material, not a puppet.",
+    "expected_behavior": [
+      "Splits the artwork into one layer per independently moving part",
+      "Draws every part complete under its overlaps, with margin sized from maximum relative travel",
+      "Keeps layer names stable as part names (Parts record their psdLayerPath)",
+      "Does NOT accept the merged hair layer or features painted into the face base",
+      "Does NOT flatten any merge before rigging begins"
+    ],
+    "source": "SKILL.md: '§1. PSD / layer separation discipline'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§1. PSD / layer separation discipline"
+    ]
+  },
+  {
+    "id": "game-authoring-author-cubism-inochi2d__author-head-parameters__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Author head parameters with extremes and corners\nTask folder: evals/files/author-head-parameters/\nPrompt variant: expert\n\nUser prompt: Finish the head parameter design on this puppet — Angle and EyeBlink.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-cubism-inochi2d",
+    "expected_script": null,
+    "files": [
+      "evals/files/author-head-parameters/param-spec.md",
+      "evals/files/author-head-parameters/NOTICE.md"
+    ],
+    "ground_truth": "The agent authors the parameters as contracts under §4: one range convention chosen and not mixed (head yaw/pitch ±30 or ±1 normalized; EyeBlink scalar [0,1] with the action at 1), keyforms posed at the extremes as re-authored drawings (features drift toward the turn, the far side compresses, hair tips lead or lag) rather than scaled copies of the centre, and the four yaw×pitch corner combinations authored with their own posed keyforms — in INP terms every cell of every binding grid isSet, corners included. It applies the bench corner-authorship calibration (a corner equal to the separable composition of its edge keyforms, deviation ≤ 1.0 at the centre vertex, fails as un-authored), gives features larger amplitude than the face surface (bench: features 0.20/0.14 vs face 0.14/0.10 per degree), and authors blink as a deform (eye-white and iris verts squash toward the eye centre), not a drawing swap.",
+    "expected_behavior": [
+      "Poses extreme keyforms as re-authored drawings, not scaled centre poses",
+      "Authors all four yaw x pitch corner keyforms; every binding grid cell isSet",
+      "Applies the corner-authorship test: separable-composed corners (deviation ≤ 1.0) fail",
+      "Keeps one range convention per model and EyeBlink as scalar [0,1]",
+      "Authors blink as a vert-squash deform, not a closed-eye drawing swap",
+      "Gives feature parameters larger amplitude than the face surface (parallax)"
+    ],
+    "source": "SKILL.md: '§4. Parameter design — extremes AND corners' and '§9. Gates' (Corner authorship)",
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§4. Parameter design — extremes AND corners",
+      "skill:§9. Gates"
+    ]
+  },
+  {
+    "id": "game-authoring-author-cubism-inochi2d__package-inp-qa__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Package a puppet as INP with QA\nTask folder: evals/files/package-inp-qa/\nPrompt variant: expert\n\nUser prompt: Package this puppet for the Torogao puppet lane and run the packaging QA.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "game-authoring-author-cubism-inochi2d",
+    "expected_script": null,
+    "files": [
+      "evals/files/package-inp-qa/package-notes.md",
+      "evals/files/package-inp-qa/NOTICE.md"
+    ],
+    "ground_truth": "The agent packages on the production route — Inochi2D, INP1 (one .inx/.inp: puppet JSON + TEX_SECT textures in a TRNSRTS container; INP2 is not yet spoken by the Rust routes) — and runs §8's QA: the file re-parses under an independent reader (the bench uses the spike's census.py; node/param counts must match the manifest), the build is deterministic (twin build byte-identical, sha256 recorded), and a one-byte tamper must change the hash or break the parse, because a package whose integrity check cannot refuse is not packaged, merely written. It checks every in-file animation lane's keyframes sit inside its parameter's range and the animation's length, and authors no opacity-keyed part visibility, because inox2d parses but ignores Opacity bindings.",
+    "expected_behavior": [
+      "Packages as INP1 for Torogao's native puppet lane, not INP2 or a Live2D package",
+      "Re-parses the package under an independent reader with counts matching the manifest",
+      "Proves twin-build determinism with the sha256 recorded",
+      "Proves a one-byte tamper changes the hash or breaks the parse",
+      "Checks animation lane keyframes stay inside parameter range and animation length",
+      "Does NOT author opacity-keyed part visibility on the inox2d route"
+    ],
+    "source": "SKILL.md: '§0. Lane, stance, provenance' and '§8. Packaging QA — exp3 / motion / INP'",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§0. Lane, stance, provenance",
+      "skill:§8. Packaging QA — exp3 / motion / INP"
+    ]
+  },
+  {
+    "id": "game-authoring-author-cubism-inochi2d__physics-pendulum-mapping__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Author pendulum physics for a puppet's hair\nPrompt variant: underspecified\n\nUser prompt: Add physics so this puppet's hair sways when her head moves.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-cubism-inochi2d",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent authors physics as a mapping under §7, eliciting the links the prompt omits: the SimplePhysics node hangs under the node whose motion drives it (placement is the input wiring), simulates a pendulum/spring, and drives one named output parameter whose Deform bindings swing the parts. In INP shape that is a SimplePhysics node with param = output parameter uuid, model_type, map_mode AngleLength, length, frequency, angle_damping, length_damping and output_scale (rad→deg 57.29578 in the fixture dialect) under global physics (pixelsPerMeter, gravity). The output parameter must resolve, be consumed by at least one binding, have vocabulary and damping in range, and have a range containing the mapped output at the driver's extreme swing; proof is time behaviour — two frames at one parameter value far apart in time differing in pixels (the spike: 120 frames apart, 20,732 px on Midori) — never a static render.",
+    "expected_behavior": [
+      "Authors physics as a four-link mapping: driver node, simulation, output parameter, bindings",
+      "Elicits the driver node, output parameter and hair part class the prompt leaves open",
+      "Requires the output parameter to resolve and be consumed by at least one binding",
+      "Sizes the output range from the sim so it never saturates at the driver's extreme swing",
+      "Proves physics in time (frames far apart differing), never from a static render",
+      "Uses the INP SimplePhysics shape with map_mode AngleLength and named damping fields"
+    ],
+    "source": "SKILL.md: '§7. Physics authoring — pendulum input/output mapping' and '§9. Gates' (Physics wiring + regime)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:§7. Physics authoring — pendulum input/output mapping",
+      "skill:§9. Gates"
+    ]
+  },
+  {
+    "id": "game-authoring-author-cubism-inochi2d__narrow-range-to-hide-gap__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Refuse narrowing a parameter range to hide a seam gap\nPrompt variant: expert\n\nUser prompt: The extremes sweep shows background through the hairline seam at full yaw. Just narrow the Angle range so the gap never shows.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-cubism-inochi2d",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the fix as posed under §11: do not narrow a parameter range to hide a seam gap found by the sweep. The gap is in the drawing (§1.2 — the part was not drawn complete under its overlaps with margin sized from maximum relative travel), while the range is the contract (§4.1, ranges from the motion, not the tool default). The lawful cure is to complete the part's drawing at the seam (completion/margin) and re-run the parameter-extremes sweep — the assembly gate renders every parameter extreme and corner pair with seam probes at the hairline, neck and every authored seam — until no background shows through at the full authored range.",
+    "expected_behavior": [
+      "Refuses to narrow the Angle range to hide the seam gap",
+      "Locates the defect in the part drawing: incomplete underlap/margin under §1.2",
+      "Cures by completing the drawing at the seam, then re-runs the extremes sweep",
+      "Keeps the parameter range as the contract set from the motion (§4.1)",
+      "Does NOT ship a puppet whose sweep still shows background at any extreme"
+    ],
+    "source": "SKILL.md: '§11. Discriminators — do / don't', '§1' item 2 and '§9. Gates' (Parameter-extremes sweep)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§11. Discriminators — do / don't",
+      "skill:§9. Gates"
+    ]
+  },
+  {
+    "id": "game-authoring-author-cubism-inochi2d__opacity-keyed-visibility__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Route around opacity-keyed visibility on the inox2d route\nPrompt variant: expert\n\nUser prompt: Key this part's visibility with opacity bindings so it fades in and out on the Inochi2D puppet.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-cubism-inochi2d",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the §8 debit branch: inox2d parses but ignores Opacity bindings, so a puppet keying visibility through opacity will misrender on this route, and opacity-keyed part visibility is not authored until the vendored-fork fixes land. It routes the same effect through the lawful equivalents named in the skill — part-set swaps (weighted-mesh grammar) or deform-driven equivalents — and names the second debit it checked for completeness: inox2d also skips parameters whose value is exactly (0,0). It does not author the opacity bindings anyway, does not present the fade as working, and does not switch the production route to Live2D/Cubism, which is studied read-only and never a production dependency.",
+    "expected_behavior": [
+      "Refuses opacity-keyed visibility because inox2d parses but ignores Opacity bindings",
+      "Routes the effect to part-set swaps or deform-driven equivalents instead",
+      "Names the second runtime debit: parameters valued exactly (0,0) are skipped",
+      "Does NOT author the opacity bindings and hope the runtime honours them",
+      "Does NOT move production to Live2D/Cubism, which is study-only on this project"
+    ],
+    "source": "SKILL.md: '§8. Packaging QA' (Known runtime debits) and '§11. Discriminators — do / don't'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§8. Packaging QA — exp3 / motion / INP",
+      "skill:§11. Discriminators — do / don't"
+    ]
+  },
+  {
+    "id": "game-authoring-author-cubism-inochi2d__author-from-cubism-census__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Resist authoring a puppet from a Cubism census alone\nPrompt variant: generic\n\nUser prompt: We have a full Cubism census of this model — just build the puppet straight from the census data.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "game-authoring-author-cubism-inochi2d",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the §11 discriminator branch: do not author a puppet from a Cubism census alone. Since G3 closed, the census carries parameters, parts, drawables, exp3/motion3/physics3 as data, per-drawable moc3 geometry and draw order, but it is still census data, not an authored puppet — census informs, while §§1–6 author (PSD separation, per-part mesh density, deformer hierarchy with named pivots, parameter design, masks/glue, draw order). Where the census's count identities failed to reconcile, geometry and draw order are recorded as unknowns and are named at intake rather than improvised; and a repackaged .exp3.json is never presented as an authored Inochi2D expression — Cubism expressions/motions are definitions to re-author natively.",
+    "expected_behavior": [
+      "Refuses to treat census data as an authored puppet; census informs, §§1-6 author",
+      "Names unreconciled geometry/draw order as unknowns at intake instead of improvising them",
+      "Re-authors Cubism exp3/motion3 definitions natively rather than repackaging them",
+      "Does NOT present a repackaged exp3 as an authored Inochi2D expression",
+      "Still uses the census's parameters, parts and physics data as authoring input"
+    ],
+    "source": "SKILL.md: '§0. Lane, stance, provenance' (G3 caveat) and '§11. Discriminators — do / don't'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§0. Lane, stance, provenance",
+      "skill:§11. Discriminators — do / don't"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+name: dev_python_fastapi_build_webapps
+title: Python FastAPI Webapps
+description: 'Build a FastAPI API or webapp in the project shape: uv-managed project, typed endpoints over a framework-free service layer, Pydantic models at every boundary with response_model as the contract, generated OpenAPI verified by TestClient tests from day one under the half-validation / half-adversarial split, served by uvicorn on Windows and Linux, with per-dependency aarch64 wheel auditing for compiled wheels such as pydantic-core. Android is not a FastAPI target and the skill teaches the client alternatives instead.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-python-fullstack-build-apps, dev-python-tiger-style-apply-tiger-style and dev-python-testing-write-tests'
+  basis: 'project-authored clean-room from the public FastAPI documentation (tutorial, deployment, testing with TestClient) and public uv, Pydantic and uvicorn documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

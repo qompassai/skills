@@ -1,0 +1,14 @@
+name: dev_typescript_react_native_build_apps
+title: React Native + Expo Phone Apps
+description: 'Build a real native phone app with React Native and Expo in TypeScript: create-expo-app scaffold with file-based routing, native modules via the Expo SDK and config plugins, Jest and React Native Testing Library tests from day one in the project half-validation / half-adversarial split, and signed Android APK/AAB releases through EAS Build or the local Gradle route. Windows and Linux x86_64/aarch64 are development and build hosts only, never app targets, and every release artefact is signed with credentials kept out of the repo.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-typescript-tiger-style-apply-tiger-style, dev-typescript-testing-write-tests and dev-typescript-fullstack-build-apps'
+  basis: 'project-authored clean-room from the React Native documentation (reactnative.dev get-started / environment setup, which recommends a framework such as Expo) and the Expo documentation (docs.expo.dev: EAS Build introduction and the Android build-process reference — Android builds run Gradle in a container with JDK, Android SDK and NDK, inject signing from a keystore, and support eas build --local on the developer machine), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

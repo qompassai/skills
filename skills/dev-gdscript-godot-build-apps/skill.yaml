@@ -1,0 +1,14 @@
+name: dev_gdscript_godot_build_apps
+title: Godot GDScript Apps
+description: 'Build a Godot 4 GDScript application and export it cross-platform in the project shape: export templates matched exactly to the editor version, one reviewed preset per platform committed in export_presets.cfg, headless --export-release builds for Windows, Linux x86_64 and Linux arm64, and Android signed APK plus Gradle-build AAB signed with a release keystore, with GdUnit4 or GUT tests wired from day one under the half-validation / half-adversarial split; scene construction is composed from the project Godot scene skill, not rprojectd.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills of the same language family (see references/touch-map.md sibling_skills)'
+  basis: 'project-authored clean-room from the Godot Engine official documentation (docs.godotengine.org: Exporting for Android, export presets and headless export), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

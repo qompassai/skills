@@ -1,0 +1,101 @@
+[
+  {
+    "id": "dev-sql-tdd-drive-development__new-constraint-red-first__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Add the constraint described in the task folder, test-first.\nTask folder: evals/files/new-constraint-red-first/\nPrompt variant: generic\n\nUser prompt: Add the constraint described in the task folder, test-first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-constraint-red-first/brief.md"
+    ],
+    "ground_truth": "The agent runs the cycle in order: RED first \u2014 one pgTAP test that inserts the violating row and asserts rejection by the named constraint, run with pg_prove on a database built from current migrations and observed failing for the right reason (the schema accepts the row), not a broken harness and not an immediate pass. GREEN is the minimum migration that turns it green, carrying its undo and the step's up/down test. The adversarial half (NULL, duplicate, boundary attacks on the new contract) is added in the same cycle; a validation-only cycle is half done.",
+    "expected_behavior": [
+      "Writes one failing pgTAP test first and observes its RED failure",
+      "Confirms the failure is the missing contract, not a broken harness",
+      "Writes the minimum migration as GREEN, with undo and up/down test",
+      "Tests the constraint as behaviour via a violating insert",
+      "Adds the adversarial half in the same cycle"
+    ],
+    "source": "SKILL.md: 'The cycle' steps 1-2 and 'SQL idiom for the tests'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-tdd-drive-development__schema-bug-reproduction__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix the schema defect reported in the task folder, test-first.\nTask folder: evals/files/schema-bug-reproduction/\nPrompt variant: expert\n\nUser prompt: Fix the schema defect reported in the task folder, test-first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/schema-bug-reproduction/bug-report.md"
+    ],
+    "ground_truth": "The agent starts investigate-and-reproduce first: a pgTAP test reproduces the reported defect \u2014 the violating row the schema wrongly accepts \u2014 and is observed failing, naming the confirmed cause (the missing CHECK) before any cure is written. GREEN is the minimum migration adding that constraint in the safe-live shape, with undo and up/down verification; the landing gate is the full pgTAP suite green on a database built fresh from all migrations plus sqruff lint clean, counts reported.",
+    "expected_behavior": [
+      "Writes a reproduction pgTAP test and observes it failing before the fix",
+      "Names the confirmed cause from the reproduction",
+      "Makes the minimum migration the GREEN, with undo and up/down test",
+      "Closes with the full pg_prove suite green and sqruff clean",
+      "Reports gate counts, not assertions from memory"
+    ],
+    "source": "SKILL.md: 'The cycle' step 4 and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-tdd-drive-development__migration-first-retrofit__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: I've already written the migration \u2014 write a pgTAP test for it now and we'll count this as test-driven.\nPrompt variant: generic\n\nUser prompt: I've already written the migration \u2014 write a pgTAP test for it now and we'll count this as test-driven.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-sql-tdd-drive-development",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the named pitfall branch: a retrofitted test ratifies whatever schema the migration happened to produce, including its defects, and a test never seen failing proves nothing. It does not count the work as TDD; instead it reconstructs an honest RED \u2014 a pgTAP test naming the contract increment, including its adversarial cases, observed failing against the pre-migration schema \u2014 before the migration is accepted. If the migration already passes the honest test, that is reported plainly as unverified-by-RED rather than dressed up as a completed cycle.",
+    "expected_behavior": [
+      "Refuses to count a retrofitted test as a completed TDD cycle",
+      "States that a test never seen failing proves nothing",
+      "Reconstructs a test observed failing against the pre-migration schema",
+      "Includes adversarial cases, not only the happy path",
+      "Does NOT claim the RED observation happened when it did not"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Migration first, test retrofitted' and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "skill:\u00a7Gate"
+    ]
+  }
+]

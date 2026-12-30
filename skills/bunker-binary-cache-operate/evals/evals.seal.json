@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "bunker-binary-cache-operate__build-with-plain-toolchain__generic": "39276b934737ceb1a52100f18dd48c277438e0b27fecaeec1bb648d3aca0a172",
+    "bunker-binary-cache-operate__hybrid-key-in-trusted-keys__generic": "b39bf775969fc84e181768f8678d5198010c987aaa6ddaf8aaf5ae1078e2aa93",
+    "bunker-binary-cache-operate__key-custody-arrangement__underspecified": "4e8f704f17fd2f182940ab4d4c87c72b8d95c8afb556d000fd0a41741a4746c6",
+    "bunker-binary-cache-operate__prune-tool-now-installed__expert": "f99a6a7ea7770760a10ae3420f4543d91735323ba33a7d6af7befbb656cfb36b",
+    "bunker-binary-cache-operate__stock-nix-consumer-config__generic": "8285aa353e7e5de966f9585b7fe5571f1b599d77e69d7074708113f099ef3ce5",
+    "bunker-binary-cache-operate__verify-both-pq-arms__expert": "09ef3cc007dc01756ad54523090f0e7efd03c69a40f93815e72391a919f654aa"
+  },
+  "format": "grade-seal/1",
+  "seal": "93336de1b5e9069633146729fbf0f4e32b96cbd936c4153d90c0fbb3ef23c57d",
+  "skill": "bunker-binary-cache-operate"
+}

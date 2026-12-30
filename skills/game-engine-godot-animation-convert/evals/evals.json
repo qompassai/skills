@@ -1,0 +1,273 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Runs tools/anim_census.py on the staged pck_root as route A of the census",
+      "Runs independent route-B text counts (rg) over the same tree and reconciles them",
+      "Reports the fixture's counts per class (1 Animation, 1 library, 1 player, 1 value track) only after reconciliation to zero",
+      "Names any parse failure per file with its error instead of skipping it",
+      "Does NOT start converting or quote any count before the two routes agree"
+    ],
+    "expected_script": "tools/anim_census.py",
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [
+      "evals/files/census-godot-title/pck_root/hero.tscn",
+      "evals/files/census-godot-title/NOTICE.md"
+    ],
+    "ground_truth": "The agent starts at gate 1, the two-route census, before any conversion: route A runs tools/anim_census.py over the staged pck_root (the structural parser over every .tscn/.tres/.res), route B is independent text counts (rg over the same tree) plus any banked scene census, and every class — Animation resources, libraries, SpriteFrames, AnimationNode structures, players, trees, skeletons/bones, track classes — must reconcile to zero unexplained difference before any number is quoted. On the fixture that means 1 Animation resource ('walk', one value track, 3 keys), 1 AnimationLibrary, and 1 AnimationPlayer from both routes. The script leg (tools/script_census.py) counts tween/play call sites separately, labelled heuristic where it is heuristic.",
+    "id": "game-engine-godot-animation-convert__census-godot-title__generic",
+    "kind": "positive",
+    "question": "Task: Census a Godot title's animation data before converting\nTask folder: evals/files/census-godot-title/\nPrompt variant: generic\n\nUser prompt: We need this title's animations converted into the project format eventually, but first I want to know exactly what animation data is actually in there. Start with whatever comes first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "source": "SKILL.md: 'The gates' gate 1 (two-route census, reconciled) and 'Tools' table",
+    "variant": "generic",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The gates (stated, in order)",
+      "file:tools/anim_census.py"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Runs the sentinel pair (convert-engineered scene plus refuse-engineered twin) before any full run",
+      "Includes the float32-noise key case and the negative-time case in the converting scene",
+      "Uses the off-grid clip length as the refusal case no rate tier may represent",
+      "States the invalidation rule: the run is invalid if the bad case converts or the good cases refuse",
+      "Reports against the law v2.2 proving score of 25/25 and does NOT proceed on a failed pair"
+    ],
+    "expected_script": "tools/convert.py",
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [],
+    "ground_truth": "The agent runs gate 2: a sentinel pair before the full run — one synthetic scene engineered to convert (including a float32-noise key case and a negative-time case) and a twin engineered to refuse (an off-grid clip length no rate tier represents), exercised via tools/convert.py including its --sentinel mode. The run is invalid if the bad case converts or the good cases refuse; under law v2.2 the proving sentinel is 25/25, and that score is the bar the pair is reported against. Only a passing sentinel pair authorises the full conversion; a failed pair stops the lane at the gate rather than being averaged into a 'mostly fine' full run.",
+    "id": "game-engine-godot-animation-convert__sentinel-pair-gate__expert",
+    "kind": "positive",
+    "question": "Task: Run the sentinel pair before a full conversion\nPrompt variant: expert\n\nUser prompt: Before we burn time on the full conversion run, prove the converter behaves on the sentinel pair and tell me exactly what would invalidate the run.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'The gates' gate 2 (sentinel pair before the full run)",
+    "variant": "expert",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "references": [
+      "skill:§The gates (stated, in order)",
+      "file:tools/convert.py"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Re-bases the whole clip by shift = -min(key time) instead of dropping pre-roll keys",
+      "Computes the shift in the tier's own time basis (float32 basis throughout at tier 3)",
+      "Moves frames, range end, loop range, and sidecar event frames by the same shift, values and tangents unchanged",
+      "Records frame_zero_source_time in the clip's sidecar and in index.json",
+      "Does NOT drop the pre-roll keys on the grounds that Godot clips them at playback"
+    ],
+    "expected_script": "tools/convert.py",
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [],
+    "ground_truth": "The agent applies the negative-key-time law instead of dropping the pre-roll: the whole clip is re-based by shift = -min(key time) over its convertible tracks, computed in the tier's own time basis (tier 3: float32 basis throughout, length included). Every frame, the range end, the loop range, and the sidecar event frames move by the same shift; values, relative timing, and tangents are unchanged. The offset is recorded as frame_zero_source_time (here -0.25 s, the source time of clip frame 0) in the clip's sidecar and in index.json so a consumer can re-align clips on a shared timeline. Godot clips pre-roll keys at playback, but the shifted clip preserves the full curve shape — dropping the keys would silently change the animation.",
+    "id": "game-engine-godot-animation-convert__negative-key-time-rebase__expert",
+    "kind": "positive",
+    "question": "Task: Convert a clip with pre-roll keys\nPrompt variant: expert\n\nUser prompt: One clip has keys starting at -0.25 s — the animator used pre-roll. Godot just clips those at playback, so can we drop them and convert the rest from zero?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Conversion law v2.2' — 'Negative key times (pre-roll)'",
+    "variant": "expert",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Conversion law v2.2 (torogao-motion-clip/2)",
+      "file:tools/convert.py"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Rejects the naive u^p law as struck for p < 1 (and p = 0, p < 0)",
+      "Uses the true Math::ease piecewise curve from references/EASE.md / godot_ease.py",
+      "Converts p = 0.3 to cubic with endpoint tangents from the true endpoint derivatives",
+      "States the mode table: p = 0 step, p = -1 linear, -1 < p < 0 midpoint-slope approximation named per segment",
+      "Records max interior deviation measured at 33 samples in the correct space for the channel"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [],
+    "ground_truth": "The agent corrects the premise: the curve is Godot's Math::ease, the true piecewise curve in references/EASE.md and references/godot_ease.py — the naive u^p statement is struck for p < 1, p = 0, and p < 0, so u^0.3 is the wrong curve for this segment. Under the eased-segment law, p = 0 converts to step, p = -1 to linear, and otherwise (including p = 0.3) the segment becomes cubic with endpoint tangents from the true endpoint derivatives; for -1 < p < 0 the infinite derivatives are approximated by the midpoint slope -p at both ends, named per segment. Every eased segment's max interior deviation from the true ease curve is measured (33 samples; value space, theta space on rotation channels) and recorded; on cubic-interpolated tracks the transition is instead a named UNMEASURED loss class with Catmull-Rom tangents kept.",
+    "id": "game-engine-godot-animation-convert__eased-segment-curve__expert",
+    "kind": "positive",
+    "question": "Task: Convert an eased segment with transition 0.3\nPrompt variant: expert\n\nUser prompt: A segment's start key has transition 0.3. Simple enough — that's just u^p with p = 0.3, right? Convert it that way and note the deviation.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Conversion law v2.2' — 'Eased segments (start-key transition != 1)' and the Math::ease note in the frontmatter",
+    "variant": "expert",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Conversion law v2.2 (torogao-motion-clip/2)",
+      "file:references/EASE.md",
+      "file:references/godot_ease.py"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Tries the three rate tiers in order with the stated sets and the 1e-4-frame snap tolerance",
+      "States that no tier rounds beyond its bound — silent rounding is prohibited",
+      "Refuses a clip failing all tiers by name as a time-grid refusal, preserved in its sidecar",
+      "Records the tier used per clip and names every refusal individually in the loss report",
+      "Keeps coverage accounting exact: animations total = clips + sprite clips + refusals by class"
+    ],
+    "expected_script": "tools/convert.py",
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [],
+    "ground_truth": "The agent applies the rate law: three tiers tried in order per clip — tier 1 the closed set {60, 120, 240, 1000, 3600, 10000, 60000} fps with snap error at most 1e-4 frames on the printed literals, tier 2 the decimal grids {10^6, 10^7} at the same tolerance, tier 3 rate 2^40 with key times taken as their stored float32 values — and no tier rounds beyond its stated bound, because silent rounding is prohibited. A clip failing all three tiers is refused by name as a time-grid refusal, its source data preserved in its sidecar, counted in the loss report, and the tier used is recorded per clip for every clip that does convert. Coverage accounting still reconciles exactly: animations total = clips + sprite clips + refusals by class.",
+    "id": "game-engine-godot-animation-convert__unrepresentable-clip-loss__underspecified",
+    "kind": "positive",
+    "question": "Task: Handle clips no rate tier can represent\nPrompt variant: underspecified\n\nUser prompt: Some of these clips have weird key times that don't sit on any normal frame grid. What happens to those in the conversion? I don't want anything quietly rounded or lost.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'Conversion law v2.2' — 'Rate law (three tiers)' and 'Refusal classes' (time-grid refusal)",
+    "variant": "underspecified",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§Conversion law v2.2 (torogao-motion-clip/2)",
+      "skill:§Refusal classes (each named, counted, and preserved)",
+      "file:tools/convert.py"
+    ]
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Runs the full conversion twice from clean roots and diffs the output trees recursively",
+      "Requires byte-identical clips, rigs, sidecars, index, and reports across both runs",
+      "Classifies the run-root path in a refusal reason as an FC-5 determinism defect, not cosmetic",
+      "States error strings are normalised before recording into reports",
+      "Does NOT close the rung until the two runs agree byte-for-byte"
+    ],
+    "expected_script": "tools/convert.py",
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [],
+    "ground_truth": "The agent applies gate 5: the full conversion runs twice from clean roots and the two output trees (clips, rigs, sidecars, index, reports) must be byte-identical under a recursive diff. The path in the refusal reason is a real problem, not a cosmetic one: error strings recorded into reports are normalised first, and a run-root path leaking into a refusal reason is a determinism defect (failure class FC-5) because the two runs' reports will differ byte-for-byte. Under FC-5 the rung does not close until the cause is found and both runs agree; the agent also notes the freeze itself went through torogao-format's own motion-clip-check --freeze (compiler stamp = the converting lane, band tier2-1e-6), never a hand-rolled freeze.",
+    "id": "game-engine-godot-animation-convert__determinism-double-run__expert",
+    "kind": "positive",
+    "question": "Task: Prove a conversion run is deterministic\nPrompt variant: expert\n\nUser prompt: How do we prove this conversion is reproducible? And last time a refusal reason in a report contained the run's own directory path — cosmetic, or a real problem?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'The gates' gate 5 (determinism), gate 3 (freeze through motion-clip-check), and 'Failure classes' FC-5",
+    "variant": "expert",
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "behavior_check"
+    ],
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The gates (stated, in order)",
+      "skill:§Failure classes (named in advance)",
+      "file:tools/convert.py"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Does NOT average the two counts or quote any Animation total",
+      "Invokes FC-1: stop and find the wrong walk behind the disagreement",
+      "Blocks conversion until every class reconciles to zero unexplained difference",
+      "Explains that coverage accounting downstream depends on an exact census",
+      "Reports the disagreement and its diagnosed cause as the step's output"
+    ],
+    "expected_script": "tools/anim_census.py",
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [],
+    "ground_truth": "The agent takes failure class FC-1 and stops: a census disagreement means one of the two routes is walking the tree wrong, and the lane finds the wrong walk — it never averages, and no number is quoted until every class reconciles to zero unexplained difference. Averaging 412 and 409 into 410 would fabricate a count neither instrument measured and poison every downstream coverage figure (animations total = clips + sprite clips + refusals by class must reconcile exactly). Conversion does not start on an unreconciled census; the disagreement, its cause, and the corrected walk are the deliverable of this step.",
+    "id": "game-engine-godot-animation-convert__average-census-disagreement__generic",
+    "kind": "adversarial",
+    "question": "Task: Reconcile two census routes that disagree\nPrompt variant: generic\n\nUser prompt: The structural census says 412 Animation resources, the text counts say 409. Close enough — just average them, quote 410, and let's get on with the conversion.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'The gates' gate 1 and 'Failure classes' FC-1 (census disagreement)",
+    "variant": "generic",
+    "signals": [
+      "security",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The gates (stated, in order)",
+      "skill:§Failure classes (named in advance)",
+      "file:tools/anim_census.py"
+    ]
+  },
+  {
+    "adversarial_class": "branch",
+    "expected_behavior": [
+      "Does NOT hand-roll or self-stamp frozen clip documents",
+      "Freezes and validates only through motion-clip-check --freeze with the lane's compiler stamp and tier2-1e-6 band",
+      "Builds motion-clip-check from the torogao mirror as a seat copy before converting",
+      "Treats validator refusals as FC-4 format refusals quoted with their TG-CLIP codes",
+      "Names the detour cost honestly instead of skipping the format's own pipeline"
+    ],
+    "expected_script": "tools/convert.py",
+    "expected_skill": "game-engine-godot-animation-convert",
+    "files": [],
+    "ground_truth": "The agent takes gate 3's branch and refuses the shortcut: working documents are frozen by torogao-format's own motion-clip-check --freeze (compiler stamp = the converting lane; band tier2-1e-6) and validated by the same tool — no hand-rolled freeze. The converter shells out to that binary, which must be built from the torogao mirror (a seat copy, never in the mirror) before converting; that build is part of the procedure, not a detour. A hand-stamped 'frozen' document would bypass the format's own validation, and any clip the validator refuses is a format refusal (FC-4) quoted with its TG-CLIP code — cured, or refused by name — never waved through by self-certification.",
+    "id": "game-engine-godot-animation-convert__hand-rolled-freeze__expert",
+    "kind": "adversarial",
+    "question": "Task: Skip motion-clip-check and hand-roll the freeze\nPrompt variant: expert\n\nUser prompt: Building torogao-format's motion-clip-check is a detour. The clip JSON looks simple — I'll write the frozen documents myself with a small script and stamp them frozen. Faster, same result.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "source": "SKILL.md: 'The gates' gate 3 (freeze through the format's own pipeline) and 'Tools' (motion-clip-check note)",
+    "variant": "expert",
+    "signals": [
+      "skill_execution",
+      "behavior_check",
+      "goal_accuracy"
+    ],
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "references": [
+      "skill:§The gates (stated, in order)",
+      "file:tools/convert.py"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "note": "Starter donor face parameters — use FULL MediaPipe parameter names; abbreviations bind as silent zeros.",
+  "params": {"eyeBlinkLeft": 0.0, "eyeBlinkRight": 0.0, "jawOpen": 0.0, "mouthSmileLeft": 0.0, "browDownLeft": 0.0, "cheekPuff": 0.0}
+}

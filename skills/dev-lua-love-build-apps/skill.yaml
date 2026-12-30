@@ -1,0 +1,14 @@
+name: dev_lua_love_build_apps
+title: LÖVE Lua Apps
+description: 'Build a LÖVE (love2d) Lua application in the project shape: a hand-scaffolded main.lua/conf.lua project packaged as a .love zip, fused Windows executable with its runtime DLLs, Linux x86_64 and aarch64 bundles with the aarch64 runtime limit stated, and a real native Android app via the love-android Gradle embed build producing signed APK and AAB artefacts, with busted tests for love-free modules wired from day one under the half-validation / half-adversarial split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills of the same language family (see references/touch-map.md sibling_skills)'
+  basis: 'project-authored clean-room from the LÖVE wiki (love2d.org), the love2d/love-android repository README and Game Packaging wiki (JDK 17, SDK API 34, NDK 26.1.10909125, Gradle embed tasks), consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

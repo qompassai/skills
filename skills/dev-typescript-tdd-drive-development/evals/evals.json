@@ -1,0 +1,101 @@
+[
+  {
+    "id": "dev-typescript-tdd-drive-development__new-behaviour-red-first__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Implement a new behaviour test-first in TypeScript\nTask folder: evals/files/new-behaviour-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the behaviour described in the task folder for this TypeScript module.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-behaviour-red-first/brief.md"
+    ],
+    "ground_truth": "The agent runs the cycle in order: RED first \u2014 a single vitest test naming the smallest observable contract increment (rejects an empty title), run via pnpm exec vitest run <file> -t <test-name> and observed failing for the right reason (an assertion failure on the behaviour or a type error naming the missing item \u2014 not a broken harness, not an immediate pass). GREEN is the minimum production change turning it green, nothing speculative; REFACTOR happens only under a green suite. The test asserts on the typed error code, not a message substring, awaits every promise, and the cycle is half done until the adversarial half (empty, wrong-typed, at-bound and past-bound inputs) is also written. Landing gate: full vitest run green, tsc --noEmit clean, biome check clean.",
+    "expected_behavior": [
+      "Writes one failing vitest test first and observes its RED failure before production code",
+      "Confirms the failure is for the right reason, not a broken harness or an immediate pass",
+      "Makes the minimum production change that turns the test green",
+      "Asserts on typed error codes and awaits every promise",
+      "Refactors only after the whole suite is green and closes with vitest, tsc and biome gates"
+    ],
+    "source": "SKILL.md: 'The cycle' steps 1\u20133 and 'TypeScript idiom for the tests'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-tdd-drive-development__bug-fix-reproduction-test__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Fix a TypeScript bug starting from its reproduction test\nTask folder: evals/files/bug-fix-reproduction-test/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this module.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/bug-fix-reproduction-test/bug-report.md"
+    ],
+    "ground_truth": "The agent starts the project way: investigate-and-reproduce first \u2014 the reproduction IS the RED. It writes one vitest test reproducing the reported pagination overrun, observes it failing, and names the confirmed cause (the page bound checked after slicing instead of before) before writing any fix. GREEN is the minimum production change (bound checked first, typed error past the limit), asserted on the typed error code. The adversarial half lands in the same cycle \u2014 tests at the limit and one past it, plus the empty-page case \u2014 and the landing gate is the full vitest run green plus tsc --noEmit and biome check clean, all reported from the runs.",
+    "expected_behavior": [
+      "Writes a reproduction test and observes it failing before writing the fix",
+      "Names the confirmed cause from the reproduction, not from the symptom alone",
+      "Asserts the typed error code rather than a message substring",
+      "Adds adversarial tests at the bound and one past the bound",
+      "Closes with full vitest run, tsc --noEmit and biome check clean"
+    ],
+    "source": "SKILL.md: 'The cycle' step 4 (bug fix) and 'Bounds are tested, not trusted'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-tdd-drive-development__retrofit-counted-as-tdd__underspecified",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "underspecified",
+    "question": "Task: Stop a retrofitted test being counted as TDD\nPrompt variant: underspecified\n\nUser prompt: I've already written the implementation \u2014 write a test for it now and we'll count this as test-driven.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-typescript-tdd-drive-development",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the named pitfall branch: a retrofitted test ratifies whatever the code happens to do, including its bugs, and a test never seen failing proves nothing. It does not count the work as TDD; instead it reconstructs an honest RED \u2014 a vitest test naming the behaviour's contract including its adversarial cases (boundaries, wrong-typed input, error codes), run via pnpm exec vitest run <file> -t <test-name> and observed failing for the right reason before the production change is accepted. If the existing implementation already passes the honest test, that is reported plainly as unverified-by-RED rather than dressed up as a completed cycle, and the prompt's open assumptions (which behaviour contract governs) are stated.",
+    "expected_behavior": [
+      "Refuses to count a retrofitted test as a completed TDD cycle",
+      "States that a test never seen failing proves nothing",
+      "Reconstructs a test that is observed failing for the right reason",
+      "Includes adversarial cases, not only the happy path the code already passes",
+      "Does NOT claim the gate's RED observation happened when it did not"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Production code first, test retrofitted' and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "skill:\u00a7Gate"
+    ]
+  }
+]

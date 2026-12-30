@@ -1,0 +1,14 @@
+name: dev_wgsl_testing_write_tests
+title: WGSL Testing — Naga Gates and Golden Images
+description: 'Write WGSL shader tests in the project shape: directory-enumerated naga parse/validation gates, host-layout match tests (16-byte alignment, field offsets), portability checks for the claimed backend set, deterministic golden-image/render-diff tests with stated tolerances, and headless host integration tests — split half validation, half adversarial (NaN/Inf uniforms, guarded-division edges, out-of-range indices, oversized workgroups, empty buffers), each adversarial case asserting the contract outcome. Use when testing a WGSL shader or reviewing shader tests that only check compilation.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'none — project-authored for this programme'
+  basis: 'project-authored clean-room from public practice (naga validation, golden-image testing) and the project half-validation / half-adversarial split; composes dev-wgsl-tiger-style-apply-tiger-style and dev-wgsl-bevy-write-shaders'
+  licence: 'MIT (project-authored)'

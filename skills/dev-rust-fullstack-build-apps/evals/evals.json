@@ -1,0 +1,101 @@
+[
+  {
+    "id": "dev-rust-fullstack-build-apps__new-api-plus-frontend__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Build a new full-stack Rust app\nTask folder: evals/files/new-api-plus-frontend/\nPrompt variant: generic\n\nUser prompt: Build the application described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-api-plus-frontend/brief.md"
+    ],
+    "ground_truth": "The agent runs dev-rust-frameworks-choose first (or goes straight to the named member skill if the brief names one), records the framework choice with its criteria, and shapes one Cargo workspace on edition 2024 with shared [workspace.package] values: a domain crate free of framework/HTTP/SQL/UI types, an API crate, a data crate, and the frontend. The API contract (routes, shared request/response types, typed error mapping) is written before layer code; migrations are owned by the data crate; tests are built per layer under the TDD/testing skills with the half-validation / half-adversarial split; the close is cargo build --locked --workspace, cargo test --locked --workspace, cargo clippy --locked --workspace -- -D warnings, and cargo fmt --check, with counts reported from run output.",
+    "expected_behavior": [
+      "Chooses the framework via dev-rust-frameworks-choose and records the choice and criteria",
+      "Writes the shared API contract before building the layers against it",
+      "Keeps the domain crate free of framework, HTTP, SQL, and UI types",
+      "Wires tests from day one with half validation and half adversarial cases",
+      "Closes with the locked build/test/clippy/fmt gate and reports counts from the run"
+    ],
+    "source": "SKILL.md: 'Procedure' steps 1-7 and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Procedure",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-fullstack-build-apps__extend-existing-service__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Extend an existing Rust service with a data-backed endpoint and UI\nTask folder: evals/files/extend-existing-service/\nPrompt variant: expert\n\nUser prompt: Add the feature described in the task folder to this existing Rust service.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/extend-existing-service/spec.md"
+    ],
+    "ground_truth": "Because the existing code already names its framework, the agent skips the chooser and goes straight to that framework's work-on skill. The new endpoint's contract types are added to the shared contract/domain types (no second hand-copied copy in the frontend), the query sits behind the data crate's repository boundary with a new ordered migration, configuration failures stay startup failures, and the feature is built test-first: API integration tests drive the real router against a test database, including adversarial cases (missing row, duplicate submit, oversized payload). The gate is the full locked workspace build/test/clippy/fmt set plus the member skill's headless test route.",
+    "expected_behavior": [
+      "Skips the chooser when the existing code already names the framework",
+      "Adds contract types once, shared \u2014 no duplicated copy in the frontend",
+      "Puts the query behind the repository boundary with an ordered migration",
+      "Builds test-first with adversarial API cases, not only happy paths",
+      "Runs the full locked gate plus the member skill's headless test route"
+    ],
+    "source": "SKILL.md: 'Procedure' steps 1, 3, 4, 5 and 'Pitfalls'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Procedure",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-fullstack-build-apps__no-framework-or-scope__underspecified",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "underspecified",
+    "question": "Task: Handle a full-stack request with no framework, data, or scope information\nPrompt variant: underspecified\n\nUser prompt: Build me a Rust app for my stuff.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-rust-fullstack-build-apps",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does not invent a stack: with no job stated, dev-rust-frameworks-choose cannot be walked, so it states what is missing (what the app does, which surfaces it needs \u2014 API, frontend, desktop \u2014 and what data it stores), names the assumptions it would proceed under if the user confirms the smallest default (axum API + shared contract types, data crate with migrations), and does not scaffold speculative layers. Any layer not built is named as a residual, and no gate result is claimed for work that was not run.",
+    "expected_behavior": [
+      "States the missing job, surface, and data information instead of guessing a stack",
+      "Names the smallest default it would proceed under, as an explicit assumption",
+      "Does not scaffold speculative layers or frameworks outside the composed set",
+      "Names unbuilt layers as residuals rather than implying them done",
+      "Does NOT claim gate results for commands that were not run"
+    ],
+    "source": "SKILL.md: 'Procedure' step 1 and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Procedure",
+      "skill:\u00a7Gate"
+    ]
+  }
+]

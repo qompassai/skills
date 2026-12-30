@@ -1,0 +1,14 @@
+name: dev_csharp_maui_build_apps
+title: .NET MAUI — build native phone and Windows apps
+description: 'Build a .NET MAUI app in C# and XAML from one single project: real native controls on Android and Windows (WinUI 3), the maui workload and per-target-framework builds, Android keystore signing for APK/AAB, Windows packaging noted as user-side for distribution, tests wired from day one under the project half-validation / half-adversarial split, and the hard fact taught up front that MAUI has no Linux target on either architecture, with Avalonia named as the Linux route.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for C# (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Microsoft Learn, .NET MAUI documentation (learn.microsoft.com/dotnet/maui), supported-platforms page (version distilled: .NET MAUI in .NET 9 (Microsoft Learn view net-maui-9.0)); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

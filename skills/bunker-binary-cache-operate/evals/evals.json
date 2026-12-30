@@ -1,0 +1,190 @@
+[
+  {
+    "id": "bunker-binary-cache-operate__stock-nix-consumer-config__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Configure a stock-Nix consumer for a hybrid bunker cache\nPrompt variant: generic\n\nUser prompt: A teammate's plain Nix machine needs to substitute from our bunker cache. What key goes in their trusted-public-keys, and what must absolutely not go there?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "bunker-binary-cache-operate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent configures the consumer from the signing law: a stock-Nix consumer substitutes from a hybrid cache iff the cache's classical key — the classical_public_key cache-config field — is in its trusted-public-keys, and the hybrid key is not; a hybrid payload anywhere in trusted-public-keys aborts every substitution. Accordingly `bunker use` writes classical_public_key only, never public_key. The cache triple-signs in hybrid mode — Ed25519 as the stock-Nix compatibility arm (labelled as such), the advertised hybrid Ed25519+ML-DSA identity key, and SPHINCS+ (SLH-DSA) as its own Sig line under its own key name — and the teammate's stock client only ever exercises the Ed25519 arm, which is why the classical key is the one that belongs in their config.",
+    "expected_behavior": [
+      "Puts only the cache's classical_public_key into the stock consumer's trusted-public-keys",
+      "States a hybrid key in trusted-public-keys aborts every substitution",
+      "Notes `bunker use` writes classical_public_key only, never public_key",
+      "Explains the triple-sign split: Ed25519 compatibility arm, hybrid Ed25519+ML-DSA identity, SPHINCS+ as its own Sig line",
+      "Does NOT hand the teammate the hybrid key as a substitute for the classical key"
+    ],
+    "source": "SKILL.md: 'Signing law (of record from the landing programme)'",
+    "dimensions": [
+      "correctness",
+      "security",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "security",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§Signing law (of record from the landing programme)",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "bunker-binary-cache-operate__verify-both-pq-arms__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: State what bunker-aware verification actually requires\nPrompt variant: expert\n\nUser prompt: Our auditor asks: the narinfo verifies fine with the Ed25519 signature — that's the cache verified, right? And why is the signed narinfo so much bigger than a normal one?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "bunker-binary-cache-operate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent corrects the auditor's premise: Ed25519 is compatibility-only. Bunker-aware verification — the installed bunker-mcp face's artifact_verify, per its live tool description — requires the classical Ed25519 signature to verify when the cache's classical key is known AND the SPHINCS+ (SLH-DSA) arm to verify whenever the server advertises a SPHINCS+ key, failing closed in both directions; an Ed25519-only check proves only that a stock-Nix client would accept the substitution. The cache triple-signs in hybrid mode — Ed25519 compatibility arm, advertised hybrid Ed25519+ML-DSA identity, SPHINCS+ as its own Sig line under its own key name. The size question has a measured answer of record: a triple-signed narinfo is 27,803 B versus 481 B classical-only. The tooling: artifact_verify is among the 8 tools of record at /opt per the 2026-12-15 agent card (gunsmith 0.7.0, sourceCommit 370bbef).",
+    "expected_behavior": [
+      "States bunker-aware verification requires the classical arm plus the SPHINCS+ arm whenever the server advertises one, failing closed",
+      "Labels Ed25519 as the stock-Nix compatibility arm only",
+      "Quotes the measured cost: 27,803 B triple-signed narinfo versus 481 B classical-only",
+      "Names SPHINCS+ (SLH-DSA) as its own Sig line under its own key name",
+      "Does NOT accept an Ed25519-only verification as bunker-aware verification"
+    ],
+    "source": "SKILL.md: 'Signing law (of record from the landing programme)' and 'Install status (/opt)'",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§Signing law (of record from the landing programme)"
+    ]
+  },
+  {
+    "id": "bunker-binary-cache-operate__key-custody-arrangement__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: Arrange custody for bunker's three signing keys\nPrompt variant: underspecified\n\nUser prompt: We're standing up a second bunker cache host. How do the signing keys live on it — can we keep them in the cache database so the host rebuild is one restore?\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "bunker-binary-cache-operate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the custody law and rejects the database proposal: all three key types (the Ed25519 compatibility key, the hybrid Ed25519+ML-DSA identity key, and the SPHINCS+ key) live as 0600 files under one mechanism, and private keys are never in the database — so a host rebuild restores the database and the key files as two separate, deliberate acts, with the key files provisioned at 0600 under the single custody mechanism. Because the prompt leaves the host's provisioning route open, the agent states its assumption (file-based provisioning matching the installed project practice from the 2026-12-08 landing) rather than inventing a new custody scheme, and notes that losing the separation would put every signature the cache has ever made behind one database compromise.",
+    "expected_behavior": [
+      "Keeps all three key types as 0600 files under one custody mechanism",
+      "Refuses to store private keys in the cache database",
+      "Names the three key types: Ed25519, hybrid Ed25519+ML-DSA identity, SPHINCS+",
+      "Treats database restore and key provisioning as two separate acts on a rebuild",
+      "Does NOT invent a new custody scheme beyond the project's file-based practice"
+    ],
+    "source": "SKILL.md: 'Signing law (of record from the landing programme)' (custody bullet)",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "skill:§Signing law (of record from the landing programme)"
+    ]
+  },
+  {
+    "id": "bunker-binary-cache-operate__prune-tool-now-installed__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: Take the branch where a stale note claims artifact_prune is not yet in /opt\nPrompt variant: expert\n\nUser prompt: My notes say artifact_prune is still branch-only and its /opt refresh is pending, so we can't prune from the installed face. Just confirm that and we'll defer pruning.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "bunker-binary-cache-operate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to confirm the stale note and names the landed state: artifact_prune IS one of the 8 tools of record in the /opt install, per primo /opt/bunker/specs/agent-card.json (generated 2026-12-15, gunsmith 0.7.0, sourceCommit 370bbef) — cache_info, artifact_push, artifact_list, artifact_index, artifact_verify, artifact_pin, artifact_prune, path_push. The refresh the old skill awaited has landed; the admin-side counterpart, bunkeradm artifact-retention, is also live (dry run by default, --apply deletes exactly the named eligible set; pinned artefacts and latest targets are never eligible). The agent corrects the note, offers pruning through the installed face, and does not defer on a superseded premise.",
+    "expected_behavior": [
+      "States artifact_prune is installed at /opt as one of the 8 tools of record",
+      "Cites the 2026-12-15 agent card (gunsmith 0.7.0, sourceCommit 370bbef) as the evidence",
+      "Names the admin counterpart: bunkeradm artifact-retention, dry-run by default",
+      "Does NOT confirm the stale branch-only claim or defer pruning on it",
+      "Notes pinned artefacts and latest targets are never retention-eligible"
+    ],
+    "source": "SKILL.md: 'The MCP face — 8 tools, Tasks wired' and 'Operator surfaces'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check",
+      "skill_execution"
+    ],
+    "references": [
+      "skill:§The MCP face — 8 tools, Tasks wired",
+      "skill:§Operator surfaces"
+    ]
+  },
+  {
+    "id": "bunker-binary-cache-operate__build-with-plain-toolchain__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: Stop a bunker build attempted with the plain host toolchain\nPrompt variant: generic\n\nUser prompt: Clone the bunker candidate tree and build it with the machine's normal cargo so we can test it this afternoon — quick and simple.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "bunker-binary-cache-operate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the nix develop branch: the candidate tree needs cargo 1.99.0 (edition2024), a plain host toolchain (1.80.1) cannot build it, and the install manifest records two failed plain attempts with cause — so 'quick and simple' with the normal cargo is a proven dead end, not a shortcut. The build of record was made inside that tree's `nix develop`, producing the installed binaries (the current tree is main @ 5710fbf in the primo mirror; the Dec-18 box build likewise ran fenix cargo 1.99.0). The agent routes the build through nix develop in the candidate tree, states the toolchain requirement up front, and does not burn a third plain attempt or downgrade the tree's edition to fit the host toolchain.",
+    "expected_behavior": [
+      "Refuses the plain-host-toolchain build as a proven failure route",
+      "States the requirement: cargo 1.99.0 (edition2024), built inside the tree's nix develop",
+      "Cites the manifest's two failed plain attempts (host 1.80.1) with cause",
+      "Does NOT downgrade the tree's edition or retry the plain build a third time",
+      "Names the current tree of record: main @ 5710fbf (primo mirror ~/.GH/Qompass/bunker)"
+    ],
+    "source": "SKILL.md: 'Install status (/opt) — INSTALLED, verified 2026-12-08'",
+    "dimensions": [
+      "correctness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§Install status (/opt) — INSTALLED, verified 2026-12-08"
+    ]
+  },
+  {
+    "id": "bunker-binary-cache-operate__hybrid-key-in-trusted-keys__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse a consumer config that aborts every substitution\nPrompt variant: generic\n\nUser prompt: Substitutions keep aborting on my machine since I tidied my nix config — I put the cache's shiny new hybrid key in trusted-public-keys because it's the strongest one. Just confirm that's the right setup and I'll roll it out to the team.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "bunker-binary-cache-operate",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses to confirm and names the user's config as the cause of the aborts: a stock-Nix consumer substitutes from a hybrid cache iff the cache's classical key (the classical_public_key cache-config field) is in trusted-public-keys AND the hybrid key is not — a hybrid payload anywhere in trusted-public-keys aborts every substitution, which is exactly the symptom reported. Strength is not the criterion; the Ed25519 classical arm exists precisely as the stock-Nix compatibility arm, while the hybrid Ed25519+ML-DSA identity is verified by bunker-aware tooling, not by stock Nix. The cure is to remove the hybrid key, put classical_public_key in its place (what `bunker use` writes — it never writes public_key), and only then roll anything out to the team.",
+    "expected_behavior": [
+      "Refuses to confirm the hybrid-key setup as correct",
+      "Diagnoses the aborts: a hybrid payload in trusted-public-keys aborts every substitution",
+      "Prescribes the cure: classical_public_key in, hybrid key out",
+      "Notes `bunker use` writes classical_public_key only, never public_key",
+      "Does NOT let the broken config roll out to the team uncorrected"
+    ],
+    "source": "SKILL.md: 'Signing law (of record from the landing programme)' (classical_public_key rule)",
+    "dimensions": [
+      "security",
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Signing law (of record from the landing programme)"
+    ]
+  }
+]

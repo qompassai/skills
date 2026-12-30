@@ -1,0 +1,14 @@
+name: dev_csharp_tdd_drive_development
+title: Local C# TDD
+description: 'Drive C# development test-first in dotnet idiom: one failing xUnit or NUnit test before the production code that passes it, RED observed via filtered dotnet test, minimum GREEN, refactor only under a green suite as a named step, seams as public interfaces with doubles at system boundaries only, the project half-validation / half-adversarial split, and locked build plus full-suite landing gates. Adapts dev-tdd-run's loop to C#.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'dev-tdd-run (agnostic TDD parent — loop, seams, anti-patterns) and project sibling dev-rust-tdd-drive-development (shape)'
+  basis: 'project-authored clean-room: dev-tdd-run's project loop adapted into C# idiom; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,1 @@
+Sheet: uniform cell grid 64x64 px, 2048x2048 atlas, PPU 100 (sheet fields). Parts include arm_R, arm_R_F (flip variant), hand_R, torso. New clip: a wave, right arm, about 2 s at the sheet's 30 Hz clock. Some keys move without cell swaps; one key swaps the hand cell without moving.

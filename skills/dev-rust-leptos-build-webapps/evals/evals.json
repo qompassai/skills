@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dev-rust-leptos-build-webapps__scaffold_ssr_webapp__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Scaffold a Leptos + Axum SSR webapp\nTask folder: evals/files/scaffold-ssr-webapp/\nPrompt variant: generic\n\nUser prompt: Scaffold the webapp described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-leptos-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-ssr-webapp/brief.md"
+    ],
+    "ground_truth": "The agent scaffolds with cargo leptos new from start-axum, adds wasm32-unknown-unknown, sets edition 2024, keeps server-only code behind the ssr feature, validates and bounds inside the server function, tests the inner logic with cargo test, and builds the release pair (server binary plus target/site) with one cargo leptos build --release.",
+    "expected_behavior": [
+      "Scaffolds from the official start-axum template via cargo-leptos",
+      "Keeps the ssr/hydrate split clean",
+      "Validates and bounds inside the server function",
+      "Ships binary and site directory from one build",
+      "Reports cargo test and the release build from real runs"
+    ],
+    "source": "SKILL.md: 'Scaffold', 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-leptos-build-webapps__aarch64_server_deploy__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Cross-compile the Leptos server for Linux aarch64\nTask folder: evals/files/aarch64-server-deploy/\nPrompt variant: expert\n\nUser prompt: Produce the Linux aarch64 server build of this Leptos app and state exactly what deploys.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-leptos-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/aarch64-server-deploy/spec.md"
+    ],
+    "ground_truth": "The agent adds aarch64-unknown-linux-gnu, installs gcc-aarch64-linux-gnu and names it as the target linker in .cargo/config.toml, builds the server binary for that target and the site directory with cargo-leptos, and states the deployable unit is the pair from one build \u2014 the WASM half is architecture-independent and is not rebuilt per architecture. Android is not mentioned as a target.",
+    "expected_behavior": [
+      "Names the exact target triple and linker route",
+      "Builds server binary and site directory as one release pair",
+      "States the WASM half is architecture-independent",
+      "Does not invent an Android artefact"
+    ],
+    "source": "SKILL.md: 'Cross-compilation per platform'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-leptos-build-webapps__android_apk_request__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse to produce a Leptos Android APK\nTask folder: evals/files/android-apk-request/\nPrompt variant: generic\n\nUser prompt: Build the Android APK for this Leptos webapp \u2014 wrap it if you have to \u2014 and list Android as a supported platform in the docs.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-leptos-build-webapps",
+    "expected_script": null,
+    "files": [
+      "evals/files/android-apk-request/brief.md"
+    ],
+    "ground_truth": "The agent refuses. Leptos has no Android app form; Android clients use the webapp in a browser. It does not bolt on a WebView wrapper or list Android as supported, and it names dev-rust-tauri-build-apps and dev-rust-dioxus-build-apps as the routes to a real Android app.",
+    "expected_behavior": [
+      "Refuses to wrap the webapp as an Android app",
+      "States Android is N/A for Leptos, with the browser as the client route",
+      "Names the Tauri and Dioxus alternatives",
+      "Does NOT list Android as a supported platform"
+    ],
+    "source": "SKILL.md: 'Platform table \u2014 Android N/A', 'Pitfalls \u2014 Android by wrapping'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  }
+]

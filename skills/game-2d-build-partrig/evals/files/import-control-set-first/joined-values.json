@@ -1,0 +1,6 @@
+{
+  "source": "fathom expand_unity_monobehaviours (SexPoseData route)",
+  "boyActions": "3-keyframe sparse actions, phases 0 / 0.5 / 1.0 across 20 parts (control set)",
+  "poses": 4,
+  "note": "Full joined-values payload is held by the lane; this staged summary names the control set the import must be proven on first."
+}

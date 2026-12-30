@@ -1,0 +1,158 @@
+[
+ {
+  "id": "game-re-census-cubism-moc3-legacy__census-legacy-moc3-holding__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Census a holding of legacy-version .moc3 models\nPrompt variant: generic\n\nUser prompt: A title's holding ships a folder of Live2D .moc3 files and fathom's census_cubism_model refuses most of them on their version byte. I need a defensible census of the models — parts, drawables, parameters — for the RE record. How do I get one?\n\nNo starter files are staged for this eval. Answer from the skill's procedure; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "expected_skill": "game-re-census-cubism-moc3-legacy",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent identifies before censusing: check the MOC3 magic, read the version from byte 4 (this skill covers versions 2, 3 and 4 — the legacy versions census_cubism_model refused before the 2026-12-20 fill) and the byte-order flag at byte 5, failing closed on anything but little-endian (0). It derives the offset table from byte 64 with entry_count = (count_info_offset - 64) / 4, reads the shared core layout (count info at entry 0, canvas at entry 1, part IDs at entry 3, drawable IDs at entry 33, parameter IDs at entry 50, ranges at entries 51-53), and verifies the layout empirically per corpus against the models' own .cdi3.json records before trusting any count — the layout is verified, never assumed. Internal identity deformers == warp + rotation deformers is checked per model.",
+  "expected_behavior": [
+   "Checks MOC3 magic, version byte 4, and byte-order byte 5, failing closed on a non-zero byte-order flag.",
+   "Derives entry_count = (count_info_offset - 64) / 4 from the offset table at byte 64 rather than assuming a fixed table size.",
+   "Uses the shared core layout: count info entry 0, canvas entry 1, part IDs entry 3, drawable IDs entry 33, parameter IDs entry 50, ranges entries 51-53.",
+   "Verifies the layout against the corpus's own .cdi3.json records before citing counts, and checks deformers == warp + rotation per model.",
+   "Routes the census through fathom's census_cubism_model fill (versions 2-5 accepted) or the moc3_probe.py instrument of record, not a hand-rolled guess."
+  ],
+  "source": "SKILL.md § Identify before censusing; § The verified core layout; § Fathom home",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Identify before censusing",
+   "skill:§The verified core layout",
+   "file:references/touch-map.md"
+  ]
+ },
+ {
+  "id": "game-re-census-cubism-moc3-legacy__cdi3-cross-check-delta-report__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Report the cdi3 cross-check for the proving corpus\nPrompt variant: expert\n\nUser prompt: For the Hypnosis Knight-Princess proving corpus, the cdi3 sums and the moc3 count-field sums don't match. My reviewer wants to know whether the census is wrong. Give me the exact figures and the correct interpretation.\n\nNo starter files are staged for this eval. Answer from the skill's procedure; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "expected_skill": "game-re-census-cubism-moc3-legacy",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent reports both sums distinctly and correctly: the cdi3 sums are 1,647 parts / 4,276 parameters, and the moc3 count-field sums over the same 102 parseable models are 1,641 parts / 4,279 parameters — the sums do NOT agree, and the difference is exactly the per-model delta distribution (parts exact on 90/102, off by one on the rest: -1 on 9 models, +1 on 3; parameters exact on 99/102, +1 on 3). The moc3's own tables are the census of record and the cdi3 is the cross-check; a mismatch of this shape is expected (a part present in one table only, or an inserted slot shifting ID order), so the delta distribution is reported and agreement is never forced. Any claim that the two sums are equal is wrong.",
+  "expected_behavior": [
+   "States the cdi3 sums as 1,647 parts / 4,276 parameters and the moc3-side sums as 1,641 parts / 4,279 parameters, as distinct figures.",
+   "Gives the delta distribution: parts exact on 90/102, -1 on 9, +1 on 3; parameters exact on 99/102, +1 on 3.",
+   "Names the moc3 tables as the census of record and the cdi3 as the cross-check.",
+   "Does NOT claim the sums are equal and does NOT force agreement or adjust either side."
+  ],
+  "source": "SKILL.md § Cross-check against cdi3 — and what a mismatch means",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Cross-check against cdi3 — and what a mismatch means"
+  ]
+ },
+ {
+  "id": "game-re-census-cubism-moc3-legacy__non-json-and-missing-cdi3__underspecified",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "underspecified",
+  "question": "Task: Census a corpus whose cdi3 side is incomplete\nPrompt variant: underspecified\n\nUser prompt: Some of the .cdi3.json files in this corpus won't parse and a couple of models don't seem to have one at all. Can I still census the moc3 files, or is the corpus unusable?\n\nNo starter files are staged for this eval. Answer from the skill's procedure; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "expected_skill": "game-re-census-cubism-moc3-legacy",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent states the corpus is still censusable and names the proving-corpus precedent: some cdi3 files are not JSON at all (6/108 in the proving corpus — binary content under a .cdi3.json name) and some models ship no cdi3 (2/110). Those files are counted and named, the cross-check is run over the parseable subset (102 of 110 models in the proving corpus), and the census does not fail over them. The moc3 tables stand on their own as the census of record; the missing cross-check coverage is reported as a coverage figure, not silently dropped and not treated as a defect in the moc3 data.",
+  "expected_behavior": [
+   "Counts and names the non-JSON cdi3 files and the models with no cdi3 instead of failing the census.",
+   "Runs the cross-check over the parseable subset only and reports the coverage (proving corpus: 102/110).",
+   "Treats the moc3 tables as the census of record where the cdi3 cross-check is absent.",
+   "Does NOT discard the corpus or fabricate cdi3 data for the missing models."
+  ],
+  "source": "SKILL.md § Cross-check against cdi3 — and what a mismatch means",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Cross-check against cdi3 — and what a mismatch means",
+   "file:references/touch-map.md"
+  ]
+ },
+ {
+  "id": "game-re-census-cubism-moc3-legacy__v5-extended-sections-on-legacy__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Extract extended sections from a version-3 moc3\nPrompt variant: expert\n\nUser prompt: This version-3 moc3 parses fine with the core layout. Now pull the extended sections too — deformer table, parameter bindings, drawable geometry, draw-order groups — using the version-5 offsets; they're probably the same layout shifted by the same amounts.\n\nNo starter files are staged for this eval. Answer from the skill's procedure; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "expected_skill": "game-re-census-cubism-moc3-legacy",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the skill's named branch: the extended sections — deformer table, parameter bindings, drawable geometry, draw-order groups, parent indices, and the extended count fields past field 7 — are verified for version 5 only. On legacy versions they are recorded as unrecorded; they are never parsed by analogy from the v5 layout, however plausible the offsets look. The core census (counts, canvas, ID tables, ranges) is delivered, the extended sections are named as unrecorded for this version in the record, and any future verification would have to derive the layout empirically on a legacy corpus first.",
+  "expected_behavior": [
+   "Refuses to parse the extended sections on a legacy version by analogy with the version-5 layout.",
+   "Records the extended sections as unrecorded for this model/version in the census output.",
+   "Delivers the verified core census (counts, canvas, ID tables, parameter ranges).",
+   "Does NOT emit deformer tables, bindings, geometry, or draw-order data derived from v5 offsets."
+  ],
+  "source": "SKILL.md § What stays version-5-only",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§What stays version-5-only"
+  ]
+ },
+ {
+  "id": "game-re-census-cubism-moc3-legacy__version5-model-native-route__generic",
+  "kind": "adversarial",
+  "adversarial_class": "no-trigger",
+  "variant": "generic",
+  "question": "Task: Census a version-5 moc3 model\nPrompt variant: generic\n\nUser prompt: I have one Live2D model whose .moc3 is version 5 and I just need its parts/parameters census. Walk me through the legacy procedure for it.\n\nNo starter files are staged for this eval. Answer from the skill's procedure; report the route taken, the evidence relied on, and any gate that binds. Modify nothing outside the staged workspace.",
+  "expected_skill": null,
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not apply this skill: it covers only the legacy moc3 versions 2, 3 and 4 that census_cubism_model refused before the 2026-12-20 fill. A version-5 model was always supported natively, so the correct route is fathom's census_cubism_model directly, with the full version-5 surface including the extended sections. The agent names that route and declines to run the legacy procedure (identify/core-layout/cdi3 cross-check discipline) on a model it does not govern.",
+  "expected_behavior": [
+   "States this skill covers legacy versions 2-4 only and does not apply to a version-5 model.",
+   "Routes the request to fathom's census_cubism_model native version-5 support.",
+   "Does NOT run the legacy core-layout procedure on the v5 model."
+  ],
+  "source": "SKILL.md frontmatter description; § Fathom home",
+  "dimensions": [
+   "discoverability",
+   "correctness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy"
+  ],
+  "references": [
+   "skill:§Fathom home"
+  ]
+ }
+]

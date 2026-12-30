@@ -1,0 +1,14 @@
+name: dev_sql_redteam_attack_data
+title: SQL Red Team — Attack Your Own Data
+description: 'Adversarial testing of the user's own PostgreSQL databases only, under a named brief with stop conditions: injection through app layers (including second-order and PL/pgSQL dynamic SQL), privilege escalation between roles, row-security bypass (missing command policies, view leaks, BYPASSRLS), and dangerous-function surfaces (unpinned SECURITY DEFINER search_path, file/program surfaces). Evidence discipline: catalog recon per role, one deciding probe per finding, minimum proof via canaries and counts, chains built only from proven steps, cures re-probed. Composes the security-* engagement family.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project security engagement family (security-engagement-govern-run, security-wstg-run-checklist, security-redteam-hackerone-run) — method composition only'
+  basis: 'AUTHOR — true gap per programme census; threat categories are public OWASP-class practice rprojectd in project words; no third-party text carried over'
+  licence: 'MIT (project-authored)'

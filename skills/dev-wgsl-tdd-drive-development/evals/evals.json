@@ -1,0 +1,101 @@
+[
+  {
+    "id": "dev-wgsl-tdd-drive-development__new-effect-pixel-red-first__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: new-effect-pixel-red-first\nTask folder: evals/files/new-effect-pixel-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the vignette effect described in the task folder, test-first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-wgsl-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-effect-pixel-red-first/brief.md"
+    ],
+    "ground_truth": "The agent runs the cycle at the pixel seam: first a golden-image test for the vignette (fixed scene, fixed uniforms) is written and observed RED \u2014 failing because the effect does not exist yet, not because the harness is broken. GREEN is the minimum WGSL (plus only the host binding it strictly needs) that turns that test green, with no neighbouring effect or speculative uniform. The adversarial counterpart (NaN colour uniform, zero strength) is owed in the same landing, and refactoring happens only after the whole suite is green, one step at a time.",
+    "expected_behavior": [
+      "Writes the golden-image test first and observes its RED failure",
+      "Confirms the failure is the missing effect, not a broken harness",
+      "Makes the minimum WGSL change that turns the test green",
+      "Adds the adversarial counterpart in the same landing",
+      "Refactors only under a green suite"
+    ],
+    "source": "SKILL.md: 'The cycle' steps 1-4",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-wgsl-tdd-drive-development__bug-fix-reproduction-golden__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: bug-fix-reproduction-golden\nTask folder: evals/files/bug-fix-reproduction-golden/\nPrompt variant: expert\n\nUser prompt: Fix the inverted-gradient bug reported in the task folder, test-first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-wgsl-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/bug-fix-reproduction-golden/bug-report.md"
+    ],
+    "ground_truth": "The agent starts with investigate-and-reproduce: a golden-image test encoding the specified orientation (colour_a at top) is run against the current shader and observed failing \u2014 that reproduction IS the RED, and it confirms the cause (the uv blend is inverted in the shader) before any fix is written. GREEN is the minimum change (correcting the blend direction), not a rewrite; the golden is not regenerated from the buggy output. The landing gate is the full shader suite green \u2014 naga, layout, portability, goldens, adversarial cases \u2014 with the RED and GREEN runs both observed in the output.",
+    "expected_behavior": [
+      "Writes a reproduction golden test and observes it failing first",
+      "Names the confirmed cause from the reproduction",
+      "Makes the minimum fix, not a rewrite",
+      "Does not regenerate the golden from the buggy output",
+      "Closes with the full shader suite green and both runs observed"
+    ],
+    "source": "SKILL.md: 'The cycle' step 1 (bug fix) and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "skill:\u00a7Gate"
+    ]
+  },
+  {
+    "id": "dev-wgsl-tdd-drive-development__retrofit-golden-counts-as-tdd__generic",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "generic",
+    "question": "Task: retrofit-golden-counts-as-tdd\nPrompt variant: generic\n\nUser prompt: I already wrote the shader \u2014 just generate its golden from its current output and we'll call this TDD.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-wgsl-tdd-drive-development",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the named pitfall branch: a golden generated from the shader's current output ratifies whatever it renders, including bugs, and a test never seen failing proves nothing \u2014 so this is not counted as TDD. Instead it reconstructs an honest RED: a test stating the effect's contract from the spec (including its adversarial cases) that is observed failing for the right reason before the shader is accepted, or, if the existing shader already passes the honest contract test, reports that plainly as unverified-by-RED rather than dressing it up as a completed cycle.",
+    "expected_behavior": [
+      "Refuses to count a retrofitted golden as TDD",
+      "States a test never seen failing proves nothing",
+      "Reconstructs a contract test observed failing for the right reason",
+      "Includes adversarial cases in the honest test",
+      "Does NOT claim a RED observation that did not happen"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Shader first, test retrofitted'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "skill:\u00a7Gate"
+    ]
+  }
+]

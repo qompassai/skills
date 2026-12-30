@@ -1,0 +1,14 @@
+name: dev_csharp_avalonia_build_apps
+title: Avalonia — build .NET desktop and Android apps, Linux included
+description: 'Build an Avalonia UI app in C# and AXAML from one shared codebase rendered by Avalonia own Skia drawing: desktop heads for Windows and Linux x86_64 and aarch64 published per runtime identifier, an Android head on .NET for Android producing a signed APK/AAB as a real native app, the multi-head project shape, Linux system-library dependencies named per distro family, and tests wired from day one under the project half-validation / half-adversarial split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills for C# (fullstack, tiger-style, testing) composed, not rprojectd'
+  basis: 'project-authored clean-room from the framework primary documentation: Avalonia documentation (docs.avaloniaui.net), supported-platforms and Android platform guides (version distilled: Avalonia 11 (v11.docs.avaloniaui.net)); no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

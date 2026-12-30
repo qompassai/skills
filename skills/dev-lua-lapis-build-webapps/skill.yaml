@@ -1,0 +1,14 @@
+name: dev_lua_lapis_build_webapps
+title: Lapis Lua Webapps
+description: 'Build a Lapis Lua web application on OpenResty in the project shape: lapis new scaffold with app.lua, config.lua environments and models, LuaRocks dependencies pinned for Lua 5.1 to match OpenResty LuaJIT, built-in routing, templates, sessions and CSRF, parameterised model-layer data access, busted specs from day one under the half-validation / half-adversarial split, and deployment bundles for Windows and Linux x86_64 and aarch64 OpenResty hosts, with Android stated as not a target.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills of the same language family (see references/touch-map.md sibling_skills)'
+  basis: 'project-authored clean-room from the Lapis Reference Manual (leafo.net/lapis: Getting Started, Command Line Interface, Quick Reference) and the leafo/lapis repository, consulted 2026-12-30; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

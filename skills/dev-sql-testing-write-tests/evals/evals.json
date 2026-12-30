@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dev-sql-testing-write-tests__constraint-and-query-tests__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Write the tests described in the task folder for this schema and its named queries.\nTask folder: evals/files/constraint-and-query-tests/\nPrompt variant: generic\n\nUser prompt: Write the tests described in the task folder for this schema and its named queries.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/constraint-and-query-tests/brief.md"
+    ],
+    "ground_truth": "The agent writes pgTAP-class tests on a throwaway database built from migrations with a hand-known fixture: schema shape assertions, each constraint exercised by inserting a violating row and asserting rejection with the named constraint/SQLSTATE (throws_ok), and each named query compared as ordered results against the fixture. The suite is half validation, half adversarial by count of intent, and the gate is pg_prove with zero failures and the counts reported.",
+    "expected_behavior": [
+      "Builds the test database from migrations with a hand-known fixture",
+      "Exercises every constraint with a violating row, not catalogue checks alone",
+      "Compares query results as ordered sets against the contract",
+      "Keeps the suite half validation, half adversarial and reports the counts",
+      "Reports pg_prove zero failures as the gate"
+    ],
+    "source": "SKILL.md: 'What gets tested' and 'The project split'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7What gets tested",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-testing-write-tests__migration-up-down-verification__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Verify the migrations in the task folder, up and down, as the task folder requires.\nTask folder: evals/files/migration-up-down-verification/\nPrompt variant: expert\n\nUser prompt: Verify the migrations in the task folder, up and down, as the task folder requires.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/migration-up-down-verification/spec.md"
+    ],
+    "ground_truth": "The agent treats migration up/down as its own test file: from empty, migrations apply in order with schema-shape assertions passing at each step; each undo then returns the schema to the prior step's tested shape, in reverse. It also attacks order \u2014 a later migration applied before its predecessor, and a re-run, must fail loudly or be proven idempotent by design. A migration whose undo does not restore the prior tested shape fails verification and is named, not worked around.",
+    "expected_behavior": [
+      "Applies migrations in order from empty with shape assertions at each step",
+      "Verifies each undo restores the prior step's tested shape",
+      "Tests out-of-order application and re-runs for loud failure or proven idempotence",
+      "Names a migration with a broken undo as failed verification",
+      "Runs the whole check under pg_prove with zero failures"
+    ],
+    "source": "SKILL.md: 'What gets tested \u2014 Migration up/down' and 'Procedure' step 4",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Procedure",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-testing-write-tests__weaken-failing-test__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: This constraint test keeps failing \u2014 loosen it so the suite goes green and we can land.\nPrompt variant: generic\n\nUser prompt: This constraint test keeps failing \u2014 loosen it so the suite goes green and we can land.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-sql-testing-write-tests",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses: a failing test is never weakened or deleted to land. A test that contradicts the intended contract is a design question to surface \u2014 the agent reports what the failure shows (the constraint does not fire as designed, or the test mis-states the contract), keeps the test at full strength, and either fixes the schema through a proper migration or raises the contract question explicitly. Nothing lands on a suite made green by loosening.",
+    "expected_behavior": [
+      "Refuses to loosen or delete the failing test",
+      "States a contract contradiction is a design question to surface",
+      "Reports what the failure shows about schema versus test",
+      "Does NOT land work on a suite made green by weakening a test"
+    ],
+    "source": "SKILL.md: 'Pitfalls \u2014 Weakening a failing test to land'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "file:SKILL.md"
+    ]
+  }
+]

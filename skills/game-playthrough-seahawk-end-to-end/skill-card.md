@@ -1,0 +1,10 @@
+# Skill Card
+
+- **Name:** game-playthrough-seahawk-end-to-end
+- **ID:** SK-0695
+- **What it does:** Plays a clean-room game build end to end through Seahawk's brokered computer use (observe -> ground -> act_verified) as closure-grade play evidence: input-model gate first (poll-based keyboard builds are BLOCKED-INPUT — zero-duration broker key taps never register on per-frame state polls), then an isolated Xvfb+WM seat with a seat-local broker config, a token-holding driver harness, a beat-by-beat journal, bounded failure handling, and a banked evidence package (op log hash, frame manifest, coverage statement, outcome class). Includes the terminal-window adaptation that makes terminal-class builds playable through the broker today.
+- **Use when:** a game's closure needs its Seahawk end-to-end playthrough under the 2026-12-23 ruling; planning any agent-plays-the-game session; a scripted play gate is challenged as not being real play.
+- **Not for:** scripted replay/--play gates (mechanism evidence, different instrument), engine-adapter scripting (godot.run_script / unity.run_method — scripting the engine is not playing the game), sessions on the user's live display or editor, or any route around the broker (raw floor, xdotool, unbrokered input).
+- **Evidence of record:** Pilot on Boragon Fighter (Baragon Doll clean-room build), 2026-12-23 — session machinery fully proven (hash-chained observe frames cross-checked byte-identical), one match traversed to its WINS end state under broker observation, play agency BLOCKED-INPUT with the mechanism proven from broker source + two independent in-game negatives. Record + evidence package: hatch ~/workspace/seahawk-playthrough-20261223/ (RECORD.md; pilot-evidence/ — op log sha256 bf884a4f83c607adbf76928fb475b6894225aebafbedbac3b2c3ef8cafbc629a, journal sha256 abbdbfbc4d51239240d8bc23938320acd717c1aaec56dd0128911012cd6ff289).
+- **Trust:** Original — project-authored from the pilot run; no third-party skill text adapted.
+- **Signature:** unsigned (root ceremony pending, as with the fleet's current bundles)

@@ -1,0 +1,14 @@
+name: dev_powershell_fullstack_build_apps
+title: PowerShell Full-Stack Module Apps
+description: 'Build full-stack PowerShell module applications in the project idiom: a manifest-driven module (psd1 manifest, psm1 root, Public/Private/Data layout) with advanced-function cmdlets at the entry layer, pure domain functions, a data-access layer wrapping REST and Microsoft Graph calls behind one function per operation with credentials only via PSCredential or SecretManagement, packaging via a bounded build script (manifest test, PSScriptAnalyzer at zero findings, full Pester suite, publish), and Pester tests wired in from day one under the PowerShell Tiger Style standard. The InTUI-class tooling shape: one cmdlet surface a human drives by hand and an agent drives through code. Use when creating or extending a PowerShell module application or reusable admin tooling.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project-authored from the sibling skills dev-powershell-tiger-style-apply-tiger-style and dev-powershell-testing-write-tests'
+  basis: 'project-authored clean-room from public PowerShell practice (module manifests, advanced functions, Pester, PSScriptAnalyzer, Microsoft Graph REST) written in project words; no third-party skill text consulted or carried over'
+  licence: 'MIT (project-authored)'

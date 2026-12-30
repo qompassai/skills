@@ -1,0 +1,14 @@
+name: dev_python_pyside_build_apps
+title: Python PySide6 Apps
+description: 'Build a PySide6 Qt 6 application in the project shape: uv-managed project with a main.py entry point, Widgets or Qt Quick UI over Qt-free testable logic, pytest-qt headless tests from day one under the half-validation / half-adversarial split, pyside6-deploy standalone artefacts for Windows and Linux x86_64, Linux aarch64 built natively after a per-release wheel check, and the pyside6-android-deploy route taught with its maturity stated (Unix host only, pinned NDK, subset of Qt modules, signed APK/AAB).'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-python-fullstack-build-apps, dev-python-tiger-style-apply-tiger-style and dev-python-testing-write-tests'
+  basis: 'project-authored clean-room from the public Qt for Python documentation (pyside6-deploy and pyside6-android-deploy pages, Qt for Python Android considerations) and public uv and pytest-qt documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

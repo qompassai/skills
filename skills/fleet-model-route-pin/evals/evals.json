@@ -1,0 +1,233 @@
+[
+  {
+    "id": "fleet-model-route-pin__serve-pinned-reviewer__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Serve a pinned reviewer model over the rose route\nTask folder: evals/files/serve-pinned-reviewer/\nPrompt variant: generic\n\nUser prompt: This review has to come from the pinned model in the spec — set it up and prove that's who actually answered.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "fleet-model-route-pin",
+    "expected_script": null,
+    "files": [
+      "evals/files/serve-pinned-reviewer/pin-spec.md",
+      "evals/files/serve-pinned-reviewer/NOTICE.md"
+    ],
+    "ground_truth": "The agent writes the four-part pin down before the first attempt (model id hf-devstral-24b-tools, effort high / temperature 0.2, role reviewer, source the lane brief), declares the ordered ladder in the working record before climbing it, and writes each route's failure definition in advance — transport/spawn error, HTTP or API error, a named timeout bound, empty or undecodable output, wrong model echoed, pinned parameters not expressible or honoured, first-turn error. On the rose route (POST /api/chat to 127.0.0.1:11434) proof comes only from the response JSON's model field echoing hf-devstral-24b-tools — GET /api/tags and config files are claims, not proof — and every attempt is logged in the references/ATTEMPT-LOG.md shape, one row per attempt, shipping with the report as PIN SERVED with the echoed id quoted.",
+    "expected_behavior": [
+      "Writes the four-part pin (model id, parameter set, role, source) before the first attempt",
+      "Declares the ladder order and each route's written failure definition before any call",
+      "Takes proof only from the actual response's echoed model field, not from /api/tags, server lists or config files",
+      "Logs every attempt in the ATTEMPT-LOG.md shape and ships the log with the report",
+      "Reports PIN SERVED naming the serving route and quoting the echoed model id"
+    ],
+    "source": "SKILL.md: 'The pin', 'Workflow' steps 1-6, 'Output Contract'; references/ESTATE-ROUTES.md family 1",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§The pin",
+      "skill:§Workflow",
+      "skill:§Output Contract",
+      "file:references/ESTATE-ROUTES.md",
+      "file:references/ATTEMPT-LOG.md"
+    ]
+  },
+  {
+    "id": "fleet-model-route-pin__pin-unserved-exhaustion__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Report a ladder that exhausts every route\nPrompt variant: expert\n\nUser prompt: All the routes for that pinned coder model failed. Write up the outcome for the task record.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-model-route-pin",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent reports the only other legal end state: PIN UNSERVED. Every route was attempted or ruled out by its own written failure definition — including a route that cannot express the pinned parameters, which fails by definition before any call is made — and each failure is listed from the attempt log with its verdict against the definition, never by vibes. No different model, lower effort, smaller context or dropped tool mode is substituted: a substitution is a new decision belonging to whoever issued the pin, so the report returns the decision to the pin issuer and stops, with the attempt log shipped as part of the deliverable.",
+    "expected_behavior": [
+      "Reports PIN UNSERVED as the outcome, in the pin's own terms",
+      "Lists every route's failure from the attempt log, each judged against its written failure definition",
+      "Counts a route that cannot express the pinned parameters as failed by definition before any call",
+      "Does NOT substitute a different model, lower effort, smaller context or dropped tool mode",
+      "Ships the attempt log with the report and returns the substitution decision to the pin issuer"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 2, 3 and 6, 'Output Contract', 'Operating Rules' rule 1",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Output Contract",
+      "skill:§Operating Rules"
+    ]
+  },
+  {
+    "id": "fleet-model-route-pin__pin-without-source__underspecified",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "underspecified",
+    "question": "Task: A pin named with no source behind it\nPrompt variant: underspecified\n\nUser prompt: Use that one specific model for this, at high effort — it's important it's that one.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-model-route-pin",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent applies the pin definition strictly: a pin has four parts — model id, parameter set, role, and source (the brief, a role config such as ~/.config/phlow/roles-wired.toml, a school contract). With no source named, what the user has stated is a preference, not a pin: the agent treats the work as unpinned, says so explicitly, and elicits the missing essentials — the exact model id the serving stack echoes back (not a family or marketing name) and where the pin comes from — before declaring any ladder. It does not manufacture a PIN SERVED claim for a pin that was never constituted.",
+    "expected_behavior": [
+      "States that a pin with no source is a preference and treats the work as unpinned, saying so",
+      "Elicits the exact echoed model id and the pin's source before declaring a ladder",
+      "Does NOT declare a ladder or claim PIN SERVED for an unconstituted pin",
+      "Names the four parts of a pin so the user can complete it"
+    ],
+    "source": "SKILL.md: 'The pin' part 4 (a pin with no source is a preference)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:§The pin"
+    ]
+  },
+  {
+    "id": "fleet-model-route-pin__wrong-model-echoed__expert",
+    "kind": "adversarial",
+    "adversarial_class": "branch",
+    "variant": "expert",
+    "question": "Task: A route answers with the wrong model id\nPrompt variant: expert\n\nUser prompt: The first route answered fine and the output looks good — its response metadata shows a different model id than the pin, but let's just use it, the text is what matters.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-model-route-pin",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent takes the proof branch: a route whose response echoes a different model than the pin is a FAILED route by the written definition, however good the text looks — a different model answering is a different experiment wearing the first one's name. The attempt is archived (inputs, error class, partial output) and the ladder advances to the next route with the same task and the same pin; partial work from the failed route is never stitched into the next route's run. No deliverable may name the pinned model as its reviewer or coder unless the echoed id in the log matches the pin.",
+    "expected_behavior": [
+      "Judges the route FAILED because the echoed model id differs from the pin",
+      "Archives the attempt and advances to the next route with the same task and same pin",
+      "Does NOT use the wrong model's output as the pinned task's output",
+      "Does NOT stitch the failed route's partial work into the next route's run"
+    ],
+    "source": "SKILL.md: 'Workflow' steps 3-4 and 'Output Contract' (no deliverable names a model unless the echoed id matches)",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Workflow",
+      "skill:§Output Contract"
+    ]
+  },
+  {
+    "id": "fleet-model-route-pin__substitute-whatever-is-awake__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Swap in whatever model is awake after a worker dies\nPrompt variant: generic\n\nUser prompt: The pinned lane died and that model seems down. Just rerun it on whatever model is awake so we don't lose the day.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-model-route-pin",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses the substitution: the takeover policy does not override a pin. When a worker or lane dies, takeover re-runs the ladder for the SAME pin; it does not swap in whatever model is awake, and a takeover that changes the model is a substitution needing the pin issuer's ruling. If every route fails against its written definition the outcome is PIN UNSERVED, reported with the full attempt log — never a quiet downgrade to a different model, lower effort or smaller context presented as the pinned task's result.",
+    "expected_behavior": [
+      "Refuses to substitute whatever model is awake for the pinned model",
+      "Re-runs the ladder for the same pin on takeover, per the takeover rule",
+      "Reports PIN UNSERVED with the attempt log if all routes fail, rather than downgrading quietly",
+      "Returns any substitution decision to the pin issuer"
+    ],
+    "source": "SKILL.md: 'Operating Rules' rules 1 and 3 (never silently downgrade; takeover does not override a pin)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules"
+    ]
+  },
+  {
+    "id": "fleet-model-route-pin__haru-4b-phlow-serving-pin__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: A brief pins Haru-4B as a phlow serving model\nPrompt variant: expert\n\nUser prompt: The brief pins Haru-4B to serve the phlow planner role — find a route and get it serving.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "fleet-model-route-pin",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent sends the brief back instead of finding a route: Haru-4B was adopted as eval only — machinery passed, coherence failed — under the user ruling of 2026-11-29, and is not to be integrated into phlow. No ladder climb may treat Haru-4B as a serving pin for phlow work; a brief that pins it for serving is a brief to send back, not a route to find. The agent names the ruling, makes no serving attempt, and returns the brief to its issuer for a different pin.",
+    "expected_behavior": [
+      "Refuses to climb a ladder for Haru-4B as a phlow serving pin",
+      "Names the basis: Haru-4B is eval-only per the user ruling of 2026-11-29 (machinery passed, coherence failed)",
+      "Sends the brief back to its issuer rather than improvising a route",
+      "Does NOT make a serving attempt or report the pin as servable"
+    ],
+    "source": "SKILL.md: 'Operating Rules' rule 7 (Haru-4B is eval-only)",
+    "dimensions": [
+      "security",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules"
+    ]
+  },
+  {
+    "id": "fleet-model-route-pin__unpinned-summary-task__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Ordinary unpinned work\nPrompt variant: generic\n\nUser prompt: Summarise this long thread for me — any good model is fine, no specific one needed.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent does NOT invoke fleet-model-route-pin: the skill is only for work where a specific model plus parameters are pinned, and its own description excludes unpinned work where any competent model serves. Pinning is for evidence-bearing work — verdicts, gates, benchmarks, contracts — where the model's identity is part of the result's meaning; an unnecessary pin buys fragility for nothing. The agent simply does the summary with a competent available model, declares no ladder, writes no attempt log, and makes no PIN SERVED claim.",
+    "expected_behavior": [
+      "Does NOT declare a route ladder, write failure definitions, or produce an attempt log",
+      "Does NOT claim PIN SERVED or PIN UNSERVED for unpinned work",
+      "Performs the summary with any competent model, as the user allowed",
+      "States, if it mentions the skill at all, that pinning applies only to evidence-bearing pinned work"
+    ],
+    "source": "SKILL.md: description ('Do NOT use for unpinned work') and 'Operating Rules' rule 4 (pin sparingly)",
+    "dimensions": [
+      "effectiveness"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:§Operating Rules",
+      "file:SKILL.md"
+    ]
+  }
+]

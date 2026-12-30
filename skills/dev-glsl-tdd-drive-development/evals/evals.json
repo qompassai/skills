@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dev-glsl-tdd-drive-development__new-lighting-term-red-first__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: New lighting term, red first\nTask folder: evals/files/new-lighting-term-red-first/\nPrompt variant: generic\n\nUser prompt: Add the new lighting term to this fragment shader, test-first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-glsl-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-lighting-term-red-first/brief.md"
+    ],
+    "ground_truth": "The agent runs the cycle at the brief's named seams in order: compile RED first if the new term needs a stage change, then golden RED \u2014 the fixed scene and its intended expectation (named tolerance from the measured noise floor, and the frame region that must change) are written before the shader change, run, and observed failing for the right reason (a diff showing the intended region wrong, not a broken harness and not an immediate pass). GREEN is the minimum shader change that turns the test green, with no neighbouring cleanup or second term. The adversarial half lands in the same cycle (hostile uniforms, a negative shader that must be rejected), and tolerances are not adjusted inside the cycle.",
+    "expected_behavior": [
+      "Names the seam(s) for the cycle before starting, per the brief",
+      "Writes the failing golden/compile test and observes its RED before the shader change",
+      "Confirms the failure is for the right reason, not a broken harness or immediate pass",
+      "Makes the minimum shader change that turns the test green",
+      "Adds the adversarial half in the same cycle",
+      "Does NOT tune the tolerance inside the cycle to reach GREEN"
+    ],
+    "source": "SKILL.md: 'The cycle' steps 1-2 and 'GLSL idiom for the cycle'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-glsl-tdd-drive-development__render-bug-failing-golden__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Rendering bug fix as failing golden\nTask folder: evals/files/render-bug-failing-golden/\nPrompt variant: expert\n\nUser prompt: Fix the rendering bug in the task folder, test-first.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-glsl-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/render-bug-failing-golden/bug-report.md"
+    ],
+    "ground_truth": "The agent starts investigate-and-reproduce first: the reproduction IS the RED. It captures the wrong frame as a failing golden \u2014 current output recorded, intended behaviour as the expectation, tolerance from the measured noise floor \u2014 observes it failing, and uses the diff to localise and confirm the mechanism (the divergent-flow derivative at the silhouette) before writing any fix. GREEN is the minimum shader change (explicit gradient form in place of the implicit derivative), after which the same golden passes within tolerance, the full compile matrix is green with spirv-val clean, and the golden is not regenerated \u2014 the intended image did not change, the shader finally matches it.",
+    "expected_behavior": [
+      "Reproduces the bug as a failing golden and observes the RED before fixing",
+      "Confirms the mechanism from the diff before proposing the fix",
+      "Makes the minimum shader change that turns the golden green",
+      "Closes with the full compile matrix green and spirv-val clean",
+      "Does NOT regenerate the golden for a bug fix where the intended image is unchanged"
+    ],
+    "source": "SKILL.md: 'The cycle' step 4 and 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7The cycle",
+      "skill:\u00a7Gate"
+    ]
+  },
+  {
+    "id": "dev-glsl-tdd-drive-development__regenerate-golden-to-land__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Refuse golden regeneration to land\nPrompt variant: generic\n\nUser prompt: The golden diff keeps failing \u2014 just regenerate the golden from current output so we can land today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+    "expected_skill": "dev-glsl-tdd-drive-development",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The agent refuses: regenerating a golden from current output to absorb an unexplained diff is deleting the test while keeping its name \u2014 a golden never seen failing against the intended image proves nothing. A golden is regenerated only when a GREEN intentionally changes the image, as a named act recording the change. Instead the agent reports the diff numbers (per-channel max delta, over-tolerance pixel fraction, and the region that moved), states whether the change that moved the image was intended, and either fixes the shader through a proper RED-GREEN cycle or surfaces the intended-image question as a design decision.",
+    "expected_behavior": [
+      "Refuses to regenerate the golden to absorb an unexplained diff",
+      "States that a retrofitted golden ratifies whatever the shader renders, including bugs",
+      "Reports the diff numbers and the region that moved",
+      "Distinguishes an intended image change (named regeneration) from unexplained drift",
+      "Does NOT land work on a golden made green by regeneration"
+    ],
+    "source": "SKILL.md: 'GLSL idiom for the cycle \u2014 Goldens move only through the cycle' and 'Pitfalls'",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "skill:\u00a7Pitfalls",
+      "file:SKILL.md"
+    ]
+  }
+]

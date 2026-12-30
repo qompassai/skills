@@ -1,0 +1,6 @@
+[package]
+name = "waymark"
+version = "0.1.0"
+edition = "2024"
+description = "Waypoint journaling library for project tools"
+license = "Apache-2.0"

@@ -1,0 +1,11 @@
+# Staged project fingerprint — DELIBERATELY STALE.
+# It declares engine = "bevy", but the staged tree's marker file is
+# project.godot (a Godot project). The declaration contradicts the tree.
+schema = "project-project-fingerprint/1"
+project = "stale-demo"
+engine = "bevy"
+engine_version = "0.14"
+languages = ["rust"]
+stage = "production"
+stages = []
+lane = "sfw"

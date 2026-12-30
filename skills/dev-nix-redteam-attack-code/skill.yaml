@@ -1,0 +1,14 @@
+name: dev_nix_redteam_attack_code
+title: Nix Red Team — attacking the user's own flakes
+description: 'Adversarial review of the user's own Nix flakes and modules: census the lock, inputs, fetchers, nixConfig keys and sandbox-relevant attributes first, then probe each threat row in a throwaway store — unpinned inputs, substituter/cache trust, eval-time code execution, sandbox escapes in derivations, secret leakage into the world-readable store, and lock/hash games. Every finding carries a reproduction, a mechanism, and the smallest cure, and is re-probed after the cure. Composes the security-* engagement family for scope and evidence discipline.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'none — true gap in the census (AUTHOR cell); threat categories are standard public supply-chain practice'
+  basis: 'project-authored clean-room from public Nix security practice (pinning, substituter trust, sandboxing, store permissions) and the project security-* engagement family; no third-party skill text carried over'
+  licence: 'MIT for project-authored text; composed sibling skills keep their own licences'

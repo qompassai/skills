@@ -1,0 +1,14 @@
+name: dev_rust_leptos_build_webapps
+title: Leptos + Axum — Build Webapps (Rust)
+description: 'Build a Leptos web application in Rust with Axum: SSR with WASM hydration and typed server functions, deployed as a native server binary plus site assets on Windows and Linux x86_64/aarch64. Android is not a Leptos target and is taught as N/A with the alternative skills named. Covers cargo-leptos scaffolding from the start-axum template, the ssr/hydrate split, cross-compilation and the bounded gate.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project sibling skills dev-rust-tiger-style-apply-tiger-style, dev-rust-fullstack-build-apps and dev-rust-testing-write-tests'
+  basis: 'project-authored clean-room from the Leptos Book (book.leptos.dev: getting started, cargo-leptos, page-load lifecycle and SSR deployment chapters) and the leptos-rs start-axum template documentation; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

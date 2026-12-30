@@ -1,0 +1,14 @@
+name: dev_typescript_redteam_attack_code
+title: TypeScript Red Team — Attack Own Code
+description: 'Adversarial testing of the user's own TypeScript code and apps in an isolated seat: map every untrusted-data boundary source-first, attack it with reproduced vitest/Playwright cases (prototype pollution, XSS, SQL/NoSQL/shell/path injection, dependency and supply-chain abuse, JWT/session/CSRF flaws, SSRF, ReDoS), run pnpm audit as leads-not-findings, and report each finding with its reproducing run, impact in the app's own contract terms, and cure class — composing the security-* engagement family.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project security family: security-engagement-govern-run, security-wstg-run-checklist, security-asvs-commission-review, security-source-first-audit-run'
+  basis: 'project-authored clean-room; threat categories follow public OWASP-class practice, written in project words; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'
