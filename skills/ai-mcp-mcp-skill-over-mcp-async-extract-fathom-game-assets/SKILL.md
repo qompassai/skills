@@ -15,11 +15,24 @@ description: >-
   decode_unity_textures, extract_zip_archive, normalize_asset_tree, bundle
   extraction, payload extraction, texture decode, zip extraction, asset
   normalization.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - extract_unity_bundle
+    - extract_unity_payloads
+    - extract_unity_audio_clips
+    - decode_unity_textures
+    - extract_zip_archive
+    - normalize_asset_tree
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom game asset extraction — bundle payloads, object payloads, clips, textures, archives, normalization
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -36,7 +49,7 @@ The write side of the games pack. Every verb here lands files under a target roo
 4. **Media classes — `extract_unity_audio_clips`** for a `*_Data` directory's AudioClips (raw streamed bytes + FSB5 census + per-subsound WAV decode, each WAV measured back against the header's declared sample count) and **`decode_unity_textures`** for Texture2D objects (per-mip `.rgba` + manifest; streamed textures resolve only against their own container's `.resS`).
 5. **`extract_zip_archive`** for plain ZIP archives: every entry verified against central-directory size + CRC-32 before landing; refusals are per-entry by name (CRC, path traversal, unsupported/encrypted method) — a truncated central directory refuses the whole call.
 
-At every step, read the manifest as the result: entries extracted, refused, and skipped must account for everything the census claimed. The pass-discipline companion is `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games` (config, allow-list, launch discipline); the end-to-end composition is `ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline`.
+At every step, read the manifest as the result: entries extracted, refused, and skipped must account for everything the census claimed. The lane-discipline companion is `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games` (config, allow-list, launch discipline); the end-to-end composition is `ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline`.
 
 ## `extract_unity_bundle`
 
@@ -56,7 +69,7 @@ Extract payloads from a UnityFS bundle (formats 6-8) or standalone SerializedFil
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_unity_bundle({
@@ -89,7 +102,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_unity_bundle 2/2 PASS: the single-payload extraction exact, and the outside-roots output refusal.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_unity_bundle 2/2 PASS: the single-payload extraction exact, and the outside-roots output refusal.
 
 ---
 ## `extract_unity_payloads`
@@ -111,7 +124,7 @@ Extract object-level Unity payloads from a UnityFS bundle, a standalone Serializ
 | `target` | string | yes | Path under a configured target root |
 | `typetree_cache_dir` | string | no | Optional sibling type-tree cache directory under a configured target root: type trees are persisted there keyed by (class, type hash), and tree-less objects borrow a hash-matching sibling tree (exact consumption still required) |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_unity_payloads({
@@ -144,7 +157,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_unity_payloads 1/1 PASS: the disposition-all, extract-zero contract on the payload-free bundle. Named boundary (suite record): sprite/texture payload extraction is proven on harvested real files in the games-remainder tranche — this skill claims the contract the run proved, not the remainder's evidence.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_unity_payloads 1/1 PASS: the disposition-all, extract-zero contract on the payload-free bundle. Named boundary (suite record): sprite/texture payload extraction is proven on harvested real files in the games-remainder tranche — this skill claims the contract the run proved, not the remainder's evidence.
 
 ---
 ## `extract_unity_audio_clips`
@@ -165,7 +178,7 @@ Extract and decode the AudioClips of a Unity *_Data directory into an output dir
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_unity_audio_clips({
@@ -198,12 +211,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_unity_audio_clips 1/1 PASS — an EXEMPTION CONTRACT eval (GAMES-SLICE §2.14): the zero-clip graceful-completion contract is what the run proved; the clip-bearing happy path is named as landing with the games-remainder tranche, and this skill does not claim it early.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_unity_audio_clips 1/1 PASS — an EXEMPTION CONTRACT eval (GAMES-SLICE §2.14): the zero-clip graceful-completion contract is what the run proved; the clip-bearing happy path is named as landing with the games-remainder tranche, and this skill does not claim it early.
 
 ---
 ## `decode_unity_textures`
 
-Decode Texture2D objects (BC1/BC3, BC7, BC6H, the rung 2 uncompressed family, and the Crunched DXT1/DXT5 wrappers) from the SerializedFiles under a target directory (or a single SerializedFile / UnityFS bundle target) into per-mip-level .rgba files under an output directory, with a JSON manifest (name, format, dimensions, per-level SHA-256). The descent mirrors the media census: loose SerializedFiles under every census name (*.assets, level<N>, globalgamemanagers, ...) plus the serialized nodes of UnityFS bundles. Layouts are pinned per Unity generator version ( census era map) and validated by mip-chain size arithmetic; streamed textures resolve only against their own container's .resS resource (a bundle node, or a sibling .resS file); other formats and unresolvable streams are recorded as unsupported, never guessed
+Decode Texture2D objects (BC1/BC3, BC7, BC6H, the rung 2 uncompressed family, and the Crunched DXT1/DXT5 wrappers) from the SerializedFiles under a target directory (or a single SerializedFile / UnityFS bundle target) into per-mip-level .rgba files under an output directory, with a JSON manifest (name, format, dimensions, per-level SHA-256). The descent mirrors the media census: loose SerializedFiles under every census name (*.assets, level<N>, globalgamemanagers, ...) plus the serialized nodes of UnityFS bundles. Layouts are pinned per Unity generator version (D-1654 census era map) and validated by mip-chain size arithmetic; streamed textures resolve only against their own container's .resS resource (a bundle node, or a sibling .resS file); other formats and unresolvable streams are recorded as unsupported, never guessed
 
 - Provider: `unity` · class: `observe` ·
   profile packs: `games` (and `full`)
@@ -219,7 +232,7 @@ Decode Texture2D objects (BC1/BC3, BC7, BC6H, the rung 2 uncompressed family, an
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 decode_unity_textures({
@@ -252,7 +265,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). decode_unity_textures 1/1 PASS — an EXEMPTION CONTRACT eval (GAMES-SLICE §2.10): the resource_unavailable-by-name contract is what the run proved; the decode-positive eval is named as landing with the games-remainder tranche, and this skill does not claim it early.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). decode_unity_textures 1/1 PASS — an EXEMPTION CONTRACT eval (GAMES-SLICE §2.10): the resource_unavailable-by-name contract is what the run proved; the decode-positive eval is named as landing with the games-remainder tranche, and this skill does not claim it early.
 
 ---
 ## `extract_zip_archive`
@@ -273,7 +286,7 @@ Extract the files of a ZIP archive into an output directory under a target root,
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_zip_archive({
@@ -308,7 +321,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_zip_archive 5/5 PASS in the run: the known-entries extraction exact, CRC refusal, zip-slip refusal, truncated-directory whole-call refusal, unsupported-method refusal. A sixth suite eval (cross-session task-flow collection of the same ZIP) was added to the suite after the run and is NOT part of the proven 36 — it is unproven until the eval programme runs it.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). extract_zip_archive 5/5 PASS in the run: the known-entries extraction exact, CRC refusal, zip-slip refusal, truncated-directory whole-call refusal, unsupported-method refusal. A sixth suite eval (cross-session task-flow collection of the same ZIP) was added to the suite after the run and is NOT part of the proven 36 — it is unproven until the eval programme runs it.
 
 ---
 ## `normalize_asset_tree`
@@ -329,7 +342,7 @@ Bundle normalization pre-pass over a whole title asset tree, driven by the censu
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 normalize_asset_tree({
@@ -363,4 +376,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (the workstation mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). normalize_asset_tree 2/2 PASS: the byte-exact strip with the full action summary, and the output-inside-source refusal.
+Proof: fathom eval suite games.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — twin-run 36/36 PASS (primo mirror `evals/suites/games.json`; results `evals/results/2026-12-19-0.9.9-games.json`). normalize_asset_tree 2/2 PASS: the byte-exact strip with the full action summary, and the output-inside-source refusal.
+
+## Guardrails
+
+- Preconditions: the sibling census family has run first over the target (census_game_tree, inspect_unity_bundle, census_unity_media_objects) — extraction over an uncensused target has nothing to verify against.
+- Forbidden: writing outside the configured roots (an outside output_dir is a whole-call refusal, never worked around); fabricating an outcome — a bundle with no payload-bearing objects extracts zero, a texture whose stream is unavailable is dispositioned by name, and zero bytes are written in both cases; reporting a manifest that lists only successes (every outcome appears: extracted, refused by name with its reason, or not carried).
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the extracted asset tree plus its manifest: bundle payloads (TextAsset verbatim, Texture2D metadata + raw payload, MonoBehaviour payloads + moc3 carves), object-level documents (Texture2D→PNG, Mesh→OBJ + skin sidecar, native-class JSON, AnimationClip curve documents), AudioClip WAVs, per-mip .rgba texture decodes, and verified ZIP entries.
+- Homes: the output directory under a configured target root named by the call; originals are never modified (normalize_asset_tree mirrors into its own output tree).
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: manifest entries extracted + refused + skipped account for everything the census claimed; each WAV is measured back against its header's declared sample count; ZIP entries verify against central-directory size + CRC-32 before landing.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

@@ -1,21 +1,25 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-drive-fathom
 description: >-
-  Drive fathom, the project's reverse-engineering MCP server, from
+  Drive fathom, the estate's reverse-engineering MCP server, from
   its /opt install: profile-based tool surfaces (core 17 tools by
   default; apple/art/games/ghidra/js/managed/media/observe/web
   packs; full = 352 tools), the folded-in model-intake gates
   (scan_gguf_artifact, scan_model_artifact), and the handshake
-  discipline for its modern-era-only rmcp face. Use when a task
+  discipline for its modern-era-only rmcp face. Use when a lane
   needs fathom's census, extraction, disassembly, or intake-scan
   tools, or needs to know which profile a surface lives in.
   Trigger keywords: fathom, fathom serve, --profile,
   scan_gguf_artifact, scan_model_artifact, tools/list census.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
-# Fathom — the RE MCP server (installed)
+# Fathom — the RE MCP server (install of record)
 
-## Install  (/opt) — 2026-12-10
+## Install of record (/opt) — 2026-12-10
 
 - Binary: `/opt/fathom/bin/fathom` (sha256 `e7a398a0…`),
   version 0.2.0 (server.json pair: Fathom /
@@ -25,7 +29,7 @@ description: >-
   2026-12-19 FR-01 + FR-05 deployment refresh section below;
   verified firsthand against /opt at that deployment. The
   0.9.9 pin (`cf42b1cb…`) it supersedes is kept as
-  `records/`.
+  `/opt/fathom/bin/fathom.bak-20261219-pre-fr01-fr05-0.9.9`.
   Pin cure 2026-12-25: superseded again — the live binary
   is fathom 0.13.0, sha256 `d0034580…`, 352 tools full
   profile, per the 2026-12-25 pin-cure section at the end
@@ -64,7 +68,7 @@ The dated surface strata that stood here — each a full surface statement in it
 - Surface — refreshed 2026-12-18, Zen-schema recovery (supersedes the counts above)
 - Surface — refreshed 2026-12-19, Zen walker native-struct cure (supersedes the counts above)
 
-Tools and names the annex uses that this body does not otherwise repeat: `build_reconstruction_obligation_ledger`, `census_combined_app`, `class_unresolved`, `compare_artifacts`, `decode_refusal`, `delete_reconstruction_proof`, `dissect_compare`, `dissect_structure`, `export_evidence_bundle`, `extract_unreal_cooked_values`, `intake_cue_translation`, `intake_declare`, `intake_preflight`, `intake_screen`, `intake_verify_declaration`, `mono_attach`, `mono_enum`, `mono_instances`, `mono_resolve`, `parse_sprite`, `patch_apply`, `patch_check`, `pointer_rescan`, `pointer_scan`, `pointermap_snapshot`, `recover_zen_schema`, `scan_aob`, `scan_gguf_artifact`, `scan_model_artifact`, `scan_new`, `scan_next`, `scan_results`, `scan_serve_verdict`, `schema_mismatch`, `serialize_usmap`, `session_info`, `session_table`, `spec_record`, `unreal_pe_schema`, `verify_evidence_bundle`, `verify_reconstruction_proof`, `watch_clear`, `watch_hits`, `watch_set`.
+Tools and names the strata use that this body does not otherwise repeat: `build_reconstruction_obligation_ledger`, `census_combined_app`, `class_unresolved`, `compare_artifacts`, `decode_refusal`, `delete_reconstruction_proof`, `dissect_compare`, `dissect_structure`, `export_evidence_bundle`, `extract_unreal_cooked_values`, `intake_cue_translation`, `intake_declare`, `intake_preflight`, `intake_screen`, `intake_verify_declaration`, `mono_attach`, `mono_enum`, `mono_instances`, `mono_resolve`, `parse_sprite`, `patch_apply`, `patch_check`, `pointer_rescan`, `pointer_scan`, `pointermap_snapshot`, `recover_zen_schema`, `scan_aob`, `scan_gguf_artifact`, `scan_model_artifact`, `scan_new`, `scan_next`, `scan_results`, `scan_serve_verdict`, `schema_mismatch`, `serialize_usmap`, `session_info`, `session_table`, `spec_record`, `unreal_pe_schema`, `verify_evidence_bundle`, `verify_reconstruction_proof`, `watch_clear`, `watch_hits`, `watch_set`.
 
 ## Handshake discipline
 
@@ -84,12 +88,12 @@ memory is not evidence.
   ("JSON catalog key 403 has type tag 1; the recovered layout covers
   string keys (tag 0) only"). First recorded on Heroin Battle Arena
   (Unity 2022.3.52f1 IL2CPP, catalog census recovered by independent
-  parse: 810 IDs). Cure commissioned: Pass D Brief 1
-  (records/).
+  parse: 810 IDs). Cure commissioned: Lane D Brief 1
+  (retroactive-foldback-20261219).
 - `UNITY_EXTRACT_BYTES_MAX` is a **cumulative per-call budget**,
   not a per-file cap (FR-01/FR-18 settlement, source-settled
-  2026-12-19; full settlement the authoring machine
-  `records/` §4, correction
+  2026-12-19; full settlement hatch
+  `~/workspace/fleet-refinement-20261219/FR-01.md` §4, correction
   filed in `MAJI-CLOSURE.md` §1.6). The constant exists in
   `crates/fathom-core/src/limits.rs`:
   `UNITY_EXTRACT_BYTES_MAX = 4_294_967_296` (4 GiB). One
@@ -126,7 +130,7 @@ memory is not evidence.
 
 ## Adjacent skills
 
-`ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census` (the gdb dynamic-census pass)
+`ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census` (the gdb dynamic-census lane)
 and `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games` (game extraction) are
 procedure skills that run on top of this surface; this
 skill is the install/surface record they share. Managed
@@ -168,10 +172,10 @@ SkeletalMesh refused on PerPlatformFloat), texture
 1,171/1,171, audio 628/628, anim 494/514 (20 refused:
 PerPlatformFrameRate / AnimationAttributeIdentifier),
 morph 3,915/3,915, blueprint Function 5,151/5,151
-byte-level (script-end marker 5,151/5,151); project-
-converted 0 per surface by design (no the engine mesh /
-image / audio format  — the format ruling is
-the user's). The schema-less baseline reproduces
+byte-level (script-end marker 5,151/5,151); estate-
+converted 0 per surface by design (no torogao mesh /
+image / audio format of record — the format ruling is
+the Owner's). The schema-less baseline reproduces
 exactly (42 curves / 130 keys, same 4 refusals) and
 the wrong-schema (eriksholm) adversarial stays
 fail-closed by name.
@@ -189,17 +193,17 @@ by its test at this landing). The new tool is
 repeating-XOR UnityFS bundle rung for the `.je`
 carrier class — known-plaintext key recovery from
 the bundles alone, with the never-`env.container`
-rule encoded. Gate : 7,608/7,608 bundles
+rule encoded. Gate of record: 7,608/7,608 bundles
 across both Hypnosis Master holdings, hash-identical
-to the extraction pass's Leg A output. Landing:
-branch `main` fast-forwarded
+to the extraction lane's Leg A output. Landing:
+branch `pax/fathom-je-xor-20261219` fast-forwarded
 to main (`b946517`), agent cards regenerated and
 committed (`93f65ff`, gunsmith verify AGREE at 319 /
 0.9.7), a two-lint clippy cure on the new file
 (`acf6daa`, behaviour unchanged, crate tests green),
 workspace gates on the merged tree 2,198 passed /
 0 failed; pushed to origin/main and read back at
-`acf6daa` (user word 2026-12-19 08:11 PT).
+`acf6daa` (Owner word 2026-12-19 08:11 PT).
 
 ## Surface — refreshed 2026-12-19, animator/metadata census landing (supersedes the counts above)
 
@@ -219,27 +223,27 @@ plus AnimatorOverrideController clip pairs) and
 `global-metadata.dat` census — header/section census
 for metadata versions 29–31 with consistency
 cross-checks; transformed or unproven-version files
-refused by name). Gate : the Hypnosis
+refused by name). Gate of record: the Hypnosis
 Master fixture — controllers 104/104, overrides
 12/12, clips 472/472 resolved, twin runs
 byte-identical (document sha256 `e2615cdc…`); the
 metadata census matched the extraction driver's
 independent counts exactly (string pool 89,689,
 type definitions 12,261). Landing: branch
-`main` merged to
+`pax/fathom-animator-metadata-20261219` merged to
 main (`327e413`), agent cards regenerated and
 committed (`48a6604`, gunsmith verify AGREE at 321 /
 0.9.8; /opt specs card regenerated, sha256
 `c191fc7b…`), workspace gates on the merged tree
 2,204 passed / 0 failed; /opt reinstalled from the
 merged main (the branch-built binary it replaced is
-kept as `records/`)
+kept as `fathom.bak-20261219-pre-animator-landing-0.9.8`)
 and the reinstalled binary's census output verified
 byte-identical to the branch build's gate document
 (`e2615cdc…`); pushed to origin/main and read back
-at `48a6604` (user word 2026-12-19 08:46 PT).
+at `48a6604` (Owner word 2026-12-19 08:46 PT).
 
-## Surface — Hypnosis Master fold-back consolidation, 2026-12-19 (pin )
+## Surface — Hypnosis Master fold-back consolidation, 2026-12-19 (pin of record)
 
 This section consolidates the three Hypnosis Master
 rungs into the single current pin; it supersedes the
@@ -306,8 +310,8 @@ Vorbis setup packets come from a pinned data asset
 (T2-D1): `crates/fathom-native/assets/fsb5_vorbis_setup_headers.bin`
 (161 entries, sha256 `32aeaa6b…`; provenance file
 beside it — community table lineage python-fsb5 /
-Fmod5Sharp / vgmstream, derived project-side from
-the project-provisioned vgmstream-cli r2168 binary
+Fmod5Sharp / vgmstream, derived estate-side from
+the estate-provisioned vgmstream-cli r2168 binary
 and validated by a bit-exact in-module setup
 parser). A setup id the table does not carry is
 refused by name (`setup_unknown:<crc>`), never
@@ -319,17 +323,17 @@ census 81/81 distinct setup ids over 25,072 held
 codec-15 subsounds; workspace suite 2,210 passed /
 0 failed; theodolite verified-zero on the touched
 files (planted-error control reported). Landing:
-branch `main` merged to
+branch `pax/fathom-fsb5-decode-20261219` merged to
 main (`f54526a`), agent cards regenerated and
 committed (`adae675`, gunsmith verify AGREE at 322 /
 0.9.9; /opt specs card regenerated, sha256
 `2ca47c56…`); /opt reinstalled from the merged main
 (the 0.9.8 binary it replaced is kept as
-`records/`) and the
+`fathom.bak-20261219-pre-fsb5-0.9.8`) and the
 reinstalled binary's decode of smoke bank
 fsb5_04 verified byte-identical to the branch
 build's gate output; pushed to origin/main and
-read back at `adae675` (user word 2026-12-19
+read back at `adae675` (Owner word 2026-12-19
 09:46 PT).
 
 ## Surface — refreshed 2026-12-19, FR-01 + FR-05 deployment (supersedes the version above; counts unchanged)
@@ -338,13 +342,13 @@ Deployed from origin/main `09b9c1a` (FR-01 merge:
 MeshRenderer/MeshFilter/Material payload documents,
 `e7f15a7`; FR-05 merge `375affa`: shared TaskStore so
 task handles survive re-discover on the HTTP service)
-under user commission 2026-12-19 16:24 PT. Server
+under Owner commission 2026-12-19 16:24 PT. Server
 version **0.9.10** (0.9.9 → 0.9.10, the repo's
 patch-per-landing convention; version commit `7dc9185`,
-cards commit `c981396` — both on the the workstation mirror's
-local branch `main`, not
+cards commit `c981396` — both on the primo mirror's
+local branch `pax/fathom-opt-deploy-20261219`, not
 pushed under this commission). Binary sha256
-`71b80772…`, built brokered on the workstation (release,
+`71b80772…`, built brokered on primo (release,
 fathom-cli). Gunsmith verify AGREE at 322; /opt specs
 card regenerated from the deployed source (stamp
 `7dc9185`, sha256 `a0f55f41…`, byte-identical to the
@@ -355,16 +359,16 @@ Functional probes against the installed binary: FR-01
 extraction over the Maji_Iki 0.551 targets emits
 MeshRenderer 1854 / MeshFilter 1275 / Material 30
 documents (the FR-01 record's counts exactly); FR-05
-HTTP repro (the FR-05 pass's own harness) collects
+HTTP repro (the FR-05 lane's own harness) collects
 4/4 scenarios (baseline 0.9.9: 0/4). Rollback artefact:
-`records/`.
-Record: the authoring machine `records/`.
+`/opt/fathom/bin/fathom.bak-20261219-pre-fr01-fr05-0.9.9`.
+Record: hatch `~/workspace/fathom-opt-deploy-20261219/RECORD.md`.
 
 ## Surface — refreshed 2026-12-25, 0.13.0 pin cure (supersedes the counts above)
 
 Re-probed firsthand from the /opt binary for this pin
-cure (commissioned after an RE run found the
-0.9.10 / 322 pin stale against the workstation): binary sha256
+cure (commissioned after the OriginKit RE run found the
+0.9.10 / 322 pin stale against primo): binary sha256
 `d0034580…` (full:
 `d0034580505e07848ef47024772fe62a7d03c30ad6f96023bcf334357ab35b4c`),
 server version **0.13.0**, source revision
@@ -375,15 +379,16 @@ since the 0.9.10 pin). Counts measured per explicit
 `--profile` via `session_info`: core 17, apple 19,
 art 22, games 159, ghidra 141, js 24, managed 20,
 media 28, observe 52, web 23, full 352. Against the
-0.9.10 pin's per-profile figures:
+0.9.10 pin's per-profile figures (figure/BUILD.md):
 games 128 → 159, managed 18 → 20, observe 49 → 52;
 core, apple, art, ghidra, js, media, web unchanged.
 The core profile still serves the same 17 intake /
 session / evidence tools named throughout this record.
-The /opt specs card was regenerated
+The /opt specs card of record was regenerated
 2026-12-25 (`/opt/fathom/specs/agent-card.json`,
 sha256 `196f128e…`, version 0.13.0). The immediate
-predecessor build is kept in `records/`.
+predecessor build is kept as
+`/opt/fathom/bin/fathom.bak-20261225-pre-2ae0cde`.
 
 **Bare-serve correction (supersedes the 2026-12-16
 caveat in the strata):** the operator XDG config no
@@ -417,5 +422,20 @@ names are evident in the live list; the strata that
 record their landings stand as dated records.
 (`class_unresolved`, `decode_refusal`,
 `schema_mismatch` in the same index are
-refusal/outcome codes, never tools.) Record: the
-authoring machine `records/`.
+refusal/outcome codes, never tools.) Record: hatch
+`~/workspace/gap-commissions-20261225/fathom-pin-cure.md`.
+
+## Guardrails
+
+- Preconditions: the install of record is the live /opt/fathom pair, cited by its live probe (server/discover + tools/list) — never the superseded install strata in this file's surface history; the profile the task needs is named before the surface is read.
+- Forbidden: citing a superseded pin, version, or tool count from this file's dated strata as the current surface; claiming a profile distinction the live tools/list does not show; running intake scans (scan_gguf_artifact, scan_model_artifact) as a substitute for the model gate of record.
+- Stop conditions: the live probe disagrees with the pin the task was planned against — stop, name the disagreement, and re-derive the surface from the live server before any count is quoted.
+- Owner-escalation acts: installing, upgrading, or re-pinning fathom in /opt stays an Owner / programme act.
+
+## Outputs
+
+- Artefacts: the fathom surface facts: the live version and pin, the per-profile tool counts (default core vs packs vs full) from the live tools/list, and the handshake outcome for the modern-era rmcp face.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the server's own discover / tools/list result shapes, with counts taken from the live response, never from this file.
+- Verification: every count quoted is re-derived from a live tools/list in the same session; the census of record (Wave 0) is the cross-check, and a disagreement is named, not averaged.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

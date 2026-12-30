@@ -4,28 +4,41 @@ description: >-
   Extract RPG Maker material with fathom's RPG Maker family: the RGSS archive
   census and extraction (RGSSAD v1/v3), MV/MZ encrypted audio and image
   decryption with per-file verification, the SRD compressed-data restoration
-  to plain JSON, and the event-command parse into ~/app event graphs. Covers 6
-  fathom tools, each with a full section (call shape, worked example,
-  verification, near-miss neighbours, failure modes). Use when an RGSS archive
-  must be censused or extracted, an MV/MZ title's encrypted audio or images
-  decrypted, a compressed-only MV/MZ database restored to plain JSON, or MV/MZ
-  event programs parsed into scene-spec event graphs. Trigger keywords:
-  extract_rgss_archive, inspect_rgss_archive, extract_rpgmaker_mv_audio,
-  extract_rpgmaker_mv_data, extract_rpgmaker_mv_event_graphs,
-  extract_rpgmaker_mv_images, RGSSAD, rpgmvo, rpgmvp, SRD Data Compressor,
-  event graphs.
+  to plain JSON, and the event-command parse into torogao-scene/1 event
+  graphs. Covers 6 fathom tools, each with a full section (call shape, worked
+  example, verification, near-miss neighbours, failure modes). Use when an
+  RGSS archive must be censused or extracted, an MV/MZ title's encrypted audio
+  or images decrypted, a compressed-only MV/MZ database restored to plain
+  JSON, or MV/MZ event programs parsed into scene-spec event graphs. Trigger
+  keywords: extract_rgss_archive, inspect_rgss_archive,
+  extract_rpgmaker_mv_audio, extract_rpgmaker_mv_data,
+  extract_rpgmaker_mv_event_graphs, extract_rpgmaker_mv_images, RGSSAD,
+  rpgmvo, rpgmvp, SRD Data Compressor, event graphs, torogao-scene.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - extract_rgss_archive
+    - extract_rpgmaker_mv_audio
+    - extract_rpgmaker_mv_data
+    - extract_rpgmaker_mv_event_graphs
+    - extract_rpgmaker_mv_images
+    - inspect_rgss_archive
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom RPG Maker extraction — RGSS archives and MV/MZ encrypted assets, data, and event graphs
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
 > this file and the live server disagree, the live server wins —
 > re-derive with `session_info` and a fresh tools/list.
 
-Two eras, one discipline. The RGSS side (XP/VX/VX Ace) is archive work: census first, extract second, reconcile the two. The MV/MZ side is decryption and restoration work: the holding's own System.json key decrypts its audio and images (the key is never recorded, and every decrypted payload is verified — container magic for audio, PNG signature + IHDR for images — before it is written; failures are recorded, never written), the compressed-data verb restores the plain data/*.json tree the rest of the collection reads, and the event-graph verb types the command programs while preserving plugin/script commands verbatim as the explicitly unmapped classes. Two of these tools (RGSS extraction/census, MV data) are contract-only in the suite — no RGSSAD or data/compressed fixture exists — and their sections claim only the probed signature/directory refusals.
+Two eras, one discipline. The RGSS side (XP/VX/VX Ace) is archive work: census first, extract second, reconcile the two. The MV/MZ side is decryption and restoration work: the holding's own System.json key decrypts its audio and images (the key is never recorded, and every decrypted payload is verified — container magic for audio, PNG signature + IHDR for images — before it is written; failures are recorded, never written), the compressed-data verb restores the plain data/*.json tree the rest of the fleet reads, and the event-graph verb types the command programs while preserving plugin/script commands verbatim as the explicitly unmapped classes. Two of these tools (RGSS extraction/census, MV data) are contract-only in the suite — no RGSSAD or data/compressed fixture exists — and their sections claim only the probed signature/directory refusals.
 
 ## The workflow — how the family composes
 
@@ -54,7 +67,7 @@ Extract the decrypted entries of an RPG Maker RGSS archive (RGSSAD version 1 and
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_rgss_archive({
@@ -87,7 +100,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rgss_archive 4/4 PASS: CONTRACT-ONLY coverage — no archive was extracted: the graded contract is the probed unsupported_target RGSSAD-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The v1/v3 extraction happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rgss_archive 4/4 PASS: CONTRACT-ONLY coverage — no archive was extracted: the graded contract is the probed unsupported_target RGSSAD-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The v1/v3 extraction happy path is unproven by this suite.
 
 ---
 ## `extract_rpgmaker_mv_audio`
@@ -108,7 +121,7 @@ Decrypt and extract a RPG Maker MV/MZ game's encrypted audio (.rpgmvo/.rpgmvm) f
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_rpgmaker_mv_audio({
@@ -141,12 +154,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_audio 4/4 PASS: the MV-tree audio extraction on the rpgmaker-mv fixture (1 entry, 53 bytes written, key_source system_json, container magic verified per manifest row), plus the missing-target, wrong-format, and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_audio 4/4 PASS: the MV-tree audio extraction on the rpgmaker-mv fixture (1 entry, 53 bytes written, key_source system_json, container magic verified per manifest row), plus the missing-target, wrong-format, and malformed-args refusals.
 
 ---
 ## `extract_rpgmaker_mv_data`
 
-Decompress and extract a RPG Maker MV/MZ game's SRD Data Compressor database (data/compressed/*.json, each stored as LZ-string base64) into an output directory under a target root as plain JSON, with a manifest; payloads that do not decompress or do not parse as JSON are recorded, never written. Restores the plain data tree the other MV/MZ tasks locate (data/System.json and the map/database files) for titles that ship compressed-only
+Decompress and extract a RPG Maker MV/MZ game's SRD Data Compressor database (data/compressed/*.json, each stored as LZ-string base64) into an output directory under a target root as plain JSON, with a manifest; payloads that do not decompress or do not parse as JSON are recorded, never written. Restores the plain data tree the other MV/MZ lanes locate (data/System.json and the map/database files) for titles that ship compressed-only
 
 - Provider: `rpgmaker` · class: `observe` ·
   profile packs: `games` (and `full`)
@@ -162,7 +175,7 @@ Decompress and extract a RPG Maker MV/MZ game's SRD Data Compressor database (da
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_rpgmaker_mv_data({
@@ -175,7 +188,7 @@ Suite call args (contract eval extract_rpgmaker_mv_data__contract-primary): {"ta
 
 ### Output and verification
 
-A compressed-only MV/MZ database restored as plain JSON: each data/compressed/*.json (stored as LZ-string base64) decompressed into the output directory as plain JSON, with a manifest. Payloads that do not decompress or do not parse as JSON are recorded, never written. This restores the plain data tree (data/System.json, map/database files) the other MV/MZ tasks locate. Observe-class: default-deny until allowlist-named.
+A compressed-only MV/MZ database restored as plain JSON: each data/compressed/*.json (stored as LZ-string base64) decompressed into the output directory as plain JSON, with a manifest. Payloads that do not decompress or do not parse as JSON are recorded, never written. This restores the plain data tree (data/System.json, map/database files) the other MV/MZ lanes locate. Observe-class: default-deny until allowlist-named.
 
 Verify:
 - Run this BEFORE the dialogue / event-graph / story-graph verbs on a compressed-only title — they read the plain data/*.json tree this tool restores.
@@ -195,12 +208,12 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_data 4/4 PASS: CONTRACT-ONLY coverage — no database was decompressed: the graded contract is the probed unsupported_target refusal naming the missing data/compressed directory, plus the missing-target, wrong-format, and malformed-args refusals. The decompress-to-plain-JSON happy path is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_data 4/4 PASS: CONTRACT-ONLY coverage — no database was decompressed: the graded contract is the probed unsupported_target refusal naming the missing data/compressed directory, plus the missing-target, wrong-format, and malformed-args refusals. The decompress-to-plain-JSON happy path is unproven by this suite.
 
 ---
 ## `extract_rpgmaker_mv_event_graphs`
 
-Parse RPG Maker MV/MZ event commands (data/*.json: map event pages, CommonEvents, Troops) into project scene-spec-shaped event graphs ~/app envelope) with a switch/variable state schema: dialogue, choices, conditionals, loops, movement routes, battle and shop processing are typed nodes; plugin commands (356/357) and script commands (355/655) are preserved verbatim as the explicitly unmapped classes, and every node carries its source commands so flattening reproduces the original lists
+Parse RPG Maker MV/MZ event commands (data/*.json: map event pages, CommonEvents, Troops) into estate scene-spec-shaped event graphs (torogao-scene/1 envelope) with a switch/variable state schema: dialogue, choices, conditionals, loops, movement routes, battle and shop processing are typed nodes; plugin commands (356/357) and script commands (355/655) are preserved verbatim as the explicitly unmapped classes, and every node carries its source commands so flattening reproduces the original lists
 
 - Provider: `rpgmaker` · class: `observe` ·
   profile packs: `games` (and `full`)
@@ -216,7 +229,7 @@ Parse RPG Maker MV/MZ event commands (data/*.json: map event pages, CommonEvents
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_rpgmaker_mv_event_graphs({
@@ -229,7 +242,7 @@ Suite call args (extract_rpgmaker_mv_event_graphs__mv-tree): {"target": "@ref:rp
 
 ### Output and verification
 
-Event graphs in the project scene-spec shape ~/app envelope) parsed from data/*.json — map event pages, CommonEvents, Troops — with a switch/variable state schema: dialogue, choices, conditionals, loops, movement routes, battle and shop processing are typed nodes; plugin commands (356/357) and script commands (355/655) are preserved verbatim as the explicitly unmapped classes; every node carries its source commands so flattening reproduces the original lists. Observe-class: default-deny until allowlist-named.
+Event graphs in the estate scene-spec shape (torogao-scene/1 envelope) parsed from data/*.json — map event pages, CommonEvents, Troops — with a switch/variable state schema: dialogue, choices, conditionals, loops, movement routes, battle and shop processing are typed nodes; plugin commands (356/357) and script commands (355/655) are preserved verbatim as the explicitly unmapped classes; every node carries its source commands so flattening reproduces the original lists. Observe-class: default-deny until allowlist-named.
 
 Verify:
 - Check mapped_percent and the unmapped classes: plugin/script commands preserved verbatim are accounted content, not missing content — but they are NOT typed behaviour.
@@ -248,7 +261,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_event_graphs 4/4 PASS: the MV-tree event-graph parse on the rpgmaker-mv fixture (1 graph, 4 commands, mapped_percent 100.0, ~/app shape), plus the missing-target, wrong-format, and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_event_graphs 4/4 PASS: the MV-tree event-graph parse on the rpgmaker-mv fixture (1 graph, 4 commands, mapped_percent 100.0, torogao-scene/1 shape), plus the missing-target, wrong-format, and malformed-args refusals.
 
 ---
 ## `extract_rpgmaker_mv_images`
@@ -269,7 +282,7 @@ Decrypt and extract a RPG Maker MV/MZ game's encrypted images (.rpgmvp) from its
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_rpgmaker_mv_images({
@@ -300,7 +313,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_images 4/4 PASS: the MV-tree image extraction on the rpgmaker-mv fixture (1 entry, 67 bytes written, key_source system_json, PNG signature/IHDR verified per manifest row, failed payloads recorded never written), plus the missing-target, wrong-format, and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_mv_images 4/4 PASS: the MV-tree image extraction on the rpgmaker-mv fixture (1 entry, 67 bytes written, key_source system_json, PNG signature/IHDR verified per manifest row, failed payloads recorded never written), plus the missing-target, wrong-format, and malformed-args refusals.
 
 ---
 ## `inspect_rgss_archive`
@@ -320,7 +333,7 @@ RPG Maker RGSS archive census (RGSSAD version 1 and version 3): entry names, siz
 |---|---|---|---|
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 inspect_rgss_archive({
@@ -351,4 +364,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_rgss_archive 4/4 PASS: CONTRACT-ONLY coverage — no archive was censused: the graded contract is the probed unsupported_target RGSSAD-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The v1/v3 entry census is unproven by this suite.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). inspect_rgss_archive 4/4 PASS: CONTRACT-ONLY coverage — no archive was censused: the graded contract is the probed unsupported_target RGSSAD-signature refusal, plus the missing-target, wrong-format, and malformed-args refusals. The v1/v3 entry census is unproven by this suite.
+
+## Guardrails
+
+- Preconditions: the holding is in hand in the era's form (RGSSAD archive for XP/VX/VX Ace; the MV/MZ game tree with its System.json for the encrypted-assets verbs), and inspect_rgss_archive has censused an RGSS target before extract_rgss_archive runs on it.
+- Forbidden: recording the System.json decryption key — it is used in memory and never recorded; writing a decrypted payload that failed its verification (container magic for audio, PNG signature + IHDR for images — failures are recorded, never written); writing an MV data payload that did not decompress and parse (recorded, never written); mapping plugin (356/357) or script (355/655) commands into typed classes — they are preserved verbatim as the explicitly unmapped classes.
+- Stop conditions: a target without the RGSSAD signature is refused by both RGSS verbs — that refusal is the contract on non-RGSS input; or an extraction manifest does not reconcile against the census — stop and name the unreconciled entries.
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the RGSS extraction (decrypted entries confined to the output directory) with its manifest reconciled against the census; the restored plain data/*.json tree; the decrypted MV/MZ audio and image trees with per-row verification; and the event-graph documents (typed nodes, unmapped classes verbatim, mapped_percent as the parse's honesty figure).
+- Homes: the output directory under a configured target root named by the call; the original holding is never written.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every decrypted payload verifies before it is written (container magic / PNG signature + IHDR); extraction reconciles entry-for-entry against the inspect_rgss_archive census (names, sizes, SHA-256).
+- Failure output: the tool's refusal verbatim, naming the target it failed on

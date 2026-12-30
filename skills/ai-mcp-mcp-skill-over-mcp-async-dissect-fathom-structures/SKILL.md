@@ -10,19 +10,23 @@ description: >-
   buffers, cross-instance comparison that isolates the
   fields that vary, caller hints that outrank the
   heuristics, and content-derived structure ids. Use when
-  a task knows where a structure lives but not what its
+  a lane knows where a structure lives but not what its
   fields are — the step between finding a value (memscan)
   and naming the whole record around it, or before the
-  patch pass (L6) writes through a layout. Trigger
+  patch lane (L6) writes through a layout. Trigger
   keywords: dissect_structure, dissect_compare,
   dissect, structure layout, field recovery,
   fathom_dissect.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
 # ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures — structure layout recovery over the seat
 
 The orchestration layer over fathom's dissect family (CE
-programme pass L3, landed 2026-12-18, fathom 0.6.0). The
+programme lane L3, landed 2026-12-18, fathom 0.6.0). The
 tools are composite; this skill carries the procedure:
 how a layout is recovered, what the evidence on each
 field means, and where the inference stops.
@@ -33,7 +37,7 @@ Every target is a **seat-session handle** (`seat-…`)
 issued by the operator for a process running in the
 isolated seat; a bare PID is never a target and refuses.
 Dissection observes — the dissect family never writes
-target memory (writes belong to the patch pass, L6,
+target memory (writes belong to the patch lane, L6,
 through its own discipline).
 
 ## The workflow
@@ -146,3 +150,18 @@ installed binary.
   single-instance layout as a hypothesis; promote it to
   a named table entry only after a compare or a hint
   confirms the fields that matter.
+
+## Guardrails
+
+- Preconditions: the target is a seat-session handle (`seat-…`) issued by the operator for a process running in the isolated seat, and the instance bytes are readable under the seat's Yama scope.
+- Forbidden: targeting a bare PID — a bare PID is never a target and refuses; writing target memory from the dissect family — dissection observes only (writes belong to the patch lane under its own discipline); presenting a heuristic field type as certain where a `guess` or a comparison has not separated it.
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the recovered structure layouts: the single-instance layout from dissect_structure and the shared layout plus differing_fields / differing_ranges comparison from dissect_compare.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: layouts reproduce over the same instances; a guess entry outranks heuristics at its offset and is recorded as operator-supplied, not inferred.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

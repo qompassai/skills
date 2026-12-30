@@ -2,11 +2,22 @@
 name: ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra
 description: >-
   Transfer function documentation between Ghidra programs through fathom: read one function's documentation set, compare two programs' documentation with the hash-match plan and completeness measures, then apply per function or merge in bulk — in that order. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `apply_function_documentation`, `compare_programs_documentation`, `get_function_documentation`, `merge_program_documentation`. Use when documentation from an analysed Ghidra program must be carried to another program, two programs' documentation completeness must be compared, or one function's full documentation set must be read before a transfer. Trigger keywords: get_function_documentation, compare_programs_documentation, apply_function_documentation, merge_program_documentation, ghidra documentation transfer, hash-match plan.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - apply_function_documentation
+    - compare_programs_documentation
+    - get_function_documentation
+    - merge_program_documentation
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom ghidra documentation transfer — compare, apply, merge
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +55,7 @@ Transfer one documented function's documentation set onto its hash-matched count
 | `target` | string | yes | Path under a configured target root |
 | `target_function` | string | no | — |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 apply_function_documentation({
@@ -77,7 +88,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). apply_function_documentation 1/1 PASS: the same-subject application is a recorded noop (applied 0, noop true, reason naming the same-subject case).
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). apply_function_documentation 1/1 PASS: the same-subject application is a recorded noop (applied 0, noop true, reason naming the same-subject case).
 
 ---
 ## `compare_programs_documentation`
@@ -98,7 +109,7 @@ Compare two binaries' documentation: hash-match plan plus measured completeness 
 | `source` | string | yes | Documented binary: path under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 compare_programs_documentation({
@@ -128,7 +139,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). compare_programs_documentation 1/1 PASS: the self-comparison reports identical_subjects true, matched_count 1, and 100.0% documented on both sides.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). compare_programs_documentation 1/1 PASS: the self-comparison reports identical_subjects true, matched_count 1, and 100.0% documented on both sides.
 
 ---
 ## `get_function_documentation`
@@ -149,7 +160,7 @@ One function's full documentation set: name, prototype, comments, bookmarks, tag
 | `function` | string | yes | — |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 get_function_documentation({
@@ -179,7 +190,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_function_documentation 1/1 PASS: entry's fresh documentation set is fully recorded — documented true with empty fields recorded as empty lists, paired hash e9d7d898….
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). get_function_documentation 1/1 PASS: entry's fresh documentation set is fully recorded — documented true with empty fields recorded as empty lists, paired hash e9d7d898….
 
 ---
 ## `merge_program_documentation`
@@ -200,7 +211,7 @@ Transfer documentation from a documented binary onto every hash-matched function
 | `source` | string | yes | Documented binary: path under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 merge_program_documentation({
@@ -231,4 +242,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (the workstation mirror `evals/suites/ghidra.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). merge_program_documentation 1/1 PASS: the same-subject merge is a recorded noop (applied 0, noop true) with the hash-match plan matching the single function.
+Proof: fathom eval suite ghidra.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 135 PASS / 1 FAIL (GHIDRA-F1) (primo mirror `evals/suites/ghidra.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-ghidra.json`). merge_program_documentation 1/1 PASS: the same-subject merge is a recorded noop (applied 0, noop true) with the hash-match plan matching the single function.
+
+## Guardrails
+
+- Preconditions: both programs of the pair are under configured target roots, the current state has been read with the read-side siblings before any write, and an `allow_tools` grant covers the execute-class writes (without one the refusal is `access_denied` — a policy answer, not an argument error).
+- Forbidden: merging without the compare — a merge without compare_programs_documentation discards the plan and both completeness measures; transferring a function whose instruction-byte hash does not match (a hash mismatch is a finding routed back to analysis, never overridden); re-running a recorded no-op (applied 0, noop true) hoping for a write; rounding a partial apply up to success.
+- Stop conditions: any precondition fails and the transaction rolls back — the program is left exactly as it was; re-decide from the failure, never retry blind; or the post-transfer completeness move disagrees with the plan — stop and reconcile the discrepancy.
+- Owner-escalation acts: widening an `allow_tools` grant or writing outside the named pair stays an Owner / programme act.
+
+## Outputs
+
+- Artefacts: the documentation transfer: per-function applies and the bulk merge, each with its applied count, transaction outcome, postconditions string, and the before/after completeness percentages.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: every mutation is proven by its postconditions string AND by read-back (get_function_documentation on a transferred function shows the source's set; compare re-run shows completeness moved by exactly what the plan promised).
+- Failure output: the tool's refusal verbatim, naming the target it failed on

@@ -5,17 +5,21 @@ description: >-
   reverse engineering: Python MCP server over a named pipe or TCP
   relay to a Lua bridge inside Cheat Engine, ~180 tools for
   scanning, pointer chains, disassembly, breakpoints, and structure
-  dissection. Use for project RE work on your own systems and
+  dissection. Use for estate RE work on your own systems and
   binaries. Trigger keywords: Cheat Engine, MCP bridge, memory
   scan, pointer chain, AOB, dissect structure, DBVM.
+compatibility: Requires Cheat Engine 7.6+ with ce_mcp_bridge.lua loaded, and the Python MCP server (mcp_cheatengine.py, FastMCP) — the Windows named pipe \\.\pipe\CE_MCP_Bridge_v99 needs pywin32 on Windows; from another host the TCP relay (ce_tcp_relay.py) carries the bridge instead.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # Cheat Engine MCP bridge — agent-driven memory analysis
 
 One job: drive Cheat Engine (CE) from an agent, through the
-miscusi-peek cheatengine-mcp-bridge (**MIT**), for the project's
+miscusi-peek cheatengine-mcp-bridge (**MIT**), for the estate's
 reverse-engineering and memory-analysis work — the same work the
-fathom tasks do on game binaries. Bridge version  at
+fathom lanes do on game binaries. Bridge version of record at
 authoring: v12.0.0, CE Lua side written against CE 7.6 docs.
 
 **Scope: your own systems, your own binaries, and binaries you are
@@ -116,7 +120,22 @@ that survives updates.
 ## Companions
 
 - `dev-lua-memory-analysis-defend` — the defence pair.
-- `ai-mcp-mcp-skill-over-mcp-async-drive-fathom`, `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games` — the project's own
+- `ai-mcp-mcp-skill-over-mcp-async-drive-fathom`, `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games` — the estate's own
   RE MCP and extraction discipline this bridge complements.
 - `dev-lua-tiger-style-apply-tiger-style` — the style and threading discipline
   for any CE Lua you write yourself.
+
+## Guardrails
+
+- Preconditions: the target is the operator's own system and own binaries, or binaries the operator is authorized to analyse, and the bridge has been verified live with the `ping` tool after the load sequence (CE open → bridge Lua executed → server registered → client restarted).
+- Forbidden: using the bridge on systems or binaries outside the operator's authorization — the bridge is a full-control channel into CE (memory read/write, code execution in the target); enabling DBVM tools when the task does not name them; calling the CE API from the bridge's blocking-I/O worker thread (work is handed to the main thread, always).
+- Stop conditions: the ping does not answer, or the attached process is not the process the task names — stop and name it; no scan or write proceeds against an unverified attachment.
+- Owner-escalation acts: any target or use outside the operator's own systems and authorized analysis stays an Owner act; the bridge's scope is never widened from inside this skill.
+
+## Outputs
+
+- Artefacts: the Cheat Engine session results through the bridge: scan results and narrowed address lists, pointer chains, disassembly, and breakpoint observations, in the bridge tools' own result shapes.
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the bridge tools' own result shapes, with addresses and values quoted exactly as returned.
+- Verification: the canonical narrowing workflow is the verification shape: a value scan narrows by changed/unchanged passes against the live process, and an address is only carried forward while it survives the narrowing.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

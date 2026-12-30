@@ -2,11 +2,21 @@
 name: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-dialogue
 description: >-
   Work a game's dialogue and story layer with fathom's dialogue family: the read-only multi-engine dialogue census (Ren'Py, Tyrano, Naninovel, Yarn/Ink), the MV/MZ dialogue.jsonl extraction (Show Text + choices, speakers resolved), and the MV/MZ story-graph reconstruction (transfer, call, and branch edges with defects as diagnostics). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_dialogue_tree`, `extract_rpgmaker_dialogue`, `reconstruct_rpgmaker_story_graph`. Use when a game tree's dialogue/story layer must be censused across engines, an MV/MZ title's dialogue must be dumped with speakers and counts for translation or review, or its story graph must be reconstructed from the event programs. Trigger keywords: census_dialogue_tree, extract_rpgmaker_dialogue, reconstruct_rpgmaker_story_graph, dialogue census, dialogue.jsonl, story graph, Ren'Py dialogue, Show Text, transfer edges.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  origin_lane: fathom-skill-layer
+  content_label: sfw
+  covers_tools:
+    - census_dialogue_tree
+    - extract_rpgmaker_dialogue
+    - reconstruct_rpgmaker_story_graph
+  generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19
 ---
 
 # Fathom dialogue — multi-engine dialogue census, MV/MZ dialogue extraction, story-graph reconstruction
 
-> Folded family skill. Coverage is per tool — every tool below carries its
+> Folded family skill (Owner ruling 2026-12-19: folding over
+> proliferation). Coverage is per tool — every tool below carries its
 > own full section, and the layer's coverage index maps each tool to
 > this skill. Generated from the tools' live schemas (fathom 0.9.9,
 > tools/list of 2026-12-19) plus reviewed operator enrichment. Where
@@ -44,7 +54,7 @@ Census the dialogue/story layer of a game tree as data: Ren'Py .rpy sources (lab
 | `page_size` | integer | no | Findings per page when 'page' or 'page_size' is given (default 50). |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 census_dialogue_tree({
@@ -66,7 +76,7 @@ Verify:
 
 - **`extract_rpgmaker_dialogue (this skill)`** — the MV/MZ dialogue.jsonl EXTRACTION (files written). A read-only multi-engine dialogue census is this tool.
 - **`reconstruct_rpgmaker_story_graph (this skill)`** — reconstructs the MV/MZ story graph as a written document. The census names story structure across engines without writing it.
-- **`decompile_rpyc (games remainder, another pass)`** — actual .rpyc decompilation. This census reads .rpyc at strings level only and says so.
+- **`decompile_rpyc (games remainder, another lane)`** — actual .rpyc decompilation. This census reads .rpyc at strings level only and says so.
 
 ### Failure modes
 
@@ -76,7 +86,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_dialogue_tree 4/4 PASS: the Ren'Py-tree dialogue census (status partial, dialogue finding with labels 1 / rpyc_files 1 and per-file kinds), the honest-empty wrong-format answer, plus the missing-target and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). census_dialogue_tree 4/4 PASS: the Ren'Py-tree dialogue census (status partial, dialogue finding with labels 1 / rpyc_files 1 and per-file kinds), the honest-empty wrong-format answer, plus the missing-target and malformed-args refusals.
 
 ---
 ## `extract_rpgmaker_dialogue`
@@ -97,7 +107,7 @@ Extract RPG Maker MV/MZ event dialogue from data/*.json (Show Text 101/401 messa
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 extract_rpgmaker_dialogue({
@@ -129,7 +139,7 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_dialogue 4/4 PASS: the MV-tree dialogue extraction on the rpgmaker-mv fixture (messages 1, text_lines 2, maps_with_dialogue 1, dump hash recorded), plus the missing-target, wrong-format, and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). extract_rpgmaker_dialogue 4/4 PASS: the MV-tree dialogue extraction on the rpgmaker-mv fixture (messages 1, text_lines 2, maps_with_dialogue 1, dump hash recorded), plus the missing-target, wrong-format, and malformed-args refusals.
 
 ---
 ## `reconstruct_rpgmaker_story_graph`
@@ -150,7 +160,7 @@ Reconstruct the RPG Maker MV/MZ story graph from data/*.json event programs: tra
 | `output_dir` | string | yes | Output directory under a configured target root |
 | `target` | string | yes | Path under a configured target root |
 
-Worked example (from its probe/eval fixtures):
+Worked example (from the tool's probe/eval fixtures):
 
 ```json
 reconstruct_rpgmaker_story_graph({
@@ -184,4 +194,19 @@ Verify:
 
 ### Proof
 
-Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (the workstation mirror `evals/suites/games-remainder.json`, branch `main`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). reconstruct_rpgmaker_story_graph 4/4 PASS: the MV-tree story-graph reconstruction on the rpgmaker-mv fixture (story_graph finding, map_events 1 / pages 1, transfer_edges 0 as the measured count, defects as diagnostics), plus the missing-target, wrong-format, and malformed-args refusals.
+Proof: fathom eval suite games-remainder.json (fathom-evals/1.1), RUN 2026-12-19 against fathom 0.9.9 — 408/408 PASS (primo mirror `evals/suites/games-remainder.json`, branch `pax/fathom-evals-20261219`; results `evals/results/2026-12-19-0.9.9-games-remainder.json`). reconstruct_rpgmaker_story_graph 4/4 PASS: the MV-tree story-graph reconstruction on the rpgmaker-mv fixture (story_graph finding, map_events 1 / pages 1, transfer_edges 0 as the measured count, defects as diagnostics), plus the missing-target, wrong-format, and malformed-args refusals.
+
+## Guardrails
+
+- Preconditions: the game tree is in hand and census_dialogue_tree has run first over it; compressed-only MV/MZ titles have been routed through the sibling extraction skill (extract_rpgmaker_mv_data) so both MV/MZ verbs read the plain data/*.json tree.
+- Forbidden: reading one artefact as the other — the dialogue dump is the words and is NOT the story graph; the story-graph verb is the structure and does not carry the words; dressing compiled .rpyc structure up as decompilation (it is read at strings level, its structure named as a gap); dropping a structural defect the story-graph verb flags (defects are diagnostics, never dropped).
+- Stop conditions: the fathom surface is not live (fathom NOT-RUNNING is a fleet act, named, not worked around), or the target is not the artefact the task names — stop and name it
+- Owner-escalation acts: none in the read path; writes or extraction beyond the census belong to their own skills and authorizations
+
+## Outputs
+
+- Artefacts: the dialogue artefacts, kept apart by kind: the dialogue census (labels, menus, choices, say lines, jump/call graph, with gaps named), dialogue.jsonl (map/event/page, speaker, text, choice sets), and story-graph.json (transfer and common-event edges, per-page branch structure, defect diagnostics).
+- Homes: the calling lane's record home; this skill writes nothing of its own
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: dialogue.jsonl verifies against the census finding's counts and dump hash; the story graph's edges trace to the typed event programs in the sibling extraction skill.
+- Failure output: the tool's refusal verbatim, naming the target it failed on

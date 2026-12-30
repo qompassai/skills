@@ -1,7 +1,7 @@
 ---
 name: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games
 description: >
-  Call fathom's game-extract pass: the clean-room reverse-engineering MCP's census and
+  Call fathom's game-extract lane: the clean-room reverse-engineering MCP's census and
   extraction tools for shipped game trees — Unity bundles and SerializedFiles, Live2D
   Cubism moc3 models, Ren'Py RPA, RPG Maker RGSS and MV/MZ media, Unreal pak / uasset /
   IoStore, GameMaker data.win, KiriKiri XP3, cross-engine audio, meshes, rigs, dialogue,
@@ -11,6 +11,9 @@ description: >
   the named gaps the reader declines to route around. Trigger keywords: fathom census,
   game tree census, extract unity bundle, census cubism model, moc3 census, engine
   fingerprint.
+compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
+metadata:
+  content_label: sfw
 ---
 
 # Fathom Game Extract
@@ -23,24 +26,24 @@ precisely how to call its game-extract tools, with what config, and what they ca
 It invents no tool, argument, or schema: argument shapes come from the server's live
 registry at call time, never from this file or from memory.
 
-**Pass note.** Fathom is a Qompass AI server used on adult-title study material.
+**Lane note.** Fathom is a qompassai-lane server used on NTRanch-lane study material.
 Specs it emits are engine-neutral. Verbatim game text stays RE-side: a downstream spec
 carries a hash plus a locator for dialogue or story text, never the text itself.
 
-**Gate state (2026-11-02, as landed; push state superseded — see below).** The pass landed as 24 local commits on the workstation branch
-`main`, base `c930fb5`, tip `9ad3340`, in the workstation `~/fathom` —
+**Gate state (2026-11-02, as landed; push state superseded — see below).** The lane landed as 24 local commits on primo branch
+`pax/game-extract-lane`, base `c930fb5`, tip `9ad3340`, in primo `~/.GH/Qompass/fathom` —
 at that date LOCAL ONLY, not pushed. **That push state no longer stands:** fathom work
 has since been pushed via the Git Data API route — the 2026-11-27 addendum below records
 its branch landed @ `a5f8e88` "pushed byte-identical via the Git Data API" — so do not
 cite this header as evidence fathom is unpushed. Programme gates at landing: workspace tests 589 passed / 0 failed; strict
 clippy clean (`--all-targets -- -D warnings`, clippy 0.1.100) on the pinned
-`nightly-2026-09-25`; Diver headless-nvim diagnostics 0 errors / 0 warnings on all 19 pass
+`nightly-2026-09-25`; Diver headless-nvim diagnostics 0 errors / 0 warnings on all 19 lane
 files; `nix build` and `nix flake check` rc 0. Evidence: `GATE-REPORT.md` in
-`records/` and the the workstation work dir below.
+`~/workspace/fathom-game-extract-20261102/` and the primo work dir below.
 
-## The two proof-pass tools
+## The two proof-lane tools
 
-`extract_unity_bundle` and `census_cubism_model` are the  proof pair. Both are
+`extract_unity_bundle` and `census_cubism_model` are the D-565 proof pair. Both are
 **observe-class** in the fathom registry and **default-deny until named in `allow_tools`** —
 verified live: with a deny config both refuse with rc=1 and the house default-deny error
 (proof outputs `out/deny-census.json`, `out/deny-extract.json` in the work dir). Never
@@ -49,21 +52,21 @@ permission.
 
 ## Work config
 
-The workstation work dir: `~/app`. The proof config
+Primo work dir: `~/.local/share/pax/fathom-game-extract-20261102/`. The proof config
 `fathom.toml` there carries `allow_tools` = `extract_unity_bundle` and
 `census_cubism_model` (both named, or neither runs) and `target_roots` = the rips tree +
-the work dir + `~/app`. `fathom-deny.toml` sits alongside it for
+the work dir + `~/.local/share/ntranch-game-re`. `fathom-deny.toml` sits alongside it for
 the refusal proof — run the deny config first on any new setup and confirm rc=1 before
 trusting the allow config. Per-rung configs follow the same shape:
 `fathom-{game,rpa,rgss,pak,uasset,gm,audio,mesh,dialogue,ui}.toml`.
 
-## Build and launch discipline (the workstation)
+## Build and launch discipline (primo)
 
 - **Profile:** the CLI's default profile is `core` — the full
   game-extract surface loads only with `--profile full` on the `fathom tool`
   invocation. A game-extract tool that appears
   missing is a profile problem before it is a registry problem. (V3 validation
-  2026-12-01; exercised end-to-end in the F12 fixture pass, 2026-12-01.)
+  2026-12-01; exercised end-to-end in the F12 fixture lane, 2026-12-01.)
   Counts refreshed 2026-12-16 (live probe of the /opt binary): core is
   **17 tools** and the `full` catalog is **292 tools** — the 8-tool core
   and 195-tool catalog figures in the original bullet are superseded.
@@ -76,11 +79,11 @@ trusting the allow config. Per-rung configs follow the same shape:
   `ai-mcp-mcp-skill-over-mcp-async-drive-fathom`'s fold-back consolidation section for the three
   rungs (`.je` XOR, `census_il2cpp_metadata`,
   `census_animator_states`) that carry the count.
-  Note a bare `serve` on the workstation currently answers full, because the
+  Note a bare `serve` on primo currently answers full, because the
   operator XDG config sets `tool_profile = "full"`; name the profile.
-- The workstation tree: `~/fathom`. All cargo runs under `bash -lc` or via explicit
+- Primo tree: `~/.GH/Qompass/fathom`. All cargo runs under `bash -lc` or via explicit
   `rustup run` with the pinned `nightly-2026-09-25` (clippy resolves 0.1.100); a verdict
-  from a non-login the workstation shell is not evidence.
+  from a non-login primo shell is not evidence.
 - Task-end cleanup deleted the repo `target/`, CLI binary included. The game-intake pass
   rebuilds it with `cargo build -p fathom-cli` (pinned nightly, `bash -lc`) and keeps
   `target/` as a named follow-on input. Rebuild before any further proof run.
@@ -120,23 +123,23 @@ The `parse_sprite` surface description (landed fathom 0.9.0, 2026-12-18) lives i
 
 
 
-## Managed (Mono) code recovery — the ILSpy route 
+## Managed (Mono) code recovery — the ILSpy route of record
 
 For managed (Mono) Unity titles, code recovery is
-`ilspycmd` on the workstation — **11.3.0.10298**, a project
-prefix install (the workstation `~/.local/lib/ilspycmd/
+`ilspycmd` on primo — **11.3.0.10298**, an estate
+prefix install (primo `~/.local/lib/ilspycmd/
 11.3.0.10298/`, wrapper `~/.local/bin/ilspycmd`),
 NOT a dotnet global tool: the global tool was
 uninstalled 2026-12-20 (symlink-census Option A;
 update via `~/.local/lib/ilspycmd/
 update-ilspycmd.sh <version>`). Originally
 installed during the Maji_Iki extraction
-(closeout T4, closed in-pass) — run in
+(closeout T4, closed in-lane) — run in
 full project mode against the game's assemblies.
 Fathom does not decompile managed code; this is the
 route, not a workaround.
 
-Proof  (Maji_Iki): `Assembly-CSharp.dll` →
+Proof of record (Maji_Iki): `Assembly-CSharp.dll` →
 **294 types / 5,807 methods / 145,706 lines**, zero
 errors, no obfuscation, no failed methods.
 
@@ -215,7 +218,7 @@ The UnityPy and IL2CPP route notes (2026-12-19 fold-back) stand with the format 
 
 The reader DECLINES each of these. Do not route around a gap with an outside tool, a
 guess, or a silent downgrade; record it as the gap it is and name it in the run's output.
-(G1's entry records the project's texture route as it stands after the codec
+(G1's entry records the estate's texture route as it stands after the codec
 landing and the 2026-12-02 adoption — a record of landed state, not a
 route-around. No other gap carries one.)
 
@@ -232,21 +235,21 @@ route-around. No other gap carries one.)
   (fathom main `1f616e6`; 67 real crunched streams bit-exact on every mip
   level against the compiled pre-chunk crnd reference + texture2ddecoder —
   the grammar is the pre-chunk crnd variant Unity's encoder emits, not the
-  chunk-era grammar; record `records/`).
+  chunk-era grammar; record `~/workspace/remake-re-gaps-20261202/CRUNCHED-RECORD.md`).
   Texture coverage in the programme's census terms: Nisekaiju 99.93%
   (5,559/5,563), HypnosisApp2 98.61% (1,347/1,366). Still open: the
-  BC6H/BC4/BC5 family and the ETC/ASTC tail. Since the user adoption of
+  BC6H/BC4/BC5 family and the ETC/ASTC tail. Since the Owner adoption of
   2026-12-02 the default Unity extraction path overall is the bundle-native
   crate, with AssetRipper retained as differential oracle (see
-  `an external guide` / `game-re-run-assetripper-rung`); the earlier
-  / routing (pixels via AssetRipper, codec as a future successor
+  `game-re-read-bundle-native` / `game-re-run-assetripper-rung`); the earlier
+  D-1653/D-1654 routing (pixels via AssetRipper, codec as a future successor
   track) is superseded by that landing + adoption. Currency caveat, verified
-  2026-12-02: the deployed the workstation fathom binary predates the codec in its
+  2026-12-02: the deployed primo fathom binary predates the codec in its
   catalog (`--profile full` lists 193 tools and answers "unknown tool" for
-  `decode_unity_textures`, while the tool is present in the the workstation source
+  `decode_unity_textures`, while the tool is present in the primo source
   tree) — a deployment-currency gap, not a capability gap; rebuild from
   fathom main before calling the codec. Verified working invocation
-  (2026-12-02, rung 4 pass): `cargo run -p fathom-cli -- --config <cfg>
+  (2026-12-02, rung 4 lane): `cargo run -p fathom-cli -- --config <cfg>
   --profile full tool decode_unity_textures '{"target": "<.assets file or
   dir>", "output_dir": "<abs path under a target root>"}'` where the config
   names the target's root in `target_roots` and the tool in `allow_tools`
@@ -255,21 +258,21 @@ route-around. No other gap carries one.)
 - **G2 — LZMA blocks-info bundles** are censused with `blocks_info_decoded=false` and not
   extracted. Untriggered by the proof titles (loose SerializedFiles); no extraction claim
   exists.
-- **G3 — moc3 GEOMETRY + draw order (CLOSED on branch `main`,
+- **G3 — moc3 GEOMETRY + draw order (CLOSED on branch `pax/fathom-moc3-geometry-20261206`,
   census v3).** The census now carries per-drawable geometry — vertex counts, UV pairs,
   position indices, clipping-mask indices, texture numbers, drawable flags, parent
   deformer/part indices, and per-keyform vertex positions / opacities / draw orders — and
   the draw-order group table, read from the moc3 offset table's geometry entries (the
-  OpenL2D section map as layout-verified by the project's lumen moc3 parser; moc3 version 5
+  OpenL2D section map as layout-verified by the estate's lumen moc3 parser; moc3 version 5
   only). Geometry publishes only when every count identity reconciles and the entry-39
   parent table agrees with the scan-attributed parent table; a file that fails validation
   records `drawable geometry` / `draw order` as unknowns instead. Corpus caveat: the
   extension is proven by real-layout fixtures plus an independent Python diff harness with
-  planted controls (C2 record, `records/`);
+  planted controls (C2 record, `~/workspace/extraction-creation-skills-20261206/C2.md`);
   re-running the 9-model / 113-check ground-truth corpus against the new fields is
-  HELD-UNTESTED: the corpus was genuinely unlocated on the workstation after an exhaustive search
+  HELD-UNTESTED: the corpus was genuinely unlocated on primo after an exhaustive search
   (2026-12-07) and this extension landed on main (`4bf0aa1`, composed trio landing) by
-  user ruling without that gate — the gate stands as an open verification, not a pass,
+  Owner ruling without that gate — the gate stands as an open verification, not a pass,
   and closes in one run if the corpus is recovered. Lumen's importer remains the route for
   a full rig import; the census now supplies the assemblable part set (geometry + draw
   order) that G3 previously withheld.
@@ -277,10 +280,10 @@ route-around. No other gap carries one.)
   code comment that no real pre-blob file has been verified against it.
 - **G5 — MonoBehaviour typetree semantics are out of scope for fathom's own
   reader** (raw bytes + carves only). That scoping is fathom-local, not
-  project-wide: MonoBehaviour serialized values are proven project-side by the
+  estate-wide: MonoBehaviour serialized values are proven estate-side by the
   bundle-native crate's mono-values / IL2CPP join routes (see
-  `an external guide`). The 2026-11-02 Unity Mono intake batch is its
-  test corpus. Recorded blocker, not a workaround target: the workstation's UnityPy
+  `game-re-read-bundle-native`). The 2026-11-02 Unity Mono intake batch is its
+  test corpus. Recorded blocker, not a workaround target: primo's UnityPy
   1.25.2 typetree reader segfaults on Unity 6000 MonoBehaviour typetrees.
   Unity uGUI hierarchy census is likewise G5-bound and is not claimed from
   raw bytes.
@@ -328,21 +331,21 @@ Two corollaries, both proven on Maji_Iki:
 
 ## Pairing and follow-on
 
-- **Upstream:** intake (`an external guide`) produces the game trees plus a script
-  census; this task produces the fathom census and extraction manifests over those trees.
+- **Upstream:** intake (`game-re-intake`) produces the game trees plus a script
+  census; this lane produces the fathom census and extraction manifests over those trees.
 - **Downstream:** lumen consumes the census at the rig seam — Cubism parameter ranges
-  satisfy its ScalarParameter min/max/default requirement from census alone, and
+  satisfy Torogao's ScalarParameter min/max/default requirement from census alone, and
   physics3 raw is the jiggle-parameter source. The named rig blocker is G1 (pixels via
   `extract_unity_bundle` itself); G3 is closed at census level by the geometry + draw-order
   extension above, subject to its corpus caveat. G1 remains open in `extract_unity_bundle` itself, but pixels are served
-  project-side by fathom's landed `decode_unity_textures` codec (BC1/BC3 +
+  estate-side by fathom's landed `decode_unity_textures` codec (BC1/BC3 +
   uncompressed + BC7 + Crunched DXT1/DXT5, all landed 2026-12-02) — see G1 above.
 - **Downstream — adaptation maps (routine, 2026-12-01).** Extraction is now a routine
   upstream to adaptation: fathom extract → per-mechanism **ADOPT / ADAPT / AVOID**
-  verdicts → a **named first buildable tranche**. Pattern : Aura2
-  (`records/` — RECORD.md intake/§3 screen/census,
+  verdicts → a **named first buildable tranche**. Pattern of record: Aura2
+  (`~/workspace/aura2-fathom-20261201/` — RECORD.md intake/§3 screen/census,
   ADAPTATION.md: 17 verdicts and first tranche **A2-1 "Telegraphed Sequence +
-  Authored Objectives"**, named, not built in that pass). When an extraction is
+  Authored Objectives"**, named, not built in that lane). When an extraction is
   commissioned to inform another title, deliver the adaptation map and the named
   tranche alongside the census, not the census alone.
 - **Downstream — the creation hand-off packet.** When an extraction is
@@ -361,21 +364,21 @@ Two corollaries, both proven on Maji_Iki:
   props, and scale references — each only where the tree actually
   carries it. The packet is a report discipline, not a new tool: it
   restates census evidence in the shape a creation skill consumes, and
-  a creation pass that receives a packet with a load-bearing field
+  a creation lane that receives a packet with a load-bearing field
   marked *not extracted* treats that field as a blocker to name, not a
   detail to improvise.
 - **Pending, do not invent:** spec writing (`fathom-spec/1`) and the R11+ rungs are the
-  follow-on programme, gated on the charter adoption — the user's word. Mark them
+  follow-on programme, gated on the charter adoption — the Owner's word. Mark them
   pending; do not design, name, or call R11 tool shapes that do not exist yet.
-- **Fold-back closeout (standing gate — user ruling 2026-12-19).** An extraction
+- **Fold-back closeout (standing gate — Owner ruling 2026-12-19).** An extraction
   programme does not close — and the next RE work does not start — until its yield
-  is folded back into the collection: skills/tools made or adapted from what the
+  is folded back into the fleet: skills/tools made or adapted from what the
   extraction proved, current skills updated (new class surfaces, layout lessons,
   pins), overlapping skills folded, open fathom gaps landed or filed as scoped
-  commission briefs, and a cross-project evaluation recorded in a consolidation
+  commission briefs, and a cross-estate evaluation recorded in a consolidation
   manifest in the programme's home. The gate applies to every directed RE
-  programme, not only game titles. First instance: Maji_Iki (manifest: the authoring machine
-  `records/`).
+  programme, not only game titles. First instance: Maji_Iki (manifest: hatch
+  `~/workspace/maji-iki-build-20261219/CONSOLIDATION.md`).
 
 ## Pre-call checklist
 
@@ -443,16 +446,16 @@ bundle (pipeline Leg 4) as a reconciled class. The
 standalone tools are for package-level study — a package
 on its own, or a plugins tree on its own.
 
-The mechanism reference  is SPEC §10 of the
-BepInEx clean-room programme (the authoring machine
-`records/`):
+The mechanism reference of record is SPEC §10 of the
+BepInEx clean-room programme (hatch
+`~/workspace/third-party-tool-cleanroom-20261219/bepinex/SPEC.md`):
 Doorstop/CoreCLR hosting, the Cpp2IL → Il2CppInterop
 generation pipeline and its MD5 staleness rule, and the
 chainloader planning semantics. The runtime bridge stays
 specified-not-built there — these tools study modded
 trees; nothing is loaded, patched, or executed.
 
-Landed on branch `main`
+Landed on branch `pax/il2cpp-fathom-fold-20261219`
 (fathom repo): the full catalog goes 322 → **324** on
 landing (composition pin re-measured at the landing);
 the /opt binary still serves 322 until a deploy act.
@@ -465,6 +468,21 @@ missing-assembly adversarial legs).
 Filenames are data: enumeration is NUL-delimited only; a filename
 never passes through an unquoted shell expansion; where a count is
 a gate figure, it is reportable only after two mechanically
-independent enumerations agree (the census-reconcile driver
+independent enumerations agree (the fleet-census-reconcile driver
 or equivalent), and a surprising count is treated as a harness
 defect until reconciliation proves otherwise.
+
+## Guardrails
+
+- Preconditions: the work config is set for the title (target roots, allow-list) and the tools the call needs are named in allow_tools — the proof-lane tools are default-deny until named, and a deny config refuses with the house default-deny error.
+- Forbidden: inventing a tool, argument, or schema — argument shapes come from the server's live registry at call time, never from this file or from memory; carrying verbatim game text downstream (a downstream spec carries a hash plus a locator for dialogue or story text, never the text itself); writing outside the output confinement law (paths::validate_output_dir: no `..`, canonicalised ancestor plus root-prefix check against target_roots).
+- Stop conditions: a call cannot satisfy the output confinement law — it is refused, not worked around; or the live registry disagrees with the call shape this file describes — stop and re-derive from the live registry.
+- Owner-escalation acts: allow-list changes and any target outside the lane's named-gap authorization stay Owner acts.
+
+## Outputs
+
+- Artefacts: the game census and extraction outputs under the confinement law: game/asset tree censuses, bundle and media-object extractions, sprite parses, Cubism model recovery, and the BepInEx package census + chainloader plan — each with its manifest or census record.
+- Homes: the validated output directory under the configured target roots; verbatim game text stays RE-side.
+- Formats: the fathom tools' own result shapes, with counts, addresses and hashes quoted exactly as returned
+- Verification: census integrity: counts reconcile against the tree, extraction manifests account for every claimed object, and proof numbers cite their records (the credibility anchors in references/proof-numbers.md).
+- Failure output: the tool's refusal verbatim, naming the target it failed on
