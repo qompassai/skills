@@ -77,3 +77,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `transla
   certified or sworn translator accepted by the recipient, such as
   the receiving court or authority, instead of supplying your own
   rendering as if it qualified.
+
+## Guardrails
+
+- Preconditions: the intended reader, purpose, and regional variant are understood before translating; contested terms are checked in real bilingual context.
+- Forbidden: choosing the smoother rendering over the truer one; silently dropping or adding content; presenting your own rendering as a certified or sworn translation.
+- Stop conditions: a passage whose meaning cannot be settled from the source and context — flag it for the user rather than guessing.
+- user-escalation: an official filing that requires certification goes to a certified or sworn translator accepted by the recipient.
+
+## Outputs
+
+- Artefacts: the translation for the intended reader, preserving the source's meaning, terminology, and usable formatting, with regional variant and register matched to the audience; contested terms decided from real bilingual usage.
+- Homes: the conversation, or the document or transcript the user supplied, in its own format.
+- Formats: the source's formatting carried over where it is usable; glossaries kept consistent across the whole text.
+- Verification: the draft is compared against the original for omissions and drift, and difficult phrases are re-rendered and compared on meaning, not fluency.
+- Failure output: the named unsettled passage, flagged with its alternatives — never a guess presented as the source's meaning, and never a rendering presented as certified.

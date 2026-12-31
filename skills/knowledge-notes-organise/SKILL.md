@@ -70,3 +70,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `knowled
 - A linked index note, or a few consistent titles and tags, often fixes retrieval without a large migration.
 - An export can be enough for analysis without moving the originals.
 - When choosing between folders, tags, and titles, ask how the user expects to find the note later, and organise for that retrieval path.
+
+## Guardrails
+
+- Preconditions: the user's existing notes are searched first, in the places they actually keep them, before anything is created.
+- Forbidden: creating a new local file and calling it an update to an existing notebook; letting moving, copying, trashing, and permanent deletion stand in for one another; creating a second copy of the same note.
+- Stop conditions: several plausible homes and the choice changes where the write lands — ask one short question; a large reorganisation is shown as a proposal before it is applied.
+- user-escalation: applying a large structural change, and any permanent deletion, need the user's approval on the specific change.
+
+## Outputs
+
+- Artefacts: the found note, the addition made to an existing note in its own structure, or the new note (clear title, date, short summary, source links); for a reorganisation, the applied structure with its main links verified.
+- Homes: the store the user already uses; a local plain-text file in the user's notes folder only when they decline to connect an app, with the path told to them.
+- Formats: the existing note's own shape — dated entries, headings, or a running list — matched, not replaced.
+- Verification: the target note is read before it is changed, and after an interrupted change what was actually saved is checked before any step is repeated.
+- Failure output: the named places searched and not found — never a new note presented as the one the user meant.

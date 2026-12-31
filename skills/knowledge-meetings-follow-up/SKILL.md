@@ -78,3 +78,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `meeting
 - Offer to turn dated actions into tasks or reminders when that would help.
 - Report what was actually saved, sent or booked — never what was merely
   intended.
+
+## Guardrails
+
+- Preconditions: the meeting is identified by title, date, and attendees, and its actual notes, transcript, or recording is in hand — a calendar entry alone is not a record of what was said.
+- Forbidden: recording an owner or deadline the meeting or the user never set; assigning an unowned action yourself; inventing agreement where accounts of the meeting disagree.
+- Stop conditions: the record is partial or garbled in a place a decision rests on, or no accessible source holds the record — stop and say so rather than recapping from a summary.
+- user-escalation: sending the recap, or creating tasks and records from it, follows where the user asked for it to go.
+
+## Outputs
+
+- Artefacts: the follow-up — decisions first, then action items with their owners and dates, then open questions — with the source record linked and exact wording quoted with its timestamp where it matters.
+- Homes: where the user wants it: the existing notes or project page updated in its own store, or the recap message or file the user named.
+- Formats: a short decision-and-action list for a routine meeting; a fuller recap only where the meeting warrants it.
+- Verification: every decision and action traces to the record; owners and deadlines appear only where the meeting or the user set them, and disagreements are quoted, not smoothed over.
+- Failure output: the named missing or partial record — never a recap built from a calendar entry or a second-hand summary.

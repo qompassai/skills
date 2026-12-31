@@ -73,3 +73,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `schedul
 
 - Propose a few times in a message, share the user's booking link, or run a group poll, and keep the times provisional until someone accepts.
 - An asynchronous written update can replace a meeting when the user is open to it, but keep an explicit request to meet as a meeting.
+
+## Guardrails
+
+- Preconditions: attendees, duration, date range, and each person's timezone are settled, and every calendar that matters has been read or named as unreadable, before a time is proposed.
+- Forbidden: treating an unread calendar as free time; completing a booking on someone else's link without the user's go-ahead; sharing more medical detail than an appointment booking needs; presenting a listed slot as a confirmed appointment.
+- Stop conditions: a write's result is uncertain (read the calendar before retrying, never duplicate), or a daylight-saving shift changes the proposed local time — stop and re-propose in each participant's local time.
+- user-escalation: bookings, invitation sends that notify guests, and any medical appointment confirmation are the user's acts to approve first.
+
+## Outputs
+
+- Artefacts: two or three workable proposed times in each participant's local time; the hold, invitation, or booking link the user chose; and the read-back confirmation of any event created or changed (final local time, timezone, guests).
+- Homes: the calendar and account that already hold the event; proposals live in the message the user sends until someone accepts.
+- Formats: times always stated with their timezone and checked across any daylight-saving change between today and the event.
+- Verification: the event is read back after every write; an uncertain write is re-read before any retry, and a sent invitation is never reported as an acceptance.
+- Failure output: the named unchecked calendar or person — never a time proposed as if every calendar had been read.

@@ -83,3 +83,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `device-
 - Both delete-all operations remove the selected source from local storage across all sources: cached records, source-ledger payloads, upload staging and sync state. They preserve pairing and every other data source.
 - Do not enumerate record identifiers to perform a deletion; the delete-all operation for the named source is the whole action.
 - A later sync can store new records for a deleted source, so describe deletion as removing the current local copy, not as a permanent block.
+
+## Guardrails
+
+- Preconditions: the request is for the local cached copy (a live read is impossible or the user asked for the cache), and results are read fresh in this turn.
+- Forbidden: answering from memory or an earlier turn's results; inferring sensitive attributes from contacts, locations, or metadata; showing fields the request does not need; enumerating record identifiers to perform a deletion.
+- Stop conditions: a match whose plausible-match set is incomplete, or a spoken-name collision the evidence cannot separate — stop and ask a clarifying question rather than selecting.
+- user-escalation: deleting the local copy of a source is the user's explicit act, named per source; nothing here contacts or mutates paired hardware.
+
+## Outputs
+
+- Artefacts: the ranked contact or calendar results, each carrying its source identifier and display name, its match evidence (match class, matched and total tokens), and its sync-freshness fields; for a deletion, the named source whose local copy was removed.
+- Homes: the conversation with the user; the data itself stays in the local cache this skill reads — nothing is written back except an approved deletion.
+- Formats: only the fields the request needs; times in the result's own tagged forms (local, universal-time, and display timezone), never re-derived.
+- Verification: completeness is judged from reported cache coverage, separately from paging; an empty result is reported as authoritative only when coverage is complete.
+- Failure output: the named incomplete coverage or ambiguous match — never a selected contact the evidence did not settle.

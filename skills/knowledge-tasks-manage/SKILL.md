@@ -90,3 +90,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `task-ma
   separate message, so the history stays in one place.
 - For an important task whose date keeps slipping, offer a calendar
   time block as the corrective.
+
+## Guardrails
+
+- Preconditions: the person's own task store is reachable and searched before a task is claimed absent or created new.
+- Forbidden: inventing a due date, owner, or priority the user never set; counting a planned session of work as done; changing many tasks at once without confirmation.
+- Stop conditions: the store cannot be checked — stop rather than reporting a task as missing or complete on no evidence.
+- user-escalation: dropping, delegating, or bulk-changing commitments is proposed to the user, never applied silently.
+
+## Outputs
+
+- Artefacts: the captured or updated task (action-first title, due date, owner, priority, recurrence as set), and the workload review led by overdue and due-soon work, then blocked and next-step-less tasks.
+- Homes: the person's own task store; coordination notes live as comments on the task itself, not in separate messages.
+- Formats: the store's own fields; dates reasoned in the user's timezone.
+- Verification: the store is searched before a task is created or reported missing, and moves between stores are spot-checked for dates, recurrence, and assignees.
+- Failure output: the named unreachable store or unset field — never an invented date, owner, or completion.

@@ -101,3 +101,18 @@ in-memory data are evicted."
 Method adapted clean-room from KnowifyLab/Understand-Anything (MIT; the tool itself is not adapted — TypeScript plugin, paid cloud upsell, symlink installer), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 Two-layer rule for explaining an unfamiliar codebase: first pass is mechanical — enumerate files, definitions, imports and call edges with a parser/LSP-grade tool and treat that enumeration as the only structural truth. The explanatory pass may attach plain-language summaries, domain names and a guided reading order to those nodes, but may not add a node or an edge the first pass did not produce. When the codebase changes, re-derive only the changed files' neighbourhood and re-label that; a full re-read is for first contact only. If a claim about structure cannot be traced to the mechanical pass, it is presented as a hypothesis, not a fact.
+
+## Guardrails
+
+- Preconditions: the body of work itself — the subsystem, change, or codebase — is investigated directly before explaining; nothing is explained from a summary of it.
+- Forbidden: changing the work being explained (this skill teaches, it does not modify); padding the account past the smallest complete statement and its mechanism layer; presenting inference about intent as the authors' recorded reason.
+- Stop conditions: a part of the mechanism that cannot be verified in the work itself — name it as unverified rather than filling it in plausibly.
+- user-escalation: none in the ordinary run — the deliverable is the explanation; any follow-on change is a separate task the user commissions.
+
+## Outputs
+
+- Artefacts: the explanation itself — one plain account that opens with the smallest complete statement of what the thing is, then gives the mechanism layer (how it works, and why it is built that way) in the same reply, built up in steps the reader can follow.
+- Homes: the conversation with the user; this skill writes nothing into the codebase it explains.
+- Formats: plain language first, with the real terms named as they are introduced; worked build-up steps over a survey of files.
+- Verification: every mechanism claim is checked in the work itself during the investigation; parts that could not be verified are named as unverified in the account.
+- Failure output: the named gap in the investigation — never a plausible-sounding mechanism the code does not show.

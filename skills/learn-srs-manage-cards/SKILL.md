@@ -4,6 +4,7 @@ license: MIT
 description: >
   Operate the user's Anki collection through AnkiConnect — the project's spaced-repetition practice for keeping studied material recallable over the long term. Cards carry definitions, terms, and facts the user has studied; Anki's scheduler brings each card back for review at expanding intervals, timed to when recall of it is fading, and the grade recorded at each review sets the next interval — days, then weeks, then months — so material prepared for a test or a course is still recallable long after it was first learned. Create and edit notes and flashcards, list, search, update, or delete decks and notes, and work through the cards scheduled as due, recording a grade for each card reviewed. The artefact changed is the Anki database — decks, notes, and card scheduling state. Not tutoring or teaching a topic, not course study notes, and not any other app's saved lists: use when the ask names Anki, decks, notes, or due cards, or asks for this spaced-review practice itself.
 metadata:
+compatibility: Requires Anki desktop running with the AnkiConnect add-on (API version 6) at http://localhost:8765, and the Anki Markdown add-on's note types for markdown cards (stock Anki Basic types are the named fallback); scripts/anki.sh is the only route to the collection.
 ---
 
 # Anki Cards — Author, Manage, Review (project)
@@ -155,3 +156,18 @@ action was shown in full and explicitly approved before it ran; and
 the run report names the deck, the note type actually used, how many
 notes were added / updated / deleted / rated, and any fallback or
 failure encountered.
+
+## Guardrails
+
+- Preconditions: both prerequisites are checked first — Anki desktop running with AnkiConnect enabled, and the note types the card needs present (or the stock-Anki fallback named); the user approves card changes as the skill's own CRITICAL section requires.
+- Forbidden: writing to the collection through any route other than scripts/anki.sh; inventing card content the studied material does not support; deleting decks or notes outside the operation the user asked for.
+- Stop conditions: AnkiConnect does not answer at http://localhost:8765 — stop and name the missing prerequisite; no partial write is reported as done.
+- user-escalation: bulk edits and deletions of existing notes are the user's explicit acts, confirmed before they run.
+
+## Outputs
+
+- Artefacts: the notes and cards created or edited in the user's Anki collection, the deck and note listings or search results asked for, and the review session's recorded grades — each grade setting the card's next interval under Anki's scheduler.
+- Homes: the user's Anki database, reached only through AnkiConnect via scripts/anki.sh; this skill keeps no copy of the collection.
+- Formats: the Anki Markdown note types (Front/Back, Cloze) where installed, else the stock Basic types under the named fallback; note and card IDs are the numeric IDs AnkiConnect returns.
+- Verification: writes are read back through AnkiConnect (the note or deck as stored) before they are reported; a review is complete only when every due card worked was graded.
+- Failure output: the named missing prerequisite or failed action — never a card reported created that Anki does not hold.

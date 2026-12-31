@@ -297,3 +297,11 @@ executed. In State B, state clearly in the report header that no
 SkillSpector scan ran, then give the semantic-only verdict with its
 lower confidence named. The manual line is the interim control of
 STANDARDS A1; it is never a scan and never closes the scanner leg.
+
+## Outputs
+
+- Artefacts: the review report in the Report Style form — the verdict (ADAPT / ADOPT-VERBATIM / REFERENCE / REJECT), the SkillSpector line (pinned version and report path, or the verbatim `SkillSpector: NOT RUN (STANDARDS A1)`), the risk line where a scan ran, and the semantic-review findings behind the verdict.
+- Homes: the conversation with the user, and the intake record of the programme that commissioned the review; no skill under review is installed by this skill.
+- Formats: the report template this skill carries; the two states (scan ran / scan not run) are never blended in one report.
+- Verification: every claim about the reviewed skill traces to its source files or the scan report; the Tier-1 gate status is stated as it stands, never as closed by the semantic review.
+- Failure output: the named gap — an unreadable artefact, an unpinned scanner, or an unresolved claim — never a verdict the evidence does not carry.

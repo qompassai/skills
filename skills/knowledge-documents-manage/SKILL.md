@@ -76,3 +76,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `documen
 - Check the actual output, including its page or slide layout. After creating or editing a PDF, read every rendered page and check that nothing is misaligned, cramped or hard to read.
 - Before replying on a review, recheck every key claim against the extracted evidence. A successful extraction does not prove the interpretation is right.
 - Check build status for an unfinished build, export through the supported export route, and return the finished file.
+
+## Guardrails
+
+- Preconditions: the existing file is found before another copy is made, and the format is chosen for what the reader will do with the file.
+- Forbidden: claiming anything not extracted or seen on a rendered page; treating a failed extraction as absence of information; editing a cloud document by download-and-rebuild where that would lose comments, tracked changes, or live formulas.
+- Stop conditions: pages or sections that could not be read — stop short of conclusions that rest on them and name what was not checked.
+- user-escalation: uploading a file to an online service is used only where the operation cannot be done locally and the upload fits the user's request.
+
+## Outputs
+
+- Artefacts: the finished file in the chosen format with its editable source kept; for a review, the answer led by its findings, each tied to a file and its page, section, slide, or cell.
+- Homes: the file's existing home, or the place the user named; extraction evidence lives in the task's own output directory until the answer is delivered.
+- Formats: word-processing for text still being edited, PDF for fixed layout, spreadsheet for numbers that will change, deck for a slide story, plain structured text for easy revision.
+- Verification: consequential names, numbers, dates, calculations, and links rechecked against the source, and every rendered page of a created or edited PDF read before delivery.
+- Failure output: the named unreadable part and what could not be checked — never a claim resting on pages that were not read.

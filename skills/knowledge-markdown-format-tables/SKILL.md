@@ -1,6 +1,7 @@
 ---
 name: knowledge-markdown-format-tables
 description: "Align GitHub-flavoured markdown tables by display width in plain-text contexts: find table blocks, validate them, recompute column widths by display width (markup stripped, code-span contents kept, East-Asian wide characters counted double), and re-pad cells honouring the separator row's alignment. Stdlib-only Python, no state. Use when records or reports need aligned markdown tables, or a table renders ragged in a monospace context. Explicitly NOT an MCP tool: no state, no enforcement, no daemon."
+compatibility: Requires python3 (standard library only) to run scripts/md_table_format.py; no network, no state, and no third-party packages.
 ---
 
 # Markdown Table Format
@@ -50,3 +51,11 @@ state, no enforcement, no daemon, no multi-client reach).
   characters as 2.
 - Minimum column width is 3; alignment comes from the separator row
   (left default, right, center).
+
+## Outputs
+
+- Artefacts: the re-padded table block — every cell aligned to its column's display width, honouring the separator row's alignment; blocks that fail validation pass through byte-unchanged.
+- Homes: the file or text the caller supplied, edited in place; the formatter keeps no copy and no state.
+- Formats: GitHub-flavoured markdown; widths computed by display width (markup stripped, code-span contents kept, East-Asian wide characters counted double).
+- Verification: the skill's own tests under tests/ cover the width and alignment rules; a block the validator rejects is returned unchanged, which is itself the checkable result.
+- Failure output: the unchanged block — never a mangled table, and never prose rewritten as a table.
