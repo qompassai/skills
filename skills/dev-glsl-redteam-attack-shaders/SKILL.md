@@ -1,18 +1,21 @@
 ---
 name: dev-glsl-redteam-attack-shaders
 description: >-
-  Red-team the user's own GLSL shaders: adversarial testing with hostile uniforms and inputs, NaN and Inf propagation, precision and driver-divergence abuse, unbounded loops and oversized dispatches, and divergent-flow derivative attacks — under authorised-work bounds, with evidence discipline (reproduction, driver and tool versions, minimal failing case). Composes the security engagement family. Use when attacking an project shader, pass, or pipeline before it ships, or hardening one after a hang, black-frame, or cross-driver divergence report. Trigger keywords: shader red team, hostile uniforms, NaN propagation, driver divergence, GPU hang.
+  Red-team the Owner's own GLSL shaders: adversarial testing with hostile uniforms and inputs, NaN and Inf propagation, precision and driver-divergence abuse, unbounded loops and oversized dispatches, and divergent-flow derivative attacks — under authorised-work bounds, with evidence discipline (reproduction, driver and tool versions, minimal failing case). Composes the security engagement family. Use when attacking an estate shader, pass, or pipeline before it ships, or hardening one after a hang, black-frame, or cross-driver divergence report. Trigger keywords: shader red team, hostile uniforms, NaN propagation, driver divergence, GPU hang.
 license: MIT
+compatibility: >
+  Requires the Owner's own GLSL shaders as targets, the Khronos toolchain (glslangValidator, glslc, spirv-val) for contract checks, and a stated recovery plan for hang-class probes (watchdog timeout, separate device, or a losable session). No attack runs on a machine whose session the Owner is using, and none against a shared or production service.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# GLSL red team — attack the user's own shaders
+# GLSL red team — attack the Owner's own shaders
 
-One job: break the project's own shaders before a driver, a hostile
+One job: break the estate's own shaders before a driver, a hostile
 input, or a user's machine does. This is adversarial testing of the
-user's own code under authorised work only — the sheepdog posture:
-attack your own flock's fences, on the project's own hardware and
+Owner's own code under authorised work only — the sheepdog posture:
+attack your own flock's fences, on the estate's own hardware and
 projects, and leave evidence a defender can act on. It composes the
 engagement family (`security-redteam-hackerone-run`,
 `security-engagement-govern-run`, `security-source-first-audit-run`)
@@ -26,7 +29,7 @@ tests; the defensive test set itself belongs to
 Own shaders, own pipelines, own hardware. Studied or third-party
 shader text is read statically only, never executed to "see what it
 does". No attack runs against a shared or production service, no
-GPU-hang probe runs on a machine whose session the user is using,
+GPU-hang probe runs on a machine whose session the Owner is using,
 and every hang-class probe runs with a stated recovery plan (watchdog
 timeout, separate device, or a session that can be lost).
 
@@ -116,8 +119,22 @@ probes load only with their recovery plan stated.
   a single driver cannot see it. Catch: the declared matrix or an
   explicit untested-driver residual.
 - **Hang probes on the live session** — a device reset that takes the
-  user's work with it. Catch: isolated device/session, recovery plan
+  Owner's work with it. Catch: isolated device/session, recovery plan
   stated before the probe.
 - **Findings without reproduction** — an anecdote is not evidence.
   Catch: the record reproduces it, or it is labelled suspicion.
 
+## Guardrails
+
+- Preconditions: the engagement is scoped before attacking — target shaders, surfaces in scope, isolation, and stop conditions recorded — and every attack runs against the Owner's own shaders on estate hardware.
+- Forbidden: executing studied or third-party shader text to see what it does (static reading only); attacking a live service, another user's session, or a third-party build; reporting a code-reading hypothesis as a finding without a reproduction on the named driver.
+- Stop conditions: an attack would touch anything outside the recorded scope — the engagement stops there; a finding that does not reproduce from its record (input, versions, source hash) is withdrawn to a suspicion.
+- Owner-escalation acts: extending scope to any networked or third-party target, and accepting a confirmed finding as a known risk, are the Owner's acts; this skill attacks only the Owner's own shaders inside the recorded scope.
+
+## Outputs
+
+- Artefacts: the engagement report — confirmed findings each with its reproduction record (input, driver and tool versions, source hash, minimal failing case), the contract-claim coverage (claims attacked over total, untested named with reasons), and the post-cure retest record.
+- Homes: the calling lane's record home; attack artefacts with the report, never in the target project's tree.
+- Formats: one scripted attack per contract claim, re-runnable against a named source hash and driver; coverage reported as counted fractions, not adjectives.
+- Verification: the Gate: every contract claim has an attack mapped or is named untested with its reason, each finding reproduces from its record on the named driver, and each accepted cure is re-attacked with the original input and now fails for the stated reason.
+- Failure output: an unreproduced item reported as a suspicion with its hypothesis named — never promoted to a finding on a class name alone.

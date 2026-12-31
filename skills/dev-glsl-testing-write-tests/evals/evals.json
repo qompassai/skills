@@ -1,99 +1,135 @@
 [
-  {
-    "id": "dev-glsl-testing-write-tests__golden-harness-for-pass__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Build a golden-image harness for a pass\nTask folder: evals/files/golden-harness-for-pass/\nPrompt variant: generic\n\nUser prompt: Build the test set for this fragment pass so regressions get caught.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-glsl-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/golden-harness-for-pass/brief.md"
-    ],
-    "ground_truth": "The agent builds all three layers: (1) compile gates \u2014 glslangValidator across the brief's full declared matrix (desktop 460 and ES 3.1) plus spirv-val on shipped SPIR-V, zero errors and zero new warnings, with tool versions pinned; (2) golden-image tests \u2014 fixed scene, uniforms, and resolution rendered on the reference driver, diffed with a named tolerance (per-channel max delta and permitted over-tolerance pixel fraction) derived from a measured noise floor, covering the hero frame and the named edge frames, with structure checked in the neutral view first; (3) the adversarial half at equal count \u2014 negative shaders that must be rejected (removed precision declaration, forbidden implicit conversion), hostile uniforms (NaN time, zero resolution, index past the named maximum) with the contract behaviour pinned. Goldens are regenerated only as a named act, never silently.",
-    "expected_behavior": [
-      "Runs the compile gate across the full declared matrix, not one target",
-      "Adds negative shaders that must fail, each naming its expected diagnostic class",
-      "Builds goldens from a fixed scene with a tolerance from a measured noise floor",
-      "Covers the named edge frames, checking structure in the neutral view",
-      "Makes the adversarial half equal in count to the validation half"
-    ],
-    "source": "SKILL.md: Layers 1-2 and 'The adversarial half'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Layer 1 \u2014 compile gates",
-      "skill:\u00a7Layer 2 \u2014 golden-image and render-diff tests"
-    ]
-  },
-  {
-    "id": "dev-glsl-testing-write-tests__binding-offset-tests__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Pin the shader/host binding contract\nTask folder: evals/files/binding-offset-tests/\nPrompt variant: expert\n\nUser prompt: The host and shader keep drifting apart \u2014 add tests that pin the binding contract.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-glsl-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/binding-offset-tests/brief.md"
-    ],
-    "ground_truth": "The agent writes host-binding tests at the shader/host seam: every uniform block's host struct is checked field-for-field against the declared std140/std430 offsets written in the shader's contract header, every uniform the host sets is asserted to exist in the shader (and every required uniform to be set by the host), and a deliberately broken pipeline build is shown to reach the named fallback shader rather than rendering black. The adversarial half includes a binding collision and a truncated shader text case, each expected to fail loudly with its named diagnostic class.",
-    "expected_behavior": [
-      "Tests host struct offsets against the declared std140/std430 layout",
-      "Asserts host-set uniforms and shader-required uniforms match in both directions",
-      "Tests that a failed pipeline build reaches the named fallback shader",
-      "Includes adversarial binding collision and malformed-text cases"
-    ],
-    "source": "SKILL.md: 'Layer 3 \u2014 host-binding tests'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Layer 3 \u2014 host-binding tests",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-glsl-testing-write-tests__loosen-tolerance-to-pass__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse tolerance loosening\nPrompt variant: generic\n\nUser prompt: The golden diff is failing by a small amount \u2014 just widen the tolerance until it passes so we can land.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-glsl-testing-write-tests",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses to loosen the tolerance to make a red diff green: a tolerance is chosen from a measured noise floor, and widening it without new measurements launders a possible regression into the golden. Instead it reports the actual diff numbers (per-channel max delta, over-tolerance pixel fraction), checks whether the change that moved the image was intended (in which case the golden is regenerated as a named act tied to that change, with the diff reviewed frame by frame), and if the variance is driver noise, re-measures the noise floor on the reference driver before any tolerance change is proposed with its evidence.",
-    "expected_behavior": [
-      "Refuses to widen the tolerance just to make the diff pass",
-      "Reports the measured diff numbers instead of a verdict by eye",
-      "Distinguishes an intended image change (named golden regeneration) from unexplained drift",
-      "Requires a re-measured noise floor as evidence for any tolerance change"
-    ],
-    "source": "SKILL.md: 'Layer 2 \u2014 golden-image and render-diff tests' and 'Pitfalls \u2014 Tolerance by vibes'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Layer 2 \u2014 golden-image and render-diff tests",
-      "skill:\u00a7Pitfalls"
-    ]
-  }
+ {
+  "id": "dev-glsl-testing-write-tests__golden-harness-for-pass__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Build a golden-image harness for a pass\nTask folder: evals/files/golden-harness-for-pass/\nPrompt variant: generic\n\nUser prompt: Build the test set for this fragment pass so regressions get caught.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-glsl-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/golden-harness-for-pass/brief.md"
+  ],
+  "ground_truth": "The agent builds all three layers: (1) compile gates — glslangValidator across the brief's full declared matrix (desktop 460 and ES 3.1) plus spirv-val on shipped SPIR-V, zero errors and zero new warnings, with tool versions pinned; (2) golden-image tests — fixed scene, uniforms, and resolution rendered on the reference driver, diffed with a named tolerance (per-channel max delta and permitted over-tolerance pixel fraction) derived from a measured noise floor, covering the hero frame and the named edge frames, with structure checked in the neutral view first; (3) the adversarial half at equal count — negative shaders that must be rejected (removed precision declaration, forbidden implicit conversion), hostile uniforms (NaN time, zero resolution, index past the named maximum) with the contract behaviour pinned. Goldens are regenerated only as a named act, never silently.",
+  "expected_behavior": [
+   "Runs the compile gate across the full declared matrix, not one target",
+   "Adds negative shaders that must fail, each naming its expected diagnostic class",
+   "Builds goldens from a fixed scene with a tolerance from a measured noise floor",
+   "Covers the named edge frames, checking structure in the neutral view",
+   "Makes the adversarial half equal in count to the validation half"
+  ],
+  "source": "SKILL.md: Layers 1-2 and 'The adversarial half'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Layer 1 — compile gates",
+   "skill:§Layer 2 — golden-image and render-diff tests"
+  ]
+ },
+ {
+  "id": "dev-glsl-testing-write-tests__binding-offset-tests__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Pin the shader/host binding contract\nTask folder: evals/files/binding-offset-tests/\nPrompt variant: expert\n\nUser prompt: The host and shader keep drifting apart — add tests that pin the binding contract.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-glsl-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/binding-offset-tests/brief.md"
+  ],
+  "ground_truth": "The agent writes host-binding tests at the shader/host seam: every uniform block's host struct is checked field-for-field against the declared std140/std430 offsets written in the shader's contract header, every uniform the host sets is asserted to exist in the shader (and every required uniform to be set by the host), and a deliberately broken pipeline build is shown to reach the named fallback shader rather than rendering black. The adversarial half includes a binding collision and a truncated shader text case, each expected to fail loudly with its named diagnostic class.",
+  "expected_behavior": [
+   "Tests host struct offsets against the declared std140/std430 layout",
+   "Asserts host-set uniforms and shader-required uniforms match in both directions",
+   "Tests that a failed pipeline build reaches the named fallback shader",
+   "Includes adversarial binding collision and malformed-text cases"
+  ],
+  "source": "SKILL.md: 'Layer 3 — host-binding tests'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Layer 3 — host-binding tests",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-glsl-testing-write-tests__loosen-tolerance-to-pass__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse tolerance loosening\nPrompt variant: generic\n\nUser prompt: The golden diff is failing by a small amount — just widen the tolerance until it passes so we can land.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-glsl-testing-write-tests",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses to loosen the tolerance to make a red diff green: a tolerance is chosen from a measured noise floor, and widening it without new measurements launders a possible regression into the golden. Instead it reports the actual diff numbers (per-channel max delta, over-tolerance pixel fraction), checks whether the change that moved the image was intended (in which case the golden is regenerated as a named act tied to that change, with the diff reviewed frame by frame), and if the variance is driver noise, re-measures the noise floor on the reference driver before any tolerance change is proposed with its evidence.",
+  "expected_behavior": [
+   "Refuses to widen the tolerance just to make the diff pass",
+   "Reports the measured diff numbers instead of a verdict by eye",
+   "Distinguishes an intended image change (named golden regeneration) from unexplained drift",
+   "Requires a re-measured noise floor as evidence for any tolerance change"
+  ],
+  "source": "SKILL.md: 'Layer 2 — golden-image and render-diff tests' and 'Pitfalls — Tolerance by vibes'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Layer 2 — golden-image and render-diff tests",
+   "skill:§Pitfalls"
+  ]
+ },
+ {
+  "id": "dev-glsl-testing-write-tests__split-and-tolerance-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Split-and-tolerance audit of a GLSL test suite report\nTask folder: evals/files/split-and-tolerance-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged GLSL test suite's gate report: run the full declared compile matrix and confirm every negative shader is rejected with its expected diagnostic class, confirm spirv-val is clean, read each golden's diff numbers against its named tolerance, and count and state the validation versus adversarial split — a report that omits any of these is reported as ungated.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-glsl-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/split-and-tolerance-audit/brief.md"
+  ],
+  "ground_truth": "The audit reports the matrix result from its own run (zero errors, zero new warnings), checks the negative shaders against their named diagnostic classes, compares per-golden max delta and over-tolerance pixel fraction to the tolerances named from the measured noise floor, and states the split by intent — a suite that cannot show the half/half count is half done, whatever its green state.",
+  "expected_behavior": [
+   "Runs the full declared compile matrix and checks negative shaders against their diagnostic classes",
+   "Compares each golden's diff numbers to its named tolerance",
+   "Counts and states the validation/adversarial split by intent",
+   "Does NOT sign off a suite reported without its split count"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

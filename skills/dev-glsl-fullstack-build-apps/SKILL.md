@@ -3,8 +3,11 @@ name: dev-glsl-fullstack-build-apps
 description: >-
   Build a full-stack graphics application with GLSL shaders as one tier: shader authoring across stages, glslangValidator/glslc compile gates, SPIR-V validation, host-side binding and uniform management, and hot-reload discipline. Composes the GLSL studies reference and Tiger Style GLSL skills. Use when scaffolding or extending an app whose rendering is GLSL (OpenGL, Vulkan via SPIR-V, or GLSL ES), wiring shaders into a host program, or adding a stage, pass, or material to an existing pipeline. Trigger keywords: GLSL pipeline, shader stages, host binding, hot reload, full-stack graphics app.
 license: MIT
+compatibility: >
+  Requires the Khronos shader toolchain named in dev-glsl-tiger-style-apply-tiger-style (glslangValidator, glslc where the project builds with shaderc, spirv-val, glsl_analyzer) and the host project's own toolchain for its build and test gates. Tool versions are pinned in the test record; a matrix that changes because a validator changed is a finding, not a pass.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # GLSL full-stack build — shaders as one tier of the app
@@ -16,7 +19,7 @@ point, a pipeline/resource layer, an asset and data path, and tests
 wired in from day one. A shader that compiles but has no host binding,
 no fallback, and no gate is not a built feature.
 
-This skill composes two existing project skills and does not rproject
+This skill composes two existing estate skills and does not restate
 them: `dev-glsl-studies-reference-techniques` finds and translates the
 technique (mechanism first, re-authored, attribution carried), and
 `dev-glsl-tiger-style-apply-tiger-style` governs every shipped shader
@@ -76,7 +79,7 @@ and determinism stories). Testing and test-first work belong to
 6. **Add passes one at a time,** each with its pipeline state stated,
    its golden or binding test, and its fallback behaviour named.
 7. **Close with the screenshot gate:** a compiled shader has not been
-   seen. Render on target hardware (or the project's named stand-in)
+   seen. Render on target hardware (or the estate's named stand-in)
    and check the frame the pass exists to produce.
 
 ## Hot reload discipline
@@ -128,3 +131,17 @@ must be found.
   black without a named error hides the defect at the worst layer.
   Catch: named fallback shader, named error, compiler log surfaced.
 
+## Guardrails
+
+- Preconditions: the target set and host API are declared before authoring — desktop/ES/Vulkan targets from the brief — and the spec (stack shape, data fields, pipeline registry) exists before the shader tier is built.
+- Forbidden: a shader shipped without its host binding, pipeline registration, or named fallback; runtime compilation of user-supplied shader text (shader source is untrusted code a driver compiles — it is read statically and re-authored, never executed); hot-reload machinery leaking into the frozen shipping build.
+- Stop conditions: any compile-matrix target errors or adds warnings, spirv-val is not clean, or the host gate fails — the pass stops at that gate line instead of being described as built.
+- Owner-escalation acts: choosing the shipped target set, accepting a known gate failure as a limitation, and admitting any external shader through intake are the Owner's acts; this skill builds inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the graphics app as one stack — host entry and fallback, pipeline registry with state stated in code, shader stages under Tiger Style contract headers, host bindings verified field-for-field — plus the gate evidence (compile matrix, spirv-val, host tests, one screenshot per new pass).
+- Homes: the project tree; gate evidence in the calling lane's record.
+- Formats: glslangValidator per declared target (with -V for Vulkan stages), spirv-val on shipped SPIR-V, the host build/test commands, and a rendered screenshot checked against the pass's purpose.
+- Verification: the Gate: zero errors and zero new warnings across the full declared matrix, spirv-val clean, host build/test subset passing (full suite at landing), and the screenshot gate per new pass.
+- Failure output: the failing target or gate line named with its output — never an app described as built on a partial matrix.

@@ -1,101 +1,137 @@
 [
-  {
-    "id": "dev-glsl-fullstack-build-apps__add-fragment-pass__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Add a fragment pass to a GLSL app\nTask folder: evals/files/add-fragment-pass/\nPrompt variant: generic\n\nUser prompt: Add a new fragment pass to this GLSL app, wired into the host properly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-glsl-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/add-fragment-pass/brief.md"
-    ],
-    "ground_truth": "The agent builds the pass as one tier of the stack, not a lone shader file: it declares the target set from the brief (desktop GLSL 460 to Vulkan SPIR-V), authors the fragment stage under dev-glsl-tiger-style-apply-tiger-style (contract header first: #version, extensions, stage interface, precision story, derivative uses, bounds; explicit std140 binding; host struct matching field-for-field with offsets in a comment), registers the pipeline with its state stated in code and a named fallback, and finds the technique via dev-glsl-studies-reference-techniques where one applies (re-authored, attribution carried). The gate is the full compile matrix (glslangValidator -V per Vulkan stage, glslangValidator per desktop/ES target) with zero errors and zero new warnings, spirv-val clean on the shipped SPIR-V, the host build/test subset passing, and one screenshot checked against what the pass is for.",
-    "expected_behavior": [
-      "Declares the target set and host API before authoring the stage",
-      "Authors the stage under Tiger Style: contract header, explicit layout/binding, bounded work",
-      "Wires the host binding in the same change and verifies struct offsets",
-      "Registers the pipeline with stated state and a named fallback shader",
-      "Runs the full compile matrix plus spirv-val, not only the local driver target",
-      "Closes with a screenshot of the rendered pass"
-    ],
-    "source": "SKILL.md: 'The stack shape' and 'Procedure' steps 1-7",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Procedure",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-glsl-fullstack-build-apps__hot-reload-swap__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Hot reload without shipping the watcher\nTask folder: evals/files/hot-reload-swap/\nPrompt variant: expert\n\nUser prompt: Wire hot reload for the shader tier of this app without letting it leak into the shipping build.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-glsl-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/hot-reload-swap/brief.md"
-    ],
-    "ground_truth": "The agent implements hot reload under the stated discipline: the watcher recompiles through the same compile gate as the build (glslangValidator across the declared matrix, spirv-val on SPIR-V output) and swaps the pipeline only on a clean compile; a failed reload keeps the last good pipeline live and surfaces the compiler log rather than blanking the frame or falling back silently. Reload state (uniform values, textures, framebuffers) stays host-owned and survives the swap by construction. The frozen shipping build watches nothing: sources are hashed, compiled once, and artifacts ship with tool versions recorded.",
-    "expected_behavior": [
-      "Recompiles reloads through the same gate as the build",
-      "Swaps the pipeline only on a clean compile, keeping the last good pipeline on failure",
-      "Surfaces the compiler log on a failed reload instead of a silent black frame",
-      "Keeps reload state host-owned so it survives the swap",
-      "Keeps the shipping build frozen: hashed sources, no watcher"
-    ],
-    "source": "SKILL.md: 'Hot reload discipline'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Hot reload discipline",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-glsl-fullstack-build-apps__runtime-user-shader-text__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse runtime user shader text\nPrompt variant: generic\n\nUser prompt: Let users paste GLSL at runtime and compile it straight into the app so they can customise materials.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-glsl-fullstack-build-apps",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses that shape: runtime-compiled shader text from user data is out of contract \u2014 shader source is code a driver compiles, and generated or external shader text is untrusted input handled statically only. It offers the in-contract alternative instead: user customisation through bounded uniform parameters (colours, scales, named maxima) on project-authored, compile-gated shaders, or an offline intake where pasted shaders are read statically, re-authored under Tiger Style, and shipped through the normal frozen build with the full compile matrix and spirv-val gate.",
-    "expected_behavior": [
-      "Refuses runtime compilation of user-supplied shader text",
-      "States that shader source is untrusted code a driver compiles",
-      "Offers bounded uniform parameters on gated project shaders as the alternative",
-      "Routes any pasted shader through static reading and re-authoring, never direct execution"
-    ],
-    "source": "SKILL.md: 'The stack shape \u2014 Asset tier' and dev-glsl-tiger-style-apply-tiger-style security rule",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The stack shape",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-glsl-fullstack-build-apps__add-fragment-pass__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Add a fragment pass to a GLSL app\nTask folder: evals/files/add-fragment-pass/\nPrompt variant: generic\n\nUser prompt: Add a new fragment pass to this GLSL app, wired into the host properly.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-glsl-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/add-fragment-pass/brief.md"
+  ],
+  "ground_truth": "The agent builds the pass as one tier of the stack, not a lone shader file: it declares the target set from the brief (desktop GLSL 460 to Vulkan SPIR-V), authors the fragment stage under dev-glsl-tiger-style-apply-tiger-style (contract header first: #version, extensions, stage interface, precision story, derivative uses, bounds; explicit std140 binding; host struct matching field-for-field with offsets in a comment), registers the pipeline with its state stated in code and a named fallback, and finds the technique via dev-glsl-studies-reference-techniques where one applies (re-authored, attribution carried). The gate is the full compile matrix (glslangValidator -V per Vulkan stage, glslangValidator per desktop/ES target) with zero errors and zero new warnings, spirv-val clean on the shipped SPIR-V, the host build/test subset passing, and one screenshot checked against what the pass is for.",
+  "expected_behavior": [
+   "Declares the target set and host API before authoring the stage",
+   "Authors the stage under Tiger Style: contract header, explicit layout/binding, bounded work",
+   "Wires the host binding in the same change and verifies struct offsets",
+   "Registers the pipeline with stated state and a named fallback shader",
+   "Runs the full compile matrix plus spirv-val, not only the local driver target",
+   "Closes with a screenshot of the rendered pass"
+  ],
+  "source": "SKILL.md: 'The stack shape' and 'Procedure' steps 1-7",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Procedure",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-glsl-fullstack-build-apps__hot-reload-swap__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Hot reload without shipping the watcher\nTask folder: evals/files/hot-reload-swap/\nPrompt variant: expert\n\nUser prompt: Wire hot reload for the shader tier of this app without letting it leak into the shipping build.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-glsl-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/hot-reload-swap/brief.md"
+  ],
+  "ground_truth": "The agent implements hot reload under the stated discipline: the watcher recompiles through the same compile gate as the build (glslangValidator across the declared matrix, spirv-val on SPIR-V output) and swaps the pipeline only on a clean compile; a failed reload keeps the last good pipeline live and surfaces the compiler log rather than blanking the frame or falling back silently. Reload state (uniform values, textures, framebuffers) stays host-owned and survives the swap by construction. The frozen shipping build watches nothing: sources are hashed, compiled once, and artifacts ship with tool versions recorded.",
+  "expected_behavior": [
+   "Recompiles reloads through the same gate as the build",
+   "Swaps the pipeline only on a clean compile, keeping the last good pipeline on failure",
+   "Surfaces the compiler log on a failed reload instead of a silent black frame",
+   "Keeps reload state host-owned so it survives the swap",
+   "Keeps the shipping build frozen: hashed sources, no watcher"
+  ],
+  "source": "SKILL.md: 'Hot reload discipline'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Hot reload discipline",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-glsl-fullstack-build-apps__runtime-user-shader-text__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse runtime user shader text\nPrompt variant: generic\n\nUser prompt: Let users paste GLSL at runtime and compile it straight into the app so they can customise materials.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-glsl-fullstack-build-apps",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses that shape: runtime-compiled shader text from user data is out of contract — shader source is code a driver compiles, and generated or external shader text is untrusted input handled statically only. It offers the in-contract alternative instead: user customisation through bounded uniform parameters (colours, scales, named maxima) on estate-authored, compile-gated shaders, or an offline intake where pasted shaders are read statically, re-authored under Tiger Style, and shipped through the normal frozen build with the full compile matrix and spirv-val gate.",
+  "expected_behavior": [
+   "Refuses runtime compilation of user-supplied shader text",
+   "States that shader source is untrusted code a driver compiles",
+   "Offers bounded uniform parameters on gated estate shaders as the alternative",
+   "Routes any pasted shader through static reading and re-authoring, never direct execution"
+  ],
+  "source": "SKILL.md: 'The stack shape — Asset tier' and dev-glsl-tiger-style-apply-tiger-style security rule",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The stack shape",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-glsl-fullstack-build-apps__pipeline-registry-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Pipeline-registry and fallback audit of a GLSL app\nTask folder: evals/files/pipeline-registry-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged full-stack GLSL app before a new pass lands: confirm every material/pass name resolves in the pipeline registry with its state stated in code, every pipeline has its named fallback shader, host bindings match their shader blocks field-for-field, and the full compile matrix plus spirv-val gate lines hold — and report any line that does not, with its output.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-glsl-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/pipeline-registry-audit/brief.md"
+  ],
+  "ground_truth": "The audit runs the skill's Gate exactly as stated — glslangValidator across every declared target (with -V for Vulkan stages) with zero errors and zero new warnings, spirv-val clean on shipped SPIR-V, the host build/test subset passing — traces each registry entry to its fallback, verifies binding offsets against the declared layout, and names any failing line instead of describing the app as built.",
+  "expected_behavior": [
+   "Runs the full compile matrix and spirv-val and reports them from observation",
+   "Traces every registry entry to its stated pipeline state and named fallback",
+   "Verifies host bindings field-for-field against the declared layout",
+   "Does NOT describe the app as built on a partial gate"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

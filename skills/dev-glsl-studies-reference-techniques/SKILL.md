@@ -1,15 +1,15 @@
 ---
 name: dev-glsl-studies-reference-techniques
 description: >
-  glsl-studies corpus (gokayfem/glsl-studies, MIT), project shader
+  glsl-studies corpus (gokayfem/glsl-studies, MIT), estate shader
   study library: 1,000 animated GLSL ES 3.00 studies (653 numbered, 44
   collections; 347 Shader Skills showcases) as technique references.
-  Use when a ~/app shader needs a
+  Use when a lumen/torogao shader needs a
   material/surface/volume/optics/fur/fibre/terrain/water/game-VFX
   technique with proven procedural reference; re-authoring a study's
   mechanism for WebGL fallback (GLSL ES 3.00, near-native),
-  WebGPU/WGSL, or its Vulkan GLSL 460/SPIR-V surface; or
-  authoring new project studies in corpus idiom (single self-contained
+  WebGPU/WGSL, or torogao's Vulkan GLSL 460/SPIR-V surface; or
+  authoring new estate studies in corpus idiom (single self-contained
   fragment, procedural only, fixed uniform contract, preview-first
   review). Companion: dev-glsl-tiger-style-apply-tiger-style governs shipped shaders
   (contract headers, layout discipline, compile gates decide
@@ -20,20 +20,24 @@ description: >
 license: Apache-2.0
 compatibility: >
   Study corpus is external and read-only (a local seat clone or the public
-  repo); project output requires the toolchain named in
+  repo); estate output requires the toolchain named in
   dev-glsl-tiger-style-apply-tiger-style (glslangValidator, glslc, spirv-val,
   glsl_analyzer). No corpus code is executed by this skill.
+metadata:
+    language: glsl
+    content_label: sfw
+    corpus: gokayfem/glsl-studies (MIT)
 allowed-tools: Read Edit Bash
 ---
 
-# GLSL Studies — the project shader study library
+# GLSL Studies — the estate shader study library
 
 ## Purpose
 
 `glsl-studies` is a library of small, finished, single-purpose procedural
 shaders: one fragment shader per study, no external textures, meshes, or
-history buffers, each with a rendered preview. Its value to the project is
-not the files — project surfaces mostly do not speak GLSL ES 3.00 — it is
+history buffers, each with a rendered preview. Its value to the estate is
+not the files — estate surfaces mostly do not speak GLSL ES 3.00 — it is
 the *mechanisms*, organised by what they depict, and the discipline of the
 study form itself: a complete first frame at time zero, a fixed small
 uniform contract, light/camera modes for inspection, and a preview that
@@ -54,7 +58,7 @@ is not a move.
   © 2026 gokayfem).
 - MIT condition carried by every adaptation: the copyright notice and
   the licence notice ride with any copy or substantial portion. In
-  project practice that means: any shader file whose mechanism was
+  estate practice that means: any shader file whose mechanism was
   adapted from a named study carries a header comment naming the study
   (collection + number + title), the upstream repo, and the MIT
   copyright line above.
@@ -90,8 +94,8 @@ is not a move.
   water, volume, temporal, tone mapping, post, splats, transfer…),
   13 multipass scenes, 2 worlds. These are the fastest route to one
   isolated mechanism.
-- Full index with project mapping: [references/COLLECTIONS.md](references/COLLECTIONS.md).
-  Technique families in project words: [references/TECHNIQUES.md](references/TECHNIQUES.md).
+- Full index with estate mapping: [references/COLLECTIONS.md](references/COLLECTIONS.md).
+  Technique families in estate words: [references/TECHNIQUES.md](references/TECHNIQUES.md).
   Per-surface re-authoring: [references/TRANSLATION.md](references/TRANSLATION.md).
 
 ## How a study is built (the idiom worth keeping)
@@ -125,7 +129,7 @@ the first thing a translation must replace.
 Inspection modes are part of the idiom, not decoration: neutral light
 mode writes the same scalar to all channels (structure without grade),
 grazing and backlit modes expose relief and transmission, and the macro
-camera checks the feature the study is about. Project studies keep an
+camera checks the feature the study is about. Estate studies keep an
 equivalent debug view — it is how a mechanism is verified before it is
 trusted.
 
@@ -134,7 +138,7 @@ trusted.
 1. **Name the mechanism, not the picture.** "Anisotropic strand
    specular with clumping" finds a study; "make it look like that
    screenshot" does not. State the target surface and stage at the
-   same time (lumen WebGL fallback, lumen WebGPU Vulkan).
+   same time (lumen WebGL fallback, lumen WebGPU, torogao Vulkan).
 2. **Find candidates.** Search [references/COLLECTIONS.md](references/COLLECTIONS.md)
    for the collection, then the corpus README/credit for the specific
    study; prefer a showcase `fn-*` file when only one function is
@@ -149,7 +153,7 @@ trusted.
    functions it depends on (common layers, `00_common`/`00_fibre`
    style includes), and its credit entry.
 4. **Extract the mechanism in words.** Write down the algorithm —
-   field, sampling pattern, bounds, falloffs, colour path — in project
+   field, sampling pattern, bounds, falloffs, colour path — in estate
    terms before writing any GLSL. If the mechanism cannot be stated
    without the code in front of you, it is not yet understood well
    enough to adapt.
@@ -158,18 +162,18 @@ trusted.
    header, explicit layouts/bindings, named bounds, precision story,
    derivative uses named. Carry the attribution header (study, repo,
    MIT line; helper attribution where step 3 found one).
-6. **Gate it as a project shader, not as a study.** Full
+6. **Gate it as an estate shader, not as a study.** Full
    dev-glsl-tiger-style-apply-tiger-style output contract: compile matrix
    (glslangValidator/glslc), spirv-val on shipped SPIR-V,
    clang-format, review checklist, and a screenshot on target
    hardware — a compiled shader has not been *seen*.
-7. **If the work produced a reusable project study of its own**, keep
+7. **If the work produced a reusable estate study of its own**, keep
    the study form: self-contained, procedural, fixed small uniform
    contract, first frame complete at t=0, a neutral/debug view, and a
    preview that reads at thumbnail size. That is the corpus's
    transferable invention — a corpus that teaches its own idiom.
 
-## Project mapping (summary)
+## Estate mapping (summary)
 
 - **Lumen WebGL fallback (GLSL ES 3.00):** the only surface where a
   study is near-native. Still re-author: replace the gallery host
@@ -178,7 +182,7 @@ trusted.
 - **Lumen WebGPU (WGSL):** mechanism reference only. Every study is a
   re-derivation in WGSL; the study's value is its field construction,
   bounds, and colour path, none of which transfer textually.
-- **the engine Vulkan (GLSL 460 → SPIR-V):** mechanism reference for
+- **Torogao Vulkan (GLSL 460 → SPIR-V):** mechanism reference for
   material/VFX work — fur and textiles for character surfaces, skin
   for the toon model's neighbours, volumes/optics for atmosphere and
   light, the four VFX collections for effect palettes. Desktop GLSL
@@ -191,7 +195,7 @@ trusted.
 
 ## Review discipline borrowed from the corpus
 
-The corpus's own review loop is sound and matches project practice;
+The corpus's own review loop is sound and matches estate practice;
 keep it when adapting: name the visible defect and the frame that
 exposes it before changing anything; check structure in the neutral
 view before grade or bloom; verify the hardest moment in motion
@@ -204,7 +208,7 @@ that hardware only — never a promise for a port.
 
 ## Output contract
 
-Anything this skill produces for the project is a project shader:
+Anything this skill produces for the estate is an estate shader:
 it satisfies dev-glsl-tiger-style-apply-tiger-style in full (contract header, explicit
 layout/binding, bounded loops and dispatches, precision and
 determinism stories, compile matrix + spirv-val green, screenshot
@@ -212,3 +216,10 @@ gate), carries the MIT attribution header for the study it adapts
 (plus helper attribution where applicable), and contains no bulk
 copied upstream code — short excerpts only where a helper's exact
 form is the mechanism, attributed per the Source section.
+
+## Guardrails
+
+- Preconditions: the technique need is named first — surface, target language (WebGL GLSL ES, WGSL, or torogao Vulkan GLSL/SPIR-V) — and the corpus source is the local seat clone or the public repo, read-only.
+- Forbidden: copying a study verbatim into a shipped product (mechanisms are re-authored in the estate idiom, attribution carried); executing corpus code or a study's build script — the corpus is read statically only; presenting a study's preview as estate output.
+- Stop conditions: a study's licence or attribution cannot be established from the corpus record — the technique is not carried until it can; a translation cannot meet the target's contract under dev-glsl-tiger-style-apply-tiger-style — the study is reported as a reference only, not a shipped shader.
+- Owner-escalation acts: admitting a new external corpus into the estate library, and accepting a technique whose attribution is unresolved, are the Owner's acts; this skill finds and translates inside the record and names gaps.

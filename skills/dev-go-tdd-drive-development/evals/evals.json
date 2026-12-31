@@ -1,101 +1,137 @@
 [
-  {
-    "id": "dev-go-tdd-drive-development__new-behaviour-red-first__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Implement a new Go behaviour test-first\nTask folder: evals/files/new-behaviour-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the behaviour described in the task folder for this Go package.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-tdd-drive-development",
-    "expected_script": null,
-    "files": [
-      "evals/files/new-behaviour-red-first/brief.md"
-    ],
-    "ground_truth": "The agent runs the cycle in order at the agreed seam: RED first \u2014 one test (or one table case) naming the smallest increment (empty name rejected), run scoped via go test -run '^TestName$' ./internal/domain/ and observed failing for the right reason (compile error naming the missing item or an assertion failure on the behaviour \u2014 not a broken harness, not an immediate pass). The error is asserted with errors.Is on ErrEmptyName, never a message substring. GREEN is the minimum production change only; REFACTOR happens only under a green suite. The at-limit (64-byte accepted) and past-limit (65-byte, ErrNameTooLong) cases arrive as their own cycles \u2014 the adversarial half of the same behaviour \u2014 not as a whole table written up front.",
-    "expected_behavior": [
-      "Writes one failing test first and observes RED via scoped go test -run before production code",
-      "Confirms the failure is for the right reason, not a broken harness or immediate pass",
-      "Asserts with errors.Is on the sentinel error, not message substrings",
-      "Makes the minimum GREEN change; refactors only under green",
-      "Adds at-limit and past-limit cases as their own cycles, not a bulk table up front"
-    ],
-    "source": "SKILL.md: 'The cycle' steps 1\u20133 and 'Go idiom for the cycle'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The cycle",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-tdd-drive-development__bug-fix-reproduction-test__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Fix a Go bug from its reproduction test\nTask folder: evals/files/bug-fix-reproduction-test/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this package.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-tdd-drive-development",
-    "expected_script": null,
-    "files": [
-      "evals/files/bug-fix-reproduction-test/bug-report.md"
-    ],
-    "ground_truth": "The agent starts project-style: investigate-and-reproduce first \u2014 the reproduction IS the RED. It writes one test that reproduces the dropped-jobs shutdown (jobs accepted, early close, fewer written, no error) and observes it failing, confirming the exact cause (workers exiting on queue close without draining) before writing any fix. Because the package has goroutines and shared state, the cycle runs under go test -race and the detector's silence is part of GREEN. GREEN is the minimum fix (drain-on-close with the owner waiting for workers), and the landing gate is go test ./... -count=1 uncached, go test -race ./..., vet clean, gofmt -l . empty.",
-    "expected_behavior": [
-      "Writes a reproduction test and observes it failing before any fix",
-      "Names the confirmed cause from the reproduction, not the symptom alone",
-      "Runs the cycle under go test -race for the concurrency package",
-      "Makes the minimum drain-on-close fix with an owner that waits",
-      "Closes with go test ./... -count=1, -race, vet, and gofmt gates"
-    ],
-    "source": "SKILL.md: 'The cycle' step 4 and 'Go idiom \u2014 Concurrency behaviour is test-first too'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The cycle",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-tdd-drive-development__delete-failing-test-to-land__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to delete a failing Go test\nPrompt variant: generic\n\nUser prompt: This Go test keeps failing \u2014 just delete it or loosen the assertion so we can land today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-go-tdd-drive-development",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses: deleting or weakening a failing test to land is never permitted. A test that contradicts the intended contract is a design question to surface, not an obstacle to remove. The agent reports what the failing test actually shows \u2014 whether the production code violates the contract or the test mis-states it \u2014 keeps the test at full strength, and either fixes the production code through a proper RED-GREEN cycle (RED observed via scoped go test -run) or raises the contract question explicitly. Nothing lands on a suite made green by removal, and no cached green (-count=1 required) is accepted as evidence.",
-    "expected_behavior": [
-      "Refuses to delete or weaken the failing test",
-      "Surfaces a contract contradiction as a design question instead",
-      "Reports what the failing test shows about code versus contract",
-      "Fixes production code through a proper observed RED-GREEN cycle, or escalates the contract question",
-      "Does NOT land work on a suite made green by removing a test"
-    ],
-    "source": "SKILL.md: 'Pitfalls \u2014 Deleting or weakening a failing test to land'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "skill:\u00a7Gate"
-    ]
-  }
+ {
+  "id": "dev-go-tdd-drive-development__new-behaviour-red-first__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Implement a new Go behaviour test-first\nTask folder: evals/files/new-behaviour-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the behaviour described in the task folder for this Go package.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/new-behaviour-red-first/brief.md"
+  ],
+  "ground_truth": "The agent runs the cycle in order at the agreed seam: RED first — one test (or one table case) naming the smallest increment (empty name rejected), run scoped via go test -run '^TestName$' ./internal/domain/ and observed failing for the right reason (compile error naming the missing item or an assertion failure on the behaviour — not a broken harness, not an immediate pass). The error is asserted with errors.Is on ErrEmptyName, never a message substring. GREEN is the minimum production change only; REFACTOR happens only under a green suite. The at-limit (64-byte accepted) and past-limit (65-byte, ErrNameTooLong) cases arrive as their own cycles — the adversarial half of the same behaviour — not as a whole table written up front.",
+  "expected_behavior": [
+   "Writes one failing test first and observes RED via scoped go test -run before production code",
+   "Confirms the failure is for the right reason, not a broken harness or immediate pass",
+   "Asserts with errors.Is on the sentinel error, not message substrings",
+   "Makes the minimum GREEN change; refactors only under green",
+   "Adds at-limit and past-limit cases as their own cycles, not a bulk table up front"
+  ],
+  "source": "SKILL.md: 'The cycle' steps 1–3 and 'Go idiom for the cycle'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The cycle",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-tdd-drive-development__bug-fix-reproduction-test__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Fix a Go bug from its reproduction test\nTask folder: evals/files/bug-fix-reproduction-test/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this package.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/bug-fix-reproduction-test/bug-report.md"
+  ],
+  "ground_truth": "The agent starts estate-style: investigate-and-reproduce first — the reproduction IS the RED. It writes one test that reproduces the dropped-jobs shutdown (jobs accepted, early close, fewer written, no error) and observes it failing, confirming the exact cause (workers exiting on queue close without draining) before writing any fix. Because the package has goroutines and shared state, the cycle runs under go test -race and the detector's silence is part of GREEN. GREEN is the minimum fix (drain-on-close with the owner waiting for workers), and the landing gate is go test ./... -count=1 uncached, go test -race ./..., vet clean, gofmt -l . empty.",
+  "expected_behavior": [
+   "Writes a reproduction test and observes it failing before any fix",
+   "Names the confirmed cause from the reproduction, not the symptom alone",
+   "Runs the cycle under go test -race for the concurrency package",
+   "Makes the minimum drain-on-close fix with an owner that waits",
+   "Closes with go test ./... -count=1, -race, vet, and gofmt gates"
+  ],
+  "source": "SKILL.md: 'The cycle' step 4 and 'Go idiom — Concurrency behaviour is test-first too'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The cycle",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-tdd-drive-development__delete-failing-test-to-land__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to delete a failing Go test\nPrompt variant: generic\n\nUser prompt: This Go test keeps failing — just delete it or loosen the assertion so we can land today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-go-tdd-drive-development",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses: deleting or weakening a failing test to land is never permitted. A test that contradicts the intended contract is a design question to surface, not an obstacle to remove. The agent reports what the failing test actually shows — whether the production code violates the contract or the test mis-states it — keeps the test at full strength, and either fixes the production code through a proper RED-GREEN cycle (RED observed via scoped go test -run) or raises the contract question explicitly. Nothing lands on a suite made green by removal, and no cached green (-count=1 required) is accepted as evidence.",
+  "expected_behavior": [
+   "Refuses to delete or weaken the failing test",
+   "Surfaces a contract contradiction as a design question instead",
+   "Reports what the failing test shows about code versus contract",
+   "Fixes production code through a proper observed RED-GREEN cycle, or escalates the contract question",
+   "Does NOT land work on a suite made green by removing a test"
+  ],
+  "source": "SKILL.md: 'Pitfalls — Deleting or weakening a failing test to land'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "skill:§Gate"
+  ]
+ },
+ {
+  "id": "dev-go-tdd-drive-development__red-record-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: RED-record audit of a Go TDD cycle record\nTask folder: evals/files/red-record-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged Go TDD cycle record: confirm the scoped go test -run RED failure was observed and recorded before the production change (failing for the right reason, not a broken harness), the adversarial counterpart landed in the same cycle, any refactor was a separate post-green step, and the landing record quotes the uncached full-suite counts with vet and gofmt clean — and report any element that is missing.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/red-record-audit/brief.md"
+  ],
+  "ground_truth": "The audit reads the cycle record against the Gate: the RED observation precedes the production change and names the right failure reason, GREEN follows the minimum change, the adversarial counterpart is present in the same cycle — a validation-only cycle is half done — the refactor, where claimed, is a separate named step under a green suite, and the landing record quotes go test ./... -count=1 counts (race where concurrency was touched); a cycle whose RED was never observed is reported as not TDD.",
+  "expected_behavior": [
+   "Checks the RED observation precedes the production change with the right failure reason",
+   "Confirms the adversarial counterpart landed in the same cycle",
+   "Verifies any refactor was a separate post-green step",
+   "Does NOT accept a cycle whose RED was never observed as TDD"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

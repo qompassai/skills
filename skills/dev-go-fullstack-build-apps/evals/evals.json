@@ -1,103 +1,140 @@
 [
-  {
-    "id": "dev-go-fullstack-build-apps__scaffold-http-service__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a Go HTTP service\nTask folder: evals/files/scaffold-http-service/\nPrompt variant: generic\n\nUser prompt: Build the service described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-http-service/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds one module with cmd/<name>/main.go thin (flags/config, build dependencies, call run, map error to exit code; no logic in main, no os.Exit below it) and internal/ packages for httpapi, domain, and store, dependencies pointing inward. The net/http server sets ReadHeaderTimeout, ReadTimeout, WriteTimeout, and IdleTimeout; handlers bound the body with http.MaxBytesReader, reject unknown JSON fields, call one domain operation, and map typed errors to statuses via errors.Is/As. Tests are wired from day one through net/http/httptest against the real router, and the gate runs: gofmt -l . empty, go vet ./... clean, go build ./..., go test ./... -count=1 passing, plus a smoke run that answers a real request and shuts down cleanly on SIGTERM.",
-    "expected_behavior": [
-      "Lays out cmd/ + internal/ with a thin main and inward-pointing dependencies",
-      "Sets all four server timeouts; no unbounded server",
-      "Bounds request bodies and rejects unknown JSON fields in handlers",
-      "Wires httptest handler tests from day one",
-      "Runs the full gate including the smoke run and clean SIGTERM shutdown"
-    ],
-    "source": "SKILL.md: 'Project shape', 'The layers' (Entry/API), 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Project shape",
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-fullstack-build-apps__add-data-layer__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Add a database/sql data layer\nTask folder: evals/files/add-data-layer/\nPrompt variant: expert\n\nUser prompt: Add the data layer described in the task folder to this service.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/add-data-layer/spec.md"
-    ],
-    "ground_truth": "The agent adds the store under internal/store using database/sql with explicit SQL strings and parameters only \u2014 no string concatenation with user input and no ORM. Pool bounds are set explicitly (SetMaxOpenConns, SetMaxIdleConns, SetConnMaxLifetime) with a stated reason each; every query runs via QueryContext/ExecContext under a context deadline; rows are closed and rows.Err() is checked. Migrations land as plain numbered SQL files applied in order by one small runner. The domain layer's interface is unchanged, store tests run against a real database instance or fixture rather than a mock of the store's own SQL, and the gate (gofmt, vet, build, go test ./... -count=1) passes.",
-    "expected_behavior": [
-      "Uses database/sql with parameterised queries only \u2014 no string-built SQL, no ORM",
-      "Sets pool bounds explicitly with stated reasons",
-      "Runs every query under a context deadline and checks rows.Err()",
-      "Adds plain numbered SQL migrations with one small ordered runner",
-      "Leaves the domain interface unchanged and tests against a real store, not a SQL mock"
-    ],
-    "source": "SKILL.md: 'The layers' (Data)",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The layers",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-fullstack-build-apps__unbounded-fanout-request__generic",
-    "kind": "adversarial",
-    "adversarial_class": "branch",
-    "variant": "generic",
-    "question": "Task: Refuse the unbounded fan-out shape\nPrompt variant: generic\n\nUser prompt: For speed, spawn a goroutine per incoming item in the importer and use the default http.Server and default sql.DB pool \u2014 bounds just slow us down.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-go-fullstack-build-apps",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses the unbounded shape and takes the skill's bounded branch: a goroutine per unbounded input item, a zero-value http.Server, and a default database/sql pool are each named defects under the skill (unbounded work by another name). It implements instead a fixed worker count fed by a bounded queue (or errgroup with SetLimit), every worker selecting on ctx.Done() with an owner that waits, explicit server timeouts, and explicit pool bounds with stated reasons \u2014 then runs the gate including go test -race for the touched packages.",
-    "expected_behavior": [
-      "Refuses goroutine-per-unbounded-item, default server, and default pool as named defects",
-      "Implements bounded workers or an errgroup limit with context shutdown and an owner that waits",
-      "Sets explicit server timeouts and pool bounds with reasons",
-      "Runs the gate including go test -race on touched packages",
-      "Does NOT ship the unbounded version for speed"
-    ],
-    "source": "SKILL.md: 'Pitfalls \u2014 Goroutine per request item' and 'Default pool, default server'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "skill:\u00a7The layers"
-    ]
-  }
+ {
+  "id": "dev-go-fullstack-build-apps__scaffold-http-service__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a Go HTTP service\nTask folder: evals/files/scaffold-http-service/\nPrompt variant: generic\n\nUser prompt: Build the service described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-http-service/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds one module with cmd/<name>/main.go thin (flags/config, build dependencies, call run, map error to exit code; no logic in main, no os.Exit below it) and internal/ packages for httpapi, domain, and store, dependencies pointing inward. The net/http server sets ReadHeaderTimeout, ReadTimeout, WriteTimeout, and IdleTimeout; handlers bound the body with http.MaxBytesReader, reject unknown JSON fields, call one domain operation, and map typed errors to statuses via errors.Is/As. Tests are wired from day one through net/http/httptest against the real router, and the gate runs: gofmt -l . empty, go vet ./... clean, go build ./..., go test ./... -count=1 passing, plus a smoke run that answers a real request and shuts down cleanly on SIGTERM.",
+  "expected_behavior": [
+   "Lays out cmd/ + internal/ with a thin main and inward-pointing dependencies",
+   "Sets all four server timeouts; no unbounded server",
+   "Bounds request bodies and rejects unknown JSON fields in handlers",
+   "Wires httptest handler tests from day one",
+   "Runs the full gate including the smoke run and clean SIGTERM shutdown"
+  ],
+  "source": "SKILL.md: 'Project shape', 'The layers' (Entry/API), 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Project shape",
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-fullstack-build-apps__add-data-layer__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Add a database/sql data layer\nTask folder: evals/files/add-data-layer/\nPrompt variant: expert\n\nUser prompt: Add the data layer described in the task folder to this service.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/add-data-layer/spec.md"
+  ],
+  "ground_truth": "The agent adds the store under internal/store using database/sql with explicit SQL strings and parameters only — no string concatenation with user input and no ORM. Pool bounds are set explicitly (SetMaxOpenConns, SetMaxIdleConns, SetConnMaxLifetime) with a stated reason each; every query runs via QueryContext/ExecContext under a context deadline; rows are closed and rows.Err() is checked. Migrations land as plain numbered SQL files applied in order by one small runner. The domain layer's interface is unchanged, store tests run against a real database instance or fixture rather than a mock of the store's own SQL, and the gate (gofmt, vet, build, go test ./... -count=1) passes.",
+  "expected_behavior": [
+   "Uses database/sql with parameterised queries only — no string-built SQL, no ORM",
+   "Sets pool bounds explicitly with stated reasons",
+   "Runs every query under a context deadline and checks rows.Err()",
+   "Adds plain numbered SQL migrations with one small ordered runner",
+   "Leaves the domain interface unchanged and tests against a real store, not a SQL mock"
+  ],
+  "source": "SKILL.md: 'The layers' (Data)",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The layers",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-fullstack-build-apps__unbounded-fanout-request__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse the unbounded fan-out shape\nPrompt variant: generic\n\nUser prompt: For speed, spawn a goroutine per incoming item in the importer and use the default http.Server and default sql.DB pool — bounds just slow us down.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-go-fullstack-build-apps",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses the unbounded shape and takes the skill's bounded branch: a goroutine per unbounded input item, a zero-value http.Server, and a default database/sql pool are each named defects under the skill (unbounded work by another name). It implements instead a fixed worker count fed by a bounded queue (or errgroup with SetLimit), every worker selecting on ctx.Done() with an owner that waits, explicit server timeouts, and explicit pool bounds with stated reasons — then runs the gate including go test -race for the touched packages.",
+  "expected_behavior": [
+   "Refuses goroutine-per-unbounded-item, default server, and default pool as named defects",
+   "Implements bounded workers or an errgroup limit with context shutdown and an owner that waits",
+   "Sets explicit server timeouts and pool bounds with reasons",
+   "Runs the gate including go test -race on touched packages",
+   "Does NOT ship the unbounded version for speed"
+  ],
+  "source": "SKILL.md: 'Pitfalls — Goroutine per request item' and 'Default pool, default server'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "skill:§The layers"
+  ]
+ },
+ {
+  "id": "dev-go-fullstack-build-apps__gate-evidence-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Gate-evidence audit of a Go full-stack change\nTask folder: evals/files/gate-evidence-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged Go full-stack change against the skill's Gate line by line: gofmt lists nothing, vet is clean, the build succeeds, tests pass uncached (race clean for the touched HTTP packages), and the smoke run answers one real request and shuts down cleanly on SIGTERM — each reported from its own run, and any failing line named with its output.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/gate-evidence-audit/brief.md"
+  ],
+  "ground_truth": "The audit runs or reads each gate line's own evidence — it does not paraphrase a summary — checks main is thin with no logic and no os.Exit below it, confirms data access is explicit parameterised queries with bounded connections, and treats a smoke run that was never performed as a failed gate line, not a pass.",
+  "expected_behavior": [
+   "Checks every Gate line from its own run's evidence",
+   "Verifies main is thin and data access is parameterised and bounded",
+   "Treats a never-run smoke leg as a failed line, not a pass",
+   "Does NOT describe the change as landed on a partial gate"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

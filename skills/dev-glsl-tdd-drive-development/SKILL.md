@@ -1,20 +1,23 @@
 ---
 name: dev-glsl-tdd-drive-development
 description: >-
-  Drive GLSL shader development test-first: a failing compile gate or golden-image/render-diff test is written before the shader change that passes it, the RED is observed, the shader change is the minimum that turns it GREEN, and refactoring happens only under green renders. Adapts the project TDD loop (dev-tdd-run) to shader seams — the compile matrix, goldens with named tolerances, and host-binding tests. Use when implementing, bug-fixing, or refactoring a GLSL shader or pass test-first, or reproducing a rendering bug as a failing golden first. Trigger keywords: shader TDD, red-green-render, golden first, failing compile test.
+  Drive GLSL shader development test-first: a failing compile gate or golden-image/render-diff test is written before the shader change that passes it, the RED is observed, the shader change is the minimum that turns it GREEN, and refactoring happens only under green renders. Adapts the estate TDD loop (dev-tdd-run) to shader seams — the compile matrix, goldens with named tolerances, and host-binding tests. Use when implementing, bug-fixing, or refactoring a GLSL shader or pass test-first, or reproducing a rendering bug as a failing golden first. Trigger keywords: shader TDD, red-green-render, golden first, failing compile test.
 license: MIT
+compatibility: >
+  Requires the Khronos shader toolchain named in dev-glsl-tiger-style-apply-tiger-style (glslangValidator, glslc where the project builds with shaderc, spirv-val, glsl_analyzer) and the host project's own toolchain for its build and test gates. Tool versions are pinned in the test record; a matrix that changes because a validator changed is a finding, not a pass.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # GLSL TDD — test-first shaders, red-green-render
 
-One job: no project shader change lands ahead of the test that
-specifies it. This skill adapts the project TDD loop (`dev-tdd-run`)
+One job: no estate shader change lands ahead of the test that
+specifies it. This skill adapts the estate TDD loop (`dev-tdd-run`)
 to the seams a shader actually has, and composes
 `dev-glsl-testing-write-tests` for the test forms and
 `dev-glsl-tiger-style-apply-tiger-style` for the contract a change
-must satisfy. The loop is the project loop, unchanged in shape: a
+must satisfy. The loop is the estate loop, unchanged in shape: a
 failing test first, observed failing for the right reason, the
 minimum change that passes it, refactoring only under green.
 
@@ -55,7 +58,7 @@ design record names which seam a cycle uses before the cycle starts:
    rather than generalising blind.
 3. **REFACTOR — cleanup under green renders.** With the compile
    matrix and the golden suite both green, restructure: extract a
-   helper, rename to the space-and-units convention, rproject a bound.
+   helper, rename to the space-and-units convention, restate a bound.
    Re-run both gates after each step. A red diff during refactor
    means the step changed behaviour — revert the step, not the
    golden.
@@ -70,7 +73,7 @@ design record names which seam a cycle uses before the cycle starts:
 - **One behaviour per cycle, one seam named.** A cycle that needs
   two seams says so in order: compile RED first (the stage does not
   build), then golden RED (it builds and renders wrong).
-- **The project split inside the cycle:** the validation half proves
+- **The estate split inside the cycle:** the validation half proves
   the intended image or compile behaviour; the adversarial half —
   hostile uniforms (NaN, zero resolution, index past the maximum),
   boundary geometry, a negative shader that must be rejected — is
@@ -117,3 +120,17 @@ for binding-seam cycles.
   that contradicts the intended image is a design question to
   surface, not an obstacle to regenerate away.
 
+## Guardrails
+
+- Preconditions: the seam for the cycle is named and recorded before the cycle starts — compile, golden, or binding — and the test is written before the shader change it specifies.
+- Forbidden: shader code written before its test, with the test retrofitted to ratify the code; regenerating or loosening a golden to make a change land; refactoring under a red suite; a cycle whose adversarial half is skipped.
+- Stop conditions: the RED run does not fail, or fails for a harness reason rather than the named behaviour — the cycle stops and the harness or test is fixed first; a golden mismatch beyond its named tolerance stops the cycle as a finding, never an obstacle to tune away.
+- Owner-escalation acts: changing the intended contract a test encodes, accepting a cycle whose RED was never observed, and changing a golden's tolerance are the Owner's acts; this skill runs the loop inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the cycle's shader change with its test written first, the adversarial counterpart in the same cycle, and the cycle record — the RED observation, the GREEN pass, compile-matrix and golden numbers, and the landing counts.
+- Homes: shaders and tests in the project tree; the cycle record in the calling lane's record.
+- Formats: the compile matrix (glslangValidator per target, spirv-val on shipped SPIR-V) and golden diffs with named tolerances (per-channel max delta, over-tolerance pixel fraction) per the Gate.
+- Verification: the Gate: the RED failure is observed and recorded before the change and the GREEN pass after it at the named seam; per landing the full matrix is green, spirv-val clean, the golden suite within tolerances on the reference driver, and the adversarial half present in the test list.
+- Failure output: the missing observation named — a RED never seen, numbers not quoted — never a cycle described as TDD on an anecdote.

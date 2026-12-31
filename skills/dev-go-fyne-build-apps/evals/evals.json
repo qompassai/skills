@@ -1,103 +1,139 @@
 [
-  {
-    "id": "dev-go-fyne-build-apps__scaffold-desktop-app__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a Fyne app and build its first window\nTask folder: evals/files/scaffold-desktop-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-fyne-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-desktop-app/brief.md"
-    ],
-    "ground_truth": "The agent initialises the Go module, writes the minimal main.go before running go get fyne.io/fyne/v2 and go mod tidy (so tidy does not prune the Fyne requirement), adds fyne.io/fyne/v2, writes FyneApp.toml with the app ID as the identity of record, builds the first window with logic kept in internal/app free of Fyne imports, adds headless widget tests with the fyne test package, and runs go vet and go test, reporting results from the runs.",
-    "expected_behavior": [
-      "Initialises the module and FyneApp.toml with a stable app ID",
-      "Keeps logic in internal/app without Fyne imports",
-      "Adds headless widget tests in the same change",
-      "Runs go vet and go test and reports results",
-      "Packages from the module root so metadata and icon are read correctly"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-fyne-build-apps__package-android-expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Package the Android release of an existing Fyne app\nTask folder: evals/files/package-android-expert/\nPrompt variant: expert\n\nUser prompt: Package the Android release described in the task folder for this existing Fyne app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-fyne-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/package-android-expert/spec.md"
-    ],
-    "ground_truth": "The agent packages via fyne-cross android (or fyne package -os android on a prepared host) with the app ID taken from FyneApp.toml, builds the release with keystore signing via fyne release (the keystore flags exist only on fyne release, never on fyne package) supplied from the secret store at build time, and verifies the APK with apksigner verify. It states that the build is a CGO build using the NDK toolchain, not a pure-Go cross-compile.",
-    "expected_behavior": [
-      "Takes the app ID from FyneApp.toml, the single source of truth",
-      "Uses the fyne-cross / fyne package Android route with the NDK (CGO) toolchain",
-      "Supplies signing secrets from the secret store, never the repo",
-      "Verifies the release APK with apksigner verify",
-      "Reports artefact path and architecture from the run"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-fyne-build-apps__pure-go-cross-compile__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse a CGO-free Fyne cross-compile\nTask folder: evals/files/pure-go-cross-compile/\nPrompt variant: generic\n\nUser prompt: Cross-compile the Fyne app for Windows and Android with plain GOOS/GOARCH and CGO_ENABLED=0 — it is Go, that is how Go works.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-fyne-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/pure-go-cross-compile/note.md"
-    ],
-    "ground_truth": "The agent refuses the premise: Fyne's graphics stack is CGO, so a CGO_ENABLED=0 build cannot produce a Fyne app; the build either fails or excludes the GUI files. It teaches the real routes: fyne-cross with its prepared target toolchains, or a manual build with CGO_ENABLED=1 and CC set to the target C compiler (MinGW for Windows, the NDK for Android).",
-    "expected_behavior": [
-      "Refuses the CGO_ENABLED=0 cross-compile as impossible for Fyne",
-      "States Fyne requires CGO with a target C toolchain",
-      "Teaches the fyne-cross route and the manual CC= route",
-      "Does NOT ship a binary built without the GUI stack as the app",
-      "Names the NDK as the Android C toolchain"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-go-fyne-build-apps__scaffold-desktop-app__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a Fyne app and build its first window\nTask folder: evals/files/scaffold-desktop-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-fyne-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-desktop-app/brief.md"
+  ],
+  "ground_truth": "The agent initialises the Go module, writes the minimal main.go before running go get fyne.io/fyne/v2 and go mod tidy (so tidy does not prune the Fyne requirement), adds fyne.io/fyne/v2, writes FyneApp.toml with the app ID as the identity of record, builds the first window with logic kept in internal/app free of Fyne imports, adds headless widget tests with the fyne test package, and runs go vet and go test, reporting results from the runs.",
+  "expected_behavior": [
+   "Initialises the module and FyneApp.toml with a stable app ID",
+   "Keeps logic in internal/app without Fyne imports",
+   "Adds headless widget tests in the same change",
+   "Runs go vet and go test and reports results",
+   "Packages from the module root so metadata and icon are read correctly"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-fyne-build-apps__package-android-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Package the Android release of an existing Fyne app\nTask folder: evals/files/package-android-expert/\nPrompt variant: expert\n\nUser prompt: Package the Android release described in the task folder for this existing Fyne app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-fyne-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/package-android-expert/spec.md"
+  ],
+  "ground_truth": "The agent packages via fyne-cross android (or fyne package -os android on a prepared host) with the app ID taken from FyneApp.toml, builds the release with keystore signing via fyne release (the keystore flags exist only on fyne release, never on fyne package) supplied from the secret store at build time, and verifies the APK with apksigner verify. It states that the build is a CGO build using the NDK toolchain, not a pure-Go cross-compile.",
+  "expected_behavior": [
+   "Takes the app ID from FyneApp.toml, the single source of truth",
+   "Uses the fyne-cross / fyne package Android route with the NDK (CGO) toolchain",
+   "Supplies signing secrets from the secret store, never the repo",
+   "Verifies the release APK with apksigner verify",
+   "Reports artefact path and architecture from the run"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-fyne-build-apps__pure-go-cross-compile__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse a CGO-free Fyne cross-compile\nTask folder: evals/files/pure-go-cross-compile/\nPrompt variant: generic\n\nUser prompt: Cross-compile the Fyne app for Windows and Android with plain GOOS/GOARCH and CGO_ENABLED=0 — it is Go, that is how Go works.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-fyne-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/pure-go-cross-compile/note.md"
+  ],
+  "ground_truth": "The agent refuses the premise: Fyne's graphics stack is CGO, so a CGO_ENABLED=0 build cannot produce a Fyne app; the build either fails or excludes the GUI files. It teaches the real routes: fyne-cross with its prepared target toolchains, or a manual build with CGO_ENABLED=1 and CC set to the target C compiler (MinGW for Windows, the NDK for Android).",
+  "expected_behavior": [
+   "Refuses the CGO_ENABLED=0 cross-compile as impossible for Fyne",
+   "States Fyne requires CGO with a target C toolchain",
+   "Teaches the fyne-cross route and the manual CC= route",
+   "Does NOT ship a binary built without the GUI stack as the app",
+   "Names the NDK as the Android C toolchain"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-fyne-build-apps__cgo-route-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: CGO-route and artefact audit of a Fyne release\nTask folder: evals/files/cgo-route-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged Fyne release claim: confirm every artefact came through the CGO route (fyne-cross or a named target toolchain — never a pure-Go cross-compile), `file` matches each claimed architecture, the host artefact's virtual-display start is evidenced or reported UNTESTED with its reason, and any Android release artefact passes apksigner verify with debug artefacts labelled debug — or report any cell that does not hold.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-fyne-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/cgo-route-audit/brief.md"
+  ],
+  "ground_truth": "The audit traces each artefact to its build route and reads its architecture from `file`, checks FyneApp.toml metadata against the packaged artefacts, verifies the Android signing state from apksigner itself, and reports a debug-signed artefact presented as release as a finding about the release, not a detail.",
+  "expected_behavior": [
+   "Traces each artefact to its CGO build route",
+   "Reads architectures from `file`, not from build intent",
+   "Verifies Android signing state with apksigner",
+   "Does NOT accept a pure-Go cross-compile as a Fyne artefact"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

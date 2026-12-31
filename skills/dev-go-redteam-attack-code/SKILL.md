@@ -15,8 +15,11 @@ description: >-
   Go, template injection, unsafe package, cgo, goroutine
   exhaustion, zip slip.
 license: MIT
+compatibility: >
+  Requires the Owner's own Go code as the target under a named authorised engagement, the Go toolchain with the race detector and bounded fuzzing available, and an isolated copy or throwaway state for every attack run. Attacks never run against a live service, another person's system, or a third-party codebase.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Go red team — attack your own Go code
@@ -133,3 +136,18 @@ The full per-surface probe table is in
   record multiplies the exposure. Catch: class and location only.
 - **Fix asserted, not re-attacked.** Catch: the same case re-run
   to safe is part of the finding's closure.
+
+## Guardrails
+
+- Preconditions: the engagement is scoped before attacking — named target, named Owner authorisation, named window, from the engagement record, never assumed — and every attack runs on the isolated copy.
+- Forbidden: attacking anything outside the named target even if reachable from it; unbounded fuzzing or exhaustion probes against shared infrastructure; reporting a code-reading hypothesis as a finding without a clean-state reproducer; fixing code outside the engagement's remit instead of reporting the finding.
+- Stop conditions: an attack would touch a real service, another person's system, or anything outside the recorded scope — the engagement stops there; a finding that does not reproduce from a clean state is withdrawn to a suspicion.
+- Owner-escalation acts: extending scope to any networked or third-party target, and accepting a confirmed finding as a known risk, are the Owner's acts; this skill attacks only the Owner's own code inside the recorded scope.
+
+## Outputs
+
+- Artefacts: the engagement report — confirmed findings each with a clean-state reproducer artefact, the attack-surface coverage (races/exhaustion, SSRF, template injection, unsafe/cgo, traversal, unbounded input — attacked over total), and the fix-verification re-run record.
+- Homes: the calling lane's record home; harness and reproducer artefacts with the report, never in the target project's tree.
+- Formats: a small attack harness per surface, run bounded under the race detector and bounded fuzzing per the Gate; every confirmed finding re-run after its fix to safe.
+- Verification: the Gate: the harness builds clean (vet, gofmt), every attack case runs bounded with its result recorded (concurrency cases under -race), confirmed findings each carry a clean-state reproducer, and fix verification re-runs the same case to safe with the target's go test ./... -count=1 passing.
+- Failure output: an unreproduced item reported as a suspicion with its hypothesis named — never promoted to a finding on a class name alone.

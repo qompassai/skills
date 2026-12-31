@@ -5,7 +5,7 @@ description: >-
   failing table case or test function written before the code
   that passes it, the RED observed via go test -run, the minimum
   GREEN change, and refactoring only under a green suite. Adapts
-  the project dev-tdd-run loop — vertical tracer-bullet slices,
+  the estate dev-tdd-run loop — vertical tracer-bullet slices,
   seams agreed in the brief, half validation / half adversarial —
   to Go: subtests, errors.Is assertions, httptest seams, fuzz
   seeds grown from adversarial cases. Use when implementing,
@@ -14,11 +14,14 @@ description: >-
   Go TDD, red-green-refactor Go, failing test first, go test
   -run, test-led Go.
 license: MIT
+compatibility: >
+  Requires the Go toolchain at the version the project's go.mod declares, with module downloads pinned by go.mod/go.sum (never @latest for a shipped dependency), and gofmt/go vet available. Gate commands run locally and bounded; no artefact is claimed from a build that was not run.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# Go TDD — the project loop in go test idiom
+# Go TDD — the estate loop in go test idiom
 
 One job: no production Go lands ahead of the test that specifies
 it. The method is `dev-tdd-run`'s — red before green, one
@@ -71,7 +74,7 @@ governs. Test shape details live in `dev-go-testing-write-tests`.
   the sentinel/typed error the contract names — the test pins
   the error, the surface owns the wording. Never assert on
   message substrings.
-- **The project split:** each behaviour's cycle owes both halves.
+- **The estate split:** each behaviour's cycle owes both halves.
   The validation case proves the contract for legitimate inputs;
   the adversarial case attacks it — empty, at-limit, past-limit,
   malformed, dependency failure, cancelled context. A cycle that
@@ -111,3 +114,18 @@ governs. Test shape details live in `dev-go-testing-write-tests`.
   to surface, not an obstacle to remove.
 - **Cached green.** `go test` serving a cached pass hides the
   current state. Catch: `-count=1` at every landing gate.
+
+## Guardrails
+
+- Preconditions: the seam and the slice are agreed and written in the brief before the test is written against them — one vertical tracer-bullet slice at a time.
+- Forbidden: production code written before its test, with the test retrofitted to ratify the code; a refactor folded into a behaviour change in the same step; deleting or weakening a failing test to land; growing fuzz seeds from anything but the cycle's own adversarial cases.
+- Stop conditions: the RED run does not fail, or fails for a harness reason rather than the named behaviour — the cycle stops and the harness or test is fixed first; a test that contradicts the intended contract stops the cycle as a design question.
+- Owner-escalation acts: changing the intended contract a test encodes, and accepting a cycle whose RED was never observed, are the Owner's acts; this skill runs the loop inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the cycle's production change with its Go test written first, the adversarial counterpart in the same cycle (fuzz seeds grown from it where the surface allows), and the cycle record — the scoped RED observation, the GREEN pass, the refactor step where taken, and the landing counts.
+- Homes: code and tests in the project tree; the cycle record in the calling lane's record.
+- Formats: scoped go test -run per cycle; per landing go test ./... -count=1, go test -race ./... where concurrency is touched, go vet, and gofmt -l, per the Gate.
+- Verification: the Gate: the RED failure is observed via the scoped run before the production change and the GREEN pass after it — both observed, not assumed; per landing the full uncached suite passes, race is clean where required, vet is clean, and gofmt lists nothing.
+- Failure output: the missing observation named — a RED never seen, counts not quoted — never a cycle described as TDD on an assumed red.

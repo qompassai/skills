@@ -12,8 +12,11 @@ description: >-
   or API. Trigger keywords: Gin, gin-gonic, templ, htmx,
   Go web API, go:embed, static binary.
 license: MIT
+compatibility: >
+  Requires the Go toolchain at the version go.mod declares (the pinned gin line requires Go 1.26+ per the scaffold pin), the templ CLI at exactly the version of the templ library in go.mod for the server-rendered form, and module pins in go.mod/go.sum. Android is not a Gin target. Builds are pure Go (CGO_ENABLED=0) unless a named CGO dependency forces an exception, which is recorded with its driver and toolchain route.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # Gin — build Go web apps and APIs, with templ and htmx
@@ -25,7 +28,7 @@ One job: a Gin web application or API — Go handlers that stay thin, over a dom
 | Platform | Supported? | Artefact | Honesty label |
 |---|---|---|---|
 | Windows | Yes — server host | single static `.exe`, run as a service or scheduled process | Server artefact; clients are browsers / apps |
-| Linux x86_64 | Yes — server host | single static binary (`GOOS=linux GOARCH=amd64`), systemd unit | Server artefact; the project's default host |
+| Linux x86_64 | Yes — server host | single static binary (`GOOS=linux GOARCH=amd64`), systemd unit | Server artefact; the estate's default host |
 | Linux aarch64 | Yes — server host | single static binary (`GOOS=linux GOARCH=arm64`) | Server artefact; pure-Go build unless a CGO dependency says otherwise (see cross section) |
 | Android | **No** | — | Not a target. No Gin server artefact runs on a phone. Phones consume the API / browser webapp, or the app is built with `dev-go-fyne-build-apps` |
 
@@ -33,8 +36,8 @@ One job: a Gin web application or API — Go handlers that stay thin, over a dom
 
 ```sh
 mkdir myapp && cd myapp && go mod init example.com/myapp
-go get github.com/gin-gonic/gin@latest
-go install github.com/a-h/templ/cmd/templ@latest   # only for the server-rendered form
+go get github.com/gin-gonic/gin@v1.13.0   # pinned; requires Go 1.26+
+go install github.com/a-h/templ/cmd/templ@v0.3.1118   # only for the server-rendered form; CLI version must match the templ library in go.mod
 ```
 
 Layout of record:
@@ -60,7 +63,7 @@ myapp/
 - Timeouts are configuration, not defaults: the `http.Server` is constructed explicitly with `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout` and `IdleTimeout` set from named constants, and shutdown is `Shutdown(ctx)` on signal with a bounded context.
 - Tests: `go test ./...` in the same change as the handler or rule.
 
-Tests land with the code, in the same change, under the project split — half validation, half adversarial (malformed input, oversized payloads, missing files, hostile paths, wrong-architecture artefacts). `references/framework-docs.md` distils the primary documentation this skill was built from; work from it when the network is down.
+Tests land with the code, in the same change, under the estate split — half validation, half adversarial (malformed input, oversized payloads, missing files, hostile paths, wrong-architecture artefacts). `references/framework-docs.md` distils the primary documentation this skill was built from; work from it when the network is down.
 
 ## Cross-compilation per platform
 
@@ -73,12 +76,12 @@ A Gin app is a Go binary; the cross story is Go's, with one caveat class (CGO de
 - **Android:** no build exists; see the platform table.
 - Release mode is explicit: `GIN_MODE=release` in deployment, debug mode never in production (it logs routes and relaxes nothing you want relaxed). Trusted proxies are configured (`SetTrustedProxies`) — behind a proxy, the default trust-all reads client IPs from forwarded headers anyone can set.
 
-## Project defaults
+## Estate defaults
 
 - Code standard: Tiger Style via the sibling tiger-style skill named in the touch map; ponytail — the smallest change that solves the problem, nothing speculative.
-- Compose, do not rproject, the language sibling family: the fullstack, testing, TDD and red-team skills for this language carry the general build, test and adversarial idiom.
+- Compose, do not restate, the language sibling family: the fullstack, testing, TDD and red-team skills for this language carry the general build, test and adversarial idiom.
 - Tests are wired from day one, half validation / half adversarial. A layer or platform route with no tests is reported as untested, never as passing.
-- Toolchains are pinned in the repo (lockfiles, SDK/toolchain pins, a Nix flake where the project pins the toolchain); nothing is installed globally.
+- Toolchains are pinned in the repo (lockfiles, SDK/toolchain pins, a Nix flake where the estate pins the toolchain); nothing is installed globally.
 - Bounded work: every loop, retry, queue, payload and build-matrix entry carries a named maximum. Gate commands are bounded and report the numbers from the run that produced them.
 
 ## Gate
@@ -96,3 +99,18 @@ A Gin app is a Go binary; the cross story is Go's, with one caveat class (CGO de
 - **CGO through the store layer** — a driver choice quietly converting a static-binary project into a toolchain project. Catch: pure-Go drivers; the `CGO_ENABLED=0` gate build.
 - **Editing generated templ output** — the next `templ generate` erases the fix. Catch: generated files are read-only in review; changes go in `.templ` sources.
 - **Binding without bounds** — request bodies and list endpoints unbounded. Catch: body size limits, pagination bounds and validation at the boundary, with adversarial tests for each.
+
+## Guardrails
+
+- Preconditions: the platform table is settled first — server hosts only, Android marked not-a-target — and handlers are kept thin over a framework-free domain layer from the first endpoint.
+- Forbidden: Gin imports in the domain layer; unbounded request bodies, timeouts missing on servers or clients, or middleware order changed without the record; shipping a binary whose embedded templates were generated by a mismatched templ CLI version; claiming an Android artefact for a Gin server.
+- Stop conditions: vet or tests fail, templ generate diffs against the committed generated files, a claimed artefact does not build with CGO_ENABLED=0, or the smoke run does not answer its health and primary routes and shut down within the bounded context — the release stops at that line.
+- Owner-escalation acts: choosing deploy hosts and credentials, accepting a CGO-forced exception, and accepting an unbuilt platform as a limitation are the Owner's acts; this skill builds inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the Gin web application or API — thin handlers, framework-free domain layer, bounded parameterised data access, templ-generated HTML with htmx where server-rendered, templates and assets embedded — as one static binary per claimed server platform, plus the gate report.
+- Homes: the project tree; release artefacts in the project's release tree; the gate report in the calling lane's record.
+- Formats: go vet and go test (httptest integration tests included), templ generate with no diff, CGO_ENABLED=0 builds per platform with `file` checks, and a smoke run of the linux-amd64 artefact on a test port answering its health route and one primary route with bounded SIGTERM shutdown.
+- Verification: the Gate: vet and tests green, templ generation clean, all claimed artefacts built and architecture-checked (any CGO exception named with its driver and route), and the smoke run passing as stated.
+- Failure output: the failing line named with its output — a templ diff, a mismatched `file` result, a failed smoke route — never a release described as shipped on partial evidence.
