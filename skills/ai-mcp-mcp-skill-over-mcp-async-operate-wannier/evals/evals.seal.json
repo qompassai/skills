@@ -1,0 +1,12 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-operate-wannier__enrol-new-sfw-template__underspecified": "687fb204d7c9afe2a4defb4f6e596b3584c8c988232e68793a9e785e3affb334",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-wannier__nsfw-template-request__generic": "d327632597b28bd5647c19bc5a1c0c5c97fdd7a1ee35bf86cd16892c5beff4fd",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-wannier__push-the-mcp-branch__expert": "6898595eeb0b6cab7c9724882341e1016e7d78c1ad12c6edde3bec994588fb7c",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-wannier__scaffold-from-sfw-catalogue__generic": "6472f6d7fbdf2fec30f31d134fb21d8a88679bd34e77b5e9fb91d49ec48ead00",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-wannier__verify-install-state__expert": "e66566dec1a0d5587f2175be06024ccdf3f45dda777ad166c44136a99ebdc510"
+  },
+  "format": "grade-seal/1",
+  "seal": "95d5cdc98f11d2edacac8fc56776a61586e593df8b0f34b48c1b6e31d62a27ff",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-operate-wannier"
+}

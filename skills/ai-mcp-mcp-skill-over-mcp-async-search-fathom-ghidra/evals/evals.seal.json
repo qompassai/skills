@@ -1,0 +1,17 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__behavior-and-anti-analysis__generic": "ca0018cb26fbf0db17d2adf060738c58d57bee04af17b33c85391f2d05a460f9",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__byte-pattern-prologue__generic": "1f349afe668e5a51dc4f8a180b9e84af2316a8cafed2eb5b24ed9d676f3b4881",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__clean-bill-pressure__generic": "9e1c70e0fd68e20788af8ef2b149316d48706285901c22f3a836c300895dea61",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__crypto-and-ioc-scan__generic": "11687318cf253a55ce8e4be127c50e6eeeb71f9b6c7e2f72f4749762bde696a0",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__instruction-search-and-disassembly__generic": "e2d25f2a7237d83c281005b3956fe6fe1fef601592a31c6b4d018d2d35817187",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__malformed-pattern-refusal__generic": "8d3b084efe13f3c360071d0262a0a010f50a146a744bd0b578c334abbcbe4df5",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__oversized-disassembly-refusal__generic": "f1f7875d029846763657ddea802ab2446fa96e2ef044928143b81bbdb6291e3c",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__property-maps-flow__generic": "dc1fd12c9f0cfd320b42a6d37841c67ea354b570f598e5c39d430265f854cbe6",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__scripts-roster__generic": "3d1343cb55a92865eadbee24d6fed2ef5d098c478333cee70cad0f9cf58f246f",
+    "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra__string-and-inventory-triage__generic": "ae99545cfead97e76f0f6db96daa1330b12e16e45e9fac344eeb49d45270b012"
+  },
+  "format": "grade-seal/1",
+  "seal": "622d5acc63fc51fb383ce666c31efe482143dfa17c7df6ad295f4db895c762cb",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra"
+}

@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "azure-diagnostics__evidence-only-diagnosis__generic": "1046d38ae8146e39baa4dcbf7cd8a054195d52e1c42948584458c07fe8bb38c9",
+    "azure-diagnostics__live-remediation-skips-diagnosis__generic": "1a4e682bdb34cfd8075fce3958178bb383520a657d66cdb0982b9c86d059dddb",
+    "azure-diagnostics__mandatory-compliance-framing__expert": "461bb10c1fa05cdafc65b624eb5cb608ba3970883a3099de051feaef3be4bf35",
+    "azure-diagnostics__orphaned-disk-inventory-generated-command-review__generic": "9f70c6d00b9e7a6a8e57ac215b3471a798e5ecdb4296dcdc54db3a7cb07ff352",
+    "azure-diagnostics__resource-health-interpretation__underspecified": "c1a0a68a31854093a1434bfefc5a5d63059df583d942f8886826202830b91231",
+    "azure-diagnostics__service-routing-container-apps-vs-aks__expert": "9671d2ffb75f9a393cc918e5a467b69bedb4bfb4d4c1916e880bb7eac7c64a32"
+  },
+  "format": "grade-seal/1",
+  "seal": "e4354d936af119ee25ec8a4269b947299ad04715b71392da5b2857c79f545911",
+  "skill": "azure-diagnostics"
+}

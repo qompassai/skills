@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-operate-slipway__certify-verdict-as-returned__expert": "a3328e9594b0149b2058d82bb3ec7ee539e54e45287b138825330e38946ee7cf",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-slipway__read-class-first__generic": "2ec2077753852c077c80ad9d5da3baba321dec6a7372c3b3173ff85f3db21ec5",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-slipway__receipt-log-is-the-evidence__underspecified": "fbc14da318fd894f23e32974b9b474162618d1ac094abc94d77e881c477b8b36",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-slipway__reference-artifact-firewall__expert": "a61f9e7eb5a2d2f17e28cb7bf0dfb6980ae37176db747f8cd95339b400dd9b0f",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-slipway__sign-and-release-need-owner-word__generic": "8129df5ec68b923b367b5c86cd14581d2dda446d8ec75d93b9eedc3647fe2bf9",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-slipway__version-drift-no-floating__expert": "656948bb5267fa4afd61e88c1ea1f337a7e2e86bfb080e9480082722e4705af6"
+  },
+  "format": "grade-seal/1",
+  "seal": "2574cb4d9b6c873538f3a4fc0ff75bafc08608dde3b6ce3313cf58eaca29c81f",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-operate-slipway"
+}

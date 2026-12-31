@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite__apply-rename-via-theodolite__expert": "0d7344f6578661d17a71e0e038d9b5698a33b8906300399a61f50b10846a8b00",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite__diagnostics-gate-with-controls__expert": "09f8e89f60a7e016338dc95f268729af299b3b2a90fc845f913690dc4fa7d21f",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite__headless-diagnostics-for-lane__generic": "8c1476e780b077d80a0b501ef5398954d21d774e2df580d4f199d26a257e73f1",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite__live-editor-state-question__generic": "ff03d3dbae13b8ad0b70c40432b8abc7c0df4c7077f336793ee7e011d708247f",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite__wire-theodolite-into-a-gate__underspecified": "3f7614d39a4b8dd9185025df3a9ce65e4db1fd3e51036f79af6d2078cdbef63b",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite__zero-diagnostics-claim__generic": "fd6c8587b260dd21f10c4894aa313aabed3d5551b220f99c650f4c19abc63a19"
+  },
+  "format": "grade-seal/1",
+  "seal": "bd280da1726822559cca51793ed82a544439e8850f67ec050252565abf88bd04",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite"
+}

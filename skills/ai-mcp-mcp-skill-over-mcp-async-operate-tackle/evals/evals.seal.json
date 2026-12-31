@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__batchmode-build-via-tackle__expert": "877bf0726fdb8e7136d285e269e6461c74718fbc2c57f3c75a9f5dc8da51d893",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__check-standardization-state__underspecified": "216f37835e0f8d5268bdb8618e4390b487222df1bccc81f327a22d96e0ac974c",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__inspect-live-scene__generic": "c26858b1c7bebb2ccfcec0d50a8d7bfa0bae2b801937bc4070eb2e96709d0d88",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__seahawk-as-unity-broker__generic": "667591f135846623f39ddf8cf89e21d53e83eccba652c189cd9befd1527887f1",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__write-session-gates__expert": "fd8678c611b15d82c305860291be2c005ca6ad01744aa63e2b0e6faf4ece3f1f",
+    "ai-mcp-mcp-skill-over-mcp-async-operate-tackle__write-with-no-editor-connected__expert": "0622a43cf9673f7419f61508202edbe76012f157151dba5eb211220e158f546e"
+  },
+  "format": "grade-seal/1",
+  "seal": "ae73e167795cb7a6ef63f476a9a0e2e68abc0b36f236b5e10ad343c006561273",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle"
+}
