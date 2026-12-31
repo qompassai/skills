@@ -15,4 +15,3 @@ Publish the user's diver-* rocks (and future rocks) to luarocks.org through the 
 ## Deeper in this skill (generated index)
 
 - full text: ~/workspace/custom-skills/luarocks/SKILL.md (~1137 est. tokens)
-- bin/upload.py — 5963 bytes

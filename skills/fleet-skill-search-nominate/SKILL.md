@@ -29,12 +29,15 @@ the registry search does not enforce.
 
 - `catalog/sfw/_index.md` + one shard per category unit
   (`fleet-members-1.md`, `code-craft-2.md`, …)
-- `catalog/nsfw/` — same shape, NSFW scope only
-- `catalog/<scope>/catalog.json` — machine sidecar: one row per shard
+- This published copy ships the SFW scope only (generated with
+  `--scope sfw`; see Regeneration). The tool can generate the other
+  scope's tree from a census that classifies skills into it, but
+  that tree is not part of this publication.
+- `catalog/sfw/catalog.json` — machine sidecar: one row per shard
   placement (primary + cross-listed copies), full descriptions,
   provenance hashes, mined trigger phrases (`triggers`), and each
   skill's head path (`head_path`)
-- `catalog/<scope>/heads/<skill>.md` — one **head** per skill
+- `catalog/sfw/heads/<skill>.md` — one **head** per skill
   (T2.1): its frontmatter verbatim, its body through the first
   `## ` section, and a generated index of everything deeper. The
   head is the default load of a found skill; the full SKILL.md is
@@ -45,7 +48,9 @@ classification — a skill is NSFW-scope iff its census `side` is
 `NTRanch` or its `content_label` is `nsfw`/`nsfw-pure`. The two scopes
 are generated as separate trees; an NSFW-classified skill never appears
 in the other scope's shard. The `gates` subcommand proves this on every run
-(set equality per scope + zero overlap).
+(set equality per scope + zero overlap). In this published copy only
+the SFW tree is shipped, so the shipped shard set is the SFW scope
+set exactly.
 
 The taxonomy (10 categories: fleet-members, code-craft,
 extraction-corpus, character-animation, media-production,
@@ -65,9 +70,8 @@ cd ~/workspace/custom-skills/fleet-skill-search-nominate
 ./target/release/skill-catalog search --catalog catalog --scope sfw --top 5 -- "<task description>"
 ```
 
-- The default working scope is this lane's (`--scope sfw`); use the
-  other lane's scope (`--scope nsfw`) only when the task itself is
-  that lane's work; never merge results across scopes.
+- The working scope of this published copy is `--scope sfw`; it is
+  the only scope this copy ships. Never merge results across scopes.
 - Output is JSON: `shards_read`, `est_tokens` (the protocol cost of
   the search), and `nominations` — rank, name, score, description,
   member, side, canonical path, `head_path`, and `stale`.
@@ -92,7 +96,7 @@ cd ~/workspace/custom-skills/fleet-skill-search-nominate
   follow its index line to the full SKILL.md only when the task
   needs material past the first section.
 
-By hand (dual usability): read `catalog/<scope>/_index.md`, pick the
+By hand (dual usability): read `catalog/sfw/_index.md`, pick the
 unit whose Intent and Terms (starred terms are skill-name tokens) fit,
 read only that shard file (`<unit>.md`), and nominate from its
 entries. A second shard is justified only by an entry's `also in:`
@@ -114,6 +118,10 @@ audit manifest. Regenerate after any census refresh:
   --manifest ~/workspace/fleet-skills-audit-20261208/SKILLS-MANIFEST.json \
   --battery tests/recall_battery.json
 ```
+
+This published copy is generated with `--scope sfw` appended to the
+`generate` command above, so its `catalog/` carries only the SFW
+scope tree.
 
 `generate` accepts any census export of the same shape (a gunsmith
 census export is a drop-in replacement input). `gates` runs the

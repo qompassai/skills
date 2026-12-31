@@ -9,76 +9,88 @@ Nominations only — never loads, executes, or edits a skill.
 
 ## fleet-members-1 — Fleet members & MCP tools (32)
 Intent: project MCP servers & fleet tools by name (fathom, spina, bloch, bunker…): installs, cards, gates
-Terms: lane* action* annotations* azure* custody* extensions* flow* glass* integration* phlow* qonfig* qxet* record* tool* adapter* bacchetta* baseline* bloch* cards* constructed* server.json a2a whether sep- era registry
+Terms: glass* qonfig* qxet* slipway* vongola* bacchetta* bloch* client* eigenstyle* extensions* periscope* phlow* pratique* scenes* seahawk* serve* theodolite* validate* lumen* a2a* registry servers checking operate ai.qompass status
 
-## fleet-members-2 — Fleet members & MCP tools (19)
+## fleet-members-2 — Fleet members & MCP tools (32)
 Intent: project MCP servers & fleet tools by name (fathom, spina, bloch, bunker…): installs, cards, gates
-Terms: checklist* elixir* nvim* preflight* screen* serve* slipway* systemd* usability* vongola* wstg* maintenance* nginx* seahawk* search* twilight* wannier* audit* contract* css* guide. lsp safety-first log upstream half-adversarial
+Terms: annotations* azure* connector* custody* dispatch* elixir* integrations* ladder* lane* leads* live* mate* measurement* model* nvim* pin* primo* profile* profiles* screens* task accepting fan-out focus standing reviewer
+
+## fleet-members-3 — Fleet members & MCP tools (16)
+Intent: project MCP servers & fleet tools by name (fathom, spina, bloch, bunker…): installs, cards, gates
+Terms: checklist* commands* consult* diagnose* move* nominate* patterns* preflight* serving* sessions* verified* wstg* models* adapters* formal* freeze* harvest* lessons* nanolize* phlow* whether brief lanes briefs category citations
 
 ## code-craft-1 — Code craft & language style (32)
 Intent: writing/reviewing code in a named language or stack: tiger-style, API design, clippy, LSP, Salesforce/Firebase
-Terms: rules* agentscript* analyzer* apex* astro* asvs* auditor* awk* bash* burndown* clippy* cmake* config* creation* dockerfile* docs* fish* formal* logic* lsp* half-adversarial pairing safety-first refactoring disciplined splits.
+Terms: hcl* apex* astro* awk* bash* cmake* dockerfile* fish* graphql* groovy* java* julia* just* kotlin* mdx* terraform* rules* agentforce* agents* agentscript* debugging splits. disciplined formatting ownership. assertions
 
 ## code-craft-2 — Code craft & language style (32)
 Intent: writing/reviewing code in a named language or stack: tiger-style, API design, clippy, LSP, Salesforce/Firebase
-Terms: graphql* groovy* hcl* java* julia* just* kotlin* mdx* nix* proto* rego* ruby* scala* slang* soql* sql* starlark* swift* terraform* toml* safety-first pairing lsp half-adversarial formatting splits.
+Terms: burn* cli* clippy* configs* docs* down* integrate* logic* lsp* nix* proto* regenerate* rego* ruby* scala* setup* slang* soql* sql* starlark* debugging splits. formatting disciplined diver diagnostics
 
-## code-craft-3 — Code craft & language style (9)
+## code-craft-3 — Code craft & language style (5)
 Intent: writing/reviewing code in a named language or stack: tiger-style, API design, clippy, LSP, Salesforce/Firebase
-Terms: crystal* fire* lightning* vim* vimdoc* visualforce* zig* vfx* voxel* water* yaml* pairing safety-first guide. half-adversarial lsp refactoring
+Terms: salesforce* analyzer* asvs* commission* org* code* ffmpeg* security* voxel* scan* workflows* media* review* findings. dev-apex-tiger-style-apply-tiger-style apex deploy terminal exists
 
 ## extraction-corpus-1 — Extraction, RE & corpus census (32)
 Intent: extracting/decoding/censusing game files & corpora: intake, rungs, bundle readers, counts, reconciliation
-Terms: native* assetripper* bundle* cleanroom* clip* conformance* decrypt* distilly* dyn* entra* export* file* gguf* gumroad* identity* il* il2cpp* iostore* leptos* lupin* rung bundles extract artefact unity censuses
+Terms: data* entra* leptos* lupin* onboarding* postgresql* provision* revenue* role* weeks* assetripper* baseline* bundle* containers* decrypt* dynamic* evidence* f3d* gumroad* il* extraction fathom rung unity extract reader
 
-## extraction-corpus-2 — Extraction, RE & corpus census (13)
+## extraction-corpus-2 — Extraction, RE & corpus census (7)
 Intent: extracting/decoding/censusing game files & corpora: intake, rungs, bundle readers, counts, reconciliation
-Terms: evidence* expert* labels* mdl* readonly* role* semantic* semantics* source* tiers* timeline* rung* search* signal* spina* unity* acquisition* corpus* reference* transfer* reader random gap vocabulary video distribution
+Terms: diff* file* gguf* radar* research* screen* signal* models* adapters* spina* transcoder* acquire* corpus* intake* security* scan* gate* media* drive* video* enters opt compare citing would quarantine
 
 ## character-animation-1 — Character & animation (32)
 Intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
-Terms: art* character* face* actix* ambient* animate* api* attribution* axum* bunker* clap* companion* depth* dimensional* dioxus* direction* distance* dna* egui* embassy* idle procedures headlessly cell framework-free scaffold
+Terms: glsl* api* binary* bunker* cache* cuda* dna* interface* opengl* studies* techniques* bacchetta* bloch* evaluate* extensions* gestures* periscope* physics* pratique* serve* opt ai.qompass checking apps qompass sep-
 
 ## character-animation-2 — Character & animation (32)
 Intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
-Terms: cloth* gpui* groom* headhack* heads* iced* kinetic* live* living* loco* macroquad* mate* modelled* plates* studies* avatar* chooser* construction* feel* framework* scaffold holding cell framework-free procedures version.
+Terms: actix* aseprite* axum* clap* dioxus* egui* embassy* gpui* iced* loco* macroquad* php* poem* ratatui* relm* relm4* rocket* rtic* salvo* sycamore* framework-free version. procedures upgrading scaffold cell
 
 ## character-animation-3 — Character & animation (32)
 Intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
-Terms: chain* grid* landscape* library* mocap* ocean* pixel* pixelcore* poem* polar* pose* post* ratatui* readme* refresh* relm* relm4* rocket* rs* rtic* cell framework-free procedures version. pins scaffold
+Terms: character* acting* chain* cloth* compose* construct* direct* entities* grammar* groom* headhack* hotel* level* living* pixel* plans* plates* post* rigify* sculpt* blender expression gated light sprite fixed-step
 
-## character-animation-4 — Character & animation (32)
+## character-animation-4 — Character & animation (30)
 Intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
-Terms: acting* aseprite* cuda* god* ice* move* opengl* php* rays* sycamore* tauri* topology* underwater* uniffi* verified* gesture* glsl* physics* scan* spina* refactoring safety-first static-only studied-game half-adversarial pairing
+Terms: direction* exact* frame* grids* pose* readme* refresh* reveal* rs* runtime* sam* sam3rs* segmentation* signet* tooling* topology* face* add* ambient* attribute* cursor study field clip distance img
 
-## character-animation-5 — Character & animation (8)
-Intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
-Terms: weather* puppet* systems* warp* weighted* yew* plans* rig* system* wannier* writing* animation* mesh* video* separate clear leaned pile snow storm
-
-## media-production — Media production pipelines (23)
+## media-production — Media production pipelines (21)
 Intent: making media: image/video generation, voice/TTS, transcription, music, manga, stock-asset sourcing
-Terms: sourcing* apis* chunked* generation* img2video* kenney* leads* midi* openverse* polyhaven* public* recipes* transcription* vulkan* img* f3d* manga* media* owner* pages* video audio confirms per-item unverified finished
+Terms: img2video* openverse* polyhaven* transcribe* transcription* vulkan* f3d* fetch* kenney* kits* manga* midi* music* pages* render* traps* verdicts* img* acquire* clip* video audio media silence confirms per-item
 
 ## game-building-1 — Game building & studio workflow (32)
 Intent: building games: levels, game feel, UI motion, engines, studio epic/story workflow, playtests
-Terms: genre* architecture* composition* defense* desperado* dream* drift* lock* party* survival* tower* transitions* check* chooser* construction* dissolve* environments* extract* feel* framework* scenes calls collision events world titles
+Terms: drift* lock* overlays* ron* verse* bevy* acting* chain* choose* direct* frameworks* fyrox* pixel* post* scenes* seahawk* specify* unreal* wgsl* gdscript* slint scaffold godot gameplay app version.
 
-## game-building-2 — Game building & studio workflow (25)
+## game-building-2 — Game building & studio workflow (32)
 Intent: building games: levels, game feel, UI motion, engines, studio epic/story workflow, playtests
-Terms: story* done* epics* overlays* pack* playtest* report* ron* sector* shader* start* stories* threejs* verse* create* csharp* dev* fingerprint* gdscript* router* studio grant gameplay safety-first execute block
+Terms: architect* defense* find* optimize* pack* party* recipe* resources* signals* structure* survival* threejs* tower* wrap* character* cloth* compose* construct* entities* grammar* ardor blender parametric painting skin gated
 
-## publishing-release — Publishing & release (17)
+## game-building-3 — Game building & studio workflow (32)
+Intent: building games: levels, game feel, UI motion, engines, studio epic/story workflow, playtests
+Terms: create* story* system* weather* close* epics* execute* playtest* report* semantics* start* stories* systems* timeline* studio* face* add* attribute* bundle* containers* grant extraction field light phase. pillar
+
+## game-building-4 — Game building & studio workflow (24)
+Intent: building games: levels, game feel, UI motion, engines, studio epic/story workflow, playtests
+Terms: cleanroom* desperado* dream* layers* tiers* transitions* ambient* assetripper* cinder* crystal* dissolve* distance* emit* fetch* fire* il* il2cpp* iostore* kenney* kits* rest decode reader title. visual timeline
+
+## publishing-release — Publishing & release (15)
 Intent: shipping: F-Droid, Google Play, crates.io, LuaRocks, MCP registry, publish gates
-Terms: crates* fdroid* light* lua* luarocks* mojo* ontrack* powershell* show* publish* check* code* eval* gesture* physics* production* receiving* spring* surface* testing* f-droid registry fdroiddata assertions ownership. disciplined
+Terms: release* cargo* crates* fdroid* luarocks* mojo* ontrack* powershell* evaluate* gestures* light* physics* receive* show* validate* publish* contract* lifecycle* lua* server* f-droid fdroiddata assertions ownership. registry disciplined
 
-## research-writing — Research, writing & voice (26)
+## research-writing-1 — Research, writing & voice (32)
 Intent: named text: drafting in the user's voice, stylometry, manuscripts, peer review, writing plans
-Terms: cinder* eigenstyle* odin* paper* transition* avatar* boundary* card* cubism* fingerprint* firebase* firestore* hlsl* inochi* inochi2d* json* nanolize* owner* plans* router* safety-first refactoring guide. pairing draft lsp
+Terms: odin* agentforce* agents* agentscript* eigenstyle* hlsl* json* landscape* manage* polar* rules* spirv* typst* wgsl* firebase* firestore* a2a* avatar* boundary* card* debugging pipeline draft expression mesh reflection
+
+## research-writing-2 — Research, writing & voice (10)
+Intent: named text: drafting in the user's voice, stylometry, manuscripts, peer review, writing plans
+Terms: draft* voice* writing* cinder* crystal* fire* freeze* lightning* nanolize* owner* paper* transition* vfx* scene* falling* god* ice* leaves* rays* title* title. visual effects orb ray-marched torn
 
 ## life-and-learning — Life, learning & personal ops (7)
 Intent: personal ops & learning: courses, teaching, LinkedIn learning, expert signals
-Terms: assessment* calendar* learning* linkedin* muse* networks* penetration* programme* risk* site* teach* test* unifi* hipaa* versemend* audit* curriculum cloud-only bacchetta nonprofit healthcare course
+Terms: learning* assessment* calendar* hipaa* linkedin* network* pentest* programme* risk* study* teach* unifi* owner* title* versemend* compliance* curriculum cloud-only nonprofit bacchetta healthcare course
 
-## knowledge-meta — Knowledge, memory & meta (21)
+## knowledge-meta — Knowledge, memory & meta (16)
 Intent: knowledge machinery: memory curation, repo standard, skill trust/authoring, guardrails, process guards
-Terms: acp* bench* brainstorm* brainstorming* checker* curation* current* debug* diagnosing* dispatch* domain* format* git* github* guard* guardrails* guards* hyperfine* job* memory* long whether kept anything server.json briefs
+Terms: knowledge* acp* availability* debug* domains* format* github* markdown* moonwalk* personal* semantic* tables* benchmark* curate* diver* elicit* git* guards* hyperfine* job* kept runs need server.json cited repos

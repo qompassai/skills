@@ -3,130 +3,122 @@
 Derived artefact of the fleet skill census — regenerate, never hand-edit.
 Category intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
 
-## spina-transcoder-drive
-Drive spina, the project's Spine-format transcoder (reader/writer crate of record, qompassai/spina), from its /opt install: the…
-— keys: spine, selftest, skeleton, will, census, reader, corpus · also in: extraction-corpus
+## game-env-build-environments
+Build game backgrounds/environments through Route E (env-plate/1): lock a palette + light + framing record first (env-lock/1), build the…
+— keys: plate, light, bg-unify-1, env-lock, route, background, living · also in: game-building
 
-## design-gestures-apply-physics
-Spring and gesture physics for Slint UI surfaces: which primitive to use for drags, sheets, swipes, and dismissals — damping-ratio/response…
-— keys: drags, slint, damping-ratio, dismissals, dismisses, finger, flings · also in: publishing-release
+## game-face-measure-face-state
+Measure and gate character faces: the face-state metric set (lid aperture per eye, iris centroid fx/fy, crossing displacement, heart-pupil…
+— keys: aperture, centroid, mass, panelbar, wink, fac, iris · also in: game-building
 
-## game-authoring-author-springs
-Author and evaluate aux chains (hair / skirt / breast) with the project's deterministic springs runtime: the torogao-springs crate (branch…
-— keys: aux, auxchainspec, skirt, torogao-springs, payload, spring, hair · also in: research-writing
+## game-face-plausibility-gate
+Gate animated or rigged faces on anatomical possibility: a vision evaluator answers a five-item checklist — singularity, layer order,…
+— keys: possibility, lid, eye, eyes, catches, ghost, artifact · also in: game-building
 
-## game-2d-direct-sprite-acting
-Direct 2D character performance so a sprite reads as a living actor instead of a sliding cutout: three motion layers running at once —…
-— keys: what, antennae, blinking, cutout, direct, math, shifts
+## game-motion-add-game-feel-juice
+Add game-feel juice that makes 2D animation feel detailed and alive: the eight cheap techniques — anticipation, overshoot, particles,…
+— keys: 200, detailed, game-feel, overshoot, tumbling, alive, anticipation · also in: game-building
 
-## dev-rust-sycamore-work-on
-Work on Sycamore 0.9.4 web frontends in the project shape: a framework-free core crate holding the domain store, and a surface crate that…
-— keys: ssr, signal, view, render, 0.9.4, web, string
+## game-motion-animate-kinetic-ui
+Give interface text a pulse: typewriter dialogue with punctuation timing, RPG dialogue panels, installer-style progress bars with…
+— keys: dialogue, text, announcements, glitch, installer-style, pulse, punctuation · also in: game-building
 
-## ai-mcp-mcp-skill-over-mcp-async-operate-tackle
-Operate tackle, the live game-editor broker MCP: a running Unity editor connects to tackle's local bridge (ws://127.0.0.1:9770/editor) and…
-— keys: editor, broker, live, bridge, core, unity, read · also in: game-building
+## game-motion-apply-design
+Motion-design judgement: project-normalised duration/easing tables (milliseconds and frames at 60 fps, distances as stage fractions), twelve…
+— keys: choreography, easing, disney, principles, judgement, stagger, duration · also in: game-building
 
-## dev-rust-tauri-work-on
-Tauri 2.13.1 desktop apps in the project shape: a framework-free core crate owning domain logic/typed errors, and a surface crate that alone…
-— keys: command, desktop, capabilities, app, 2.13.1, tauri.conf.json, generate
+## game-motion-attribute-residual-field
+Attribute a clip's per-joint residual field to its cause — rig dimensions vs source-track error vs solver/IK behaviour vs unexplained — and…
+— keys: adjustment, rig, validity, cause, dimensional, dimensions, dimfit.py · also in: game-building
 
-## ai-mcp-mcp-skill-over-mcp-async-operate-theodolite
-Use theodolite, the project's headless LSP bridge MCP: pinned language-server sessions exposed as 13 closed read tools (session_status,…
-— keys: session, symbols, bridge, diagnostics, lsp, headless, bacon-ls · also in: fleet-members
+## game-motion-grow-library
+Grow an project library of measured motion moves from studied reference films and clips, then recombine them into original work: the…
+— keys: moves, move, recombine, measured, family, provenance, reference · also in: game-building
 
-## dev-lua-aseprite-apply-tiger-style
-Drive Aseprite from the CLI and Lua in the user's Tiger Style: headless batch exports, sprite-sheet pipelines, and scripted pixel work…
-— keys: exports, references, sprite, .aseprite, aseprite-cli.md, aseprite-scripting-api.md, aseprite.md
+## game-re-run-pipeline
+Take a studied game from intake to a landed clean-room rebuild: intake, census, extraction, measurement, behaviour specification,…
+— keys: rebuild, clean-room, extract, intake, title, evidence, decoders · also in: extraction-corpus
 
-## dev-python-blender-apply-tiger-style
-Drive Blender from the CLI and bpy in the user's Tiger Style: headless census, conversion, renders and rigging gates with explicit…
-— keys: rigging, references, autoexec, blender-cli.md, blender.md, bpy, bpy-scripting-api.md
+## game-scene-animate-ambient-life
+Make every scene breathe: twinkling star/sparkle fields, drifting dust motes, flickering lights, floating debris, parallax drift, animated…
+— keys: breathe, claude, dense, dreaming, dust, flickering, lights · also in: game-building
 
-## dev-css-tiger-style-apply-tiger-style
-Write or review CSS in the user's Tiger Style: safety-first CSS standard with explicit contracts, bounded work, and disciplined ownership.…
-— keys: layer, cascade, specificity, stylelint, reduced, properties, custom · also in: fleet-members
+## game-scene-author-falling-leaves
+Falling leaves, petals, blossom or ash that read as leaves rather than confetti: each leaf tumbles on its own axis (face, edge, face again)…
+— keys: petals, face, again, ahead, axis, blossom, confetti · also in: game-building
 
-## dev-cuda-tiger-style-apply-tiger-style
-Write or review CUDA C++ code in the user's Tiger Style: safety-first CUDA standard with explicit kernel-launch contracts, bounded work,…
-— keys: compute-sanitizer, nvcc, kernel, rtx, kernels, launch, host
+## game-vfx-author-ice
+Ice and frost as one visual language for 3D skill effects: frost grown as a real dendritic tree from a seed and baked into a distance field…
+— keys: frost, spikes, shattering, arrival, convex, dendritic, diamond · also in: game-building
+
+## game-vfx-emit-distance-trails
+The general form of every project trail: emit motes per unit of distance travelled rather than on a timer, so spacing along the path is…
+— keys: trail, camera-anchored, coasting, comet, continuous, emitter, expressed · also in: game-building
+
+## media-art-direction-run-loop
+Iteratively art-direct AI-generated artwork to a keeper: establish style-authority references, chain focused edits from the last accepted…
+— keys: image, snapshot, keeper, chain, version, accepted, ai-generated
+
+## media-capture-frame-exact
+Use when capturing a web surface — a page, web view, or browser-rendered scene — as an exact frame sequence: frame-exact capture at a fixed…
+— keys: frames, browser-rendered, recording, clock, page, web, duplicates
 
 ## media-ffmpeg-apply-tiger-style
 Drive ffmpeg/ffprobe media pipelines in the user's Tiger Style: safety-first standard where every conversion is a deterministic converter…
 — keys: ffprobe, converter, blackdetect, assembly, gif, contact, frame · also in: media-production
 
-## dev-glsl-tiger-style-apply-tiger-style
-Write or review GLSL shaders (desktop GLSL 330/450/460 core and GLSL ES 3.0/3.1; all stages) in the user's Tiger Style: safety-first…
-— keys: std, shaders, #version, 140, std140, glslc, spirv-val
+## media-manga-produce-pages
+Produce manga/doujin pages with the project's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai…
+— keys: page, doujin, img, keeper, balloons, close-ups, comic · also in: media-production
 
-## dev-gdscript-godot-apply-tiger-style
-Drive Godot from the CLI and GDScript in the user's Tiger Style: headless imports, exports and tool scripts with explicit contracts, exact…
-— keys: gdscript, references, scripts, tool, .pck, .tscn, blend-shape · also in: game-building
+## media-mesh-check-repairability
+Give an STL or 3MF file a fail-closed repairability verdict before any print or use decision: a full defect census (degenerate/duplicate…
+— keys: repairable, stl, 3mf, mf, print, repair, edges · also in: extraction-corpus
 
-## ai-mcp-mcp-skill-async-apply-tiger-style
-Write or review MCP servers and tools in the user's Tiger Style: safety-first MCP standard with bounded tool surfaces, complete schemas,…
-— keys: annotations, tool, schemas, servers, tools, error, broadside · also in: fleet-members
+## media-particles-dissolve
+A surface breaks into grains around a brush point and reassembles when the brush leaves: area-weighted surface sampling (cumulative area…
+— keys: brush, grains, erosion, sampling, specimen, picking, solid · also in: game-building
 
-## dev-cpp-opengl-apply-tiger-style
-Write or review OpenGL / OpenGL ES host code in the user's Tiger Style: safety-first standard for GL 3.3/4.x core profile and GLES 3.x:…
-— keys: gles, apitrace, bind-to-modify, khr, per-frame, glsl, host
+## media-pose-grids-build
+Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body,…
+— keys: grid, head, position, keyframes, rig, keyframe, body
 
-## dev-php-tiger-style-apply-tiger-style
-Write or review PHP code in the user's Tiger Style: safety-first PHP standard with explicit contracts, assertions, bounded work, and…
-— keys: types, strict, 2.3, 6.19, composer, fibers, intelephense
-
-## dev-slint-tiger-style-apply-tiger-style
-Write or review Slint in the user's Tiger Style: safety-first standard for the project's one game face (Slint 1.19.1) with explicit…
-— keys: motion, editor, .slint, component, state, owns, game · also in: game-building
-
-## dev-spirv-tiger-style-apply-tiger-style
-Write or review SPIR-V build pipelines in the user's Tiger Style: safety-first standard treating SPIR-V as the project's frozen shader…
-— keys: shader, spir-v, spirv-cross, spirv-dis, spirv-opt, glslc, spirv-val · also in: research-writing
-
-## dev-csharp-unity-apply-tiger-style
-Drive Unity from the CLI and Editor batchmode in the user's Tiger Style: the unity CLI (1.0.0-beta.13) and Editor 6000.6.6f1 routes with…
-— keys: batchmode, editor, references, cli, .meta, 0003, 1.0.0-beta.13 · also in: extraction-corpus
-
-## dev-python-unreal-apply-tiger-style
-Drive Unreal Engine 5.8 in the user's Tiger Style: UnrealEditor-Cmd commandlets and -run=pythonscript headless routes on scratch projects…
-— keys: commandlets, projects, log, references, studied, python, project · also in: game-building
-
-## dev-yaml-tiger-style-apply-tiger-style
-Write or review YAML documents in the user's Tiger Style: safety-first YAML standard with explicit schemas, disciplined quoting, bounded…
-— keys: yamlfmt, yamllint, anchors, keys, safe, schema, actions · also in: code-craft
+## media-readme-refresh
+Regenerate light-show README companion media: animated GIFs from the sprite sheets, 64x64 profile PNGs, consistent sizing, transparency…
+— keys: 64, companion, 64x64, blank-image, transparency, blank, consistent
 
 ## media-scan-reveal-topology
 Reveal geometry with a scan sampled from the mesh's actual topology: dots and wireframe travel across the surface, driven by one signed…
 — keys: character, city, disclosed, district, dots, resolves, survey
 
-## ai-mcp-mcp-skill-async-develop-twilight
-Work on twilight, the local-engines front desk: a Rust MCP server that detects, catalogs and drives the local model engines on a machine…
-— keys: engines, engine, detect, slice, job, artefact, stage · also in: fleet-members
+## media-section-tours-build
+Build chaptered WebGL section-tour animations in the project grammar reverse-engineered from a reference tour (study:…
+— keys: chaptered, accent, diorama, fleet-section-tour, intent, ranch-section-tour, scan-mode · also in: game-building
 
-## game-env-author-underwater-god-rays
-Volumetric underwater light shafts for project 3D scenes: one drifting swell field sampled across the sun direction and integrated along…
-— keys: shafts, sun, light, volumetric, scenes, aquariums, caustic
-
-## dev-rust-uniffi-work-on
-Work on UniFFI 0.33.0 bindings in the project shape: a framework-free core crate holding the domain store, and a surface crate that alone…
-— keys: bindings, 0.33.0, cdylib, ffi, proc-macro, uniffi-bindgen, exported
-
-## fleet-verified-move-apply
-The project's safe tree-move and governed-banking discipline: move or copy a tree only through verified-move (manifest written first,…
-— keys: bank, governed, 22, bank-at-designation, designates, destination, e-22
-
-## game-vfx-author-ice
-Ice and frost as one visual language for 3D skill effects: frost grown as a real dendritic tree from a seed and baked into a distance field…
-— keys: frost, spikes, shattering, arrival, convex, dendritic, diamond
+## media-topography-build
+Dressed data surfaces from one reproducible height field: thin elevation contours (marching-triangles line extraction or the GPU…
+— keys: relief, contours, dressed, seismic, height, wave, surfaces · also in: game-building
 
 ## media-video-census
 Take a deterministic census of a video file before any audit, adaptation, or production planning that depends on what the video actually…
-— keys: cut, characterise, cadence, loudness, adaptation, ffprobe, segments · also in: extraction-corpus
+— keys: cut, characterise, loudness, adaptation, cadence, ffprobe, segments · also in: extraction-corpus
 
 ## media-video-corpus-acquire
 Acquire a video tutorial / technique corpus for reverse-engineering study: census a creator's live platform catalogue and its archive.org…
-— keys: archive.org, creator, tutorial, platform, catalogue, dedupe, census · also in: extraction-corpus
+— keys: archive.org, creator, tutorial, platform, catalogue, acquisition, dedupe · also in: extraction-corpus
 
-## game-authoring-video-reference-performance-transfer
-Transfer a dance/performance from a reference video onto an project character rig as a frozen torogao-motion-clip/2: BlazePose stage…
-— keys: onto, frozen, character, rig, b-law, blazepose, dance · also in: extraction-corpus, media-production
+## rose-runtime-operate
+Operate rose, the project's local model runner (an Ollama-lineage Go fork), from its /opt install: the real subcommand surface…
+— keys: opt, rose-serve, runner, which, version, gone, identity-key
+
+## sam3rs-segmentation-operate
+sam3rs, the project's SAM 3 segmentation rung (Rust seat over the pinned model weights) — RETIRED from primo /opt on 2026-12-16, published…
+— keys: seat, device, iou, cuda, self-check, primo, order
+
+## signet-tooling-develop
+Work on signet, the project's clean-room post-quantum crypto tooling: hybrid X25519 + ML-KEM-768 file envelopes (signetfile/1), an offline…
+— keys: sharks, signetatt, signetcert, signetd, signetfile, principal, 768
+
+## spina-transcoder-drive
+Drive spina, the project's Spine-format transcoder (reader/writer crate of record, qompassai/spina), from its /opt install at 0.2.0: one…
+— keys: selftest, transcode, oracle, skeleton, spine, census, binary · also in: extraction-corpus

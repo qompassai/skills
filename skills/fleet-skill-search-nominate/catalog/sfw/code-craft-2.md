@@ -3,58 +3,6 @@
 Derived artefact of the fleet skill census — regenerate, never hand-edit.
 Category intent: writing/reviewing code in a named language or stack: tiger-style, API design, clippy, LSP, Salesforce/Firebase
 
-## dev-go-tiger-style-apply-tiger-style
-Write or review Go code in the user's Tiger Style: safety-first Go standard with explicit contracts, assertions, bounded work, and…
-— keys: wrapping, delve, dlv, errors-as-values, go.md, gofmt, goimports
-
-## dev-graphql-tiger-style-apply-tiger-style
-Write or review GraphQL schemas and operations in the user's Tiger Style: safety-first standard treating the schema as the contract…
-— keys: schema, introspection, nullability, persisted, sdl, operations, pagination
-
-## dev-groovy-tiger-style-apply-tiger-style
-Write or review Groovy code in the user's Tiger Style: safety-first Groovy standard with explicit contracts, assertions, bounded work, and…
-— keys: compilestatic, def, gstring, gradle, catalogued, bans, groovy-language-server
-
-## dev-hcl-tiger-style-apply-tiger-style
-Write or review HCL configuration in the user's Tiger Style: safety-first HCL2 standard with explicit contracts, validation blocks,…
-— keys: terraform, tofu, opentofu, sensitive, validation, fmt, provider
-
-## dev-hlsl-tiger-style-apply-tiger-style
-Write or review HLSL and ShaderLab for Unity URP in the user's Tiger Style: safety-first shader authoring with the Properties block as the…
-— keys: shader, urp, toon, unity, batcher, shaderlab, srp · also in: research-writing
-
-## dev-html-tiger-style-apply-tiger-style
-Write or review HTML documents in the user's Tiger Style: safety-first HTML standard with explicit document contracts, validation as a…
-— keys: validation, document, alt, landmarks, documents, text, csp-compatible · also in: media-production, research-writing
-
-## dev-java-tiger-style-apply-tiger-style
-Write or review Java code in the user's Tiger Style: safety-first Java standard with explicit contracts, assertions, bounded work, and…
-— keys: jdt, threads, sealed, virtual, records, checked, android-adjacent
-
-## dev-json-tiger-style-apply-tiger-style
-Write or review JSON documents, schemas, and pipelines in the user's Tiger Style: safety-first standard treating JSON as a contract format…
-— keys: schema, canonicalization, jcs, ndjson, rfc, filters, schemas · also in: research-writing
-
-## dev-julia-tiger-style-apply-tiger-style
-Write or review Julia code in the user's Tiger Style: safety-first Julia standard with explicit contracts, assertions, bounded work, and…
-— keys: type, stability, missing, axes, compat, debugadapter.jl, inbounds
-
-## dev-just-tiger-style-apply-tiger-style
-Write or review justfiles in the user's Tiger Style: safety-first standard for the just command runner with explicit contracts, guards,…
-— keys: --fmt, just-lsp, justfiles, runner, shell, command, --unstable
-
-## dev-kotlin-tiger-style-apply-tiger-style
-Write or review Kotlin code in the user's Tiger Style: safety-first Kotlin standard with explicit contracts, assertions, bounded work, and…
-— keys: pin, 1.23.8, 263, 6379, currently, detekt, jetbrains
-
-## fleet-tiger-style-maintain
-Maintain the fleet's 73 local-tiger-style-* guides with a recurring audit loop: a driver gathers each guide, live upstream/toolchain…
-— keys: model, driver, rose, step, guide, evidence, tool · also in: fleet-members
-
-## dev-mdx-tiger-style-apply-tiger-style
-Write or review MDX documents in the user's Tiger Style: safety-first standard treating an .mdx file as code that renders - bounded ESM,…
-— keys: esm, prop, frontmatter, diver, prettier, components, format
-
 ## dev-nginx-tiger-style-apply-tiger-style
 Write or review nginx configuration in the user's Tiger Style: safety-first standard treating nginx.conf as a declarative program with…
 — keys: configuration, nginx.conf, nginxfmt, location, tls, diver, matching · also in: fleet-members
@@ -69,7 +17,7 @@ Write or review Protocol Buffers schemas in the user's Tiger Style: safety-first
 
 ## dev-python-tiger-style-apply-tiger-style
 Write or review Python code in the user's Tiger Style: safety-first Python standard with explicit contracts, assertions, bounded work, and…
-— keys: exception, asyncio, chaining, debugpy, python.md, ruff, ruff-format
+— keys: exception, asyncio, chaining, debugpy, python.md, ruff-format, signatures
 
 ## dev-r-tiger-style-apply-tiger-style
 Write or review R code in the user's Tiger Style: safety-first R standard with explicit contracts, bounded vectorised work, and…
@@ -77,11 +25,19 @@ Write or review R code in the user's Tiger Style: safety-first R standard with e
 
 ## dev-rego-tiger-style-apply-tiger-style
 Write or review Rego policies in the user's Tiger Style: safety-first standard treating policies as pure, total decision functions with…
-— keys: opa, regal, admission, partial, policies, undefined, diver
+— keys: opa, regal, partial, policies, undefined, admission, diver
 
 ## dev-ruby-tiger-style-apply-tiger-style
 Write or review Ruby code in the user's Tiger Style: safety-first Ruby standard with explicit contracts, assertions, bounded work, and…
 — keys: rubocop, rescue, string, exception, matching, pattern, frozen
+
+## dev-rust-clippy-burn-down
+Drive a Rust workspace to strict clippy green (`-D warnings`, all targets, all features) incrementally and reviewably — one full-workspace…
+— keys: workspace, lint, has, begin, curative, debt, force-warn
+
+## dev-rust-slint-work-on
+Work on Slint 1.19.1 user interfaces in the project shape: Slint is the project's one game face, and every Slint surface follows the…
+— keys: .slint, slint-build, surface, core, shell, 1.19.1, build.rs · also in: character-animation, game-building
 
 ## dev-scala-tiger-style-apply-tiger-style
 Write or review Scala code in the user's Tiger Style: safety-first Scala standard with explicit contracts, assertions, bounded work, and…
@@ -93,7 +49,7 @@ Write or review Slang shader code (the shader-slang language, .slang) in the use
 
 ## dev-slint-tiger-style-apply-tiger-style
 Write or review Slint in the user's Tiger Style: safety-first standard for the project's one game face (Slint 1.19.1) with explicit…
-— keys: motion, editor, .slint, component, state, owns, game · also in: game-building
+— keys: editor, motion, .slint, component, state, owns, app-wide · also in: game-building
 
 ## dev-soql-tiger-style-apply-tiger-style
 Write or review SOQL queries in the user's Tiger Style: safety-first Salesforce Object Query Language standard with declared result…
@@ -111,10 +67,6 @@ Write or review Starlark (.bzl, BUILD, WORKSPACE, MODULE.bazel) in the user's Ti
 Write or review Swift code in the user's Tiger Style: safety-first standard with explicit contracts, bounded work, and disciplined…
 — keys: sendable, sourcekit-lsp, swift-format, swiftly, swiftpm, throws, ownership
 
-## dev-hcl-terraform-apply-tiger-style
-Write or review Terraform and OpenTofu configuration in the user's Tiger Style: safety-first infrastructure-as-code standard with explicit…
-— keys: modules, state, .tf, infrastructure, infrastructure-as-code, multi-environment, preconditions
-
 ## dev-toml-tiger-style-apply-tiger-style
 Write or review TOML documents and the loaders that consume them in the user's Tiger Style: safety-first standard treating TOML as a…
 — keys: taplo, datetime, configuration, format, has, discipline, 64-bit
@@ -125,8 +77,56 @@ Write or review Triton kernels in the user's Tiger Style: safety-first Triton st
 
 ## dev-typescript-tiger-style-apply-tiger-style
 Write or review TypeScript code in the user's Tiger Style: safety-first TypeScript standard with explicit contracts, assertions, bounded…
-— keys: deno, node, strict, target, native, api, -era
+— keys: deno, node, strict, native, target, api, -era
 
 ## dev-typst-tiger-style-apply-tiger-style
 Write or review Typst documents and templates in the user's Tiger Style: safety-first typesetting standard with explicit contracts,…
-— keys: preview, tinymist, typesetting, show, rule, compile, templates · also in: research-writing
+— keys: preview, tinymist, typesetting, compile, show, rule, templates · also in: research-writing
+
+## dev-vim-tiger-style-apply-tiger-style
+Write or review Vim script in the user's Tiger Style: safety-first standard for Vim 9 and legacy dialects with explicit contracts, bounded…
+— keys: autoload, script, abort, vim9, vint, function, catalogued
+
+## dev-vimdoc-tiger-style-apply-tiger-style
+Write or review Vim help files (vimdoc) in the user's Tiger Style: safety-first standard for plugin documentation with a verified tag…
+— keys: help, tag, vim, .txt, helptags, modeline, width
+
+## dev-visualforce-tiger-style-apply-tiger-style
+Write or review Visualforce in the user's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view…
+— keys: apex, pages, soql, salesforce, output, rules, budgeted
+
+## dev-yaml-tiger-style-apply-tiger-style
+Write or review YAML documents in the user's Tiger Style: safety-first YAML standard with explicit schemas, disciplined quoting, bounded…
+— keys: yamlfmt, yamllint, anchors, keys, safe, schema, actions · also in: character-animation
+
+## dev-zig-tiger-style-apply-tiger-style
+Write or review Zig code in the user's Tiger Style: safety-first Zig standard with explicit contracts, error-union handling, bounded work,…
+— keys: allocators, code, error, allocator, comptime, comptime-heavy, error-union
+
+## diver-docs-query
+Query versioned language-reference metadata instead of curling docs. Use before fetching any language documentation, stdlib reference, or…
+— keys: curling, language-reference, version-accurate, fetching, stdlib, syntax, costs
+
+## diver-lsp-regenerate-configs
+Regenerate Neovim LSP configs in qompassai/diver with code-action support. Use when adding code actions to a diver lsp/<server>_ls.lua…
+— keys: code-action, ls.lua, qompassai, neovim, actions, asks, config
+
+## firebase-ai-logic-integrate
+Integrates Firebase AI Logic (formerly Vertex AI for Firebase) into mobile and web apps (Android, iOS, Web, and Flutter) to call Gemini…
+— keys: gemini, models, web, app, formerly, initializing, integrates
+
+## firebase-cli-setup
+Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI login (including…
+— keys: login, project, creation, hosting, app, config, --no-localhost
+
+## firebase-firestore-manage
+Sets up, manages, queries, and configures Cloud Firestore databases (Standard/Enterprise edition), including data modeling, security rules,…
+— keys: databases, indexes, sdk, subagent, queries, data, security · also in: research-writing
+
+## fleet-skills-generate-formal-verification
+Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with…
+— keys: formally, reach, code, tests, bug, model-check, project-local · also in: fleet-members
+
+## fleet-tiger-style-maintain
+Maintain the fleet's 73 dev-*_tiger-style_* guides with a recurring audit loop: a driver gathers each guide, live upstream/toolchain…
+— keys: model, driver, rose, step, tiger-style, guide, evidence · also in: fleet-members

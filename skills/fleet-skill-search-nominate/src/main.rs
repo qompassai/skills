@@ -1,7 +1,7 @@
 //! skill-catalog — derived sharded skill-search catalog tool.
 //!
 //! Subcommands:
-//!   generate --manifest <census.json> --out <dir> [--date <iso>]
+//!   generate --manifest <census.json> --out <dir> [--date <iso>] [--scope <sfw|nsfw>]
 //!   search   --catalog <dir> --scope <sfw|nsfw> [--top N] -- <task text>
 //!   head     --catalog <dir> [--scope <sfw|nsfw>] --name <skill>
 //!   gates    --catalog <dir> --manifest <census.json> --battery <battery.json>
@@ -69,10 +69,12 @@ fn main() -> ExitCode {
             let manifest = arg_value(rest, "--manifest");
             let out = arg_value(rest, "--out");
             let date = arg_value(rest, "--date").unwrap_or_default();
+            let scope = arg_value(rest, "--scope");
             match (manifest, out) {
-                (Some(m), Some(o)) => generate::run(&m, &o, &date),
+                (Some(m), Some(o)) => generate::run(&m, &o, &date, scope.as_deref()),
                 _ => Err(
-                    "usage: generate --manifest <census.json> --out <dir> [--date <iso>]".into(),
+                    "usage: generate --manifest <census.json> --out <dir> [--date <iso>] [--scope <sfw|nsfw>]"
+                        .into(),
                 ),
             }
         }

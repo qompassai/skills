@@ -3,130 +3,130 @@
 Derived artefact of the fleet skill census — regenerate, never hand-edit.
 Category intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
 
+## dev-spirv-tiger-style-apply-tiger-style
+Write or review SPIR-V build pipelines in the user's Tiger Style: safety-first standard treating SPIR-V as the project's frozen shader…
+— keys: shader, spir-v, spirv-cross, spirv-dis, spirv-opt, glslc, spirv-val · also in: research-writing
+
+## dev-yaml-tiger-style-apply-tiger-style
+Write or review YAML documents in the user's Tiger Style: safety-first YAML standard with explicit schemas, disciplined quoting, bounded…
+— keys: yamlfmt, yamllint, anchors, keys, safe, schema, actions · also in: code-craft
+
+## fleet-plans-write
+Write an implementation plan for an implementer with no context — a fresh lane worker, a future session after compaction, or the user…
+— keys: task, spec, multi-step, exact, plan, checkbox, himself · also in: fleet-members
+
+## game-2d-author-pixelcore
+Pixel frames from primitives, not sprite sheets: frames are depth planes; surfaces: shape (which pixels), form (facing/depth), material…
+— keys: pixel, operators, depth, sheets, light, rounds, motion · also in: game-building, research-writing
+
+## game-2d-author-pixelfx
+Deterministic code-authored pixel effects asset-free: pure/fixed-step functions of t into colour (hard ramp-stepped, dithered/truly…
+— keys: act, pixel, sheet, light, effects, hitstop, translucent · also in: game-building
+
+## game-2d-author-weighted-mesh-puppet
+Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate…
+— keys: dialogue, portrait, body, spine-class, weighted-mesh, face, scale · also in: game-building, research-writing
+
+## game-2d-build-mesh-avatar
+Turn one illustration into a live 2D mesh avatar the project way: a coordinate-accuracy self-check before any rig placement, zoomed-grid rig…
+— keys: illustration, layered, rig, deformation, variants, expression, bundle · also in: game-building, research-writing
+
+## game-2d-direct-sprite-acting
+Direct 2D character performance so a sprite reads as a living actor instead of a sliding cutout: three motion layers running at once —…
+— keys: what, antennae, blinking, cutout, math, shifts, sliding · also in: game-building
+
+## game-2d-specify-pixel-post-chain
+Specify a 2D/pixel post-processing chain as event-driven data for the project's 2D render surfaces: shockwave ripples with a ripple history…
+— keys: ripple, shimmer, wet-floor, bloom, dithered, fog, haze · also in: game-building
+
+## game-3d-drive-blender-authoring-loop
+Drive one character artefact through the project's Blender pipeline end to end: intake census of the mesh, the producing lane's correction…
+— keys: character, end, mesh, census, capsule-field, iteration, joints · also in: game-building
+
+## game-3d-rigify-blender
+Rig Blender characters in the user's Tiger Style. The production route is parametric: the D-654 builder (build_character.py) authors…
+— keys: parametric, 10, characters, route, rig, a10, beginner · also in: game-building
+
+## game-3d-sculpt-first
+Sculpt-first hero character pipeline in Blender (the project's local route for the industry ZBrush-class workflow): blockout -> high-res…
+— keys: hero, factory, bake, authored, character, albedo, distilling · also in: game-building
+
+## game-authoring-animate-a-character
+Take a character from "animate this" to a gated result: route selection — code-authored motion clips (torogao-motion-clip/2), the model…
+— keys: finished-class, 10, still, keeper, proof, candidate, clip
+
+## game-authoring-author-cubism-inochi2d
+Author Live2D-class 2D puppets on the project route — Inochi2D in production (INP format, Torogao INP native), Live2D/Cubism studied…
+— keys: puppet, inp, psd, physics, rigging, live, deformer · also in: game-building
+
+## game-authoring-author-springs
+Author and evaluate aux chains (hair / skirt / breast) with the project's deterministic springs runtime: the torogao-springs crate (branch…
+— keys: aux, auxchainspec, skirt, torogao-springs, payload, spring, hair · also in: game-building, research-writing
+
+## game-authoring-generate-companion-idle-animation
+Generate and gate 12-frame idle animation strips for game companions: discipline-specific story arcs (fiber meter, tone test, Wi-Fi signal…
+— keys: portraits, strip, strips, story, expression, new, 12-frame · also in: game-building, research-writing
+
 ## game-authoring-run-mocap-pipeline
 End-to-end project character pipeline from an admitted concept to a gated, mocap-animated GLB: concept confirmation gate, mesh intake and…
-— keys: glb, concept, -bone, 66, 66-bone, a-pose, off-axis
-
-## game-motion-apply-design
-Motion-design judgement: project-normalised duration/easing tables (milliseconds and frames at 60 fps, distances as stage fractions), twelve…
-— keys: choreography, easing, disney, principles, judgement, stagger, duration
-
-## game-motion-grow-library
-Grow an project library of measured motion moves from studied reference films and clips, then recombine them into original work: the…
-— keys: moves, move, recombine, measured, family, provenance, reference
-
-## game-env-author-ocean-water
-Open-ocean water for project 3D scenes: a deep-water Gerstner spectrum (ocean-spec/1) shaded per pixel from its analytic derivatives, each…
-— keys: harbour, planar, foam, gerstner, sea, spectrum, wake
+— keys: glb, concept, -bone, 66, 66-bone, a-pose, off-axis · also in: game-building, research-writing
 
 ## game-authoring-run-opentoonz-host
 Run OpenToonz as a hosted engine for the project: the host driver of record renders on the DISPLAY route by default (driver-managed private…
 — keys: hosted, driver, render, xcb, xvfb, route, offscreen · also in: game-building
 
-## media-particles-dissolve
-A surface breaks into grains around a brush point and reassembles when the brush leaves: area-weighted surface sampling (cumulative area…
-— keys: brush, grains, erosion, sampling, specimen, picking, solid · also in: game-building
-
-## ai-mcp-mcp-skill-async-develop-periscope
-Work on Periscope, the MCP server that brokers to a real Neovim running the user's actual diver config (ai.qompass/periscope): MCP clients…
-— keys: attach, managed, mode, ai.qompass, neovim, user, attention · also in: fleet-members
-
-## game-2d-specify-pixel-post-chain
-Specify a 2D/pixel post-processing chain as event-driven data for the project's 2D render surfaces: shockwave ripples with a ripple history…
-— keys: ripple, shimmer, wet-floor, bloom, dithered, fog, haze
-
-## game-2d-author-pixelcore
-Pixel frames from primitives, not sprite sheets: frames are depth planes; surfaces: shape (which pixels), form (facing/depth), material…
-— keys: pixel, operators, depth, sheets, light, motion, rounds
-
-## game-2d-author-pixelfx
-Deterministic code-authored pixel effects asset-free: pure/fixed-step functions of t into colour (hard ramp-stepped, dithered/truly…
-— keys: act, pixel, sheet, light, effects, hitstop, translucent · also in: game-building, research-writing
-
-## dev-rust-poem-work-on
-Work on Poem 3.1.12 web services in the project shape: every Poem surface follows the core/surface split — a framework-free core crate…
-— keys: handler, 3.1.12, route, testclient, surface, extractor, web-service
-
-## game-env-author-polar-landscape
-Environment craft for 3D scene authoring: a landscape that stays quiet behind a subject — a noise heightfield on a polar grid so resolution…
-— keys: subject, scene, coloured, craft, grass, interpolation, moisture
-
-## media-pose-grids-build
-Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body,…
-— keys: head, position, keyframes, rig, keyframe, body, frame
-
-## ai-mcp-mcp-skill-async-develop-pratique
-Census-first skill for pratique, the project MCP server with the thinnest record in the fleet: landed 2026-10-28 at qompassai/pratique main…
-— keys: ffca, ffca6c9, census, primo, 2026-10-28, 607, census-first · also in: fleet-members
-
-## dev-rust-python-port-code
-Port a Python app to Tiger Style Rust, project shape: fathom census first (census_python_app / census_combined_app — .pyc inventory, module…
-— keys: port, django, fastapi, flask, app, census, differential
-
-## dev-rust-ratatui-work-on
-Work on ratatui 0.30.2 terminal user interfaces in the project shape: a framework-free core crate holding the domain store, and a surface…
-— keys: terminal, testbackend, app, 0.30.2, crossterm, widget, tui
-
-## game-re-run-pipeline
-Take a studied game from intake to a landed clean-room rebuild: intake, census, extraction, measurement, behaviour specification,…
-— keys: rebuild, clean-room, game, extract, intake, title, evidence · also in: extraction-corpus
-
-## media-readme-refresh
-Regenerate light-show README companion media: animated GIFs from the sprite sheets, 64x64 profile PNGs, consistent sizing, transparency…
-— keys: 64, companion, 64x64, blank-image, transparency, blank, consistent
-
-## dev-rust-relm4-work-on
-Work on Relm4 0.11.0 desktop apps in the project shape: a framework-free core crate holding the domain store, and a surface crate that alone…
-— keys: relmapp, simplecomponent, component, desktop, 0.11.0, message, implementation
-
-## design-ui-motion-review
-Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps,…
-— keys: slint, animate, duration, sheets, animation, gate, application-ui · also in: game-building
-
-## dev-rust-rocket-work-on
-Work on Rocket 0.5.4 web services in the project shape: a framework-free core crate holding the domain service and its typed errors, and a…
-— keys: responder, managed, 0.5.4, service, web, guards, handlers
-
-## rose-runtime-operate
-Operate rose, the project's agent runtime server, from its /opt install: the serve/ask/route/chat subcommands, the deployed rose-serve…
-— keys: opt, rose-serve, row, runtime, binary, loopback, loopback-only · also in: fleet-members
-
 ## game-authoring-run-rotoscope-route
 Run the drawn-over-3D production route (the Guilty Gear / ZZZ method): a 3D performance blocked pose-to-pose, retimed stepped as data…
-— keys: take, cheat, drawn-over-3d, overlay, retime, smear, method · also in: media-production
-
-## dev-rust-rtic-work-on
-Work on RTIC 2.4.0 embedded applications in the project shape: a framework-free, no_std core crate holding the domain store, and a surface…
-— keys: app, embedded, resource, shared, 2.4.0, 6965, lm
-
-## dev-rust-salvo-work-on
-Work on Salvo 1.3.0 web services in the project shape: every Salvo service follows the core/surface split — a framework-free core crate…
-— keys: handler, service, router, 1.3.0, statuserror, web, core
-
-## sam3rs-segmentation-operate
-sam3rs, the project's SAM 3 segmentation rung (Rust seat over the pinned model weights) — RETIRED from primo /opt on 2026-12-16 and…
-— keys: seat, device, iou, cuda, segmentation, self-check, weights
-
-## game-3d-scan-wrap
-Carry a scanned subject into the project's standard topology: local photogrammetry (Meshroom/AliceVision) from a photo set, then non-rigid…
-— keys: basemesh, metahuman, subject, topology, carry, field, alicevision
+— keys: take, cheat, drawn-over-3d, overlay, retime, smear, method · also in: media-production, game-building
 
 ## game-authoring-run-scenario-workflows
-Clean-room animation-workflow families adapted from an expert-tool skill collection: a lead-plus-specialists pattern for Blender animation…
-— keys: sprite, blender, splining, motion, blocking, seam, shot · also in: media-production
+Clean-room animation-workflow families adapted from an expert-tool collection: a lead-plus-specialists pattern for Blender animation work…
+— keys: sprite, animation, blender, splining, motion, blocking, cleanup · also in: media-production, game-building
 
-## game-3d-sculpt-first
-Sculpt-first hero character pipeline in Blender (the project's local route for the industry ZBrush-class workflow): blockout -> high-res…
-— keys: hero, factory, bake, authored, character, albedo, distilling
+## game-authoring-turn-video-to-rig-animation
+Turn a reference video into a measured, code-authored animation on an project Blender rig: measure the reference first (HSV/blob tracking…
+— keys: pose, reference, seco, two-bone, numbers, match, position · also in: media-production, game-building
 
-## media-section-tours-build
-Build chaptered WebGL section-tour animations in the project grammar reverse-engineered from a reference tour (study:…
-— keys: chaptered, accent, diorama, fleet-section-tour, intent, ranch-section-tour, scan-mode · also in: game-building
+## game-authoring-video-reference-performance-transfer
+Transfer a dance/performance from a reference video onto an project character rig as a frozen torogao-motion-clip/2: BlazePose stage…
+— keys: onto, frozen, rig, character, b-law, blazepose, dance · also in: extraction-corpus, media-production
 
-## signet-tooling-develop
-Work on signet, the project's clean-room post-quantum crypto tooling: hybrid X25519 + ML-KEM-768 file envelopes (signetfile/1), an offline…
-— keys: sharks, signetatt, signetcert, signetd, signetfile, principal, 768
+## game-character-groom-cloth-first
+Groom discipline (scalp→guides→clumps→baked hair cards) and cloth-first costume construction (2D pattern→sew→simulate→skin) for project…
+— keys: hair, cards, cloth-first, clumps, garment, modelling, sadie · also in: game-building
 
-## dev-rust-slint-work-on
-Work on Slint 1.19.1 user interfaces in the project shape: Slint is the project's one game face, and every Slint surface follows the…
-— keys: .slint, slint-build, core, surface, game, shell, 1.19.1 · also in: code-craft
+## game-character-produce-character-art
+Produce a game's full character-art set to a verified keeper standard: canonical design governance (two-model rule, governing-reference…
+— keys: portraits, sets, strips, idle, expression, face, chibi · also in: game-building
+
+## game-character-record-headhack
+HISTORICAL record skill: the retired headhack route — grafting a modelled donor head onto a Daz Genesis 8 body in Blender, fusing armatures…
+— keys: donor, grafting, retired, head, fuse-skeletons, modelled, route · also in: game-building
+
+## game-design-apply-hotel-tales-grammar
+Apply the Hotel Tales visual grammar as MoonDeep's whole-game art direction: painterly airbrushed anime rendering, glossy skin highlights,…
+— keys: warm, register, moondeep, art, cross-section, dollhouse, duality · also in: game-building
+
+## game-design-author-boundary-card
+Author and revise a Vase Test boundary card for an ardor/torogao persona: the eight fields of DESIGN.md §2.2, vase selection per §2.1, the…
+— keys: persona, vase, after, gate, check, 2.1, 2.2 · also in: research-writing
+
+## game-design-construct-level
+Construct a playable level from pieces, across media: blockout/greybox first, then modular-kit assembly, tiles + tilemaps + collision,…
+— keys: dressing, collision, bounds, construction, greybox, 2.5d, pieces · also in: game-building
+
+## game-engine-compose-godot-entities
+Entity composition discipline for ardor/torogao/lumen authoring: an entity is an orchestrator root plus single-responsibility components…
+— keys: component, entity, orchestrator, velocity, health, components, composition · also in: game-building
+
+## game-env-animate-living-plates
+Make a painted or pixel background plate live as environments Route E data: an alive table written from the plate before any effect, depth…
+— keys: plate, alive, breathing, light, compositor, consumed, depths · also in: game-building
+
+## game-env-author-ocean-water
+Open-ocean water for project 3D scenes: a deep-water Gerstner spectrum (ocean-spec/1) shaded per pixel from its analytic derivatives, each…
+— keys: harbour, planar, foam, gerstner, sea, spectrum, wake · also in: game-building
+
+## game-env-author-underwater-god-rays
+Volumetric underwater light shafts for project 3D scenes: one drifting swell field sampled across the sun direction and integrated along…
+— keys: shafts, sun, light, volumetric, scenes, aquariums, caustic · also in: game-building

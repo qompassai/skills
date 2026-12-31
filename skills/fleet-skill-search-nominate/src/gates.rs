@@ -64,7 +64,11 @@ struct SidecarRow {
 }
 
 fn sidecar_rows(catalog_dir: &Path, scope: &str) -> Result<Vec<SidecarRow>, String> {
-    let raw = read_text(&catalog_dir.join(scope).join("catalog.json"))?;
+    let sidecar = catalog_dir.join(scope).join("catalog.json");
+    if !sidecar.exists() {
+        return Ok(Vec::new()); // scope not shipped in this artefact: empty scope
+    }
+    let raw = read_text(&sidecar)?;
     let v = json::parse(&raw).map_err(|e| format!("parse sidecar {scope}: {e}"))?;
     let entries = v
         .get("entries")
@@ -90,6 +94,9 @@ fn sidecar_rows(catalog_dir: &Path, scope: &str) -> Result<Vec<SidecarRow>, Stri
 fn shard_names(catalog_dir: &Path, scope: &str) -> Result<HashSet<String>, String> {
     let sdir = catalog_dir.join(scope);
     let mut names = HashSet::new();
+    if !sdir.exists() {
+        return Ok(names); // scope not shipped in this artefact: empty scope
+    }
     let rd = std::fs::read_dir(&sdir).map_err(|e| format!("read_dir {}: {e}", sdir.display()))?;
     for ent in rd {
         let p = ent.map_err(|e| e.to_string())?.path();
@@ -185,6 +192,9 @@ pub fn run(
         want.entry(scope_of(s))
             .or_default()
             .insert(s.str_or("name").unwrap_or_default());
+    }
+    for scope in ["sfw", "nsfw"] {
+        want.entry(scope).or_default(); // a scope absent from the census is an empty set
     }
     let mut got: std::collections::HashMap<&str, HashSet<String>> =
         std::collections::HashMap::new();

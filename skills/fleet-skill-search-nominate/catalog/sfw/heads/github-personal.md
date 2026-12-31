@@ -15,4 +15,3 @@ Use GitHub Personal with the user-connected `custom.github-personal` credential.
 ## Deeper in this skill (generated index)
 
 - full text: ~/workspace/custom-skills/github-personal/SKILL.md (~1116 est. tokens)
-- bin/gh.py — 5650 bytes

@@ -1,0 +1,26 @@
+---
+name: knowledge-semantic-search-run
+description: "Project-native semantic search over project corpora: find the governing skill (or, later, record) when the asker's words are not the document's words. Per-side indexes under Bloch partitioning — an index is built from one side's corpus only, a query runs against exactly one index, indexes are never merged. Every hit carries a citation (source path + section location). This skill only locates the governing document; it never performs the task that document describes. Use when keyword search / muse.skill_search phrasing fails because the user describes the need instead of naming the thing — the paraphrase class, where this route scored 3/3 at rank 1 against rg's 0/3 in the founding spike. Reach for this when the vocabulary gap is the problem."
+metadata:
+  content_label: sfw
+---
+
+
+# Semantic Search — project-native, per-side, cited
+
+## Purpose
+
+One job: retrieve the right project document when the query's
+vocabulary does not match the document's vocabulary. The founding
+evidence is the txtai spike (2026-12-06): over the custom-skills
+corpus, semantic and keyword search tied on standard questions
+(10/10 each at rank 1), and semantic won the paraphrase class
+outright (3/3 vs 0/3 at rank 1 — keyword search missed the top-5
+entirely). This skill is the project-native build of that shape:
+txtai itself stays in its primo seat as the evaluation bench and is
+**never a runtime dependency** here.
+
+
+## Deeper in this skill (generated index)
+
+- full text: ~/workspace/custom-skills/knowledge-semantic-search-run/SKILL.md (~2354 est. tokens)

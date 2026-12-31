@@ -1218,12 +1218,26 @@ fn write_scope(
     Ok(())
 }
 
-/// Generate the full catalog (both scopes) from a census manifest.
+/// Generate the catalog from a census manifest: every scope in the
+/// census, or a single scope when `only_scope` is given. A single-scope
+/// generation writes only that scope's tree (the public single-scope
+/// artefacts are generated this way).
 /// Contract: input is a census JSON with a `skills` array of the
 /// fleet-skills-audit shape; output is the sharded catalog under
 /// out_dir. Rejected inputs (unreadable/unparseable manifest, missing
 /// skills array) return an error and write nothing.
-pub fn run(manifest_path: &str, out_dir: &str, date: &str) -> Result<String, String> {
+pub fn run(
+    manifest_path: &str,
+    out_dir: &str,
+    date: &str,
+    only_scope: Option<&str>,
+) -> Result<String, String> {
+    if let Some(s) = only_scope
+        && s != "sfw"
+        && s != "nsfw"
+    {
+        return Err(format!("unknown scope {s:?} (want sfw or nsfw)"));
+    }
     let raw = crate::text::read_text(Path::new(manifest_path))?;
     let data = json::parse(&raw).map_err(|e| format!("parse manifest: {e}"))?;
     let skills = data
@@ -1232,6 +1246,9 @@ pub fn run(manifest_path: &str, out_dir: &str, date: &str) -> Result<String, Str
         .ok_or("manifest has no skills array")?;
     let total = skills.len();
     let (mut by_scope, fallbacks, unassigned) = build_entries(skills);
+    if let Some(s) = only_scope {
+        by_scope.retain(|scope, _| *scope == s);
+    }
     for (scope, ents) in by_scope.iter_mut() {
         write_scope(scope, ents, out_dir, date, manifest_path)?;
     }

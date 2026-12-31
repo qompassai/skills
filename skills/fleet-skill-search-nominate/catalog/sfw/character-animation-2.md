@@ -3,130 +3,130 @@
 Derived artefact of the fleet skill census — regenerate, never hand-edit.
 Category intent: characters & motion: rigs, skeletons, animation grammar, cadence, poses, faces, identity lock
 
+## dev-lua-aseprite-apply-tiger-style
+Drive Aseprite from the CLI and Lua in the user's Tiger Style: headless batch exports, sprite-sheet pipelines, and scripted pixel work…
+— keys: exports, references, sprite, .aseprite, aseprite-cli.md, aseprite-scripting-api.md, aseprite.md
+
+## dev-php-tiger-style-apply-tiger-style
+Write or review PHP code in the user's Tiger Style: safety-first PHP standard with explicit contracts, assertions, bounded work, and…
+— keys: types, strict, 2.3, 6.19, composer, fibers, intelephense
+
+## dev-python-blender-apply-tiger-style
+Drive Blender from the CLI and bpy in the user's Tiger Style: headless census, conversion, renders and rigging gates with explicit…
+— keys: rigging, references, autoexec, blender-cli.md, blender.md, bpy, bpy-scripting-api.md
+
+## dev-python-unreal-apply-tiger-style
+Drive Unreal Engine 5.8 in the user's Tiger Style: UnrealEditor-Cmd commandlets and -run=pythonscript headless routes on scratch projects…
+— keys: commandlets, projects, log, references, studied, project, -run · also in: game-building
+
+## dev-rust-actix-work-on
+Work on Actix Web 4.23.0 services in the project shape: every Actix service follows the core/surface split — a framework-free core crate…
+— keys: service, web, actix-web, handler, 4.23.0, responseerror, extractor
+
+## dev-rust-axum-work-on
+Work on Axum 0.8.9 web services in the project shape: every Axum service follows the core/surface split — a framework-free core crate owning…
+— keys: router, extractor, service, core, 0.8.9, intoresponse, oneshot
+
+## dev-rust-bevy-work-on
+Work on Bevy 0.20.1 game scenes in the project shape: a framework-free core crate holding the domain store, and a surface crate that alone…
+— keys: ecs, plugin, resource, app, system, 0.20.1, minimalplugins · also in: game-building
+
+## dev-rust-clap-work-on
+Work on clap 4.6.10 command-line interfaces in the project shape: every CLI follows the core/surface split — a framework-free core crate…
+— keys: parser, subcommand, derive, cli, 4.6.10, command-line, try
+
+## dev-rust-dioxus-work-on
+Work on Dioxus 0.7.10 web apps in the project shape: every Dioxus app follows the core/surface split — a framework-free core crate owning…
+— keys: component, 0.7.10, rsx, virtualdom, ssr, web, app
+
+## dev-rust-egui-work-on
+Work on egui 0.38.0 native/desktop apps in the project shape: a framework-free core crate holding the domain store, and a surface crate that…
+— keys: eframe, 0.38.0, app, centralpanel, context, desktop, run
+
+## dev-rust-embassy-work-on
+Work on Embassy embedded-task apps, project shape: framework-free core crate (domain store) + surface crate alone pinning embassy-executor…
+— keys: executor, task, embassy-executor, embassy-sync, embassy-time, 0.10.0, embedded-task
+
 ## dev-rust-frameworks-choose
 Choose the project framework surface for a new Rust build and start it in the project shape: a decision table over the 25 code-frameworks…
-— keys: criteria, build, skills, service, app, rust, new · also in: game-building
+— keys: framework, criteria, build, skills, service, app, new · also in: game-building
 
 ## dev-rust-fyrox-work-on
 Work on Fyrox 1.0.1 game scenes in the project shape: a framework-free core crate holding the domain store, and a surface crate that alone…
 — keys: scene, plugin, graph, 1.0.1, store, trait, node · also in: game-building
 
-## game-motion-add-game-feel-juice
-Add game-feel juice that makes 2D animation feel detailed and alive: the eight cheap techniques — anticipation, overshoot, particles,…
-— keys: 200, detailed, game-feel, overshoot, particles, techniques, tumbling · also in: game-building
-
-## dev-glsl-studies-reference-techniques
-glsl-studies corpus (gokayfem/glsl-studies, MIT), project shader study library: 1,000 animated GLSL ES 3.00 studies (653 numbered, 44…
-— keys: shader, study, glsl-studies, procedural, corpus, 3.00, fur
-
-## game-engine-optimize-godot-performance
-The project performance skill: profile before optimising, name the bottleneck class (CPU logic, physics, draw calls, memory, load hitches),…
-— keys: bottleneck, pooling, staggered, budget, draw, calls, batched · also in: game-building
-
-## game-engine-read-godot-resources
-Read and lower Godot Resource data in project terms: shared (flyweight) definitions versus per-instance copies, local-to-scene duplication,…
-— keys: flyweight, .tres, nested, shared, project, copies, duplication · also in: game-building
-
-## game-engine-author-godot-shaders
-Portable shader-effect recipes rewritten for the project's WGSL/GLSL surfaces: alpha-scissor and alpha-hash dissolve, per-instance hit-flash…
-— keys: hit-flash, sway, triplanar, dissolve, screen-space, wind, alpha · also in: game-building
-
 ## dev-rust-gpui-work-on
 Work on GPUI 0.3.0 desktop apps in the project dual-surface shape: a framework-free core crate holding the domain logic, and TWO surface…
-— keys: dual-surface, entity, platform, 0.3.0, testappcontext, surface, ratatui
-
-## game-character-groom-cloth-first
-Groom discipline (scalp→guides→clumps→baked hair cards) and cloth-first costume construction (2D pattern→sew→simulate→skin) for project…
-— keys: hair, cards, cloth-first, clumps, garment, modelling, sadie
-
-## game-character-record-headhack
-HISTORICAL record skill: the retired headhack route — grafting a modelled donor head onto a Daz Genesis 8 body in Blender, fusing armatures…
-— keys: donor, grafting, retired, head, fuse-skeletons, route, history
-
-## game-design-apply-hotel-tales-grammar
-Apply the Hotel Tales visual grammar as MoonDeep's whole-game art direction: painterly airbrushed anime rendering, glossy skin highlights,…
-— keys: warm, register, moondeep, art, cross-section, dollhouse, duality · also in: game-building
+— keys: dual-surface, entity, platform, testappcontext, surface, ratatui, 0.3.0
 
 ## dev-rust-iced-work-on
 Work on Iced 0.14.0 desktop applications in the project shape: a framework-free core crate holding the domain store, and a surface crate…
 — keys: update, 0.14.0, subscription, message, desktop, view, task
 
-## design-ui-motion-audit
-Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution…
-— keys: audit, animate, should, measure, slint, frame, what · also in: code-craft, game-building
-
-## media-topography-build
-Dressed data surfaces from one reproducible height field: thin elevation contours (marching-triangles line extraction or the GPU…
-— keys: relief, contours, dressed, seismic, height, wave, surfaces · also in: game-building
-
 ## dev-rust-javascript-port-code
 Port JavaScript/TypeScript to Tiger Style Rust, project shape: fathom census first (analyze_javascript_application/source trees;…
-— keys: port, javascript, census, react, differential, framework, frontend · also in: extraction-corpus
-
-## game-motion-animate-kinetic-ui
-Give interface text a pulse: typewriter dialogue with punctuation timing, RPG dialogue panels, installer-style progress bars with…
-— keys: dialogue, text, announcements, glitch, installer-style, pulse, punctuation
-
-## game-design-construct-level
-Construct a playable level from pieces, across media: blockout/greybox first, then modular-kit assembly, tiles + tilemaps + collision,…
-— keys: dressing, collision, bounds, greybox, 2.5d, pieces, playable · also in: game-building
-
-## fleet-live-measurement-gate
-Measure a risky change against the live system before it ships, then re-measure after. Use when shipping a config flip, a gate or threshold…
-— keys: change, rates, re-measure, mode, real, failure, 713
-
-## game-env-animate-living-plates
-Make a painted or pixel background plate live as environments Route E data: an alive table written from the plate before any effect, depth…
-— keys: plate, alive, breathing, light, compositor, consumed, depths
+— keys: census, react, differential, framework, frontend, typescript, oracle · also in: extraction-corpus
 
 ## dev-rust-loco-work-on
 Loco (loco-rs) 1.4.0 web services in the project shape: a framework-free core crate holding the domain service, and a surface crate that…
 — keys: loco-rs, hooks, approutes, routes, testing, request, 1.4.0
 
-## ai-mcp-mcp-skill-over-mcp-async-drive-lumen
-Drive lumen, the project's SFW game engine and torogao's SFW sibling, from its /opt install: the lumen MCP face, lumen-factory, the GeoFunc…
-— keys: geofunc, opt, lumen-factory, probe, sfw, host-state, lumen-policy · also in: game-building
-
-## ai-mcp-mcp-skill-over-mcp-async-drive-lumen-pipes
-Drive the Qompass lane's content pipelines homed in lumen — genesis, canon census, content graphs, keeper chains, determinism+ship — on…
-— keys: content, freeze, qompass, checking, describe, determinism+ship, engine-era · also in: fleet-members
-
-## ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d
-Drive lumen's parametric 2D-sprite-to-3D character factory, the production route: identity lock against the keeper-governed foundry spec,…
-— keys: panel, spec, character, foundry, fac, factory, springs
-
 ## dev-rust-macroquad-work-on
 Work on macroquad 0.4.16 game loops in the project shape: a framework-free core crate holding the game state (validated, bounded entity…
-— keys: conf, game, window, draw, loop, 0.4.16, miniquad
+— keys: conf, window, draw, loop, 0.4.16, miniquad, frame
 
-## media-manga-produce-pages
-Produce manga/doujin pages with the project's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai…
-— keys: page, doujin, img, keeper, balloons, close-ups, comic · also in: media-production
+## dev-rust-poem-work-on
+Work on Poem 3.1.12 web services in the project shape: every Poem surface follows the core/surface split — a framework-free core crate…
+— keys: handler, 3.1.12, route, testclient, surface, extractor, web-service
 
-## fleet-mate-ladder-govern
-Govern the stepwise promotion of the MATE automation (primo focus registry + deterministic shadow scorer) toward a local-model digest that…
-— keys: digest, promotion, shadow, demotion, local-model, focus, failure
+## dev-rust-python-port-code
+Port a Python app to Tiger Style Rust, project shape: fathom census first (census_python_app / census_combined_app — .pyc inventory, module…
+— keys: django, fastapi, flask, app, census, differential, framework
 
-## ai-mcp-mcp-app-async-author-app-surfaces
-Author MCP Apps surfaces (the io.modelcontextprotocol/ui extension, SEP-1865) on project MCP servers, following the gunsmith pilot pattern…
-— keys: extension, 1865, mcp-app, sep-1865, io.modelcontextprotocol, resources, text · also in: fleet-members
+## dev-rust-ratatui-work-on
+Work on ratatui 0.30.2 terminal user interfaces in the project shape: a framework-free core crate holding the domain store, and a surface…
+— keys: terminal, testbackend, app, 0.30.2, crossterm, widget, draw
 
-## ai-mcp-mcp-skill-async-author-server-instructions
-Author and wire the MCP server `instructions` string on project MCP servers: front-load the single most important rule into a…
-— keys: string, 250, line, instructions.md, str, chars, info · also in: fleet-members
+## dev-rust-relm4-work-on
+Work on Relm4 0.11.0 desktop apps in the project shape: a framework-free core crate holding the domain store, and a surface crate that alone…
+— keys: relmapp, simplecomponent, component, desktop, 0.11.0, message, implementation
 
-## ai-mcp-mcp-task-async-author-task-surfaces
-Author MCP Tasks surfaces (the io.modelcontextprotocol/tasks extension, SEP-2663, Stable 2026-07-28) on project MCP servers: task-augmented…
-— keys: call, 2663, createtaskresult, sep-2663, task-augmented, io.modelcontextprotocol, get · also in: fleet-members
+## dev-rust-rocket-work-on
+Work on Rocket 0.5.4 web services in the project shape: a framework-free core crate holding the domain service and its typed errors, and a…
+— keys: responder, managed, 0.5.4, service, web, local, guards
 
-## ai-mcp-mcp-skill-async-develop-meister
-Work on Meister, the Qompass lane's SFW game-maker MCP server (ai.qompass/meister): project spine above lumen — scaffold, canon, authored…
-— keys: sfw, handoff, ai.qompass, canon, spine, lumen, project · also in: fleet-members
+## dev-rust-rtic-work-on
+Work on RTIC 2.4.0 embedded applications in the project shape: a framework-free, no_std core crate holding the domain store, and a surface…
+— keys: app, embedded, resource, shared, 2.4.0, 6965, lm
 
-## game-2d-build-mesh-avatar
-Turn one illustration into a live 2D mesh avatar the project way: a coordinate-accuracy self-check before any rig placement, zoomed-grid rig…
-— keys: illustration, layered, rig, deformation, variants, expression, bundle · also in: research-writing
+## dev-rust-salvo-work-on
+Work on Salvo 1.3.0 web services in the project shape: every Salvo service follows the core/surface split — a framework-free core crate…
+— keys: handler, service, router, 1.3.0, statuserror, web, core
 
-## media-mesh-check-repairability
-Give an STL or 3MF file a fail-closed repairability verdict before any print or use decision: a full defect census (degenerate/duplicate…
-— keys: repairable, stl, 3mf, mf, print, edges, 10 · also in: extraction-corpus
+## dev-rust-slint-work-on
+Work on Slint 1.19.1 user interfaces in the project shape: Slint is the project's one game face, and every Slint surface follows the…
+— keys: .slint, slint-build, surface, core, shell, 1.19.1, build.rs · also in: code-craft
+
+## dev-rust-sycamore-work-on
+Work on Sycamore 0.9.4 web frontends in the project shape: a framework-free core crate holding the domain store, and a surface crate that…
+— keys: ssr, signal, view, render, 0.9.4, web, string
+
+## dev-rust-tauri-work-on
+Tauri 2.13.1 desktop apps in the project shape: a framework-free core crate owning domain logic/typed errors, and a surface crate that alone…
+— keys: command, desktop, capabilities, app, 2.13.1, tauri.conf.json, generate
+
+## dev-rust-uniffi-work-on
+Work on UniFFI 0.33.0 bindings in the project shape: a framework-free core crate holding the domain store, and a surface crate that alone…
+— keys: bindings, 0.33.0, cdylib, ffi, proc-macro, uniffi-bindgen, exported
+
+## dev-rust-warp-work-on
+Work on Warp 0.4.4 web services in the project shape: every Warp surface follows the core/surface split — a framework-free core crate…
+— keys: filter, rejection, 0.4.4, service, web, test, core
+
+## dev-rust-yew-work-on
+Work on Yew 0.23.0 web frontends in the project shape: a framework-free core crate owning a validated in-memory item store and its typed…
+— keys: ssr, component, html, function, 0.23.0, serverrenderer, hydration
+
+## dev-slint-tiger-style-apply-tiger-style
+Write or review Slint in the user's Tiger Style: safety-first standard for the project's one game face (Slint 1.19.1) with explicit…
+— keys: editor, motion, .slint, component, state, owns, app-wide · also in: game-building
