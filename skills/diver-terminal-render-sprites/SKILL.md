@@ -1,7 +1,7 @@
 ---
 name: diver-terminal-render-sprites
 description: >-
-  Render and animate sprite art inside the project's terminals
+  Render and animate sprite art inside the estate's terminals
   and nvim: decide the graphics protocol per front-end (kitty /
   ghostty surface route, foot sixel class, Neovide abstain),
   anchor placements to a borderless float never to the cursor,
@@ -9,21 +9,26 @@ description: >-
   only, abstain cleanly on bad geometry or non-terminal
   front-ends, and tear down with delete-all. Carries the
   measured numbers that bound each rule from the 2026-12-19
-  demo, diagnosis, and surface records. Use whenever a task
+  demo, diagnosis, and surface records. Use whenever a lane
   puts a sprite, image, or animation into a terminal or an
   nvim session. Trigger keywords: terminal sprite, kitty
   graphics, sixel, filmstrip, float anchor, sprite surface,
   terminal animation, diver-terminal-render-sprites.
+compatibility: >
+  Requires Neovim in a real terminal front-end — kitty 0.51.1 or ghostty 1.4.0 for the kitty-graphics surface route, foot for the sixel class; non-terminal front-ends (Neovide, nested passthrough) abstain by design.
+metadata:
+  origin_lane: terminal-sprite-gaps-20261219/cure-protocol-skill
+  content_label: sfw
 ---
 
-# diver-terminal-render-sprites — terminal-graphics protocol 
+# diver-terminal-render-sprites — terminal-graphics protocol of record
 
 The consolidated protocol knowledge from the 2026-12-19 sprite
 programme: three demo iterations, the defect diagnosis (v3.1),
 the two productionised cures (v3.2 anchor, v4 player), and the
 terminal sprite surface build (ADOPT). Everything here is
 measured practice from those records, cited inline; the
-records  are listed at the end and govern where this
+records of record are listed at the end and govern where this
 skill and a record disagree.
 
 The one-sentence version: **detect the front-end first; if it
@@ -50,7 +55,7 @@ and leaves one user-facing note naming the reason.
    outer nvim's libvterm, which has no Kitty graphics support
    and discards APC — image payloads can never reach a
    renderer; only plain cursor motions survive, which is
-   exactly the user-reported "cursor follows her foot"
+   exactly the Owner-reported "cursor follows her foot"
    defect. `$NVIM` set / nested signature → **abstain**
    (`nested_passthrough`).
 3. **Neovide by name?** `vim.g.neovide` (bridge) → **refuse
@@ -62,7 +67,7 @@ and leaves one user-facing note naming the reason.
    byte. Not-a-terminal or **0×0 pixel geometry → abstain**:
    0×0 is the non-terminal front-end signature (the nested
    route produced anchor math of
-   `records/×… cells` from it). Never divide by
+   `-9223372036854775808×… cells` from it). Never divide by
    untrusted geometry. A freshly spawned real terminal also
    reports 0 pixel height for its first milliseconds — wait
    bounded (24 × 125 ms) for sane geometry and grid fit
@@ -96,7 +101,7 @@ and leaves one user-facing note naming the reason.
 Open the terminal through the **resolved `/proc/self/fd/1`
 pty path**. **Never open `/dev/tty`** from a child of foot:
 the demos' first modules did, and the handle discipline that
-shipped — and every later pass reused — is the fd/1 pty path.
+shipped — and every later lane reused — is the fd/1 pty path.
 The same rule carries the detection in §1: what fd/1 resolves
 to (pty vs pipe) *is* the front-end test.
 
@@ -173,7 +178,7 @@ The proven form:
    timer). The faulting site is unisolated; the route is
    eliminated, not worked around. The module is kept
    header-marked DO NOT RUN as evidence.
-5. **Freeze the spec** (): the strip's SHA-256 is
+5. **Freeze the spec** (D-1397): the strip's SHA-256 is
    bound into the frozen `sprite-clip/2` spec; the frame
    clock derives from tick count, never wall time; playback
    decisions are a pure function of (spec, anchor, tick) —
@@ -189,7 +194,7 @@ once, ≈74 B/place after); keystroke burst median unchanged
 distinct on both terminals; teardown clean (§6).
 
 **Ghostty ingestion divergence, and the answer.** The
-diagnosis pass's filmstrip prototype blocked **144 s**
+diagnosis lane's filmstrip prototype blocked **144 s**
 ingesting 531 KB-per-image strips in ghostty (~3 ms in
 kitty). In the surface's form — one PNG-compressed strip,
 4 KB chunks — ghostty was transmitting and animating inside
@@ -200,7 +205,7 @@ record on both terminals.** (A second proven ghostty form
 exists in the v4 player: 16 per-frame images paced 5 ms,
 full set loaded in ~84 ms wall — bounded per-transfer size,
 no reliance on ghostty source-rectangle support. The
-surface's chunked strip remains the route ; the
+surface's chunked strip remains the route of record; the
 player profile is the fallback if a future ghostty regresses
 on strips.)
 
@@ -275,7 +280,7 @@ is free; at ~232 KB/frame every 100 ms the typing latency is
 felt at the 5 ms feed cadence. Size frames to the class, not
 to the art's ambitions.
 
-> **Encoder pattern —  cure landed 2026-12-19 (ADOPT).**
+> **Encoder pattern — G-1 cure landed 2026-12-19 (ADOPT).**
 > The instability class is isolated and cured. Cause: the
 > write pattern shared verbatim by all three demo modules —
 > a fresh `ffi.new("char[?]", #s, s)` per frame, initialized
@@ -284,8 +289,8 @@ to the art's ambitions.
 > object-list traversal). Alloc-only repro crashes; the
 > write target, pty, foot, fd hygiene, and explicit GC are
 > all irrelevant. **The proven-safe pattern** (the
-> consolidated encoder, the workstation
-> `~/app`,
+> consolidated encoder, primo
+> `~/.local/share/pax/sixel-stability-cure-20261219/sixel.lua`,
 > hash-identical copy beside the cure record): one reused
 > FFI buffer staged with `ffi.copy`, one pty fd from
 > `/proc/self/fd/1`, ≤64 KiB chunked partial-write loop.
@@ -298,8 +303,8 @@ to the art's ambitions.
 > `qa!`. The exit-139-after-`qa!` symptom (§6) is this same
 > class and is cured by the same pattern. An upstream
 > report text is filed in the cure record, **not
-> submitted** (submission is the user's act). Record:
-> the authoring machine `records/`.
+> submitted** (submission is the Owner's act). Record:
+> hatch `~/workspace/terminal-sprite-gaps-20261219/cure-sixel-nvim-stability/RECORD.md`.
 
 ## 6. Teardown
 
@@ -315,7 +320,7 @@ to the art's ambitions.
   Kaisa 288² erase verified by pixel diff: sprite rect
   *quieter* than an untouched control rect (1.95% vs 5.6%
   changed pixels — ambient UI churn). The exit-139 after
-  `qa!` in those runs was the  class (§5 — isolated and
+  `qa!` in those runs was the G-1 class (§5 — isolated and
   cured 2026-12-19), not a teardown failure: it fired
   after stop, erase, and report.
 - **Abstention needs no teardown** — nothing was emitted.
@@ -326,7 +331,7 @@ to the art's ambitions.
 ## 7. Sprite art production: use sheet-forge
 
 Do not re-roll a sheet pipeline. The ADOPTED production
-tool is **sheet-forge** (the authoring machine `~/sheet-forge/`,
+tool is **sheet-forge** (hatch `~/workspace/sheet-forge/`,
 Python/Pillow, CLI + library, manifest computed from the
 output pixels). Its classes are the terminal classes of
 this skill:
@@ -348,24 +353,40 @@ binds the strip hash into the frozen spec (§4). Pipeline
 detail lives in sheet-forge's README and class specs — this
 skill points; it does not re-describe.
 
-## Records 
+## Records of record
 
 - Surface build (ADOPT; float anchor, filmstrip, abstention,
-  delete semantics, gate numbers): the authoring machine
-  `records/`;
-  source the workstation `~/sprite-surface` (local-only,
+  delete semantics, gate numbers): hatch
+  `~/workspace/terminal-sprite-surface-20261219/RECORD.md`;
+  source primo `~/.GH/Qompass/sprite-surface` (local-only,
   unpushed at landing).
 - Demo record incl. v3.1 diagnosis (stutter cause, `a=f`
   elimination, filmstrip proof, Neovide mechanism, float
-  A/B) and v3.2 / v4 cure addenda: the authoring machine
-  `records/`.
+  A/B) and v3.2 / v4 cure addenda: hatch
+  `~/workspace/diver-sprite-demo-20261219/RECORD.md`.
 - Sixel envelope (Kaisa/Maji_Iki class; 288² PASS, 448²
-  crash, exit-139 residual): the authoring machine
-  `records/`.
-- Gap census (G-1…; this skill discharges ): the authoring machine
-  `records/`.
--  cure (ADOPT 2026-12-19; mechanism + gates + the
-  consolidated encoder's discipline — §5): the authoring machine
-  `records/`.
-- Sheet production (ADOPT): the authoring machine `~/sheet-forge/`
-  and `records/`.
+  crash, exit-139 residual): hatch
+  `~/workspace/diver-sprite-demo-majiiki-20261219/RECORD.md`.
+- Gap census (G-1…G-12; this skill discharges G-12): hatch
+  `~/workspace/terminal-sprite-gaps-20261219/CENSUS.md`.
+- G-1 cure (ADOPT 2026-12-19; mechanism + gates + the
+  consolidated encoder's discipline — §5): hatch
+  `~/workspace/terminal-sprite-gaps-20261219/cure-sixel-nvim-stability/RECORD.md`.
+- Sheet production (ADOPT): hatch `~/workspace/sheet-forge/`
+  and `~/workspace/terminal-sprite-gaps-20261219/cure-sheet-forge/RECORD.md`.
+
+## Guardrails
+
+- Preconditions: the decision procedure (§1) runs cold, in order, before any graphics byte is emitted — tty present, not a nested passthrough, not Neovide, sane TIOCGWINSZ geometry, a known graphics terminal, and grid fit all confirmed.
+- Forbidden: emitting graphics on a failed check; opening /dev/tty from a child of foot (the resolved /proc/self/fd/1 pty path is the only handle); cursor-anchored placements; per-frame image retransmission; `a=f` animation frames from an nvim-hosted writer; unicode-placeholder mode; per-frame `ffi.new` allocation in the sixel encoder.
+- Stop conditions: any §1 check fails — abstain cleanly (exit 0, zero graphics bytes, one user-facing note naming the reason); geometry stays 0x0 past the bounded wait; the grid cannot fit the sprite plus margin.
+- Owner-escalation acts: none in the render path itself; submitting the upstream LuaJIT report text and publishing the surface source are the Owner's acts, named in the records of record.
+
+## Outputs
+
+- Artefacts: the placed sprite or animation in the terminal (surface route: one filmstrip transmitted once, placement-only animation; sixel route: pre-encoded frames), or a clean abstention with its named reason.
+- Homes: the terminal surface itself; gate numbers and captures live in the calling lane's record, not in the editor.
+- Formats: kitty graphics APC (4 KB-chunked PNG filmstrip, `q=2`) on kitty/ghostty; sixel strings (≤256 colours per frame, no alpha) on foot.
+- Verification: the surface gate numbers of record (placement interval, wire bytes, keystroke-burst cost) and a teardown check — delete-all issued, pixel-diff zero residue in the sprite rect, no leftover writer, timer, or driver processes.
+- Failure output: the abstention or teardown finding named with its reason (`no_tty`, `nested_passthrough`, `grid_too_small`, …) — never a partial render presented as success.
+

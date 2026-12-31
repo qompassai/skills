@@ -1,6 +1,10 @@
 ---
 name: domains-availability-check
-description: "Check whether domain names are registered, in batches, using keyless public RDAP registry lookups (stdlib-only Python, no accounts, no API keys). Use when the user asks if a domain is taken or available, wants candidate names checked for a project (for example a domain for a mail host), or needs a registration snapshot before going to a registrar. Verdicts keep no-record separate from available — a registry with no record is reported as available-per-registry, never as confirmed purchasable."
+description: "Check whether domain names are registered, in batches, using keyless public RDAP registry lookups (stdlib-only Python, no accounts, no API keys). Use when the user asks if a domain is taken or available, wants candidate names checked for a project (for example an NTRanch domain for the Ghost mail lane), or needs a registration snapshot before going to a registrar. Verdicts keep no-record separate from available — a registry with no record is reported as available-per-registry, never as confirmed purchasable."
+compatibility: >
+  Requires python3 (standard library only, no packages to install) and network access to the IANA RDAP bootstrap and registry RDAP endpoints; no accounts or API keys.
+metadata:
+  content_label: sfw
 ---
 
 # Domain Checker
@@ -14,8 +18,8 @@ report the answer honestly. The honesty rule is the skill: **no record
 not prove the name can be bought (reservations, registry policy, and
 premium pricing can still block it). Unknown stays unknown.
 
-Adapted 2026-11-10 () from davidondrej's `domain-checker`, with
-project hardening: sequential polite pacing instead of parallel queries,
+Adapted 2026-11-10 (D-1158) from davidondrej's `domain-checker`, with
+estate hardening: sequential polite pacing instead of parallel queries,
 a named rate-limited verdict that stops the run, bounded batch and
 response sizes, a run deadline, and a date-stamp on every result set.
 Source script read in full before adaptation; see
@@ -25,14 +29,14 @@ semantics and coverage limits.
 ## Workflow
 
 1. **Expand candidates first.** The checker takes complete domains
-   only — one name directly under one TLD (`~/app`), never bare
+   only — one name directly under one TLD (`ntranch.com`), never bare
    brand names, URLs, or multi-label suffixes (`example.co.uk` is out
    of scope and returns INVALID). Expand each name × TLD combination
    yourself before invoking.
 2. **Run the bundled checker**, resolved relative to this SKILL.md:
 
    ```sh
-   python3 <skill-dir>/scripts/check_domains.py example.com example.org --json
+   python3 <skill-dir>/scripts/check_domains.py example.com ntranch.com --json
    ```
 
    Defaults: at most 50 domains per run, 15 s per request, 1.0 s
@@ -42,7 +46,7 @@ semantics and coverage limits.
 3. **Report as a point-in-time snapshot.** Quote the `checked_at`
    stamp and the exact domains with their exact verdicts. Availability
    changes; a verdict is an observation at that time, never a standing
-   fact (project tense discipline, ).
+   fact (estate tense discipline, D-1024).
 4. **Hand off to a registrar for anything conclusive.** Purchase
    availability, premium pricing, and trademark clearance are not
    established here. This skill never buys, registers, or creates

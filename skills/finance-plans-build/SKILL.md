@@ -5,6 +5,10 @@ description: >
   from reconciled spending, balances, and due dates. Use for budgeting, cash
   flow by date, affordability checks, debt payoff ordering, and comparing
   financial scenarios without giving regulated investment or tax advice.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'financial-planning', method-only, 2026-12-17"
 ---
 
 # Financial Planning
@@ -28,7 +32,7 @@ Approval discipline: this skill reads and plans. Moving money, trading, or apply
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `financial-planning`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `financial-planning` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `financial-planning`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `financial-planning` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Understand the decision
 
@@ -64,3 +68,19 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `financi
 - Treat third-party comparison figures as leads to verify with the provider, not as settled terms.
 - Revisit the plan after a month of real spending and adjust the categories that drifted.
 - Date every figure you quote, so the user can tell a current balance from a stale one at a glance.
+
+## Guardrails
+
+- Preconditions: the decision, period, currency, and accounts involved are established; the picture states which accounts and dates it covers, and connected data is treated as possibly lagging the institution.
+- Forbidden: moving money, trading, or applying for credit except on the user's explicit ask through a supported action with its own approval; presenting a plan as an instruction to buy, sell, refinance, or move money; promising returns or outcomes; counting an own-account transfer or a card payment as new spending.
+- Stop conditions: information is missing that could change the answer — name it and stop short of a recommendation that depends on it; a tax, legal, or personal investment decision — explain the general considerations and point to a qualified professional.
+- Owner-escalation acts: any money movement, trade, or credit application is the user's act, explicitly asked for; this skill reads and plans only.
+
+## Outputs
+
+- Artefacts: the plan itself — current position, proposed changes, what they leave available, and the date each bill can be paid when due — with scenarios and tradeoffs where income or timing is uncertain, and, for debt, each repayment order's cost in interest and time.
+- Homes: the conversation; user-supplied records stay where the user supplied them, and nothing is written to an account by this skill.
+- Formats: plain-language figures with the working shown and every figure dated, so a current balance is distinguishable from a stale one at a glance.
+- Verification: spending reconciles so each item counts exactly once (transfers and own-card payments matched on both sides); pending charges, fees, interest, refunds, and minimum balances are in the right period and account.
+- Failure output: missing amounts reported as unknown with the covered accounts and dates named — never a plan presented on figures the data does not support.
+

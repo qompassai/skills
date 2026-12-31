@@ -2,6 +2,7 @@
 name: domain-modeling
 description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 metadata:
+  content_label: sfw
 ---
 
 # Domain Modeling
@@ -73,3 +74,19 @@ Only offer to create an ADR when all three are true:
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+
+## Guardrails
+
+- Preconditions: the skill fires only when the domain model itself is changing — terminology under discussion, a GLOSSARY.md being written or edited, or an ADR being recorded or edited; merely reading the glossary for vocabulary is not this skill.
+- Forbidden: implementation details in GLOSSARY.md (it is a glossary and nothing else — not a spec, scratch pad, or decision store); batching resolved terms up instead of updating the glossary inline; offering an ADR when any of the three tests (hard to reverse, surprising without context, a real trade-off) is missing.
+- Stop conditions: a term conflict the user has not resolved — surface both meanings and stop rather than picking one silently; a code-versus-statement contradiction — surface it and let the user rule which is right.
+- Owner-escalation acts: none by default; a glossary or ADR change the user has not approved in the session is proposed, not landed.
+
+## Outputs
+
+- Artefacts: updated GLOSSARY.md entries in GLOSSARY-FORMAT.md form, a GLOSSARY-MAP.md where multiple bounded contexts exist, and ADR files under docs/adr/ in ADR-FORMAT.md form — each written at the moment the term or decision crystallises.
+- Homes: the project root (single context) or the context's own directory (per GLOSSARY-MAP.md); ADRs in docs/adr/ at the matching level.
+- Formats: the bundle's GLOSSARY-FORMAT.md and ADR-FORMAT.md, verbatim in structure.
+- Verification: every resolved term appears in the glossary with its canonical wording; every ADR offered passes all three tests; the glossary carries no implementation details.
+- Failure output: an unresolved term or contradiction is reported with both candidate meanings named — never a glossary entry written on a guess.
+

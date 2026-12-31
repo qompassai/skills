@@ -2,43 +2,50 @@
 name: firebase-cli-setup
 description: >-
   Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI login (including --no-localhost), project creation, project selection (`firebase use`), and app config file downloads (`google-services.json`, `GoogleService-Info.plist`). Use ONLY for CLI login, project creation/switching, or downloading app config files. Don't use for Firebase Hosting deploy, Firestore, Auth, App Hosting, Data Connect, Crashlytics, or Remote Config.
+compatibility: >
+  Requires Node.js 20+ and the estate's vendored, pinned firebase-tools 15.37.0 (the Canon-Lock scaffold's tooling/ directory on primo; there is no firebase on PATH); CLI login and project creation are Owner acts — the agent prepares the commands and stops.
+metadata:
+  author: Google LLC
+  category: vendor-platforms
+  version: "1.0.0"
+  content_label: sfw
 ---
 
-> **Project note — provenance (not upstream content).** Reference skill vendored
+> **Estate note — provenance (not upstream content).** Reference skill vendored
 > verbatim from Google's firebase/agent-skills repo (commit
 > 99954a30898bb5ddc8152ee10e124dc3b4106bf7), Apache-2.0 (see LICENSE in this
-> directory), vendored 2026-11-29 under the user's explicit approval.
-> Everything below this note is upstream Google content, not project rulings.
-> Project posture overrides upstream guidance where they conflict: Firebase
+> directory), vendored 2026-11-29 under the Owner's explicit approval.
+> Everything below this note is upstream Google content, not estate rulings.
+> Estate posture overrides upstream guidance where they conflict: Firebase
 > work here is **Spark-plan-only** (no Blaze), and deploys, CLI logins,
-> project creation, and other external/account actions are **user-gated** —
-> prepare and verify locally; the user executes. Specific conflict: this
-> skill's core flows are CLI login and project creation, both user acts in
-> this project — an agent using this skill prepares the commands and stops at
+> project creation, and other external/account actions are **Owner-gated** —
+> prepare and verify locally; the Owner executes. Specific conflict: this
+> skill's core flows are CLI login and project creation, both Owner acts in
+> this estate — an agent using this skill prepares the commands and stops at
 > the login/creation step.
 >
-> **Project override — CLI invocation route (update pass U-SF, 2026-12-01;
+> **Estate override — CLI invocation route (update lane U-SF, 2026-12-01;
 > supersedes upstream Principle 1 and every `npx -y firebase-tools@latest`
 > command form in this skill).** Do NOT use the unpinned
-> `npx -y firebase-tools@latest` prescription. The project route 
+> `npx -y firebase-tools@latest` prescription. The estate route of record
 > is the **vendored, pinned firebase-tools 15.37.0** in the Canon-Lock
-> scaffold's `tooling/` directory (the workstation
-> `~/app`; there is no
-> `firebase` on the workstation's PATH). Canon-Lock's rules gate invokes it as
+> scaffold's `tooling/` directory (primo
+> `~/.local/share/pax/triage-desk-20261129/tooling/`; there is no
+> `firebase` on primo's PATH). Canon-Lock's rules gate invokes it as
 > `../tooling/node_modules/.bin/firebase emulators:exec …`
-> (`records/`, rules-check
+> (`~/workspace/canon-lock-build-20261129/BUILD-LOG.md`, rules-check
 > section; vendoring recorded in
-> `records/` §1.5).
+> `~/workspace/firebase-tooling-20261129/DETERMINATION.md` §1.5).
 > Translate every upstream `npx -y firebase-tools@latest <cmd>` below to
 > the vendored binary's `<cmd>`; the subcommand shapes themselves are
 > unchanged by this override (and remain help-unverified — see A-SF §6).
 >
-> **Project note — `firebase-basics` is not in the project (2026-12-19,
+> **Estate note — `firebase-basics` is not in the estate (2026-12-19,
 > skill-evals Phase 2 findings cure).** The Prerequisites below direct
 > the reader to a `firebase-basics` skill for setting up the full
 > Firebase skill suite. That is an upstream companion from Google's
-> repo that was **not vendored into the project** — no skill by that
-> name exists here (registry-verified). The project's Firebase set is
+> repo that was **not vendored into the estate** — no skill by that
+> name exists here (registry-verified). The estate's Firebase set is
 > this skill, `firebase-ai-logic-integrate`,
 > `firebase-firestore-manage`, and the
 > `dev-firestore-rules-firebase-*` pair; the per-environment setup the
@@ -191,3 +198,19 @@ Adhere to these principles:
   ```bash
   npx skills add genkit-ai/skills
   ```
+
+## Guardrails (estate addition — not upstream content)
+
+- Preconditions: Node.js 20+ is present; the vendored, pinned firebase-tools 15.37.0 route (Canon-Lock scaffold tooling/ on primo) is the CLI of record — there is no `firebase` on PATH, and the unpinned `npx -y firebase-tools@latest` form is never used.
+- Forbidden: running a CLI login or creating a project as an agent act; using this skill for Hosting deploys, Firestore, Auth, App Hosting, Data Connect, Crashlytics, or Remote Config (the description's negative triggers); downloading app config files for a project the Owner has not selected.
+- Stop conditions: the next step is a login, a project creation, or a project switch the Owner has not directed — prepare the exact command and stop.
+- Owner-escalation acts: CLI login (including --no-localhost), project creation, and project selection are the Owner's acts; this skill prepares the commands and verifies versions and state around them.
+
+## Outputs (estate addition — not upstream content)
+
+- Artefacts: the prepared CLI commands for the requested setup step, the reported firebase-tools version from the pinned route, and — where the Owner has run the step — the selected project and any downloaded app config files (google-services.json, GoogleService-Info.plist).
+- Homes: the user's app project for config files; CLI state stays in the Owner's own Firebase CLI login, never in this bundle.
+- Formats: exact copyable commands naming the pinned route; version and project state reported as read from the CLI, with the date.
+- Verification: the version check runs on the vendored pinned binary (15.37.0), not an @latest fetch; the active project is confirmed with the CLI after any Owner-run switch before config files are downloaded.
+- Failure output: the step that remains an Owner act, or the failing check, named plainly — never a login or creation reported as done on a prepared command alone.
+

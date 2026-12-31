@@ -2,27 +2,34 @@
 name: firebase-ai-logic-integrate
 description: >-
   Integrates Firebase AI Logic (formerly Vertex AI for Firebase) into mobile and web apps (Android, iOS, Web, and Flutter) to call Gemini models from client code. Use when provisioning or initializing Firebase AI Logic, or adding Gemini features to an app: text generation, multimodal input, chat, streaming, structured output, hybrid on-device inference, App Check protection, or switching models with Remote Config.
+compatibility: >
+  Requires a Firebase project on the Spark plan, Node.js 20+, the target platform's Firebase AI Logic SDK, and the vendored pinned firebase-tools route via firebase-cli-setup for CLI steps; CLI login and project creation are Owner acts.
+metadata:
+  author: Google LLC
+  category: vendor-platforms
+  version: 1.0.1
+  content_label: sfw
 ---
 
-> **Project note — provenance (not upstream content).** Reference skill vendored
+> **Estate note — provenance (not upstream content).** Reference skill vendored
 > verbatim from Google's firebase/agent-skills repo (commit
 > 99954a30898bb5ddc8152ee10e124dc3b4106bf7), Apache-2.0 (see LICENSE in this
-> directory), vendored 2026-11-29 under the user's explicit approval.
-> Everything below this note is upstream Google content, not project rulings.
-> Project posture overrides upstream guidance where they conflict: Firebase
+> directory), vendored 2026-11-29 under the Owner's explicit approval.
+> Everything below this note is upstream Google content, not estate rulings.
+> Estate posture overrides upstream guidance where they conflict: Firebase
 > work here is **Spark-plan-only** (no Blaze), and deploys, CLI logins,
-> project creation, and other external/account actions are **user-gated** —
-> prepare and verify locally; the user executes. Specific conflicts: the
+> project creation, and other external/account actions are **Owner-gated** —
+> prepare and verify locally; the Owner executes. Specific conflicts: the
 > Agent Platform (Vertex AI) provider and the Nano Banana image-generation
 > section both require the Blaze plan — out of scope under the Spark-only
-> posture; the Gemini Developer API path is the project default.
+> posture; the Gemini Developer API path is the estate default.
 >
-> **Project note — `firebase-basics` is not in the project (2026-12-19,
+> **Estate note — `firebase-basics` is not in the estate (2026-12-19,
 > skill-evals Phase 2 findings cure).** The body below says to use the
 > `firebase-basics` skill to check for Node.js/npm and to log in to the
 > Firebase CLI. That is an upstream companion from Google's repo that
-> was **not vendored into the project** — no skill by that name exists
-> here (registry-verified). CLI login in this project is user-gated and
+> was **not vendored into the estate** — no skill by that name exists
+> here (registry-verified). CLI login in this estate is Owner-gated and
 > follows `firebase-cli-setup` (the vendored, pinned firebase-tools
 > route); check Node.js 20+ directly. Do not go looking for
 > `firebase-basics`.
@@ -248,7 +255,7 @@ Tokens** during development and testing to bypass standard attestation.
    App Check documentation linked above.
 1. Run your app in the emulator/localhost.
 1. Look at your runtime debugger console / Logcat logs for the generated UUID:
-   - *Example:* `AppCheck debug token: "records/"`
+   - *Example:* `AppCheck debug token: "123a4567-b89c-12d3-e456-789012345678"`
 1. Register this token in the Firebase Console under **Security > App Check >
    Apps > Manage debug tokens**.
 
@@ -312,3 +319,19 @@ ______________________________________________________________________
 
 [Flutter SDK code examples and usage patterns](references/flutter_setup.md)
 [Client-side Text-to-Speech (TTS) generation](references/tts_generation.md)
+
+## Guardrails (estate addition — not upstream content)
+
+- Preconditions: a Firebase project exists on the Spark plan; Node.js 20+ is checked directly (the upstream `firebase-basics` companion is not in the estate); the target platform and provider are named — the Gemini Developer API is the estate default.
+- Forbidden: the Agent Platform (Vertex AI) provider or the Nano Banana image-generation path, both of which require the Blaze plan and are out of scope under the Spark-only posture; persisting an API key outside primo `pass`; going looking for `firebase-basics`.
+- Stop conditions: a flow that needs Blaze, a CLI login, or a project that does not exist — prepare and verify locally, then stop at the Owner act.
+- Owner-escalation acts: Firebase CLI login, project creation, deploys, and any move off the Spark plan are the Owner's acts, run through `firebase-cli-setup`'s vendored pinned route.
+
+## Outputs (estate addition — not upstream content)
+
+- Artefacts: the client integration code for the named platform (initialization, generation/chat/streaming calls, structured-output or App Check wiring as requested), following the bundle's per-platform references.
+- Homes: the user's app project; no artefacts are written into this skill bundle.
+- Formats: the platform SDK's native code form (Android, iOS, Web, or Flutter per the matching reference), with model selection via Remote Config where the procedure calls for it.
+- Verification: initialization follows the matching setup reference; the provider in the code is the Gemini Developer API unless the Owner has ruled otherwise; no key material appears in the delivered code.
+- Failure output: the blocked step named with its posture reason (Blaze requirement, Owner-gated login/creation) — never a workaround that moves the work off the Spark plan silently.
+

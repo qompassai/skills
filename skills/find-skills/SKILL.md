@@ -1,7 +1,10 @@
 ---
 name: find-skills
 description: Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.
+compatibility: >
+  Requires Node.js with npx and network access to skills.sh and the skills' source repositories; installs are user-level (-g) only with the user's go-ahead.
 metadata:
+  content_label: sfw
 ---
 
 # Find Skills
@@ -139,3 +142,19 @@ I can still help you with this task directly! Would you like me to proceed?
 If this is something you do often, you could create your own skill:
 npx skills init my-xyz-skill
 ```
+
+## Guardrails
+
+- Preconditions: the user is looking for an installable skill — a find, install, or existence question; ordinary how-to questions that need no new capability are out of scope.
+- Forbidden: recommending a skill on search results alone (install count, source reputation, and repository stars are verified first); installing without the user's go-ahead; treating a low-install, unknown-author skill as trustworthy without naming the skepticism.
+- Stop conditions: no relevant skill found after the leaderboard check and the CLI search — say so, offer direct help, and stop rather than stretching a poor match.
+- Owner-escalation acts: installation (`npx skills add … -g -y`) runs only when the user wants to proceed; creating a new skill with `npx skills init` is the user's project, offered not started.
+
+## Outputs
+
+- Artefacts: the candidate skills presented with name, what each does, install count, source, the exact install command, and a skills.sh link; or a plain no-match report with the direct-help offer.
+- Homes: the conversation; installations land in the user-level skills directory via the Skills CLI when the user approves one.
+- Formats: the presentation shape in Step 5 (name, capability, installs/source, install command, link).
+- Verification: each recommended skill's install count, source reputation, and GitHub stars were checked before the recommendation — never a recommendation from the search listing alone.
+- Failure output: no match found is reported as such, with the searches run named — never an unverified or irrelevant skill presented as the answer.
+

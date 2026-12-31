@@ -5,6 +5,10 @@ description: >
   monthly cost side by side, then follow through on the user's chosen next
   step. Use when the user is comparing mortgages, lenders, refinance offers
   or loan estimates.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'mortgage-comparison', method-only, 2026-12-17"
 ---
 
 # Mortgage Comparison
@@ -28,7 +32,7 @@ Approval discipline: comparing and explaining are free. Sharing the user's finan
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `mortgage-comparison`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `mortgage-comparison` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `mortgage-comparison`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `mortgage-comparison` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Set up a fair comparison
 
@@ -84,3 +88,19 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `mortgag
   and which lenders the comparison covers before relying on it.
 - Check quotes against a published benchmark of average rates so an
   outlier quote is spotted before it drives a decision.
+
+## Guardrails
+
+- Preconditions: the purchase price, down payment, loan purpose, term, and rate type are the user's own figures; missing figures are kept explicit, never filled in silently.
+- Forbidden: sharing the user's financial or contact details with a lender, requesting a pre-approval, or booking a call outside the exact task the user asked for; sharing one lender's conversation with another lender without the user's agreement; presenting an advertised rate, a calculator result, or a conversation receipt as a personalized quote, an approval, or a locked rate.
+- Stop conditions: offers that cannot be put on the same loan amount, term, rate type, points, and lock period — explain the difference in assumptions before any ranking, or stop the ranking.
+- Owner-escalation acts: contacting a lender, requesting a pre-approval, and booking a lender call happen only on the user's explicit ask, within that task.
+
+## Outputs
+
+- Artefacts: a side-by-side comparison of the strongest offers — rate, APR, points, lender fees, closing costs, cash needed at closing, and monthly cost — on identical assumptions, with each quote's date and assumptions recorded, plus the follow-through the user chose.
+- Homes: the conversation; a confirmed lender call is recorded in the calendar only when the user wants it recorded.
+- Formats: a small comparison table with estimates labelled as estimates; principal and interest separated from tax, insurance, mortgage insurance, and association fees.
+- Verification: every offer rests on the same inputs; break-even arithmetic (upfront cost against payment saving over the expected holding period) is shown; quotes are checked against a published benchmark of average rates so an outlier is spotted before it drives a decision.
+- Failure output: missing or non-comparable figures named as unknown — never a ranking built on mismatched assumptions.
+

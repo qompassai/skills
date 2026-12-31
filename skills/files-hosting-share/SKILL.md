@@ -5,6 +5,10 @@ description: >
   without a storage account. Use for sharing a file, choosing a host, public or
   named-person links, expiry, large one-time transfers, and verifying that a
   shared link actually opens for its recipients.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'file-hosting', method-only, 2026-12-17"
 ---
 
 # File Hosting
@@ -28,7 +32,7 @@ Approval discipline: uploading to a service the user has not named or already ap
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `file-hosting`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `file-hosting` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `file-hosting`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `file-hosting` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Choose where the file goes
 
@@ -70,3 +74,19 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `file-ho
 - For a small file going to one person, attaching it to an email or message is often simpler than a link.
 - For ongoing work, share one folder rather than many separate links, so everyone sees the same latest copy.
 - For a sensitive file, prefer access for named people with an expiry over a link anyone could forward.
+
+## Guardrails
+
+- Preconditions: the file, its version, its audience, its sensitivity, and its needed lifetime are established before any upload; the destination service is one the user named or already approved.
+- Forbidden: uploading to a service the user has not named or approved; making a file public or widening access without the user's approval; picking an anonymous file host; trying another host after one refuses; constructing a link instead of using the one the service returns; retrying an upload whose arrival cannot be determined.
+- Stop conditions: a confidential or isolated host where a public link may be impossible — explain and let the user decide whether a copy may leave; a size or lifetime the available routes cannot fit — say so plainly instead of forcing a route.
+- Owner-escalation acts: approving a new service, making a file public, and widening who can open a link are the user's acts; this skill prepares the upload and stops at those lines.
+
+## Outputs
+
+- Artefacts: the uploaded copy on the chosen service and the link the service returns, handed over with who can open it and when it expires.
+- Homes: the user-named or already-approved storage service, or the host's built-in short-lived storage; the original file stays where it was, untouched.
+- Formats: the file as supplied (no conversion unless the service's preview requires it and the change is checked); several files in one folder or archive with clear names when batched.
+- Verification: the upload finished; the remote name, size, and location checked; the link's permissions checked and, where possible, the link opened as a recipient would — the owner's view alone does not prove access.
+- Failure output: the file kept, the failed step named, and what remains undone stated — never a constructed or unverified link presented as working.
+

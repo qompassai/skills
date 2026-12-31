@@ -1,23 +1,27 @@
 ---
 name: diver-lsp-regenerate-configs
-description: Regenerate Neovim LSP configs in qompassai/diver with code-action support. Use when adding code actions to a diver lsp/<server>_ls.lua config, or when the user asks to regenerate diver LSP configs.
+description: Regenerate Neovim LSP configs in qompassai/diver with code-action support. Use when adding code actions to a diver lsp/<server>_ls.lua config, or when the Owner asks to regenerate diver LSP configs.
+compatibility: >
+  Requires the diver repo clone at ~/workspace/repos/diver, Neovim nightly at ~/workspace/tools/neovim-nightly/bin/nvim, luac and luacheck, and the theodolite LSP bridge; stylua and lua-language-server are Owner-run and are named as absent in the handoff when unavailable.
+metadata:
+  content_label: sfw
 ---
 
 # Diver LSP Config Regeneration
 
 ## Purpose
 
-Regenerate `lsp/<server>_ls.lua` configs in the user's diver repo, adding
+Regenerate `lsp/<server>_ls.lua` configs in the Owner's diver repo, adding
 code-action support while keeping diffs surgical and preserving repo
-conventions. The user's todo list tracks ~60 servers confirmed for code actions;
+conventions. The Owner's todo list tracks ~60 servers confirmed for code actions;
 this skill encodes the workflow so each one is handled the same way.
 
 ## Repo location
 
-Live shallow clone at `~/repos/diver`. Refresh before work:
+Live shallow clone at `~/workspace/repos/diver`. Refresh before work:
 
 ```sh
-git -C ~/repos/diver pull --ff-only
+git -C ~/workspace/repos/diver pull --ff-only
 ```
 
 ## Workflow
@@ -57,13 +61,13 @@ git -C ~/repos/diver pull --ff-only
    neighbors, match the file's existing indent/quote/annotation conventions
    (do not migrate files to a different style). Flag pre-existing oddities;
    don't fix them unasked.
-7. Validate (updated 2026-12-01, U-DIVER — the gates  per the
+7. Validate (updated 2026-12-01, U-DIVER — the gates of record per the
    diver command audit, superseding the old "no nvim in this
    environment" text):
    - `luac -p` on every touched file, `git diff --check` from the clone.
    - **Headless Neovim nightly load check** — headless nvim nightly
      exists in this environment at
-     `~/tools/neovim-nightly/bin/nvim` (used by the moonwalk
+     `~/workspace/tools/neovim-nightly/bin/nvim` (used by the moonwalk
      harness and by the command audit, which ran the full diver config
      headless). Load the config headless; a clean parse is not a load.
    - **Luacheck alphabetization sweep** — mandatory after any reorder
@@ -74,26 +78,26 @@ git -C ~/repos/diver pull --ff-only
      the broken file. The gate that catches it is luacheck scope
      analysis: an "accessing undefined variable X" warning paired with
      an "unused function X" for the same name in the same file is the
-     signature. The command audit's gate : "luacheck on all
+     signature. The command audit's gate of record: "luacheck on all
      four touched Lua files: 0 warnings / 0 errors (the
      alphabetization-hazard sweep)".
    - Still not in this environment: stylua / lua-language-server —
-     say so explicitly; the user runs `stylua --check --config-path
+     say so explicitly; the Owner runs `stylua --check --config-path
      .stylua.toml` and the LuaLS gates locally per the repo's SKILLS.md.
 
 ## The theodolite bridge and the Rust route (standing route)
 
-Config files are only half the surface. **Theodolite is the project's
+Config files are only half the surface. **Theodolite is the estate's
 unified LSP bridge** (MEMORY.md; deployed 1.0.0, `~/AGENTS.md`
-2026-11-09) — diver LSP work routes through it, and a task working
+2026-11-09) — diver LSP work routes through it, and a lane working
 from this skill alone must know the bridge exists before changing
 what it serves.
 
-**Rust route — the bacon-ls cure ** (`~/AGENTS.md`, proven
+**Rust route — the bacon-ls cure of record** (`~/AGENTS.md`, proven
 2026-11-10, theodolite-rust-route-review; full record
-`records/`). The
+`~/workspace/theodolite-rust-route-review-20261110/REVIEW.md`). The
 route silently zeroed at three layers; the standing configuration in
-the workstation's `bacon_ls.lua` / bridge config carries the cure:
+primo's `bacon_ls.lua` / bridge config carries the cure:
 
 1. bacon-ls 0.23.0's default backend is Cargo; the Bacon backend
    engages only via `initialization_options { useBaconBackend = true }`.
@@ -107,8 +111,8 @@ Operating rule: the bacon locations file must exist and be current
 producer first (`bacon --headless -j bacon-ls` or editor bacon), then
 theodolite. A zero diagnostic count counts as VERIFIED only with a
 same-session-shape positive control; `session_status` printing
-`not_started` is not a failure signal. Past Rust-pass zeros taken
-before the cure are unverified until re-run. A pass regenerating the
+`not_started` is not a failure signal. Past Rust-lane zeros taken
+before the cure are unverified until re-run. A lane regenerating the
 Rust LSP config without this cure re-ships the silent-zero bug.
 
 ## Operating Rules
