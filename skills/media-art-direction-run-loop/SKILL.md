@@ -3,6 +3,7 @@ name: media-art-direction-run-loop
 description: >-
   Iteratively art-direct AI-generated artwork to a keeper: establish style-authority references, chain focused edits from the last accepted version (primo-local Qwen edit route by default; media.generate_image snapshot resumption when the hosted route is used), keep a recorded keeper chain (path + snapshot ID + SHA-256), and present every version phone-readable with its provenance. Trigger when the user asks to create, refine, or iterate on title art, key art, or any generated image, including a portrait or restyle "in the style of" a named work, game, or artist.
 metadata:
+compatibility: Requires primo for the routes of record — the local Qwen instruction-edit route (~/.local/share/primo-local-edit-route/edit-local.py, its weights verified present before a job is planned on it) and wai txt2img for origination; a hosted edit route is a recorded fallback only, never the default.
 ---
 
 # Art-Direction Loop
@@ -288,3 +289,18 @@ recovered instructions.
 - `flake.nix` and `flake.lock` — the provisioned environment generated
   from the touch map. Open only when regenerating provisioning; cure
   the touch map, not the flake package list.
+
+## Guardrails
+
+- Preconditions: the style authority is established first (§1) and the route class is settled (local routes are the routes of record; the local edit route's weights are verified present before a job is planned on it).
+- Forbidden: touching a repo with artwork — deliverables live in ~/workspace/<topic>/ only, and promotion into a game repo needs its own explicit authorization; presenting a miss as a hit; re-proposing a rejected experiment without noting its rejection.
+- Stop conditions: the edit did not do what was asked — say so, show it, and run a corrective pass rather than iterating silently; the failure is consistency, not composition — climb the §8 ladder instead of re-rolling composition.
+- user-escalation: each iteration needs the user's eyes; the loop stays in the main session and never delegates the feedback cycle away.
+
+## Outputs
+
+- Artefacts: the iterated artwork itself, one focused change per round, presented phone-readable; the keeper chain — each accepted keeper's file path and SHA-256 recorded, with the next edit chained from the accepted keeper (or the closest authority, per §8).
+- Homes: ~/workspace/<topic>/ only; artwork is never promoted into a repo under this skill.
+- Formats: the settled typography and logo treatment locked before composition iterates; effects terminate at frame boundaries and the title area stays clean and dark.
+- Verification: every approved detail (hairstyle, outfit, palette) is rprojectd in each subsequent prompt and checked in the result; misses are reported honestly with a corrective pass, and rejected experiments are noted with their reason.
+- Failure output: the named miss — what was asked, what the edit actually did, and the corrective pass run — never a miss presented as a hit.

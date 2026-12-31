@@ -20,6 +20,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
+compatibility: Requires primo with the installs of record — lupin 0.1.1 at /opt/lupin/bin/lupin and phaedrus 0.4.0 at /opt/phaedrus/bin/phaedrus, both MCP over stdio accepting protocol era 2026-07-28 only; the launch data root (REVENUE_ROOT / RESEARCH_ROOT) and lane scope are verified before any result is trusted.
 ---
 
 # Lupin × Phaedrus — the revenue pipeline
@@ -161,3 +162,18 @@ the primo mirrors `~/.GH/Qompass/lupin` (checked out on
   lupin root above).
 - Wrong-root launches answer cleanly against the wrong store —
   verify the root before trusting an empty result.
+
+## Guardrails
+
+- Preconditions: both servers are the installs of record (lupin 0.1.1, phaedrus 0.4.0), the launch data root and lane scope are named, and the two smoke tools (feed_summary, pipeline_summary) answer before any filing.
+- Forbidden: quoting 1.0.0 or 1.1.1 as either server's current version; treating a phaedrus draft as filed — opportunity_submit in lupin is a separate, visible act; probing either binary with --version (it serves stdio and hangs); reading a missing entry as data loss before checking lane scope and root.
+- Stop conditions: a query stays pending — that is the normal state until a human curates an answer, not a failure to retry against; the agent card is cited as proof the branch-only Apps board is live — it is not installed.
+- user-escalation: promotion from either scan inbox to the curated store or validated ledger is a human curation act, never a tool act in this skill.
+
+## Outputs
+
+- Artefacts: the survey read (feed_summary and pipeline_summary shapes), filed findings and queries with their returned candidate ids, the revenue_candidate_draft payload read before any filing, and the opportunity as filed — confirmed by opportunity_list under the same lane scope.
+- Homes: the servers' own stores under the named data roots; drafts live in the conversation until the separate opportunity_submit act files them into lupin's scan inbox.
+- Formats: the tools' own structured results; every report names the lane scope and data root it was read under, and versions are quoted as 0.1.1 / 0.4.0 with the surface named.
+- Verification: a filing is confirmed by listing under the same scope it was filed under; an empty result is checked against root and scope before it is reported as absence.
+- Failure output: the named scope, root, or version inconsistency (including phaedrus's server.json package identifier still naming the 1.0.0 download) — never a pipeline state reported from the wrong store.

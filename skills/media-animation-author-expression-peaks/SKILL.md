@@ -17,6 +17,7 @@ description: >-
   expression peak, D-1397, ordered dissolve, LTX melt.
 metadata:
   category: animation-motion
+compatibility: Requires python3 with numpy and Pillow for the scripts of record (build_peak_code.py, cure_eyes.py, cure_eyes_variants.py) and ffmpeg on PATH for scripts/finish_gif.sh; keyframes and work files live in the piece's own project directory, with grid geometry and palette re-derived per piece.
 ---
 
 # Expression peaks without the melt — deterministic code animation
@@ -216,3 +217,18 @@ Detail: `references/verification.md`.
 - **The user's eye is the verdict** on any expression read;
   this skill's numbers exist to make sure what reaches his eye
   is the artefact that was measured.
+
+## Guardrails
+
+- Preconditions: the melt is diagnosed by frame-stepping (frames 0/2/4/8) before any cure is chosen, and the keyframes for the peak arc exist on one shared grid and palette.
+- Forbidden: a re-roll cure (another seed, a better prompt, more resolution) presented as a melt cure; shipping a segment whose pixels are not keyframe pixels; attaching a visual verdict to numeric gates (face-MAD, centroids) — they are supporting evidence only.
+- Stop conditions: a suspected melt that has not been frame-stepped — stop and step it; the schedule is the diagnosis.
+- user-escalation: the user's eye is the verdict on any expression read; frame class stays construction/candidate until he rules.
+
+## Outputs
+
+- Artefacts: the finished peak segment (GIF and phone-playable MP4 from scripts/finish_gif.sh), built only from keyframe pixels — Bayer ordered-dissolve morphs and trembling holds on the shared grid and palette; before/after sheets extracted from the shipped artefact, sheeted against the previous version's same frames.
+- Homes: the piece's own project directory; every version is preserved under a hash-named copy and never silently overwritten.
+- Formats: deliverables render to temp names, are verified byte-stable, then atomically renamed, with hashes stated on delivery.
+- Verification: frame-stepping at 0/2/4/8 on the shipped file, the on-palette invariant (every output pixel is a keyframe pixel), and the face metrics as supporting evidence; the user's eye carries the visual verdict.
+- Failure output: the named melt schedule or failed invariant with its frame evidence — never a re-rolled segment presented as the cure.

@@ -2,6 +2,7 @@
 name: media-capture-frame-exact
 description: "Use when capturing a web surface — a page, web view, or browser-rendered scene — as an exact frame sequence: frame-exact capture at a fixed rate (60 fps recording by construction, not by wall clock), driven by a virtual clock injected before page scripts run. Applies to verdict pack frames, clip export from web-adjacent surfaces, parity checks of browser-rendered material, and any capture whose frames must be gated against a frozen spec. Replaces wall-clock screen recording, which drops and duplicates frames silently."
 license: MIT
+compatibility: Requires Node 22 or newer (global WebSocket, zero npm dependencies), a headless Chromium on the target machine (primo /usr/bin/chromium, driven headless by the tool; another binary can be named with --chrome), and python3 with Pillow for scripts/compare_sheet.py.
 ---
 
 # Frame-Exact Capture (virtual clock)
@@ -76,9 +77,11 @@ node scripts/frame_capture.mjs --page <file-or-url> --frames N --out DIR \
   (also runnable standalone: `python3 scripts/compare_sheet.py
   --a DIR --b DIR --out FILE [--count K]`).
 - Runtime: Node ≥ 22 (global WebSocket drives CDP; zero npm
-  dependencies) and chrome-headless-shell (default path
-  `~/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell`;
-  override with `--chrome`). The comparison builder needs python3
+  dependencies) and a headless Chromium (default of record: primo
+  `/usr/bin/chromium`, driven with `--headless=new`; the former
+  ms-playwright chrome-headless-shell default no longer exists on
+  hatch or primo — grill batch 53, 2026-12-31; another binary can
+  be named with `--chrome`). The comparison builder needs python3
   with PIL.
 
 ## Worked example / gate
@@ -165,3 +168,17 @@ name until a probe succeeds); `gpu-unwedge <broker-job-id>` (the workstation
 `~/.local/bin/`) kills a job's process tree by the broker-recorded
 pgid after cmdline verification — never pattern-kill GPU jobs.
 
+## Guardrails
+
+- Preconditions: the page is served from a Range-capable server, the virtual clock is injected before any page script runs, and the runtime of record (Node 22+, headless Chromium, python3 with Pillow for the comparison sheet) is present.
+- Forbidden: reporting wall-mode captures as frame-exact — wall mode is the positive control that demonstrates the failure, never a deliverable; silently substituting a different browser binary or mode when the named one is missing.
+- Stop conditions: the page never sets its ready flag, or the chrome binary exits early — stop and name the failure; a capture with a missing or unverifiable manifest is not evidence.
+- user-escalation: none in the ordinary run — re-running the standing fixture gate after any edit to the tool is this skill's own act, not an approval.
+
+## Outputs
+
+- Artefacts: exactly N PNG frames for --frames N (frame-0000.png onward), and capture-manifest.json carrying each frame's index, exact virtual timestamp as numerator/denominator, the page-observed performance.now(), wall timestamps for comparison, and per-frame SHA-256; on request, the labelled comparison strip (comparison.png) against a source sequence.
+- Homes: the --out directory named on the command line; nothing is written elsewhere except the tool's temporary browser profile, which is its own scratch.
+- Formats: PNG frames at the requested width, height, and fps; the manifest is the machine-consumed contract and is produced on every run, including wall mode.
+- Verification: the standing fixture gate — two virtual runs byte-identical (60/60 SHA-256 matches at the recorded gate) and virtual timestamps exactly k/fps — re-run after any edit to the tool; wall mode's interval stats are the positive control.
+- Failure output: the named failure (ready flag never set, browser exit, Range-ignoring server) with the partial output identified as partial — never a frame count or spacing claimed exact that the manifest does not prove.

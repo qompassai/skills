@@ -15,6 +15,7 @@ description: >-
   sheet, chibi avatar, anime pfp.
 metadata:
   category: image-generation
+compatibility: Requires the project local generation stack — wai txt2img for origination, iris for face and eye unification, the primo-local Qwen edit route for photo restyle, and local raster tools (Pillow or ImageMagick) for sheet assembly and crops; no hosted image API is a route.
 ---
 
 # Anime avatars — project-local generation, identity locked
@@ -145,3 +146,11 @@ For an avatar that will recur (episodes, scenes, games):
 - **Unanchored batch generation** — variants before an anchor exists.
 - **Regeneration roulette for face drift** — the cure is iris (§2.3).
 - **Photo restyle without the §2.4 gate.**
+
+## Outputs
+
+- Artefacts: the anchor portrait with its identity record (prompt, parameters, route, SHA-256), the deliverable crops made from the anchor (1:1 profile crop with the face centred on the eye line, plus the full bust), and — for a recurring avatar — the gated character sheet (front, three-quarter, profile, back, one expressive face) assembled on a neutral ground with palette swatches and the anchor's record line.
+- Homes: the task's own project home; every delivered image carries its route and hash record with it — an image without a record is a candidate, not a deliverable.
+- Formats: square 1:1 canvas by default, bust framing unless another framing is named; crops are raster operations on the anchor, never regenerations; palette stated in named or hex colours in every prompt.
+- Verification: the §5 gates — identity (every view reads as the same character), family (the output carries the family's grammar), provenance (route plus hash recorded) — applied before a sheet is used as a reference anywhere.
+- Failure output: the named gate failure or refusal (hosted route, named living studio, unanchored batch, restyle without the §2.4 gate) — never a drifted face cured by regeneration roulette where iris is the named cure.

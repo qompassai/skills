@@ -85,3 +85,18 @@ that are the real continuation. What was learned — especially
 non-obvious insights and corrections of earlier lessons — is written
 to memory the same session; a correction strikes and supersedes the
 earlier record rather than silently replacing it.
+
+## Guardrails
+
+- Preconditions: the mission is established (or questioned until it is) before lessons are sequenced, and knowledge for a lesson comes from primary sources actually opened in the session.
+- Forbidden: creating upstream's cwd state files (MISSION.md, learning-records/, NOTES.md) — course state lives in the project goals and memory systems; rationing depth or deferring the real problem behind toy preliminaries; citing parametric memory as if it were research.
+- Stop conditions: the mission is unclear and the user has not settled it — the first lesson's work is the questioning, not content delivery.
+- user-escalation: none in the ordinary run — mission changes are the user's, proposed in the lesson and recorded in memory when he makes them.
+
+## Outputs
+
+- Artefacts: the taught lessons themselves — each opening in plain language, then the full mechanism depth, tied to the mission, naming its primary source, with practice and feedback built in; durable artefacts only when the user wants them, through the project document route.
+- Homes: the conversation; course state lives in the project goals system (the mission) and the project memory system (what was learned and corrected) — never in cwd state files.
+- Formats: one tightly-scoped lesson per session beat, ending by inviting the follow-up questions that continue the course.
+- Verification: every claim is cited to a source opened in the session; a correction strikes and supersedes the earlier memory record rather than silently replacing it.
+- Failure output: the named gap — an unclear mission taken to the user as the first lesson's work, or a claim that could not be grounded in an opened source, stated as ungrounded.

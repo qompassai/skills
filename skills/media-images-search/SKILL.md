@@ -71,3 +71,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `image-s
 - Open the staged file and check it shows the right subject before using it as a reference.
 - When one result fails to save, try another. If none can be saved, or no result carries a staging reference, generate without a reference photo.
 - If the user asked for a real photo as the reference and none could be used, tell them that plainly, without inventing a reason.
+
+## Guardrails
+
+- Preconditions: the host supplies the contract's required bindings (image search service, HTTP fetch); a result is used only in the role its locator class allows.
+- Forbidden: using this skill to identify an unknown person from a supplied photograph, or to look for photos of a person who is not a public figure; presenting a preview-cache locator as a durable copy; stripping or rewriting a returned locator's query string; substituting an unrelated local image when a fetch fails.
+- Stop conditions: no simple full-image locator passes preflight — fall back in the stated order (query-bearing, then preview) or report that no usable locator was found; never keep retrying a failed locator.
+- user-escalation: downloading into durable storage and passing a photo onward as a generation reference follow the requesting task's approval rules; this skill adds none of its own.
+
+## Outputs
+
+- Artefacts: the chosen results themselves — for each, the full-image locator (preferred) or preview locator, its source page locator for provenance, and its internal handle kept as a handle, never presented as an image; for durable use, the preflighted locator copied into storage owned by the destination; for generation, the staged reference file at the path the staging binding reports, with its provenance link to the search intact.
+- Homes: the conversation or document surface that asked; durable copies live in the destination's own storage, never in a preview cache.
+- Formats: widely supported still formats preferred; conditional formats converted where the destination is known to refuse them, and phone-native high-efficiency images converted to a common format everywhere.
+- Verification: every durable locator is preflighted the way a web page would load it (header-only request with a generic browser user agent, image accept header, cross-origin referer), and accepted only on a final success whose declared content type and actual file magic are an image; a staged reference is opened and checked for the right subject before use.
+- Failure output: the named failure — no usable locator after the stated fallback order, or no stageable result — reported plainly, never an unrelated local image silently substituted and never a reason invented for the user.

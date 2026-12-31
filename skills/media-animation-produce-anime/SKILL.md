@@ -17,6 +17,7 @@ description: >-
   modulation, anime shot planning, model sheet consistency.
 metadata:
   category: animation-production
+compatibility: Requires the project generation stack on primo — wai txt2img and iris for stills, the local LTX image-to-video build and rose-served local models for motion and drafting, ffmpeg for assembly, and the project engines for fully controlled motion; no hosted generation API is a production route.
 ---
 
 # Anime production grammar — the grammar is the skill
@@ -217,3 +218,18 @@ across a batch is normal — colour-pick key frames in QC.
   layered SFX with the loudest hit synced to the impact frame; music
   as a mood bed; **ma** — deliberate near-silence — planned, not
   accidental.
+
+## Guardrails
+
+- Preconditions: the model sheet exists and is gated before any sequence is generated (no sheet, no sequence), and every generative step is bound to a §1 project-local route.
+- Forbidden: any hosted video or image generation API as a production step; fixing identity in the edit instead of regenerating an off-model shot; reproducing protected franchise characters for public or commercial output; animating a real identifiable person without consent.
+- Stop conditions: a shot fails §8 QC (off-model, line boiling, cel drift, AI-smooth motion) — it is regenerated or re-planned, never patched over and shipped.
+- user-escalation: a named living-studio or artist style request gets the concern surfaced plus an original-design alternative in the same register; publish-time disclosure and platform rules are checked at publish, with the user.
+
+## Outputs
+
+- Artefacts: the model sheet (front / three-quarter / profile / back, neutral plus one expressive face, full-body turnaround), the style anchor hero frame, per-shot candidates chained from the last good frame, and the assembled sequence with its audio plan (dialogue forward, SFX synced to impact frames, ma planned).
+- Homes: the production's own project home in the SFW tree; accepted candidates are frozen into the project's deterministic spec formats and re-gated under game-authoring-author-animation before anything ships.
+- Formats: the §3 framerate grammar (holds, stepped motion, spent fluidity on the beats that earn it) and the §2 cel surface — hard-edged flat shadows, stable line, consistent palette colour-picked across key frames.
+- Verification: every shot is validated against the model sheet under §8 QC (on-model, line stability, cel integrity, palette, AI-smooth test, continuity); off-model shots are regenerated, never fixed in the edit.
+- Failure output: the named QC failure class for the shot — a rejected candidate with its reason, never a drifted shot patched over and presented as accepted.

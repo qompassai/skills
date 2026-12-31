@@ -2,6 +2,7 @@
 name: media-f3d-render-verdicts
 description: "Render cheap, deterministic verdict-pack stills of a mesh with F3D (BSD-3-Clause, upstream binary, hash-pinned via the seat flake): named content-free camera presets (front, three-quarter, profiles, back, top), an 8-frame turntable set, and debug views (edges, normals-as-colour, normal glyphs, depth, armature) — headlessly, with every output PNG pixel-verified before it counts, because raw f3d can exit 0 having written nothing. Use when a torogao/lumen/meister mesh or rig needs a look-check, a verdict pack needs stills, or the user wants a fast by-hand viewer for a GLB/glTF/FBX/OBJ/STL/USD asset. This is the cheap first-look rung only: it does NOT replace Blender or the A10.1/A10.2 gates, does no rig/weight/bend analysis, and edits or exports nothing."
 metadata:
+compatibility: Requires primo with f3d 4.0.1 available (the version of record; /usr/bin/f3d, headless EGL rendering verified) and a project mesh to render; the wrapper scripts/f3d-verdict.sh honours the F3D_BIN and F3D_RES overrides.
 ---
 
 # F3D Verdict Render — cheap deterministic stills for verdict packs
@@ -62,26 +63,25 @@ unless the brief names the exception.
   9): attach quality language only to finished-class frames, which
   these are not.
 
-## Install — the primo seat (pinned, with one named deviation)
+## Install — primo /usr/bin/f3d (4.0.1, the version of record)
 
-Seat: `~/.local/share/pax/f3d-20261206/` on primo.
-
-- The flake (`flake/flake.nix` in the lane record,
-  `~/workspace/f3d-wrapper-20261206/`) pins nixpkgs rev
-  `c555305170f8bdcc9d420912c04cdf3d6d61d08c`, whose f3d is **4.0.1**
-  (BSD-3-Clause) — the version of record.
-- **Deviation, named:** the *runtime* binary is the upstream official
-  release tarball of the same 4.0.1 (`F3D-4.0.1-Linux-x86_64.tar.xz`,
-  sha256 `c3ed56ed…a6850` hex), because the nixpkgs build's GL stack
-  does not function on primo — EGL default-display init fails, the
-  surfaceless route segfaults, and nix Mesa finds no GLX visual under
-  Xvfb (all reproduced 2026-12-06; primo's NVIDIA user-lib pinning is
-  the hostile context). The flake's `.#upstream` package fetches that
-  exact tarball by hash and unpacks it; its `bin/f3d` is byte-identical
-  to the seat's copy at `~/.local/share/pax/f3d-20261206/upstream/bin/f3d`.
-  `nix build .#f3d` still builds the nixpkgs package as the
-  licence/source pin. If a future nixpkgs VTK/Mesa bump makes the nix
-  build render on primo, retire the deviation and say so in the record.
+- **Current install of record (grill batch 53, 2026-12-31):** primo
+  `/usr/bin/f3d` — F3D **4.0.1**, the version of record — verified
+  live this date by `--version` and a headless EGL render of a test
+  mesh (a PNG written). The wrapper's default `F3D_BIN` points
+  there; the preset table below was verified against the 4.0.1
+  binary and stands.
+- **Superseded seat, named:** the original seat
+  (`~/.local/share/pax/f3d-20261206/` on primo, the upstream official
+  4.0.1 tarball unpacked there because the nixpkgs build's GL stack
+  did not function on primo — all reproduced 2026-12-06) is **gone**:
+  first-known-absent 2026-12-17, loss unattributable (forensics of
+  record: hatch `~/workspace/vanished-seats-forensics-20261221/RECORD.md`).
+  The flake (`flake/flake.nix` in the lane record, hatch
+  `~/workspace/f3d-wrapper-20261206/`) still pins nixpkgs rev
+  `c555305170f8bdcc9d420912c04cdf3d6d61d08c` as the licence/source
+  pin. If a future nixpkgs VTK/Mesa bump makes the nix build render
+  on primo, retire this note and say so in the record.
 
 ## The two surfaces (dual-usability, both first-class)
 
@@ -99,7 +99,7 @@ Output naming: `<mesh-stem>-<preset>.png`, turntable frames
 (binary override), `F3D_RES` (square resolution, default 1000).
 
 **By hand** — the same binary is a desktop viewer: on primo,
-`~/.local/share/pax/f3d-20261206/upstream/bin/f3d MESH.glb` opens the
+`/usr/bin/f3d MESH.glb` opens the
 interactive viewer (drag-and-drop also works). What the user sees by hand
 is the same renderer the wrapper drives by code — no second tool to
 learn, no divergence between the hand view and the filed still beyond
@@ -240,3 +240,18 @@ Adopted 2026-12-06 under the repo-review ADAPT verdict for f3d-app/f3d
 (`~/workspace/repo-review-20261206/REPORT.md` §10), user-commissioned
 the same day. Lane record: `~/workspace/f3d-wrapper-20261206/RECORD.md`
 — pin evidence, GL-failure reproductions, proof-run hashes, controls.
+
+## Guardrails
+
+- Preconditions: the binary is f3d 4.0.1 (the version of record) and the wrapper's positive controls have been re-run after any wrapper edit; the mesh is an project mesh, rendered where it lives.
+- Forbidden: filing a still from a run whose host or binary changed without finding what changed first; attaching quality language to construction-class stills (hero-review rule 9); presenting geometry metrics as anatomical certification; showing expression stills in a verdict pack without the Rule 10 contract line.
+- Stop conditions: a preset render comes back empty or vanished (the removed flat preset's failure class) — pngcheck catches it and the still is not filed; a sweep item nobody inspected is recorded not_assessed, never implied covered.
+- user-escalation: the verdict itself is the user's — this skill files captioned evidence stills and packs, never the ruling they support.
+
+## Outputs
+
+- Artefacts: captioned verdict stills named <mesh-stem>-<preset>.png (turntable frames <mesh-stem>-turn-000.png through -turn-315.png) at the preset table's pinned parameters, and the verdict pack assembled from the pack template with the model-viewer inspector available as an uncaptioned companion view.
+- Homes: the outdir named on the wrapper call, beside the mesh's own project home; packs carry their stills, caption class, and sha lines with them.
+- Formats: PNG stills at F3D_RES (default 1000 square) under the common flag set (--no-config, EGL backend, pinned background and anti-aliasing); expression items additionally carry the anatomy-contract line (contract id and version, mechanism class, the 0.25/0.5/0.75/1.0 intensity-sweep record).
+- Verification: pngcheck on every still (an empty or vanished render is caught, not filed), the wrapper's positive controls re-run after any wrapper edit, and sweep items marked not_assessed where nobody inspected them.
+- Failure output: the named failure — a changed host or binary, an empty render, a missing contract line — stated in the pack, never a still filed as if its gate had passed.

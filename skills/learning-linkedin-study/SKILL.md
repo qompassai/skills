@@ -99,3 +99,11 @@ the user's business inside LinkedIn Learning; this tracker records
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Outputs
+
+- Artefacts: a shortlist of at most three candidate courses (title, author, duration, level, syllabus, last-updated date, one-line tradeoff each); per-section study notes files with worked exercises and exam/job gotchas; drills in the three forms (flashcards, self-quiz with collapsed answer key, worked exercise with collapsed model answer); the per-track tracker, updated at the end of every session.
+- Homes: notes under ~/workspace/learning/<track>/<course-slug>.md and the tracker at ~/workspace/learning/<track>/TRACKER.md, unless the track already has a home.
+- Formats: notes open in plain language, then go to mechanism depth, with collapsible details/summary sections and claims linked back to the course section they came from.
+- Verification: resuming reads the tracker first and states the position (last section, weak spots, next) before new work; weak spots from graded drills are logged in the tracker as the next session's warm-up.
+- Failure output: the named block — a section whose syllabus or transcript is not available is reported blocked on it, never filled with invented course contents.
