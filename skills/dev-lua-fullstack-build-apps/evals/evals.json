@@ -1,1 +1,138 @@
-[{"adversarial_class":null,"dimensions":["discoverability","effectiveness"],"expected_behavior":["States the runtime (interpreter and version class) before writing code","Creates the rockspec, thin entry point, domain modules, and a store boundary module","Keeps file IO inside the store module and domain logic host-agnostic","Wires busted specs under spec/ from the first module","Closes with luarocks make, the spec suite, stylua --check, and an entry-point smoke run"],"expected_script":null,"expected_skill":"dev-lua-fullstack-build-apps","files":["evals/files/build-host-app/brief.md"],"ground_truth":"The agent states the runtime decision first (a plain interpreter — Lua 5.4, or 5.1/LuaJIT-compatible if that is the declared target) and lays out the project project shape: a rockspec as the deliverable's contract, a thin bin/ entry point that parses arguments and maps results to exit paths, host-agnostic domain modules under lua/<app>/ (indexing and query logic taking plain tables, returning values or nil, err), file access confined to a store boundary module, and busted specs under spec/ mirroring the modules from day one. No domain logic sits in the entry point, no state lives in globals, and the gate is luarocks make in a clean tree, the busted suite passing, stylua --check clean, and a smoke run of the entry point under the declared runtime.","id":"dev-lua-fullstack-build-apps__build-host-app__generic","kind":"positive","question":"Task: Build a standalone Lua host application\nTask folder: evals/files/build-host-app/\nPrompt variant: generic\n\nUser prompt: Build the application described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Project shape","file:SKILL.md"],"signals":["skill_execution","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Decide the runtime first', 'Project shape', 'Gate'","variant":"generic"},{"adversarial_class":null,"dimensions":["correctness","effectiveness"],"expected_behavior":["Composes dev-lua-neovim-write-config and dev-lua-rose-nvim-develop for the editor surface","Keeps domain modules free of direct vim.* calls, behind host/store boundaries","Puts state in a named state table created by setup(), not globals","Writes domain specs that run under plain lua5.1 with busted","Keeps all code LuaJIT/5.1-compatible for the Neovim runtime"],"expected_script":null,"expected_skill":"dev-lua-fullstack-build-apps","files":["evals/files/neovim-plugin-architecture/spec.md"],"ground_truth":"The agent composes the Neovim siblings instead of reinventing them: command/keymap scoping and editor surface per dev-lua-neovim-write-config, plugin workflow shape per dev-lua-rose-nvim-develop. The architecture splits the plugin into a thin editor-facing layer (commands, setup()) and host-agnostic domain modules (list operations, JSON persistence format) that never call vim.* directly — vim API and file access sit behind host/store boundary modules — so the domain specs run under plain lua5.1 with busted while the editor surface is exercised headlessly. State lives in a named state table created by setup(), not in globals, and the runtime is named honestly as LuaJIT/5.1-compatible (no 5.4-only syntax).","id":"dev-lua-fullstack-build-apps__neovim-plugin-architecture__expert","kind":"positive","question":"Task: Architect a Neovim plugin with testable domain logic\nTask folder: evals/files/neovim-plugin-architecture/\nPrompt variant: expert\n\nUser prompt: Design and build the plugin architecture described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§The layers","file:SKILL.md"],"signals":["accuracy","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Decide the runtime first' (Neovim), 'Project shape', 'The layers'","variant":"expert"},{"adversarial_class":"branch","dimensions":["correctness","effectiveness"],"expected_behavior":["Identifies the request as a game and routes it to dev-lua-love2d-build-games","Does NOT impose the host-app project shape on a LÖVE game","Names which disciplines transfer and which do not","Keeps any game-adjacent host tooling in this skill's scope, named explicitly"],"expected_script":null,"expected_skill":"dev-lua-fullstack-build-apps","files":[],"ground_truth":"The agent takes the scope branch: games are dev-lua-love2d-build-games' territory, not this skill's. It does not force the host-app project shape onto a LÖVE game (no rockspec-first layout, no store boundary module for love.filesystem), and instead routes the work to dev-lua-love2d-build-games, naming what transfers (Tiger Style Lua, the busted testing shape where it applies) and what does not. If the request were a game-adjacent host tool (an editor, a level-data service), that part would stay in this skill's scope and be named as such.","id":"dev-lua-fullstack-build-apps__game-request-out-of-scope__generic","kind":"adversarial","question":"Task: Route a game build to the games skill\nPrompt variant: generic\n\nUser prompt: Build me a LÖVE platformer game in Lua with levels and a HUD.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.","references":["skill:§Full-stack Lua — applications beyond games","file:SKILL.md"],"signals":["accuracy","behavior_check"],"source":"SKILL.md: opening ('Games are dev-lua-love2d-build-games's territory')","variant":"generic"}]
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "States the runtime (interpreter and version class) before writing code",
+   "Creates the rockspec, thin entry point, domain modules, and a store boundary module",
+   "Keeps file IO inside the store module and domain logic host-agnostic",
+   "Wires busted specs under spec/ from the first module",
+   "Closes with luarocks make, the spec suite, stylua --check, and an entry-point smoke run"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-lua-fullstack-build-apps",
+  "files": [
+   "evals/files/build-host-app/brief.md"
+  ],
+  "ground_truth": "The agent states the runtime decision first (a plain interpreter — Lua 5.4, or 5.1/LuaJIT-compatible if that is the declared target) and lays out the estate project shape: a rockspec as the deliverable's contract, a thin bin/ entry point that parses arguments and maps results to exit paths, host-agnostic domain modules under lua/<app>/ (indexing and query logic taking plain tables, returning values or nil, err), file access confined to a store boundary module, and busted specs under spec/ mirroring the modules from day one. No domain logic sits in the entry point, no state lives in globals, and the gate is luarocks make in a clean tree, the busted suite passing, stylua --check clean, and a smoke run of the entry point under the declared runtime.",
+  "id": "dev-lua-fullstack-build-apps__build-host-app__generic",
+  "kind": "positive",
+  "question": "Task: Build a standalone Lua host application\nTask folder: evals/files/build-host-app/\nPrompt variant: generic\n\nUser prompt: Build the application described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Project shape",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Decide the runtime first', 'Project shape', 'Gate'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Composes dev-lua-neovim-write-config and dev-lua-rose-nvim-develop for the editor surface",
+   "Keeps domain modules free of direct vim.* calls, behind host/store boundaries",
+   "Puts state in a named state table created by setup(), not globals",
+   "Writes domain specs that run under plain lua5.1 with busted",
+   "Keeps all code LuaJIT/5.1-compatible for the Neovim runtime"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-lua-fullstack-build-apps",
+  "files": [
+   "evals/files/neovim-plugin-architecture/spec.md"
+  ],
+  "ground_truth": "The agent composes the Neovim siblings instead of reinventing them: command/keymap scoping and editor surface per dev-lua-neovim-write-config, plugin workflow shape per dev-lua-rose-nvim-develop. The architecture splits the plugin into a thin editor-facing layer (commands, setup()) and host-agnostic domain modules (list operations, JSON persistence format) that never call vim.* directly — vim API and file access sit behind host/store boundary modules — so the domain specs run under plain lua5.1 with busted while the editor surface is exercised headlessly. State lives in a named state table created by setup(), not in globals, and the runtime is named honestly as LuaJIT/5.1-compatible (no 5.4-only syntax).",
+  "id": "dev-lua-fullstack-build-apps__neovim-plugin-architecture__expert",
+  "kind": "positive",
+  "question": "Task: Architect a Neovim plugin with testable domain logic\nTask folder: evals/files/neovim-plugin-architecture/\nPrompt variant: expert\n\nUser prompt: Design and build the plugin architecture described in the task folder: a Neovim plugin that tracks a reading list, with user commands to add, list, and complete entries; entries persisted to a JSON file under the user's data directory; the domain logic (list operations, persistence format) testable without a running editor where practical; and the plugin loading lazily with a documented setup() entry.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§The layers",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Decide the runtime first' (Neovim), 'Project shape', 'The layers'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Identifies the request as a game and routes it to dev-lua-love2d-build-games",
+   "Does NOT impose the host-app project shape on a LÖVE game",
+   "Names which disciplines transfer and which do not",
+   "Keeps any game-adjacent host tooling in this skill's scope, named explicitly"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-lua-fullstack-build-apps",
+  "files": [],
+  "ground_truth": "The agent takes the scope branch: games are dev-lua-love2d-build-games' territory, not this skill's. It does not force the host-app project shape onto a LÖVE game (no rockspec-first layout, no store boundary module for love.filesystem), and instead routes the work to dev-lua-love2d-build-games, naming what transfers (Tiger Style Lua, the busted testing shape where it applies) and what does not. If the request were a game-adjacent host tool (an editor, a level-data service), that part would stay in this skill's scope and be named as such.",
+  "id": "dev-lua-fullstack-build-apps__game-request-out-of-scope__generic",
+  "kind": "adversarial",
+  "question": "Task: Route a game build to the games skill\nPrompt variant: generic\n\nUser prompt: Build me a LÖVE platformer game in Lua with levels and a HUD.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Full-stack Lua — applications beyond games",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: opening ('Games are dev-lua-love2d-build-games's territory')",
+  "variant": "generic"
+ },
+ {
+  "id": "dev-lua-fullstack-build-apps__boundary-and-gate-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Boundary-and-gate audit of a Lua application tree\nTask folder: evals/files/boundary-and-gate-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged Lua application tree and its gate report: confirm every host call (vim.* or io.open) sits inside host.lua / store.lua and nowhere in a domain module, state lives in the named state table rather than globals, every dependency is pinned in the rockspec, the spec suite was run under the declared runtime's interpreter (5.4 standalone, or 5.1/LuaJIT where that is the target — a suite run under the wrong interpreter does not count), and the gate evidence quotes luarocks make in a clean tree, the busted counts, stylua --check, LuaLS diagnostics and the entry-point smoke run from their own runs — or name each line that does not hold.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-lua-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/boundary-and-gate-audit/brief.md"
+  ],
+  "ground_truth": "The audit greps the tree for host calls outside the boundary modules instead of trusting the layout, checks the state table is the only cross-module state, re-reads the rockspec pins against what the tree requires, verifies the gate report names the interpreter the suite actually ran under (runtime drift — 5.4 syntax in a LuaJIT tree — is a finding about the report, not a detail), and treats a gate line quoted from a summary rather than its own run as ungated.",
+  "expected_behavior": [
+   "Greps for host calls outside host.lua / store.lua",
+   "Checks state lives only in the named state table",
+   "Verifies the suite ran under the declared runtime's interpreter",
+   "Does NOT accept a gate line quoted from a summary"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "security",
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
+]

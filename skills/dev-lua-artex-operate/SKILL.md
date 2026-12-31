@@ -8,6 +8,12 @@ description: >-
   systems and written authorization only. Use when planning or
   running an ARTEX engagement. Trigger keywords: ARTEX, autonomous
   pentest, planner worker graph, evidence-backed findings.
+compatibility: >
+  Requires a self-hosted ARTEX install (BaaRai continuation, AGPL-3.0): the Go monolith with embedded UI and PostgreSQL as its only external dependency for the single-binary route, and the sandboxed worker runner available (ARTEX refuses or pauses without it — no silent local fallback). Runs only against systems the operator owns or holds written authorization to test, scope gate configured before the first task.
+
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # ARTEX operations — autonomous pentesting, evidence-bound
@@ -62,7 +68,7 @@ as verified popularity.)
 - A browser extension can capture authenticated sessions into the
   same traffic store (bodies truncated, binaries skipped).
 - This model — claim + captured traffic + verbatim quote + an
-  independent retest — is the project's standard for any
+  independent retest — is the estate's standard for any
   agent-produced finding, ARTEX or not.
 
 ## Controls you configure before running
@@ -126,3 +132,18 @@ tell your authorized run from someone else's.
 - `dev-lua-autonomous-agent-defend` — the defence pair.
 - `dev-lua-pentest-script-engagements` — manual Lua testing methodology
   and engagement discipline.
+
+## Guardrails
+
+- Preconditions: written authorization for the target systems is held, the scope/target gate and the per-task egress proxy are configured before the first task, budgets and the noise governor are set (quiet first for production-adjacent systems), and the interception rules are written knowing argv-prefix matching does not match pipes, redirections, subshells or wrappers.
+- Forbidden: running with the sandbox off on an engagement (ARTEX_SANDBOX=off is a loud, logged, dev-only opt-out); disabling the untrusted-output boundary (ARTEX_UNTRUSTED_BOUNDARY=0); enabling turbo mode without knowing its still-human list (deny-rule matches and persistent changes to custom tools, MCP servers and skills); verifying a finding that is not bound to captured request/response evidence with verbatim quotes.
+- Stop conditions: the runner is unavailable — ARTEX refuses or pauses and the engagement stops there rather than falling back locally; the platform refuses to start over encrypted data without a usable key; a finding's evidence does not verify after decoding — the finding is reported unverified, not shipped.
+- Owner-escalation acts: authorizing an engagement against any system, enabling turbo mode on an engagement, and accepting an unverified finding into a report are the Owner's acts; this skill operates the platform inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the engagement record — the dual-graph state (asset graph and task graph), the findings each bound to recording-proxy evidence (captured request/response, verbatim quotes, proof-of-exploitation level, verification note), the approval log (who or what decided each intercepted call: human, rule, model, system, or turbo), and the budget/noise settings the run used.
+- Homes: the ARTEX platform's own stores (graphs, traffic store, approval log); the engagement report in the home the calling brief names.
+- Formats: findings in the platform's evidence-bound form; the report drawn from the graphs and traffic store, never from worker narration alone.
+- Verification: each finding re-checked against its captured traffic after gzip/deflate decoding, with its proof-of-exploitation level and verification note present; the approval log complete for every intercepted call.
+- Failure output: the unverified finding or missing approval record named — never an engagement reported on worker narration without bound evidence.

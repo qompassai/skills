@@ -9,6 +9,9 @@ description: >-
   sites you oversee or reviewing an autonomous test run. Trigger
   keywords: autonomous agent detection, agent traffic, pentest
   governance, finding verification, retest.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # Defence — autonomous offensive agents on your network
@@ -84,7 +87,7 @@ is not on your authorized-run register, they are an incident.
 - Track coverage, not just findings: both platforms can report
   what was actually tested (asset graph, anchors, OPPLAN
   completion). "No findings" from a run that covered a third of
-  the project is a coverage finding, not a clean bill.
+  the estate is a coverage finding, not a clean bill.
 
 ## Hardening the environment agents exploit
 
@@ -107,3 +110,18 @@ is not on your authorized-run register, they are an incident.
 - `dev-lua-ai-agent-defend-against-malware` — egress and host-hunting
   discipline shared with the single-agent pattern.
 - `security-asvs-commission-review` — the review standard findings feed into.
+
+## Guardrails
+
+- Preconditions: the systems hardened or reviewed are the reader's own or under their oversight, and every run reviewed was itself authorized and attributable — scope, credentials and tasking named before its findings are weighed.
+- Forbidden: closing a finding without the retest the Findings discipline requires; treating scan coverage as a clean bill (coverage is not absence); running or reviewing an autonomous test against a third party without written authorization; leaving the test platform's own management plane unhardened while hardening its targets.
+- Stop conditions: a finding's evidence does not bind to captured artefacts, or the retest does not reproduce the fix — the finding stays open and is reported open; a run cannot be attributed (no scope, owner, or credential record) — its traffic is treated as the hostile class until attribution is established.
+- Owner-escalation acts: authorizing an autonomous run against any system, accepting a residual finding as a known limitation, and exposing the platform's management plane beyond loopback or a management network are the Owner's acts; this skill governs and verifies inside the gates.
+
+## Outputs
+
+- Artefacts: the defence account — the attribution record for the reader's own authorized runs (scope, credentials, cadence, distinguishing marks), the agent-class detection notes for runs that are not theirs, the evidence-bound finding list with retest results, and the hardening changes the findings drove (service minimisation, unique credentials, segmentation, egress control).
+- Homes: the finding and hardening records in the homes the calling brief names; run attribution records with the run's own evidence.
+- Formats: findings in the evidence-bound form the skill requires (claim + captured evidence + retest result); hardening changes as named configuration or code diffs in the target tree.
+- Verification: every closed finding carries its retest result; every hardening item is verified by the next authorized run or a named check; coverage is reported as coverage, never as a clean bill.
+- Failure output: the finding left open named with the missing evidence or failed retest — never a review that reports closure the retest did not earn.

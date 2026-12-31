@@ -8,6 +8,9 @@ description: >-
   telemetry. Study subject for authorized testing and defence —
   never a construction recipe. Trigger keywords: Luai, AI malware
   agent, LLM-generated code, mlua, embedded LuaJIT, codegen implant.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # AI malware agents — the Luai pattern, studied as architecture
@@ -102,3 +105,18 @@ fill the slots; LuaJIT is this instance's choice.
   whose task taxonomy this pattern automates.
 - `dev-lua-autonomous-agent-defend` — the same defensive
   posture for autonomous pentest platforms (artex, Decepticon).
+
+## Guardrails
+
+- Preconditions: the work is authorized testing or defence on systems the reader oversees, and the source material has been weighed honestly first — what the Luai post asserts versus what it measured, with dates on every model-behaviour claim.
+- Forbidden: turning this study into a construction recipe: no implant code, no prompts, no evasion recipes are produced from it; repeating 'very difficult to detect' or any evasion claim as a measured fact; conflating LLM code generation inside an implant with an agentic loop.
+- Stop conditions: a request asks for buildable implant detail or evasion technique — the analysis stops at architecture level and routes to the defence pair; a detection claim cannot be tied to a named EDR, version, telemetry source and result — it is reported as unmeasured, not repeated.
+- Owner-escalation acts: using this pattern's material beyond authorized testing and defence, or publishing an assessment that names a real organisation's exposure, are the Owner's acts; this skill studies and explains inside the gates.
+
+## Outputs
+
+- Artefacts: the threat assessment — an architecture-level account of the pattern (clean embedded-interpreter host, remote tasking, just-in-time generated code, in-memory execution), its observable surface (network shape, runtime behaviour), and an honestly-weighed evidence note separating asserted claims from measured ones.
+- Homes: the report or briefing the calling brief names; working notes in the calling lane's record.
+- Formats: prose with the terminology discipline of the skill (pattern class named, not just the instance; every model-behaviour claim dated), citing the source post by author and date — cite and paraphrase only, as no code or licence was released.
+- Verification: each detection or evasion claim in the assessment is checked against a named measurement (whose EDR, which version, what telemetry, what result) or explicitly marked asserted-not-measured; terminology checked against the skill's discipline section.
+- Failure output: the unmeasured claim named as unmeasured, or the missing source weight stated — never an assessment that repeats the source's claims at the source's confidence.

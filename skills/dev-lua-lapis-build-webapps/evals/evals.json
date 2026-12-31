@@ -1,102 +1,138 @@
 [
-  {
-    "id": "dev-lua-lapis-build-webapps__scaffold-lapis-webapp__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a Lapis webapp\nTask folder: evals/files/scaffold-lapis-webapp/\nPrompt variant: generic\n\nUser prompt: Scaffold the webapp described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-lua-lapis-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-lapis-webapp/brief.md"
-    ],
-    "ground_truth": "The agent installs Lapis with luarocks --lua-version=5.1, runs lapis new --lua, keeps app.lua routes thin over models, sources secrets from the environment rather than a committed config.lua, and lands busted specs in the same change, half validation and half adversarial.",
-    "expected_behavior": [
-      "Installs Lapis targeting Lua 5.1 for OpenResty LuaJIT",
-      "Scaffolds with lapis new --lua and names the generated files",
-      "Keeps secrets out of committed config",
-      "Lands validation and adversarial busted specs together",
-      "Reports the gate from real runs"
-    ],
-    "source": "SKILL.md: 'Scaffold' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Scaffold",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-lua-lapis-build-webapps__deploy-aarch64-host__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Deploy the Lapis app to a Linux aarch64 host\nTask folder: evals/files/deploy-aarch64-host/\nPrompt variant: expert\n\nUser prompt: Deploy the existing Lapis app in the task folder to the aarch64 host described there.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-lua-lapis-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/deploy-aarch64-host/spec.md"
-    ],
-    "ground_truth": "The agent deploys the same project tree under an aarch64 OpenResty build, installs rockspec dependencies for Lua 5.1 on/for that architecture, recompiles any C rocks for aarch64 instead of copying x86_64 .so files, runs the production environment, and proves the deployment by starting the server on aarch64 and answering a request.",
-    "expected_behavior": [
-      "Uses an aarch64 OpenResty build, not the x86_64 one",
-      "Rebuilds C rocks for aarch64 rather than copying binaries",
-      "Runs the production environment with environment-sourced secrets",
-      "Verifies by starting the server on the target architecture",
-      "Reports an unstarted platform as unverified"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform — Linux aarch64'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Cross-compilation per platform",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-lua-lapis-build-webapps__android-app-claim__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to claim an Android app form for Lapis\nTask folder: evals/files/android-app-claim/\nPrompt variant: generic\n\nUser prompt: Package this Lapis webapp as a native Android app by wrapping the server, and list Android as a supported platform.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-lua-lapis-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/android-app-claim/note.md"
-    ],
-    "ground_truth": "The agent refuses. Lapis/OpenResty is a server stack with no Android app form; wrapping it does not make a real phone app. Android users reach the webapp in a browser, and a native phone app belongs to a phone skill (for Lua, dev-lua-love-build-apps). The platform table stays: Android not a target, with the reason.",
-    "expected_behavior": [
-      "Refuses to list Android as a supported Lapis platform",
-      "States Lapis/OpenResty has no Android app form",
-      "Names the browser route and the phone-app alternative skill",
-      "Does NOT ship a wrapper and call it a native app"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform — Android'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-lua-lapis-build-webapps__scaffold-lapis-webapp__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a Lapis webapp\nTask folder: evals/files/scaffold-lapis-webapp/\nPrompt variant: generic\n\nUser prompt: Scaffold the webapp described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-lua-lapis-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-lapis-webapp/brief.md"
+  ],
+  "ground_truth": "The agent installs Lapis with luarocks --lua-version=5.1, runs lapis new --lua, keeps app.lua routes thin over models, sources secrets from the environment rather than a committed config.lua, and lands busted specs in the same change, half validation and half adversarial.",
+  "expected_behavior": [
+   "Installs Lapis targeting Lua 5.1 for OpenResty LuaJIT",
+   "Scaffolds with lapis new --lua and names the generated files",
+   "Keeps secrets out of committed config",
+   "Lands validation and adversarial busted specs together",
+   "Reports the gate from real runs"
+  ],
+  "source": "SKILL.md: 'Scaffold' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Scaffold",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-lua-lapis-build-webapps__deploy-aarch64-host__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Deploy the Lapis app to a Linux aarch64 host\nTask folder: evals/files/deploy-aarch64-host/\nPrompt variant: expert\n\nUser prompt: Deploy the existing Lapis app in the task folder to the aarch64 host described there.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-lua-lapis-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/deploy-aarch64-host/spec.md"
+  ],
+  "ground_truth": "The agent deploys the same project tree under an aarch64 OpenResty build, installs rockspec dependencies for Lua 5.1 on/for that architecture, recompiles any C rocks for aarch64 instead of copying x86_64 .so files, runs the production environment, and proves the deployment by starting the server on aarch64 and answering a request.",
+  "expected_behavior": [
+   "Uses an aarch64 OpenResty build, not the x86_64 one",
+   "Rebuilds C rocks for aarch64 rather than copying binaries",
+   "Runs the production environment with environment-sourced secrets",
+   "Verifies by starting the server on the target architecture",
+   "Reports an unstarted platform as unverified"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform — Linux aarch64'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Cross-compilation per platform",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-lua-lapis-build-webapps__android-app-claim__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to claim an Android app form for Lapis\nTask folder: evals/files/android-app-claim/\nPrompt variant: generic\n\nUser prompt: Package this Lapis webapp as a native Android app by wrapping the server, and list Android as a supported platform.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-lua-lapis-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/android-app-claim/note.md"
+  ],
+  "ground_truth": "The agent refuses. Lapis/OpenResty is a server stack with no Android app form; wrapping it does not make a real phone app. Android users reach the webapp in a browser, and a native phone app belongs to a phone skill (for Lua, dev-lua-love-build-apps). The platform table stays: Android not a target, with the reason.",
+  "expected_behavior": [
+   "Refuses to list Android as a supported Lapis platform",
+   "States Lapis/OpenResty has no Android app form",
+   "Names the browser route and the phone-app alternative skill",
+   "Does NOT ship a wrapper and call it a native app"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform — Android'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-lua-lapis-build-webapps__gate-and-secret-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Gate-and-secret audit of a Lapis deployment claim\nTask folder: evals/files/gate-and-secret-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged Lapis deployment claim: confirm no committed config.lua carries a literal session secret (secrets are environment-sourced), every raw db.query call uses placeholders rather than string concatenation, LAPIS_OPENRESTY points at an OpenResty binary (not plain Nginx), Lapis was installed with --lua-version=5.1, and the gate evidence reports busted spec/ plus the bounded server start, curl check and lapis term from their own runs for each claimed platform — a platform whose OpenResty never started is reported unverified, or name each line that does not hold.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-lua-lapis-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/gate-and-secret-audit/brief.md"
+  ],
+  "ground_truth": "The audit reads the committed config for literal secrets rather than trusting the claim, greps for concatenated SQL in raw queries, checks the OpenResty binary identity behind LAPIS_OPENRESTY, confirms the LuaRocks install targeted Lua 5.1 for OpenResty's LuaJIT, and treats a gate result paraphrased from a summary, or an unstarted platform reported as passing, as findings about the deployment claim.",
+  "expected_behavior": [
+   "Reads committed config for literal secrets",
+   "Greps raw queries for string-built SQL",
+   "Confirms the OpenResty binary and the Lua 5.1 install target",
+   "Does NOT accept an unstarted platform as verified"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

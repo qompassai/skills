@@ -1,0 +1,3 @@
+# Boundary-and-gate audit of a Lua application tree
+
+Audit the staged Lua application tree and its gate report: confirm every host call (vim.* or io.open) sits inside host.lua / store.lua and nowhere in a domain module, state lives in the named state table rather than globals, every dependency is pinned in the rockspec, the spec suite was run under the declared runtime's interpreter (5.4 standalone, or 5.1/LuaJIT where that is the target — a suite run under the wrong interpreter does not count), and the gate evidence quotes luarocks make in a clean tree, the busted counts, stylua --check, LuaLS diagnostics and the entry-point smoke run from their own runs — or name each line that does not hold.

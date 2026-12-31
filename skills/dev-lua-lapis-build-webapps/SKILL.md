@@ -3,8 +3,11 @@ name: dev-lua-lapis-build-webapps
 description: >-
   Build a Lapis Lua web application on OpenResty: lapis new scaffold, LuaRocks install for Lua 5.1 and LuaJIT, routing, etlua templates, sessions and CSRF, database models and migrations, busted specs, and deployment bundles for Windows and Linux x86_64 and aarch64 OpenResty hosts. States plainly that Android is not a Lapis target and names the alternative. Use when scaffolding, extending or deploying a Lapis webapp. Trigger keywords: Lapis, OpenResty, Lua web framework, lapis new, lapis server, LuaJIT, luarocks lapis.
 license: MIT
+compatibility: >
+  Requires OpenResty (Nginx + LuaJIT — plain Nginx binaries do not run Lapis) on a Windows or Linux x86_64/aarch64 host, LuaRocks targeting Lua 5.1 (--lua-version=5.1, matching OpenResty's LuaJIT), Lapis 1.20.0, and busted for the spec suite. Android is not a Lapis target: a server stack has no Android app form; phone users reach the webapp in a browser.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 
@@ -28,7 +31,7 @@ binary.
 
 | Platform | Supported? | Artefact | Honesty label |
 |---|---|---|---|
-| Windows | Yes, as a deployment host | Project tree + pinned rockspec deps, run under a Windows OpenResty build | Server host, not a desktop app; most project work deploys on Linux instead |
+| Windows | Yes, as a deployment host | Project tree + pinned rockspec deps, run under a Windows OpenResty build | Server host, not a desktop app; most estate work deploys on Linux instead |
 | Linux x86_64 | Yes | Project tree + rockspec, run under OpenResty; optionally a Nix-packaged bundle (see `dev-nix-cross-packaging`) | Primary deployment target |
 | Linux aarch64 | Yes | Same tree, run under an aarch64 OpenResty build | OpenResty and any C rocks must be built/available for aarch64 — verify, do not assume |
 | Android | No — not a target | — | Lapis/OpenResty has no Android app form. Android clients use the webapp in a browser. For a native phone app use a phone skill (for Lua, `dev-lua-love-build-apps`); do not wrap the server in a shell and call it an app |
@@ -40,7 +43,7 @@ record; OpenResty uses LuaJIT, which is Lua 5.1-compatible, so
 install for 5.1):
 
 ```sh
-luarocks --lua-version=5.1 install lapis
+luarocks --lua-version=5.1 install lapis 1.20.0
 mkdir myapp && cd myapp
 lapis new --lua            # OpenResty project (default)
 # lapis new --cqueues      # alternative: lua-http/cqueues server, no OpenResty
@@ -59,7 +62,7 @@ myapp/
 ```
 
 Secrets (session secret, database credentials) come from
-environment or the project secret store, never from a committed
+environment or the estate secret store, never from a committed
 `config.lua`. `config.lua` names per-environment values; the
 production environment sets the real session secret and turns
 off development error pages.
@@ -107,7 +110,7 @@ Verify by actually starting the server on aarch64.
 to "ship the Lapis app on Android" is answered with the
 browser route or a real phone-app skill, never a wrapper.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style through `dev-lua-tiger-style-apply-tiger-style`:
 explicit contracts, bounded work, no hidden behaviour — in
@@ -115,7 +118,7 @@ practice here: parameterised queries only through the model
 layer or explicit placeholders, no string-built SQL, request
 bodies size-bounded in `nginx.conf`, sessions server-checked.
 Ponytail: use Lapis's built-in routing, templates, sessions and
-models before adding any library. Where the project pins
+models before adding any library. Where the estate pins
 toolchains, package OpenResty + the tree with Nix via
 `dev-nix-cross-packaging`. Free/open tooling only.
 
@@ -124,7 +127,7 @@ toolchains, package OpenResty + the tree with Nix via
 Bounded, on the host:
 
 ```sh
-luarocks --lua-version=5.1 install lapis
+luarocks --lua-version=5.1 install lapis 1.20.0
 busted spec/
 timeout 20 lapis server & sleep 3; curl -sf http://127.0.0.1:8080/ >/dev/null; lapis term
 ```
@@ -151,3 +154,18 @@ OpenResty was never started is reported unverified, not passing.
   `client_body_buffer_size` spill to a temp file and string-body
   reads return nil. Catch: bound body size in config and handle
   the nil case explicitly.
+
+## Guardrails
+
+- Preconditions: the platform cell is settled first from the Platform table (Android marked not-a-target with its reason), Lapis is installed for Lua 5.1, and secrets are environment-sourced from the first production config — never a committed literal in config.lua.
+- Forbidden: installing Lapis for Lua 5.4 (invisible to OpenResty's LuaJIT); pointing lapis server at a plain Nginx binary; string-built SQL with concatenation instead of the model layer's parameterised placeholders; listing Android as a supported platform or wrapping the server and calling it a native app; reporting a platform whose OpenResty was never started as verified.
+- Stop conditions: busted spec/ fails, or the bounded gate run (lapis server up, curl -sf against 127.0.0.1:8080, lapis term) does not answer — the deployment stops at that line; a C rock cannot be rebuilt for the target architecture — that platform is reported unverified, not passing.
+- Owner-escalation acts: choosing the shipped platform set, accepting a deployment on a host whose OpenResty could not be started, and any production cutover are the Owner's acts; this skill builds and deploys inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the Lapis web application — app.lua routes thin over models, etlua templates, sessions and CSRF from the framework, database models and migrations, environment-sourced secrets — plus the busted spec suite (half validation, half adversarial) and the per-platform deployment record.
+- Homes: the project tree; deployment bundles per the Platform table in the project's release home; gate evidence in the calling lane's record.
+- Formats: the bounded gate of record per platform: luarocks --lua-version=5.1 install lapis 1.20.0, busted spec/, timeout-bounded lapis server start with a curl -sf check on 127.0.0.1:8080 and lapis term, each result reported from the run.
+- Verification: the Gate: specs pass, the server starts on the target architecture and answers a request, C rocks are rebuilt for the target (never copied .so files), and the production environment runs with environment-sourced secrets.
+- Failure output: the failing gate line or the unstarted platform named as unverified — never a deployment described as passing on an unstarted OpenResty.

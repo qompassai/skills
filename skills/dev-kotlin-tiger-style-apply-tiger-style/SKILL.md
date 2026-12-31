@@ -1,13 +1,18 @@
 ---
 name: dev-kotlin-tiger-style-apply-tiger-style
-description: "Write or review Kotlin code in the user's Tiger Style: safety-first Kotlin standard with explicit contracts, assertions, bounded work, and disciplined resource ownership. Use when writing, regenerating, refactoring, or reviewing Kotlin — especially Android apps, Kotlin Multiplatform shared logic, and JVM services. Toolchain pairing: Kotlin LSP (kotlin-lsp, JetBrains — currently Alpha; pin v263.6379.0) for LSP (diagnostics, completions, code actions), ktlint (pin 2.0.0) for formatting, detekt (pin 1.23.8) for static analysis, with the Kotlin compiler's warnings-as-errors as the load-bearing gate. See references/TIGER_STYLE_KOTLIN.md for the full guide."
+description: "Write or review Kotlin code in the Owner's Tiger Style: safety-first Kotlin standard with explicit contracts, assertions, bounded work, and disciplined resource ownership. Use when writing, regenerating, refactoring, or reviewing Kotlin — especially Android apps, Kotlin Multiplatform shared logic, and JVM services. Toolchain pairing: Kotlin LSP (kotlin-lsp, JetBrains — currently Alpha; pin v263.6379.0) for LSP (diagnostics, completions, code actions), ktlint (pin 2.0.0) for formatting, detekt (pin 1.23.8) for static analysis, with the Kotlin compiler's warnings-as-errors as the load-bearing gate. See references/TIGER_STYLE_KOTLIN.md for the full guide."
+compatibility: >
+  Requires the Kotlin toolchain with the pinned set named in the skill: Kotlin LSP (kotlin-lsp, JetBrains, Alpha; pin v263.6379.0), ktlint (pin 2.0.0) as the single formatter with a committed .editorconfig, and detekt (pin 1.23.8), with the compiler's warnings-as-errors as the load-bearing gate. Targets are named as OS + CPU + runtime/ABI + SDK; the compiler, not the Alpha LSP, is the authority.
+
+metadata:
+  content_label: sfw
 ---
 
 # Tiger Style Kotlin
 
 ## Purpose
 
-Apply the user's Tiger Style standard to Kotlin code. Priority order, always:
+Apply the Owner's Tiger Style standard to Kotlin code. Priority order, always:
 **Safety > Performance > Developer Experience.** The full guide lives in
 [references/TIGER_STYLE_KOTLIN.md](references/TIGER_STYLE_KOTLIN.md); this file
 is the operational core. When the two disagree, the full guide wins.
@@ -62,11 +67,11 @@ is the operational core. When the two disagree, the full guide wins.
   and listeners. Configuration changes and process death are expected
   events with tested behavior, not edge cases.
 - **Multiplatform honesty.** Android, iOS, JVM, and JS are separate
-  tasks with separate evidence. Kotlin/Wasm and Compose web are beta —
+  lanes with separate evidence. Kotlin/Wasm and Compose web are beta —
   say so when used. `linuxArm64` is a Tier 2 target but Linux ARM64 is
   not a supported host for producing final native binaries: build on a
   supported host, run on the board. Apple final binaries require macOS.
-  Real-device tests for mobile tasks; simulators alone prove little.
+  Real-device tests for mobile lanes; simulators alone prove little.
 - **Exceptions live next to the affected code:** the rule, reason,
   affected targets, owner, remaining bound, and test or removal
   condition. A blanket exception for a whole application is not an
@@ -74,7 +79,7 @@ is the operational core. When the two disagree, the full guide wins.
 
 ## Output Contract
 
-Kotlin you produce for the user must: compile on the pinned toolchain with
+Kotlin you produce for the Owner must: compile on the pinned toolchain with
 warnings treated as errors, pass the pinned ktlint format check and a
 clean detekt run, carry KDoc on public items stating contract
 and bounds, use sealed result types (not exceptions) for expected
@@ -89,7 +94,7 @@ matrix evidence, and pass the review checklist.
 - [ ] Work, queues, collection growth, retries, coroutines, and time have explicit budgets.
 - [ ] Coroutine scopes owned; cancellation cooperative, prompt, and side-effect safe.
 - [ ] Android lifecycle: no leaked subscriptions, jobs, or listeners; config change and process death tested.
-- [ ] Multiplatform target recorded as OS+CPU+runtime/ABI+SDK+packaging with evidence; beta tasks labeled.
+- [ ] Multiplatform target recorded as OS+CPU+runtime/ABI+SDK+packaging with evidence; beta lanes labeled.
 - [ ] Errors preserve failure and cause; assertions enforce established invariants.
 - [ ] Secrets never in logs, bundles, or checked-in config.
 - [ ] ktlint (pinned, single `.editorconfig`) reports no violations; detekt (pinned) reports no findings; the LSP in the editor is the pinned Kotlin LSP, with compiler output — not server diagnostics — as the authority.

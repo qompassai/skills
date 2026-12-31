@@ -12,8 +12,11 @@ description: >-
   keywords: Lua application, host app, embedded Lua, scripting
   layer, Neovim plugin architecture, Lua project layout, luarocks
   app.
+compatibility: >
+  Requires a declared Lua runtime — Lua 5.4 standalone, or Lua 5.1/LuaJIT-compatible where that is the target (Neovim-hosted work is LuaJIT/5.1) — with LuaRocks for the lifecycle, busted for the spec suite, stylua for formatting, and LuaLS for diagnostics. Neovim-hosted work additionally needs the Neovim binary for its headless spec route. The suite runs under the declared runtime's interpreter, named in the gate.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Full-stack Lua — applications beyond games
@@ -63,7 +66,7 @@ and names both runtimes in its tests.
     host.lua                   -- the one module that touches the host API
     store.lua                  -- persistence boundary (files, sqlite, host store)
   spec/                        -- busted specs, mirroring lua/<app>/
-  .busted                      -- runner config (project shape, see testing skill)
+  .busted                      -- runner config (estate shape, see testing skill)
 ```
 
 - **Entry point is thin.** It parses arguments or receives the
@@ -108,7 +111,7 @@ and names both runtimes in its tests.
 
 Distribution and dependency discipline are
 `dev-lua-luarocks-manage-lifecycle`'s job — compose it, do not
-rproject it: the rockspec is authored in the project layout,
+restate it: the rockspec is authored in the estate layout,
 dependencies are pinned there (never installed ad hoc), the
 `luarocks make` loop is the inner build, and `luarocks test`
 routes the busted suite. This skill's responsibility ends at a
@@ -134,7 +137,7 @@ by default.
 
 - `luarocks make` in a clean tree installs the rock with no
   missing-module errors.
-- The spec suite passes: `busted` via the project runner shape
+- The spec suite passes: `busted` via the estate runner shape
   (see `dev-lua-testing-write-tests`) — exit 0, counts reported.
 - `stylua --check .` clean; LuaLS diagnostics zero on the tree.
 - Smoke: the entry point runs its `--help` / no-op path under
@@ -158,3 +161,18 @@ by default.
   entry point doing domain work. Catch: restructure to the
   project shape above before adding features; the shape is the
   cheapest point to impose it.
+
+## Guardrails
+
+- Preconditions: the runtime is decided and stated first (interpreter and version class, host if any), the project shape is laid out before features are added (rockspec, thin entry point, domain modules, store/host boundaries), and the sibling skills this one composes are read where the work touches them.
+- Forbidden: domain logic calling the host directly (vim.* or io.open inside a domain module); state in globals instead of the named state table; dependencies installed ad hoc instead of pinned in the rockspec; restating the LuaRocks lifecycle instead of composing its skill; imposing this host-app shape on a game (games route to the games skill).
+- Stop conditions: luarocks make fails in a clean tree, the busted suite is not exit 0, stylua --check is not clean, LuaLS reports diagnostics, or the entry-point smoke run fails — the work stops at that gate line instead of being described as shipped.
+- Owner-escalation acts: publishing the rock (the LuaRocks lifecycle skill's handover), changing the runtime target after the shape is laid, and accepting a gate failure as a known limitation are the Owner's acts; this skill builds inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the Lua application — rockspec as the deliverable's contract, thin bin/ entry point, host-agnostic domain modules under lua/<app>/, file access confined to the store boundary module, state in the named state table — plus the busted spec suite under spec/ mirroring the modules and the gate report.
+- Homes: the project tree; the gate report in the calling lane's record.
+- Formats: luarocks make in a clean tree, the busted suite run under the declared runtime, stylua --check, LuaLS diagnostics, and an entry-point smoke run (--help / no-op path, exit 0), each reported from its real run.
+- Verification: the Gate: clean-tree install with no missing-module errors, spec suite exit 0 with counts reported, stylua clean, LuaLS zero, smoke exit 0 — all five from their own runs.
+- Failure output: the failing gate line named with its output — never an application described as shipped on a partial gate.

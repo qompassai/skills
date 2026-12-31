@@ -3,8 +3,11 @@ name: dev-lua-love-build-apps
 description: >-
   Build a LÖVE (love2d) Lua application: main.lua and conf.lua project, .love packaging, fused Windows executable, Linux bundles for x86_64 and aarch64, and a real native Android app through love-android Gradle embed builds producing signed APK and AAB artefacts. Covers the dev loop, headless busted tests for love-free modules, per-platform packaging commands, version pinning and signing traps. Use when scaffolding, packaging or cross-building a LÖVE app or game. Trigger keywords: LÖVE, love2d, .love file, love-android, fused exe, Lua game app.
 license: MIT
+compatibility: >
+  Requires the LÖVE (love2d) runtime at one pinned version across desktop, the fused runtime and love-android, with busted for the love-free module tests. The Android form additionally requires love-android cloned with submodules, JDK 17, CMake 3.21+, SDK API 34 and NDK 26.1.10909125 with ANDROID_HOME set, and a Gradle signing config; releases are signed and verified with apksigner. The obsolete apktool repack route is not used.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 
@@ -115,7 +118,7 @@ Gradle signing config; never ship a debug-signed or unsigned
 release. The old embed-plus-apktool repack method is obsolete —
 the love-android README says so; do not teach or use it.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style applies through
 `dev-lua-tiger-style-apply-tiger-style`: explicit contracts,
@@ -158,3 +161,18 @@ result; a platform not built is reported unbuilt, not passing.
 - **Unsigned or debug release** — an APK that will not install
   as an update or an AAB Play rejects. Catch: signing config in
   Gradle, verified with `apksigner`.
+
+## Guardrails
+
+- Preconditions: the platform table is settled first, the LÖVE version is pinned in conf.lua comments and in the bundle, t.identity is set in the first commit, and testable logic lives in modules that do not require love so the busted suite can run headlessly.
+- Forbidden: zipping the .love from outside the project root (main.lua must sit at the archive root); shipping an unsigned or debug-signed Android release; presenting a .love file or a WebView as the Android app (the Android form is the native love-android runtime app); using the obsolete apktool repack method; claiming a platform that was not built.
+- Stop conditions: busted tests/ fails, the packaged .love does not run under the bounded gate run, a Gradle release task fails, or apksigner verify fails — the release stops at that line; a platform was not built — it is reported unbuilt, not passing.
+- Owner-escalation acts: choosing the shipped platform set and the signing identity, and accepting an artefact that fails apksigner verification are the Owner's acts; this skill builds and packages inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the LÖVE application — main.lua and conf.lua (t.identity set), game/ modules and assets/ — plus its packaged forms per claimed platform: the .love file, the fused Windows executable, the Linux x86_64 and aarch64 bundles, and the signed Android APK and AAB from the love-android embed build — plus the busted test suite for love-free modules and the gate report.
+- Homes: the project tree; packaged artefacts in the project's release home the calling brief names; gate evidence in the calling lane's record.
+- Formats: the bounded gate of record: zip -9 -r from inside the project root, busted tests/, timeout-bounded love run of the packaged .love; for Android, both Gradle release tasks (assembleEmbedNoRecordRelease and bundleEmbedNoRecordRelease) with apksigner verify on the APK.
+- Verification: the Gate: tests pass, the packaged form runs (not only the folder), every claimed artefact exists and — for Android — verifies under apksigner, and the LÖVE version is named consistently in conf.lua, the bundle and love-android.
+- Failure output: the failing gate line named, or the unbuilt platform reported unbuilt — never a release described as shipped on a folder run or an unverified artefact.

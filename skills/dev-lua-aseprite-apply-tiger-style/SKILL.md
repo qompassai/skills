@@ -1,9 +1,16 @@
 ---
 name: dev-lua-aseprite-apply-tiger-style
-description: "Drive Aseprite from the CLI and Lua in the user's Tiger Style: headless batch exports, sprite-sheet pipelines, and scripted pixel work with explicit contracts, isolated runs, named deterministic converters, version guards, static-only RE rules, and a documented LibreSprite divergence table. Use when working with .aseprite files, sprite sheets, frame exports, palettes, studied-game sprite assets, or the diver games/aseprite module. See references/TIGER_STYLE_ASEPRITE.md for the full guide and references/aseprite-cli.md and references/aseprite-scripting-api.md for the flag and API tables."
+description: "Drive Aseprite from the CLI and Lua in the Owner's Tiger Style: headless batch exports, sprite-sheet pipelines, and scripted pixel work with explicit contracts, isolated runs, named deterministic converters, version guards, static-only RE rules, and a documented LibreSprite divergence table. Use when working with .aseprite files, sprite sheets, frame exports, palettes, studied-game sprite assets, or the diver games/aseprite module. See references/TIGER_STYLE_ASEPRITE.md for the full guide and references/aseprite-cli.md and references/aseprite-scripting-api.md for the flag and API tables."
 license: Apache-2.0
 compatibility: >
   Requires Aseprite 1.3.18.6 (reference build, /usr/bin/aseprite) driven headless in batch mode (-b) from the CLI and Lua scripts; usable by any coding agent that can invoke the CLI and run Lua under the batch contract in this skill.
+metadata:
+    language: lua (Aseprite scripting)
+    lsp: none catalogued for Aseprite Lua in this skill
+    formatter: none catalogued
+    dap: none catalogued
+    scip_indexer: not-configured
+    content_label: sfw
 allowed-tools: Read Edit Bash
 ---
 
@@ -35,7 +42,7 @@ The verified tables are in `references/aseprite-cli.md` and
 When it and the full guide disagree, the full guide wins.
 
 Official sources (alphabetical):
-- API changes (version guards): <https://aseprite.org/api/Changes>
+- API changes (version guards): <https://aseprite.com/api/Changes>
 - API index: <https://www.aseprite.org/api/>
 - CLI: <https://www.aseprite.org/docs/cli/>
 - LibreSprite releases: <https://github.com/LibreSprite/LibreSprite/releases/tag/v1.3>
@@ -49,7 +56,7 @@ These steps are sequential, so they are not alphabetical.
 1. Detect the binary and probe it. Never assume `aseprite` is installed,
    on PATH, or the right version.
 2. Classify the job with the CLI census (full guide). If the job is
-   GUI-ONLY, hand it to the user. Agents never click through it.
+   GUI-ONLY, hand it to the Owner. Agents never click through it.
 3. Prefer direct CLI flags when they cover the job (`--save-as`,
    `--sheet`, `--tag`, `--split-layers`, `--scale`). Reach for `--script`
    only when pixel-level logic is required.
@@ -73,8 +80,8 @@ Subsections are alphabetical.
 
 - **Do not build a socket bridge.** A Lua `WebSocket` bridge that lets
   outside tools drive the editor is an unauthenticated localhost bridge,
-  which is a rejected project pattern.
-- **GUI-ONLY work is handed to the user by name.** If the user
+  which is a rejected estate pattern.
+- **GUI-ONLY work is handed to the Owner by name.** If the Owner
   explicitly authorizes GUI driving for a task, verify the result
   headlessly (`-b` export plus comparison). Screenshots are not the
   record.
@@ -206,8 +213,8 @@ Subsections are alphabetical.
 
 ### Diver wiring (games/aseprite)
 
-Read from the live tree on 2026-11-02, read-only. Proposals go to the assistant's
-pass.
+Read from the live tree on 2026-11-02, read-only. Proposals go to Pax's
+lane.
 
 - **Binary lookup:** `ASEPRITE_BIN`, `NVIM_ASEPRITE_BIN`, then PATH
   candidates `aseprite`, `Aseprite` (`util.find_binary()`).
@@ -224,7 +231,7 @@ pass.
   <out>.gpl` writes nothing, prints `Aseprite can't save … file ("gpl")`,
   and still exits 0. The working `.gpl` route is Lua `Palette:saveAs`
   inside a `-b --script` run (run-verified 2026-11-02).
-- **Gaps still open:** headless actions run under the user's real
+- **Gaps still open:** headless actions run under the Owner's real
   `HOME` with no isolation, the runner checks only the exit code and never
   the sentinel, and the sentinel is not `OK <path>`.
 - **Import pipeline.** It generates a background-keying Lua script run as
@@ -247,7 +254,7 @@ pass.
   executes at startup under `-b` (even for `--version`) when the
   extension is present (run-verified 2026-11-02).
 - **The curated config is off limits.** `~/.config/aseprite/aseprite.ini`
-  is user-curated, and its own header warns that Aseprite may rewrite it.
+  is Owner-curated, and its own header warns that Aseprite may rewrite it.
   Automation never reads it as input and never lets a run touch it.
 - **User extensions are executable Lua.** Isolation keeps them out of
   pipelines. Never rely on release-note claims about batch-mode
@@ -256,7 +263,7 @@ pass.
 ### LibreSprite boundary
 
 LibreSprite is **not** API-compatible with Aseprite 1.3 scripts, and it is
-not installed on the workstation (**S**, `command -v libresprite` empty on
+not installed on primo (**S**, `command -v libresprite` empty on
 2026-11-02). The divergence table in `references/aseprite-scripting-api.md`
 was re-verified against LibreSprite v1.3 (October 2026) on 2026-10-15. The
 summary below is that table's substance. Its two unverified rows (the
@@ -339,23 +346,23 @@ Every script run via `-b --script` must satisfy all of these
 
 ### RE boundary
 
-- ** is stated wherever asset pipelines are described.** Its text is
-  not staged for this guide, so its content is **U** until the assistant supplies
+- **D-505 is stated wherever asset pipelines are described.** Its text is
+  not staged for this guide, so its content is **U** until Pax supplies
   it.
 - **Extracted assets are untrusted input.** Open only **copies** taken out
-  of `~/app`, in batch, isolated, under a
+  of `~/.local/share/ntranch-game-re/<slug>/`, in batch, isolated, under a
   timeout, with outputs outside the extraction tree. Identify
   `.ase`/`.aseprite` files by magic (bytes 4–5 = `e0 a5`, **S**) without
   opening them.
 - **Static only; nothing is executed.** Never run a studied game. Never
   install or run an Aseprite script or extension that a game ships:
   custom-format extensions run **on file open**. Read them as text only.
-- **Studied-game pixels never become project assets or the engine records.**
+- **Studied-game pixels never become estate assets or Torogao records.**
   Census output (frames, tags, durations, layers) is measurement for a
   study and carries provenance and `content_label: nsfw` at birth.
-- **its map names no Aseprite row.** Adoption candidates (atlas
+- **Torogao's map names no Aseprite row.** Adoption candidates (atlas
   packing model, frame-timing model) enter only through the map's §3
-  intake shape. Aseprite never becomes a the engine format, runtime, or
+  intake shape. Aseprite never becomes a Torogao format, runtime, or
   export target.
 
 ## Review checklist
@@ -373,7 +380,7 @@ Alphabetical:
       the suite is half validation, half adversarial.
 - [ ] Every CLI flag is in `references/aseprite-cli.md` (or verified in
       the docs for the probed version); no **U** flag carries load.
-- [ ] GUI-ONLY work handed to the user by name, not clicked by an agent.
+- [ ] GUI-ONLY work handed to the Owner by name, not clicked by an agent.
 - [ ] Isolated `HOME` and `XDG_CONFIG_HOME`; `~/.config/aseprite/aseprite.ini`
       untouched.
 - [ ] LibreSprite divergence consulted if the target might be LibreSprite.
@@ -395,3 +402,11 @@ Alphabetical:
       as static analysis.
 - [ ] Temp scripts and the isolation directory removed after the run,
       success or failure.
+
+## Outputs
+
+- Artefacts: the Aseprite artefacts the run produces — headless batch exports (sprite sheets, frame exports, palettes) and scripted pixel work on .aseprite files — produced only through the CLI/Lua batch contract, with converters named and deterministic, plus the review record naming every finding against the Review checklist.
+- Homes: the output paths the calling brief names (exports go to a new path only, per the Operating Rules); the review record in the calling lane's record.
+- Formats: Aseprite 1.3.18.6 batch mode (-b) from the CLI and Lua scripts under the batch contract; pinned output IDs are content addresses (SHA-256 over width, height and payload) per the Operating Rules.
+- Verification: the Review checklist worked line by line, the converter golden tests passing, version guards checked against the reference build, and output IDs recomputed and matching.
+- Failure output: the failing checklist line, version guard, or golden test named with its output — never an export described as produced on a partial pass.

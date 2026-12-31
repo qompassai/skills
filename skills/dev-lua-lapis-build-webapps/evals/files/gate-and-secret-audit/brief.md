@@ -1,0 +1,3 @@
+# Gate-and-secret audit of a Lapis deployment claim
+
+Audit the staged Lapis deployment claim: confirm no committed config.lua carries a literal session secret (secrets are environment-sourced), every raw db.query call uses placeholders rather than string concatenation, LAPIS_OPENRESTY points at an OpenResty binary (not plain Nginx), Lapis was installed with --lua-version=5.1, and the gate evidence reports busted spec/ plus the bounded server start, curl check and lapis term from their own runs for each claimed platform — a platform whose OpenResty never started is reported unverified, or name each line that does not hold.

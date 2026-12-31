@@ -8,6 +8,9 @@ description: >-
   credential protections, and egress control. Use when hardening
   systems you oversee or writing detections. Trigger keywords:
   LuaJIT detection, LOLBin, interpreter abuse, EDR telemetry, FFI.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # Defence — Lua interpreter abuse
@@ -93,8 +96,8 @@ process, independent of file signatures:
   Tiger Style Lua guide §18 capability rule — untrusted Lua never
   receives `os`, `io`, `debug`, `package`, `ffi`, or process
   execution — and an empty `load()` environment is not a sandbox.
-  Apply it to every project tool that embeds Lua (skillhost's
-  confined `host.*` bridge is the project's worked example).
+  Apply it to every estate tool that embeds Lua (skillhost's
+  confined `host.*` bridge is the estate's worked example).
 
 ## Verification loop
 
@@ -111,3 +114,18 @@ never been fired by the real technique is a hope, not a control.
   LLM-generated code and autonomous agents.
 - `dev-lua-memory-analysis-defend` — the memory-tooling
   (Cheat Engine class) detection surface.
+
+## Guardrails
+
+- Preconditions: the systems hardened or hunted on are the reader's own or under their oversight, and every verification run uses the paired authorized technique in the lab under the pentest pair's engagement discipline.
+- Forbidden: blocking all Lua presence as the defence (legitimate embedded Lua is inventoried and allow-listed, not banned); relying on static signatures for a class whose selling point is having few; treating an empty load() environment as a sandbox; shipping a detection that has never been fired by the real technique.
+- Stop conditions: the lab technique does not fire the detection, or fires it without correct attribution — the rule is not promoted to production and the gap is named; the production rule differs from the verified lab rule — the verification is void and rerun.
+- Owner-escalation acts: changing production allow-listing or credential protections on systems others depend on, and any use of the paired offensive techniques outside authorized engagements, are the Owner's acts; this skill detects and hardens inside the gates.
+
+## Outputs
+
+- Artefacts: the defence set — the baseline inventory of legitimate Lua/LuaJIT presence, the behavioural detection rules (credential-store access, memory reads, capture APIs, listeners, registry tampering), the telemetry requirements, and the hardening set (allow-listing, credential protections, egress control, interpreter-surface reduction) — plus the verification-loop result per detection.
+- Homes: the inventory, rules and hardening artefacts in the homes the calling brief names; verification results in the calling lane's record.
+- Formats: detections in the telemetry stack's native rule form, each named for the behaviour it fires on (never a signature hash); the inventory as a named list of hosts, binaries and owners.
+- Verification: the Verification loop per detection: the paired authorized technique runs in the lab, the telemetry fires and attributes correctly, and the production rule is confirmed identical to the lab rule.
+- Failure output: the detection that did not fire named with the lab evidence — never a detection described as a control on hope.
