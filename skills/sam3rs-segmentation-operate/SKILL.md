@@ -14,6 +14,7 @@ description: >-
   the seat, runs its self-check, or cites its verified surface.
   Trigger keywords: sam3rs, SAM 3, seat, selfcheck, IoU,
   segment-text, CUDA_DEVICE_ORDER, revival.
+compatibility: Requires the revived sam3rs seat on primo under the XDG data home (~/.local/share/sam3rs) with the SAM 3 weights in its model store and a primo GPU under the skill's device law; segmentation is run only from that seat, never from a laptop-side copy.
 ---
 
 # sam3rs — SAM 3 seat (REVIVED 2026-12-18; XDG home the workstation ~/.local/share/sam3rs)
@@ -93,3 +94,18 @@ Hardware bounds from the adoption record: RTX 2080 is
 blocked hard (PTX floor compute_80); RTX 4090 works by
 spec; Jetson targets need JetPack 7.2 + an ARM64 build
 (unverified).
+
+## Guardrails
+
+- Preconditions: the revived seat's state of record is read first (the 2026-12-18 revival supersedes the retirement record), and the weights are confirmed present in the seat's model store before a run is promised.
+- Forbidden: running segmentation from any copy other than the primo seat of record; treating the retired 2026-12-16 state as current; claiming a mask correct on the tool's say-so without the run's own verification.
+- Stop conditions: the seat binary, weights, or GPU are absent or disagree with the state of record — the run is reported as not run, with the missing leg named.
+- user-escalation: reviving, retiring, or relocating the seat is the user's ruling; this skill operates the seat as it stands.
+
+## Outputs
+
+- Artefacts: segmentation masks and overlays for the inputs the run was given, produced by the revived primo seat.
+- Homes: outputs land in the commissioning task's named home; the seat's own tree holds only the tool and its weights.
+- Formats: the seat's mask/overlay files are the contract — downstream consumers read the files, not a prose description of them.
+- Verification: each output is checked against its input (dimensions match, mask non-empty where an object was named, overlay renders) before it is reported.
+- Failure output: the failed leg named (seat, weights, device, or input) with the run's own error — never a mask reported from a run that did not complete.

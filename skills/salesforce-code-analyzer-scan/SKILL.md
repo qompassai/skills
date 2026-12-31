@@ -2,6 +2,7 @@
 name: salesforce-code-analyzer-scan
 description: >-
   Scan and fix Salesforce code with Salesforce Code Analyzer (v5) and the lightning-flow-scanner through the `sf` CLI: run scans over Apex, flows, and metadata from the terminal or from the user's Neovim (which wires the analyzer as a linter), read the results, triage violations by severity, and drive the fix-verify loop until the scan is clean or the remainder is consciously accepted. Use when the user asks to "run code analyzer", "scan this apex", "check this flow", "fix the analyzer violations", or mentions PMD, ESLint-for-LWC, RetireJS, DFA, or flow-scanner findings. Companion to dev-apex-tiger-style-apply-tiger-style, which owns the edit/test/deploy loop this feeds.
+compatibility: Requires the sf CLI with Salesforce Code Analyzer v5 (and the lightning-flow-scanner rules) over an SFDX project, and the user's Neovim with the analyzer wired as a linter for the in-editor route; scan claims are made only from a report the installed plugin version actually produced.
 ---
 # Salesforce Code Analyzer
 
@@ -95,3 +96,18 @@ versions on both sides before assuming a rule changed.
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: the scan target is an SFDX project the user named, and the report format matches its consumer (html for the user, sarif/csv for agents).
+- Forbidden: treating the merged report as a verdict — severity and rule context decide fixes; claiming a --json flag the installed plugin does not have; marking a violation accepted without the user consciously accepting the remainder.
+- Stop conditions: the fix-verify loop no longer reduces findings, or a fix would change behaviour beyond the violation it answers — the remainder is reported as accepted-or-open, never silently left.
+- user-escalation: accepting a remaining Critical/High violation as-is is the user's decision, named in the report.
+
+## Outputs
+
+- Artefacts: the analyzer report for the scanned target and, where the loop runs, the fix set with a clean or consciously-accepted re-scan.
+- Homes: reports land in the scanned project's tree or the commissioning task's record, named before the scan runs.
+- Formats: html for the user to read, sarif/csv for agents to process — both when the scan is a deliverable; the machine-readable file is the contract for any downstream consumer.
+- Verification: the re-scan after fixes is the proof — the final report's violation counts are quoted from it, not from the pre-fix run.
+- Failure output: the report with findings standing, each remaining violation named with its severity and the accept-or-fix decision taken on it.

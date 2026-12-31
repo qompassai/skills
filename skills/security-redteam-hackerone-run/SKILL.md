@@ -12,6 +12,7 @@ description: >-
   keywords: HackerOne, hackerone-mcp, buccaneer, hacktivity,
   disclosed reports, programme scope, duplicate check, bounty
   programme report draft.
+compatibility: Requires buccaneer's hackerone-mcp on primo (the project MCP server of record for HackerOne) and, for the keyed surface, the HackerOne API pair held in primo's password store; with the GPG agent locked the keyed surface is unavailable and only the keyless surface runs.
 ---
 
 # HackerOne redteam workflow — scope, dedup, draft
@@ -225,3 +226,11 @@ serves the keyless tools.
 Content label: SFW. HackerOne programme data and the
 user's own report drafts are Qompass AI redteam-workflow
 material.
+
+## Outputs
+
+- Artefacts: programme-scope readings, duplicate-check results against disclosed reports, and HackerOne report drafts — each grounded in the hackerone-mcp surface's own responses.
+- Homes: drafts and readings land in the commissioning task's record; submissions happen only through the user-gated browser act this skill names, never through a tool call.
+- Formats: the MCP tools' structured responses are the contract — drafts quote programme scope and report ids from them, validated as this skill's rules require.
+- Verification: a draft's scope claim is re-read from the programme before it is presented; a duplicate check names the disclosed reports it compared against.
+- Failure output: the surface error in its named form (credentials unavailable, keyed surface refused, schema moved) — never a draft built on an unread scope.

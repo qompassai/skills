@@ -88,3 +88,18 @@ and the per-playbook unsafe-by-default lists are in
   finding is a reporting defect.
 - Scope excursions are reported as scope excursions, including the
   accidental ones, in the same record that reports the findings.
+
+## Guardrails
+
+- Preconditions: written authorization or proof of ownership is on record in the engagement record, with scope (in/out), rules of engagement, and window — before any active step, recon included.
+- Forbidden: testing any system the authorization does not cover; exceeding the depth that proves a finding (proof-of-concept over damage, always); running a post-exploitation technique the RoE does not name.
+- Stop conditions: authorization is absent, expired, or ambiguous about a target — that target is classified unsafe_to_test, excluded with the reason recorded, and only the plan is produced.
+- user-escalation: widening scope, extending the window, or testing a target added mid-engagement needs fresh written authorization on record first.
+
+## Outputs
+
+- Artefacts: the engagement record (target, authorization evidence, scope, RoE, window) and the findings report — severity, evidence, reproduction, remediation per finding, negative results reported as negative.
+- Homes: the record and report live in the engagement's named home; no artefact of an engagement lives only in chat.
+- Formats: the project engagement-record form is the contract — downstream consumers read the record, not a chat summary of it.
+- Verification: every finding carries the observation and its source from the record; a claim without a recorded observation is not reported.
+- Failure output: the plan-only deliverable when the authorization gate is not satisfied, or the unsafe_to_test classification with its reason — never silence where a test was expected.

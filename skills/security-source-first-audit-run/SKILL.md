@@ -96,3 +96,10 @@ named reason.
 Target-neutral report: findings (per the standard), notes, the
 coverage ledger with gaps named, and a residual line stating what was
 not reviewed and why. No finding is reported that no read produced.
+
+## Guardrails
+
+- Preconditions: the mode is named before work starts, and for any multi-lane mode the unit count, lane count, and estimated cost are stated to the user and approved for exactly that set.
+- Forbidden: reviewer lanes writing to the target (read-only; only the coordinator writes, and only report artefacts); copying a secret's value into any output (file, line, and kind only); running target-controlled code outside the OS-enforced sandbox this skill specifies.
+- Stop conditions: no sandbox is available for a step that needs one — the step is marked needs_validation, never run bare; the coverage ledger cannot reconcile — the audit is not reported complete.
+- user-escalation: egress (the dependency check's package-name fetch) needs the user's approval naming the packages; scope widening or extra waves need a fresh approval for the new set.

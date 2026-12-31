@@ -112,3 +112,18 @@ pack changes hands.
 - No go-live with an open Critical/High or an unsigned gate
   decision.
 - Every finding carries an ASVS ID and a register row.
+
+## Guardrails
+
+- Preconditions: the evidence pack is complete and a signed BAA is on file before the review starts (no pack, no review), and the target and its data class are named in the engagement record.
+- Forbidden: testing against production data where a test tenant or synthetic data serves; downgrading or retiring a finding because exploitation looks hard today; reporting a severity without its ASVS requirement ID and register row.
+- Stop conditions: an open Critical/High at the go-live gate, or an unsigned gate decision — go-live does not proceed and the open item is the report.
+- user-escalation: the go-live gate decision is leadership-signed; this skill assembles the evidence and the decision record, it does not sign it.
+
+## Outputs
+
+- Artefacts: the review's findings, each severity-rated with its ASVS requirement ID and a risk-register row, plus the signed review-gate decision at go-live.
+- Homes: findings and the gate decision live in the engagement's evidence tree; the register rows live in the risk register of record.
+- Formats: the register row and the gate-decision template are the contract — prose summaries quote findings, never replace their IDs or ratings.
+- Verification: every finding traces to evidence in the pack, and the retest/fix verification is run and recorded before the checklist becomes the regression suite.
+- Failure output: the gate outcome with the open Critical/High or unsigned decision named — never a go-live reported on a partial review.

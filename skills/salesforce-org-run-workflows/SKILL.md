@@ -2,6 +2,7 @@
 name: salesforce-org-run-workflows
 description: >-
   Run Salesforce hands-on work from the terminal with the `sf` CLI against the user's orgs — inventory and target the right org, deploy/retrieve metadata in an SFDX project, run Apex tests, query with SOQL, and move data — the loop used to complete Trailhead hands-on challenges in a Trailhead Playground up to (never past) the graded Check Challenge click. Use when the user asks to "do the hands-on part", "deploy this to the playground", "run the module challenge in the org", "query the org", or is working a Trailhead module with an org-based unit. Companion to dev-apex-tiger-style-apply-tiger-style (the in-editor Apex loop). (An earlier version of this description also named a `salesforce-trailblazer` companion for the module queue; no such skill exists in the project — Trailhead module work is this skill's own scope.)
+compatibility: Requires the sf CLI with at least one connected throwaway org (trailheadPlayground or another dev/playground org); re-authentication is a browser login and an user act, and the sealed production org map-dev is never a deploy or write target.
 ---
 # sf org workflows
 
@@ -122,3 +123,18 @@ session) so the deploy in step 4 diffs against truth.
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: Step 0 inventory is done and the target org alias is confirmed in the command before anything touches an org.
+- Forbidden: any deploy, write, or challenge check against map-dev (sealed production); clicking Check Challenge / Verify, submitting quiz answers, or completing superbadge units — graded actions are the user's; credential workarounds of any kind.
+- Stop conditions: the needed org is not Connected, or the default target-org differs from the intended alias — work stops and the exact blocker is reported; re-auth is a browser login and the user's step.
+- user-escalation: new playground creation and any org provisioning decision are the user's, approved step by step.
+
+## Outputs
+
+- Artefacts: the org work itself (deploys, data moves, test runs in the throwaway org) plus a handoff note per unit naming the exact remaining user click.
+- Homes: org-side changes live in the named throwaway org; files land in the SFDX project tree; the handoff note lands in the module status record of record.
+- Formats: org-side state verified through sf queries and describe output is the contract — the handoff note quotes it.
+- Verification: every claimed org change is re-queried org-side in the same session; a deploy or data move is done when the org says so under query, not when the command exits.
+- Failure output: the exact blocker (org not Connected, wrong default alias, failed deploy message verbatim) — never a unit reported done on a command's exit code alone.

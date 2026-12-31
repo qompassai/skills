@@ -89,3 +89,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `wide-re
 - Distinguish pending, failed, stopped, and never-started inputs;
   they are different states and must not be merged.
 - Never present partial coverage as complete coverage.
+
+## Guardrails
+
+- Preconditions: the input list and the output schema are fixed before the fan-out starts, and exactly one coordinator owns the operation.
+- Forbidden: expanding the input list or widening the schema mid-run; sending results to anyone beyond the user without the user's approval; presenting a partial reconciliation as the full result.
+- Stop conditions: a worker's result cannot be normalized into the schema, or items remain unreconciled after the coordinator's pass — the gap is reported by name, never silently dropped.
+- user-escalation: any outward or irreversible action the run surfaces (sending, publishing, purchasing) is the user's act, requested, never taken by the run.
+
+## Outputs
+
+- Artefacts: one reconciled result set — every input item answered in the declared schema, deduplicated and normalized by the single coordinator, with per-item provenance to its worker.
+- Homes: the result set lands in the commissioning task's record; this skill keeps no store of its own.
+- Formats: the minimal explicit schema declared before the run is the contract — prose summaries quote it, never replace it.
+- Verification: the reconciliation accounts for every input item exactly once; unreconciled items are named, not dropped.
+- Failure output: the list of failed or unreconciled items with the reason per item — never a clean-looking result with silent gaps.
