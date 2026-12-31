@@ -9,6 +9,13 @@ description: >-
   dev-rust-actix-work-on, dev-rust-rocket-work-on), for Claude API calls, which use the official
   SDK, or for downloading large files.
 license: Apache-2.0
+compatibility: >-
+  Requires cargo/rustc on Linux with reqwest 0.12.28 and rustls TLS from the bundled templates/bounded-client crate; tests run against a local server only, and secrets are read from the environment, never from a URL.
+metadata:
+  author: Qompass AI
+  category: security-crypto
+  content_label: sfw
+  phi_handling: none
 ---
 
 # Bounded Outbound HTTP in Rust
@@ -72,20 +79,33 @@ manifest checker.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. The
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. The
 HTTP client chapter of one collection was read for topics, and the
-project's Rust guide set the rules. No source text, code or file was
+estate's Rust guide set the rules. No source text, code or file was
 copied, and no source code was run.
 
 - https://github.com/full-stack-skills/rust-skills (Apache-2.0, copyright
   the full-stack-skills authors, read at commit 43fa82d)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - Redirects are refused and the deadline covers the whole call. The source
   sets a timeout per request and follows redirects.
 - The body is counted while it is read. The source trusts the library to
   buffer it.
 - The dependency is pinned exactly, with default features off.
+
+## Outputs
+
+- Artefact: the bounded outbound HTTP client adapted from templates/bounded-client, with every limit (total time, body size, attempts, redirects, retry waits) set to a number in the calling crate.
+- Verification: cargo test --locked output for the client crate (the template's 11 tests against a local misbehaving server) and Clippy with warnings denied; a limit left unset or a secret in a URL fails the gate.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.
+
+## Guardrails
+
+- Preconditions: the target server is someone else's — the client is written against its documented behaviour, and every limit is chosen before the first call, not after the first hang.
+- Forbidden: switching off certificate checks, putting a secret or token in a URL, calling the blocking client inside an async runtime, or leaving any wait, size or retry unbounded.
+- Stop conditions: a limit of zero, a redirect chain past the named cap, or a Retry-After beyond the named wait stops the call and reports the limit that fired.
+- Owner-escalation: raising a limit that protects a shared upstream, or accepting a new upstream's terms, is the Owner's act.

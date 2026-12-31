@@ -1,7 +1,7 @@
 ---
 name: dev-rust-ratatui-work-on
 description: >-
-  Work on ratatui 0.30.2 terminal user interfaces in the project
+  Work on ratatui 0.30.2 terminal user interfaces in the estate
   shape: a framework-free core crate holding the domain store, and
   a surface crate that alone pins ratatui at =0.30.2, owns the app
   struct and its widget tree (list + status bar) over a terminal
@@ -11,16 +11,21 @@ description: >-
   immediate-rendering app model, the run()/init()/restore() entry
   points, the feature graph (defaults = crossterm 0.29 backend,
   all-widgets, macros, layout-cache), and checked procedures for
-  creating a TUI app from the the engine scaffold / wannier cell,
+  creating a TUI app from the ardor scaffold / wannier cell,
   adding a surface unit, and upgrading the pinned version. Use
   when writing or reviewing a ratatui app, a Terminal draw loop,
   a Frame render function, or a widget tree. Trigger keywords:
   ratatui, crossterm, TestBackend, Terminal, Frame, TUI, tui-app.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins ratatui =0.30.2 (crossterm 0.29 backend by default), and headless tests draw into the TestBackend buffer with no terminal or display required.
+metadata:
+  origin_lane: rust-framework-templates-w4-ratatui-20261213
+  content_label: sfw
 ---
 
-# ratatui — the project tui-app shape (core/surface, headless-tested)
+# ratatui — the estate tui-app shape (core/surface, headless-tested)
 
-One job: every ratatui surface in this project keeps the same
+One job: every ratatui surface in this estate keeps the same
 shape — domain logic in a framework-free core crate that never
 names ratatui, and all ratatui contact (the app struct, the
 widget tree, the draw/event loop, backend choice) in one surface
@@ -30,16 +35,17 @@ the whole UI renders headlessly through `TestBackend` in plain
 never a treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme,
-wave W4 (the ratatui pass; record:
-`records/`).
-Census : `records/`
-row 20 — ratatui, version  **0.30.2**
+wave W4 (the ratatui lane; record:
+`~/workspace/rust-framework-templates-20261212/W4-Ratatui-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 20 — ratatui, version of record **0.30.2**
 (`"max_stable_version": "0.30.2"`, crates.io API), licence
 `"MIT"`. Docs digested from official sources only
-(https://docs.rs/ratatui/latest/ratatui/ at 0.30.2, https://ratatui.rs) into
+(https://docs.rs/ratatui at 0.30.2, https://ratatui.rs) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/ratatui/tui-app` (wannier repo)
-link-record id `fw-ratatui` (`catalogue/templates/fw-ratatui.json`) scaffold `~/app`.
+`cells/rust/templates/ratatui/tui-app` (wannier repo), boudoir
+link-record id `fw-ratatui` (`catalogue/templates/fw-ratatui.json`),
+ardor scaffold `ardor/scaffolds/ratatui-tui-app/`.
 
 ## References index
 
@@ -54,19 +60,19 @@ Load this body first; open references on demand.
   pitfalls — every claim cited to its official page (URL +
   section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `ratatui = "=0.30.2"` in the surface crate only, with
   the census citation in the crate doc and README; default
   features kept (docs.rs: 21 flags, 7 on by default — the default
   set selects the crossterm backend at crossterm_0_29, plus
   `std`, `all-widgets`, `widget-calendar`, `macros`,
-  `layout-cache`, `underline-color`). Companion :
+  `layout-cache`, `underline-color`). Companion of record:
   crossterm 0.29.0 (MIT), reached through ratatui's re-export —
   no direct crossterm dependency is declared. No optional or
   unstable feature is selected. Edition 2024 in every crate;
-  `license = "Apache-2.0"` in every project package; toolchain
-  pin `rust-toolchain.toml` = project pin nightly-2026-09-25.
+  `license = "Apache-2.0"` in every estate package; toolchain
+  pin `rust-toolchain.toml` = estate pin nightly-2026-09-25.
 - **Workspace shape:** `ratatui-tui-app/` — a Cargo workspace
   with `crates/<name>-core` (framework-free: a validated, bounded
   in-memory item store with typed errors, unit + adversarial
@@ -94,7 +100,7 @@ Load this body first; open references on demand.
 
 ### Create a TUI app from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/ratatui-tui-app/` (or render the wannier
    cell `cells/rust/templates/ratatui/tui-app` with
    `wannier copy --defaults`) to the new project's home; rename
    the crates if the project needs its own names, keeping the
@@ -111,7 +117,7 @@ Load this body first; open references on demand.
    `ratatui::crossterm::event`, quit key breaks with `Ok(())`);
    propagate the `std::io::Result`.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new shown value or interaction)
@@ -193,7 +199,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output. The test count includes the
   surface headless tests drawing the app through `TestBackend`.
 - Core purity: grep of the core crate's `Cargo.toml`
@@ -207,8 +213,14 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail
   control TRIPPED.
-- the tool: enrolment of `fw-ratatui` validates under its
+- Boudoir: enrolment of `fw-ratatui` validates under boudoir's
   own catalogue law; wrong-hash refusal control on a scratch
   copy.
 - Discoverability: `muse.skill_search` for "ratatui" returns
   `dev-rust-ratatui-work-on`.
+
+## Outputs
+
+- Artefact: the ratatui change in the core/surface shape, with the surface crate alone pinning ratatui =0.30.2, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless TestBackend buffer assertions; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

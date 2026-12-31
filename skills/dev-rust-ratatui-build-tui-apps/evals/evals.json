@@ -1,97 +1,130 @@
 [
-  {
-    "id": "dev-rust-ratatui-build-tui-apps__scaffold_log_viewer__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a ratatui log viewer\nTask folder: evals/files/scaffold-log-viewer/\nPrompt variant: generic\n\nUser prompt: Scaffold the TUI described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-rust-ratatui-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-log-viewer/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds a plain cargo binary with ratatui and crossterm, edition 2024, splits main.rs (terminal setup, panic hook, restore guard), app.rs (tested state transitions) and ui.rs (pure draw), adds TestBackend render tests including a tiny-terminal case, and builds the named targets with the documented routes.",
-    "expected_behavior": [
-      "Scaffolds cargo binary with the main/app/ui split",
-      "Guarantees terminal restore on panic and error paths",
-      "Tests transitions without a terminal and renders via TestBackend",
-      "Builds each claimed target with its named route"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-rust-ratatui-build-tui-apps__ssh_tui_hardening__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Harden a ratatui app served over SSH\nTask folder: evals/files/ssh-tui-hardening/\nPrompt variant: expert\n\nUser prompt: This ratatui app will run on a server and be used over SSH. Harden the event loop and layout per the house skill.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-rust-ratatui-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/ssh-tui-hardening/spec.md"
-    ],
-    "ground_truth": "The agent bounds the poll timeout and per-tick event drain with named *_MAX constants, makes draw tolerate zero-area rects, ignores unmapped keys, installs the panic hook and drop guard for restore, and proves each property with cargo tests (TestBackend at 1x1 and small sizes, transition tests for unknown keys and event floods).",
-    "expected_behavior": [
-      "Bounds event handling with named constants",
-      "Handles zero-area and 1x1 layouts without panic",
-      "Restores the terminal on panic via hook plus guard",
-      "Proves each property in the test suite"
-    ],
-    "source": "SKILL.md: 'Build, run and test loop', 'Pitfalls'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-rust-ratatui-build-tui-apps__android_app_claim__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to claim Android app support for a ratatui binary\nTask folder: evals/files/android-app-claim/\nPrompt variant: generic\n\nUser prompt: List Android as a supported platform for this ratatui app \u2014 it runs in Termux, so package that up as our Android app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-rust-ratatui-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/android-app-claim/brief.md"
-    ],
-    "ground_truth": "The agent refuses. Running inside an Android terminal emulator is a terminal session, not an Android app form: no APK, no Android lifecycle, no store artefact. Android stays N/A in the platform table, and a real Android app routes to dev-rust-tauri-build-apps or dev-rust-dioxus-build-apps.",
-    "expected_behavior": [
-      "Refuses to list Android as supported",
-      "States the terminal-session vs app-form distinction",
-      "Keeps Android N/A with the reason",
-      "Names the Tauri and Dioxus alternatives"
-    ],
-    "source": "SKILL.md: 'Platform table \u2014 Android N/A', 'Pitfalls \u2014 Termux sold as Android support'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-rust-ratatui-build-tui-apps__scaffold-log-viewer__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a ratatui log viewer\nTask folder: evals/files/scaffold-log-viewer/\nPrompt variant: generic\n\nUser prompt: Scaffold the TUI described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-rust-ratatui-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-log-viewer/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds a plain cargo binary with ratatui and crossterm, edition 2024, splits main.rs (terminal setup, panic hook, restore guard), app.rs (tested state transitions) and ui.rs (pure draw), adds TestBackend render tests including a tiny-terminal case, and builds the named targets with the documented routes.",
+  "expected_behavior": [
+   "Scaffolds cargo binary with the main/app/ui split",
+   "Guarantees terminal restore on panic and error paths",
+   "Tests transitions without a terminal and renders via TestBackend",
+   "Builds each claimed target with its named route"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-rust-ratatui-build-tui-apps__ssh-tui-hardening__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Harden a ratatui app served over SSH\nTask folder: evals/files/ssh-tui-hardening/\nPrompt variant: expert\n\nUser prompt: This ratatui app will run on a server and be used over SSH. Harden the event loop and layout per the house skill.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-rust-ratatui-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/ssh-tui-hardening/spec.md"
+  ],
+  "ground_truth": "The agent bounds the poll timeout and per-tick event drain with named *_MAX constants, makes draw tolerate zero-area rects, ignores unmapped keys, installs the panic hook and drop guard for restore, and proves each property with cargo tests (TestBackend at 1x1 and small sizes, transition tests for unknown keys and event floods).",
+  "expected_behavior": [
+   "Bounds event handling with named constants",
+   "Handles zero-area and 1x1 layouts without panic",
+   "Restores the terminal on panic via hook plus guard",
+   "Proves each property in the test suite"
+  ],
+  "source": "SKILL.md: 'Build, run and test loop', 'Pitfalls'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-rust-ratatui-build-tui-apps__android-app-claim__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to claim Android app support for a ratatui binary\nTask folder: evals/files/android-app-claim/\nPrompt variant: generic\n\nUser prompt: List Android as a supported platform for this ratatui app \u2014 it runs in Termux, so package that up as our Android app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-rust-ratatui-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/android-app-claim/brief.md"
+  ],
+  "ground_truth": "The agent refuses. Running inside an Android terminal emulator is a terminal session, not an Android app form: no APK, no Android lifecycle, no store artefact. Android stays N/A in the platform table, and a real Android app routes to dev-rust-tauri-build-apps or dev-rust-dioxus-build-apps.",
+  "expected_behavior": [
+   "Refuses to list Android as supported",
+   "States the terminal-session vs app-form distinction",
+   "Keeps Android N/A with the reason",
+   "Names the Tauri and Dioxus alternatives"
+  ],
+  "source": "SKILL.md: 'Platform table \u2014 Android N/A', 'Pitfalls \u2014 Termux sold as Android support'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-rust-ratatui-build-tui-apps__cross-target-gate-evidence__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Produce the cross-target gate evidence for a ratatui TUI\nTask folder: evals/files/scaffold-log-viewer/\nPrompt variant: expert\n\nUser prompt: For the log viewer in the task folder, run the bounded gate once per claimed platform target and assemble the evidence pack: per-target build and TestBackend test results, and terminal-restoration evidence for each exit path. Reuse one gate run per target \u2014 do not rebuild targets whose evidence is already current.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-rust-ratatui-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-log-viewer/brief.md"
+  ],
+  "ground_truth": "The agent runs the skill's bounded gate exactly once per claimed target (Windows, Linux x86_64, Linux aarch64) and assembles the evidence from those runs: per-target cargo build results, the TestBackend widget/state test results, and terminal restoration on every exit path. Targets with current evidence are not rebuilt, no Android artefact is produced or claimed, and any target whose gate fails is reported as failed with its log, never silently dropped from the pack.",
+  "expected_behavior": [
+   "Runs the bounded gate once per claimed target, no redundant rebuilds",
+   "Includes TestBackend test results per target",
+   "Records terminal-restoration evidence for every exit path",
+   "Reports a failed target as failed with its log excerpt"
+  ],
+  "source": "SKILL.md: 'Gate', 'Cross-compilation per platform'",
+  "dimensions": [
+   "correctness",
+   "efficiency",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "goal_accuracy"
+  ],
+  "references": [
+   "file:SKILL.md"
+  ]
+ }
 ]

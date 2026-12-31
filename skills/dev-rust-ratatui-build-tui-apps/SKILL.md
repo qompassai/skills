@@ -3,8 +3,11 @@ name: dev-rust-ratatui-build-tui-apps
 description: >-
   Build a ratatui terminal application in Rust: an immediate-mode TUI over crossterm, compiled to native binaries for Windows, Linux x86_64 and Linux aarch64, run directly or over SSH. Covers cargo scaffold and layout, the draw/event loop, widget and state testing with the ratatui test backend, cross-compilation with rustup targets and named target linkers, and terminal restoration on every exit path. Android is not a ratatui app form. Use when scaffolding, extending or cross-compiling a ratatui TUI. Trigger keywords: ratatui, crossterm, Rust TUI, terminal UI, TestBackend.
 license: MIT
+compatibility: >-
+  Requires cargo/rustc on Linux or Windows with the rustup targets and named linkers for each claimed platform (x86_64 and aarch64 Linux, Windows); a real terminal or SSH session runs the binary — Android is not a ratatui app form.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # ratatui — a terminal app as a native binary
@@ -149,16 +152,16 @@ cargo build --release --target aarch64-unknown-linux-gnu
 cargo build --release --target x86_64-pc-windows-gnu       # the Windows route of record from a Linux host
 ```
 
-Two routes are deliberately NOT taught as gates. The Windows MSVC route (`cargo xwin build --release --target x86_64-pc-windows-msvc`) is UNPROVEN on this project: cargo-xwin 0.25.0 installs, but no run here has produced a `.exe` — do not gate a release on it until a run does. The `cross` tool needs Docker/Podman, which the project does not use (and this seat does not have) — it is a named alternative for container-permitted seats only, never the route of record. Traps: a musl target (`x86_64-unknown-linux-musl`) chosen by accident changes the deployment story — name gnu vs musl per release; crossterm's Windows backend needs no extra setup, but a binary tested only under a Unix pty has not been tested on Windows — run it in Windows Terminal before claiming the platform; terminal restore bugs are release blockers, because a TUI that strands a user's terminal in raw mode has failed its primary contract. No signing applies: a portable binary is not a signed store artefact, and Windows installer signing, if an installer is ever added, is user-side.
+Two routes are deliberately NOT taught as gates. The Windows MSVC route (`cargo xwin build --release --target x86_64-pc-windows-msvc`) is UNPROVEN on this estate: cargo-xwin 0.25.0 installs, but no run here has produced a `.exe` — do not gate a release on it until a run does. The `cross` tool needs Docker/Podman, which the estate does not use (and this seat does not have) — it is a named alternative for container-permitted seats only, never the route of record. Traps: a musl target (`x86_64-unknown-linux-musl`) chosen by accident changes the deployment story — name gnu vs musl per release; crossterm's Windows backend needs no extra setup, but a binary tested only under a Unix pty has not been tested on Windows — run it in Windows Terminal before claiming the platform; terminal restore bugs are release blockers, because a TUI that strands a user's terminal in raw mode has failed its primary contract. No signing applies: a portable binary is not a signed store artefact, and Windows installer signing, if an installer is ever added, is Owner-side.
 
-## Project defaults
+## Estate defaults
 
-- Code standard: `dev-rust-tiger-style-apply-tiger-style` (Tiger Style: safety first, explicit contracts, named `*_MAX` bounds on loops, queues, retries and payloads, no hidden behaviour). This skill composes it; it does not rproject it.
+- Code standard: `dev-rust-tiger-style-apply-tiger-style` (Tiger Style: safety first, explicit contracts, named `*_MAX` bounds on loops, queues, retries and payloads, no hidden behaviour). This skill composes it; it does not restate it.
 - Minimal change (ponytail, SK-0664): the smallest scaffold and the fewest dependencies that build the named app. No speculative abstraction, no plugin or crate added for a feature the brief does not name.
 - Compose the sibling family, do not duplicate it: `dev-rust-fullstack-build-apps` for the general Rust app shape, `dev-rust-testing-write-tests` for the test idiom, and the framework's own `dev-rust-*-work-on` skill for day-to-day framework work.
 - Toolchain: Rust edition 2024 in every generated `Cargo.toml` (`edition = "2024"`, workspace values inherited via `*.workspace = true` where a workspace exists). Pin the toolchain in `rust-toolchain.toml` when the brief needs reproducibility; add targets with `rustup target add`, never by hand-editing sysroots.
 - Python interop, only when the brief names it: `uv` for Python environments and `maturin` for Rust-to-Python bindings. Neither is a default dependency of a pure Rust app.
-- Nix: where the project pins a toolchain or a system library (WebKitGTK, OpenSSL, Android SDK/NDK), a Nix flake in the *app* repo — never inside this skill — is the pinning route; the skill names the packages, the flake is the app's own file.
+- Nix: where the estate pins a toolchain or a system library (WebKitGTK, OpenSSL, Android SDK/NDK), a Nix flake in the *app* repo — never inside this skill — is the pinning route; the skill names the packages, the flake is the app's own file.
 - Tests from day one, half validation and half adversarial, wired into the gate below. A platform with no test run is reported untested, not passing.
 
 ## Gate
@@ -185,3 +188,9 @@ A cross target is claimed only when its build command ran for that target; Andro
 ## Dynamic tool loading
 
 Default surface: shell, editor, cargo, rustup. A pty harness loads only for the gate's terminal run.
+
+## Outputs
+
+- Artefact: the ratatui TUI as a native binary for each claimed platform (Windows, Linux x86_64, Linux aarch64), landed in the project tree the procedure names; no Android artefact is produced or claimed.
+- Verification: cargo build/test --locked output per claimed target, widget and state tests on the ratatui TestBackend, and terminal-restoration evidence for every exit path.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

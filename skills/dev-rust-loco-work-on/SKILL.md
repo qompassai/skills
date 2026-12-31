@@ -1,7 +1,7 @@
 ---
 name: dev-rust-loco-work-on
 description: >-
-  Loco (loco-rs) 1.4.0 web services in the project shape: a framework-free core
+  Loco (loco-rs) 1.4.0 web services in the estate shape: a framework-free core
   crate holding the domain service, and a surface crate that alone depends on
   Loco, pinned loco-rs = "=1.4.0" with default features off (DB-free services
   select cli + cache_inmem; testing in dev-dependencies), with a Hooks impl
@@ -10,16 +10,21 @@ description: >-
   environment, a cli::main binary, and headless request tests via
   loco_rs::testing::request with #[serial]. Covers the Hooks trait,
   Routes/AppRoutes model, Error status mapping, feature discipline, and
-  procedures for creating a service from the the engine scaffold / wannier cell,
+  procedures for creating a service from the ardor scaffold / wannier cell,
   adding a controller, and upgrading the pinned version. Use when
   writing/reviewing a Loco app, a Hooks impl, a Loco controller, or a loco-rs
   dependency. Trigger keywords: loco, loco-rs, Hooks, AppRoutes, Routes,
   create_app, boot_test, testing::request, cargo loco, web service.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins loco-rs =1.4.0 with default features off, config/<env>.yaml per environment, and headless request tests via loco_rs::testing::request run under the estate build gates.
+metadata:
+  origin_lane: rust-framework-templates-w1-loco-20261212
+  content_label: sfw
 ---
 
 # Loco — Rails-shaped web services (core/surface web-service)
 
-One job: every Loco service in this project keeps the same shape — the
+One job: every Loco service in this estate keeps the same shape — the
 domain service in a framework-free core crate that never names Loco,
 and all Loco contact (the `Hooks` impl, controllers, config YAML, the
 CLI binary, request tests) in one surface crate pinned to the census
@@ -28,17 +33,17 @@ surface can be exercised headlessly through Loco's own testing route,
 and a Loco upgrade is one pinned-version event, never a treasure hunt.
 
 Authored 2026-12-12 by the Rust framework templates programme, wave
-W1 (the Loco pass; record:
-`records/`).
-Census : `records/`
-row 8 — Loco, crate  `loco-rs`, version  **1.4.0**
+W1 (the Loco lane; record:
+`~/workspace/rust-framework-templates-20261212/W1-Loco-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 8 — Loco, crate of record `loco-rs`, version of record **1.4.0**
 (`"max_stable_version": "1.4.0"`, crates.io API), licence
 `"Apache-2.0"`. Docs digested from official sources only
-(https://loco.rs/, https://docs.rs/loco-rs/latest/loco_rs/) into
+(https://loco.rs/, https://docs.rs/loco-rs) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/loco/web-service` (wannier repo)
-link-record id `fw-loco` (`catalogue/templates/loco.json`)
-scaffold `~/app`.
+`cells/rust/templates/loco/web-service` (wannier repo), boudoir
+link-record id `fw-loco` (`catalogue/templates/loco.json`), ardor
+scaffold `ardor/scaffolds/loco-web-service/`.
 
 ## References index
 
@@ -53,10 +58,10 @@ Load this body first; open references on demand.
   the companion-crate pins — every claim cited to its official page
   (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pins:** `loco-rs = "=1.4.0"` in the surface crate only (exact-
-  requirement pin discipline, following its
+  requirement fleet-pin discipline, following ardor's
   `rmcp = "=3.8.0"` precedent), with `default-features = false`:
   Loco's defaults pull `with-db` (SeaORM + sqlx), auth, mailers and
   generators that a DB-free service does not use. This template
@@ -64,8 +69,8 @@ Load this body first; open references on demand.
   Companions pinned at their crates.io records (digest §9): tokio
   `=1.54.2`, serde `=1.0.230`, serde_json `=1.0.157`, async-trait
   `=0.1.92`, serial_test `=4.0.1` (dev). Edition 2024 in every crate;
-  `license = "Apache-2.0"` in every project package; toolchain pin
-  `rust-toolchain.toml` = project pin nightly-2026-09-25.
+  `license = "Apache-2.0"` in every estate package; toolchain pin
+  `rust-toolchain.toml` = estate pin nightly-2026-09-25.
 - **Workspace shape:** `loco-web-service/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: a validated, bounded in-memory
   item store / domain service with its own typed errors and unit +
@@ -108,7 +113,7 @@ Load this body first; open references on demand.
 
 ### Create a web service from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/loco-web-service/` (or render the wannier
    cell `cells/rust/templates/loco/web-service` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if the service needs its own names, keeping the `-core` /
@@ -124,7 +129,7 @@ Load this body first; open references on demand.
 4. Adjust `config/*.yaml` for the service's environments (the test
    config is what the request tests boot).
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a controller (a new endpoint group)
@@ -192,11 +197,11 @@ Load this body first; open references on demand.
   DB-free, queue-free service sets `workers: { mode:
   ForegroundBlocking }` in every `config/<env>.yaml`. Catch: the
   request tests fail at boot with exactly that message (measured
-  by the W1 pass's build gate run 2, 2026-12-12).
+  by the W1 lane's build gate run 2, 2026-12-12).
 - **Implementing `Hooks::truncate` / `Hooks::seed` in a DB-free
   app** — both are trait members only under `with-db`; without it
   they are error[E0407] "not a member of trait `Hooks`". Catch:
-  the DB-free `Hooks` impl omits them (measured by the W1 pass's
+  the DB-free `Hooks` impl omits them (measured by the W1 lane's
   build gate run 1, 2026-12-12).
 - **Config drift from the boot's working directory** — Loco's
   default `load_config` reads `config/<env>.yaml` relative to the
@@ -216,7 +221,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output.
 - Core purity: grep of the core crate's `Cargo.toml`
   `[dependencies]` section for `loco` — zero hits.
@@ -229,7 +234,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-loco` validates under its own
+- Boudoir: enrolment of `fw-loco` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "loco" returns
   `dev-rust-loco-work-on`.
+
+## Outputs
+
+- Artefact: the Loco change in the core/surface shape, with the surface crate alone pinning loco-rs =1.4.0, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless loco_rs::testing::request tests with #[serial]; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

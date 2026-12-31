@@ -1,7 +1,7 @@
 ---
 name: dev-rust-rtic-work-on
 description: >-
-  Work on RTIC 2.4.0 embedded applications in the project shape: a
+  Work on RTIC 2.4.0 embedded applications in the estate shape: a
   framework-free, no_std core crate holding the domain store, and a
   surface crate that alone pins rtic at =2.4.0 (thumbv7-backend),
   owns the #[rtic::app] module for the book's lm3s6965 device class,
@@ -11,16 +11,21 @@ description: >-
   resources, Mutex, pend, spawn), the SRP model, the error model,
   the full feature graph (one backend feature, none by default),
   and checked procedures for creating an embedded app from the
-  the engine scaffold / wannier cell, adding a task, and upgrading the
+  ardor scaffold / wannier cell, adding a task, and upgrading the
   pinned version. Use when writing or reviewing an RTIC app, a
   #[task], a shared resource, or an embedded build gate. Trigger
   keywords: rtic, #[rtic::app], SRP, shared resource, Mutex lock,
   dispatcher, lm3s6965, thumbv7m-none-eabi, embedded-task.
+compatibility: >-
+  Requires cargo/rustc on Linux with the embedded target, memory.x and .cargo/config.toml of the worked-on project; the surface crate alone pins RTIC, and host-side tests run under the estate build gates.
+metadata:
+  origin_lane: rust-framework-templates-w4-rtic-20261213
+  content_label: sfw
 ---
 
-# RTIC — the project embedded-task shape (core/surface, target-gated)
+# RTIC — the estate embedded-task shape (core/surface, target-gated)
 
-One job: every RTIC surface in this project keeps the same shape
+One job: every RTIC surface in this estate keeps the same shape
 — domain logic in a framework-free, `#![no_std]` core crate that
 never names RTIC, and all RTIC contact (the `#[rtic::app]` module,
 resource declarations, tasks, `.lock()` calls, device/backend
@@ -32,16 +37,17 @@ route, and an RTIC upgrade is one pinned-version event, never a
 treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W4 (the RTIC pass; record:
-`records/`).
-Census : `records/`
-row 25 — RTIC, version  **2.4.0**
+W4 (the RTIC lane; record:
+`~/workspace/rust-framework-templates-20261212/W4-Rtic-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 25 — RTIC, version of record **2.4.0**
 (`"max_stable_version": "2.4.0"`, crates.io API), licence
 `"MIT OR Apache-2.0"`. Docs digested from official sources only
-(https://rtic.rs — the RTIC book, https://docs.rs/rtic/latest/rtic/ at 2.4.0)
+(https://rtic.rs — the RTIC book, https://docs.rs/rtic at 2.4.0)
 into `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/rtic/embedded-task` (wannier repo)
-link-record id `fw-rtic` (`catalogue/templates/fw-rtic.json`) scaffold `~/app`.
+`cells/rust/templates/rtic/embedded-task` (wannier repo), boudoir
+link-record id `fw-rtic` (`catalogue/templates/fw-rtic.json`),
+ardor scaffold `ardor/scaffolds/rtic-embedded-task/`.
 
 ## References index
 
@@ -56,13 +62,13 @@ Load this body first; open references on demand.
   core/surface split notes, and digest-level pitfalls — every
   claim cited to its official page (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `rtic = "=2.4.0"` in the surface crate only, with
   exactly one backend feature — `thumbv7-backend` — under a
   target-specific dependency
   (`[target.'cfg(all(target_arch = "arm", target_os = "none"))'.dependencies]`),
-  so host builds/tests never pull the backend. Device :
+  so host builds/tests never pull the backend. Device of record:
   the book's own example device class, PAC `lm3s6965 = "=0.2.0"`
   (Cortex-M3, target `thumbv7m-none-eabi`); companions pinned from
   their crates.io records: `cortex-m = "=0.7.10"`,
@@ -70,8 +76,8 @@ Load this body first; open references on demand.
   `cortex-m-semihosting = "=0.6.0"`,
   `panic-semihosting = "=0.7.0"` (all MIT OR Apache-2.0; records
   quoted in the digest). Edition 2024 in every crate;
-  `license = "Apache-2.0"` in every project package; toolchain pin
-  `rust-toolchain.toml` = project pin nightly-2026-09-25 (the
+  `license = "Apache-2.0"` in every estate package; toolchain pin
+  `rust-toolchain.toml` = estate pin nightly-2026-09-25 (the
   embedded target must be added for that toolchain —
   `rustup target add thumbv7m-none-eabi --toolchain nightly-2026-09-25`).
 - **Workspace shape:** `rtic-embedded-task/` — a Cargo workspace
@@ -104,7 +110,7 @@ Load this body first; open references on demand.
 
 ### Create an embedded app from the scaffold
 
-1. Copy `~/app` (or render the
+1. Copy `ardor/scaffolds/rtic-embedded-task/` (or render the
    wannier cell `cells/rust/templates/rtic/embedded-task` with
    `wannier copy --defaults`) to the new project's home; rename
    the crates if needed, keeping the `-core` / `-surface` split.
@@ -192,7 +198,7 @@ Load this body first; open references on demand.
 - Scaffold (two-legged): core `cargo build --locked` +
   `cargo test --locked` on host; surface
   `cargo build --locked --target thumbv7m-none-eabi` — under the
-  the workstation heavy broker, declared peak 12 GiB; verdicts from in-log
+  primo heavy broker, declared peak 12 GiB; verdicts from in-log
   output. Plus the QEMU run of the surface ELF (documented route)
   when qemu-system-arm is present.
 - Core purity: grep of the core crate's `Cargo.toml`
@@ -206,7 +212,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-rtic` validates under its own
+- Boudoir: enrolment of `fw-rtic` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "rtic" returns
   `dev-rust-rtic-work-on`.
+
+## Outputs
+
+- Artefact: the RTIC change in the core/surface shape, with the surface crate alone pinning RTIC, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates against the project's embedded target configuration; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

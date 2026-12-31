@@ -1,7 +1,7 @@
 ---
 name: dev-rust-python-port-code
 description: >-
-  Port a Python app to Tiger Style Rust, project shape: fathom census
+  Port a Python app to Tiger Style Rust, estate shape: fathom census
   first (census_python_app / census_combined_app — .pyc inventory,
   module graph, distribution metadata, entry points,
   Flask/FastAPI/Django route literals); framework semantics from
@@ -17,6 +17,11 @@ description: >-
   CLI, library) to Rust. Trigger keywords: python to rust, port
   python, flask rust, fastapi rust, django rust, census_python_app,
   oracle differential, wannier cell port.
+compatibility: >-
+  Requires cargo/rustc (edition 2024) and python3 on Linux, fathom census tools for the Python app census, and the phlow planner/coder/reviewer loop; the original Python app stays runnable as the oracle for differential runs.
+metadata:
+  origin_lane: porting-skills-20261215
+  content_label: sfw
 license: Apache-2.0
 ---
 
@@ -25,26 +30,26 @@ license: Apache-2.0
 One job: move a Python application into Rust without losing what
 the Python application *does*. The port is not a translation of
 its text; it is a re-implementation of its measured behaviour in
-the project shape — a framework-free core crate holding the domain
+the estate shape — a framework-free core crate holding the domain
 logic and its typed errors, and one surface crate that alone
 touches the framework, the runtime, and the outside world — proven
 against the original by an oracle differential, module by module.
 
-Source: project-original. This skill is project-authored method,
+Source: estate-original. This skill is estate-authored method,
 not an adaptation of any external text; no external code or prose
-is copied. Adaptation basis: project-original. Inputs :
+is copied. Adaptation basis: estate-original. Inputs of record:
 the fathom Python/JS RE census record
-(`records/` — its capability
+(`~/workspace/fathom-pyjs-re-20261215/RECORD.md` — its capability
 findings scope the census stage below and the limits the port
 must respect), the Python frameworks tracker
-(`records/` —
-source-framework semantics), and the project target shapes carried
+(`~/workspace/python-frameworks-wannier-20261215/TRACKER.md` —
+source-framework semantics), and the estate target shapes carried
 by the sibling framework skills `dev-rust-axum-work-on`, `dev-rust-actix-work-on`, and
-`dev-rust-clap-work-on`. Pass record :
-`records/`.
+`dev-rust-clap-work-on`. Lane record of record:
+`~/workspace/porting-skills-20261215/RECORD.md`.
 
-Attribution: project-original work by the porting-skills pass;
-fathom, phlow, and wannier are project tools named as the
+Attribution: estate-original work by the porting-skills lane;
+fathom, phlow, and wannier are estate tools named as the
 pipeline's instruments, not external sources.
 
 ## References index
@@ -74,7 +79,7 @@ Load this body first; open references on demand.
   and owns routing, extractors/DTOs, the error-to-response
   mapping in exactly one place, and the bootstrap.
 - **Wannier cell.** The port starts from a wannier cell /
-  the engine scaffold of the matching kind (web service, CLI, TUI,
+  ardor scaffold of the matching kind (web service, CLI, TUI,
   dual-surface app), never from a blank `cargo new` layout; the
   cell's README decision tree decides the surface framework
   before any module is ported.
@@ -162,7 +167,7 @@ the next starts:
    crate name, record `max_stable_version` and `license`, and
    confirm the crate exists and is maintained before any code
    names it. A name that sounds right is not evidence — the
-   project has been bitten by plausible-but-absent crate names.
+   estate has been bitten by plausible-but-absent crate names.
    No substitute found → the behaviour is written in the core
    crate (bounded, tested) or the module is blocked by name.
    Never substitute a crate for a Python package by name
@@ -196,7 +201,7 @@ tests:
 
 1. Build a golden corpus *from the original*: run the original
    Python app (in its own environment — this is the one stage
-   that executes it, under the project's normal rules for
+   that executes it, under the estate's normal rules for
    running code) over a fixed input corpus: every route literal
    from the census, every CLI entry point, boundary values for
    every validated input, and the adversarial half (malformed,
@@ -304,11 +309,11 @@ names what was not ported and why.
 
 ## Validation
 
-This skill is validated by the project adapt validation:
+This skill is validated by the estate adapt validation:
 gunsmith `adapt-verify` (adapt-check/1, AC-01…AC-10) run on
-the workstation against this skill's directory, with the verdict and the
-per-check lines filed in the task record
-(`records/`). Discoverability
+primo against this skill's directory, with the verdict and the
+per-check lines filed in the lane record
+(`~/workspace/porting-skills-20261215/RECORD.md`). Discoverability
 is checked with `muse.skill_search` for "python to rust
 porting". The skill's own method is exercised by its Stage 4
 differential requirement on every port it governs; a port that
@@ -328,3 +333,9 @@ claims.
   executed-case count reconciled against the corpus.
 - Close: full `cargo build --locked` + `cargo test --locked` +
   clippy clean; port record complete.
+
+## Outputs
+
+- Artefact: the ported module in the wannier cell shape (framework-free core + pinned surface crate, edition 2024), landed in the project tree the procedure names.
+- Verification: the fathom census record, cargo build/test --locked output, and the oracle differential run against the original Python app; a module with no differential evidence is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

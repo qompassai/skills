@@ -1,7 +1,7 @@
 ---
 name: dev-rust-poem-work-on
 description: >-
-  Work on Poem 3.1.12 web services in the project shape: every Poem
+  Work on Poem 3.1.12 web services in the estate shape: every Poem
   surface follows the core/surface split — a framework-free core crate
   (domain model, validated in-memory store, typed errors, serde DTOs)
   and a surface crate that alone depends on Poem, pins poem at
@@ -11,16 +11,21 @@ description: >-
   poem::test::TestClient (feature "test"). Covers the handler /
   extractor / routing model, the error model, the documented test
   route, and the checked procedures for creating a web service from
-  the the engine scaffold / wannier cell, adding a surface unit, and
+  the ardor scaffold / wannier cell, adding a surface unit, and
   upgrading the pinned version. Use when writing or reviewing a Poem
   service, a #[handler] function, a Route table, or a Rust web-service
   backend. Trigger keywords: poem, #[handler], Route, TestClient,
   extractor, web-service, poem-web-service.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins poem =3.1.12 with the test feature for poem::test::TestClient headless route tests, under the estate build gates on primo.
+metadata:
+  origin_lane: rust-framework-templates-w1-poem-20261212
+  content_label: sfw
 ---
 
 # Poem — web services in the core/surface shape
 
-One job: every Poem service in this project keeps the same shape —
+One job: every Poem service in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names Poem,
 and all Poem contact (handlers, extractors, the Route table, state
 sharing, status mapping, the server entry point) in one surface crate
@@ -29,20 +34,20 @@ HTTP, the HTTP face can be tested without a port, and a Poem upgrade
 is one pinned-version event, never a treasure hunt.
 
 Authored 2026-12-12 by the Rust framework templates programme, wave
-W1 (the Poem pass; record:
-`records/`).
-Census : `records/`
-row 5 — Poem, version  **3.1.12**
+W1 (the Poem lane; record:
+`~/workspace/rust-framework-templates-20261212/W1-Poem-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 5 — Poem, version of record **3.1.12**
 (`"max_stable_version": "3.1.12"`, crates.io API), licence
-`"MIT OR Apache-2.0"`; census WATCH : the 3.1.12 stable is
+`"MIT OR Apache-2.0"`; census WATCH of record: the 3.1.12 stable is
 dated 2025-07-28, and the project repo (github.com/poem-web/poem,
 read 2026-12-12) is active and preparing a Poem 4 family — a watch,
 not a skip (digest §0). Docs digested from official sources only
-(https://docs.rs/poem/latest/poem/ + the project repo) into
+(https://docs.rs/poem/ + the project repo) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/poem/web-service` (wannier repo)
-link-record id `fw-poem` (`catalogue/templates/poem.json`)
-scaffold `~/app`.
+`cells/rust/templates/poem/web-service` (wannier repo), boudoir
+link-record id `fw-poem` (`catalogue/templates/poem.json`), ardor
+scaffold `ardor/scaffolds/poem-web-service/`.
 
 ## References index
 
@@ -56,7 +61,7 @@ Load this body first; open references on demand.
   companion pins, and digest-level pitfalls — every claim cited to
   its official page (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pins:** `poem = "=3.1.12"` in the surface crate only, with
   `features = ["test"]` so the documented test client is always
@@ -64,8 +69,8 @@ Load this body first; open references on demand.
   `tokio = "=1.54.2"` (features `macros`, `rt-multi-thread`),
   `serde = "=1.0.230"` (feature `derive`), `serde_json = "=1.0.157"`
   (each cited to its crates.io record in digest §2/§10). Edition
-  2024 in every crate; `license = "Apache-2.0"` in every project
-  package; toolchain pin `rust-toolchain.toml` = project pin
+  2024 in every crate; `license = "Apache-2.0"` in every estate
+  package; toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25.
 - **Workspace shape:** `poem-web-service/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: validated item store with
@@ -91,7 +96,7 @@ Load this body first; open references on demand.
 
 ### Create a web service from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/poem-web-service/` (or render the wannier
    cell `cells/rust/templates/poem/web-service` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if the service needs its own names, keeping the `-core` /
@@ -105,7 +110,7 @@ Load this body first; open references on demand.
 4. Keep `main.rs` to: build the core, `build_app`, bind
    `TcpListener`, `Server::new(...).run(app).await`.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new endpoint)
@@ -147,7 +152,7 @@ Load this body first; open references on demand.
   `cargo test -p <name>-core` standalone.
 - **`poem::test` not found** — `TestClient` sits behind the `test`
   feature, off by default. Catch: the surface pin carries
-  `features = ["test"]` (shape ); a missing feature is a
+  `features = ["test"]` (shape of record); a missing feature is a
   compile error in the route tests, not a runtime surprise.
 - **`Data` extractor fails at runtime** — a handler taking
   `Data<&T>` for a `T` never attached with `.data(...)` is a
@@ -173,12 +178,12 @@ Load this body first; open references on demand.
   `poem::endpoint`). Catch: `build_app` returns the concrete
   `AddDataEndpoint<Route, SharedStore>` type; `Server::run` and
   `TestClient` both take `impl Endpoint`, so call sites are
-  unchanged. (Proven by the W1 pass's S7 runs 1–2, 2026-12-12.)
+  unchanged. (Proven by the W1 lane's S7 runs 1–2, 2026-12-12.)
 - **`TestResponse::json()` returns `TestJson`, not
   `serde_json::Value`** — in Poem 3.1.12 the method is non-generic
   (E0308 on a `Value` binding). Catch: read a typed body through
   `resp.json().await.value().deserialize::<Value>()`.
-  (Proven by the W1 pass's S7 run 3, 2026-12-12.)
+  (Proven by the W1 lane's S7 run 3, 2026-12-12.)
 - **Version drift in companions** — a Tokio or serde bump that
   Poem 3.1.12 was not built against surfaces as trait/derive noise
   far from the cause. Catch: companions are exact-pinned and move
@@ -187,7 +192,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output.
 - Core purity: grep of the core crate's `Cargo.toml` [dependencies]
   section for `poem` — zero hits.
@@ -200,7 +205,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-poem` validates under its own
+- Boudoir: enrolment of `fw-poem` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "poem" returns
   `dev-rust-poem-work-on`.
+
+## Outputs
+
+- Artefact: the Poem change in the core/surface shape, with the surface crate alone pinning poem =3.1.12, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the poem::test::TestClient headless route tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

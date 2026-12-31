@@ -6,10 +6,17 @@ description: >-
   that compiles a user's code against the old and the new library. Use
   before releasing a library crate, when adding a field, variant, trait
   method or bound to a public item, or when designing an API that must grow
-  later. Not for the upload itself (an external guide), choosing
+  later. Not for the upload itself (dev-rust-cargo-publish-crates), choosing
   dependency versions (dev-rust-cargo-secure-manifest) or interfaces that are
   not Rust (api-and-interface-design).
 license: Apache-2.0
+compatibility: >-
+  Requires python3 and cargo/rustc on Linux: scripts/api_probe.py compiles user code against the old and new library with the installed toolchain, so both crate versions must be present locally before a release decision.
+metadata:
+  author: Qompass AI
+  category: publishing-release
+  content_label: sfw
+  phi_handling: none
 ---
 
 # Rust Public API Changes
@@ -83,7 +90,7 @@ the table above.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. The
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. The
 Cargo Book's SemVer chapter is the authority; two collections' SemVer and
 API chapters were read to see which questions they answer. No source text,
 code or file was copied, and no source code was run.
@@ -94,11 +101,17 @@ code or file was copied, and no source code was run.
   Maldonado, read at commit 0e94a9e)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - Claims are proved by compiling, not asserted.
 - One source lists adding a defaulted parameter as a safe change. Rust has
   no default parameters, so it is gone.
 - Defaulted trait methods and new inherent items are "usually" safe here,
   as the Cargo Book says, not always.
+
+## Outputs
+
+- Artefact: the compatibility verdict for the change (major, minor or patch) with the probe evidence behind it, recorded with the release decision.
+- Verification: scripts/api_probe.py output compiling the user's code against both the old and the new library, plus the probe's own test run (python3 tests/test_api_probe.py); a verdict without probe output is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

@@ -1,7 +1,7 @@
 ---
 name: dev-rust-relm4-work-on
 description: >-
-  Work on Relm4 0.11.0 desktop apps in the project shape: a
+  Work on Relm4 0.11.0 desktop apps in the estate shape: a
   framework-free core crate holding the domain store, and a surface
   crate that alone pins relm4 at =0.11.0, owns the model, the
   message enum, and a manual SimpleComponent implementation
@@ -11,18 +11,23 @@ description: >-
   in-process test route). Covers the Elm-style component model,
   the RelmApp entry point, the error-as-model-state discipline,
   the feature graph (default features only), and checked
-  procedures for creating a desktop app from the the engine scaffold /
+  procedures for creating a desktop app from the ardor scaffold /
   wannier cell, adding a surface unit, and upgrading the pinned
   version. Use when writing or reviewing a Relm4 app, a
   SimpleComponent or Component implementation, a RelmApp bootstrap,
   or a GTK4 desktop surface. Trigger keywords: relm4,
   SimpleComponent, Component, RelmApp, ComponentSender, view!,
   desktop-app, GTK4.
+compatibility: >-
+  Requires cargo/rustc on Linux with GTK4 development libraries for the surface crate, which alone pins relm4 =0.11.0; core-crate tests run headlessly with no display under the estate build gates.
+metadata:
+  origin_lane: rust-framework-templates-w3-relm4-20261213
+  content_label: sfw
 ---
 
-# Relm4 — the project desktop-app shape (core/surface, logic-tested headlessly)
+# Relm4 — the estate desktop-app shape (core/surface, logic-tested headlessly)
 
-One job: every Relm4 surface in this project keeps the same shape
+One job: every Relm4 surface in this estate keeps the same shape
 — domain logic in a framework-free core crate that never names
 Relm4 or GTK, and all Relm4 contact (model, messages, the
 `SimpleComponent` implementation, widget construction, the
@@ -32,17 +37,18 @@ logic tests headlessly with no display, and a Relm4 upgrade is
 one pinned-version event, never a treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme,
-wave W3 (the Relm4 pass; record:
-`records/`).
-Census : `records/`
-row 17 — Relm4, version  **0.11.0**
+wave W3 (the Relm4 lane; record:
+`~/workspace/rust-framework-templates-20261212/W3-Relm4-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 17 — Relm4, version of record **0.11.0**
 (`"max_stable_version": "0.11.0"`, crates.io API), licence
 `"Apache-2.0 OR MIT"`. Docs digested from official sources only
-(https://relm4.org book/stable, https://docs.rs/crate/relm4/latest at 0.11.0)
+(https://relm4.org book/stable, https://docs.rs/relm4 at 0.11.0)
 into `references/docs-digest.md`. Companion artefacts: wannier
-cell `cells/rust/templates/relm4/desktop-app` (wannier repo) link-record id `fw-relm4`
-(`catalogue/templates/fw-relm4.json`) scaffold
-`~/app`.
+cell `cells/rust/templates/relm4/desktop-app` (wannier repo),
+boudoir link-record id `fw-relm4`
+(`catalogue/templates/fw-relm4.json`), ardor scaffold
+`ardor/scaffolds/relm4-desktop-app/`.
 
 ## References index
 
@@ -52,18 +58,18 @@ Load this body first; open references on demand.
   digest of the official Relm4 docs: core types/traits and entry
   points, the manual and macro component shapes, the Elm update
   loop, the error model (no error channel — errors are model
-  state), the documented headless boundary and the project's
+  state), the documented headless boundary and the estate's
   logic-level test route, the full feature graph the scaffold's
   feature set is chosen against, the core/surface split notes,
   and digest-level pitfalls — every claim cited to its official
   page (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `relm4 = "=0.11.0"` in the surface crate only, with
   **default features only** (`macros` + `gnome_42`). Edition 2024
-  in every crate; `license = "Apache-2.0"` in every project
-  package; toolchain pin `rust-toolchain.toml` = project pin
+  in every crate; `license = "Apache-2.0"` in every estate
+  package; toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25. System prerequisite: GTK4 (pkg-config
   `gtk4`) for the surface build; the core builds anywhere.
 - **Workspace shape:** `relm4-desktop-app/` — a Cargo workspace
@@ -97,7 +103,7 @@ Load this body first; open references on demand.
 
 ### Create a desktop app from the scaffold
 
-1. Copy `~/app` (or render the
+1. Copy `ardor/scaffolds/relm4-desktop-app/` (or render the
    wannier cell `cells/rust/templates/relm4/desktop-app` with
    `wannier copy --defaults`) to the new project's home; rename
    the crates if the project needs its own names, keeping the
@@ -113,7 +119,7 @@ Load this body first; open references on demand.
 4. Wire the entry point: `main` runs
    `RelmApp::new("<app id>").run::<ItemsApp>(seeded_store)`.
 5. Run the full gate: `cargo build --locked` +
-   `cargo test --locked` for both crates (on the workstation: under the
+   `cargo test --locked` for both crates (on primo: under the
    heavy broker, cargo/test class, declared peak 12 GiB).
 
 ### Add a surface unit (a new message or shown value)
@@ -189,7 +195,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked`
-  (both crates) under the the workstation heavy broker, declared peak
+  (both crates) under the primo heavy broker, declared peak
   12 GiB; verdicts from in-log output. The test count includes
   the surface headless tests driving the component's message
   logic through `apply`.
@@ -204,7 +210,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail
   control TRIPPED.
-- the tool: enrolment of `fw-relm4` validates under its own
+- Boudoir: enrolment of `fw-relm4` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "relm4" returns
   `dev-rust-relm4-work-on`.
+
+## Outputs
+
+- Artefact: the Relm4 change in the core/surface shape, with the surface crate alone pinning relm4 =0.11.0, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless core tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

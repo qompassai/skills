@@ -1,7 +1,7 @@
 ---
 name: dev-rust-macroquad-work-on
 description: >-
-  Work on macroquad 0.4.16 game loops in the project shape: a
+  Work on macroquad 0.4.16 game loops in the estate shape: a
   framework-free core crate holding the game state (validated,
   bounded entity store with a per-frame step transition), and a
   surface crate that alone pins macroquad at =0.4.16, owns the
@@ -12,17 +12,22 @@ description: >-
   headless test route, and window creation is the named headless
   limit. Covers the immediate per-frame loop model, the Conf /
   miniquad::Conf pair, the feature graph (6 flags, 0 default),
-  and checked procedures for creating a game from the the engine
+  and checked procedures for creating a game from the ardor
   scaffold / wannier cell, adding a surface unit, and upgrading
   the pinned version. Use when writing or reviewing a macroquad
   game loop, a #[macroquad::main] entry, or macroquad draw code.
   Trigger keywords: macroquad, miniquad, game loop, next_frame,
   window_conf, draw_circle, game-loop.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins macroquad =0.4.16, window creation needs a display (the named headless limit), and headless tests drive the factored step_frame method under the estate build gates.
+metadata:
+  origin_lane: rust-framework-templates-w4-macroquad-20261213
+  content_label: sfw
 ---
 
-# macroquad — the project game-loop shape (core/surface, step-tested)
+# macroquad — the estate game-loop shape (core/surface, step-tested)
 
-One job: every macroquad surface in this project keeps the same
+One job: every macroquad surface in this estate keeps the same
 shape — the game state and its per-frame transition live in a
 framework-free core crate that never names macroquad, and all
 macroquad contact (the `#[macroquad::main]` entry, `window_conf`,
@@ -33,18 +38,18 @@ step method, and a macroquad upgrade is one pinned-version event,
 never a treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W4 (the macroquad pass; record:
-`records/`).
-Census : `records/`
-row 22 — macroquad, version  **0.4.16**
+W4 (the macroquad lane; record:
+`~/workspace/rust-framework-templates-20261212/W4-Macroquad-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 22 — macroquad, version of record **0.4.16**
 (`"max_stable_version": "0.4.16"`, crates.io API), licence
 `"MIT OR Apache-2.0"`. Docs digested from official sources only
-(https://docs.rs/macroquad/latest/macroquad/ at 0.4.16, incl. the crate page's
+(https://docs.rs/macroquad at 0.4.16, incl. the crate page's
 feature list) into `references/docs-digest.md`. Companion
 artefacts: wannier cell `cells/rust/templates/macroquad/game-loop`
-(wannier repo) link-record id `fw-macroquad`
-(`catalogue/templates/fw-macroquad.json`) scaffold
-`~/app`.
+(wannier repo), boudoir link-record id `fw-macroquad`
+(`catalogue/templates/fw-macroquad.json`), ardor scaffold
+`ardor/scaffolds/macroquad-game-loop/`.
 
 ## References index
 
@@ -60,7 +65,7 @@ Load this body first; open references on demand.
   pitfalls — every claim cited to its official page (URL +
   section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `macroquad = "=0.4.16"` in the surface crate only, with
   the census citation in the crate doc and README. No optional
@@ -68,7 +73,7 @@ Load this body first; open references on demand.
   default — `default` enables nothing; audio/log/serde surface is
   feature-gated and the game-loop template needs none of it).
   Edition 2024 in every crate; `license = "Apache-2.0"` in every
-  project package; toolchain pin `rust-toolchain.toml` = project pin
+  estate package; toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25.
 - **Workspace shape:** `macroquad-game-loop/` — a Cargo workspace
   with `crates/<name>-core` (framework-free: a validated, bounded
@@ -98,7 +103,7 @@ Load this body first; open references on demand.
 
 ### Create a game from the scaffold
 
-1. Copy `~/app` (or render the
+1. Copy `ardor/scaffolds/macroquad-game-loop/` (or render the
    wannier cell `cells/rust/templates/macroquad/game-loop` with
    `wannier copy --defaults`) to the new project's home; rename
    the crates if the project needs its own names, keeping the
@@ -115,7 +120,7 @@ Load this body first; open references on demand.
    `#[macroquad::main(window_conf)] async fn main()` running the
    three-act loop of the shape section.
 5. Run the full gate: `cargo build --locked` + `cargo test
-   --locked` for both crates (on the workstation: under the heavy broker,
+   --locked` for both crates (on primo: under the heavy broker,
    cargo/test class, declared peak 12 GiB).
 
 ### Add a surface unit (a new drawn thing or interaction)
@@ -187,7 +192,7 @@ Load this body first; open references on demand.
   native backends (X11/GL class on Linux); a build host without
   those libraries fails at LINK time, after all Rust compiles.
   That is an environmental finding, never cured by a system
-  install in a template pass. Catch: probe `pkg-config`/headers
+  install in a template lane. Catch: probe `pkg-config`/headers
   early and record what is present.
 - **`#![forbid(unsafe_code)]` in the surface binary** — the
   `#[macroquad::main]` expansion is framework-generated code; if a
@@ -199,7 +204,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output. The test count includes the
   surface step tests driving `GameApp::step_frame` headlessly
   (the named boundary: window creation is compile-gated only).
@@ -214,8 +219,14 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail
   control TRIPPED.
-- the tool: enrolment of `fw-macroquad` validates under its
+- Boudoir: enrolment of `fw-macroquad` validates under boudoir's
   own catalogue law; wrong-hash refusal control on a scratch
   copy.
 - Discoverability: `muse.skill_search` for "macroquad" returns
   `dev-rust-macroquad-work-on`.
+
+## Outputs
+
+- Artefact: the macroquad change in the core/surface shape, with the surface crate alone pinning macroquad =0.4.16, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless step_frame tests; windowed runs are reported separately from headless evidence.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

@@ -1,7 +1,7 @@
 ---
 name: dev-rust-redteam-attack-code
 description: >-
-  Red-team the user's own Rust code adversarially: build the threat
+  Red-team the Owner's own Rust code adversarially: build the threat
   model, then attack the places Rust's guarantees stop — unsafe
   blocks, FFI boundaries, deserialization of untrusted input, panic
   surfaces in servers, and the cargo supply chain. Composes
@@ -10,23 +10,26 @@ description: >-
   dev-rust-constant-time-audit-code, and
   dev-rust-zeroize-audit-code, under the security-* engagement
   family. Use when adversarially testing, fuzzing, or attacking an
-  project Rust crate, service, or library before an adversary does.
+  estate Rust crate, service, or library before an adversary does.
   Trigger keywords: red team Rust, attack Rust code, fuzz target,
   unsafe audit, supply chain audit, cargo audit, cargo deny,
   adversarial testing.
 license: MIT
+compatibility: >-
+  Requires cargo/rustc on Linux with cargo audit / cargo deny and fuzz tooling available; targets are the Owner's own estate crates only, worked in an isolated seat, with every attack reproduced before it is reported.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Rust red team — attack your own code first
 
-One job: find how the user's own Rust breaks under attack, with
+One job: find how the Owner's own Rust breaks under attack, with
 reproduced evidence, before someone else does. Sheepdog posture:
-the flock is the project's Rust; the fences are its unsafe blocks,
+the flock is the estate's Rust; the fences are its unsafe blocks,
 its parsers, its panic paths, and its dependency tree.
 
-Bounds: this skill is for the user's own code and systems, or
+Bounds: this skill is for the Owner's own code and systems, or
 systems under a written engagement run through the `security-*`
 family (`security-engagement-govern-run`,
 `security-redteam-hackerone-run`). It does not target third-party
@@ -123,3 +126,9 @@ class, declared peak 12 GiB).
 - **Unaudited build scripts and proc macros** — build-time code
   execution hiding in the dependency tree. Catch: step 6 names
   them explicitly.
+
+## Outputs
+
+- Artefact: the red-team report for the Owner's own crate: threat model, each attack reproduced with its evidence, and the disposition per finding, recorded in the engagement record.
+- Verification: the reproduced attack output (fuzz crash, audit finding, or panic trace) per claim, re-run after any fix; a finding with no reproduction is reported as a suspicion, never as a break.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.
