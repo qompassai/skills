@@ -11,6 +11,7 @@ description: >
   Trigger keywords: il2cpp native, ghidra il2cpp, GameAssembly analysis,
   native rung, decompile il2cpp method, il2cpp dynamics, IHSA dynamics,
   undercity native, metadata census native.
+compatibility: Requires primo under the heavy-compute broker (one global slot), Ghidra headless, and the il2cpp-index metadata slice as the rung's front half; inputs are per-title extracted copies from the intake rung, never the originals tree.
 metadata:
 ---
 
@@ -179,3 +180,18 @@ refusals pending a per-title user ruling. This rung's own
 framing is unchanged — its inputs are parsed as data and no
 game binary is executed; fathom-dyn is the dynamic-census
 route beside it, not a replacement for it.
+
+## Guardrails
+
+- Preconditions: GameAssembly and global-metadata.dat come from the title's per-title extracted copies (hash-first, per game-re-intake); the job is admitted under the primo heavy-compute policy, one at a time.
+- Forbidden: executing the game binary (inputs are parsed as data); working on the originals tree; placing Ghidra projects anywhere but the project-location law's home under ~/.local/share/pax.
+- Stop conditions: a metadata stamp that does not match the binary, or an apply pass whose failures are unexplained — stop and record; a census with unaccounted bodies is not a census.
+- user-escalation: §3 or licence determinations for a title, and any MCP wrap over a finished project, are the user's acts.
+
+## Outputs
+
+- Artefacts: index.json (rebuilt in place), symbols.tsv, apply-log.txt, native-census.txt, and — only with --decompile — decompile.txt for the one named method; the Ghidra project stays reopenable.
+- Homes: the title workdir for the run's artefacts; Ghidra projects under the project-location law's home.
+- Formats: the stamped document forms named in the one-command table (il2cpp-symbols 1, il2cpp-native-census 1).
+- Verification: the census accounting closes (every native body accounted for) and the apply log's per-RVA outcomes are reconciled against the symbol rows.
+- Failure output: a named refusal or an apply failure with its RVA and reason — an unaccounted body is reported, never dropped from the count.

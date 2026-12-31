@@ -15,6 +15,7 @@ description: >-
   Use when a title's text/data files are uniformly obfuscated and the
   slice names a password-derived Cryp type. Proven instrument:
   yusha-prototype lane 2026-12-20, harness self-test PASS (414 combos).
+compatibility: Requires the isolated seat for any runtime observation (corpus binaries run only there), the IL2CPP metadata slice and native rung for the GK/Decrypt construction, and a seat-built wordlist; recovered keys never leave the seat.
 metadata:
 ---
 
@@ -47,3 +48,18 @@ metadata:
 6. **Re-run dependent screens.** Decrypted text can carry evidence
    other screens were missing (e.g. §3 age evidence); re-run them and
    write the new verdict beside the old one, never over it.
+
+## Guardrails
+
+- Preconditions: the obfuscated files are censused and confirmed uniform, and the Cryp type's exact method signatures are recorded from the metadata slice before any derivation is attempted.
+- Forbidden: carrying the password or any derived key/IV in a report, commit, or chat (reports carry the SHA-256 fingerprint only); running corpus binaries anywhere but the isolated seat; unbounded derivation — the harness's families, iteration sets, and wordlist are bounded and logged.
+- Stop conditions: static families and the GK construction both read and the bounded harness exhausted with no hit — stop and record the combo count; do not widen the search on your own authority.
+- user-escalation: any use of decrypted content beyond the RE screens it feeds, and any widening of the derivation search, are the user's acts.
+
+## Outputs
+
+- Artefacts: the derivation record — families and combo count tried, hit count, the derivation family that hit, and the password's SHA-256 fingerprint. The password and derived key/IV are never an output.
+- Homes: the record in the title's lane record on the study side; the recovered key stays seat-held only.
+- Formats: the fingerprint as a SHA-256 hex string; counts as plain numbers in the record.
+- Verification: the harness self-test (414 combos, PASS at instrument proving) and the hit's own check — PKCS#7 validity plus UTF-8/UTF-16 printability of the decrypted sample.
+- Failure output: an exhausted-harness record naming every family tried and the combo total, with the dependent screens' verdicts left standing beside it.

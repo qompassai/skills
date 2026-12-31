@@ -82,3 +82,11 @@ Concrete Bevy/Rust sketches: [references/bevy-notes.md](references/bevy-notes.md
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Outputs
+
+- Artefacts: the stillness audit (every never-moving element listed), the rate-class assignment per candidate, and the technique selection with its parameter ranges — as guidance and sketches for the integrating task.
+- Homes: the requesting task's record or the scene's design notes; this skill writes nothing into a game repo (Operating Rule 6).
+- Formats: the audit and assignments as plain lists the integrating task can work from; mechanism detail per references/techniques.md, sketches per references/bevy-notes.md.
+- Verification: the squint test at phone scale — 10 muted seconds in which the eye never rests on one moving thing, and no single element dominates.
+- Failure output: a named dominant element with its amplitude halved, or a class that cannot be budgeted near-free — reported as such, never layered on anyway.

@@ -12,6 +12,7 @@ description: >-
   engineer a game end-to-end, rebuild a title or system clean-room,
   start RE on a new title, or when the request is vague — "study
   this game", "make this ours", "extract and rebuild it".
+compatibility: Requires the project surfaces on primo — game-re-intake, fathom and its extract lane, the reader rungs, the clean-room split, verify tiers, and the night-school tracker — plus a sealed record home per stage.
 metadata:
   category: re-extraction
 ---
@@ -214,3 +215,18 @@ emulate → port → verify → land loop, re-expressed onto the project's
 own surfaces and law under the project's ADAPT-AS-SKILL ruling of
 2026-12-16. GameFrame's documentation and skills prose is CC0 1.0
 and its code Apache-2.0. No upstream text or code is copied here.
+
+## Guardrails
+
+- Preconditions: the title is cleared for intake and one title is in flight at a time — parallel steps run within the one title, never across titles.
+- Forbidden: claiming a stage complete on a plan-scoped definition (completeness is the closure census reconciling every artefact class, with the residual line named); modifying originals; skipping a gate because a later stage is waiting.
+- Stop conditions: a stage whose evidence does not carry its gate label — the pipeline stops at that stage and the gap is named; broker contention yields to the fleet's running RE lanes.
+- user-escalation: §3 determinations, original removal (only at census zero plus pre-flight), and the user's own play verdict are the user's acts; fleet play evidence carries progression.
+
+## Outputs
+
+- Artefacts: per stage — the intake record, census, extraction set, measurements, behaviour specifications, the source-blind build, tiered verification results, and the landing record; a sealed record per stage.
+- Homes: the title's programme record set and the night-school tracker; originals land in primo /mnt/bulk2/originals/<per-game dir>/ and are never modified.
+- Formats: each stage's own document form, with gate evidence labels on every claim.
+- Verification: the gate stack — population-complete decoders, parity evidence per slice, and the closure census reconciling every artefact class before any completeness claim.
+- Failure output: the pipeline stopped at the failing stage with the gap named and the residual line carried in the record — never a later stage's output presented as the missing evidence.

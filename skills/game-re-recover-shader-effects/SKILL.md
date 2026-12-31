@@ -15,9 +15,14 @@ description: >-
   effect must be frozen into deterministic data. Trigger keywords: recover
   shader effect, shader reverse engineering, effect specification, shader RE,
   shader-driven animation.
+compatibility: Requires the fathom shader tools (census_unity_shaders, resolve_unity_shaders, disassemble_shader_bytecode, extract_unity_shaders) over a held title's staged artefacts; engine implementations land in each engine's own tree.
 metadata:
   origin_lane: shader-capability-20261220
-  covers_tools: ["census_unity_shaders", "resolve_unity_shaders", "disassemble_shader_bytecode", "extract_unity_shaders"]
+  covers_tools:
+    - "census_unity_shaders"
+    - "resolve_unity_shaders"
+    - "disassemble_shader_bytecode"
+    - "extract_unity_shaders"
   generated_from: shader-capability programme 2026-12-20 (fathom main da84dcf) + the Maji_Iki §1.11 recovery of record
 ---
 
@@ -139,3 +144,18 @@ parsed-form walk is unproven (its SerializedFiles were not on the
 machine — the walk ships generation-gated and the 0.470 census is
 payload+tail only until its artefacts are staged); operand-level
 text disassembly is the disassembler's named v2, not this rung.
+
+## Guardrails
+
+- Preconditions: the title's shader artefacts are staged and the effect is identified by (file, path_id) plus its bound Materials — never by a bare path_id.
+- Forbidden: presenting decompiled text as the original source (it does not survive shipping and claiming it is fabrication); copying recovered code into any engine tree (the specification crosses, never the code); calling an effect recovered on decompiled text alone without the step-3 signature/reflection cross-check.
+- Stop conditions: a program whose tail does not validate stays metadata-only; where decompiled text and container disagree, the container wins and the disagreement is recorded — never silently resolved.
+- user-escalation: a specification with no oracle is labelled UNVERIFIED; accepting an UNVERIFIED specification for a closure census is the user's call.
+
+## Outputs
+
+- Artefacts: the recovered effect specification — identity, property contract verbatim, stage mathematics per program with keyword-variant deltas, animation behaviour as deterministic mathematics, and the Unrecovered / inferred list.
+- Homes: the title's closure-census record set; the specification is what crosses to the engine author, in the engine's own tree.
+- Formats: the specification as a structured document with one section per workflow step-4 item, each traceable to its evidence (census row, program hash, signature/reflection record).
+- Verification: the step-5 oracle check, named in the specification (recorded oracles, a re-run observation, or a reimplementation against reference captures); no oracle means the specification is labelled UNVERIFIED.
+- Failure output: a metadata-only disposition with its reason for an unvalidated tail, and named Unrecovered items — never an approximation presented as recovered.

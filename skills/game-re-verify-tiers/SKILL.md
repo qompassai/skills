@@ -159,3 +159,18 @@ fuzz-from-real-states protocol. Method re-expressed in project words
 under the project's ADAPT-AS-SKILL ruling of 2026-12-16; GameFrame's
 documentation and skills prose is CC0 1.0 and its code Apache-2.0.
 No upstream text or code is copied here.
+
+## Guardrails
+
+- Preconditions: the compared/excluded state lists are written before any comparing runs; captured states and saves come from the original as staged by intake.
+- Forbidden: counting a case that was not actually compared (a test that checked nothing cannot pass); tuning the reimplementation against the comparison set and then reporting the same set as evidence; excluding a failing case after the fact without naming it in the excluded list with its reason.
+- Stop conditions: a determinism break or a bit-level diff with no ULP diagnosis — stop and diagnose; do not average over it.
+- user-escalation: accepting a known parity gap as shipped behaviour is the user's call, recorded beside the compared-case counts.
+
+## Outputs
+
+- Artefacts: the compared/excluded state lists, the per-tier comparison results with compared-case counts, ULP diagnoses for bit-level diffs, checkpoint-digest determinism results, and fuzz and save-round-trip outcomes.
+- Homes: the slice's verification record beside its build record.
+- Formats: counts and digests as numbers and hashes in the record — a result a machine can re-check, not prose alone.
+- Verification: the compared-case counts themselves are the gate figure; a tier that compared nothing reports zero and fails.
+- Failure output: the failing cases named with their inputs and values, tier by tier — never a summary pass over unlisted failures.

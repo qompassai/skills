@@ -16,6 +16,7 @@ description: >
   serializedfile, monobehaviour values, il2cpp stripped tree recovery,
   monoscript join, mono serialized values, ecma-335 metadata layout,
   clip-export.
+compatibility: Requires primo for the bundle-native crate runs (crate copy of record — the hatch mirror at ~/workspace/bundle-native-20261110/mirror/) with a Rust toolchain; inputs are held titles' Unity bundle artefacts only.
 metadata:
 ---
 
@@ -34,7 +35,7 @@ crate's `DESIGN.md`.
 
 ## Location and shape
 
-- Crate: primo `~/.local/share/pax/bundle-native-20261110/`
+- Crate: primo `~/.local/share/pax/bundle-native-20261110/` (seat retired after landing; the surviving copy of record is the local mirror below)
   (`bundle-native 0.1.0`, `#![forbid(unsafe_code)]`, pure-Rust deps
   `lz4_flex` + `lzma-rs`). Local mirror:
   `~/workspace/bundle-native-20261110/mirror/`.
@@ -350,3 +351,11 @@ Full list with per-item reasons: `RUNG2-REPORT.md`. Headlines:
   underived until a rung takes them.)
   PhysicsManager's 68-byte tail and BuildSettings' post-scene
   tail stay opaque leaves (records partial, never exact).
+
+## Outputs
+
+- Artefacts: the deterministic bundle census, extracted TextAssets, decoded MonoBehaviour values (type-tree, stripped-join, or Mono-layout routes), and the mesh / clip-curve exports, each stamped with the route that produced it.
+- Homes: the title's workdir of record on primo; rung reports beside the crate's record set.
+- Formats: the crate's census and values documents in their stamped forms; exports as glTF/GLB (meshes) and the Cubism clip-curve form.
+- Verification: census totals reconcile against the join totals exactly; differential checks against the AssetRipper oracle where the route of record names them.
+- Failure output: a named refusal or REVIEW item with its reason — an unread class is reported as unread, never silently skipped.

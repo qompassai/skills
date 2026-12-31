@@ -129,3 +129,18 @@ Method re-expressed in project words under the project's
 ADAPT-AS-SKILL ruling of 2026-12-16; GameFrame's documentation and
 skills prose is CC0 1.0 and its code Apache-2.0. No upstream text or
 code is copied here.
+
+## Guardrails
+
+- Preconditions: the slice is bounded and the source artefact version recorded; the specifier and porter are different lanes, and the porter is fresh for this slice.
+- Forbidden: reusing a source-visible lane as the porter; letting the porter read source to answer its own question (questions return as revised contracts); filling an unknown with a guess instead of a named gap; claiming a packet-only boundary where the porter's environment can in practice reach the source — that boundary is procedural and the record says so.
+- Stop conditions: leakage found in the contract at review — the packet is rebuilt before any porter task starts; a verification failure returns as inputs and values, never as source access.
+- user-escalation: scope and licence posture for a title are the determinations of record, not this skill's; this skill governs only how the work is done.
+
+## Outputs
+
+- Artefacts: the behaviour contract (with its evidence ledger, kept separate), the allow-listed hash-manifested packet, the porter's implementation with unknowns as named gaps, and the sealed run record.
+- Homes: contract and ledger in separate homes on the study side; the packet in the porter's fresh workspace; the sealed record in the title's record set.
+- Formats: the contract as a neutral behaviour document; the packet manifest as a hash list every porter input is checked against.
+- Verification: behaviour comparison per game-re-verify-tiers, and the lander's seal — contract revision, packet manifest, verification result and limits, and the boundary's honest class (procedural or packet-only).
+- Failure output: a failed comparison returned as inputs and values to the porter, and a leakage finding that voids the packet — never a quiet contract edit.

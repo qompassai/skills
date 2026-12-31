@@ -15,6 +15,7 @@ description: >
   a container, or extending the mhy1 reader/codecs. Trigger keywords: mhy1,
   mhy0, blk container, decode_mhy1_payload, inspect_mhy1_container, kraken,
   mermaid, selkie, leviathan, oodle, mihoyo container, zzz blocks.
+compatibility: Requires the fathom mhy1 tools on primo (inspect_mhy1_container, decode_mhy1_payload, census_unityfs_clips); no oracle is in the decode loop — ooz serves only as the differential-gate oracle of record.
 ---
 
 # mhy1 Payload Rung — the project .blk reader
@@ -308,3 +309,11 @@ decoded bundles to disk as an intermediate format.
   fixed sample → record it in the rung's record and this skill.
   Anything bytes + gate cannot decide is a named unknown (LZNA
   type 5 is the standing example), never a guessed decode.
+
+## Outputs
+
+- Artefacts: the container index census with its accounting verdicts, and the decoded payload blocks handed to the clip census as in-memory sources.
+- Homes: the title's workdir of record on primo; gate logs beside the rung record.
+- Formats: the census in the tool's structured form; payloads as the decoded bundle bytes the downstream census consumes.
+- Verification: per-block accounting (every block tiled and checked) and the differential gate against ooz as oracle of record — the oracle is never a runtime dependency.
+- Failure output: a named refusal with its reason (unvalidated sub-container, unnamed codec, accounting gap) — never a silently skipped block.

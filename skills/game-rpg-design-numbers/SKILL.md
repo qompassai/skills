@@ -2,6 +2,7 @@
 name: game-rpg-design-numbers
 license: Apache-2.0
 description: RPG systems design for project titles — stats and derived values, XP and level curves, damage formulas, economy sources and sinks, loot tables — expressed as data shapes bound to project content formats and checked by a balance check implemented in Rust. Use when designing or auditing RPG numbers, when a curve or formula needs a stated shape, or when play balance is argued from impressions. Every default number is labelled an unmeasured starting point until project play data replaces it.
+compatibility: Requires a Rust toolchain for the balance check and the title's shipped content data in project content formats; design records and data shapes live in the title's own tree.
 metadata:
 ---
 
@@ -90,3 +91,18 @@ design is *fun* is play and the user's verdict, not the check's.
 - **Silent defaults** — any number in the data without the unmeasured
    label or a measurement provenance is treated as an error by
    review, because it will be quoted as tuned within a week.
+
+## Guardrails
+
+- Preconditions: the system is written as a data shape first, with the formula's shape and justification in the design record, before any number is tuned.
+- Forbidden: quoting an inherited or invented default without the unmeasured-starting-point label; arguing balance from impressions where the balance check can compute the number; a derived value nobody can recompute by hand from the data.
+- Stop conditions: an economy source with no sink, or a loot table whose expected value cannot be computed from the table alone — stop and fix the shape before tuning constants.
+- user-escalation: whether the design is fun is play and the user's verdict, not the check's; the check proves only that the numbers match the design.
+
+## Outputs
+
+- Artefacts: the design record (each system's data shape, formula shapes with justifications, and the stacking decisions), the numbers as data in the title's content formats, and the balance-check report.
+- Homes: the title's own tree — design record beside the content data it governs.
+- Formats: data shapes per references/rpg-data-shapes.md; the balance check's deviations reported by number.
+- Verification: the Rust balance check over the shipped content data — time-to-level, time-to-kill for reference builds, source/sink balance per play hour, loot expected value per encounter and per hour.
+- Failure output: deviations from the design record's stated targets, by number, reconciled in the open — never a tuned constant shipped without its label or measurement provenance.

@@ -15,6 +15,7 @@ description: >
   linked into or shipped with project code. Trigger keywords: assetripper,
   bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables,
   unity asset export rung.
+compatibility: Requires primo under the heavy-compute broker (one global slot), the AssetRipper 2.0.0 binary for the oracle route, and the bundle-native crate for the default route; AssetRipper is GPL-3.0 — tool use against RE material only, never linked or shipped.
 metadata:
 ---
 
@@ -125,7 +126,7 @@ produce or refresh the payloads of record a native result is
 checked against, not as the extraction path itself.
 
 ```bash
-~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh \
+~/.local/share/pax/hatch-archive-20261230/assetripper-r1-20261110/src/assetripper-r1.sh \
   run <time-stop|hypnosis-card-v1|hypnosis-card-v2> [--skip-export] [--skip-payloads]
 ```
 
@@ -142,7 +143,7 @@ renders a collection into one server-side string and throws
 `OutOfMemoryException`; Nisekaiju's largest is 5,852,979 objects):
 
 ```bash
-~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh \
+~/.local/share/pax/hatch-archive-20261230/assetripper-r1-20261110/src/assetripper-r1.sh \
   census-chunked <title> <input-dir>
 ```
 
@@ -265,3 +266,18 @@ audio lengths bit-exact on 13,466 clips across 5 titles, mesh
 triangle soup identical on 154/158 meshes vs this rung's GLBs —
 so the oracle role is now proven well beyond the original three
 titles.
+
+## Guardrails
+
+- Preconditions: the title is held for RE work, staged from its intake copies, and the run is admitted under the primo heavy-compute policy as a gated batch job — not run as an MCP tool call.
+- Forbidden: linking AssetRipper (GPL-3.0) into, or shipping it with, project code; treating oracle payloads as the census of record (since 2026-12-02 the native tally is); running a second heavy job against the broker's one global slot.
+- Stop conditions: any failed file load aborts the run; a census whose identity does not close is reported as not closed, never rounded into a pass.
+- user-escalation: §3 or licence determinations for a title, and any change to the route of record, are the user's acts.
+
+## Outputs
+
+- Artefacts: the deterministic census of every bundle/SerializedFile object (per-collection, per-class, script identities resolved), the UnityProject primary-content export, and the spec-registered payloads of record.
+- Homes: the run's staged output on primo, promoted on completion; payloads beside the census walk they refresh.
+- Formats: the census in its deterministic document form; payloads in their registered per-class forms.
+- Verification: census identity must close (every object accounted for); native results are differentially checked against these payloads under the 2026-12-02 route of record.
+- Failure output: an aborted run with the failing stage named (preflight, load, census, export, payloads) — a partial export is never promoted.

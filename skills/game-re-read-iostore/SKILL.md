@@ -11,6 +11,7 @@ description: >
   remake programme's disassembly rung. Trigger keywords: iostore, utoc,
   ucas, unreal container, TOC version 8, oodle, ooz, chunk extraction,
   iostore rung, extract_iostore_chunks, inspect_iostore_container.
+compatibility: Requires fathom on primo (inspect_iostore_container / extract_iostore_chunks); Oodle blocks additionally require the pinned external ooz decoder behind the ooz_decoder config key — absent decoder means decoder_unavailable, never a faked decode.
 ---
 
 # IoStore Rung
@@ -200,7 +201,22 @@ brief `brief-ikisaw-zen-carrier-rung.md`, 2026-12-19).
   catalog.
 - Evidence: the workstation `~/app`
   (inspect/extract logs, manifests, `verify_extraction.py`, ooz
-  pin + build recipe, gate logs).
+  pin + build recipe, gate logs; seat retired after the D-1650 landing — the rung's live surface is fathom main, per Landing above).
 - Application: `DISASSEMBLY-ADDENDUM.md` in
   `records/`
   — what the rung closed, narrowed, and left UNKNOWN for that title.
+
+## Guardrails
+
+- Preconditions: the .utoc/.ucas pair is staged from a held title and hashed before parsing; the TOC version is v8 (UE 5.x) — any other version is named and stopped on, not parsed by analogy.
+- Forbidden: faking an Oodle decode when the ooz decoder is absent (the verdict is decoder_unavailable); writing any chunk before its BLAKE3 verify passes; treating a partial extraction as a census.
+- Stop conditions: a chunk whose stored hash disagrees with its bytes, a TOC that does not account for the container's bytes, or a compression block of an unnamed kind — stop and record the finding.
+- user-escalation: licence or §3 questions about a title, and any use of extracted material beyond the RE programme, are the user's acts.
+
+## Outputs
+
+- Artefacts: the .utoc parse (chunk directory, compression blocks, chunk metas) and the extracted .ucas chunks, each chunk BLAKE3-verified before write.
+- Homes: the title's extraction home of record on primo, beside the rung's inspect/extract logs and manifests.
+- Formats: chunks in their native bytes under the container's chunk ids; the parse as the rung's structured census.
+- Verification: per-chunk BLAKE3 verify-before-write, and the container accounting — every TOC byte and chunk accounted for.
+- Failure output: decoder_unavailable for Oodle blocks with no ooz decoder, and a named finding for any hash or accounting mismatch — never a partial extraction presented as complete.
