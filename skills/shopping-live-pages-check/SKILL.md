@@ -66,3 +66,18 @@ Start a live web session instead when any of these hold:
 - Otherwise, save the product page's locator with the watch, and write the watch's instructions so each run reads that locator through the cached page reader first, with a stated maximum age, and starts a live web session only on the fallback conditions above.
 - Set that maximum age to the watch's interval in minutes, so a copy older than one interval never counts as a fresh check.
 - Each run reports what it found, or that the check could not be completed and why; a run that cannot execute writes its blocker as its result rather than staying silent.
+
+## Guardrails
+
+- Preconditions: the product and store are the ones the user named, and the page read is the store's own product page for that exact product.
+- Forbidden: reporting a product out of stock or unavailable because a read failed, was blocked, or returned a robot-check or error page — a failed read is missing data, never evidence about the product; constructing a product-page locator instead of using one the user gave, one saved, or one search returned; placing an order or holding stock as part of a check.
+- Stop conditions: no route — structured service, cached page, or live session — yields the store's own page stating the needed fact; the check reports that it could not be completed, and why.
+- user-escalation: creating a recurring watch needs the user's agreement to its product, store, and cadence; sign-in or bot-check steps in a live session are passed with the user, never around them.
+
+## Outputs
+
+- Artefacts: the check answer — the product's current price, stock, or availability as the store's own page states it, naming the store and that its product page was read — and, for a watch, the saved verified locator and watch parameters.
+- Homes: one-time answers land in the reply; watch state lives in the watch record store the host contract names.
+- Formats: the answer quotes the page's own price/stock wording; where a structured offer summary exists it is a lead only, and the page's wording is the contract when they disagree.
+- Verification: the page is confirmed to be the intended product's own page, not a robot check, error page, or different product, and fresh enough for the question (maximum age set by the caller or the watch interval).
+- Failure output: a statement that the check could not be completed and why — never a stock or price claim built on a failed read.

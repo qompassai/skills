@@ -107,3 +107,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `shoppin
 - After a timeout or unclear result, look for an existing order before retrying or switching routes. Confirm success from the merchant's record, with its delivery estimate.
 - For a delivery question, match the tracking reference to the order and report the carrier's latest scan, labelling arrival dates as estimates. A status check does not start ongoing monitoring.
 - Keep the original request's constraints in follow-up turns; drop them only when the user says so or starts a new search.
+
+## Guardrails
+
+- Preconditions: the task is identified (search, recommendation, comparison, or purchase) and what the user needs is understood well enough that results can be verified against it before anything is shown.
+- Forbidden: showing a product whose price, image, or product-page link has not been verified from a real result; inventing a price, merchant, or locator; completing a purchase the user has not approved at its verified total.
+- Stop conditions: no source returns a verifiable result for what the user asked — the search reports that plainly instead of filling the gap with unverified products.
+- user-escalation: the purchase itself, and any spend, is the user's act at the verified figures; asking a clarifying question comes before searching when a wrong guess would waste the search.
+
+## Outputs
+
+- Artefacts: the presented results — real products with verified prices, images, and product-page links, evaluated against what the user needs — and, where the task ends there, the completed purchase at its verified total.
+- Homes: results land in the reply as product presentations; a purchase's confirmation lives with the merchant's order record.
+- Formats: the product presentation built from the sources' own records is the contract — every price and link in it traces to a result actually returned.
+- Verification: each shown product is resolved and checked before showing (right product, current price, working page link); sources are searched in parallel so no single source's gap reads as absence.
+- Failure output: the plain statement that no verifiable result was found, with what was tried — never unverified products filling the gap.

@@ -16,6 +16,7 @@ description: >-
   and will not read. Trigger keywords: spina, spine-transcode,
   spine skeleton, SPN-READ, selftest, census 249/253, spina mcp,
   tools-list, skeleton-tree.
+compatibility: Requires primo — the /opt/spina install of record (the current spina binary, not the stale spine-transcode name beside it) built from qompassai/spina; transcode, census, and verify claims are made only from that install's live surface (tools-list and card) on primo.
 ---
 
 # Spina — Spine transcoder (installed)
@@ -214,3 +215,18 @@ count is treated as a harness defect until reconciliation proves
 otherwise. (This skill's own landing supplied the evidence: an
 ad-hoc shell loop word-split space-bearing filenames and reported
 246/260 against a true 249/253.)
+
+## Guardrails
+
+- Preconditions: the live surface is read from the install of record first (spina tools-list and spina card are cheaper ground truth than any document), and the artefact under work is a Spine skeleton the census says spina reads.
+- Forbidden: driving the stale spine-transcode name beside the current binary and calling it the current surface; claiming a transcode or verify result the installed binary did not produce in this session; editing the census of record to match a run instead of reporting the run against it.
+- Stop conditions: the /opt binary, its specs pair, and the mirror disagree about version or surface — work stops and the disagreement is reported before any transcode claim.
+- user-escalation: replacing or upgrading the /opt install is the user's act; this skill drives the install as it stands.
+
+## Outputs
+
+- Artefacts: transcoded or verified Spine skeleton artefacts, census results over a corpus, and oracle-score reports — each produced by the /opt install of record in the session that reports it.
+- Homes: outputs land in the commissioning task's named home; the install and its specs pair live at primo /opt/spina.
+- Formats: spina tools-list and spina card output are the live surface contract; skeleton artefacts are written in the target Spine format the transcode named.
+- Verification: a transcode is verified by re-reading the output with spina itself, and census counts reconcile against the corpus census of record or the difference is named.
+- Failure output: the artefact class spina will not read, named with the reader's own refusal — never a transcode reported from the stale binary or from another tool's read.

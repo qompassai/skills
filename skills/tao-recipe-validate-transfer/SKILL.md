@@ -24,3 +24,18 @@ Diff source vs target on the axes the recipe depends on: input statistics, label
 ## Verification ladder
 
 Reproduction (Phase A) → small-budget run on target data → full run. Each rung's evidence is recorded before the next is authorised; skipping rungs is a decision the record names, not a default.
+
+## Guardrails
+
+- Preconditions: the source recipe, the source checkpoint, and the source environment's recorded outputs on the fixed probe set are all in hand before Phase A runs.
+- Forbidden: a transfer claim without a Phase A pass; exact-hash-only leakage checks (near-duplicate thresholds are stated in advance and perceptual hashing is used); skipping a verification-ladder rung without the record naming that decision.
+- Stop conditions: Phase A diverges — that is an environment or porting defect, and work stops to fix it before any training; any train/eval hash intersection is found — it is reported with counts and examples before anything proceeds.
+- user-escalation: authorising the full run at the top of the ladder, and accepting a domain gap the report names as material, are the user's decisions on the recorded evidence.
+
+## Outputs
+
+- Artefacts: the Phase A reproduction result against the source environment's recorded outputs, the leakage report (hash-set intersections with counts and examples, near-duplicate thresholds stated), and the domain-gap report — every recipe field bucketed carried unchanged, adapted (old to new, with reason), or dropped.
+- Homes: the domain-gap report is a file in the task record; the other two reports land beside it.
+- Formats: the three reports are the contract — a transfer proceeds up the verification ladder (reproduction, small-budget run, full run) only on their recorded evidence.
+- Verification: each ladder rung's evidence is recorded before the next is authorised; the leakage check is perceptual-hash based, including near-duplicates, never exact-hash only.
+- Failure output: the divergence, intersection, or gap named with its numbers — never a transfer reported validated on a skipped rung.

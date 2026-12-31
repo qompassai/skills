@@ -134,3 +134,18 @@ Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the plat
   gone. Check the index for another list marked with the same page; when
   none exists, offer to delete the page, and delete it only if the user
   agrees.
+
+## Guardrails
+
+- Preconditions: the products to save are ones the user chose, and the target list is an existing matching list, a new list named in the user's words, or the default wishlist.
+- Forbidden: saving a product the user did not choose; saving from the rendered cards file (the list store rejects it — saves go through the resolver's results records); changing the user's long-term memory notes as a side effect of a save; deleting a list except on the user's request.
+- Stop conditions: a supplied product link cannot be opened or reports no product — nothing is saved and the user is told; a save fails — the user hears why, in plain words, and whether a new search can help.
+- user-escalation: removing the linked display page when its last list disappears is offered to the user and done only if the user agrees.
+
+## Outputs
+
+- Artefacts: the named lists themselves — each saved product keeping its image, name, merchant, and price — shown again as product cards without a new search after every change.
+- Homes: the lists live in the host's list store; a linked display page, where one mirrors a list, is kept current with it.
+- Formats: product cards rendered from the resolver's current records are the contract — saved identifiers resolve to current name, merchant, and price at show time.
+- Verification: after any save, remove, or move, each changed list that still exists is shown as cards, and a list deleted by losing its last product is reported as gone.
+- Failure output: the failed save or change with its reason in plain words and whether a new search can help — never a list shown as saved when the store rejected it.

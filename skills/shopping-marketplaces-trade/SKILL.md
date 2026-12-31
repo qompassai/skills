@@ -75,3 +75,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `marketp
 
 - Compare a specialist resale site, a trade-in offer, or a local dealer when authentication, warranty, or convenience matters more than the last increment of price.
 - When the user can wait, watch for a better listing instead of settling for a weak match.
+
+## Guardrails
+
+- Preconditions: the item, its market, and whether the user is buying or selling are settled before any listing is acted on, and value is read from sold listings, not asking prices.
+- Forbidden: paying outside the marketplace's protected payment route; meeting anywhere but a safe public place for an in-person handover; treating an asking price as a valuation; completing a purchase or sale the user has not approved at its final price.
+- Stop conditions: the counterparty pushes payment or handover off the protected route, or the item's condition or identity cannot be verified from the listing evidence — the trade stops and the reason is the report.
+- user-escalation: the purchase, the sale, and any price outside the range the user set are the user's acts, approved at the exact figures before they are taken.
+
+## Outputs
+
+- Artefacts: the valuation (from sold listings), the chosen market, and the completed trade record — listing, agreed price, payment route, and handover — for a buy or a sale.
+- Homes: listings and messages live on the marketplace used; the trade record lands in the commissioning task's record.
+- Formats: the marketplace's own listing and payment records are the contract; prose reports quote their figures, never replace them.
+- Verification: the item and price are re-read from the live listing before completion, and payment is confirmed inside the protected route before handover.
+- Failure output: the stopped trade with its reason (off-route payment push, unverifiable item) — never a trade reported complete on a counterparty's say-so.

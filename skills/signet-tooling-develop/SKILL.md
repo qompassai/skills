@@ -12,6 +12,7 @@ description: >-
   and gates. Trigger keywords: signet, signetd, signetfile,
   signetcert, signetatt, ML-KEM, suite W1, -promoter cert,
   sharks threshold.
+compatibility: Requires primo — the /opt/signet install of record, the qompassai/signet mirror under the primo GH home, and the Rust toolchain with the workspace Cargo.lock pins; signetd state is read and changed only on primo, and an unconfigured signetd invocation starts the daemon, so probes use the recorded routes only.
 ---
 
 # Signet — clean-room PQ crypto tooling
@@ -162,3 +163,18 @@ user ruling conditional on a full-history pre-flight sweep (record
 or RFC vectors). Before touching the repo, check the publication
 pass's current state in the record: if a landing is in flight,
 census and skill work only — hold build-outs and name the hold.
+
+## Guardrails
+
+- Preconditions: the record of record and the spec of record are read before any signet work, and live state is re-derived from primo artefacts — the specs pair and any card are never trusted over the binary and the mirror code.
+- Forbidden: hand-rolled cryptographic primitives (audited RustCrypto crates pinned in Cargo.lock only); KATs written from memory (fetched primary sources only); probing signetd with unknown arguments — an unconfigured invocation starts the daemon; any fallback from a refused suite byte or a failed cert/attestation to a weaker binding.
+- Stop conditions: the /opt install, the mirror, and the record disagree about which build or config shape is live — state work stops and the disagreement is the report.
+- user-escalation: key generation, cert issuance, and any change to what signetd serves are the user's acts; this skill develops and reads the tooling, it does not operate the trust root on its own motion.
+
+## Outputs
+
+- Artefacts: the signet crates and daemon as built, the format artefacts (signetfile/1 envelopes, certs, attestations) the tooling produces, and the live-census refresh in references/ when state is re-derived.
+- Homes: the install lives at primo /opt/signet; source lives in the qompassai/signet mirror on primo; records of record live in the signet programme homes this skill cites.
+- Formats: the signetfile/1 envelope and the stable snake-case RefusalCode set are the machine contracts — a refusal is reported by its code, never paraphrased into a generic error.
+- Verification: KATs from fetched primary sources pass, the workspace builds under #![forbid(unsafe_code)], and any claimed live state is re-probed on primo in the same session.
+- Failure output: the named refusal (suite_refused, suite_unknown, or the failing gate) with its evidence — never a silent fallback or a state claim carried from a stale card.

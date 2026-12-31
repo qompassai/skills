@@ -2,6 +2,7 @@
 name: tao-finetune-run-model
 description: Fine-tune a Hugging Face model with project discipline — research the model's current recommended route before writing code, pass a 1-step smoke gate before any real run, recover from errors with minimal changes, and emit a rerun script that reproduces the run exactly. Use for project fine-tuning work (LoRA/SFT) on primo.
 metadata:
+compatibility: Requires primo for project fine-tuning runs — a brokered GPU under the heavy-compute rules, the model's current Hugging Face documentation and library route read at run time, and the project model-intake gate passed before any model load; checkpoints stay local unless a publish act is separately authorised.
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-finetune-huggingface-model` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Two source behaviours are deliberately NOT carried over: its NGC-container execution route, and its default `push_to_hub=True` — project checkpoints stay local unless a publish act is separately authorised. -->
@@ -81,3 +82,18 @@ general.
 ## Project gates
 
 Model intake first (project model gates before any load); checkpoints land in the task's own tree with hashes; publishing anything to the Hub is a separate authorised act, never a training-script default.
+
+## Guardrails
+
+- Preconditions: the model's current documentation and the library's current recommended route are read before training code is written, model intake has passed, and the 1-step smoke gate has passed end to end before any real run is quoted a GPU budget.
+- Forbidden: the source skill's NGC-container route and any push_to_hub default — project checkpoints stay local unless a publish act is separately authorised; wholesale rewrites after a failure (one minimal change, recorded); training when the cheaper reference route has not been measured for drift.
+- Stop conditions: three minimal changes fail against the same error — work stops and the cause is re-derived from the error, not from the last change; the curated dataset changes after the quote — the quote is void.
+- user-escalation: the quote is approved before the launch, and the launch is a second, separate act; publishing a checkpoint anywhere is separately authorised, never a script default.
+
+## Outputs
+
+- Artefacts: the trained checkpoint with its hashes, the run record (versions pinned, configuration, seed), and the rerun script — exact command, environment, data paths and hashes, and seed — that reproduces the run.
+- Homes: checkpoints land in the task's own tree on primo; nothing is published to the Hub by default.
+- Formats: the rerun script is the reproducibility contract; the quote (configuration plus costed plan, per-epoch preview prompts declared) is the approval contract the launch is checked against.
+- Verification: the smoke gate passed before the run, the epoch was picked on the declared preview prompts' published previews, and the checkpoint loads from its landed home in the same session.
+- Failure output: the failed run's record with its error and the minimal changes tried — never a checkpoint reported from a run whose record cannot re-emit it.

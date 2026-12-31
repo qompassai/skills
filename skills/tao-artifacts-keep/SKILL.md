@@ -22,3 +22,18 @@ One record per run, updated in place, with a **closed status vocabulary**: `queu
 - Artifacts are append-respecting: corrections are dated amendments, never silent rewrites (project rule 13 applies to verdicts recorded here).
 - A job with no spec bundle is a chat act, not a job — fine for small work, and labelled as such.
 - Schemas change by versioning the artifact type, not by quietly adding fields; readers must be able to reject an unknown version loudly.
+
+## Guardrails
+
+- Preconditions: the spec bundle exists before the run it describes — a job with no spec bundle is a chat act and is labelled as such, never retro-fitted with a bundle.
+- Forbidden: a status outside the closed vocabulary; silent rewrites of either artifact (corrections are dated amendments); adding schema fields quietly instead of versioning the artifact type.
+- Stop conditions: a reader meets an unknown artifact version — it rejects loudly and the job's record is not consumed until the version is resolved.
+- user-escalation: changing a schema version, or retiring an artifact type other records depend on, is named to the user before it lands.
+
+## Outputs
+
+- Artefacts: two files per job — the spec bundle (nested, never flat dotted keys: job kind, inputs with paths and hashes, full configuration as data, resource claim, success and failure conditions, the record location it will produce) and the job record (spec reference, times, exact command, log paths, outputs with hashes, failure classification where applicable).
+- Homes: the record location is declared inside the spec bundle before the run; both artifacts live where the bundle says, not in chat.
+- Formats: the fixed schemas and the closed status vocabulary (queued, running, succeeded, failed-infra, failed-program, cancelled, blocked) are the machine contract — downstream tooling reads these mechanically.
+- Verification: a later reader can reconstruct what was asked, what ran, and how it ended from the two artifacts alone; a status outside the vocabulary is a schema violation on sight.
+- Failure output: the job record itself, closed with its failed-infra or failed-program status and classification — never a job that ends without its record updated.

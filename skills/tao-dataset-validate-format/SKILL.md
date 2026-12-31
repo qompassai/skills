@@ -24,3 +24,18 @@ A dataset enters a training or eval pipeline only with a passing validator repor
 ## Adversarial duty
 
 The validator itself gets hostile fixtures: truncated files, swapped fields, off-by-one counts, duplicate keys, plausible-but-wrong values. A validator that has never failed a fixture is assumed not to check anything.
+
+## Guardrails
+
+- Preconditions: the validator exists before the dataset is produced or accepted — the validator is written first, and dataset, validator, and format name version as one unit.
+- Forbidden: claiming conformance a dataset has not passed; describing a dataset produced under one validator version with another version's claims; accepting a dataset on a spot-check or on how it looks.
+- Stop conditions: the validator report carries any failure, or a format promise the validator cannot check is not marked as an unchecked promise in the record — acceptance stops there.
+- user-escalation: retiring a format version that existing datasets cite, or waiving an unchecked promise into a training pipeline, is the user's decision, named in the record.
+
+## Outputs
+
+- Artefacts: the validator itself, and its acceptance report per dataset — validator version, dataset hash, counts checked, failures (must be zero), and the unchecked promises marked as such.
+- Homes: the validator versions with the dataset it specifies, in the dataset's own tree; the acceptance report attaches to the dataset's record.
+- Formats: the validator's mechanical checks are the format contract — required fields and types, ranges and enumerations, cross-field invariants, file-level rules — and conversions ship a loss report naming what the target format cannot express.
+- Verification: the validator has failed its hostile fixtures (truncated files, swapped fields, off-by-one counts, duplicate keys, plausible-but-wrong values) before it is trusted to pass a dataset; counts reconcile by two enumerations.
+- Failure output: the failing checks listed against the dataset — never an acceptance softened into a spot-check or a looks-right.
