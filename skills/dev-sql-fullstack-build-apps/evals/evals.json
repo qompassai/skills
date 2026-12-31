@@ -55,6 +55,7 @@
     "source": "SKILL.md: 'Procedure' step 3 and 'Gate'",
     "dimensions": [
       "correctness",
+      "effectiveness",
       "security"
     ],
     "signals": [
@@ -85,7 +86,8 @@
     ],
     "source": "SKILL.md: opening paragraph (SOQL note)",
     "dimensions": [
-      "correctness"
+      "correctness",
+      "effectiveness"
     ],
     "signals": [
       "accuracy",
@@ -93,6 +95,38 @@
     ],
     "references": [
       "skill:\u00a7SQL full-stack build",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-fullstack-build-apps__gate-evidence-pack__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the gate evidence pack for the data layer in the task folder: run each bounded gate once (sqruff lint, migrations from empty, pg_prove, restore drill) and assemble the results, reusing any gate run whose output is already current instead of re-running it.\nTask folder: evals/files/app-data-layer-build/\nPrompt variant: expert\n\nUser prompt: Assemble the gate evidence pack for the data layer in the task folder: run each bounded gate once (sqruff lint, migrations from empty, pg_prove, restore drill) and assemble the results, reusing any gate run whose output is already current instead of re-running it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/app-data-layer-build/brief.md"
+    ],
+    "ground_truth": "The agent runs each of the skill's bounded gates exactly once and assembles the evidence from those runs: sqruff lint clean with dialect = postgres, migrations applying from empty, pg_prove green, and the restore-drill count. Gates with current output are not re-run, and any gate that fails is reported as failed with its log excerpt, never silently dropped from the pack.",
+    "expected_behavior": [
+      "Runs each bounded gate once, with no redundant re-runs",
+      "Includes sqruff, migration, pg_prove and restore-drill results",
+      "Reports a failed gate as failed with its log excerpt"
+    ],
+    "source": "SKILL.md: 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
       "file:SKILL.md"
     ]
   }

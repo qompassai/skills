@@ -3,6 +3,8 @@ name: dev-sql-tdd-drive-development
 description: >-
   Drive PostgreSQL schema change test-first: a failing pgTAP test specifies the contract increment, the migration is the minimum GREEN that passes it, and schema refactoring happens only under a green suite. Use when adding a column, constraint, table, or query contract, fixing a schema defect, or refactoring a schema, and the work should be led by tests. Trigger keywords: TDD, red-green-refactor, failing test first, pgTAP, migration, schema-first.
 license: MIT
+compatibility: >-
+  Requires PostgreSQL on Linux with pgTAP/pg_prove and sqruff for the gates; every cycle runs against a throwaway database built from the current migrations, and both the RED failure and the GREEN pass are observed, never assumed.
 metadata:
   origin_lane: language-skills-programme-20261229
 ---
@@ -104,3 +106,8 @@ loads when a cycle turns on a contract ruling.
   test that contradicts the intended contract is a design
   question to surface, not an obstacle to remove.
 
+## Outputs
+
+- Artefact: the test-first schema change: the failing pgTAP test that specified the contract increment, the minimum migration that turned it green with its undo and up/down test, landed in the project tree the procedure names.
+- Verification: the observed RED run (the test failing for the right reason, before the migration) and the GREEN pg_prove pass after it, plus sqruff lint clean; a change with no RED run on the record was not test-driven and is reported as such.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

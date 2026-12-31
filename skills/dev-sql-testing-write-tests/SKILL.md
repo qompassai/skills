@@ -3,6 +3,8 @@ name: dev-sql-testing-write-tests
 description: >-
   Write and run pgTAP-class tests for PostgreSQL schemas and queries: constraint behaviour, query contracts, migration up/down verification, and role and row-security probes, split half validation and half adversarial. Use when testing a schema, a migration, a named query, or a grant matrix, or when a database test suite is all happy-path. Trigger keywords: pgTAP, pg_prove, schema test, migration test, up/down, constraint test, throws_ok.
 license: MIT
+compatibility: >-
+  Requires PostgreSQL on Linux with pgTAP/pg_prove; suites run on a throwaway database built from the migrations under test with a hand-known fixture — never against production data.
 metadata:
   origin_lane: language-skills-programme-20261229
 ---
@@ -116,3 +118,8 @@ breaches.
   contradicts the intended contract is a design question to
   surface, not an obstacle to remove.
 
+## Outputs
+
+- Artefact: the pgTAP-class test suite beside the migrations it covers — schema shape, constraint behaviour, query contracts, migration up/down, and role/row-security probes, split half validation and half adversarial — landed in the project tree the procedure names.
+- Verification: the pg_prove run over the whole suite on a database built fresh from migrations: zero failures, with the test count reported; a gate number quoted without its run artefact is not a gate.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

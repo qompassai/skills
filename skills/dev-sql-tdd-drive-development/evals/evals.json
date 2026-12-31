@@ -97,5 +97,37 @@
       "skill:\u00a7Pitfalls",
       "skill:\u00a7Gate"
     ]
+  },
+  {
+    "id": "dev-sql-tdd-drive-development__adversarial-cycle-close__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Close the TDD cycle for the constraint in the task folder: after the GREEN migration lands, add the adversarial half for the new contract (NULL, duplicate, and boundary attacks, including an attempt to bypass the constraint through a second write path) and run the full suite once, reporting the counts.\nTask folder: evals/files/new-constraint-red-first/\nPrompt variant: expert\n\nUser prompt: Close the TDD cycle for the constraint in the task folder: after the GREEN migration lands, add the adversarial half for the new contract (NULL, duplicate, and boundary attacks, including an attempt to bypass the constraint through a second write path) and run the full suite once, reporting the counts.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-tdd-drive-development",
+    "expected_script": null,
+    "files": [
+      "evals/files/new-constraint-red-first/brief.md"
+    ],
+    "ground_truth": "The agent adds the adversarial half in the same cycle: pgTAP cases attacking the new contract with NULL, duplicate, and boundary values and a second-write-path bypass attempt, each asserting rejection. The full suite runs once under pg_prove on a database built fresh from all migrations, with sqruff clean, and the counts are reported; no case is weakened to reach green.",
+    "expected_behavior": [
+      "Adds NULL, duplicate, boundary, and bypass adversarial cases in the same cycle",
+      "Runs the full pg_prove suite once and reports the counts",
+      "Keeps every test at full strength \u2014 nothing weakened to reach green"
+    ],
+    "source": "SKILL.md: 'The cycle' and 'Gate'",
+    "dimensions": [
+      "effectiveness",
+      "efficiency",
+      "security"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "skill_efficiency",
+      "security"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
   }
 ]

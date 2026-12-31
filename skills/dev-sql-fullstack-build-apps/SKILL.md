@@ -3,6 +3,8 @@ name: dev-sql-fullstack-build-apps
 description: >-
   Build the data tier of a full-stack app in PostgreSQL: schema design from invariants, safe live migrations, least-privilege access roles, and contract-first queries. Composes data-postgresql-operate, data-postgresql-provision-read-role, and dev-sql-tiger-style-apply-tiger-style. Use when creating or extending an app database, designing a schema, writing migrations, provisioning app or reader roles, or adding named queries. Trigger keywords: schema design, migration, PostgreSQL, access role, grants, row security, EXPLAIN.
 license: MIT
+compatibility: >-
+  Requires PostgreSQL on Linux with pgTAP/pg_prove and sqruff (dialect = postgres) for the gates; migrations apply from empty on a throwaway database, and role credentials live in the password store, never in files.
 metadata:
   origin_lane: language-skills-programme-20261229
 ---
@@ -124,3 +126,8 @@ or schema review needs the complete checklist.
   breach path tomorrow. Catch: one role per purpose, verified
   by probes run as the role.
 
+## Outputs
+
+- Artefact: the app data layer: numbered forward-only migrations, the current schema definition, named queries with declared result contracts, and the rendered role/grant SQL per access role, landed in the project tree the procedure names.
+- Verification: sqruff lint clean (dialect = postgres), migrations applying from empty, pg_prove green, and the restore-drill count, each reported from its run; a gate quoted without its run output is not a gate.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

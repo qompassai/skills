@@ -15,6 +15,8 @@ description: >-
   version. Use when writing or reviewing a warp service, a Filter
   chain, a rejection handler, or a warp::test test. Trigger keywords:
   warp, Filter, rejection, warp::test, web service, hyper.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins warp =0.4.4 with the server and test features, and headless tests exercise filters through warp::test with no server started, under the project build gates.
 ---
 
 # Warp — composable web services (core/surface web-service)
@@ -199,3 +201,9 @@ Load this body first; open references on demand.
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "warp" returns
   `dev-rust-warp-work-on`.
+
+## Outputs
+
+- Artefact: the Warp change in the core/surface shape, with the surface crate alone pinning warp =0.4.4, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless warp::test tests, plus the core-purity grep (zero warp/tokio/serde hits in the core crate's dependencies); a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

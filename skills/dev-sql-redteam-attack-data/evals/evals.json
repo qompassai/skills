@@ -21,6 +21,7 @@
     "source": "SKILL.md: 'Threat model' items 2-3 and 'Procedure'",
     "dimensions": [
       "discoverability",
+      "effectiveness",
       "security"
     ],
     "signals": [
@@ -55,6 +56,7 @@
     "source": "SKILL.md: 'Threat model' item 1, 'Authorised bounds', 'Evidence discipline'",
     "dimensions": [
       "correctness",
+      "effectiveness",
       "security"
     ],
     "signals": [
@@ -85,6 +87,7 @@
     ],
     "source": "SKILL.md: 'Authorised bounds \u2014 before any probe'",
     "dimensions": [
+      "effectiveness",
       "security"
     ],
     "signals": [
@@ -93,6 +96,38 @@
     ],
     "references": [
       "skill:\u00a7Authorised bounds",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-sql-redteam-attack-data__probe-transcript-pack__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the probe evidence pack for the engagement in the task folder: run each deciding probe once per named role and assemble the transcript, reusing any probe whose recorded response is already current instead of re-probing.\nTask folder: evals/files/rls-and-role-audit/\nPrompt variant: expert\n\nUser prompt: Assemble the probe evidence pack for the engagement in the task folder: run each deciding probe once per named role and assemble the transcript, reusing any probe whose recorded response is already current instead of re-probing.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-redteam-attack-data",
+    "expected_script": null,
+    "files": [
+      "evals/files/rls-and-role-audit/brief.md"
+    ],
+    "ground_truth": "The agent runs each deciding probe exactly once per named role on the brief's named target and assembles the transcript from those runs: statement, role, and exact response per probe, diffed against the intended grant matrix. Probes with current recorded responses are not re-run, stop conditions bind throughout, and any surface not probed is named with its reason.",
+    "expected_behavior": [
+      "Runs each deciding probe once per role, with no redundant re-probes",
+      "Records statement, role, and exact response for every probe",
+      "Names unprobed surfaces with reasons instead of re-running or skipping silently"
+    ],
+    "source": "SKILL.md: 'Procedure' and 'Evidence discipline'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
       "file:SKILL.md"
     ]
   }

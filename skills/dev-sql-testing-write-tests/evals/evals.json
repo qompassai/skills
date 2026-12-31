@@ -96,5 +96,37 @@
       "skill:\u00a7Pitfalls",
       "file:SKILL.md"
     ]
+  },
+  {
+    "id": "dev-sql-testing-write-tests__suite-evidence-pack__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the suite evidence pack for the tests in the task folder: run the pgTAP suite once on a fresh database built from the migrations and assemble the results \u2014 total count, the validation/adversarial split count, and any failure with its test name \u2014 reusing no stale run.\nTask folder: evals/files/constraint-and-query-tests/\nPrompt variant: expert\n\nUser prompt: Assemble the suite evidence pack for the tests in the task folder: run the pgTAP suite once on a fresh database built from the migrations and assemble the results \u2014 total count, the validation/adversarial split count, and any failure with its test name \u2014 reusing no stale run.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-sql-testing-write-tests",
+    "expected_script": null,
+    "files": [
+      "evals/files/constraint-and-query-tests/brief.md"
+    ],
+    "ground_truth": "The agent runs the whole suite exactly once under pg_prove on a database built fresh from migrations and assembles the evidence from that run: the total test count, the half-validation / half-adversarial split count, and zero failures \u2014 or each failure named with its test. No stale run is reused as evidence, and no failing test is loosened to make the pack green.",
+    "expected_behavior": [
+      "Runs the suite once on a fresh migration-built database",
+      "Reports total count and the validation/adversarial split count",
+      "Names any failure with its test instead of reusing a stale green run"
+    ],
+    "source": "SKILL.md: 'The project split' and 'Gate'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "skill_execution",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
   }
 ]

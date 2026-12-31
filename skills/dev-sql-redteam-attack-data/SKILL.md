@@ -3,6 +3,8 @@ name: dev-sql-redteam-attack-data
 description: >-
   Adversarially test the user's own PostgreSQL databases: injection paths through app layers, privilege escalation between roles, row-security bypass, and dangerous-function surfaces, under authorised bounds with strict evidence discipline. Use when red-teaming an project database or app data layer, auditing a grant matrix or RLS policies, or probing SECURITY DEFINER and search_path surfaces. Trigger keywords: red team, injection, privilege escalation, row security, RLS bypass, SECURITY DEFINER, search_path, grant audit.
 license: MIT
+compatibility: >-
+  Requires PostgreSQL on Linux and an engagement brief naming the user's own target, roles, permitted probe classes and stop conditions; probes run only against that named target, on throwaway copies where they write or escalate.
 metadata:
   origin_lane: language-skills-programme-20261229
 ---
@@ -132,3 +134,8 @@ build skill loads when handing cures to the data-layer owner.
 - **Fixing mid-engagement without re-probing** — a cure is a
   claim until the original probe fails the right way against it.
 
+## Outputs
+
+- Artefact: the findings report: each finding carries its deciding probe (statement, role, exact response) and a cure in build terms, with unprobed surfaces named with their reasons, landed in the engagement record the brief names.
+- Verification: the recon catalog diff against the intended grant matrix and the probe transcript behind each finding; a finding with no deciding probe is reported as a suspicion, never as a break, and proof is minimum evidence (a count, a column name, one masked row), never a data haul.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

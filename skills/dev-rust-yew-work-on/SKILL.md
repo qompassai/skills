@@ -13,6 +13,8 @@ description: >-
   reviewing a Yew app, a function component, html! markup, or an SSR
   render. Trigger keywords: yew, function component, html!, ServerRenderer,
   SSR, hydration, wasm frontend.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins yew =0.23.0 with the ssr feature, and headless tests render through the ServerRenderer SSR route on non-wasm targets under the project build gates.
 ---
 
 # Yew — the project web-app contract
@@ -146,3 +148,9 @@ Load this body first; open references on demand.
   must-fail control TRIPPED.
 - the tool: catalogue validation PASS, wrong-hash refusal control
   TRIPPED.
+
+## Outputs
+
+- Artefact: the Yew change in the core/surface shape, with the surface crate alone pinning yew =0.23.0, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless ServerRenderer SSR tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

@@ -12,6 +12,8 @@ description: >-
   reviewing a use of the zeroize crate, or when a secret's lifetime
   is extended, copied, or moved. Read-only audit: findings and fixes
   are reported, audited code is not modified by the audit.
+compatibility: >-
+  Requires cargo/rustc on Linux and a compiled target for compiler-level findings: LLVM IR or assembly compared across optimisation levels; a source-only review is reported as partial, never as a compiler-level clearance.
 ---
 
 # Zeroize audit — a wipe you cannot prove in the binary did not happen
@@ -135,3 +137,9 @@ upgraded in the summary.
   alone fails the gate and is re-issued as partial.
 - The audit record names the toolchain and optimisation levels the
   IR was produced under.
+
+## Outputs
+
+- Artefact: the audit report: the secret inventory table with every row ending in a disposition (wiped-verified / finding / not-a-secret-with-reason), and each finding naming its class, its evidence, and a concrete fix shape; the audited code is not modified by the audit.
+- Verification: every confirmed compiler-level claim cites its LLVM IR or assembly artefact, produced under the toolchain and optimisation levels the report names; a claim resting on source reading alone is re-issued as partial, never as a clearance.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.
