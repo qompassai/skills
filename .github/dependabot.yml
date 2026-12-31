@@ -1,0 +1,9 @@
+# Dependency updates for this repository.
+# The root npm package.json is the repository's only dependency manifest;
+# Dependabot watches it for updates.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
