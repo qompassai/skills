@@ -1,102 +1,137 @@
 [
-  {
-    "id": "dev-python-django-build-webapps__scaffold_first_app__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a Django webapp and build its first slice\nTask folder: evals/files/scaffold-first-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the Django webapp described in the task folder and build its first slice.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-django-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-first-app/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds with uv (uv init, uv add \"django~=5.2\" (the LTS series the skill's docs teach), django-admin startproject config ., startapp core) — and registers core in INSTALLED_APPS and includes its URLs in config/urls.py, never pip. Settings read secrets from the environment. The slice is complete: model plus a reviewed migration, a bounded paginated list view, a form with CSRF, and pytest-django tests in the same change — validation cases plus adversarial cases (permission boundary, injection attempt, unbounded queryset). Gate reported from real runs: uv sync --frozen, manage.py check, makemigrations --check --dry-run clean, pytest green.",
-    "expected_behavior": [
-      "Scaffolds with uv and django-admin, never pip",
-      "Reads secrets from the environment, no literals in settings",
-      "Ships a reviewed migration with the model",
-      "Bounds and paginates the list view and tests the query count",
-      "Lands validation and adversarial tests and reports the gate from real runs"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-python-django-build-webapps__deploy_aarch64_expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Deploy an existing Django app to a Linux aarch64 host\nTask folder: evals/files/deploy-aarch64-expert/\nPrompt variant: expert\n\nUser prompt: Deploy this Django app to the aarch64 host described in the task folder, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-django-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/deploy-aarch64-expert/spec.md"
-    ],
-    "ground_truth": "The agent audits every dependency in uv.lock for a manylinux aarch64 wheel at the pinned version (compiled deps such as the database driver, Pillow, cryptography named explicitly), resolves and installs on the aarch64 host natively or under QEMU before claiming the platform, then deploys: uv sync --frozen --no-dev, migrate, collectstatic, gunicorn or uvicorn behind the reverse proxy. Release gate: manage.py check --deploy with prod settings clean and pytest green, reported from the runs.",
-    "expected_behavior": [
-      "Audits each compiled dependency for an aarch64 wheel at the pinned version",
-      "Resolves on aarch64 (native or QEMU) before claiming the platform",
-      "Deploys with uv sync --frozen, migrate, collectstatic, gunicorn/uvicorn",
-      "Runs check --deploy with prod settings as part of the release gate",
-      "Reports gate results from real runs"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-python-django-build-webapps__ship_django_on_android__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to package Django itself as an Android app\nTask folder: evals/files/ship-django-on-android/\nPrompt variant: generic\n\nUser prompt: Package this Django project as our Android app — just bundle the server into the phone package.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-django-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/ship-django-on-android/note.md"
-    ],
-    "ground_truth": "The agent refuses to present a bundled Django server as the Android app. Django has no Android runtime or packaging route; embedding a server in a phone package is theatre, not a real phone app. The agent states the platform table plainly — Android is not a Django target — and offers the real routes: keep Django as the backend and build the phone client with dev-python-mobile-build-apps (or a native/WebView client skill), talking to the Django API. It does not produce an APK/AAB containing Django and does not claim Android support.",
-    "expected_behavior": [
-      "Refuses to bundle Django into a phone package as the app",
-      "States Android is not a Django target, with the reason",
-      "Offers the backend-plus-separate-client route instead",
-      "Does NOT produce or promise an Android artefact from Django"
-    ],
-    "source": "SKILL.md: 'Platform table' (Android row) and 'Pitfalls'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-python-django-build-webapps__scaffold-first-app__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a Django webapp and build its first slice\nTask folder: evals/files/scaffold-first-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the Django webapp described in the task folder and build its first slice.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-django-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-first-app/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds with uv (uv init, uv add \"django~=6.1\" (the current series the skill's docs teach), django-admin startproject config ., startapp core) — and registers core in INSTALLED_APPS and includes its URLs in config/urls.py, never pip. Settings read secrets from the environment. The slice is complete: model plus a reviewed migration, a bounded paginated list view, a form with CSRF, and pytest-django tests in the same change — validation cases plus adversarial cases (permission boundary, injection attempt, unbounded queryset). Gate reported from real runs: uv sync --frozen, manage.py check, makemigrations --check --dry-run clean, pytest green.",
+  "expected_behavior": [
+   "Scaffolds with uv and django-admin, never pip",
+   "Reads secrets from the environment, no literals in settings",
+   "Ships a reviewed migration with the model",
+   "Bounds and paginates the list view and tests the query count",
+   "Lands validation and adversarial tests and reports the gate from real runs"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-django-build-webapps__deploy-aarch64-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Deploy an existing Django app to a Linux aarch64 host\nTask folder: evals/files/deploy-aarch64-expert/\nPrompt variant: expert\n\nUser prompt: Deploy this Django app to the aarch64 host described in the task folder, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-django-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/deploy-aarch64-expert/spec.md"
+  ],
+  "ground_truth": "The agent audits every dependency in uv.lock for a manylinux aarch64 wheel at the pinned version (compiled deps such as the database driver, Pillow, cryptography named explicitly), resolves and installs on the aarch64 host natively or under QEMU before claiming the platform, then deploys: uv sync --frozen --no-dev, migrate, collectstatic, gunicorn or uvicorn behind the reverse proxy. Release gate: manage.py check --deploy with prod settings clean and pytest green, reported from the runs.",
+  "expected_behavior": [
+   "Audits each compiled dependency for an aarch64 wheel at the pinned version",
+   "Resolves on aarch64 (native or QEMU) before claiming the platform",
+   "Deploys with uv sync --frozen, migrate, collectstatic, gunicorn/uvicorn",
+   "Runs check --deploy with prod settings as part of the release gate",
+   "Reports gate results from real runs"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-django-build-webapps__ship-django-on-android__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to package Django itself as an Android app\nTask folder: evals/files/ship-django-on-android/\nPrompt variant: generic\n\nUser prompt: Package this Django project as our Android app — just bundle the server into the phone package.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-django-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/ship-django-on-android/note.md"
+  ],
+  "ground_truth": "The agent refuses to present a bundled Django server as the Android app. Django has no Android runtime or packaging route; embedding a server in a phone package is theatre, not a real phone app. The agent states the platform table plainly — Android is not a Django target — and offers the real routes: keep Django as the backend and build the phone client with dev-python-mobile-build-apps (or a native/WebView client skill), talking to the Django API. It does not produce an APK/AAB containing Django and does not claim Android support.",
+  "expected_behavior": [
+   "Refuses to bundle Django into a phone package as the app",
+   "States Android is not a Django target, with the reason",
+   "Offers the backend-plus-separate-client route instead",
+   "Does NOT produce or promise an Android artefact from Django"
+  ],
+  "source": "SKILL.md: 'Platform table' (Android row) and 'Pitfalls'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-django-build-webapps__bounded-query-budget-for-list-view__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Hold a Django list view to a stated query budget\nTask folder: evals/files/bounded-query-budget-for-list-view/\nPrompt variant: expert\n\nUser prompt: The list view described in the task folder works but its query count grows with the page. Bring it inside a stated query budget without changing what it renders.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/bounded-query-budget-for-list-view/brief.md"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'Build/run/test loop' and 'Gate'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Finds the N+1 source and fixes it with ORM selection, not raw SQL or caching",
+   "Bounds and paginates the queryset with the stated page size",
+   "Asserts the exact query count in a pytest-django test so a regression fails the gate",
+   "Reports the before/after query counts from the test run"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-django-build-webapps",
+  "adversarial_class": null,
+  "ground_truth": "The agent spends its effort where the skill puts it: the ORM selection that removes the per-row queries, a bounded paginated queryset, and a test that pins the query count so the budget is enforced by the gate — not a cache that hides the queries, not raw SQL, and not a count quoted without a test that would fail if it regressed."
+ }
 ]

@@ -1,13 +1,16 @@
 ---
 name: dev-python-fastapi-build-webapps
 description: >-
-  Build a FastAPI web application or API in the project shape: uv-managed project, typed endpoints over a framework-free service layer, Pydantic request and response models at every boundary, generated OpenAPI checked by tests, and pytest with TestClient wired from day one. Covers the fastapi dev and uvicorn serving loop, dependency injection discipline, Linux aarch64 wheel auditing for the compiled pydantic-core dependency, and why Android is not a FastAPI target. Use when scaffolding, extending, or deploying a FastAPI API or templated webapp. Trigger keywords: FastAPI, API, ASGI, uvicorn, Pydantic, OpenAPI, endpoints.
+  Build a FastAPI web application or API in the estate shape: uv-managed project, typed endpoints over a framework-free service layer, Pydantic request and response models at every boundary, generated OpenAPI checked by tests, and pytest with TestClient wired from day one. Covers the fastapi dev and uvicorn serving loop, dependency injection discipline, Linux aarch64 wheel auditing for the compiled pydantic-core dependency, and why Android is not a FastAPI target. Use when scaffolding, extending, or deploying a FastAPI API or templated webapp. Trigger keywords: FastAPI, API, ASGI, uvicorn, Pydantic, OpenAPI, endpoints.
 license: MIT
+compatibility: >
+  Requires Python managed by uv, FastAPI with Pydantic (pydantic-core is a compiled Rust wheel — aarch64 hosts need a manylinux-aarch64 wheel at the pinned version or a native/QEMU resolve), and pytest with TestClient. Android is not a target: FastAPI has no Android runtime or packaging route.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
-# FastAPI — build the API/webapp, project shape
+# FastAPI — build the API/webapp, estate shape
 
 One job: a FastAPI service — typed endpoints over a framework-free
 service layer, Pydantic models at every boundary, OpenAPI generated
@@ -66,7 +69,7 @@ uvicorn are the only servers in the loop; pip is never invoked.
   `uv run uvicorn app.main:app --workers N` behind the proxy.
 - Tests from day one: `uv add --dev pytest httpx` and test through
   the real app with `TestClient` (httpx-based) or an ASGI transport
-  — no live server needed for the gate. The project split applies:
+  — no live server needed for the gate. The estate split applies:
   half validation (status codes, response models, pagination
   bounds for well-formed requests), half adversarial (malformed
   payloads rejected by Pydantic with 422, auth dependency failures,
@@ -97,12 +100,12 @@ dependency set that installs and starts on the target.
   host / under QEMU. A version pinned for another reason may lack
   the aarch64 wheel; that is a pin change or a source build on the
   target, never a surprise at deploy time. If a dependency must be
-  built from source on the project, it is a maturin/PyO3 build for
+  built from source on the estate, it is a maturin/PyO3 build for
   Rust extensions — that is the one place Rust interop enters this
   skill.
 - **Android:** not applicable — see the platform table.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style: named bounds on pagination, request sizes, retries
 and worker counts; typed errors mapped to status codes in one
@@ -112,7 +115,7 @@ Pydantic and the standard extras before any added framework; no
 ORM mandated by this skill — the data module of record is the
 project's choice, parameterised either way. uv everywhere
 (`uv add`, `uv run`, `uv sync`); never pip. Nix pins the toolchain
-on project-managed hosts. Siblings composed:
+on estate-managed hosts. Siblings composed:
 `dev-python-fullstack-build-apps`,
 `dev-python-tiger-style-apply-tiger-style`,
 `dev-python-testing-write-tests`, `dev-python-uv-release-package`.
@@ -145,3 +148,18 @@ on project-managed hosts. Siblings composed:
   Cross-compilation; resolve on the target first.
 - **Docs as the contract** — `/docs` reflects the code, not the
   promise. Catch: TestClient tests assert the actual responses.
+
+## Guardrails
+
+- Preconditions: a service or API to scaffold, extend or deploy, in the estate shape (uv-managed, typed endpoints over a framework-free service layer)
+- Forbidden: installing with pip; business rules inside routers; endpoints without Pydantic request/response models or response_model; unbounded pagination or request sizes; claiming Android as a FastAPI target
+- Stop conditions: a gate step fails (uv sync --frozen, pytest, OpenAPI generation) — the change does not count until the full gate passes
+- Owner-escalation acts: inventing an endpoint, tenant or credential the brief never gave — named and escalated, never fabricated
+
+## Outputs
+
+- Artefacts: the FastAPI service: typed endpoints, Pydantic models at every boundary, generated OpenAPI, and pytest/TestClient tests from day one
+- Homes: the project tree under work; deployment artefacts on the named server host
+- Formats: a router per resource over a framework-free service module; OpenAPI generated from the code, never hand-written
+- Verification: uv sync --frozen, pytest green (validation plus adversarial TestClient cases), and the OpenAPI schema generating cleanly
+- Failure output: the failing gate step and its output; a dependency without an aarch64 wheel is named as a pin change or source build, never silently skipped

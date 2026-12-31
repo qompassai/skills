@@ -1,17 +1,20 @@
 ---
 name: dev-python-django-build-webapps
 description: >-
-  Build a Django web application in the project shape: uv-managed project, django-admin scaffold, one app package per domain area, environment-read settings, ORM-only parameterised data access, and pytest-django tests wired from day one. Covers the dev loop, migrations, the gunicorn/uvicorn and waitress serving routes, Linux aarch64 dependency-wheel auditing, and why Android is not a Django target. Use when scaffolding, extending, or deploying a Django webapp or server-rendered site. Trigger keywords: Django, webapp, django-admin, ORM, migrations, templates, gunicorn.
+  Build a Django web application in the estate shape: uv-managed project, django-admin scaffold, one app package per domain area, environment-read settings, ORM-only parameterised data access, and pytest-django tests wired from day one. Covers the dev loop, migrations, the gunicorn/uvicorn and waitress serving routes, Linux aarch64 dependency-wheel auditing, and why Android is not a Django target. Use when scaffolding, extending, or deploying a Django webapp or server-rendered site. Trigger keywords: Django, webapp, django-admin, ORM, migrations, templates, gunicorn.
 license: MIT
+compatibility: >
+  Requires Python managed by uv, Django on the current series the skill teaches, and pytest-django; serving hosts are Linux (x86_64 or aarch64 with wheels audited at the pinned versions) or Windows via waitress. Android is not a target: Django has no Android runtime or packaging route.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
-# Django — build the webapp, project shape
+# Django — build the webapp, estate shape
 
 One job: a server-rendered Django web application — models, views,
 templates, forms, admin, and tests wired from day one — managed
-with uv, written to the project Python standard. This skill composes
+with uv, written to the estate Python standard. This skill composes
 `dev-python-fullstack-build-apps` for the general app shape and
 `dev-python-tiger-style-apply-tiger-style` for the code standard;
 it replaces neither. Django is a server framework: the artefact is
@@ -31,14 +34,14 @@ platform table below says exactly where that service runs.
 
 ```bash
 uv init myapp && cd myapp
-uv add "django~=5.2"
+uv add "django~=6.1"
 uv run django-admin startproject config .
 uv run python manage.py startapp core
 ```
 
-The scaffold pins the 5.2 LTS series (`django~=5.2`) — the
+The scaffold pins the 6.1 series (`django~=6.1`, 6.1.4 at re-distill) — the
 series this skill's distilled docs teach (see
-`references/framework-docs.md`, docs_version 5.2). An
+`references/framework-docs.md`, docs_version 6.1). An
 unpinned `uv add django` installs whatever the current
 series is, which is not the series the docs describe.
 
@@ -89,7 +92,7 @@ SECURE_HSTS_PRELOAD = True
 
 Pin Python in `pyproject.toml`
 (`requires-python`) and let uv own the environment; pip is never
-invoked directly anywhere in the project Python workflow.
+invoked directly anywhere in the estate Python workflow.
 
 ## Build/run/test loop
 
@@ -102,7 +105,7 @@ invoked directly anywhere in the project Python workflow.
   `DJANGO_SETTINGS_MODULE` set in `pytest.ini`/`pyproject.toml`,
   and `uv run pytest` as the loop gate. Django's own test runner
   (`manage.py test`) is the fallback where pytest-django does not
-  fit. The project split applies — half validation (views return
+  fit. The estate split applies — half validation (views return
   the right status, template and body for good input; forms accept
   valid data; queries are bounded), half adversarial (permission
   and auth boundaries, CSRF on every mutating view, injection via
@@ -134,7 +137,7 @@ on.
 - **Android:** not applicable — see the platform table. Do not
   embed Django in a phone package.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style applies to every module: explicit bounds on querysets,
 pagination and retries; typed, named errors at service boundaries;
@@ -144,7 +147,7 @@ serves the brief. uv everywhere — `uv add`, `uv run`, `uv sync`;
 never pip, never a hand-made virtualenv. Where a hot path genuinely
 needs Rust, expose it as a Python extension built with maturin and
 call it from a service module, keeping Django itself framework-
-pure. Nix pins the toolchain where the host is project-managed.
+pure. Nix pins the toolchain where the host is estate-managed.
 Sibling skills composed: `dev-python-fullstack-build-apps`,
 `dev-python-tiger-style-apply-tiger-style`,
 `dev-python-testing-write-tests`, `dev-python-uv-release-package`.
@@ -182,3 +185,18 @@ Sibling skills composed: `dev-python-fullstack-build-apps`,
   dependency without an aarch64 wheel fails at deploy time. Catch:
   resolve and install on aarch64 (native or QEMU) before claiming
   the platform.
+
+## Guardrails
+
+- Preconditions: a webapp to scaffold, extend or deploy, in the estate shape (uv-managed, one app package per domain area)
+- Forbidden: installing with pip; secrets as literals in settings; raw SQL or string-built queries where the ORM expresses the access; claiming Android as a Django target
+- Stop conditions: a gate step fails (uv sync --frozen, manage.py check, makemigrations --check --dry-run, pytest) — the change does not count until the full gate passes
+- Owner-escalation acts: choosing a serving route or a database the brief never named — surfaced to the Owner, never invented
+
+## Outputs
+
+- Artefacts: the Django project: models with reviewed migrations, views/templates/forms, admin wiring, and pytest-django tests from day one
+- Homes: the project tree under work; deployment artefacts on the named server host
+- Formats: environment-read settings, ORM-only parameterised data access, bounded paginated list views
+- Verification: uv sync --frozen, manage.py check, makemigrations --check --dry-run clean, pytest green — and check --deploy with production settings for a release
+- Failure output: the failing gate step and its output; a platform not actually resolved on (aarch64) is reported as untested for that platform

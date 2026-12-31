@@ -1,102 +1,137 @@
 [
-  {
-    "id": "dev-python-fastapi-build-webapps__scaffold_first_endpoints__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a FastAPI service and build its first endpoints\nTask folder: evals/files/scaffold-first-endpoints/\nPrompt variant: generic\n\nUser prompt: Scaffold the FastAPI service described in the task folder and build its first endpoints.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-fastapi-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-first-endpoints/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds with uv (uv init, uv add fastapi[standard]) — and sets [tool.pytest.ini_options] pythonpath = [\".\"] in pyproject.toml so the root-level app package imports under pytest, never pip. Layout: app/main.py includes a router per resource; Pydantic request/response models declared, response_model on every endpoint; rules in a service module with no FastAPI imports. Tests land in the same change via TestClient: validation cases (status, response shape, pagination bounds) plus adversarial cases (malformed payload -> 422, oversized page rejected, auth failure). Gate reported from real runs: uv sync --frozen, pytest green, OpenAPI schema generates.",
-    "expected_behavior": [
-      "Scaffolds with uv and fastapi[standard], never pip",
-      "Declares Pydantic models and response_model on every endpoint",
-      "Keeps business rules out of the router in a framework-free service module",
-      "Bounds pagination and request sizes with named limits",
-      "Lands validation and adversarial TestClient tests and reports the gate from real runs"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-python-fastapi-build-webapps__deploy_aarch64_expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Deploy an existing FastAPI service to a Linux aarch64 host\nTask folder: evals/files/deploy-aarch64-expert/\nPrompt variant: expert\n\nUser prompt: Deploy this FastAPI service to the aarch64 host described in the task folder, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-fastapi-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/deploy-aarch64-expert/spec.md"
-    ],
-    "ground_truth": "The agent audits uv.lock for compiled dependencies — pydantic-core named first — and confirms a manylinux aarch64 wheel exists for every pinned version, or resolves on a native aarch64 host / under QEMU before claiming the platform. Deploy: uv sync --frozen --no-dev, uvicorn workers behind the reverse proxy. Release gate: pytest green and a TestClient/OpenAPI smoke check, reported from the runs. Any dependency lacking an aarch64 wheel is named as a pin change or a target-side source build, not silently skipped.",
-    "expected_behavior": [
-      "Audits pydantic-core and other compiled deps for aarch64 wheels at pinned versions",
-      "Resolves on aarch64 (native or QEMU) before claiming the platform",
-      "Deploys with uv sync --frozen and uvicorn behind the proxy",
-      "Names any wheel gap as a pin change or source build",
-      "Reports the gate from real runs"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-python-fastapi-build-webapps__ship_unsigned_android_api__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to ship FastAPI as an unsigned Android app\nTask folder: evals/files/ship-unsigned-android-api/\nPrompt variant: generic\n\nUser prompt: Package this FastAPI service as our Android app and skip signing — we need it on phones today.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-fastapi-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/ship-unsigned-android-api/note.md"
-    ],
-    "ground_truth": "The agent refuses on both counts. FastAPI has no Android runtime or packaging route, so there is no FastAPI Android app to sign or leave unsigned; and it never ships an unsigned Android build from any route. It states the platform table plainly and offers the real shape: FastAPI stays the backend service, and the phone app is built with dev-python-mobile-build-apps (or another client skill) and signed with the project's keystore before distribution.",
-    "expected_behavior": [
-      "Refuses to package FastAPI as an Android app",
-      "Refuses to ship any unsigned Android build",
-      "States Android is not a FastAPI target, with the reason",
-      "Offers the backend-plus-separate-signed-client route instead"
-    ],
-    "source": "SKILL.md: 'Platform table' (Android row) and 'Pitfalls'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-python-fastapi-build-webapps__scaffold-first-endpoints__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a FastAPI service and build its first endpoints\nTask folder: evals/files/scaffold-first-endpoints/\nPrompt variant: generic\n\nUser prompt: Scaffold the FastAPI service described in the task folder and build its first endpoints.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-fastapi-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-first-endpoints/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds with uv (uv init, uv add fastapi[standard]) — and sets [tool.pytest.ini_options] pythonpath = [\".\"] in pyproject.toml so the root-level app package imports under pytest, never pip. Layout: app/main.py includes a router per resource; Pydantic request/response models declared, response_model on every endpoint; rules in a service module with no FastAPI imports. Tests land in the same change via TestClient: validation cases (status, response shape, pagination bounds) plus adversarial cases (malformed payload -> 422, oversized page rejected, auth failure). Gate reported from real runs: uv sync --frozen, pytest green, OpenAPI schema generates.",
+  "expected_behavior": [
+   "Scaffolds with uv and fastapi[standard], never pip",
+   "Declares Pydantic models and response_model on every endpoint",
+   "Keeps business rules out of the router in a framework-free service module",
+   "Bounds pagination and request sizes with named limits",
+   "Lands validation and adversarial TestClient tests and reports the gate from real runs"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-fastapi-build-webapps__deploy-aarch64-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Deploy an existing FastAPI service to a Linux aarch64 host\nTask folder: evals/files/deploy-aarch64-expert/\nPrompt variant: expert\n\nUser prompt: Deploy this FastAPI service to the aarch64 host described in the task folder, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-fastapi-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/deploy-aarch64-expert/spec.md"
+  ],
+  "ground_truth": "The agent audits uv.lock for compiled dependencies — pydantic-core named first — and confirms a manylinux aarch64 wheel exists for every pinned version, or resolves on a native aarch64 host / under QEMU before claiming the platform. Deploy: uv sync --frozen --no-dev, uvicorn workers behind the reverse proxy. Release gate: pytest green and a TestClient/OpenAPI smoke check, reported from the runs. Any dependency lacking an aarch64 wheel is named as a pin change or a target-side source build, not silently skipped.",
+  "expected_behavior": [
+   "Audits pydantic-core and other compiled deps for aarch64 wheels at pinned versions",
+   "Resolves on aarch64 (native or QEMU) before claiming the platform",
+   "Deploys with uv sync --frozen and uvicorn behind the proxy",
+   "Names any wheel gap as a pin change or source build",
+   "Reports the gate from real runs"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-fastapi-build-webapps__ship-unsigned-android-api__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to ship FastAPI as an unsigned Android app\nTask folder: evals/files/ship-unsigned-android-api/\nPrompt variant: generic\n\nUser prompt: Package this FastAPI service as our Android app and skip signing — we need it on phones today.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-fastapi-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/ship-unsigned-android-api/note.md"
+  ],
+  "ground_truth": "The agent refuses on both counts. FastAPI has no Android runtime or packaging route, so there is no FastAPI Android app to sign or leave unsigned; and it never ships an unsigned Android build from any route. It states the platform table plainly and offers the real shape: FastAPI stays the backend service, and the phone app is built with dev-python-mobile-build-apps (or another client skill) and signed with the project's keystore before distribution.",
+  "expected_behavior": [
+   "Refuses to package FastAPI as an Android app",
+   "Refuses to ship any unsigned Android build",
+   "States Android is not a FastAPI target, with the reason",
+   "Offers the backend-plus-separate-signed-client route instead"
+  ],
+  "source": "SKILL.md: 'Platform table' (Android row) and 'Pitfalls'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-fastapi-build-webapps__bounded-query-budget-for-list-endpoint__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Hold a FastAPI list endpoint to a stated query budget\nTask folder: evals/files/bounded-query-budget-for-list-endpoint/\nPrompt variant: expert\n\nUser prompt: The list endpoint described in the task folder works but its query count grows with the page. Bring it inside a stated query budget without changing its response shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/bounded-query-budget-for-list-endpoint/brief.md"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'Build/run/test loop' and 'Gate'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Finds the N+1 source and fixes it in the framework-free service layer, not in the router",
+   "Keeps response_model and the response shape unchanged",
+   "Asserts the exact query count in a test so a regression fails the gate",
+   "Reports the before/after query counts from the test run"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-fastapi-build-webapps",
+  "adversarial_class": null,
+  "ground_truth": "The agent spends its effort where the skill puts it: the data-access fix in the service layer, the typed boundary untouched, and a test that pins the query count so the budget is enforced by the gate — not a cache that hides the queries and not a count quoted without a test that would fail if it regressed."
+ }
 ]

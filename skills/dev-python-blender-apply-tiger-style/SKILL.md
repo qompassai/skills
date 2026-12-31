@@ -1,7 +1,8 @@
 ---
 name: dev-python-blender-apply-tiger-style
-description: "Drive Blender from the CLI and bpy in the user's Tiger Style: headless census, conversion, renders and rigging gates with explicit contracts, the two-build rule (Arch build segfaults on IK/Rigify; official build pinned for rigging), autoexec discipline (-Y always, -y never), named deterministic converters, static-only RE rules, and the FACIAL-RIGGING cross-reference for facial work. Use when working with .blend or GLB files, Blender scripts, rigs, shape keys, studied-game 3D assets, the custom.blender connector, or the diver games/blender module. See references/TIGER_STYLE_BLENDER.md for the full guide and references/blender-cli.md and references/bpy-scripting-api.md for the flag and API tables."
+description: "Drive Blender from the CLI and bpy in the Owner's Tiger Style: headless census, conversion, renders and rigging gates with explicit contracts, the two-build rule (Arch build segfaults on IK/Rigify; official build pinned for rigging), autoexec discipline (-Y always, -y never), named deterministic converters, static-only RE rules, and the FACIAL-RIGGING cross-reference for facial work. Use when working with .blend or GLB files, Blender scripts, rigs, shape keys, studied-game 3D assets, the custom.blender connector, or the diver games/blender module. See references/TIGER_STYLE_BLENDER.md for the full guide and references/blender-cli.md and references/bpy-scripting-api.md for the flag and API tables."
 metadata:
+  content_label: sfw
 license: Apache-2.0
 compatibility: >
   Requires a pinned-by-path Blender build (official 5.3.0 pin for rigging-class work; see Binary choice for the current census) driven headless from the CLI and bpy scripts; usable by any coding agent that can invoke the binary under the canonical argv in this skill.
@@ -15,18 +16,18 @@ allowed-tools: Read Edit Bash
 > script this skill produces or reviews, including generated bpy
 > scripts.
 >
-> **Terminology:** platform terms follow the project register at
+> **Terminology:** platform terms follow the estate register at
 > `~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655) —
 > Blender's words in Blender text, crosswalks resolved there.
 
 ## Purpose
 
-Automate Blender the way the project works: no window, a script, a
+Automate Blender the way the estate works: no window, a script, a
 record. Use the connector for census and single frames, and bpy
 scripts under the canonical argv for everything else. Safety order,
 always: **Safety > Performance > Developer Experience.**
 
-Version basis: **Blender 5.3.0** — the project full build at
+Version basis: **Blender 5.3.0** — the estate full build at
 `/opt/Blender` (source @ v5.3.0, commit `02f0899d78e3`), pinned
 by absolute path. The qualified build, its build hash, and the
 IK rule live in one place: `references/TOOLCHAIN-DESCRIPTOR.md`
@@ -38,10 +39,10 @@ every item against 5.2.3 (census, shape keys incl. blink,
 texture binding, pose drives, EEVEE render equivalence — gate
 report: `~/workspace/blender53-gate-20261111/GATE-REPORT.md`).
 The staged official tree was verified gone from primo on
-2026-12-10, and the project full build — first built and
+2026-12-10, and the estate full build — first built and
 load-tested IK-clean on both Yanagi files under the 2026-11-26
 full-build record (see Binary choice) — became the pin. It moved to
-`/opt/Blender` on 2026-12-15 (user ruling) and its former
+`/opt/Blender` on 2026-12-15 (Owner ruling) and its former
 home-directory tree was removed. There is currently **no**
 `blender` on PATH in a non-interactive primo shell and no
 system-package Blender (`pacman -Q blender` returns nothing),
@@ -58,7 +59,7 @@ not re-verified. **U** means UNVERIFIED. The full reasoning is in
 [references/TIGER_STYLE_BLENDER.md](references/TIGER_STYLE_BLENDER.md);
 the verified tables are in `references/blender-cli.md` and
 `references/bpy-scripting-api.md`. This file is the operational core.
-When it and the full guide disagree, the full guide wins. Project
+When it and the full guide disagree, the full guide wins. Estate
 stills practice (the NS02 template, the pass contract, the
 NS40-ResolveFirst variant, the framing gate) lives in
 `references/STILLS-LANE.md`. The render-lane verdict checklist
@@ -85,7 +86,7 @@ These steps are sequential, so they are not alphabetical.
    build by job class (Operating Rules → Binary choice) and record
    which build ran.
 2. Classify the job with the CLI census (full guide). GUI-ONLY work
-   goes to the user by name; agents never click through it.
+   goes to the Owner by name; agents never click through it.
 3. Prefer the connector's routes (census, image extraction, one
    frame) when they cover the job. Reach for a bpy script when they
    do not.
@@ -111,13 +112,13 @@ Subsections are alphabetical.
   renders only; conversion scripts live with the task until they
   graduate.
 - **No socket bridges.** Neither the official Blender Lab MCP
-  (IDEA-0084: a consumed upstream in lumen's orbit, never an project
+  (IDEA-0084: a consumed upstream in lumen's orbit, never an estate
   server, never merged into `custom.blender`) nor the installed
   third-party `mcp-for-blender` package is an agent route: both are
   unauthenticated localhost sockets that execute received code
   (pattern **S** for the installed package; **A** for the Lab add-on
-  read). user-supervised GUI lab use on a throwaway file is the
-  user's call.
+  read). Owner-supervised GUI lab use on a throwaway file is the
+  Owner's call.
 - **No Seahawk for Blender.** Seahawk fronts Unreal only; tackle
   (IDEA-0003) targets Unity, then Godot.
 
@@ -131,7 +132,7 @@ Subsections are alphabetical.
   official 5.2.3 build passes both (Rigify: rig `rig`, 706 bones,
   160 `DEF-`). IK evidence on 5.3.0: IK-carrying blends open
   cleanly under non-distribution 5.3 builds (TOOLS.md, proven
-  2026-11-24, RefScene Yanagi), and the project full build
+  2026-11-24, RefScene Yanagi), and the estate full build
   re-proved clean IK load + depsgraph evaluation on both Yanagi
   files (IKCOUNT 4, exit 0; the 2026-11-26 full-build record).
   The AN1 qualification (2026-12-16) re-proved the IK load on
@@ -152,12 +153,12 @@ Subsections are alphabetical.
   the two 5.2.3 builds shared version and commit yet differed in
   crash behaviour, embedded Python (3.14.8 vs 3.13.13), and `.blend`
   bytes (**R**, 2026-11-02) — and primo's current census
-  (AN1, 2026-12-16) is: one build — the project full build at
+  (AN1, 2026-12-16) is: one build — the estate full build at
   `/opt/Blender`; no Arch build and no staged official tree are
   currently installed.
 - The official tarballs were staged, not installed (both trees
   since removed — see Version basis); replacing the system
-  package is the user's call. The pinned 5.3.0 tarball was
+  package is the Owner's call. The pinned 5.3.0 tarball was
   SHA-256-verified against the published `blender-5.3.0.sha256` list
   at staging (**R**, 2026-11-11 gate); the 5.2.3 tarball likewise
   matched its staged list (**R**, 2026-11-02).
@@ -190,7 +191,7 @@ Subsections are alphabetical.
 
 - Shape keys, blink construction, the Rigify eye/lid mechanism, gaze,
   and the ARKit-52 mapping live in `references/FACIAL-RIGGING.md`
-  — cite it, never rproject it. Its Blender findings are
+  — cite it, never restate it. Its Blender findings are
   **S**/**R** (Leg 0 + verification finish).
 - This package adds: Damped Track evaluates clean on both builds
   (**R**); the surface-clamp guarantee is at the bone layer only —
@@ -267,3 +268,11 @@ timeout --kill-after=10s 300s <BIN> -b -Y --factory-startup \
 - [ ] Facial work cites `references/FACIAL-RIGGING.md` instead of restating it.
 - [ ] Run record appended (binary, script hash, argv, input/output
       hashes, exit code).
+
+## Outputs
+
+- Artefacts: the census, conversion, render or rigging result the brief named, with its gate record
+- Homes: the artefact's own tree or the lane record the brief names; studied-game assets stay in their study home
+- Formats: headless bpy runs under the canonical argv (-Y always, -y never) on the pinned build for the job class
+- Verification: the skill's own gates: census counts reconciled, IK/rigging work only on the proven build, single-frame renders inspected before any batch claim
+- Failure output: the failing gate and its output, reported against the build that ran it — a result from the wrong build is reported as invalid, not as a pass

@@ -1,13 +1,16 @@
 ---
 name: dev-python-pyside-build-apps
 description: >-
-  Build a PySide6 Qt application in the project shape: uv-managed project, main.py entry, Widgets or Qt Quick interface over Qt-free logic modules, pytest-qt tests running headless from day one, and pyside6-deploy standalone packaging for Windows and Linux. Covers the pyside6-android-deploy route with its maturity stated: Unix host only, pinned NDK, subset of Qt modules, signed APK/AAB output. Use when scaffolding, extending, or packaging a PySide6 desktop app, or evaluating its Android route. Trigger keywords: PySide6, Qt for Python, pyside6-deploy, pyside6-android-deploy, Qt Widgets, QML, desktop GUI.
+  Build a PySide6 Qt application in the estate shape: uv-managed project, main.py entry, Widgets or Qt Quick interface over Qt-free logic modules, pytest-qt tests running headless from day one, and pyside6-deploy standalone packaging for Windows and Linux. Covers the pyside6-android-deploy route with its maturity stated: Unix host only, pinned NDK, subset of Qt modules, signed APK/AAB output. Use when scaffolding, extending, or packaging a PySide6 desktop app, or evaluating its Android route. Trigger keywords: PySide6, Qt for Python, pyside6-deploy, pyside6-android-deploy, Qt Widgets, QML, desktop GUI.
 license: MIT
+compatibility: >
+  Requires Python managed by uv with PySide6, pytest-qt under QT_QPA_PLATFORM=offscreen, and pyside6-deploy for desktop packaging. The Android route (pyside6-android-deploy) works only from a Unix host with JDK 17+, the Android SDK, the NDK version pinned for the PySide6 version, and an entry point named main.py.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
-# PySide6 — build the desktop (and young Android) Qt app, project shape
+# PySide6 — build the desktop (and young Android) Qt app, estate shape
 
 One job: a Qt 6 desktop application written in Python with PySide6
 — Widgets or Qt Quick/QML interface, signals and slots, Qt's model
@@ -32,7 +35,7 @@ target you verify per app, not a checkbox.
 
 | Platform | Supported? | Artefact form | Honesty label |
 |---|---|---|---|
-| Windows | Yes | Standalone executable / app folder from `pyside6-deploy` (Nuitka-based); installer is an user-side packaging step | — |
+| Windows | Yes | Standalone executable / app folder from `pyside6-deploy` (Nuitka-based); installer is an Owner-side packaging step | — |
 | Linux x86_64 | Yes | Standalone binary / app folder from `pyside6-deploy`; bundle as AppImage/deb outside this skill's gate | — |
 | Linux aarch64 | Yes, with a wheel check | Same standalone form, built on a native aarch64 host; first confirm the pinned PySide6 release ships a Linux aarch64 wheel, else build Qt for Python from source on the target | Wheel availability is per-release — verify, never assume |
 | Android | Yes — **young route** | Signed APK/AAB from `pyside6-android-deploy` (buildozer/python-for-android under the hood), built from a Linux/macOS host only | Young: subset of Qt modules, pinned NDK, `main.py` entry; real native Qt app, not a WebView |
@@ -68,7 +71,7 @@ starts here: create the tree below, put a minimal `MainWindow` in
 - Tests from day one: `uv add --dev pytest pytest-qt` and run
   headless with the offscreen platform:
   `QT_QPA_PLATFORM=offscreen uv run pytest`. pytest-qt drives real
-  widgets; the project split applies — half validation (signals
+  widgets; the estate split applies — half validation (signals
   fire, models hold the right rows, views update), half
   adversarial (empty and oversized model data, files that fail to
   load, slots receiving out-of-range values, window close with
@@ -173,10 +176,10 @@ starts here: create the tree below, put a minimal `MainWindow` in
   QtQuickControls2 and others per the docs list for your version);
   an app using an unsupported module does not deploy. Signing:
   release builds are signed with the project's own keystore
-  (credentials from the project secret store); never ship a
+  (credentials from the estate secret store); never ship a
   debug-signed or unsigned release build.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style: bounded model sizes and worker queues, explicit
 error signals instead of silent failure, no widget mutation off
@@ -236,3 +239,18 @@ from the logic layer, never from widget code. Siblings composed:
   downloads nothing, and exits 0. Catch: fetch both wheels
   from the Qt for Python downloads page instead, and check
   the wheel files exist — never trust the exit code.
+
+## Guardrails
+
+- Preconditions: a Qt application to scaffold, extend or package, with its interface form (Widgets or Qt Quick/QML) and target platforms named
+- Forbidden: testable logic inside window or handler code where pytest-qt cannot reach it; unbounded widget items where a bounded Qt model belongs; claiming the Android route from a Windows host; shipping a debug-signed APK as a release
+- Stop conditions: a gate step fails (uv sync --frozen, offscreen pytest, pyside6-deploy launch in a clean environment) — the artefact does not count until the full gate passes
+- Owner-escalation acts: signing the release build and choosing the estate's standard runtime — Owner-side acts, named in the packaging output
+
+## Outputs
+
+- Artefacts: the PySide6 application: main.py entry, Widgets or QML interface over Qt-free logic modules, pytest-qt tests, and the pyside6-deploy standalone artefact (plus the Android APK/AAB where that route is exercised)
+- Homes: the project tree under work; packaging output beside the project it packages
+- Formats: signals and slots over Qt model classes with named size bounds; Android output only via pyside6-android-deploy with the Android wheels, signed with the project keystore
+- Verification: uv sync --frozen, pytest-qt green under QT_QPA_PLATFORM=offscreen, and the deployed artefact launched in a clean environment — Android verified by install and launch on a device or emulator
+- Failure output: the failing gate step on the named target; a route not exercised is reported as untested with its limits stated, never as supported

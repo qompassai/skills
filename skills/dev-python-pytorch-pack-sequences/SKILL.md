@@ -1,6 +1,10 @@
 ---
 name: dev-python-pytorch-pack-sequences
 description: Pack multiple short sequences into single training examples to remove padding waste — with correct attention separation (position ids / attention boundaries), a measured padding-waste baseline, and a correctness check that packing did not change the model's answers. Use for LLM/VLM fine-tuning where sequences vary widely in length.
+compatibility: >
+  Requires a PyTorch LLM/VLM fine-tuning stack whose attention path supports correct packing separation (position-id reset and block-diagonal attention, or the FlashAttention varlen path), plus a fixed comparison batch. Correctness is verified in fp32 against the unpacked baseline before any performance claim.
+metadata:
+  content_label: sfw
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-mbridge-perf-sequence-packing` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored framework-agnostically. -->
@@ -28,3 +32,11 @@ Naive packing concatenates sequences and lets attention bleed across boundaries 
 
 - Packing changes the effective batch composition; keep the optimiser's token budget per step comparable to the baseline, or state the difference as part of the change.
 - Record the packer's bin strategy (first-fit, sorted, etc.) and the length histogram it was tuned on; a packer tuned on one dataset's histogram can be a pessimisation on another's.
+
+## Outputs
+
+- Artefacts: the packing configuration (attention separation, loss masking, position-id handling) and the measured padding-waste and correctness record
+- Homes: the training job's own tree and tuning record
+- Formats: padding waste computed from the dataset's length histogram before any work; packing only through the framework's separation path (position-id reset, block-diagonal attention or FlashAttention varlen)
+- Verification: a fixed batch run unpacked and packed with per-token losses matching within the stated fp32 tolerance (atol 1e-6, rtol 1e-4) before any performance claim, then throughput measured on the packed form
+- Failure output: a correctness mismatch reported as the result — packing does not land, however large the throughput gain

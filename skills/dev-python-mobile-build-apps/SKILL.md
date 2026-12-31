@@ -1,17 +1,20 @@
 ---
 name: dev-python-mobile-build-apps
 description: >-
-  Build a real Android phone app in Python, choosing between the project's two routes: Kivy with buildozer (self-drawn OpenGL ES UI, python-for-android packaging) and BeeWare Briefcase with Toga (native platform widgets, Gradle/Chaquopy Android packaging, native desktop installers). Covers what the artefact on each platform really is, scaffolding both routes, the desktop-first test loop, Android signing with the project keystore, and Linux aarch64 host-bound packaging. Use when scaffolding or packaging a Python mobile app, or choosing between Kivy and BeeWare. Trigger keywords: Kivy, buildozer, BeeWare, Briefcase, Toga, Android APK, AAB, python-for-android, mobile app.
+  Build a real Android phone app in Python, choosing between the estate's two routes: Kivy with buildozer (self-drawn OpenGL ES UI, python-for-android packaging) and BeeWare Briefcase with Toga (native platform widgets, Gradle/Chaquopy Android packaging, native desktop installers). Covers what the artefact on each platform really is, scaffolding both routes, the desktop-first test loop, Android signing with the project keystore, and Linux aarch64 host-bound packaging. Use when scaffolding or packaging a Python mobile app, or choosing between Kivy and BeeWare. Trigger keywords: Kivy, buildozer, BeeWare, Briefcase, Toga, Android APK, AAB, python-for-android, mobile app.
 license: MIT
+compatibility: >
+  Requires a Linux build host for Android packaging (WSL2 or a VM on Windows workstations): Kivy route needs buildozer/python-for-android with a host JDK and the SDK/NDK buildozer pins; BeeWare route needs Briefcase with the distro GTK host prerequisites for desktop dev. Releases are signed with the project keystore.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # Python mobile — Kivy/buildozer and BeeWare Briefcase, compared honestly
 
 One job: a real Android phone app written in Python — and the
 desktop builds that share its codebase — choosing between the two
-project routes and stating what the artefact on each platform
+estate routes and stating what the artefact on each platform
 really is. This skill composes `dev-python-fullstack-build-apps`
 and `dev-python-tiger-style-apply-tiger-style`; it replaces
 neither. It does not cover PySide6's Android route
@@ -115,7 +118,7 @@ desktop, and only then configure the Android build.
   Kivy: `uv run python main.py`. BeeWare: `briefcase dev`.
 - Tests from day one: `uv run pytest` over the logic layer, plus
   widget-construction smoke tests that build the UI headlessly
-  where the toolkit allows. The project split applies: half
+  where the toolkit allows. The estate split applies: half
   validation (screens build, navigation works, data round-trips),
   half adversarial (empty and oversized data, permission denied,
   storage unavailable, lifecycle interruption — pause, resume,
@@ -149,7 +152,7 @@ desktop, and only then configure the Android build.
   `briefcase package android --keystore <path> --key-alias
   <alias>` produces the signed AAB for the Play Store. Briefcase
   provisions its own JDK and Android SDK. The signing identity is
-  the project's upload keystore, credentials from the project
+  the project's upload keystore, credentials from the estate
   secret store.
 - **Windows:** Kivy — PyInstaller on a Windows host. BeeWare —
   `briefcase create windows`, `briefcase build windows`,
@@ -162,7 +165,7 @@ desktop, and only then configure the Android build.
   Note the asymmetry: the Android build is a cross-compile from
   the Linux host regardless of the desktop cells.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style: named bounds on asset sizes, list lengths and
 background work; storage and permission failures handled as
@@ -216,3 +219,18 @@ pure-Python dependencies. Siblings composed:
   Scaffold and Cross-compilation, checked first.
 - **Two toolchains, one app** — Kivy and Briefcase scaffolds in
   one tree drift apart. Catch: one route, recorded.
+
+## Guardrails
+
+- Preconditions: a phone app to scaffold or package, with the route (Kivy/buildozer or BeeWare Briefcase/Toga) chosen and its reason recorded
+- Forbidden: describing Kivy's self-drawn UI as native widgets, or either route's artefact as a Kotlin/Java app or a WebView wrapper; shipping a debug-signed APK; claiming Android support from a desktop-only run
+- Stop conditions: the signed artefact does not install and launch on a device or emulator, or does not survive pause/resume — the platform claim stops at untested
+- Owner-escalation acts: choosing the project's signing keystore and any store-submission act — Owner acts, named in the packaging output
+
+## Outputs
+
+- Artefacts: the application: desktop builds sharing the codebase, and the signed Android APK/AAB from the chosen route, with logic in UI-free modules and pytest tests
+- Homes: the project tree under work; the keystore stays in its project home, never in the repo
+- Formats: Kivy route: buildozer release for arm64-v8a with declared permissions; BeeWare route: Briefcase packaging with native Toga widgets — each described as what it really is
+- Verification: desktop dev loop verified first, then the signed artefact installed and launched on a device or emulator and surviving pause/resume, reported from that run
+- Failure output: the failing build or launch step and its output; Android not yet built is reported as not yet built, never as supported

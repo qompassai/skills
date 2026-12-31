@@ -12,8 +12,11 @@ description: >-
   Trigger keywords: FastAPI, Django, Flask, uv, pyproject, full-stack
   Python, Python API, migrations, uvicorn.
 license: MIT
+compatibility: >
+  Requires Python managed by uv (uv init --package, uv sync --locked as the only install route), one web framework (FastAPI or Django, chosen with a named reason), pytest, and ruff. Settings come from the environment through one validated settings object that fails fast at boot.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Python full-stack — build apps in Python idiom
@@ -21,7 +24,7 @@ metadata:
 One job: a Python application that serves real users end to end —
 HTTP entry, domain logic, stored data, a served frontend — shaped so
 every layer is testable from the first commit, and managed with uv
-from the first command. This skill composes the project's Python
+from the first command. This skill composes the estate's Python
 disciplines rather than replacing them: Tiger Style
 (`dev-python-tiger-style-apply-tiger-style`) decides how the code is
 written, `dev-python-uv-release-package` decides how a package ships,
@@ -77,10 +80,10 @@ and the testing and TDD skills decide how behaviour is proven.
    framework's test client (`fastapi.testclient.TestClient`, Django's
    test `Client`). New behaviour is then driven by
    `dev-python-tdd-drive-development` and the suite is kept to the
-   project split by `dev-python-testing-write-tests`.
+   estate split by `dev-python-testing-write-tests`.
 6. **Rust extension only when measured.** If a hot path is proven to
    need Rust, it enters as a maturin-built extension module inside
-   the same uv project (the project rule: uv by default, maturin for
+   the same uv project (the estate rule: uv by default, maturin for
    Rust↔Python) — never as a second toolchain beside the app.
 
 ## Python idiom notes
@@ -137,3 +140,18 @@ All bounded, all run from the project root:
 - **Tests added at the end** — the layers were never shaped for
   them, so the suite tests the server instead of the behaviour.
   Catch: the day-one layer tests in step 5.
+
+## Guardrails
+
+- Preconditions: an application to start, extend or restructure, with its framework choice and reason named or explicitly assumed on the record
+- Forbidden: combining two frameworks in one app; secrets in code, settings defaults or the repo; business rules in the entry layer or ORM queries in routers; editing an already-applied migration
+- Stop conditions: a gate step fails (uv sync --locked, pytest, ruff, boot smoke, migration-drift check) — the app does not count until the full gate passes
+- Owner-escalation acts: a framework, database or credential the brief never gave — the missing facts are named and escalated, never fabricated
+
+## Outputs
+
+- Artefacts: the full-stack application: entry/API layer, framework-free domain layer, data layer with migrations, served frontend, and tests per layer from day one
+- Homes: the project tree under work (src layout, pyproject.toml, committed uv.lock)
+- Formats: typed request/response schemas at the entry layer; settings from the environment through one validated object that fails fast at boot
+- Verification: uv sync --locked, uv run pytest -q, ruff check and format clean, a boot smoke, and the no-migration-drift check — all reported from real runs
+- Failure output: the failing gate step and its output; a layer the change touched without tests is reported as untested, not as covered
