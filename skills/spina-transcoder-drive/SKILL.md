@@ -32,8 +32,8 @@ description: >-
   binary. The installed is `spina`; do not drive the
   stale name and call it the current surface.
 - Home: `/opt/spina/` — migrated 2026-12-08 from
-  `/opt/spine-transcode` (which remains as empty directory
-  shells; PATH in both shells points at `/opt/spina/bin`).
+  `/opt/spine-transcode` (whose empty directory shells have
+  since been removed; PATH in both shells points at `/opt/spina/bin`).
 - Config: none by design. The spec  is
   `/opt/spina/specs/README.md`; the discovery pair is
   `/opt/spina/specs/server.json` + `agent-card.json` (0.2.0,
