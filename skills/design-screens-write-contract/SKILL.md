@@ -1,15 +1,17 @@
 ---
 name: design-screens-write-contract
 description: >-
-  Before implementing any project screen from a
+  Before implementing any estate screen from a
   brief, sketch, screenshot, or prior product, produce a structural
   screen contract — regions, component mapping, token bindings, and
   the full state matrix — and get it confirmed; generation proceeds
   only against the contract. Applies to Slint screens and web pages.
   Use when asked to build a screen from a design input, or when a UI
-  pass keeps drifting from the intended structure. Adapted clean-room
+  lane keeps drifting from the intended structure. Adapted clean-room
   from cosmefae's screen-contract and chudarin's flow/state planning
   (design-skills review, 2026-12-09).
+metadata:
+  content_label: sfw
 ---
 
 # Screen Contract
@@ -56,7 +58,7 @@ human confirms the same contract as a readable summary.
    listed as a lock amendment, not invented inline.
 6. **Declare platform services.** For each screen, enumerate every
    OS-provided service it invokes — file chooser, sharing,
-   notifications, or an explicit `none`. Project surfaces are
+   notifications, or an explicit `none`. Estate surfaces are
    Wayland-first: on Linux/Wayland each service is mediated through
    `xdg-desktop-portal` (Hyprland is the named target), never an
    X11-only or compositor-specific path. Record the platform-neutral
@@ -69,8 +71,8 @@ human confirms the same contract as a readable summary.
    focus, and the flow's entry/exit/interruption paths) per
    `references/state-matrix.md`. A screen whose matrix is missing
    states is not ready to build.
-8. **Confirm, then build.** The contract is presented (user or the
-   commissioning pass's gate) and confirmed before code. For a port,
+8. **Confirm, then build.** The contract is presented (Owner or the
+   commissioning lane's gate) and confirmed before code. For a port,
    the contract also carries the **visual delta**: each place the
    target's current values differ from the input's, with the action
    (fix / add / update) — no silent drift in either direction.
@@ -88,3 +90,18 @@ human confirms the same contract as a readable summary.
 - State matrix complete for every screen in the contract, including
   portal cancellation, denial, and unavailable-service outcomes.
 - Ports carry an explicit visual-delta list.
+
+## Guardrails
+
+- Preconditions: the surface's design lock exists and names the token source and component catalogue — no lock and no declared token source means stop, not assumption.
+- Forbidden: generating a screen directly from an image or a paragraph, bypassing the contract; raw values in a contract; inventing a token inline instead of listing it as a lock amendment; ad-hoc duplicates of catalogued components.
+- Stop conditions: the input is ambiguous between brief, visual, and port, or a region maps to no catalogued component and no justified new — clarify in one question or mark it, and do not build past the gap.
+- Owner-escalation acts: confirming the contract, and amending the lock for a token it lacks, are the surface owner's acts; implementation deviations amend the contract and are re-confirmed, never wandered into.
+
+## Outputs
+
+- Artefacts: the screen contract of record — regions and component anatomy as structure, every region mapped to a catalogued component or a justified new, semantic token bindings, platform services per screen, and the complete state matrix.
+- Homes: filed with the surface it specifies, between the input and the code it binds; readable as a summary by the human, consumable as data by the build.
+- Formats: the contract schema of references/contract-schema.md and the state matrix of references/state-matrix.md, tokens semantic throughout, zero raw values.
+- Verification: the quality gates are checked against the finished contract — mapping complete, matrix complete including portal cancellation, denial and unavailable-service outcomes, ports carrying their visual-delta list.
+- Failure output: the screen or region whose contract is incomplete named as such — implementation does not start from a partial contract presented as complete.

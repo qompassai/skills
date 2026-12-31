@@ -6,6 +6,11 @@ description: >
   correctly, whichever tool builds it. Use for forms, surveys,
   questionnaires, sign-up sheets, feedback collection, and polls that need
   structure.
+compatibility: Requires a host that supplies the form builder binding in the Host contract (a form service or an interactive document the host can build in); the response store binding is optional.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'form-design', method-only, 2026-12-17"
 ---
 
 # Form Design
@@ -27,7 +32,7 @@ Approval discipline: drafting and testing a form needs no approval. Publishing a
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `form-design`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `form-design` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `form-design`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `form-design` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Start with the purpose
 
@@ -70,3 +75,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `form-de
 - Keep the form short and tell respondents roughly how long it takes. Fewer, sharper questions get more complete answers.
 - When collecting the same information again, reuse the earlier questions unchanged so the results stay comparable.
 - Pick a builder that fits the job: a conversational form service for logic-heavy forms, a general office-suite form for users already in that ecosystem, a form tool with payment and upload support when the form takes payments or files, and a survey service for longer surveys or recruiting respondents beyond the user's own contacts.
+
+## Guardrails
+
+- Preconditions: the purpose, the audience, and what each answer will be used for are established before any question is written, and only what that purpose needs is asked.
+- Forbidden: publishing a form, sending it to respondents, or sharing response data beyond the stated purpose without the user's explicit approval; handing out the editable draft link as the respondent link; presenting a self-selected sample as representative.
+- Stop conditions: the respondent path fails its test (required fields, validation, or branching wrong on representative answers) — the form is not shared until the path is fixed and retested.
+- Owner-escalation acts: publishing, sending, and any wider sharing of response data are the user's acts under their explicit approval; drafting and testing need no approval and proceed on this skill's authority.
+
+## Outputs
+
+- Artefacts: the form work of record — the tested form as respondents see it (introduction, questions, completion message), the respondent link distinct from the draft, and the results read back per question.
+- Homes: the form builder binding holds the form and its responses; the optional response store holds collected answers for analysis.
+- Formats: questions in neutral wording with stable identifiers, results reported per question label with response counts and missing answers kept visible.
+- Verification: after authorised publication the respondent link is opened and the form is shown to accept a response; reported counts reconcile against the collected answers.
+- Failure output: the question or count that could not be verified named as such — missing answers reported as missing, never silently dropped from the results.

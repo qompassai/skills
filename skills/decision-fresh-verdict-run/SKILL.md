@@ -1,13 +1,15 @@
 ---
 name: decision-fresh-verdict-run
-description: "Get one independent verdict on one decision from a fresh, isolated agent that receives only a neutral, evidence-only brief — never the current conversation, a prior verdict, or the hoped-for answer. Use when a decision needs an unsteered second opinion: a contested call, a consequential or hard-to-reverse choice, or any point where the conversation so far may have biased the answer. The verdict is returned unsteered, with its strongest opposing case, why that case loses, what would change it, and a residual line. Not the project's clean-room build discipline (D-456/D-457), which this skill never invokes."
+description: "Get one independent verdict on one decision from a fresh, isolated agent that receives only a neutral, evidence-only brief — never the current conversation, a prior verdict, or the hoped-for answer. Use when a decision needs an unsteered second opinion: a contested call, a consequential or hard-to-reverse choice, or any point where the conversation so far may have biased the answer. The verdict is returned unsteered, with its strongest opposing case, why that case loses, what would change it, and a residual line. Not the estate's clean-room build discipline (D-456/D-457), which this skill never invokes."
 disable-model-invocation: true
+compatibility: Requires a host that can start a genuinely fresh, isolated agent session — no fork, continuation, or handoff carrying the current conversation.
 metadata:
+  content_label: sfw
 ---
 
 # Fresh Verdict
 
-An project-native independent-verdict protocol, authored fresh from
+An estate-native independent-verdict protocol, authored fresh from
 the method reviewed in
 [references/upstream-provenance.md](references/upstream-provenance.md).
 No upstream text is copied; the provenance reference states the
@@ -20,7 +22,7 @@ Its integrity mechanism is isolation: the deciding agent starts
 with no stake in, and no sight of, the conversation that produced
 the question.
 
-It is **not** the project's clean-room build discipline. In project
+It is **not** the estate's clean-room build discipline. In estate
 law, "clean-room" names the D-456/D-457 parity-gated build method
 — closure census, parity-or-better proven by gates, native
 validation by making and playing the build. This skill builds
@@ -107,7 +109,7 @@ A verdict missing any field is incomplete: send it back for the
 missing field, in the same fresh session, rather than filling
 the gap from the steering side.
 
-### 6. The two project verdict rules
+### 6. The two estate verdict rules
 
 **INSUFFICIENT-EVIDENCE is a verdict, not a failure.** Where the
 evidence in the brief cannot carry a decision — a deciding fact
@@ -163,3 +165,18 @@ A run is complete only when all of the following hold:
 - the residual line is present;
 - the verdict was relayed unsteered, and the record preserves
   any prior verdict it supersedes, per the Rule-13 section above.
+
+## Guardrails
+
+- Preconditions: exactly one decision is framed, should and how are separated, and the brief has passed the bias-filter test before any dispatch.
+- Forbidden: steering the fresh agent — no prior verdict, hoped-for answer, or conversation history in its inputs; softening or rebutting the returned verdict in the relay; re-running the skill repeatedly to shop for a preferred answer.
+- Stop conditions: the brief cannot be neutralised, or a deciding fact in it is unverified — the run is reported as such instead of being dispatched in disguise, and an INSUFFICIENT-EVIDENCE return is never pressured into a call.
+- Owner-escalation acts: the decision itself, and any act the verdict recommends, remain the commissioning party's; this skill produces an independent verdict, it does not execute one.
+
+## Outputs
+
+- Artefacts: the verdict of record — one sentence, its reasons tied to the brief's evidence, the strongest opposing case, why that case loses, what would change the verdict, and the residual line.
+- Homes: the record that commissioned the run; prior verdicts it supersedes stay in that record, struck through, dated, and pointing at the correcting verdict.
+- Formats: the verdict shape of references/verdict-and-brief.md, every required field present, or an INSUFFICIENT-EVIDENCE verdict naming the missing evidence.
+- Verification: the completion criteria are checked one by one — one decision, bias-filter passed, fresh session, all fields present, residual line present, verdict relayed unsteered.
+- Failure output: the incomplete verdict returned to the same fresh session for its missing field, named as incomplete — never completed from the steering side.

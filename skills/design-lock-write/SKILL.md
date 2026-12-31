@@ -1,7 +1,7 @@
 ---
 name: design-lock-write
 description: >-
-  Direction-before-code for project UI surfaces
+  Direction-before-code for estate UI surfaces
   (Slint apps, qompass.ai web, editor surfaces): classify the surface,
   set bounded design parameters, write the surface's DESIGN.md lock
   (token layers, motion allowances, Locked and Rejected sections)
@@ -10,6 +10,8 @@ description: >-
   no declared tokens or direction. Adapted clean-room from the
   ad-design-engine gate pipeline and MAX-DESIGN token-layer method
   (design-skills review, 2026-12-09).
+metadata:
+  content_label: sfw
 ---
 
 # Design Lock
@@ -19,8 +21,8 @@ description: >-
 - `references/lock-format.md` — the DESIGN.md section order and what
   each section must carry for Slint and for web surfaces.
 - `references/parameters.md` — the bounded parameter sets (variance /
-  motion / density) restated as project surface classes with numeric
-  ranges, and which existing project gates each range defers to.
+  motion / density) restated as estate surface classes with numeric
+  ranges, and which existing estate gates each range defers to.
 
 Load the body first; open references only when writing or checking a
 lock.
@@ -58,9 +60,9 @@ checked mechanically is a mood board, not a lock.
    without it the next session re-proposes what was already ruled
    out.
 5. **Gate.** New surface or redesign: the lock is presented and
-   approved before implementation (the user's eye for visual
+   approved before implementation (the Owner's eye for visual
    direction, as with verdict packs). Delegated work records the lock
-   in the task record instead of awaiting approval — the lock still
+   in the lane record instead of awaiting approval — the lock still
    exists before code.
 6. **Build against the lock, verify against it.** Implementation
    cites lock decisions; the drift check (`design-drift-check`)
@@ -70,7 +72,7 @@ checked mechanically is a mood board, not a lock.
 
 ## Platform surface — Wayland first (2026-12-09 amendment)
 
-Project UI surfaces are Wayland-first. A lock declares every
+Estate UI surfaces are Wayland-first. A lock declares every
 OS-provided service the surface uses — file chooser, sharing, and
 notifications where applicable — as a portal-mediated service
 contract. On Linux/Wayland the implementation goes through
@@ -107,5 +109,20 @@ other.
   X11-only assumption.
 - Intended Android/Windows builds have a named adapter or a recorded
   platform limitation for each declared service.
-- No claim in the lock contradicts a standing project gate (motion,
+- No claim in the lock contradicts a standing estate gate (motion,
   flicker, contrast floors); conflicts resolve toward the gate.
+
+## Guardrails
+
+- Preconditions: the surface is named and its token source and component catalogue are declared — a lock written against assumed conventions is not a lock.
+- Forbidden: raw values without a semantic role; parameters outside the bounded sets without a stated reason; an empty Locked or Rejected section; a service path resting on an X11-only assumption.
+- Stop conditions: no token source or catalogue can be declared for the surface, or a lock claim contradicts a standing estate gate — stop and name it; conflicts resolve toward the gate, never toward the lock.
+- Owner-escalation acts: moving off a baseline the lock records, and granting a platform limitation for a declared service, are the Owner's or surface owner's acts; this skill writes the lock, it does not waive gates.
+
+## Outputs
+
+- Artefacts: the design lock of record — a DESIGN.md in the lock format: palette, type and spacing as semantic roles, parameters inside their bounded sets, Locked and Rejected sections non-empty, platform services declared or explicitly none.
+- Homes: filed with the surface it governs, in the section order of references/lock-format.md.
+- Formats: the lock format's own shape, values always as semantic tokens with their roles, bounded parameters with reasons where they leave the sets.
+- Verification: the quality gates are checked against the finished lock one by one, including portal declaration and the Android/Windows adapter or limitation per declared service.
+- Failure output: the gate the lock fails named with its section — a lock that cannot pass is reported as failing, never shipped as a baseline.

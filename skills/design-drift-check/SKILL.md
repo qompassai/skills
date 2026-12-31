@@ -1,7 +1,7 @@
 ---
 name: design-drift-check
 description: >-
-  Deterministic drift checking for project UI:
+  Deterministic drift checking for estate UI:
   a surface is checked against its own design lock and token system,
   and findings are tiered must / drift / taste with a numeric score.
   Covers Slint theme usage and web CSS. Use before calling UI work
@@ -12,6 +12,9 @@ description: >-
   (design-skills review, 2026-12-09). This skill is the method and
   the checker's contract; the checker itself is carried with the
   skill in `checker/` (see below).
+compatibility: Requires the bundled checker crate in checker/ (zero-dependency Rust, edition 2024) built with a Rust toolchain, and the surface's design lock as its baseline input.
+metadata:
+  content_label: sfw
 ---
 
 # Design Drift Check
@@ -77,7 +80,7 @@ gate on: the baseline is a file, not an opinion.
 - Inputs: file list or `--changed` against git HEAD; the lock path.
 - Signature registry is data (id, tier, applies-to, pattern class,
   evidence source), versioned with the skill; a signature enters the
-  registry only with a real observed instance, mirroring the project's
+  registry only with a real observed instance, mirroring the estate's
   no-speculative-rules discipline.
 - Portal usage is a checkable rule class in the registry: the lock's
   Platform section is the evidence source. A declared OS-provided
@@ -114,3 +117,18 @@ the portal rule class — that absence is reported, not passed over.
 - Portal rule class run when the lock declares platform services;
   when it cannot run, the missing Platform section is named.
 - No finding suppressed without a named reason in the summary.
+
+## Guardrails
+
+- Preconditions: the surface's own lock is loaded and named as the baseline before any finding is filed — a check with no lock has no baseline and does not run.
+- Forbidden: suppressing a finding without a named reason in the summary; letting a lock declare its way below the accessibility floors; treating the taste tier as binding where the sibling gates' standards govern.
+- Stop conditions: the lock has no Platform section where the portal rule class is needed, or the baseline inputs are missing or invalid — the checker stops loud (its exit 2), the absence is reported, and no drift verdict is claimed.
+- Owner-escalation acts: accepting itemised drift at handoff, and any change to the lock itself, are the surface owner's acts; this skill reports drift against the lock, it does not amend it.
+
+## Outputs
+
+- Artefacts: the drift report of record — the baseline line naming the lock, findings as path:line with tier (must, drift, taste), the kept-as-theirs section, the coverage section naming rule classes that could not run, and the score line last.
+- Homes: the calling task's record; the report travels with the surface it checks.
+- Formats: the checker's own output shape, exit codes per its contract (0 = no must, 1 = must present, 2 = baseline or inputs missing/invalid), counts quoted exactly as returned.
+- Verification: zero must at handoff, drift zero or itemised as accepted, the checker's blind spots stated in the report itself.
+- Failure output: the rule class that could not run named in the coverage section with its reason — never a clean score claimed over an unrun class.

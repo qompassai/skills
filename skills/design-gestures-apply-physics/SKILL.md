@@ -1,6 +1,14 @@
 ---
 name: design-gestures-apply-physics
-description: "Spring and gesture physics for Slint UI surfaces: which primitive to use for drags, sheets, swipes, and dismissals — damping-ratio/response springs, velocity handoff, momentum projection to snap points, and rubber-banding — with the parameter values Apple ships and the failure modes that make gestures feel wrong. Use when building or fixing anything a user drags, flings, or dismisses in the engine-mobile, MoonDeep mobile, the rig editor, or any Slint surface, or when a gesture trails the finger, jumps on release, or can't be caught mid-animation."
+description: "Spring and gesture physics for Slint UI surfaces: which primitive to use for drags, sheets, swipes, and dismissals — damping-ratio/response springs, velocity handoff, momentum projection to snap points, and rubber-banding — with the parameter values Apple ships and the failure modes that make gestures feel wrong. Use when building or fixing anything a user drags, flings, or dismisses in torogao-mobile, MoonDeep mobile, the rig editor, or any Slint surface, or when a gesture trails the finger, jumps on release, or can't be caught mid-animation."
+compatibility: Requires a Slint surface and the torogao-spring crate in the torogao tree — the crate of record for every spring this skill prescribes.
+metadata:
+  evidence:
+    strength: independent
+    supporting-families: 0
+    maturity: unrated
+  category: animation-motion
+  content_label: sfw
 ---
 
 # Spring / Gesture Physics
@@ -10,8 +18,8 @@ on-screen value, inherits the user's velocity, projects momentum
 forward, and can be grabbed and reversed at any instant. Springs
 are the tool that makes all four natural, because they are
 inherently interruptible and velocity-aware. This skill is the
-project's knowledge layer for that physics; the implementation of
-record is the **`~/app`** crate in the the engine
+estate's knowledge layer for that physics; the implementation of
+record is the **`torogao-spring`** crate in the torogao
 workspace — do not hand-roll a second integrator.
 
 Provenance: adapted from the `apple-design` and `gestures`
@@ -142,9 +150,24 @@ overshoot.
 ## Consumers
 
 Named consumers (integrations are theirs to build; this skill +
-crate are the shared core): **the engine-mobile** (Slint touch
+crate are the shared core): **torogao-mobile** (Slint touch
 surfaces), **MoonDeep mobile** (sheets/menus), and the **rig
 editor** (drag interactions). Character/scene motion is *not*
 this skill's territory — that belongs to the animation-grammar
-family (`an external guide` and kin); this skill
+family (`game-motion-extract-grammar-atlas` and kin); this skill
 governs the interface layer around the characters.
+
+## Guardrails
+
+- Preconditions: the gesture's two phases are identified (track, then release) and the primitive is chosen from the table before any parameter is tuned.
+- Forbidden: running a spring during the track phase; restarting a spring on retarget instead of preserving velocity through set_target; feeding a spring anything but the UI's own clock; leaving a settled spring's timer running.
+- Stop conditions: the surface has no torogao-spring binding available, or a gesture cannot be decomposed into independent axis springs — stop and name the missing binding rather than substituting an easing curve.
+- Owner-escalation acts: changing the crate's parameter values of record, and accepting a gesture feel that fails the failure-mode list, are the surface owner's acts; this skill prescribes and diagnoses against the crate as it stands.
+
+## Outputs
+
+- Artefacts: the gesture work of record — the chosen primitive per gesture, its parameters (damping ratio and response, or the named alternative), the velocity-handoff wiring, and the failure-mode check result.
+- Homes: implemented in the surface's own Slint code, driven by the torogao-spring crate; the prescription and its reasons land in the calling task's record.
+- Formats: parameters stated as the crate's own values (damping ratio / response), per axis where the motion is 2D, never as duration-and-easing pairs.
+- Verification: the built gesture is checked against the failure-mode list (trailing, jumping on release, uncatchable mid-animation) and reduced-motion behaviour is present.
+- Failure output: the gesture that still fails a named failure mode reported with the mode named — never a feel claim asserted without the check.

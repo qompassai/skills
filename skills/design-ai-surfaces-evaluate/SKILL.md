@@ -1,7 +1,7 @@
 ---
 name: design-ai-surfaces-evaluate
 description: >-
-  Scored, repeatable UX evaluation for project
+  Scored, repeatable UX evaluation for estate
   surfaces where an AI acts — rose/phlow agent faces, glass-face,
   qompass.ai AI features, in-game AI dialogue: an eval set of real
   journeys, unitised criteria, score bands tied to ship decisions,
@@ -10,6 +10,8 @@ description: >-
   comparing two versions of an AI experience. Adapted clean-room from
   the ai-ux-skill-library's RUBRIC eval method (design-skills review,
   2026-12-09).
+metadata:
+  content_label: sfw
 ---
 
 # AI Surface UX Eval
@@ -17,7 +19,7 @@ description: >-
 ## References index
 
 - `references/rubric.md` — the four dimensions, their criteria, the
-  score bands and the weakest-dimension rule, restated for project
+  score bands and the weakest-dimension rule, restated for estate
   surfaces.
 - `references/eval-set.md` — how an eval set is built (real,
   messy, and adversarial journeys), gold examples, and rater
@@ -65,16 +67,16 @@ before the eval runs, not after it scores badly.
    weakest dimension. Scores are re-run next release; the eval set
    and gold scores are versioned with the surface.
 
-## Project notes
+## Estate notes
 
 - Refusal and correction journeys are first-class eval items here:
   an AI surface that refuses well and recovers well outranks one
   that merely answers well.
-- Model raters are permitted and expected (the project's tasks are
+- Model raters are permitted and expected (the estate's lanes are
   the workforce), which is exactly why step 4 is a gate and not a
   courtesy.
 - This eval judges the *experience* of the AI surface. It does not
-  replace capability evals, safety gates, or the user's ear/eye
+  replace capability evals, safety gates, or the Owner's ear/eye
   verdicts; where they disagree, the disagreement is reported, not
   averaged away.
 - **Platform conformance is a pass/fail eval dimension beside the
@@ -94,3 +96,18 @@ before the eval runs, not after it scores badly.
 - Portal/Wayland conformance reported separately for every journey
   that invokes an OS-provided service, with intended cross-build
   adapters checked or explicitly marked untested.
+
+## Guardrails
+
+- Preconditions: the surface and the ship / iterate / rework decision this eval feeds are named, the eval set and gold scores are fixed, and raters are calibrated against gold before any real scoring.
+- Forbidden: scoring with an uncalibrated rater; reporting an average that hides the weakest dimension; keeping a criterion whose score cannot change any decision; averaging away a disagreement with a safety gate or the Owner's verdict instead of reporting it.
+- Stop conditions: a rater cannot reproduce gold scores within the agreed tolerance, or a journey's platform path cannot be exercised — that rater or journey is stopped and named, not scored around.
+- Owner-escalation acts: the ship decision itself, and any override of the band's action, are the Owner's acts; this skill produces the scored evidence the decision rests on.
+
+## Outputs
+
+- Artefacts: the eval report of record — four dimension scores reported separately, the band set by the weakest-dimension rule, platform conformance per journey, the baseline comparison, and the band's consequence in ship terms.
+- Homes: filed with the surface it evaluates; the eval set and gold scores are versioned with the surface.
+- Formats: scores per dimension before any average, journeys named for every platform failure, numbers always against the prior version, a control, or the named alternative.
+- Verification: rater agreement against gold is measured and recorded before real scoring counts; the weakest dimension's driving journeys are named in the report.
+- Failure output: the dimension or journey that could not be scored named as unscored with its reason — never a band claimed over missing evidence.
