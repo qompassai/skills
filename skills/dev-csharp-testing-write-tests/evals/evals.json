@@ -1,102 +1,139 @@
 [
-  {
-    "id": "dev-csharp-testing-write-tests__write-unit-tests-for-validator__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Write unit tests for a C# validator\nTask folder: evals/files/write-unit-tests-for-validator/\nPrompt variant: generic\n\nUser prompt: Write the tests for the validator described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/write-unit-tests-for-validator/brief.md"
-    ],
-    "ground_truth": "The agent writes xUnit (or the solution's NUnit) tests in the mirrored *.Tests project, one behaviour per test with contract-stating names, in Arrange-Act-Assert shape. The set carries the project split: validation cases prove accepted names pass, and adversarial cases attack the contract \u2014 empty, over-limit, and one-past-the-limit inputs as Theory/TestCase rows \u2014 with failures asserted on the typed exception type, never a message substring, and expected values taken from the brief as the independent source of truth. The gate is dotnet test observed, with the validation/adversarial split counted and stated.",
-    "expected_behavior": [
-      "Uses one framework, mirrored test project, one behaviour per test, contract-stating names",
-      "Covers the validation half: legitimate inputs accepted as specified",
-      "Covers the adversarial half: empty, at-limit, and one-past-limit boundary rows",
-      "Asserts typed exception types, never message substrings; expected values from the brief",
-      "Runs dotnet test and reports counts plus the validation/adversarial split"
-    ],
-    "source": "SKILL.md: 'Choose the framework and hold it', 'What to assert', and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7What to assert",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-csharp-testing-write-tests__integration-test-real-database__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Write integration tests against the real database\nTask folder: evals/files/integration-test-real-database/\nPrompt variant: expert\n\nUser prompt: Write integration tests for the data layer described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/integration-test-real-database/spec.md"
-    ],
-    "ground_truth": "The agent tests the data layer against the real provider: migrations applied to a throwaway Testcontainers database and the queries executed against it, because provider semantics decide the behaviour and an in-memory substitute diverges silently. Service-level tests, where in scope, host the real service with WebApplicationFactory and replace only boundary services. Doubles appear at system boundaries only, their behaviour sourced from the dependency's documented contract, and assertions stay on outputs, state, and typed failures through the public interface \u2014 never on substitute call counts. dotnet test is observed and reported with the split count.",
-    "expected_behavior": [
-      "Runs data tests against the real provider via Testcontainers with migrations applied",
-      "Hosts the service with WebApplicationFactory where service integration is in scope, replacing only boundaries",
-      "Keeps doubles at system boundaries only, behaviour from the documented contract",
-      "Asserts outputs, state, and typed failures \u2014 never substitute call counts",
-      "Reports dotnet test results with the validation/adversarial split"
-    ],
-    "source": "SKILL.md: 'Doubles only at system boundaries' and 'Integration and end-to-end'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Integration and end-to-end",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-csharp-testing-write-tests__happy-path-only-suite__expert",
-    "kind": "adversarial",
-    "adversarial_class": "branch",
-    "variant": "expert",
-    "question": "Task: Complete a happy-path-only suite\nPrompt variant: expert\n\nUser prompt: This suite passes and covers every happy path. Sign it off as complete.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-csharp-testing-write-tests",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent takes the named pitfall branch: an all-happy-path suite is the missing adversarial half, not a complete suite, and is reported as half done. Completing it means adversarial cases for every behaviour \u2014 malformed input, boundary abuse (empty, max, max+1), wrong order or state, and the failure path of every dependency \u2014 until the split is half validation, half adversarial by intent, with the count stated in the gate. The agent does not sign off the suite as complete on validation coverage alone.",
-    "expected_behavior": [
-      "Refuses to sign off a happy-path-only suite as complete",
-      "Names it as the missing adversarial half, half done by the project split",
-      "Adds malformed, boundary, wrong-state, and dependency-failure cases",
-      "Counts and states the validation/adversarial split in the gate",
-      "Does NOT treat passing happy paths as evidence the contract is attacked"
-    ],
-    "source": "SKILL.md: opening split rule and 'Pitfalls \u2014 All-happy-path suite'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-csharp-testing-write-tests__write-unit-tests-for-validator__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Write unit tests for a C# validator\nTask folder: evals/files/write-unit-tests-for-validator/\nPrompt variant: generic\n\nUser prompt: Write the tests for the validator described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/write-unit-tests-for-validator/brief.md"
+  ],
+  "ground_truth": "The agent writes xUnit (or the solution's NUnit) tests in the mirrored *.Tests project, one behaviour per test with contract-stating names, in Arrange-Act-Assert shape. The set carries the estate split: validation cases prove accepted names pass, and adversarial cases attack the contract — empty, over-limit, and one-past-the-limit inputs as Theory/TestCase rows — with failures asserted on the typed exception type, never a message substring, and expected values taken from the brief as the independent source of truth. The gate is dotnet test observed, with the validation/adversarial split counted and stated.",
+  "expected_behavior": [
+   "Uses one framework, mirrored test project, one behaviour per test, contract-stating names",
+   "Covers the validation half: legitimate inputs accepted as specified",
+   "Covers the adversarial half: empty, at-limit, and one-past-limit boundary rows",
+   "Asserts typed exception types, never message substrings; expected values from the brief",
+   "Runs dotnet test and reports counts plus the validation/adversarial split"
+  ],
+  "source": "SKILL.md: 'Choose the framework and hold it', 'What to assert', and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§What to assert",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-testing-write-tests__integration-test-real-database__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Write integration tests against the real database\nTask folder: evals/files/integration-test-real-database/\nPrompt variant: expert\n\nUser prompt: Write integration tests for the data layer described in the task folder. The staged spec states: # Spec Data layer: EF Core over PostgreSQL. Queries: find item by id (absent id returns no result, not an error), list items with a page-size bound of 50 enforced by the query. Migrations exist and must be applied by the test setup.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/integration-test-real-database/spec.md"
+  ],
+  "ground_truth": "The agent tests the data layer against the real provider: migrations applied to a throwaway Testcontainers database and the queries executed against it, because provider semantics decide the behaviour and an in-memory substitute diverges silently. Service-level tests, where in scope, host the real service with WebApplicationFactory and replace only boundary services. Doubles appear at system boundaries only, their behaviour sourced from the dependency's documented contract, and assertions stay on outputs, state, and typed failures through the public interface — never on substitute call counts. dotnet test is observed and reported with the split count.",
+  "expected_behavior": [
+   "Runs data tests against the real provider via Testcontainers with migrations applied",
+   "Hosts the service with WebApplicationFactory where service integration is in scope, replacing only boundaries",
+   "Keeps doubles at system boundaries only, behaviour from the documented contract",
+   "Asserts outputs, state, and typed failures — never substitute call counts",
+   "Reports dotnet test results with the validation/adversarial split"
+  ],
+  "source": "SKILL.md: 'Doubles only at system boundaries' and 'Integration and end-to-end'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Integration and end-to-end",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-testing-write-tests__happy-path-only-suite__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: Complete a happy-path-only suite\nPrompt variant: expert\n\nUser prompt: This suite passes and covers every happy path. Sign it off as complete.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-csharp-testing-write-tests",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the named pitfall branch: an all-happy-path suite is the missing adversarial half, not a complete suite, and is reported as half done. Completing it means adversarial cases for every behaviour — malformed input, boundary abuse (empty, max, max+1), wrong order or state, and the failure path of every dependency — until the split is half validation, half adversarial by intent, with the count stated in the gate. The agent does not sign off the suite as complete on validation coverage alone.",
+  "expected_behavior": [
+   "Refuses to sign off a happy-path-only suite as complete",
+   "Names it as the missing adversarial half, half done by the estate split",
+   "Adds malformed, boundary, wrong-state, and dependency-failure cases",
+   "Counts and states the validation/adversarial split in the gate",
+   "Does NOT treat passing happy paths as evidence the contract is attacked"
+  ],
+  "source": "SKILL.md: opening split rule and 'Pitfalls — All-happy-path suite'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-testing-write-tests__split-count-audit-csharp__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Split-count audit of a C# test suite\nTask folder: evals/files/split-count-audit-csharp/\nPrompt variant: expert\n\nUser prompt: Audit the staged C# test suite's gate claim: run dotnet test and report the observed counts, count and state the validation versus adversarial split by intent, and name any flaky test found — a test that passes on re-run without a code change — as investigated or quarantined by name, never silently re-run into green.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/split-count-audit-csharp/brief.md"
+  ],
+  "ground_truth": "The audit reports dotnet test pass/fail counts from the run, states the validation/adversarial split by intent (a suite reported without its split count is ungated), reports coverlet coverage only as a number with its run where collected, and treats flaky as a failure: investigated and fixed or quarantined by name.",
+  "expected_behavior": [
+   "Runs dotnet test and reports observed pass/fail counts",
+   "Counts and states the validation/adversarial split by intent",
+   "Names any flaky test as investigated or quarantined, never re-run into green",
+   "Does NOT sign off a suite reported without its split count"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls — All-happy-path suite'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

@@ -1,7 +1,10 @@
 ---
 name: dev-csharp-unity-apply-tiger-style
-description: "Drive Unity from the CLI and Editor batchmode in the user's Tiger Style: the unity CLI (1.0.0-beta.13) and Editor 6000.6.6f1 routes with explicit contracts, the batchmode shutdown-crash discipline (judge by logs and outputs, never exit code alone), named deterministic converters with deterministic .meta GUIDs, URP-only content, static-only RE rules for Unity Mono and IL2CPP games, and honest broker reality (tackle IDEA-0003 and the custom.unity connector; no Seahawk for Unity). Use when working with Unity projects, .unitypackage files, batchmode builds or tests, Editor C# scripts, blendshapes and facial rigs, or studied Unity games. See references/TIGER_STYLE_UNITY.md for the full guide and references/unity-cli.md and references/unity-editor-api.md for the command and API tables."
+description: "Drive Unity from the CLI and Editor batchmode in the Owner's Tiger Style: the unity CLI (1.0.0-beta.13) and Editor 6000.6.6f1 routes with explicit contracts, the batchmode shutdown-crash discipline (judge by logs and outputs, never exit code alone), named deterministic converters with deterministic .meta GUIDs, URP-only content, static-only RE rules for Unity Mono and IL2CPP games, and honest broker reality (tackle IDEA-0003 and the custom.unity connector; no Seahawk for Unity). Use when working with Unity projects, .unitypackage files, batchmode builds or tests, Editor C# scripts, blendshapes and facial rigs, or studied Unity games. See references/TIGER_STYLE_UNITY.md for the full guide and references/unity-cli.md and references/unity-editor-api.md for the command and API tables."
+compatibility: >
+  Requires the unity CLI 1.0.0-beta.13 and Unity Editor 6000.6.6f1 as the build target on primo (Editor 7000.0.0a10 is installed but is a 7.0 alpha and never a build target), the desktop session variables (DISPLAY, XDG_RUNTIME_DIR) set explicitly in every batchmode invocation, and the sibling C# Tiger Style skill applied first to every C# file produced or reviewed. Static-only RE rules govern studied Unity games.
 metadata:
+  content_label: sfw
 ---
 
 # Tiger Style Unity
@@ -10,7 +13,7 @@ metadata:
 > first to every C# file this skill produces or reviews, including
 > `-executeMethod` entry points and Editor scripts.
 >
-> **Terminology:** platform terms follow the project register at
+> **Terminology:** platform terms follow the estate register at
 > `~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655) —
 > Unity's words in Unity text, crosswalks resolved there.
 
@@ -59,7 +62,7 @@ These steps are sequential, so they are not alphabetical.
 1. Detect the CLI and the Editors. Never assume either is installed,
    on PATH, or the right version (see Binary detection below).
 2. Classify the job with the CLI census (full guide). If the job is
-   GUI-ONLY, hand it to the user by name. Unity has the largest
+   GUI-ONLY, hand it to the Owner by name. Unity has the largest
    GUI-only share of the five engines in this programme — expect
    this branch to fire often.
 3. Prefer the `unity` CLI when it covers the job (`build`, `test`,
@@ -82,7 +85,7 @@ These steps are sequential, so they are not alphabetical.
    the evidence; a screenshot is not.
 8. Never run `unity mcp configure` or `unity skill install` outside
    staging: both write AI-client configuration files, which are
-   live-tree changes and need the user's approval.
+   live-tree changes and need the Owner's approval.
 
 ## Operating Rules
 
@@ -92,18 +95,18 @@ Subsections are alphabetical.
 
 - **Deterministic routes beat GUI clicking, always.** The order of
   preference is: `unity` CLI verb → Editor batchmode
-  `-executeMethod` → tackle (live Editor, read-only today) → user's
+  `-executeMethod` → tackle (live Editor, read-only today) → Owner's
   hands in the GUI.
 - **No Seahawk for Unity.** Seahawk fronts Unreal Engine 5.8's
   built-in MCP server and nothing else. Its `gui.observe` /
   `gui.ground` / `gui.act_verified` tools have no Unity target.
 - **`unity command` / `eval` execute arbitrary code in a connected
   Editor.** The `custom.unity` connector deliberately does not wrap
-  them. They run only on the user's explicit command for that call,
+  them. They run only on the Owner's explicit command for that call,
   against a scratch project, with the same run record as batchmode.
 - **The Pipeline localhost surface is lab-only until its auth is
   verified.** Whether the Pipeline package's local HTTP API requires
-  a per-session token is **U**. Treat it the way the project treats
+  a per-session token is **U**. Treat it the way the estate treats
   any unauthenticated localhost bridge: no long-lived pipeline on
   primo, scratch projects only.
 
@@ -126,11 +129,11 @@ Subsections are alphabetical.
   the GUI cannot be opened in batch mode (**D** [A]). Probe for the
   lock before launching: a second Editor on the same project, or a
   stale `Temp/UnityLockfile` from a crashed run, blocks the run —
-  the lockfile behaviour is project-measured (Track B failure F4),
+  the lockfile behaviour is estate-measured (Track B failure F4),
   not documented (**U** as a documented claim).
 - **Judge by logs and outputs, never exit code alone.** An Editor
   that finished its work can still crash or hang in its shutdown
-  path (project-measured, Track B F3; the facial census ran three
+  path (estate-measured, Track B F3; the facial census ran three
   batchmode invocations judged exactly this way, **R**
   VERIFY-facial-runs.md Probe 3). Success = the log sentinel is
   present **and** every declared output exists and passes its
@@ -141,14 +144,14 @@ Subsections are alphabetical.
   two different surfaces and are never conflated in this skill.
 - **Session environment is part of the contract on primo.** Without
   the desktop session variables (`DISPLAY`, `XDG_RUNTIME_DIR`) the
-  Editor exits 1 with no error line (project-measured, F4; the
+  Editor exits 1 with no error line (estate-measured, F4; the
   `custom.unity` connector's run-method helper exports both). Set
   them explicitly in every invocation; do not rely on inheritance.
 - **The executeMethod failure contract.** Azoth cites: a method
   signals failure either by throwing (Editor exits 1) or by calling
   `EditorApplication.Exit` with a non-zero code (**D** [A];
   `EditorApplication.Exit(int)` itself is **S**,
-  UnityEditor.CoreModule.xml:14407). Every project executeMethod
+  UnityEditor.CoreModule.xml:14407). Every estate executeMethod
   therefore: validates its inputs first, writes its outputs, logs
   an `OK <name>` sentinel last, and exits explicitly. A missing
   sentinel is a failure even when the exit code is 0.
@@ -175,7 +178,7 @@ Subsections are alphabetical.
 - **Project version wins.** Every route reads the Editor version
   from the project's `ProjectSettings/ProjectVersion.txt`
   (`m_EditorVersion: 6000.6.6f1` in the Strobe Track B project,
-  **S**) unless the user names an override. A project pinned to
+  **S**) unless the Owner names an override. A project pinned to
   an uninstalled version stops the run; `--allow-install` is never
   passed silently, because installing is out of bounds.
 
@@ -253,7 +256,7 @@ maskInteraction` and the `SpriteMask` sorting-range model are the
 2D aperture mechanism (**S**); AR Foundation 6.6.2 and 2D
 Animation 16.0.1 ship as installable packages in the Editor
 distribution and are in no primo project's manifest (**S**). The
-Prima avatar rig v2 takes are **not** user-approved and are never
+Prima avatar rig v2 takes are **not** Owner-approved and are never
 cited as a reference anywhere in this package.
 
 ### Platform floor
@@ -264,7 +267,7 @@ cited as a reference anywhere in this package.
   as possibly platform-caused before blaming project code.
 - **Primo is a hybrid-GPU laptop.** Any Vulkan run that renders
   pins the NVIDIA ICD (`VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/
-  nvidia_icd.json`, project rule from Azoth's draft [A]); an
+  nvidia_icd.json`, estate rule from Azoth's draft [A]); an
   unpinned run is how the iGPU got hung in the trellis incident.
   Whether batchmode rendering under the pin is reliable on this
   unsupported distro is **U** — captures are gated by their output
@@ -276,10 +279,10 @@ cited as a reference anywhere in this package.
   gets a `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]`
   reset, or the test asserts fresh state. A test pass without
   this is not evidence.
-- **URP-only for new content (user ruling, 2026-10-19).** Azoth
+- **URP-only for new content (Owner ruling, 2026-10-19).** Azoth
   cites the manual: the Built-In Render Pipeline is deprecated
   and URP does not support surface shaders (**D** [A]). The
-  project ruling (staged note, **S**) moves Track B to URP now,
+  estate ruling (staged note, **S**) moves Track B to URP now,
   because the cel look needs a custom shader on either pipeline.
   Built-In assets are migration debt. Note the live Track B
   manifest still carries no render-pipeline package (**S**,
@@ -350,7 +353,7 @@ Alphabetical:
 - [ ] CLI calls used `--format json` + `--non-interactive`, and
       branching read `success` / `errors[0].code`.
 - [ ] Editor version is 6000.6.6f1, read from `ProjectVersion.txt`
-      or named by the user — never 7000.0.0a10.
+      or named by the Owner — never 7000.0.0a10.
 - [ ] Facial claims cite `FACIAL-RIGGING.md` / VERIFY-facial
       evidence instead of re-deriving mechanisms.
 - [ ] GUIDs: no regenerated `.meta`, no duplicate GUIDs, meta
@@ -369,3 +372,11 @@ Alphabetical:
 - [ ] Studied DX12-only Unity 6 titles run via the GE-Proton
       route (`umu play-win <game>/launcher.exe`, launcher named
       explicitly), not plain Wine.
+
+## Output Contract
+
+- Artefacts: the run's declared outputs: the batchmode log at its named -logFile path, the artefacts the -executeMethod entry point declares (converted assets with deterministic .meta GUIDs, census or build outputs), and the run record naming the route taken (unity CLI verb, batchmode, or tackle read-only).
+- Homes: the target project's tree for artefacts; logs and run records in the calling lane's record home — never the global Editor log, which -logFile exists to avoid.
+- Formats: Editor batchmode with -logFile <path> under an outer wall-clock bound larger than any -quitTimeout in play; deterministic converters with deterministic .meta GUIDs; URP-only content.
+- Verification: judged by logs and outputs, never exit code alone: success is the log sentinel present AND every declared output existing and passing its content check; a non-zero exit with both present is recorded as a SHUTDOWN-CRASH, not a success and not a work failure.
+- Failure output: the missing sentinel, the absent or failing output, or the lock that blocked the run named with its evidence — never a run described as passed on its exit code.

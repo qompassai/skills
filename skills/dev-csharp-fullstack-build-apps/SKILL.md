@@ -12,8 +12,10 @@ description: >-
   application. Trigger keywords: ASP.NET Core, full-stack C#, dotnet
   new, Minimal APIs, Blazor, MAUI, EF Core, WebApplicationFactory.
 license: MIT
+compatibility: Requires the .NET SDK pinned by the repo's global.json (current LTS, e.g. net10.0 target with an explicit LangVersion), CSharpier pinned as a dotnet tool, and a throwaway database for the gate's smoke round trip — secrets come from the secret store or environment, never appsettings.json in the repo.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C# full-stack — build the whole app in C# idiom
@@ -122,3 +124,17 @@ project is actually in the solution; load database tooling
   end has no gate, only a hope. Catch: test projects in the skeleton,
   first gate run before the first feature.
 
+## Guardrails
+
+- Preconditions: the solution shape exists first — *.Api, *.Domain, *.Data and test projects with dependencies pointing inward, global.json and Directory.Build.props policy in place — and the skeleton gate has run before any feature code lands.
+- Forbidden: EF entities returned on the wire instead of DTOs mapped explicitly at the boundary; .Result or other sync-over-async anywhere in the stack; secrets or per-environment settings scattered in code or committed in appsettings.json; tests treated as a final phase after the features.
+- Stop conditions: dotnet build --locked-mode warns or fails, dotnet test reports a failure, the CSharpier or dotnet format check reports, or the running smoke does not answer its health endpoint or complete its data-layer round trip — the landing stops at that gate line instead of being described as landed.
+- Owner-escalation acts: choosing the production hosting form and data store, provisioning production secrets, and accepting a known gate failure as a limitation are the Owner's acts; this skill builds inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the full-stack application — ASP.NET Core service, its client, and its EF Core data layer — with its test projects wired in from the skeleton, plus the gate evidence (build, test counts, smoke log and response).
+- Homes: the solution tree (*.Api / *.Domain / *.Data / test projects, global.json, Directory.Build.props); gate evidence in the calling lane's record.
+- Formats: dotnet build --locked-mode against the committed lock files; dotnet test for the whole solution; one documented configuration shape per environment with secrets from the store or environment.
+- Verification: the Gate: warning-free locked build, dotnet test counts reported from the run, CSharpier check and dotnet format --verify-no-changes clean, and the running smoke answering its health endpoint with one data-layer round trip against a throwaway database — evidence is the log and the response, not the exit code alone.
+- Failure output: the failing gate line named with its output — a warning, a failing test count, a smoke that did not answer — never a stack described as landed on a partial gate.

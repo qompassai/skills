@@ -1,18 +1,21 @@
 ---
 name: dev-cuda-cccl-use-libraries
-description: Use before hand-writing a CUDA C++ kernel for reductions, scans, sorting, top-k, histograms, segmented operations, or iterator transforms — check CCCL (Thrust/CUB/libcu++) first, and know the silent-wrong-result traps when you do use it. For candle-kernels and the engine GPU work on the workstation.
+description: Use before hand-writing a CUDA C++ kernel for reductions, scans, sorting, top-k, histograms, segmented operations, or iterator transforms — check CCCL (Thrust/CUB/libcu++) first, and know the silent-wrong-result traps when you do use it. For candle-kernels and torogao GPU work on primo.
+compatibility: Requires the CUDA 13 toolkit as installed on primo (CCCL 3.x headers read locally — never a fresh clone of the CCCL repo), architectures pinned explicitly per build (sm_86 + sm_89 on primo), and compute-sanitizer for the pre-landing memcheck run. Detached/systemd builds scrub inherited NVCC_PREPEND_FLAGS and CUDAFLAGS first.
+metadata:
+  content_label: sfw
 ---
 
-<!-- Provenance: adapted from NVIDIA skill `cccl` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43), licence CC-BY-4.0. Re-authored in project form; the source skill's instruction to clone the CCCL repo into a temp dir is NOT carried over — read the locally installed CUDA 13 headers instead. -->
+<!-- Provenance: adapted from NVIDIA skill `cccl` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43), licence CC-BY-4.0. Re-authored in estate form; the source skill's instruction to clone the CCCL repo into a temp dir is NOT carried over — read the locally installed CUDA 13 headers instead. -->
 
 # CCCL first
 
 Before writing a kernel, ask whether CCCL already provides the operation: `thrust::reduce` / `inclusive_scan` / `sort` / `unique`, CUB block/warp/device primitives, libcu++ atomics and barriers. A hand-written kernel for a library-covered operation needs a written reason (fusion, layout, determinism) in the change record.
 
-## The workstation build facts (bake in, never re-derive)
+## Primo build facts (bake in, never re-derive)
 
-- Pin architectures explicitly: `-gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89`. Do NOT use `-arch=native` in project build scripts — it silently binds the binary to whichever card the build host sees first.
-- Detached/systemd builds: scrub inherited `NVCC_PREPEND_FLAGS` and `CUDAFLAGS` from the environment first; the the workstation user-manager env carries values that kill nvcc.
+- Pin architectures explicitly: `-gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89`. Do NOT use `-arch=native` in estate build scripts — it silently binds the binary to whichever card the build host sees first.
+- Detached/systemd builds: scrub inherited `NVCC_PREPEND_FLAGS` and `CUDAFLAGS` from the environment first; the primo user-manager env carries values that kill nvcc.
 - Target CCCL as shipped with CUDA 13 (CCCL 3.x). APIs removed in 3.x stay removed — do not resurrect 2.x spellings from memory or old code.
 
 ## Silent-wrong-result catalogue (check every CCCL call against these)
@@ -28,3 +31,18 @@ Before writing a kernel, ask whether CCCL already provides the operation: `thrus
 2. Find the CCCL primitive; write the call with explicit execution policy and stream.
 3. If no primitive fits, write the kernel under `local_tiger_style_cuda` contracts and record why CCCL was rejected.
 4. Verify: parity test against a CPU reference on adversarial inputs (empty, single-element, all-equal, segment boundaries), run under compute-sanitizer memcheck once before landing.
+
+## Guardrails
+
+- Preconditions: the operation and its determinism requirement (run_to_run vs gpu_to_gpu) are named in the change record before a primitive is chosen, and the silent-wrong-result catalogue has been checked against the call.
+- Forbidden: hand-writing a kernel for a CCCL-covered operation without a written reason (fusion, layout, determinism) in the change record; -arch=native in an estate build script; resurrecting APIs removed in CCCL 3.x; a radix sort on fewer bits than the key carries unless the discarded bits are proven constant.
+- Stop conditions: no CCCL primitive fits the operation, the accumulator type would be narrowed by the init value, or the parity test disagrees with the CPU reference — the work stops at that line and the kernel route is taken under the CUDA Tiger Style contracts with the rejection reason recorded.
+- Owner-escalation acts: accepting order-dependent (non-deterministic) reduction results where the caller needs a named determinism class is the Owner's call; this skill names the class it can prove and stops short of the rest.
+
+## Outputs
+
+- Artefacts: the CCCL call site (or the hand-written kernel with its recorded rejection reason), its parity-test evidence against a CPU reference on adversarial inputs, and the compute-sanitizer memcheck result.
+- Homes: the caller's project tree (candle-kernels or torogao GPU work on primo); gate evidence in the calling lane's record.
+- Formats: Thrust/CUB/libcu++ calls with explicit execution policy and stream; parity tests over empty, single-element, all-equal and segment-boundary inputs.
+- Verification: the verification in the skill's Procedure: parity against the CPU reference on the adversarial input set, and one compute-sanitizer memcheck run clean before landing.
+- Failure output: the input class or check that failed named with its output — never a CCCL call described as verified on a happy-path input alone.

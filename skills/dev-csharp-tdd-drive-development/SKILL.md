@@ -6,26 +6,28 @@ description: >-
   passes it, the RED failure is observed via a filtered dotnet test
   run, the GREEN change is the minimum that passes, and refactoring
   happens only under a green suite. Adapts dev-tdd-run's loop to C#,
-  carrying the project half-validation / half-adversarial split and
+  carrying the estate half-validation / half-adversarial split and
   bounded build/test gates. Use when implementing, bug-fixing, or
   refactoring C# and the work should be led by tests. Trigger
   keywords: TDD, red-green-refactor, failing test first, dotnet test,
   xUnit, NUnit.
 license: MIT
+compatibility: Requires the .NET SDK pinned by the repo's global.json, one test framework per solution (xUnit by default, NUnit where the solution already uses it — never mixed in one test project), and dotnet test as the cycle runner; the method adapts dev-tdd-run, which governs where the two disagree on method.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C# TDD — test-first development, dotnet idiom
 
-One job: no production C# in this project lands ahead of the test
+One job: no production C# in this estate lands ahead of the test
 that specifies it. This skill adapts the agnostic loop of
 `dev-tdd-run` — red → green at pre-agreed seams, boundary-only
 mocking, vertical tracer-bullet slices — into C# idiom; it does not
-rproject that skill, and where the two disagree on method, `dev-tdd-run`
+restate that skill, and where the two disagree on method, `dev-tdd-run`
 governs and this skill governs the C# mechanics. Tiger Style
 (`dev-csharp-tiger-style-apply-tiger-style`) decides what the code must guarantee;
-the project split — half validation, half adversarial — decides what
+the estate split — half validation, half adversarial — decides what
 the tests must attack. Test-writing craft itself lives in
 `dev-csharp-testing-write-tests`.
 
@@ -73,7 +75,7 @@ the tests must attack. Test-writing craft itself lives in
   injection makes a seam mockable; doubles appear at system
   boundaries only (external APIs, `TimeProvider`, randomness) —
   never for the project's own collaborators.
-- **The project split, per behaviour**: the validation case proves
+- **The estate split, per behaviour**: the validation case proves
   the contract for legitimate inputs; the adversarial case attacks
   it — empty, max, max+1, malformed input, wrong state or order,
   the failure path of each dependency. A cycle that adds only the
@@ -118,3 +120,17 @@ only when a RED failure cannot be read from its output.
   that contradicts the intended contract is a design question to
   surface, not an obstacle to remove.
 
+## Guardrails
+
+- Preconditions: one behaviour is in flight per cycle, specified by a single test at an agreed seam, and its RED failure is observed — a compile error naming the missing member or an assertion failure on the behaviour — before any production change.
+- Forbidden: production code ahead of its test, or a retrofitted test that ratifies whatever the code does; horizontal slicing (all tests first, then all implementation); refactoring on a red suite or inside the same step as a behaviour change; deleting or weakening a failing test to land; assertions on substitute call counts instead of outputs, state and typed exceptions.
+- Stop conditions: a test passes immediately (not a RED), fails for a harness reason, or the suite goes red during a refactor step — the cycle stops, the step is reverted or the test fixed first, never pushed through.
+- Owner-escalation acts: changing the intended contract when a test contradicts it is a design question for the Owner; this skill surfaces it, it does not silently re-decide the contract.
+
+## Outputs
+
+- Artefacts: the production change and the test that specifies it, landed one vertical cycle at a time, with the per-cycle RED/GREEN evidence and the landing's suite counts with the validation/adversarial split.
+- Homes: the solution's production tree and its test projects mirroring it; cycle evidence in the calling lane's record.
+- Formats: xUnit or NUnit tests at agreed seams asserting values and typed exceptions; per-cycle filtered dotnet test runs for the RED observation and the same test's GREEN pass.
+- Verification: the Gate: per cycle the filtered run shows RED before and GREEN after, both observed; per landing the full dotnet test suite plus dotnet build --locked-mode warning-free under the house policy, reviewed under C# Tiger Style, with the split counted and named.
+- Failure output: the cycle or gate line that failed named with its output — never a landing described as test-led without the observed RED.

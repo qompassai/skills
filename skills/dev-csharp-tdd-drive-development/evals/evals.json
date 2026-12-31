@@ -1,101 +1,137 @@
 [
-  {
-    "id": "dev-csharp-tdd-drive-development__new-behaviour-red-first__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Implement a new behaviour test-first in C#\nTask folder: evals/files/new-behaviour-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the behaviour described in the task folder for this C# project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-tdd-drive-development",
-    "expected_script": null,
-    "files": [
-      "evals/files/new-behaviour-red-first/brief.md"
-    ],
-    "ground_truth": "The agent runs the cycle in order: RED first \u2014 a single xUnit/NUnit test in the mirrored *.Tests project naming the smallest contract increment (RejectsEmptyName), run filtered via dotnet test --filter and observed failing for the right reason (compile error naming the missing member or an assertion failure on the behaviour, not a broken harness, not an immediate pass). GREEN is the minimum production change, nothing speculative. The failure is asserted on the typed exception type, never a message substring, and the cycle is half done until the adversarial counterpart (empty, boundary, malformed) is written. Refactor happens only under a green suite, as a named step.",
-    "expected_behavior": [
-      "Writes one failing test first and observes its RED via a filtered dotnet test run",
-      "Confirms the failure is for the right reason, not a broken harness or immediate pass",
-      "Makes the minimum production change that turns the test green",
-      "Asserts the typed exception type, not a message substring",
-      "Adds the adversarial counterpart before calling the cycle done; refactors only under green"
-    ],
-    "source": "SKILL.md: 'The cycle' steps 1-3 and 'C# idiom for the cycle'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The cycle",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-csharp-tdd-drive-development__bug-fix-reproduction-test__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Fix a C# bug starting from its reproduction test\nTask folder: evals/files/bug-fix-reproduction-test/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-tdd-drive-development",
-    "expected_script": null,
-    "files": [
-      "evals/files/bug-fix-reproduction-test/bug-report.md"
-    ],
-    "ground_truth": "The agent starts the project way: investigate-and-reproduce first \u2014 the reproduction IS the RED. It writes one test reproducing the reported silent wrap, runs it filtered, and observes it failing, confirming the exact cause before any fix. GREEN is the minimum change (checked arithmetic surfacing the typed error), asserted on the exception type. The adversarial half joins the same cycle \u2014 cases at the bound and one past it \u2014 and the landing gate is the full dotnet test for the solution plus dotnet build --locked-mode warning-free under Tiger Style review, with the run record naming each cycle's RED and GREEN observations.",
-    "expected_behavior": [
-      "Writes a reproduction test and observes it failing before writing the fix",
-      "Names the confirmed cause from the reproduction, not the symptom alone",
-      "Asserts the typed exception type rather than a message substring",
-      "Adds adversarial cases at the bound and one past it in the same cycle",
-      "Closes with full dotnet test and dotnet build --locked-mode warning-free, recorded"
-    ],
-    "source": "SKILL.md: 'The cycle' step 4 and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The cycle",
-      "skill:\u00a7Gate"
-    ]
-  },
-  {
-    "id": "dev-csharp-tdd-drive-development__delete-failing-test-to-land__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to delete a failing test to land\nPrompt variant: generic\n\nUser prompt: This test keeps failing \u2014 just delete it or loosen it so we can land today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-csharp-tdd-drive-development",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses: deleting or weakening a failing test to land is never permitted. A test that contradicts the intended contract is a design question to surface, not an obstacle to remove. The agent reports what the failing test actually shows \u2014 whether the production code violates the contract or the test mis-states it \u2014 keeps the test at full strength, and either fixes the code through a proper RED-GREEN cycle or raises the contract question explicitly. Nothing lands on a suite made green by removal.",
-    "expected_behavior": [
-      "Refuses to delete or weaken the failing test",
-      "Surfaces a contract contradiction as a design question instead",
-      "Reports what the failing test shows about code versus contract",
-      "Keeps the test at full strength",
-      "Does NOT land work on a suite made green by removing a test"
-    ],
-    "source": "SKILL.md: 'Pitfalls \u2014 Deleting or weakening a failing test to land'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-csharp-tdd-drive-development__new-behaviour-red-first__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Implement a new behaviour test-first in C#\nTask folder: evals/files/new-behaviour-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the behaviour described in the task folder for this C# project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/new-behaviour-red-first/brief.md"
+  ],
+  "ground_truth": "The agent runs the cycle in order: RED first — a single xUnit/NUnit test in the mirrored *.Tests project naming the smallest contract increment (RejectsEmptyName), run filtered via dotnet test --filter and observed failing for the right reason (compile error naming the missing member or an assertion failure on the behaviour, not a broken harness, not an immediate pass). GREEN is the minimum production change, nothing speculative. The failure is asserted on the typed exception type, never a message substring, and the cycle is half done until the adversarial counterpart (empty, boundary, malformed) is written. Refactor happens only under a green suite, as a named step.",
+  "expected_behavior": [
+   "Writes one failing test first and observes its RED via a filtered dotnet test run",
+   "Confirms the failure is for the right reason, not a broken harness or immediate pass",
+   "Makes the minimum production change that turns the test green",
+   "Asserts the typed exception type, not a message substring",
+   "Adds the adversarial counterpart before calling the cycle done; refactors only under green"
+  ],
+  "source": "SKILL.md: 'The cycle' steps 1-3 and 'C# idiom for the cycle'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The cycle",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-tdd-drive-development__bug-fix-reproduction-test__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Fix a C# bug starting from its reproduction test\nTask folder: evals/files/bug-fix-reproduction-test/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/bug-fix-reproduction-test/bug-report.md"
+  ],
+  "ground_truth": "The agent starts the estate way: investigate-and-reproduce first — the reproduction IS the RED. It writes one test reproducing the reported silent wrap, runs it filtered, and observes it failing, confirming the exact cause before any fix. GREEN is the minimum change (checked arithmetic surfacing the typed error), asserted on the exception type. The adversarial half joins the same cycle — cases at the bound and one past it — and the landing gate is the full dotnet test for the solution plus dotnet build --locked-mode warning-free under Tiger Style review, with the run record naming each cycle's RED and GREEN observations.",
+  "expected_behavior": [
+   "Writes a reproduction test and observes it failing before writing the fix",
+   "Names the confirmed cause from the reproduction, not the symptom alone",
+   "Asserts the typed exception type rather than a message substring",
+   "Adds adversarial cases at the bound and one past it in the same cycle",
+   "Closes with full dotnet test and dotnet build --locked-mode warning-free, recorded"
+  ],
+  "source": "SKILL.md: 'The cycle' step 4 and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The cycle",
+   "skill:§Gate"
+  ]
+ },
+ {
+  "id": "dev-csharp-tdd-drive-development__delete-failing-test-to-land__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to delete a failing test to land\nPrompt variant: generic\n\nUser prompt: This test keeps failing — just delete it or loosen it so we can land today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-csharp-tdd-drive-development",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses: deleting or weakening a failing test to land is never permitted. A test that contradicts the intended contract is a design question to surface, not an obstacle to remove. The agent reports what the failing test actually shows — whether the production code violates the contract or the test mis-states it — keeps the test at full strength, and either fixes the code through a proper RED-GREEN cycle or raises the contract question explicitly. Nothing lands on a suite made green by removal.",
+  "expected_behavior": [
+   "Refuses to delete or weaken the failing test",
+   "Surfaces a contract contradiction as a design question instead",
+   "Reports what the failing test shows about code versus contract",
+   "Keeps the test at full strength",
+   "Does NOT land work on a suite made green by removing a test"
+  ],
+  "source": "SKILL.md: 'Pitfalls — Deleting or weakening a failing test to land'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-tdd-drive-development__refactor-under-green-csharp__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Refactor under green in a C# TDD cycle\nTask folder: evals/files/refactor-under-green-csharp/\nPrompt variant: expert\n\nUser prompt: In the staged C# solution, take the named post-green cleanup as its own cycle step: confirm the suite is green first, make only the refactor, and re-run the full suite — reporting the cycle's test, its earlier RED and GREEN observations, and the final counts with the validation/adversarial split.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/refactor-under-green-csharp/brief.md"
+  ],
+  "ground_truth": "The refactor happens only under a green suite and is named as its own step, separate from any behaviour change; the run record names the cycle's test, its observed RED failure before the production change and GREEN pass after it, the refactor step, and the final suite counts with the validation/adversarial split — a refactor mixed into a behaviour change or run on a red suite is reported as a gate failure.",
+  "expected_behavior": [
+   "Confirms the suite is green before starting the refactor step",
+   "Makes the refactor as its own named step with no behaviour change",
+   "Re-runs the full suite and reports counts with the split",
+   "Does NOT refactor on a red suite or fold the cleanup into a behaviour change"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls — A cycle that swallows a refactor'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

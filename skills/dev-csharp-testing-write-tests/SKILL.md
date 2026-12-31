@@ -3,7 +3,7 @@ name: dev-csharp-testing-write-tests
 description: >-
   Write C# tests in xUnit and NUnit idiom: unit, integration, and
   end-to-end tests for services, libraries, and clients, carrying the
-  project split — half validation, half adversarial. Covers test
+  estate split — half validation, half adversarial. Covers test
   placement and naming, assertions on values and typed exceptions,
   fakes and substitutes at system boundaries only, WebApplicationFactory
   and Testcontainers integration tests, and bounded dotnet test gates
@@ -11,14 +11,16 @@ description: >-
   C# test suite. Trigger keywords: xUnit, NUnit, dotnet test,
   FluentAssertions, NSubstitute, Moq, Testcontainers, coverlet.
 license: MIT
+compatibility: Requires the .NET SDK pinned by the repo's global.json, one test framework per solution (xUnit by default, NUnit where the solution already uses it — never mixed), coverlet for coverage, and — for integration tests whose outcome the provider's semantics decide — Testcontainers with a container runtime for the real database.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C# testing — write tests in xUnit / NUnit idiom
 
 One job: a C# test suite that proves the contract and attacks it.
-The project split governs every suite this skill produces: **half
+The estate split governs every suite this skill produces: **half
 validation, half adversarial**, by count of intent. Validation tests
 prove the agreed behaviour for legitimate inputs; adversarial tests
 try to break it — malformed input, boundary abuse, wrong order or
@@ -31,7 +33,7 @@ driven by tests, is `dev-csharp-tdd-drive-development`.
 
 ## Choose the framework and hold it
 
-- **One framework per solution**: xUnit by default (the project's
+- **One framework per solution**: xUnit by default (the estate's
   common case), NUnit where the solution already uses it. Never mix
   frameworks in one test project. The runner is `dotnet test` either
   way; assertions may use FluentAssertions where the solution carries
@@ -129,3 +131,17 @@ not this one's).
 - **Sleep-based async tests** — slow and flaky by construction.
   Catch: injected `TimeProvider`, awaited completion, bounded waits.
 
+## Guardrails
+
+- Preconditions: the suite's split is planned before writing: half validation, half adversarial by count of intent; doubles (fakes, NSubstitute/Moq substitutes) stand only at system boundaries; expected values come from an independent source of truth, never recomputed as the code computes them.
+- Forbidden: an all-happy-path suite signed off as complete; tautological assertions; assertions on substitute call counts instead of the contract; an in-memory database standing in for the real provider where its semantics decide the outcome; sleep-based async tests instead of an injected TimeProvider and bounded waits; silently re-running a flaky test until it passes.
+- Stop conditions: dotnet test reports a failure, or a test passes on re-run without a code change (flaky) — the suite stops at that line; the flaky test is investigated and fixed or quarantined by name, never re-run into green.
+- Owner-escalation acts: deciding whether a failing test indicts the code or the contract, where the two genuinely conflict, is the Owner's call; this skill names which it believes and why.
+
+## Outputs
+
+- Artefacts: the C# test suite — unit, integration and end-to-end tests mirroring the production projects — with the validation/adversarial split countable from the suite and, when run, the coverlet coverage number with its run.
+- Homes: one test project per production project in the solution tree; gate evidence in the calling lane's record.
+- Formats: xUnit or NUnit under dotnet test; WebApplicationFactory and Testcontainers integration tests against the real provider; coverage via dotnet test --collect:"XPlat Code Coverage" (coverlet).
+- Verification: the Gate: dotnet test observed with pass/fail counts reported, the validation/adversarial split counted and stated (a suite reported without its split count is ungated), and coverage reported as a number with its run — evidence about reach, not correctness.
+- Failure output: the failing test or leg named with its output, and flaky tests named as quarantined — never a suite described as passing on a re-run alone.

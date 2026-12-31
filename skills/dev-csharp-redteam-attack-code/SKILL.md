@@ -12,8 +12,10 @@ description: >-
   Trigger keywords: red team, deserialization, BinaryFormatter,
   injection, session abuse, SSRF, Unity attack surface.
 license: MIT
+compatibility: Requires the Owner's own C# code (or a target under a named engagement with written scope, governed by security-engagement-govern-run), a scratch instance of the target service for probing, and the .NET SDK pinned by the target repo for the harness and regression projects. Authorised own-code work only.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C# red team — attack your own flock's fences
@@ -136,3 +138,17 @@ with its corpus and bounds stated first.
   probe of it. Catch: report out-of-scope findings; probing waits
   for the engagement to name the target.
 
+## Guardrails
+
+- Preconditions: scope (repos, hosts, environments) is stated and recorded before the first probe, the scratch instance is the probing target, and every probe traces to the per-surface threat model in references/threat-model.md.
+- Forbidden: probing any third-party service or any target outside the recorded scope; probing production first, including 'read-only' probes that mutate state; reporting a class without a demonstrated effect as a finding instead of a labelled suspicion; fixing inside the red-team pass, which destroys the before/after evidence.
+- Stop conditions: the target drifts outside the recorded scope, ownership or authorisation is unclear, or an effect cannot be reproduced on the unmodified code — the work stops at that boundary and the item is recorded a suspicion, never promoted.
+- Owner-escalation acts: extending scope to a neighbouring system a finding touches, and accepting a confirmed finding as a known risk instead of fixing it, are the Owner's acts; confirmed findings are fixed and re-attacked as separate work.
+
+## Outputs
+
+- Artefacts: the engagement evidence set: the recorded scope statement, per-surface findings each carrying payload, observed effect, code location and reproduction (or labelled a suspicion), and the regression case added to the owner's suite per confirmed finding.
+- Homes: the engagement record in the calling lane's record home; regression cases committed in the owner's own test suite; the harness in its harness project beside the target solution.
+- Formats: a bounded attack harness in C# idiom per surface (deserialization, injection, auth/session, SSRF, path traversal, Unity surfaces); dotnet test for harness and regression projects with counts reported.
+- Verification: the Gate: scope recorded before probing with every probe inside it, every finding evidenced or labelled, fix verification by the original harness failing on the fixed build, and dotnet test counts for harness and regression projects observed and reported.
+- Failure output: the surface or leg that could not run named with its cause, and suspicions listed as suspicions — never a clean bill stated as 'the code is safe'.

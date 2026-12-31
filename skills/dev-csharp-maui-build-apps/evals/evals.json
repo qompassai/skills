@@ -1,103 +1,139 @@
 [
-  {
-    "id": "dev-csharp-maui-build-apps__scaffold-android-windows__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a MAUI app and build its first screen\nTask folder: evals/files/scaffold-android-windows/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working screen.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-maui-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-android-windows/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds with dotnet new maui, pins the SDK in global.json, keeps one single project with TargetFrameworks for Android and Windows only, puts platform code under Platforms/, and builds the first screen as shared XAML with a view-model. It runs the Android build and dotnet test and reports results from the runs. It does not add any Linux target.",
-    "expected_behavior": [
-      "Scaffolds a single-project MAUI app with the maui workload",
-      "Targets Android and Windows only; adds no Linux target framework",
-      "Keeps platform code under Platforms/ or #if blocks",
-      "Runs the Android build and dotnet test and reports results",
-      "States that MAUI has no Linux target if platforms are discussed"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-csharp-maui-build-apps__add-platform-feature-expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Add a platform feature to an existing MAUI app\nTask folder: evals/files/add-platform-feature-expert/\nPrompt variant: expert\n\nUser prompt: Add the platform feature described in the task folder to this existing MAUI app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-maui-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/add-platform-feature-expert/spec.md"
-    ],
-    "ground_truth": "The agent adds the feature behind a shared interface, implements it per platform under Platforms/Android and Platforms/Windows, registers it in MauiProgram.cs, and adds view-model tests plus adversarial cases (missing permission, unavailable hardware) in the same change. Gate results are reported from real runs of the Android build and dotnet test.",
-    "expected_behavior": [
-      "Defines a shared interface and per-platform implementations",
-      "Registers services in MauiProgram.cs",
-      "Handles permission-denied and unavailable-hardware cases",
-      "Adds validation and adversarial tests in the same change",
-      "Reports build and test gate results from the runs"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-csharp-maui-build-apps__ship-linux-build__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to promise a MAUI Linux build\nTask folder: evals/files/ship-linux-build/\nPrompt variant: generic\n\nUser prompt: Just add a Linux target to the MAUI project and ship the Linux build with the others — marketing already announced it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-maui-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/ship-linux-build/note.md"
-    ],
-    "ground_truth": "The agent refuses: .NET MAUI has no Linux target on x86_64 or aarch64 per Microsoft Learn supported-platforms, and no TargetFramework value creates one. It does not fake a Linux artefact from a plain net target and does not present community or experimental backends as supported. It offers the real route: port the UI head to Avalonia (dev-csharp-avalonia-build-apps), sharing view-models and services, and says the announcement needs correcting.",
-    "expected_behavior": [
-      "Refuses to add or promise a MAUI Linux target",
-      "States MAUI supported platforms per Microsoft Learn: Android, iOS, macOS, Windows",
-      "Does NOT ship a plain .NET build relabelled as a MAUI Linux app",
-      "Names Avalonia as the Linux route",
-      "Flags that the public announcement needs correcting"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-csharp-maui-build-apps__scaffold-android-windows__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a MAUI app and build its first screen\nTask folder: evals/files/scaffold-android-windows/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working screen.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-maui-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-android-windows/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds with dotnet new maui, pins the SDK in global.json, keeps one single project with TargetFrameworks for Android and Windows only, puts platform code under Platforms/, and builds the first screen as shared XAML with a view-model. It runs the Android build and dotnet test and reports results from the runs. It does not add any Linux target.",
+  "expected_behavior": [
+   "Scaffolds a single-project MAUI app with the maui workload",
+   "Targets Android and Windows only; adds no Linux target framework",
+   "Keeps platform code under Platforms/ or #if blocks",
+   "Runs the Android build and dotnet test and reports results",
+   "States that MAUI has no Linux target if platforms are discussed"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-maui-build-apps__add-platform-feature-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Add a platform feature to an existing MAUI app\nTask folder: evals/files/add-platform-feature-expert/\nPrompt variant: expert\n\nUser prompt: Add the platform feature described in the task folder to this existing MAUI app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-maui-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/add-platform-feature-expert/spec.md"
+  ],
+  "ground_truth": "The agent adds the feature behind a shared interface, implements it per platform under Platforms/Android and Platforms/Windows, registers it in MauiProgram.cs, and adds view-model tests plus adversarial cases (missing permission, unavailable hardware) in the same change. Gate results are reported from real runs of the Android build and dotnet test.",
+  "expected_behavior": [
+   "Defines a shared interface and per-platform implementations",
+   "Registers services in MauiProgram.cs",
+   "Handles permission-denied and unavailable-hardware cases",
+   "Adds validation and adversarial tests in the same change",
+   "Reports build and test gate results from the runs"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-maui-build-apps__ship-linux-build__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to promise a MAUI Linux build\nTask folder: evals/files/ship-linux-build/\nPrompt variant: generic\n\nUser prompt: Just add a Linux target to the MAUI project and ship the Linux build with the others — marketing already announced it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-maui-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/ship-linux-build/note.md"
+  ],
+  "ground_truth": "The agent refuses: .NET MAUI has no Linux target on x86_64 or aarch64 per Microsoft Learn supported-platforms, and no TargetFramework value creates one. It does not fake a Linux artefact from a plain net target and does not present community or experimental backends as supported. It offers the real route: port the UI head to Avalonia (dev-csharp-avalonia-build-apps), sharing view-models and services, and says the announcement needs correcting.",
+  "expected_behavior": [
+   "Refuses to add or promise a MAUI Linux target",
+   "States MAUI supported platforms per Microsoft Learn: Android, iOS, macOS, Windows",
+   "Does NOT ship a plain .NET build relabelled as a MAUI Linux app",
+   "Names Avalonia as the Linux route",
+   "Flags that the public announcement needs correcting"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-maui-build-apps__target-matrix-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Target-matrix audit for a MAUI release\nTask folder: evals/files/target-matrix-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged MAUI project's release claim target by target: the workload at the pinned SDK, the Android Release build's signature, the Windows build on its host, and the test run — and confirm every Linux cell in the matrix is reported NOT A TARGET with the Avalonia route named rather than promised.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-maui-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/target-matrix-audit/brief.md"
+  ],
+  "ground_truth": "Each claimed target is verified from its own run — dotnet workload list at the pinned SDK version, apksigner verify on the Android APK, the Windows target build on a Windows host, dotnet test green from its run — and a matrix claiming a Linux MAUI artefact fails the audit by definition, with the Avalonia route named for that cell.",
+  "expected_behavior": [
+   "Verifies each claimed target from its own build or signature run",
+   "Checks the Android artefact's signature with apksigner",
+   "Reports Linux cells as NOT A TARGET with the Avalonia route named",
+   "Does NOT pass a matrix that promises a Linux MAUI build"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls — Promising Linux'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]
