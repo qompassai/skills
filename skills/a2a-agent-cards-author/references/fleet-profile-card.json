@@ -8,7 +8,7 @@
                     "interface": "mcp",
                     "invocation": {
                         "args": [],
-                        "command": "~/.local/bin/meister",
+                        "command": "/opt/meister/bin/meister",
                         "protocolEra": "2026-07-28",
                         "transport": "stdio"
                     },
@@ -140,7 +140,7 @@
         {
             "protocolBinding": "https://qompass.ai/extensions/mcp-interface/v1",
             "protocolVersion": "1.0",
-            "url": "~/.local/bin/meister"
+            "url": "/opt/meister/bin/meister"
         }
     ],
     "version": "0.1.0"

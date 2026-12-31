@@ -53,7 +53,7 @@ The profile declares that honestly AND spec-validly:
      change to this binding MUST mint a new URI version.
    - `protocolVersion`: `"1.0"` (the binding's version, Major.Minor).
    - `url`: the stdio command exactly as clients invoke it
-     (e.g. `~/.local/bin/meister`). Within this binding, `url`
+     (e.g. `/opt/meister/bin/meister`). Within this binding, `url`
      carries the command — that is the binding's defined semantics.
    - Never claim a core binding (JSONRPC / GRPC / HTTP+JSON) that
      does not exist.
