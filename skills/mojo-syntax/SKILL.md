@@ -2,6 +2,7 @@
 name: mojo-syntax
 description: Help to write Mojo code using current syntax and conventions. Always use this skill when writing any Mojo code, including when other Mojo-specific skills (e.g., mojo-gpu-fundamentals) also apply. Use when writing or reviewing Mojo code, translating projects to Mojo, or otherwise generating Mojo. Use this skill to overcome misconceptions with how Mojo is written.
 metadata:
+compatibility: Requires a current Mojo toolchain (mojo run) to test generated code as this skill directs; syntax guidance written without a toolchain at hand is unverified against the current release and is reported as such, never as tested.
 ---
 
 <!-- EDITORIAL GUIDELINES FOR THIS SKILL FILE
@@ -443,5 +444,17 @@ Numeric conversions, SIMD operations, and strings live in `references/numerics-s
 
 Error handling, function types and closures, and the type hierarchy live in `references/errors-functions-types.md`, moved there 2026-12-24 to keep this file under the spec's 500-line guide; load it for the raising / closure / hierarchy detail.
 
+## Guardrails
 
+- Preconditions: the Mojo release in play is named where it matters, and generated code is tested with the toolchain before it is presented as working.
+- Forbidden: generating the removed syntax this skill lists (the DO NOT generate sections govern); falling back on pretrained Mojo idioms where this skill states the current form; presenting untested code as verified.
+- Stop conditions: the toolchain rejects the code and the failure is in the language form, not the task's logic — the form is corrected against this skill and retested, or the code is reported as an untested draft.
+- user-escalation: none in the ordinary run — a decision to pin or upgrade the fleet's Mojo version is the commissioning task's ruling.
 
+## Outputs
+
+- Artefacts: Mojo source code in the current release's syntax, or a review of existing Mojo code against that syntax.
+- Homes: code lands in the commissioning task's own tree; this skill produces no standalone artefact of its own.
+- Formats: Mojo source following the forms this skill states (var declarations, def functions, comptime, std. imports).
+- Verification: generated code is built or run with the Mojo toolchain where one is at hand, and the result is reported with the code.
+- Failure output: the compiler error verbatim with the corrected form, or an explicit untested-draft label — never obsolete syntax presented as current.

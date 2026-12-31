@@ -6,6 +6,7 @@ description: >-
   validation gates, and the GitLab MR. Use when the user asks to publish
   or submit an app to F-Droid, write fdroiddata metadata, or check F-Droid
   readiness.
+compatibility: Requires the app's source repo, an fdroiddata fork under the operator's own GitLab account, and the F-Droid build tooling for the validation gates; no credentials are held by this skill and the fork and merge-request acts are the operator's.
 ---
 
 

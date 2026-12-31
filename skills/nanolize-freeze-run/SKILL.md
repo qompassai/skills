@@ -1,6 +1,7 @@
 ---
 name: nanolize-freeze-run
 description: "Run a nano-freeze/1 rewrite: a repository rewritten from scratch into a compact implementation whose selected behavior is proven against checks frozen on the original, under a deterministic verifier neither the author nor the test designer can move. Covers the capability census and user feature selection, check strengthening with the per-capability knock-out census, the hash-bound freeze, blind author / blind test-designer roles, sentinel-pair verification with the paper's three-status delivery, and the refusal gates R-1 to R-7. Use when asked to nanolize a repo, shrink or rewrite a codebase while preserving behavior, freeze behavior checks before a rewrite, run a knock-out census on a test suite, or design a verified-compact rewrite of a project tree."
+compatibility: Requires python3 (standard library only) for the scripts in scripts/ and a git checkout of the repository under rewrite with its checks runnable; a repo whose checks cannot run on the original cannot be frozen and the run refuses at the census.
 ---
 
 # Nanolize Run — verified-compact rewrites under nano-freeze/1
@@ -201,3 +202,18 @@ reportable only after two mechanically independent enumerations
 agree (the census-reconcile driver or equivalent). A
 surprising count is a harness defect until reconciliation proves
 otherwise.
+
+## Guardrails
+
+- Preconditions: the capability census is complete, the user's feature selection is recorded, and the checks are frozen by hash before any rewrite begins.
+- Forbidden: moving a frozen check after the freeze (neither author nor test designer can move the verifier); the author reading the test designer's private material or the reverse — the blind roles stay blind; weakening a check to let a smaller implementation pass.
+- Stop conditions: a refusal gate R-1 to R-7 fires, a sentinel pair disagrees, or a knock-out shows a capability the census missed — the run stops and the fired gate is the report.
+- user-escalation: feature selection and any decision to accept a capability loss are the user's; the run never selects or drops a capability on its own authority.
+
+## Outputs
+
+- Artefacts: the frozen check set with its hash manifest, the knock-out census, the compact rewrite, and the delivery report in the protocol's three-status form.
+- Homes: the rewrite and its freeze artefacts live in the run's named seat and land per the commissioning task's record; the original tree is never modified in place.
+- Formats: hash-pinned check artefacts and the nano-freeze/1 delivery statuses — the structured record is the contract, prose quotes it.
+- Verification: the deterministic verifier runs the frozen checks against the rewrite, with the sentinel pair proving the verifier itself in the same run.
+- Failure output: the fired refusal gate or failed check named with its evidence — a rewrite that does not pass is reported as not delivered, never as a partial success.

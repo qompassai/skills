@@ -15,6 +15,7 @@ description: >-
   unverified names. Rose not serving means the pass is SKIPPED, never a
   blocker. Trigger keywords: comprehend decompiled, rose coder pass,
   qwen2.5-coder-14b, FUN_ naming pass.
+compatibility: Requires rose serving the project coder model locally on primo over loopback and decompiled material supplied by the fathom read skills or ilspycmd; with rose not serving, the pass is skipped and no other host or hosted model substitutes.
 ---
 
 # Rose Coder-14B comprehension pass — project skill

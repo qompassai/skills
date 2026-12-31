@@ -10,6 +10,7 @@ description: >-
   survives a one-person IT shop. Use when baselining a site,
   planning segmentation or VPN changes, or running the monthly
   firmware window. Companion to bacchetta curriculum Module 08.
+compatibility: Requires UniFi Dream Machine Pro or Pro Max gateways running UniFi Network 9.x on gateway firmware 4.1 or later (zone-based firewall), plus Azure for the per-site IPsec tunnels; other UniFi hardware or pre-zone firmware cannot implement the zone policy as written.
 ---
 
 # Site Networking — UniFi (Five Sites) — Module 08
@@ -121,3 +122,18 @@ claim, not a control.
   rotation; the site-to-site decision is recorded.
 - Firmware window and off-box backups running; a restore has
   been tested within the year.
+
+## Guardrails
+
+- Preconditions: the central subnet plan is written before any site is configured, the zone matrix is agreed for all five sites, and an off-box backup of the current configuration exists before a change window opens.
+- Forbidden: overlapping subnets across sites or cloud VNets; a change that lets IoT or guest traffic reach clinical zones; firmware updates outside the staged window or without the change-log entry.
+- Stop conditions: a zone probe from a test device reaches a zone it must not, a tunnel does not come up monitored, or a restore has not been tested within the year — the change is rolled back and the failed gate is the report.
+- user-escalation: changes to the site-to-site topology decision, and any segmentation change touching clinical traffic, are escalated to the user before they are applied.
+
+## Outputs
+
+- Artefacts: the central subnet plan, the zone policy matrix, the VPN topology decision record, and the firmware/change log for each window.
+- Homes: the plan and matrix live in the network record of record, written once centrally; per-site configuration backups live off-box.
+- Formats: written tables and decision records a one-person shop can re-apply by hand — no artefact that exists only inside one gateway's UI state.
+- Verification: the Gates section's checks — zero overlap, identical zone matrix probed from a test device at all sites, tunnels up and monitored, a restore tested within the year.
+- Failure output: the failed gate named with the probe or check that proved it, and the rollback taken — never a change reported as applied on the gateway's say-so alone.

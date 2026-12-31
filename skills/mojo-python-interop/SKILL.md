@@ -2,6 +2,7 @@
 name: mojo-python-interop
 description: Aids in writing Mojo code that interoperates with Python using current syntax and conventions. Use this skill in addition to mojo-syntax when writing Mojo code that interacts with Python, calls Python libraries from Mojo, or exposes Mojo types/functions to Python. Also use when the user wants to build Python extension modules in Mojo, wrap Mojo structs for Python consumption, or convert between Python and Mojo types.
 metadata:
+compatibility: Requires a current Mojo toolchain and a Python interpreter with the libraries the interop code calls; extension-module work additionally needs the Python development headers of the target interpreter, and untested interop code is a draft, never a verified claim.
 ---
 
 <!-- EDITORIAL GUIDELINES FOR THIS SKILL FILE
@@ -289,3 +290,18 @@ return PythonObject(alloc=my_mojo_value^)    # transfer ownership with ^
 var ptr = py_obj.downcast_value_ptr[MyType]()
 ptr[].field    # access fields via pointer
 ```
+
+## Guardrails
+
+- Preconditions: mojo-syntax is loaded alongside this skill, the Python interpreter and library versions in play are named, and the direction of the call (Mojo calling Python, or Python calling Mojo) is stated before code is written.
+- Forbidden: assuming a Python object converts implicitly where Mojo requires an explicit conversion; shipping an extension module that was never imported and exercised from the target interpreter; hiding Python-side exceptions instead of surfacing them at the boundary.
+- Stop conditions: the target interpreter cannot import the built module, or a conversion the design needs does not exist in the current Mojo release — the gap is reported, not papered over with a workaround presented as the mechanism.
+- user-escalation: none in the ordinary run — adding a Python dependency to an project tree follows the commissioning task's own intake discipline.
+
+## Outputs
+
+- Artefacts: Mojo code calling Python, or a Mojo extension module importable from Python, written against the current release's interop forms.
+- Homes: code lands in the commissioning task's own tree; this skill produces no standalone artefact of its own.
+- Formats: Mojo source plus, for extension modules, the built module the target interpreter imports.
+- Verification: the target interpreter imports and exercises the module, or Mojo runs the Python-calling code end to end; otherwise the work is reported as an untested draft.
+- Failure output: the import or conversion error verbatim, naming the boundary it failed at — never a claim that the interop works on inspection alone.

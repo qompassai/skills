@@ -96,3 +96,11 @@ DovAmir/awesome-design-patterns (ADAPT-SHAPE-ONLY, contingent),
 and the build-your-own-x mapping review (ADAPT-SHAPE-ONLY banked,
 contingent) — all in `records/`. Pass
 record: `records/`.
+
+## Outputs
+
+- Artefacts: a consultation answer naming the pattern (or the finding that none fits), its registry entry, its applicability, and its worked project instance; where a new pattern is proposed, a registry entry in the catalogue's grammar.
+- Homes: answers land in the commissioning task's record; registry entries and annex changes land in this skill's registry.yaml and annexes, nowhere else.
+- Formats: pattern names and entry ids as they stand in the registry — the machine-readable registry is the contract, prose quotes it.
+- Verification: scripts/validate_registry.py validates the registry after any entry change; a cited pattern's project instance is checked against the live tree before it is quoted.
+- Failure output: an explicit no-pattern-fits finding with the reason — never an invented pattern presented as catalogued.

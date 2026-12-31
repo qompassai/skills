@@ -2,6 +2,7 @@
 name: models-serving-preflight
 description: "Baseline validity for engine/model/serving comparisons: before any comparison battery runs, the baseline arm's binary identity, GPU residency on the named device, backend log evidence, and throughput floor are proven in the same run, and the run writes a terminal VALID/INVALID verdict artefact (serve-verdict/1). Ships serve_gate, a zero-dependency Rust checker that adjudicates a run's verdict artefact against its brief's declared floors (serve-gate/1 manifest). Use when commissioning, running, or reporting any brokered GPU engine/model comparison smoke or battery (llama.cpp vs SGLang, GGUF quant comparisons, serving-stack evaluations), when a smoke's numbers are about to be reported, or when a previous run's validity is in question. Explicitly NOT an MCP tool: no state, no enforcement daemon."
 license: Apache-2.0
+compatibility: Requires the skill's own serve_gate Rust checker (cargo at the rust-toolchain.toml pin) and, for the runs it adjudicates, a brokered primo GPU seat with the baseline engine binary and its backend log present; verdicts from any other host are not this skill's artefacts.
 ---
 
 # Serve Preflight — baseline validity for serving comparisons
@@ -124,3 +125,18 @@ stops the launcher: it is a result, not a retry reason.
   experiments (candidate pools); serve_gate is its serve-side
   counterpart, deliberately a separate checker: the grammars
   do not stretch.
+
+## Guardrails
+
+- Preconditions: the brief declares its floors before the run, the baseline arm is the arm under test (binary identity proven in the same run), and the verdict artefact's home is named before any number is reported.
+- Forbidden: reporting a comparison whose baseline validity was not proven in the same run; treating serve_gate as an enforcement daemon or an MCP tool — it is a checker over artefacts; softening a declared floor after seeing the run's numbers.
+- Stop conditions: binary identity, GPU residency, or backend-log evidence disagrees with the brief, or throughput falls below the declared floor — the run's verdict is INVALID and the invalid verdict is the report.
+- user-escalation: none in the ordinary run — a serving or engine decision the verdict feeds is the commissioning task's ruling, taken on the verdict artefact.
+
+## Outputs
+
+- Artefacts: one serve-verdict/1 verdict artefact per run, adjudicated by serve_gate against the run brief's declared floors (serve-gate/1 manifest form).
+- Homes: the verdict artefact lives with the run's own record, named before the run starts; comparison numbers are reported only alongside it.
+- Formats: the structured verdict artefact is the contract — prose summaries quote it, never replace it.
+- Verification: serve_gate's VALID/INVALID adjudication over the artefact, with binary identity, GPU residency, and backend-log evidence checked in the same run.
+- Failure output: an INVALID verdict artefact with the failed leg named — never a numbers-only report with the validity question left open.

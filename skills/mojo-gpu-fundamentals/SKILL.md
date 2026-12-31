@@ -2,6 +2,7 @@
 name: mojo-gpu-fundamentals
 description: The basics of how to program GPUs using Mojo. Use this skill in addition to mojo-syntax when writing Mojo code that targets GPUs or other accelerators. Use targeting code to NVIDIA, AMD, Apple silicon GPUs, or others. Use this skill to overcome misconceptions about how Mojo GPU code is written.
 metadata:
+compatibility: Requires a current Mojo toolchain with GPU targets for the vendor named in the task (NVIDIA, AMD, or Apple silicon) when code is compiled or run; the reference content itself reads anywhere, but no GPU claim is verified without the target device present.
 ---
 
 <!-- EDITORIAL GUIDELINES FOR THIS SKILL FILE
@@ -484,3 +485,18 @@ captures).
 | Tensor cores  | SM70+ (WMMA)    | Matrix cores | WMMA (RDNA3+) |
 | TMA           | SM90+ (Hopper)  | N/A          | N/A           |
 | Clusters      | SM90+           | N/A          | N/A           |
+
+## Guardrails
+
+- Preconditions: mojo-syntax is loaded alongside this skill, and the target GPU family is named before kernel code is written.
+- Forbidden: writing CUDA idioms as if they were Mojo — the Not-CUDA mapping governs; claiming a kernel correct or fast without compiling and running it on the named target; inventing GPU intrinsics that the current Mojo release does not document.
+- Stop conditions: the target device is absent or the toolchain cannot build for it — the code is reported as an untested draft and no performance claim is made.
+- user-escalation: none in the ordinary run — hardware purchase or fleet GPU allocation decisions stay with the commissioning task.
+
+## Outputs
+
+- Artefacts: Mojo GPU kernel code written against the current release's forms, with the target GPU family named in the work record.
+- Homes: code lands in the commissioning task's own tree; this skill produces no standalone artefact of its own.
+- Formats: compilable Mojo source, following the TileTensor and kernel-launch forms this skill states.
+- Verification: the code compiles and runs on the named target device, or is explicitly reported as an untested draft.
+- Failure output: the compiler or runtime error verbatim with the form that caused it — never a paraphrased claim that the kernel should work.

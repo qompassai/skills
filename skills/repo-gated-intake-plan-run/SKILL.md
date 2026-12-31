@@ -69,3 +69,11 @@ for what was kept, what was widened, and what was bolted on.
   artefact intake, not this scan).
 - The user already holds a selected, authorised command and needs
   setup or execution, not a map.
+
+## Outputs
+
+- Artefacts: the intake plan — structure summary, the documented-command inventory classified inference / evaluation / training / other, and the project gate results (licence/terms, hash manifest, model-artefact gate) in lane-brief shape.
+- Homes: the plan lands in the commissioning task's intake record; the target tree is scanned read-only and never modified by this skill.
+- Formats: the lane-brief-shaped plan is the contract — a machine-consumable inventory, not a prose impression of the repo.
+- Verification: every documented command in the plan traces to the target's own README or docs as scanned by scripts/scan_repo.py and scripts/extract_commands.py; the training gate is applied, never bypassed.
+- Failure output: the gate that refused the repo named with its evidence — never a plan that proceeds past a fired gate.
