@@ -1,11 +1,14 @@
 ---
 name: dev-rust-clippy-burn-down
 description: "Drive a Rust workspace to strict clippy green (`-D warnings`, all targets, all features) incrementally and reviewably — one full-workspace force-warn scan, a compact per-lint tracker, curative fixes by lint class, one lint per commit. Use when a workspace has accumulated clippy debt, when a repo's clippy gate is red or has named residual diagnostics, or when starting a new Rust workspace that should begin strict."
+compatibility: >
+  Requires a Rust workspace whose clippy gate can be run whole (cargo clippy, all targets, all features) and python3 for scripts/clippy_tracker.py. Fixes land one lint per commit in the workspace's own tree; Wasm targets follow the skill's Wasm rule.
 metadata:
+  content_label: sfw
 ---
 
 
-# Strict clippy burn-down (project edition)
+# Strict clippy burn-down (estate edition)
 
 Goal: `cargo clippy --all-targets --all-features -- -D warnings` exits 0,
 workspace-wide, reached in controlled batches — never one unreviewable
@@ -14,7 +17,7 @@ mega-diff, and never by silencing the lints that matter.
 Read `tiger-style-rust` first; it governs the code you touch. This skill is
 the campaign procedure around it.
 
-## Non-negotiables (project rules, override any imported habit)
+## Non-negotiables (estate rules, override any imported habit)
 
 - **Curative, not cosmetic.** Correctness and safety lints are fixed in code,
   full stop. Bucketing a lint as `allow` is a *dated debt instrument* — each
@@ -26,7 +29,7 @@ the campaign procedure around it.
   not your regression and not your excuse to stop. Bunker's 3 narinfo test
   failures and 15 untouched-file diagnostics are the standing example.
 - **The IDE gate closes every batch.** After clippy: `cargo test`, then the
-  project IDE gate (headless Neovim with the live diver config — bacon-ls /
+  estate IDE gate (headless Neovim with the live diver config — bacon-ls /
   rust-analyzer — zero diagnostics on changed files), then `cargo fmt --check`.
   Report exactly what ran, passed, failed, was skipped.
 
@@ -85,7 +88,7 @@ Working views:
 
 Two honest paths, chosen up front and written in the tracker:
 
-- **Clear all** (project default): hand-fix every blocker; add no new `allow`
+- **Clear all** (estate default): hand-fix every blocker; add no new `allow`
   except per-item, reasoned exceptions (below).
 - **Green gate fast** (only when a red gate is blocking other work): fix the
   correctness blockers in code, bucket the noisy style blockers, gate green in
@@ -121,7 +124,7 @@ change.
 
 ## Starter lint policy
 
-See `references/lint-policy.md` for the project starter block (deny the
+See `references/lint-policy.md` for the estate starter block (deny the
 correctness/panic set permanently; everything else enters warn via the
 negative-priority groups). Reconcile with the repo's existing policy —
 never paste blindly over a workspace that already has one.
@@ -138,7 +141,7 @@ never paste blindly over a workspace that already has one.
    gate. Restore a narrow documented exception only when the diagnostic comes
    exclusively from an external macro expansion and no source fix exists.
 
-## Per-repo starting notes (project)
+## Per-repo starting notes (estate)
 
 - **bunker** — baseline at Phase 5: 78 passed / 3 failed cargo tests (the 3
   narinfo failures are baseline); 15 pre-existing diagnostics in untouched
@@ -162,3 +165,18 @@ and the campaign's lessons have been captured (see
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: a Rust workspace with accumulated clippy debt, a red clippy gate, or a new workspace that should begin strict
+- Forbidden: silencing lints wholesale (blanket allow, -A flags as the fix); fixing style before correctness; several lint classes in one commit; treating the imported upstream habits as overriding the estate non-negotiables
+- Stop conditions: the full-workspace force-warn scan cannot be run whole — stop and name what blocks it instead of scanning a convenient subset and calling it the debt
+- Owner-escalation acts: changing the estate starter lint policy or a repo's named residual diagnostics disposition — named to the Owner
+
+## Outputs
+
+- Artefacts: the tracker (the full dump reduced to per-lint counts) and the burn-down: curative fixes by lint class, one lint per commit, to strict green (-D warnings, all targets, all features)
+- Homes: the workspace's own tree; the tracker beside the work it tracks
+- Formats: one full-workspace force-warn scan as the only census; scripts/clippy_tracker.py reduces the dump to the tracker
+- Verification: cargo clippy with -D warnings over all targets and features exits clean from a real run, and the tracker reconciles to zero open diagnostics
+- Failure output: the remaining tracker reported as the state — a partially burned-down workspace is named by its open counts, never as green

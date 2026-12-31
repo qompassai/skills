@@ -1,7 +1,7 @@
 ---
 name: dev-rust-axum-work-on
 description: >-
-  Work on Axum 0.8.9 web services in the project shape: every Axum
+  Work on Axum 0.8.9 web services in the estate shape: every Axum
   service follows the core/surface split — a framework-free core crate
   owning the domain logic and its typed errors, and a surface crate
   that alone depends on Axum, pins axum at =0.8.9 and tokio at
@@ -10,17 +10,22 @@ description: >-
   Arc<Mutex<Core>>, and is tested headlessly through the documented
   tower oneshot route. Covers the Router/handler/extractor model, the
   Infallible error model, the idiomatic bootstrap, and checked
-  procedures for creating a web service from the the engine scaffold /
+  procedures for creating a web service from the ardor scaffold /
   wannier cell, adding a route, and upgrading the pinned version. Use
   when writing or reviewing an Axum service, a Router, handlers or
   extractors, or a Rust web-service backend. Trigger keywords: axum,
   Router, handler, extractor, IntoResponse, web service, oneshot,
   tokio serve.
+compatibility: >
+  Requires a Rust workspace in the estate core/surface shape with axum pinned at =0.8.9 and tokio at =1.54.2 in the surface crate alone, tested headlessly through the tower oneshot route. Scaffolds derive from the ardor scaffold / wannier cell; other versions follow the skill's upgrade procedure, never a silent bump.
+metadata:
+  origin_lane: rust-framework-templates-w1-axum-20261212
+  content_label: sfw
 ---
 
 # Axum — backend web services (core/surface web-service)
 
-One job: every Axum service in this project keeps the same shape —
+One job: every Axum service in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names Axum,
 Tokio, or serde, and all Axum contact (the `Router`, extractors,
 DTOs, the error-to-response mapping, the `#[tokio::main]` bootstrap)
@@ -30,18 +35,18 @@ without a port, and an Axum upgrade is one pinned-version event,
 never a treasure hunt.
 
 Authored 2026-12-12 by the Rust framework templates programme, wave
-W1 (the Axum pass; record:
-`records/`).
-Census : `records/`
-row 2 — Axum, crate `axum`, version  **0.8.9**
+W1 (the Axum lane; record:
+`~/workspace/rust-framework-templates-20261212/W1-Axum-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 2 — Axum, crate `axum`, version of record **0.8.9**
 (`"max_stable_version": "0.8.9"`, crates.io API), licence
 `"license": "MIT"`. Docs digested from official sources only
-(https://docs.rs/axum/latest/axum/ at 0.8.9 — the crate root guide and the
+(https://docs.rs/axum at 0.8.9 — the crate root guide and the
 `error_handling` module) into `references/docs-digest.md`. Companion
 artefacts: wannier cell `cells/rust/templates/axum/web-service`
-(wannier repo) link-record id `fw-axum`
-(`catalogue/templates/axum.json`) scaffold
-`~/app`.
+(wannier repo), boudoir link-record id `fw-axum`
+(`catalogue/templates/axum.json`), ardor scaffold
+`ardor/scaffolds/axum-web-service/`.
 
 ## References index
 
@@ -51,20 +56,20 @@ Load this body first; open references on demand.
   the official Axum docs: core types/traits and entry points, the
   idiomatic bootstrap, the routing/handler model, the `Infallible`
   error model, the documented headless (oneshot) test route, feature
-  flags, the core/surface split notes, companion versions ,
+  flags, the core/surface split notes, companion versions of record,
   and digest-level pitfalls — every claim cited to its official page
   (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pins:** `axum = "=0.8.9"` in the surface crate only (exact-
-  requirement pin discipline, following its
+  requirement fleet-pin discipline, following ardor's
   `rmcp = "=3.8.0"` precedent); companions pinned at their current
   stable versions, cited in the digest §9: `tokio = "=1.54.2"`
   (features `macros`, `rt-multi-thread`, `net` — never `full` in the
   template), `serde = "=1.0.230"` with `derive`. Edition 2024 in
-  every crate; `license = "Apache-2.0"` in every project package;
-  toolchain pin `rust-toolchain.toml` = project pin
+  every crate; `license = "Apache-2.0"` in every estate package;
+  toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25.
 - **Workspace shape:** `axum-web-service/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: the validated domain service
@@ -100,7 +105,7 @@ Load this body first; open references on demand.
 
 ### Create a web service from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/axum-web-service/` (or render the wannier
    cell `cells/rust/templates/axum/web-service` with
    `wannier copy "<repo>//cells/rust/templates/axum/web-service" <dst>
    --defaults`) to the new project's home; rename the crates if the
@@ -116,7 +121,7 @@ Load this body first; open references on demand.
    library's `router(...)`, bind `tokio::net::TcpListener`, call
    `axum::serve`.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new route)
@@ -187,7 +192,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output.
 - Core purity: grep of the core crate's `Cargo.toml` `[dependencies]`
   section for `axum` / `tokio` / `serde` — zero hits.
@@ -200,7 +205,22 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render (the `//` copy route);
   freeze must-fail control TRIPPED.
-- the tool: enrolment of `fw-axum` validates under its own
+- Boudoir: enrolment of `fw-axum` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "axum" returns
   `dev-rust-axum-work-on`.
+
+## Guardrails
+
+- Preconditions: an Axum service in the estate core/surface shape, or a scaffold to create one from, with the pinned axum and tokio versions stated
+- Forbidden: an axum or tokio dependency in the core crate; state shared through Extension instead of the State extractor as Arc<Mutex<Core>>; domain errors leaking without the IntoResponse mapping; a version bump without the upgrade procedure
+- Stop conditions: the headless oneshot test gate fails, or a change would put framework code in the core — stop and keep the split
+- Owner-escalation acts: changing the pinned Axum/tokio versions estate-wide or the core/surface split itself — named to the Owner, never decided inside a service task
+
+## Outputs
+
+- Artefacts: the service in core/surface shape: framework-free core crate with typed errors, surface crate owning the Router, handlers, extractors and the IntoResponse error mapping
+- Homes: the service's own workspace; scaffolds from the ardor scaffold / wannier cell
+- Formats: state through State as Arc<Mutex<Core>>; tests exercised headlessly through the tower oneshot route
+- Verification: the skill's gate list passes, including the oneshot test route, with the pins confirmed in the surface crate's manifest alone
+- Failure output: a gate failure reported with the failing gate and its output — the service is not described as estate-shaped until the gates pass

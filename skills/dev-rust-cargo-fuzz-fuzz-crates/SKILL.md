@@ -1,7 +1,7 @@
 ---
 name: dev-rust-cargo-fuzz-fuzz-crates
 description: >-
-  Fuzz project Rust crates with cargo-fuzz (libFuzzer backend): choose
+  Fuzz estate Rust crates with cargo-fuzz (libFuzzer backend): choose
   targets whose failure costs the most (parsers, decoders, unsafe/FFI
   boundaries, state machines), write a bounded fuzz_target! harness —
   raw bytes first, Arbitrary-derived structured inputs when the format
@@ -9,25 +9,30 @@ description: >-
   AddressSanitizer on for unsafe-bearing code, and triage every crash
   artifact to a reproduced, minimised regression test before calling
   it fixed. Covers the ASan build/run/report route for Rust and C/C++
-  targets in project code, corpus and artifact handling, and coverage
+  targets in estate code, corpus and artifact handling, and coverage
   checks. Use when fuzzing a Rust crate, writing a fuzz_target!,
   exercising unsafe blocks or FFI, running code under ASan, reading an
   ASan report, or triaging a fuzz crash. Not for CUDA device code —
   that is dev-cuda-compute-sanitizer-diagnose-bugs. Custom fuzzer
   construction with LibAFL is reference-only (see Provenance).
+compatibility: >
+  Requires cargo-fuzz with the libFuzzer backend on the pinned Rust nightly; AddressSanitizer runs require a target and toolchain that support it, and campaigns run bounded on estate machines. CUDA device code is out of scope — it routes to dev-cuda-compute-sanitizer-diagnose-bugs.
+metadata:
+  origin_lane: skills-sh-rust-100-batch4-20261218
+  content_label: sfw
 ---
 
 # Rust fuzzing — cargo-fuzz first, ASan on, crashes triaged
 
-One job: project Rust that parses untrusted bytes or crosses an
+One job: estate Rust that parses untrusted bytes or crosses an
 unsafe/FFI boundary gets a fuzz target, a bounded campaign, and a
-regression test for every crash — run the project way (pinned nightly,
-bounded work, brokered compute, evidence in the task record), not as
+regression test for every crash — run the estate way (pinned nightly,
+bounded work, brokered compute, evidence in the lane record), not as
 an open-ended background process someone forgets.
 
 ## Provenance
 
-Clean-room project skill written 2026-12-18 for the skills.sh Rust-100
+Clean-room estate skill written 2026-12-18 for the skills.sh Rust-100
 evaluation (batch 4), from concepts in two Trail of Bits skills —
 `cargo-fuzz` and `address-sanitizer` (repo `trailofbits/skills`,
 `plugins/testing-handbook-skills/skills/<name>/SKILL.md`, licence
@@ -66,21 +71,21 @@ refactor (lib + thin bin) is part of the work.
 - Deterministic only: no clocks, randomness, or environment reads in
   the harness path — a crash that cannot replay is not yet a finding.
 
-## Running a campaign (project discipline)
+## Running a campaign (estate discipline)
 
 1. Toolchain: cargo-fuzz needs nightly. Use the project's pinned
-   nightly from `rust-toolchain.toml` (project default pin; record
-   the exact toolchain and `cargo fuzz --version` in the task
+   nightly from `rust-toolchain.toml` (estate default pin; record
+   the exact toolchain and `cargo fuzz --version` in the lane
    record). Install route is `cargo install cargo-fuzz` through
-   project intake — record the version installed; never a pipe-to-
+   estate intake — record the version installed; never a pipe-to-
    shell installer.
 2. Init once per crate: `cargo fuzz init`, targets under
    `fuzz/fuzz_targets/`, corpus under `fuzz/corpus/<target>/` —
    seed the corpus with the smallest valid real inputs (fixtures
    from the test suite), not random bytes.
 3. Bound every run before launching: state the wall-clock budget,
-   the RSS limit (`-rss_limit_mb`, never disabled on project
-   hardware), and the corpus size cap in the task record. On the workstation,
+   the RSS limit (`-rss_limit_mb`, never disabled on estate
+   hardware), and the corpus size cap in the lane record. On primo,
    campaigns run under the heavy broker (CPU class, declared peak
    from the campaign's own RSS limit). A campaign with no stated
    bound does not start.
@@ -95,7 +100,7 @@ refactor (lib + thin bin) is part of the work.
 
 ASan is a compile-time instrumentation, not a runtime you attach:
 build with `-fsanitize=address` (cargo-fuzz does this for Rust
-targets; for C/C++ project code, `clang -fsanitize=address -g`).
+targets; for C/C++ estate code, `clang -fsanitize=address -g`).
 It catches buffer overflows, use-after-free, double-free and leaks
 (LeakSanitizer) at roughly 2–4× slowdown and large virtual shadow
 memory — never ship an ASan build, and expect to raise the fuzzer's
@@ -115,7 +120,7 @@ shared box).
   lifetime — name both in the finding.
 - ASan does not clear a target: it sees memory errors only. Logic
   bugs, panics, and CPU-side races need tests, proptest, or the
-  formal-verification route (`skills-generate-formal-verification`).
+  formal-verification route (`fleet-skills-generate-formal-verification`).
 
 ## Crash triage — no artifact, no finding
 
@@ -162,7 +167,7 @@ a campaign with no coverage read is a claim without evidence.
 - **Unbounded campaign on a shared box** — the broker and the RSS
   limit are not optional garnish; an ASan fuzzer with limits off can
   eat the machine (upstream ASan guidance suggests disabling fuzzer
-  memory limits for the 20 TB shadow map — on project hardware the
+  memory limits for the 20 TB shadow map — on estate hardware the
   answer is a large *stated* limit, never none).
 - **Sanitizer off by habit** — `--sanitizer none` on unsafe-bearing
   code trades the main bug class for speed.
@@ -170,3 +175,11 @@ a campaign with no coverage read is a claim without evidence.
   fake crashes; harness setup is total or returns early.
 - **Crash fixed, input discarded** — without the corpus/regression
   bank, the same bug returns silently.
+
+## Outputs
+
+- Artefacts: the fuzz targets, their corpora and crash artifacts, and the triage record: every crash artifact reproduced and minimised into a regression test before it is called fixed
+- Homes: the target crate's fuzz/ tree (targets, corpus, artifacts); the triage record in the crate's own record home
+- Formats: bounded campaigns under the pinned nightly with the run bounds stated; ASan on for unsafe-bearing code; coverage read after a plateau before targets change
+- Verification: each artifact re-runs to the same crash, minimises, and lands as a regression test that fails before the fix and passes after; campaign bounds and coverage figures come from the run output
+- Failure output: a crash that will not reproduce is reported as unreproduced with its artifact kept — never counted as a finding or a fix

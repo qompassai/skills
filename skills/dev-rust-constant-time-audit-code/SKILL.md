@@ -13,18 +13,30 @@ description: >-
   or when a reviewer asks whether a crypto path is constant-time. Trigger
   keywords: constant-time, timing side channel, secret-dependent branch,
   subtle, ct_eq, dudect, variable-time division.
+compatibility: >
+  Requires Rust cryptographic code that can be built so its emitted assembly can be inspected, plus the subtle-class constant-time replacements available to the crate. The audit is static — assembly and control flow, never stopwatch timing; non-cryptographic code is out of scope.
+metadata:
+  origin_lane: skills-sh-rust-100-batch3-20261218
+  content_label: sfw
+  source: >-
+    Clean-room adaptation of the constant-time-analysis skill in
+    trailofbits/skills (plugins/constant-time-analysis/skills/
+    constant-time-analysis/SKILL.md, read 2026-12-18), licensed
+    CC-BY-SA-4.0 by Trail of Bits. Concepts and procedure rewritten in
+    estate form; no source text copied beyond short technical terms.
+    ShareAlike: this adaptation is likewise CC-BY-SA-4.0.
 ---
 
 # Constant-Time Analysis — timing side channels in Rust crypto
 
-One job: before any project cryptographic code is called done, prove that
+One job: before any estate cryptographic code is called done, prove that
 its running time does not depend on its secrets — not by measuring wall
 clock on a noisy machine, but by reading what the compiler actually
 emitted and reasoning about which flagged operations a secret can reach.
 
-This matters here because the project does real cryptography: signet's
+This matters here because the estate does real cryptography: signet's
 hybrid X25519 + ML-KEM-768 work, the PQC benchmarking line, and every
-MAC/token/password comparison in project services. A comparison that
+MAC/token/password comparison in estate services. A comparison that
 early-exits on the first differing byte is a remote timing oracle; a
 division by a secret value is variable-time on most CPUs. Both compile
 cleanly and pass functional tests. Only this audit catches them.
@@ -90,7 +102,7 @@ Compilation is mechanical; triage is the work.
 - **No secret-dependent memory indexing** in new code; where a table is
   algorithmically required, that is a stop-and-review point, not a
   detail.
-- Pull these primitives from the crate the project already pins for the
+- Pull these primitives from the crate the estate already pins for the
   scheme; do not add a new crypto dependency for one comparison.
 
 ## Bounds and limits
@@ -117,3 +129,18 @@ why), and — for each fixed finding — the re-emitted assembly showing
 the variable-time pattern gone. "Used the ct crate" without the
 assembly check is not a pass: the compiler is the final author of the
 timing behaviour.
+
+## Guardrails
+
+- Preconditions: Rust cryptographic code (signature, encryption, KEM, key derivation, MAC or password-hash comparison) that builds, so its assembly can be inspected
+- Forbidden: stopwatch or wall-clock timing offered as constant-time evidence; flagging an operation without triaging whether a secret reaches it; public-input branches reported as findings; replacing a flagged operation without re-inspecting the emitted assembly
+- Stop conditions: the code cannot be built for assembly inspection, or a flagged operation's secret reachability cannot be decided from the code — stop and name the undecided operation instead of clearing it
+- Owner-escalation acts: accepting a residual variable-time operation on a secret path — a risk acceptance named to the Owner, never taken inside an audit
+
+## Outputs
+
+- Artefacts: the audit record: every flagged operation with its class (secret-dependent branch, early-exit comparison, division/modulo, secret-indexed lookup), its secret-reachability triage, and its constant-time replacement where one applies
+- Homes: the audited crate's own record home, beside the code it audits
+- Formats: assembly inspection per flagged operation; replacements in the subtle style (ct comparisons, branchless selection, fixed-time arithmetic)
+- Verification: the rebuilt assembly re-inspected after replacement: no variable-time instruction or secret-dependent control flow remains on the secret path
+- Failure output: an operation that stays variable-time on a secret path is reported as an open finding with its class — never as audited-clean

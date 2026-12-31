@@ -1,7 +1,7 @@
 ---
 name: dev-rust-actix-work-on
 description: >-
-  Work on Actix Web 4.23.0 services in the project shape: every Actix
+  Work on Actix Web 4.23.0 services in the estate shape: every Actix
   service follows the core/surface split — a framework-free core crate
   holding the domain service (validation, storage, invariants), and a
   surface crate that alone depends on actix-web, pins it at =4.23.0,
@@ -9,17 +9,22 @@ description: >-
   the ResponseError mapping, and is exercised headlessly through
   actix_web::test. Covers the handler/extractor model, the idiomatic
   bootstrap, the error model, the documented headless test route, and
-  the checked procedures for creating a web service from the the engine
+  the checked procedures for creating a web service from the ardor
   scaffold / wannier cell, adding a surface unit, and upgrading the
   pinned version. Use when writing or reviewing an actix-web service,
   an App, a handler, or web extractors. Trigger keywords: actix,
   actix-web, web service, HttpServer, App, handler, extractor,
   Responder, ResponseError, init_service.
+compatibility: >
+  Requires a Rust workspace in the estate core/surface shape with actix-web pinned at =4.23.0 in the surface crate alone, tested headlessly through actix_web::test. Scaffolds derive from the ardor scaffold / wannier cell; other Actix versions follow the skill's upgrade procedure, never a silent bump.
+metadata:
+  origin_lane: rust-framework-templates-w1-actix-20261212
+  content_label: sfw
 ---
 
-# Actix — the project web-service shape (core/surface)
+# Actix — the estate web-service shape (core/surface)
 
-One job: every Actix service in this project keeps the same shape —
+One job: every Actix service in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names actix,
 and all actix contact (the `App`, handlers, extractors, `web::Data`
 state, `ResponseError` mapping, the `HttpServer` bootstrap) in one
@@ -29,22 +34,22 @@ framework, and an actix-web upgrade is one pinned-version event,
 never a treasure hunt.
 
 Authored 2026-12-12 by the Rust framework templates programme, wave
-W1 (the Actix pass; record:
-`records/`).
-Census :
-`records/` row 3 —
-Actix, crate  **actix-web**, version  **4.23.0**
+W1 (the Actix lane; record:
+`~/workspace/rust-framework-templates-20261212/W1-Actix-RECORD.md`).
+Census of record:
+`~/workspace/rust-framework-templates-20261212/CENSUS.md` row 3 —
+Actix, crate of record **actix-web**, version of record **4.23.0**
 (`"max_stable_version": "4.23.0"`, crates.io API), licence
-`"MIT OR Apache-2.0"`. Crate-name divergence : the skill is
+`"MIT OR Apache-2.0"`. Crate-name divergence of record: the skill is
 `dev-rust-actix-work-on` and the framework is Actix, but the web framework's
 crate is `actix-web` — the `actix` crate is the separate actor
 framework, a different line; never pin `actix` when you mean the web
 framework. Docs digested from official sources only (https://actix.rs
 + https://docs.rs/actix-web/4.23.0/actix_web/) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/actix/web-service` (wannier repo)
-link-record id `fw-actix` (`catalogue/templates/actix.json`)
-scaffold `~/app`.
+`cells/rust/templates/actix/web-service` (wannier repo), boudoir
+link-record id `fw-actix` (`catalogue/templates/actix.json`), ardor
+scaffold `ardor/scaffolds/actix-web-service/`.
 
 ## References index
 
@@ -58,18 +63,18 @@ Load this body first; open references on demand.
   notes, and digest-level pitfalls — every claim cited to its
   official page (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pins:** `actix-web = "=4.23.0"` in the surface crate only
-  (exact-requirement pin discipline, following its
+  (exact-requirement fleet-pin discipline, following ardor's
   `rmcp = "=3.8.0"` precedent). Surface companions, also pinned
   exact: `serde = "=1.0.230"` (feature `derive`) and
-  `serde_json = "=1.0.157"` (crates.io `max_stable_version` at pass
+  `serde_json = "=1.0.157"` (crates.io `max_stable_version` at lane
   date, cited in the digest §8). No separate async-runtime crate:
   `#[actix_web::main]` / `#[actix_web::test]` run on the runtime
   actix-web brings. Edition 2024 in every crate;
-  `license = "Apache-2.0"` in every project package; toolchain pin
-  `rust-toolchain.toml` = project pin nightly-2026-09-25.
+  `license = "Apache-2.0"` in every estate package; toolchain pin
+  `rust-toolchain.toml` = estate pin nightly-2026-09-25.
 - **Workspace shape:** `actix-web-service/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: a validated in-memory item
   store / domain service with unit + adversarial tests; its
@@ -96,7 +101,7 @@ Load this body first; open references on demand.
 
 ### Create a web service from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/actix-web-service/` (or render the wannier
    cell `cells/rust/templates/actix/web-service` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if the service needs its own names, keeping the `-core` /
@@ -112,7 +117,7 @@ Load this body first; open references on demand.
    `ResponseError` impl; add a headless test per route
    (`test::init_service` + `TestRequest`).
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new route)
@@ -191,7 +196,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output.
 - Core purity: grep of the core crate's `Cargo.toml` [dependencies]
   section for `actix` — zero hits.
@@ -204,7 +209,22 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-actix` validates under its own
+- Boudoir: enrolment of `fw-actix` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "actix" returns
   `dev-rust-actix-work-on`.
+
+## Guardrails
+
+- Preconditions: an Actix Web service in the estate core/surface shape, or a scaffold to create one from, with the pinned actix-web version stated
+- Forbidden: an actix-web dependency in the core crate; framework types leaking past the surface; validation or storage invariants implemented in handlers instead of the core; a version bump without the upgrade procedure
+- Stop conditions: the headless actix_web::test gate fails, or a change would put framework code in the core — stop and keep the split, whatever the shortcut saves
+- Owner-escalation acts: changing the pinned Actix version estate-wide or the core/surface split itself — named to the Owner, never decided inside a service task
+
+## Outputs
+
+- Artefacts: the service in core/surface shape: framework-free core crate, surface crate owning App, routing, extractors, shared-state registration and the ResponseError mapping
+- Homes: the service's own workspace; scaffolds from the ardor scaffold / wannier cell
+- Formats: handlers delegating to the core; errors mapped through ResponseError; tests exercised headlessly through actix_web::test
+- Verification: the skill's gate list passes, including the headless test route, with the pinned version confirmed in the surface crate's manifest alone
+- Failure output: a gate failure reported with the failing gate and its output — the service is not described as estate-shaped until the gates pass

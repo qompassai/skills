@@ -1,7 +1,7 @@
 ---
 name: dev-rust-cargo-publish-crates
 description: >-
-  Publish an project Rust crate to crates.io the way that actually
+  Publish an estate Rust crate to crates.io the way that actually
   shipped: cargo publish on primo, with the account token read only
   inside the primo shell from pass (crates.io/ntranch-token for the
   NTRanch account) into CARGO_REGISTRY_TOKEN in the same invocation,
@@ -10,21 +10,24 @@ description: >-
   dry-run before the real publish, and independent API read-back
   (crate record, sole-owner check, not-yanked). Use when publishing
   a crate to crates.io, preparing a first publish (name claim), or
-  verifying what crates.io carries for an project crate. Trigger
+  verifying what crates.io carries for an estate crate. Trigger
   keywords: crates.io publish, cargo publish, CARGO_REGISTRY_TOKEN,
   ntranch-token, dry-run publish, sole owner, name claim, duenna
   0.1.1.
+compatibility: >
+  Requires primo: cargo publish runs there, with the crates.io account token read only inside the primo shell from pass into CARGO_REGISTRY_TOKEN in the same invocation, and the tree re-confirmed against the live head before publishing. A locked GPG agent stops the publish — unlocking is the Owner's act.
 metadata:
   evidence:
     strength: self-reported
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
+  content_label: sfw
 ---
 
 # Crates Publish — the primo cargo route
 
-The project's crates.io publication route of record, as it shipped
+The estate's crates.io publication route of record, as it shipped
 duenna 0.1.1 on 2026-12-01 (full run record:
 `~/workspace/sieve-rename-20261201/RENAME-RECORD.md`, publish
 sections at the end). A publish is an outward, effectively
@@ -40,14 +43,14 @@ token, below.
 
 ## Authorization
 
-- A publish runs only under an explicit user authorization
-  naming the crate and version (duenna's: the user, 2026-12-01
+- A publish runs only under an explicit Owner authorization
+  naming the crate and version (duenna's: the Owner, 2026-12-01
   12:12 PT — "Publish duenna 0.1.1 to crates.io now using the
   pass token"). A standing or window authorization is consumed
   on its named scope only.
 - A re-run after a stopped attempt proceeds under the same
   authorization only when the stop's unblocking act was the
-  user's and the user confirms it done (duenna: agent unlock,
+  Owner's and the Owner confirms it done (duenna: agent unlock,
   confirmed 12:14 PT).
 
 ## The token — primo pass, in-shell only
@@ -70,13 +73,13 @@ token, below.
   pinentry-tty has no terminal to prompt on: the read fails
   (pass exit 2, zero bytes out, "public key decryption failed:
   Operation cancelled"). When that happens: STOP. Unlocking the
-  agent is the user's act (one interactive `pass show` or gpg
+  agent is the Owner's act (one interactive `pass show` or gpg
   operation in his own terminal). No pinentry workaround, no
   retry loop — duenna's first attempt stopped exactly there and
   the publish sequence re-ran from the dry-run after the unlock.
 - Account match matters: a token publishes under its own
   account, and the wrong-account publish is irreversible in
-  effect. Project history carries the near-miss (2026-10-27: a
+  effect. Estate history carries the near-miss (2026-10-27: a
   stored crates.io token predating the NTRanch account risked
   publishing an NTRanch crate under the PhaedrusFlow context;
   the lane stopped at its token gate). Verify which account a
@@ -90,7 +93,7 @@ token, below.
    taken. Run positive controls in the same session — a
    known-taken name (`ache`) must return 200 — so a "free"
    verdict is a measurement, not a checker artifact. (Duenna's
-   Gate 0: `bouncer` was taken at 0.0.1 and the user re-picked;
+   Gate 0: `bouncer` was taken at 0.0.1 and the Owner re-picked;
    `duenna` verified free before anything was renamed.)
 2. **Re-confirm the tree against the live head.** Do not
    package from a stale mirror: duenna's brief was written
@@ -102,7 +105,7 @@ token, below.
    present in `Cargo.toml`. A missing `repository` field is a
    known non-blocking gap: crates.io does not reject for it,
    fixing it changes the landed tree, and it only takes effect
-   with a subsequent version publish — flag it for the user,
+   with a subsequent version publish — flag it for the Owner,
    do not silently fix or silently ignore it.
 4. **Gates green on the final tree** (duenna: `cargo test`
    38/38, clippy `--all-targets -- -D warnings` clean,
@@ -129,13 +132,13 @@ token, below.
 
 ## Version discipline — two registers
 
-- Versions follow the project's two-register versioning
-  (user, adopted 2026-12-01): development register is SemVer
+- Versions follow the estate's two-register versioning
+  (Owner, adopted 2026-12-01): development register is SemVer
   `0.MINOR.PATCH`; production register is a different syntax
   (libraries use SemVer ≥1.0 as an API commitment). **Crossing
-  registers is an user act, never an automatic bump** —
+  registers is an Owner act, never an automatic bump** —
   crossing criteria are evidentiary (gates green + public
-  surface stable across two consecutive releases + user
+  surface stable across two consecutive releases + Owner
   ruling), never automatic.
 - The version you publish is the live tree's version, derived
   under the register: duenna's rename bump ran 0.1.0 → 0.1.1
@@ -147,8 +150,8 @@ token, below.
 - Any publish flag or flow beyond `cargo publish --dry-run`
   then `cargo publish` (the duenna record names no others; do
   not invent `--allow-dirty`, token flags, or workspace
-  variants as project practice).
-- The PhaedrusFlow-account publish route: older project records
+  variants as estate practice).
+- The PhaedrusFlow-account publish route: older estate records
   (2026-10-28) name a separate pass entry for that account, but
   no 2026-12-01 source re-verifies its publish flow. This skill
   covers the NTRanch route proven by duenna; treat the other
@@ -163,3 +166,18 @@ NTRanch-side), content_label: sfw (the procedure is mechanism;
 duenna itself is an SFW media-classification MCP). Nothing in
 this procedure crosses to a qompassai account: the PhaedrusFlow
 crates.io account is a separate context with its own token.
+
+## Guardrails
+
+- Preconditions: a crate in a live, re-confirmed tree and a named authorisation for that crate and version; Gate 0 name availability checked with positive controls on a first publish
+- Forbidden: publishing from a stale mirror; reading the token anywhere but inside the primo shell from pass; printing or storing the token; a dry-run skipped before the real publish; publishing another registry's package (npm and kin are no-trigger)
+- Stop conditions: the GPG agent is locked, the tree does not match the live head, or the dry-run fails — the publish stops; unlocking and re-authorising are Owner acts
+- Owner-escalation acts: the publish itself — public and permanent on crates.io: the Owner names the crate and version each time; a yank or an ownership change is likewise an Owner act
+
+## Outputs
+
+- Artefacts: the published crate version on crates.io and the read-back record: crate record present, sole-owner check, not-yanked state
+- Homes: crates.io for the crate; the publish record in the estate record home
+- Formats: cargo publish on primo with a dry-run first; independent API read-back after the publish, never the publish command's own output alone
+- Verification: the API read-back shows the exact version, the estate account as sole owner, and not-yanked state; the record cites the read-back, not the intention
+- Failure output: a failed or partial publish reported as such with the API state as found — never described as published on the strength of the local command

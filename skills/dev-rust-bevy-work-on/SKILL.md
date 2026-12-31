@@ -1,7 +1,7 @@
 ---
 name: dev-rust-bevy-work-on
 description: >-
-  Work on Bevy 0.20.1 game scenes in the project shape: a framework-free core
+  Work on Bevy 0.20.1 game scenes in the estate shape: a framework-free core
   crate holding the domain store, and a surface crate that alone pins bevy at
   =0.20.1 with a minimal headless feature set (default-features off,
   default_app collection), owns the Plugin, the Resource wrapping the core
@@ -10,16 +10,21 @@ description: >-
   world state. Covers ECS model (Component / Resource / system / schedule),
   Plugin app shape, error model (systems return nothing — validation lives in
   the core), feature graph the headless set is chosen against, and procedures
-  for creating a scene from the the engine scaffold / wannier cell, adding a
+  for creating a scene from the ardor scaffold / wannier cell, adding a
   surface system, and upgrading the pinned version. Use when writing or
   reviewing a Bevy App, Plugin, system, Resource, or headless ECS test.
   Trigger keywords: bevy, ECS, App, Plugin, MinimalPlugins, Resource,
   Component, system, schedule, game-scene, headless.
+compatibility: >
+  Requires a Rust workspace in the estate core/surface shape with bevy pinned at =0.20.1 in the surface crate alone, default-features off with the minimal headless feature set, exercised through MinimalPlugins and counted App::update() calls. Rendering feature sets are out of scope for the headless route.
+metadata:
+  origin_lane: rust-framework-templates-w4-bevy-20261213
+  content_label: sfw
 ---
 
-# Bevy — the project game-scene shape (core/surface, headless-tested)
+# Bevy — the estate game-scene shape (core/surface, headless-tested)
 
-One job: every Bevy surface in this project keeps the same shape —
+One job: every Bevy surface in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names Bevy,
 and all Bevy contact (the `Plugin`, the `Resource` wrapper, the
 Components, the systems) in one surface crate pinned to the census
@@ -30,16 +35,17 @@ and a Bevy upgrade is one pinned-version event, never a treasure
 hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W4 (the Bevy pass; record:
-`records/`).
-Census : `records/`
-row 21 — bevy, version  **0.20.1**
+W4 (the Bevy lane; record:
+`~/workspace/rust-framework-templates-20261212/W4-Bevy-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 21 — bevy, version of record **0.20.1**
 (`"max_stable_version": "0.20.1"`, crates.io API), licence
 `"MIT OR Apache-2.0"`. Docs digested from official sources only
 (https://docs.rs/bevy/0.20.1/bevy/, https://bevy.org/learn) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/bevy/game-scene` (wannier repo)
-link-record id `fw-bevy` (`catalogue/templates/fw-bevy.json`) scaffold `~/app`.
+`cells/rust/templates/bevy/game-scene` (wannier repo), boudoir
+link-record id `fw-bevy` (`catalogue/templates/fw-bevy.json`),
+ardor scaffold `ardor/scaffolds/bevy-game-scene/`.
 
 ## References index
 
@@ -54,7 +60,7 @@ Load this body first; open references on demand.
   digest-level pitfalls — every claim cited to its official page
   (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `bevy = "=0.20.1"` in the surface crate only, with
   `default-features = false` and `features = ["default_app"]` —
@@ -63,7 +69,7 @@ Load this body first; open references on demand.
   render, audio, or platform feature is enabled: the template
   builds and tests with no X11/Wayland/alsa/udev system library.
   Edition 2024 in every crate; `license = "Apache-2.0"` in every
-  project package; toolchain pin `rust-toolchain.toml` = project pin
+  estate package; toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25.
 - **Workspace shape:** `bevy-game-scene/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: a validated, bounded
@@ -90,7 +96,7 @@ Load this body first; open references on demand.
 
 ### Create a game scene from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/bevy-game-scene/` (or render the wannier
    cell `cells/rust/templates/bevy/game-scene` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if needed, keeping the `-core` / `-surface` split.
@@ -105,7 +111,7 @@ Load this body first; open references on demand.
    (headless) — a windowed game swaps in `DefaultPlugins` and
    `run()` as a deliberate, recorded change.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new system or component)
@@ -171,7 +177,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output.
 - Core framework-free grep gate: the core crate's `[dependencies]`
   section contains no `bevy` entry.
@@ -182,9 +188,24 @@ Load this body first; open references on demand.
 - Wannier: `cargo test --test catalogue real_catalogue_pins_match`,
   full `cargo test`, `wannier verify` on a fresh render via the
   `//` copy route; freeze must-fail control TRIPPED.
-- the tool: catalogue validation PASS; wrong-hash refusal control
+- Boudoir: catalogue validation PASS; wrong-hash refusal control
   TRIPPED on a scratch copy.
 - Skill discoverability: `muse.skill_search` for "bevy" returns
   `dev-rust-bevy-work-on`.
 - Gunsmith / bespoke annotation census: NOT-APPLICABLE — this set
   ships no MCP surface.
+
+## Guardrails
+
+- Preconditions: a Bevy scene in the estate core/surface shape, or a scaffold to create one from, with the pinned bevy version and the headless feature set stated
+- Forbidden: domain validation inside systems (systems return nothing — validation lives in the core); render features enabled just in case; a bevy dependency in the core crate; a version bump without the upgrade procedure
+- Stop conditions: a counted App::update() headless test fails, or a change needs a feature outside the minimal headless set — stop and name the need instead of widening the feature set silently
+- Owner-escalation acts: changing the pinned Bevy version estate-wide or adopting a render-bearing feature set for a scene — named to the Owner
+
+## Outputs
+
+- Artefacts: the scene in core/surface shape: framework-free core store, surface crate owning the Plugin, the Resource wrapping the store, and the spawn/sync systems
+- Homes: the scene's own workspace; scaffolds from the ardor scaffold / wannier cell
+- Formats: headless tests through MinimalPlugins with counted App::update() calls asserting on ECS world state
+- Verification: the skill's gate list passes, including the headless ECS assertions, with the pin and feature set confirmed in the surface crate's manifest alone
+- Failure output: a gate failure reported with the failing assertion — the scene is not described as working until the headless tests pass

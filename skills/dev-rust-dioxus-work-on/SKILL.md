@@ -1,7 +1,7 @@
 ---
 name: dev-rust-dioxus-work-on
 description: >-
-  Work on Dioxus 0.7.10 web apps in the project shape: every Dioxus app
+  Work on Dioxus 0.7.10 web apps in the estate shape: every Dioxus app
   follows the core/surface split — a framework-free core crate owning
   the domain logic and its typed errors, and a surface crate that
   alone depends on Dioxus, pins dioxus at =0.7.10 and dioxus-ssr at
@@ -11,16 +11,21 @@ description: >-
   render model, the signals state model, the CapturedError error
   model, the feature graph the scaffold's feature set is chosen
   against, the idiomatic bootstrap, and checked procedures for
-  creating a web app from the the engine scaffold / wannier cell, adding a
+  creating a web app from the ardor scaffold / wannier cell, adding a
   component, and upgrading the pinned version. Use when writing or
   reviewing a Dioxus app, rsx! components, VirtualDom rendering, or a
   Rust web frontend. Trigger keywords: dioxus, rsx, component,
   VirtualDom, use_signal, dioxus-ssr, SSR, web app, launch.
+compatibility: >
+  Requires a Rust workspace in the estate core/surface shape with dioxus and dioxus-ssr pinned at =0.7.10 in the surface crate alone, tested headlessly through VirtualDom + dioxus_ssr::render. Scaffolds derive from the ardor scaffold / wannier cell; other versions follow the upgrade procedure.
+metadata:
+  origin_lane: rust-framework-templates-w2-dioxus-20261212
+  content_label: sfw
 ---
 
 # Dioxus — web frontend apps (core/surface web-app)
 
-One job: every Dioxus app in this project keeps the same shape —
+One job: every Dioxus app in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names Dioxus,
 and all Dioxus contact (the `rsx!` component tree, props, hooks, the
 VirtualDom lifecycle, the SSR render) in one surface crate pinned to
@@ -30,17 +35,18 @@ port, and a Dioxus upgrade is one pinned-version event, never a
 treasure hunt.
 
 Authored 2026-12-12 by the Rust framework templates programme, wave
-W2 (the Dioxus pass; record:
-`records/`).
-Census : `records/`
-row 10 — Dioxus, crate `dioxus`, version  **0.7.10**
+W2 (the Dioxus lane; record:
+`~/workspace/rust-framework-templates-20261212/W2-Dioxus-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 10 — Dioxus, crate `dioxus`, version of record **0.7.10**
 (`"max_stable_version": "0.7.10"`, crates.io API), licence
 `"license": "MIT OR Apache-2.0"`. Docs digested from official sources
-only (https://docs.rs/dioxus/latest/dioxus/ at 0.7.10, https://docs.rs/dioxus-ssr/latest/dioxus_ssr/ at
+only (https://docs.rs/dioxus at 0.7.10, https://docs.rs/dioxus-ssr at
 0.7.10, https://dioxuslabs.com/learn/0.7/) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/dioxus/web-app` (wannier repo)
-link-record id `fw-dioxus` (`catalogue/templates/fw-dioxus.json`) scaffold `~/app`.
+`cells/rust/templates/dioxus/web-app` (wannier repo), boudoir
+link-record id `fw-dioxus` (`catalogue/templates/fw-dioxus.json`),
+ardor scaffold `ardor/scaffolds/dioxus-web-app/`.
 
 ## References index
 
@@ -51,21 +57,21 @@ Load this body first; open references on demand.
   idiomatic bootstrap, the component/render model, the error model,
   the documented headless test route (SSR via dioxus-ssr), the
   feature graph (which API surface is feature-gated), the
-  core/surface split notes, companion versions , and
+  core/surface split notes, companion versions of record, and
   digest-level pitfalls — every claim cited to its official page
   (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pins:** `dioxus = "=0.7.10"` in the surface crate only (exact-
-  requirement pin discipline, following its
+  requirement fleet-pin discipline, following ardor's
   `rmcp = "=3.8.0"` precedent), with features `default` +
   `third-party-renderer` and NO platform feature (digest §7 records
   the graph this set is chosen against); companion
   `dioxus-ssr = "=0.7.10"` — the project's own SSR renderer,
   versioned in lockstep. Edition 2024 in every crate;
-  `license = "Apache-2.0"` in every project package; toolchain pin
-  `rust-toolchain.toml` = project pin nightly-2026-09-25.
+  `license = "Apache-2.0"` in every estate package; toolchain pin
+  `rust-toolchain.toml` = estate pin nightly-2026-09-25.
 - **Workspace shape:** `dioxus-web-app/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: the validated domain service
   and its typed errors, unit + adversarial tests; its `Cargo.toml`
@@ -96,7 +102,7 @@ Load this body first; open references on demand.
 
 ### Create a web app from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/dioxus-web-app/` (or render the wannier
    cell `cells/rust/templates/dioxus/web-app` with
    `wannier copy "<repo>//cells/rust/templates/dioxus/web-app" <dst>
    --defaults`) to the new project's home; rename the crates if the
@@ -114,7 +120,7 @@ Load this body first; open references on demand.
    one platform feature and call `dioxus::launch(app)`; that is a
    reviewed shape change (digest §7), never a silent edit.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new component)
@@ -179,7 +185,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output.
 - Core purity: grep of the core crate's `Cargo.toml` `[dependencies]`
   section for `dioxus` / `dioxus-ssr` — zero hits.
@@ -192,7 +198,22 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render (the `//` copy route);
   freeze must-fail control TRIPPED.
-- the tool: enrolment of `fw-dioxus` validates under its own
+- Boudoir: enrolment of `fw-dioxus` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "dioxus" returns
   `dev-rust-dioxus-work-on`.
+
+## Guardrails
+
+- Preconditions: a Dioxus web app in the estate core/surface shape, or a scaffold to create one from, with the pinned dioxus and dioxus-ssr versions stated
+- Forbidden: validation inside components instead of the core; a dioxus dependency in the core crate; platform features chosen by habit instead of the feature graph; a version bump without the upgrade procedure
+- Stop conditions: the headless SSR tests fail, or a change would put framework code in the core — stop and keep the split
+- Owner-escalation acts: changing the pinned Dioxus versions estate-wide or the core/surface split itself — named to the Owner
+
+## Outputs
+
+- Artefacts: the web app in core/surface shape: framework-free core crate with typed errors, surface crate declaring the component tree with rsx! and taking core data in as props
+- Homes: the app's own workspace; scaffolds from the ardor scaffold / wannier cell
+- Formats: headless tests through VirtualDom + dioxus_ssr::render, asserting on the rendered output
+- Verification: the skill's gate list passes, including the SSR test route, with the pins confirmed in the surface crate's manifest alone
+- Failure output: a gate failure reported with the failing render assertion — the app is not described as working until the SSR tests pass

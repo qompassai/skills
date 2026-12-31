@@ -6,10 +6,17 @@ description: >-
   warnings and unsafe code, overflow checks in release builds, no unreviewed
   build script. Ships a checker and templates. Use when starting a Rust
   workspace, when reviewing a Cargo.toml, or when a build differs between
-  machines. Also covers a worked crate example and its rollout order. Not for how the code is written (dev-rust-tiger-style-apply-tiger-style), other
+  machines. Also covers an NTRanch crate and its rollout order. Not for how the code is written (dev-rust-tiger-style-apply-tiger-style), other
   TOML files (dev-toml-tiger-style-apply-tiger-style) or uploading a crate
-  (an external guide).
+  (dev-rust-cargo-publish-crates).
 license: Apache-2.0
+compatibility: >
+  Requires a Rust project whose Cargo.toml and committed lockfile can be edited, edition 2024, and python3 for scripts/check_manifest.py and its test suite. The checker lists gaps and runs nothing; applying the manifest standard is an edit to the project's own files.
+metadata:
+  author: Qompass AI
+  category: security-crypto
+  content_label: sfw
+  phi_handling: none
 ---
 
 # Secure Cargo Manifest
@@ -78,9 +85,9 @@ on a schedule, and move pins on purpose. Cargo's `min-publish-age` setting,
 which waits before trusting a new release, was still unstable in Cargo
 1.100.1, so do not count on it yet.
 
-## Rollout order for an existing codebase
+## Where NTRanch stands
 
-On 2026-12-17 no repository in the surveyed set met the whole standard. Most used
+On 2026-12-17 no NTRanch Rust repository met the whole standard. Most used
 edition 2024 already; none pinned an exact `rust-version`, stated its build
 script or denied all warnings. Work in this order, one commit each:
 
@@ -103,8 +110,8 @@ build script, and stopped a release build that overflowed.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. The
-project's Rust guide set the rules; the manifest, lint, profile and
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. The
+estate's Rust guide set the rules; the manifest, lint, profile and
 dependency chapters of two public collections were read for topics it did
 not cover. No source text, code or file was copied, and no source code was
 run.
@@ -115,8 +122,8 @@ run.
   the full-stack-skills authors, read at commit 43fa82d)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - Exact versions are the default. The sources teach ranges that Cargo may
   move within.
@@ -127,11 +134,26 @@ project's rules differ from the sources, the project's rules win:
 - The dependency cooldown is described as unstable, because Cargo 1.100.1
   documents it only on its unstable page.
 
-Fold (2026-12-20, user ruling): the the studio-scoped sibling skill
-`dev-rust-cargo-lock-down-crate` () was folded into this skill.
+Fold (2026-12-20, Owner ruling): the NTRanch-scoped sibling skill
+`dev-rust-cargo-lock-down-crate` (SK-0647) was folded into this skill.
 Its checker, templates, tests and flake lock were byte-identical to this
 skill's; its `publish = false`-first rationale opens this skill, and its
-"Where the studio stands" census and rollout order are carried above. Its
+"Where NTRanch stands" census and rollout order are carried above. Its
 adaptation record (seal `0edefbd8…`) stays on file, cited in the fold
 record; this skill's own record (seal `4cd31c36…`) is
 `references/CENSUS.md`.
+
+## Guardrails
+
+- Preconditions: a Rust project to bring to the manifest standard, or a Cargo.toml under review, with its lockfile available
+- Forbidden: lowering a denied lint or warning to make a build pass; an unreviewed build script accepted silently; exact pins treated as a substitute for a dependency audit; editing how code is written (that is the Tiger Style skill, not the manifest)
+- Stop conditions: scripts/check_manifest.py reports a gap the project cannot close without changing its public shape — stop and name the gap instead of weakening the standard
+- Owner-escalation acts: changing the estate manifest standard itself, or the NTRanch rollout order — named to the Owner, never decided per project
+
+## Outputs
+
+- Artefacts: the Cargo.toml brought to the standard (edition 2024, exact versions, committed lockfile, denied warnings and unsafe, overflow checks in release, no unreviewed build script) and the checker report
+- Homes: the project's own tree; templates from this skill's templates/ folder
+- Formats: python3 scripts/check_manifest.py PROJECT lists every gap and runs nothing; its test suite builds throwaway workspaces
+- Verification: the checker reports no gaps and python3 tests/test_check_manifest.py passes (12 cases at the skill's writing — re-counted at run time)
+- Failure output: the gap list reported as the result, item by item — a project with open gaps is not described as at the standard

@@ -1,7 +1,7 @@
 ---
 name: dev-rust-clap-work-on
 description: >-
-  Work on clap 4.6.10 command-line interfaces in the project shape:
+  Work on clap 4.6.10 command-line interfaces in the estate shape:
   every CLI follows the core/surface split — a framework-free core
   crate holding the domain service, and a surface crate that alone
   depends on clap, pins clap at =4.6.10 with the derive feature,
@@ -11,17 +11,22 @@ description: >-
   debug_assert() checks and Parser::try_parse_from argument vectors.
   Covers the derive API surface, the Error/ErrorKind model, the
   feature graph, and the checked procedures for creating a CLI tool
-  from the the engine scaffold / wannier cell, adding a subcommand, and
+  from the ardor scaffold / wannier cell, adding a subcommand, and
   upgrading the pinned version. Use when writing or reviewing a
   Rust CLI, a clap Parser/Subcommand definition, or a command-line
-  tool for any project project. Trigger keywords: clap, derive,
+  tool for any estate project. Trigger keywords: clap, derive,
   Parser, Subcommand, try_parse_from, debug_assert, CLI tool,
   command line.
+compatibility: >
+  Requires a Rust workspace in the estate core/surface shape with clap pinned at =4.6.10 with the derive feature in the surface crate alone, exercised headlessly in-process through CommandFactory debug_assert() and Parser::try_parse_from. Scaffolds derive from the ardor scaffold / wannier cell.
+metadata:
+  origin_lane: rust-framework-templates-w4-clap-20261213
+  content_label: sfw
 ---
 
-# clap — the project CLI shape (core/surface cli-tool)
+# clap — the estate CLI shape (core/surface cli-tool)
 
-One job: every clap CLI in this project keeps the same shape — the
+One job: every clap CLI in this estate keeps the same shape — the
 domain logic in a framework-free core crate that never names clap,
 and all clap contact (the `Parser` struct, the `Subcommand` enum,
 attributes, parsing, error presentation) in one surface crate
@@ -31,15 +36,17 @@ terminal, and a clap upgrade is one pinned-version event, never a
 treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W4 (the clap pass; record:
-`records/`).
-Census : `records/`
-row 19 — clap, version  **4.6.10**
+W4 (the clap lane; record:
+`~/workspace/rust-framework-templates-20261212/W4-Clap-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 19 — clap, version of record **4.6.10**
 (`"max_stable_version": "4.6.10"`, crates.io API), licence
-`"MIT OR Apache-2.0"`; the project relies on the Apache-2.0 option.
-Docs digested from official sources only (https://docs.rs/clap/latest/clap/ at
+`"MIT OR Apache-2.0"`; the estate relies on the Apache-2.0 option.
+Docs digested from official sources only (https://docs.rs/clap at
 4.6.10) into `references/docs-digest.md`. Companion artefacts:
-wannier cell `cells/rust/templates/clap/cli-tool` (wannier repo) link-record id `fw-clap` (`catalogue/templates/fw-clap.json`) scaffold `~/app`.
+wannier cell `cells/rust/templates/clap/cli-tool` (wannier repo),
+boudoir link-record id `fw-clap` (`catalogue/templates/fw-clap.json`),
+ardor scaffold `ardor/scaffolds/clap-cli-tool/`.
 
 ## References index
 
@@ -53,15 +60,15 @@ Load this body first; open references on demand.
   notes, and digest-level pitfalls — every claim cited to its
   official page (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `clap = "=4.6.10"` with `features = ["derive"]` in the
-  surface crate only (exact-requirement pin discipline,
-  following its `rmcp = "=3.8.0"` precedent). Default features
+  surface crate only (exact-requirement fleet-pin discipline,
+  following ardor's `rmcp = "=3.8.0"` precedent). Default features
   stay on (`std`, `color`, `help`, `usage`, `suggestions`,
   `error-context`); no other feature is selected (digest §5).
   Edition 2024 in every crate; `license = "Apache-2.0"` in every
-  project package; toolchain pin `rust-toolchain.toml` = project pin
+  estate package; toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25.
 - **Workspace shape:** `clap-cli-tool/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: a validated, bounded
@@ -89,12 +96,12 @@ Load this body first; open references on demand.
 
 ### Create a CLI tool from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/clap-cli-tool/` (or render the wannier
    cell `cells/rust/templates/clap/cli-tool` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if the tool needs its own names, keeping the `-core` /
    `-surface` suffix split.
-2. State its domain in the core crate first (types, the
+2. State the tool's domain in the core crate first (types, the
    bounded service, typed errors) with its tests; the core must
    build and test with no clap present:
    `cargo test --locked -p <name>-core`.
@@ -105,7 +112,7 @@ Load this body first; open references on demand.
    dispatch result, and maps a core error to a printed message +
    non-zero exit.
 5. Run the full gate: `cargo build --locked` +
-   `cargo test --locked` for both crates (on the workstation: under the
+   `cargo test --locked` for both crates (on primo: under the
    heavy broker, cargo/test class, declared peak 12 GiB).
 
 ### Add a subcommand
@@ -167,7 +174,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output.
 - Core purity: grep of the core crate's `Cargo.toml` dependency
   list for `clap` — zero hits.
@@ -180,7 +187,22 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail
   control TRIPPED.
-- the tool: enrolment of `fw-clap` validates under its own
+- Boudoir: enrolment of `fw-clap` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "clap" returns
   `dev-rust-clap-work-on`.
+
+## Guardrails
+
+- Preconditions: a Rust CLI in the estate core/surface shape, or a scaffold to create one from, with the pinned clap version stated
+- Forbidden: validation or domain logic in the dispatch layer instead of the core; a clap dependency in the core crate; exhaustive matching on help/error kinds that breaks on the next clap release; a version bump without the upgrade procedure
+- Stop conditions: the headless parse tests (debug_assert() and try_parse_from vectors) fail — stop; the CLI is not described as working on the strength of a manual run
+- Owner-escalation acts: changing the pinned clap version estate-wide or the core/surface split itself — named to the Owner
+
+## Outputs
+
+- Artefacts: the CLI in core/surface shape: framework-free core crate, surface crate defining the Parser struct and Subcommand enum with the derive API and delegating every operation to the core
+- Homes: the tool's own workspace; scaffolds from the ardor scaffold / wannier cell
+- Formats: argument vectors exercised headlessly through Parser::try_parse_from; CommandFactory debug_assert() checks in the test suite
+- Verification: the skill's gate list passes, including the headless parse tests, with the pin confirmed in the surface crate's manifest alone
+- Failure output: a gate failure reported with the failing vector and its parse error — never smoothed over as a usage note

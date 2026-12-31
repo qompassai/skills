@@ -12,6 +12,19 @@ description: >-
   first fuzz target, adding fuzzing to a parser or decoder, or when a
   fuzzing campaign stalls. Trigger keywords: fuzz, cargo-fuzz,
   fuzz_target, libfuzzer, Arbitrary, harness, corpus.
+compatibility: >
+  Requires a Rust crate with cargo-fuzz available and a target entry point reachable from a fuzz_target! harness. The skill designs and improves harnesses only; running campaigns, corpus management and crash triage at scale belong to dev-rust-cargo-fuzz-fuzz-crates.
+metadata:
+  origin_lane: skills-sh-rust-100-batch3-20261218
+  content_label: sfw
+  source: >-
+    Clean-room adaptation of the harness-writing skill in
+    trailofbits/skills (plugins/testing-handbook-skills/skills/
+    harness-writing/SKILL.md, read 2026-12-18), licensed CC-BY-SA-4.0
+    by Trail of Bits. Concepts and procedure rewritten in estate form,
+    Rust/cargo-fuzz scoped; no source text copied beyond the public
+    fuzz_target! idiom. ShareAlike: this adaptation is likewise
+    CC-BY-SA-4.0.
 ---
 
 # Fuzz Harness Writing — cargo-fuzz targets that actually bite
@@ -19,8 +32,8 @@ description: >-
 One job: the harness decides which code the fuzzer ever reaches. A
 harness that rejects most inputs at a length check, burns its budget on
 setup, or crashes for its own reasons produces a green-looking campaign
-that tested nothing. This skill is how project Rust harnesses are
-written and reviewed, in service of the project's adversarial test
+that tested nothing. This skill is how estate Rust harnesses are
+written and reviewed, in service of the estate's adversarial test
 discipline: parsers and decoders that face untrusted bytes get fuzzed,
 not just unit-tested.
 
@@ -29,7 +42,7 @@ not just unit-tested.
 Fuzz where bytes become structure:
 
 - Parsers, deserialisers, and decoders of any format not produced by
-  the project itself (files, network frames, IPC payloads, save data).
+  the estate itself (files, network frames, IPC payloads, save data).
 - Validators and boundary code in front of `unsafe` blocks.
 - Security-critical transformations (auth token parsing, crypto
   framing, archive extraction).
@@ -92,7 +105,7 @@ When raw bytes stall coverage:
 - **Interleave related operations** (parse → re-serialise → re-parse;
   insert → lookup → remove) in one harness when the bug class lives in
   the interaction; keep unrelated formats out (Step 1).
-- **Seed the corpus** with real, valid artefacts from the project's own
+- **Seed the corpus** with real, valid artefacts from the estate's own
   fixtures, minimised. A corpus of valid seeds plus mutation beats
   mutation from empty bytes by orders of magnitude on structured
   formats.
@@ -112,9 +125,9 @@ When raw bytes stall coverage:
 - **Slower over time:** corpus bloat or a per-iteration leak in the
   harness; minimise the corpus and audit what the iteration retains.
 
-## Project wiring
+## Estate wiring
 
-- Toolchain: cargo-fuzz runs on the project's pinned nightly
+- Toolchain: cargo-fuzz runs on the estate's pinned nightly
   (`cargo +nightly fuzz run <target>`); the fuzz crate lives in the
   target repo as `fuzz/`, excluded from the release workspace build.
 - Every crash artefact is a regression test first: minimise it, land
@@ -123,3 +136,18 @@ When raw bytes stall coverage:
 - Campaign length and corpus location are set by the commissioning
   brief, not by this skill; findings route through the normal
   investigate-and-reproduce discipline before any fix is claimed.
+
+## Guardrails
+
+- Preconditions: a Rust target whose inputs are attacker-shaped (parser, deserialiser, validator, decoder) and a first or existing fuzz_target! harness to write or improve
+- Forbidden: one harness serving two formats; unwrap/expect on attacker-controlled input inside the harness; harness-caused crashes counted as findings; growing the input mapping before the minimal harness runs clean
+- Stop conditions: a crash will not reproduce outside the harness, or the campaign finds nothing after the diagnosing steps — stop and report the diagnosis instead of widening the harness speculatively
+- Owner-escalation acts: adopting a custom fuzzer construction (LibAFL-class) for a target — reference-only here; named to the Owner as a separate commission
+
+## Outputs
+
+- Artefacts: the harness: a minimal fuzz_target! calling one entry point, grown with size handling and typed input extraction (raw bytes first, Arbitrary structure when the API needs it)
+- Homes: the target crate's fuzz/ tree, beside its other fuzz targets
+- Formats: every iteration fast, deterministic and free of harness-caused crashes; inputs bounded by the target's real size limits
+- Verification: the harness builds and runs under cargo-fuzz, the minimal form first, and a short smoke run produces no harness-caused crash
+- Failure output: a harness that crashes on its own scaffolding is reported as a harness defect with the trace — never filed as a target finding
