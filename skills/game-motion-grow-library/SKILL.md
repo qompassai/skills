@@ -1,6 +1,7 @@
 ---
 name: game-motion-grow-library
 description: "Grow a project library of measured motion moves from studied reference films and clips, then recombine them into original work: the move-library data model (a move is a name, a technique family, measured parameters, job tags, and full source provenance), the study → measure → recombine workflow that feeds the animation-grammar atlas and the reference-frame intake pattern, the 45-family / 10-principle / 8-operator taxonomy, and the zero-dependency Rust checker that validates a library file against the model — a move with missing provenance, no real measurement, or an unknown family is refused by name. Use when breaking down a reference film or clip into reusable moves, growing or auditing a move library, or picking measured moves for a beat before authoring. Explicitly NOT an MCP tool."
+compatibility: Requires the bundled zero-dependency checker binary at scripts/move-library-check for the library gate, and, for checker maintenance only, the Rust toolchain pinned by rust-toolchain.toml (nightly-2026-10-30) with cargo on PATH.
 ---
 
 # Motion Library — measured moves, studied then recombined
@@ -170,3 +171,10 @@ family/use/principle/operator, a duplicate id, a wrong format
 tag — must each be refused with their class named, and the seed
 library (`examples/library.json`, 3 moves) must stay VALID; it
 is the standing control for the format itself.
+## Outputs
+
+- Artefacts: the move library file (motion-library/1) - each move with id, name, family, uses, jobs, principles, measured entries with their methods, full provenance, and spirit - the checker's verdict line for the file, and, for a beat, the composition record (move ids, operators applied, the spirit each move contributes).
+- Homes: library files land in the library home the job names; composition records land in the beat's shot-plan or spec beside the authored work they feed.
+- Formats: one JSON document per library under motion-library/1, in the closed taxonomy vocabulary (45 families, 10 principles, 8 operators); counts are the checker's array counts, never a header figure.
+- Verification: the checker gate runs on every edit - exit 0 with verdict VALID and the move count - and the seed library stays VALID as the standing format control.
+- Failure output: the checker's DEFECT lines naming move, class, and field (missing-provenance, unmeasured-move, unknown-family) - never a library cited anywhere while it reads INVALID.

@@ -16,6 +16,7 @@ description: >-
   the input-model gate — poll-based keyboard builds are BLOCKED-INPUT until
   the broker grows a key-hold; do not burn a seat on them.
 metadata:
+compatibility: Requires primo for the seat (an isolated Xvfb display with an EWMH window manager, openbox on primo), the Seahawk broker with its S4 host-GUI provider and S5 vision tools, a hash-pinned clean-room build to play, and operator-held broker tokens generated on primo.
 ---
 
 # Seahawk end-to-end playthrough — brokered play as closure evidence
@@ -203,3 +204,16 @@ see Gate 0). Record + evidence: hatch
 `~/workspace/seahawk-playthrough-20261223/` (RECORD.md +
 pilot-evidence/, op log sha256
 bf884a4f83c607adbf76928fb475b6894225aebafbedbac3b2c3ef8cafbc629a).
+## Guardrails
+
+- Preconditions: the run plan is written first (build pin with sha256, input-model class with source evidence, the END definition, the recovery list, the wall-clock and broker-call bounds), and Gate 0 has classified the build's input model before any seat work.
+- Forbidden: any unbrokered input (no raw floor, no xdotool or ydotool, no raw X11 actuation at any point); any session on the user's live display, editor, or terminal; seating a poll-based build (BLOCKED-INPUT until the broker grows a bounded key-hold); editing the deployed broker config for a playthrough; routing around a broker refusal.
+- Stop conditions: the failure classes of the procedure - STUCK after one failed recovery, BLOCKED-UI after two re-plans, EXITED on a confirming observe, CAPPED at the bounds, BLOCKED-INPUT discovered mid-run - each ends the run with its evidence, never a thrash.
+- user-escalation acts: the bounded key-hold cure for poll-based builds is a Seahawk change commissioned separately; operator tokens are generated on primo and never printed or logged.
+## Outputs
+
+- Artefacts: the evidence package - the run journal written as the play went, the append-only op log with its sha256, the frames with their digest manifest, and the run summary (build pin, seat and display, broker config hash with tokens excluded, start and stop, outcome class, endings reached, and the coverage statement naming what was NOT traversed).
+- Homes: the package is banked with the title's closure, in the title's programme home; evidence lives in records as logs, transcripts, and hashes.
+- Formats: outcome in the named classes (ENDED, FULL-CLEAR, SLICE-COMPLETE, STUCK, BLOCKED-UI, BLOCKED-INPUT, EXITED, CAPPED); a slice end is claimed as slice-complete, never game-complete.
+- Verification: the frame files' sha256 cross-checked against the broker's op-log frame digests, and teardown verified - driver, game, window manager, and Xvfb stopped, no seat process remaining.
+- Failure output: the outcome class with its evidence (refusals, frame hashes, the game's own seat logs) - never play evidence reconstructed afterwards or presented as user-evaluation material.

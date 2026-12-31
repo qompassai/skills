@@ -86,3 +86,16 @@ Godot build.
   effort spent below the top three shares needs a stated reason.
 - **Regression amnesia** — a fix that is not wired into the p95 gate
   will regress silently. Landing the gate is part of landing the fix.
+## Guardrails
+
+- Preconditions: a frame-time capture on the target hardware and scene exists before any code is touched - an optimisation proposed without the capture is a guess and is treated as one.
+- Forbidden: inheriting upstream typical-value budget tables; claiming a budget that was not measured on project hardware for the title in question without labelling it an unmeasured starting point; reporting a single fast run as proof; convicting code on a p95 measured on a loaded bench before re-running on a quiet box.
+- Stop conditions: the cause is not confirmed by reproduction, or the re-measurement cannot repeat the same capture (same scene, hardware, and build configuration) - the loop stops at that step with the gap named.
+- user-escalation acts: none by default; how a stack or scene feels remains partly the user's eye, but a feel verdict never overrides a distribution.
+## Outputs
+
+- Artefacts: the performance report - baseline and after distributions (median and p95) at the named scene, the per-system share table, the delta, and the run artefacts (scene, build hash, hardware, sample count) behind every number.
+- Homes: artefacts land in the title's record or tooling home the job names, beside the baseline they are compared against.
+- Formats: budgets and results as distributions (median and p95 at a named scene), never a single runs-at-60-fps claim; unmeasured numbers labelled unmeasured.
+- Verification: the p95 CI gate compares the after distribution against the title's recorded baseline with the title's tolerance, and landing the fix includes wiring it into that gate.
+- Failure output: the gate breach or unconfirmed cause named with its numbers - never an optimisation reported as landed on correlation alone.

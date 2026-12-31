@@ -464,3 +464,16 @@ evidence about any shipped clip.
 Technique adapted clean-room from anime.js's stagger primitive (MIT; the rule is engine-independent — no web runtime is adopted), link intake 2026-12-24. Record: link intake 2026-12-24.
 
 **Stagger distribution.** When N similar elements move as one gesture, do not key them individually and do not move them in unison. (1) Name the origin: first, last, centre, or a named index — the origin is a choreography decision (centre-out reads as bloom/impact; end-in reads as gathering) and is recorded with the beat. (2) Distribute one parameter — delay, or a value such as rotation or scale — evenly across the set from the origin; the per-step increment is derived from the beat's total duration budget, never picked per element. (3) Every element keeps the same easing curve; varying the curve per element dissolves the gesture into noise. (4) Gate it: play the beat at half speed — if the eye cannot name the origin and direction of travel, the increment is too small or the set is too large; fix the distribution, not the elements.
+## Guardrails
+
+- Preconditions: the beat and its project medium (2D rig, sprite/pixel art, 3D skeletal, cel, GIF, composite) are named first, and durations are read from this skill's tables for that medium before any value is chosen.
+- Forbidden: inventing durations or easing families outside the tables; applying one medium's principles to another medium unchanged; taking the hosted Creator MCP export route, which is not adopted (project export is its own route).
+- Stop conditions: a clip still feels robotic, flat, cheap, or distracting after the table-driven fix, or the quality checklist gates fail - the beat stops at that gate with the failing item named rather than being tuned by feel.
+- user-escalation acts: none by default; setting or changing a title's motion identity or brand-motion archetype is an user call when a pass cannot settle it from the record.
+## Outputs
+
+- Artefacts: the motion-design decisions for the beat - durations and easing families chosen from the tables, the principle applications per medium, the choreography plan (three layers, stagger budget, counter-motion), and the quality checklist run as a gate list.
+- Homes: artefacts land in the clip, scene, or title tree the job names, beside the beat they govern.
+- Formats: durations in milliseconds and frames at 60 fps, distances as stage fractions; emotion-to-motion and personality choices named from this skill's archetypes, never freehand labels.
+- Verification: the quality checklist runs as gates on the authored clip or scene, each item answered, before the beat is called done.
+- Failure output: the checklist item or table entry that failed named - never a beat passed on a general impression that it feels better.

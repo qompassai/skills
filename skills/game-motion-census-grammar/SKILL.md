@@ -160,3 +160,10 @@ slice) before their new numbers are read.
 - The module is mechanism only: no clips, titles, or fitted
   tables live in the core. Corpus data stays in pass seats;
   the census document is what travels.
+## Outputs
+
+- Artefacts: the motion-grammar census document - one row per channel kind (held pose, step, continuous, unclassified) with denominators and confidence preserved, expression-vector and whole-model-swap rows, spring rows with their two independent admission evidences, and, where run, the spring-response comparison report with its W1 to W4 witnesses.
+- Homes: census documents travel as canonical bytes to the consuming pass's record home; corpus data itself stays in pass seats and never enters the core.
+- Formats: motion-grammar/1 documents built with CensusBuilder and frozen with sha256_hex, parsed field-strict by consumers; the comparison report carries no bar and no pass/fail.
+- Verification: the accounting reconciles (channels examined equals held plus step plus continuous plus unclassified, else the document refuses), and the planted controls in the grammar battery recover their ground truth before any corpus number is read.
+- Failure output: the row or witness that refused named (unreconciled accounting, NotReadable under W1, admission evidence derived instead of measured) - never a census with a forced class or a dropped denominator.

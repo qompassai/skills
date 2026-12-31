@@ -300,3 +300,16 @@ motion-design HIGH gate if C's disappearance is an important state change.
   *vocabulary* that catalogue must answer to (family × mode, parameterised
   and free curves, distribution easing).
 - Not judgement: durations and curve *choices* live in game-motion-apply-design.
+## Guardrails
+
+- Preconditions: the clip structure under authoring or review is stated in project timeline vocabulary first, and any GSAP-described source is identified before translation begins.
+- Forbidden: inventing an project counterpart for a GSAP concept this skill names as a gap (section 10); smuggling judgement calls into the grammar (judgement lives in game-motion-apply-design); resolving placement ambiguity silently instead of by the conflict-resolution rules.
+- Stop conditions: a source construct has no project counterpart and is not named in the gaps section, or a placement expression cannot be resolved at compile time - translation stops at that construct with the gap named.
+- user-escalation acts: none by default; extending the compiler's expressible vocabulary is an engine act, never a translation-side improvisation.
+## Outputs
+
+- Artefacts: the timeline specification or translation - placement expressions, labels and markers, inheritance, segment kinds, ease selections from the catalogue, stagger and distribution settings, and loop semantics, all in project vocabulary.
+- Homes: artefacts land in the clip or title tree the job names, beside the timeline they describe.
+- Formats: GSAP-described references delivered as worked translations in project terms, with every unexpressible concept named as a gap, never approximated silently.
+- Verification: the worked-translation check - every source construct is either expressed in project vocabulary or listed in the gaps, and compile-time resolution succeeds for every placement expression used.
+- Failure output: the construct that could not be expressed named with its gap - never a translation that quietly drops or approximates it.

@@ -86,3 +86,16 @@ Probe detail is in
 - **Feel as the only gate** — how a stack settles is partly the
   user's eye, but tunnelling and divergence are numbers; never let
   a feel verdict override a probe failure.
+## Guardrails
+
+- Preconditions: the defect (tunnelling, jitter, bad stacking) is reproduced in the headless sim first - a tuning change without a reproduction is superstition.
+- Forbidden: tuning bone, spring, or auxiliary-chain dynamics here (a disjoint system with its own home, sharing no parameters or evidence with rigid bodies); changing more than one parameter class at a time; justifying a step-rate change by feel instead of the step-rate probe; enabling continuous collision everywhere instead of where the tunnel test names it.
+- Stop conditions: a configuration shows any pass-through at the title's fastest legitimate velocity, or a candidate step rate's divergence leaves the title's recorded tolerance - that configuration stops and does not ship.
+- user-escalation acts: none by default; how a stack settles is partly the user's eye, but a feel verdict never overrides a probe failure.
+## Outputs
+
+- Artefacts: the tuned physics values recorded in the title's physics data with the step rate they were tuned under, plus the two probe reports - tunnel-test pass-through counts per configuration and step-rate divergence per candidate rate.
+- Homes: artefacts land in the title's physics data and record home the job names, beside the reproduction they answer.
+- Formats: friction and restitution as per-material-pair data values combined by the title's recorded pair rule, never constants buried in code; velocities measured from gameplay data, not guessed.
+- Verification: both probes re-run after every change, plus the original reproduction - a configuration ships only with zero pass-throughs at the fastest legitimate velocity.
+- Failure output: the failing configuration named with its counts (pass-throughs, divergence) - never tuned values recorded without the step rate they belong to.

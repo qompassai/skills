@@ -8,6 +8,7 @@ description: >-
   when a replica/retarget residual needs a cause, not just a size; a rig
   adjustment is proposed from a photographic track; or a validity verdict
   rests on analyst elimination and should be a measurement instead.
+compatibility: Requires Python 3 with the mocap validity toolchain (dimfit.py and scenespec.py in the mocap-transposition-test phase2 tree on hatch, mirrored on primo) and a photographic or solver track to fit, with the worked record in the same tree.
 ---
 # Dimensional Attribution — attribute a residual to its cause, then (only then) adjust the rig
 
@@ -136,3 +137,16 @@ disagreements are flagged. Discipline:
   construction; a mask whose centroid lands outside the expected
   region is contaminated — report partially determined, never
   clean it up silently.
+## Guardrails
+
+- Preconditions: the clip's per-joint residual field and its source track are in hand, and the fitter's planted controls have recovered their ground truth before any attribution is read (a fitter that fails its controls judges nothing).
+- Forbidden: converting an unproven residual into a rig adjustment (only the proven dimensional part becomes an adjustment sheet); resting a validity verdict on analyst elimination where a measurement exists; certifying an adjustment sheet the certification rule has not passed.
+- Stop conditions: the controls fail, a residual's cause stays unexplained after the fitter and solver-side attribution runs, or the adjustment sheet fails certification - attribution stops at that joint set with the unexplained share named.
+- user-escalation acts: none by default; changing rig dimensions on a locked character is a production act outside this skill's measurement verdict.
+## Outputs
+
+- Artefacts: the attribution record - the per-joint residual field split by cause (rig dimensions, source-track error, solver/IK behaviour, unexplained) - and, for the proven dimensional part only, the rig adjustment sheet.
+- Homes: artefacts land in the mocap validity toolchain's record home (the phase2 tree on hatch, mirrored on primo), beside the worked record they extend.
+- Formats: attribution as measured shares per joint with the fitter method named (dimfit.py for tracked fits, scenespec.py for the scene-spec layer, solver-side attribution where no track exists).
+- Verification: the verifier discipline - planted controls recovered first, and the adjustment-sheet certification rule applied before any sheet is handed on.
+- Failure output: the joint set and the unexplained residual named - never an adjustment sheet issued for a cause the fitter did not prove.

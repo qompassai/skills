@@ -1,6 +1,7 @@
 ---
 name: game-music-generate-midi
 description: "Generate MIDI files as chart-source music for the project's games: compose melodies, chord progressions, and rhythm patterns with proper music theory using the vendored, audited MIDI Generation bundle (MIT, tubone24 via mcprush). Use when creating or prototyping music for light-show (chart extraction), Strobe's D6 music layer (beat charts), or as design input to atelier S3 (Aria) — notation work, not rendered audio. Do NOT use for trailer-music selection (tabled) or for generating finished audio (that is ACE-Step/Aria's pass)."
+compatibility: Requires Python run through uv with the vendored bundle's pinned requirements (midiutil 1.2.1) for the MIDI scripts, and, only for the optional WAV preview, a system fluidsynth and an A320U.sf2 SoundFont, neither of which is vendored.
 ---
 
 # MIDI Generation (project adaptation)
@@ -66,3 +67,16 @@ one track per MIDI channel).
 The output is notation — no imagery, no adult content transits
 anything — so one artifact serves any project's pass. Keep the
 deliverables in each project's own tree as usual.
+## Guardrails
+
+- Preconditions: the piece is framed for its consumer first (tempo in BPM, length in bars, mode or scale, intensity arc, and which chart layer it feeds), and the vendored bundle's audit record in PROVENANCE.md stands as read.
+- Forbidden: delivering finished audio from this skill (rendered audio is ACE-Step and Aria's pass); using it for trailer-music selection (tabled); installing into the system interpreter instead of running through uv with the pinned requirements; semitone clashes and the other dissonance-rule violations the theory references name.
+- Stop conditions: a composition cannot state its tempo map, or a chart consumer cannot read the track layout - the piece stops at that defect with it named, rather than shipping a pleasant but unusable file.
+- user-escalation acts: none by default; trailer-music selection stays tabled for the user and is never revived by this skill.
+## Outputs
+
+- Artefacts: the MIDI file (note-level, GM instruments, one track per MIDI channel) plus its chart note - BPM, bar and beat count, the track list with GM instruments, and where the intensity peaks sit.
+- Homes: deliverables land in each project's own tree (the SFW pass for light-show, the NTRanch pass for Strobe), as the Passs section states.
+- Formats: .mid as chart-source notation, never rendered audio; the optional WAV preview only where a listener actually needs it.
+- Verification: the chart note's tempo map is stated and matches the file, and the composition follows the dissonance rules (no semitone clashes, bass on root or fifth, voices spread across octaves).
+- Failure output: the missing piece named (no tempo map, unreadable track layout) - never a MIDI file delivered as finished without its chart note.

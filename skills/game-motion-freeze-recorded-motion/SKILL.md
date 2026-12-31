@@ -15,6 +15,7 @@ description: >-
   guide), or pose estimation from video (licence-blocked weights; frame tracks
   only, not inferred poses). Trigger keywords: recorded motion, motion-freeze,
   recorded-motion/1, video loop freeze, Spine freeze, frame track.
+compatibility: Requires the project motion-freeze tool (0.1.1, Rust, source in the motion-freeze crate tree on hatch) and ffmpeg/ffprobe on PATH for the video form only, plus a hash-anchored recorded specimen (video file or Spine skeleton JSON) to freeze.
 ---
 
 # Recorded-motion freeze harvest
@@ -190,3 +191,16 @@ the recording's provenance.
   tree past that engine's label gate.
 - FC-6 **Single-run trust** — landing a freeze without the
   twin-freeze / twin-render identity and the fidelity line.
+## Guardrails
+
+- Preconditions: the recording is censused first and the specimen is extracted by its container's own route with its hash recorded - the hash is the provenance anchor - and the harvest-vs-re-author decision is recorded before any freeze runs.
+- Forbidden: describing a video frame-track freeze as frozen pose or skeletal motion (FC-1); restating the fidelity tolerance after measuring or re-gridding to pass (FC-2); freezing an unanchored specimen (FC-3); approximating bundle-sealed Spine data instead of naming it unharvested (FC-4); freezing under the wrong content label or admitting a spec past an engine's label gate (FC-5).
+- Stop conditions: the twin-freeze or twin-render documents differ, or the measured fidelity exceeds the pre-stated tolerance - the freeze stops and is reported, never landed on a single run (FC-6).
+- user-escalation acts: none by default; per-title content determinations stay in the title's own record and are never made by this skill.
+## Outputs
+
+- Artefacts: the recorded-motion/1 document - format and kind, provenance (harvested_by, source label, source name, tool facts), source identity (byte count and SHA-256), the track data, and the freeze hash over the canonical payload - plus the render output and the fidelity line with measured numbers.
+- Homes: the spec is filed in the title's programme home beside the census that named the recording; its freeze hash is its identity in every later citation.
+- Formats: one canonical JSON document per recording, all numbers integers (microseconds or timebase ticks, milli-units, bezier control points at 1e-7), reproducible byte-for-byte on any host.
+- Verification: twin-freeze byte-identity, twin-render byte-identity with the render SHA-256 recorded, and the fidelity check against the source (video at 0 ticks tolerance, Spine at the pre-stated 0.002 source units).
+- Failure output: the failure class named (FC-1 to FC-6) with the measured value - never a freeze landed without its fidelity line.

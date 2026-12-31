@@ -208,3 +208,16 @@ leave as recorded — the ledger itself already serves them project-wide).
 - **Freeze/ship planning** — the mapping's held items (graduation
   forks, unverdicted spikes) are the checklist of what a freeze must
   rule on.
+## Guardrails
+
+- Preconditions: the game is in active production with a codified tools and lessons record to census, and the trigger check (Phase 0) has passed - a harvest with nothing codified to harvest does not start.
+- Forbidden: enumerating the MCP fleet from memory instead of from the trees; proposing tool names in a fleet-average convention instead of the target host's own; mapping an item whose record or verdict is absent insteading its absence; landing a mapping across a genuine host or content-label fork without walking it to the user.
+- Stop conditions: a fork is genuinely the user's call, or an item decomposes into nothing universal (pure game-specific config) - the harvest stops at that item with the reason named rather than forcing a mapping.
+- user-escalation acts: genuine host and label forks are walked to the user one at a time (Phase 4); they are never settled by the harvest pass.
+## Outputs
+
+- Artefacts: the harvest mapping - one block per item (generalized form, Bloch content label, target existing MCP, proposed tool names in that host's convention, effort, dependencies) - plus the sequenced implementation plan with the verification pass first.
+- Homes: artefacts land in the production record home the job names, beside the game's lessons ledger they were censused from.
+- Formats: tool names quoted from the target host's actual tool list with their source files; the fleet census counted from the trees on primo, never from memory.
+- Verification: each candidate host's naming convention is extracted from its actual tool list and quoted verbatim, and out-of-domain hosts are ruled out explicitly with their reason.
+- Failure output: the unmappable item and its reason named (absent record, pure config, unsettled fork) - never a mapping padded with items the census did not find.
