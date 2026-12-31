@@ -1,6 +1,7 @@
 ---
 name: media-openverse-source
 description: "Source openly licensed media (images and audio) through Openverse with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and an item becomes usable only when openverse_verify.py confirms the licence on the work's own page at the source provider and writes a per-item terms ledger entry. Use when the user wants reference photos, textures, trailer stills, or affirmatively licensed SFX/music discovered beside the tool. Openverse does NOT verify licensing itself — never ship, download into a title tree, or catalogue anything on an Openverse claim alone. No video exists in Openverse; audio is thin (Wikimedia Commons, Jamendo, Freesound only)."
+compatibility: Requires python3 (standard library only) with network access to the Openverse API and to each item's source-provider page — the verification gate fetches the work's own page, so an offline run can search but can never verify, and unverified items stay leads.
 ---
 
 # Openverse Sourcing — search-plus-verification for openly licensed media
@@ -165,3 +166,18 @@ repo-review ADAPT verdict for WordPress/openverse
 (`records/` §6). Pass record:
 `records/` — design, gate
 semantics, control results, the live proof run, stated limits.
+
+## Guardrails
+
+- Preconditions: the need is named (reference photo, texture, trailer still, SFX/music) and the terms-ledger home is settled before any item is fetched.
+- Forbidden: treating an Openverse search result as a licence — results are UNVERIFIED claims and leads only; shipping, downloading into a title tree, or cataloguing any item that openverse_verify.py has not confirmed on the work's own source page; sourcing video here — Openverse carries none.
+- Stop conditions: the source page does not confirm the claimed licence, or cannot be fetched — the item stays a lead and is not used.
+- user-escalation: a licence class outside the project's recorded posture for the intended use is surfaced to the user before the item is used, with the ledger entry as the evidence.
+
+## Outputs
+
+- Artefacts: per-item verified media files with their terms-ledger entries — the licence as confirmed on the work's own source page, the provider, and the item's provenance class and placement under Bloch law.
+- Homes: the ledger and files live at the home named for the commission that sourced them; nothing is downloaded into a title tree on a search claim.
+- Formats: the item in its source format, the ledger entry in the skill's per-item form (claim, confirming page, licence, date verified).
+- Verification: openverse_verify.py's confirmation on the source page is the gate — the ledger entry cites it; the positive controls in this skill re-validate the gate itself.
+- Failure output: the item recorded as an unverified lead with the reason (page unreachable, licence not confirmed) — never a usable asset.

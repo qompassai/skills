@@ -85,3 +85,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `smb-pro
 - Make a fresh folder for the product. For each photo save a large square version padded with white, a medium web version, and a small thumbnail.
 - Offer two additions: a lifestyle shot, made and checked by the touch-up rules, and a homepage banner with the item in the right third, plain background on the left and no text, in wide and extra-wide sizes, built by extending the photo's own background with no visible seam. If neither banner size passes its checks, say so in one line and offer to try again.
 - Include a text file with the captions, alt text describing only what is visible, and headline suggestions drawn from the user's facts. Compress only that folder into a downloadable archive; after adding a lifestyle shot or banner, produce a new archive under a new name.
+
+## Guardrails
+
+- Preconditions: the photos are of items the business sells (a person only as wearer or holder of an item), and the destination (social account, marketplace listing, or the seller's website) is named before captions are written.
+- Forbidden: polishing selfies or photos whose subject is a person, a pet, or another animal outside the wearer/holder case; an edit that changes the item itself — colour, shape, markings, or condition must stay faithful to what a buyer receives; publishing a photo the user has not picked.
+- Stop conditions: an edit cannot keep the item faithful — that photo is offered unedited or excluded, with the reason named; the destination's rules for the listing cannot be met by the chosen photos.
+- user-escalation: posting or publishing to an account is the user's confirmed act, on the exact photos and captions they picked.
+
+## Outputs
+
+- Artefacts: the polished photos the user picked (each edit verified faithful to the item), their captions, and the destination pack — the social post set, the marketplace listing set, or the website pack, per the named destination.
+- Homes: the seller's own account or site through its own route; working copies stay in the task's project home until the user picks.
+- Formats: photos in the destination's required sizes and formats, captions in the destination's form (listing fields for a marketplace, post text for social, page copy for the website).
+- Verification: every polished photo is compared against its original before the pick — the item's colour, shape, markings, and condition unchanged — and the pack is read back at the destination after publishing.
+- Failure output: the named unfaithful edit or unmet destination rule, with the photo offered unedited or excluded — never a polished photo that misrepresents the item.

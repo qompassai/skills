@@ -14,6 +14,7 @@ description: >-
   existing pages. Never regenerates panel art; not the LTX route.
 metadata:
   category: animation-motion
+compatibility: Requires primo, the project CV seat — python3 with OpenCV and Tesseract for intake, Kokoro locally (or the torori/Qwen command adapter) for narration, and ffmpeg/ffprobe for compile; hatch has neither OpenCV nor Tesseract, so intake runs on primo only.
 ---
 
 # Panel Video — flattened chapter → spec → narrated MP4
@@ -76,3 +77,11 @@ never by hand-editing media.
   from this pipeline — files and measured evidence only.
 - ffprobe + hash evidence for every render, per
   `media-ffmpeg-apply-tiger-style`.
+
+## Outputs
+
+- Artefacts: the panel-video/1 spec (canonical JSON, SHA-256 in meta.spec_hash) after each stage; narration takes cached per line+voice+settings; the structure stage's beat/cue sheets and trailer/recap variant specs; the compiled MP4 at a named preset (vertical-1080x1920, vertical-720x1280, landscape-1920x1080) with its byte-identical render plan.
+- Homes: the production's work directory named at intake (--out-dir and stage outputs); the spec is the single editable artefact — fixes land in the spec, never in rendered media.
+- Formats: spec as canonical panel-video/1 JSON; audio as cached takes; video as MP4 rendered by local ffmpeg from the spec alone.
+- Verification: ffprobe plus hash evidence for every render, twin-run byte-identity of the render plan, and a second narration run generating zero new audio as the cache proof.
+- Failure output: the named stage failure with its spec state — low-confidence OCR units stay needs_review in the spec, never silently corrected or voiced as certain.

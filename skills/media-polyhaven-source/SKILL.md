@@ -1,6 +1,7 @@
 ---
 name: media-polyhaven-source
 description: "Source CC0 HDRIs, PBR textures, and 3D models from Poly Haven by per-asset ingest through the official API: search the catalogue for a named need (results are UNVERIFIED-CLAIM leads), then fetch ONE selected asset through a fail-closed gate that confirms the CC0 assertion on the asset's own page, downloads via dl.polyhaven.org, checks MD5 against the API and records SHA-256 in a per-item terms ledger. Use when the user or a task needs environment lighting, ground/surface textures, or prop models for ~/app environments or trial titles. NEVER bulk-download or mirror the catalogue — Poly Haven's site terms bar scraping/data-mining even though the assets are CC0; per-asset ingest is the only shape this skill offers."
+compatibility: Requires python3 (standard library only) with network access to the Poly Haven API, the asset's own page, and dl.polyhaven.org — the fail-closed gate confirms the CC0 assertion on the asset page and checks MD5 against the API before anything is downloaded into place.
 ---
 
 # Poly Haven Sourcing — per-asset CC0 ingest with a verification gate
@@ -151,3 +152,18 @@ ADOPT) under the repo-review verdict for Poly Haven
 semantics, control results, the live proof run, stated limits.
 Sibling pattern: `media-openverse-source` (same leads/gate/ledger
 discipline for Openverse media).
+
+## Guardrails
+
+- Preconditions: the need is named (environment lighting, a surface texture, a prop model) and one asset is selected before any fetch runs.
+- Forbidden: bulk-downloading or mirroring the catalogue — Poly Haven's site terms bar scraping and data-mining even though the assets are CC0, so per-asset ingest is the only shape offered; using an asset whose own page the gate has not confirmed as CC0; skipping the MD5 check against the API.
+- Stop conditions: the asset page does not confirm CC0, the download's MD5 disagrees with the API, or the ledger entry cannot be written — the asset is not placed.
+- user-escalation: none in the ordinary run — a use outside the CC0 terms as recorded in the ledger is not this skill's to authorise.
+
+## Outputs
+
+- Artefacts: the single selected asset's files (HDRI, texture set, or model) with the per-item terms-ledger entry recording the CC0 confirmation, the API MD5 check, and the SHA-256 of what was downloaded.
+- Homes: the placement named under this skill's Placement section (Bloch law) for the commissioning lane; the ledger entry travels with the asset.
+- Formats: the asset in Poly Haven's own published formats at the fetched resolution; the ledger entry in the skill's per-item form.
+- Verification: the gate's three checks on the record — CC0 confirmed on the asset's own page, MD5 equal to the API's, SHA-256 recorded at ingest.
+- Failure output: the named gate failure (CC0 unconfirmed, MD5 mismatch, page unreachable) with nothing placed — never a partially verified asset in the tree.

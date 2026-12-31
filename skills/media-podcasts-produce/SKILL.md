@@ -107,3 +107,18 @@ Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the plat
 - Schedule a series only when the user wants a recurring show or the episode continues a series: deliver the first episode now, offer publication, then create one scheduled job whose body stands on its own — topic and angle, a reminder to research live sources, the fixed cast with voice identifiers, the series identifier, a cover prompt, reading the catalogue topics first and passing a topics summary, and whether to publish with the exact feed title. Give the job a generous timeout (about 30 minutes) and report the effective timeout the scheduler returns. A scheduled run that is told to publish publishes without asking again.
 - Submitting a published feed to public podcast directories happens in the user's own account and only at their request.
 - Offer the script as show notes or a transcript when listeners may want to check names, numbers, or links. User recordings or licensed material may be inputs when the user asks; using them does not authorise publishing them publicly.
+
+## Guardrails
+
+- Preconditions: the topic or brief and the authorised scope (deliver, publish, or schedule) are settled before research starts, and every speaker is a named voice the production may use.
+- Forbidden: synthesising a real person's voice without their consent, or a one-off reading of already-written text presented as an episode — that is a different skill's work; publishing or scheduling beyond the scope the user authorised; presenting a failed render as a finished episode.
+- Stop conditions: a render fails — the failure path in this skill is followed and the episode is not delivered short; a factual claim in the script cannot be sourced — it is cut or flagged in the script, never voiced as fact.
+- user-escalation: first publication of a new series and any change to a recurring series' cast or feed are the user's acts.
+
+## Outputs
+
+- Artefacts: the finished episode audio file with its duration, the script it was synthesised from (named speakers, sourced claims), the cover art, and the episode's catalogue entry; on the authorised scope, the published feed entry or the scheduled series entry.
+- Homes: the episode catalogue of record and the delivery home named in the commission; the script stays with the episode it produced.
+- Formats: episode audio in the catalogue's publishable form, cover art at feed size, catalogue and feed entries in their structured forms — a machine consumes both, so neither is prose-only.
+- Verification: the audio's duration and file integrity are measured on the finished file, and the catalogue entry is read back against the delivered episode before delivery is reported.
+- Failure output: the named production failure (render failure, unsourceable claim, missing voice) with the episode's state — never a partial render delivered as the episode.

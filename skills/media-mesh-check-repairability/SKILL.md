@@ -275,3 +275,18 @@ addendum covers fixtures for the checker only.~~ **Struck
 ("please commission the emitter"); it is built and validated —
 see the emitter section above and
 `~/workspace/mesh3mf-emitter-20261127/RECORD.md`.
+
+## Guardrails
+
+- Preconditions: the input is an STL or 3MF print/use candidate, and the census runs on an in-memory copy — the original file is never the repair target.
+- Forbidden: writing a repair for a partly_repairable or needs_manual_review verdict; overwriting the input file under any verdict; routing rigged game assets or .blend bodies through this checker — those stay with the Blender checker-report/1 and A10.1/A10.2 route.
+- Stop conditions: the trial repair cannot reach a sound shell in memory — the verdict stands at its fail-closed class and the defect census is the deliverable.
+- user-escalation: a needs_manual_review verdict is a human decision; this skill files the census and the verdict, never the ruling on use.
+
+## Outputs
+
+- Artefacts: the defect census (counts per defect class — degenerate/duplicate faces, boundary edges, holes, non-manifold edges and vertices, winding conflicts, inside-out shells, stored-normal mismatches, self-intersections) and the four-way verdict (ok / repairable / partly_repairable / needs_manual_review, with the fail-closed fifth where the census cannot run); for ok/repairable verdicts only, the gated repair — a new binary STL written beside the input.
+- Homes: the census and verdict travel with the mesh's own intake record; a repaired STL is a new file, never the input's path.
+- Formats: the verdict in the MeshMend vocabulary of record, the census as counted classes, the repair as binary STL.
+- Verification: the planted-defect controls in the Validation section — known-bad meshes must return their planted classes before a verdict on real input is trusted.
+- Failure output: the fail-closed verdict with the census that supports it — never a soundness claim the trial repair did not earn in memory.

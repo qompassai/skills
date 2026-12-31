@@ -71,3 +71,18 @@ Follow this order: overview first, then search or recent uploads, then richer su
 - Cross-reference memory for dates and locations when the user mentions events or trips.
 - Calibrate effort to intent: when a photo might merely help answer a question, probe once — an overview plus a search or a recent listing — and move on if nothing useful returns. When the user is explicitly asking to find, show, identify, date, or locate a photo, treat the library as a primary source and iterate harder with repeated searches, summaries, and detail lookups.
 - When you find a specific photo the user asked for, show what you found and confirm it is the right one.
+
+## Guardrails
+
+- Preconditions: the host contract's bindings are present (uploaded-library search and connected-gallery access), and the two sources are kept apart in every answer.
+- Forbidden: using this skill to identify an unknown person in a photo; presenting a connected-gallery item as if it were in the uploaded library, or the reverse; claiming a photo does not exist from one source's empty result when the other source was not probed.
+- Stop conditions: neither source yields the photo — say so plainly, with what was searched, rather than substituting an unrelated image.
+- user-escalation: sharing, sending, or deleting a photo follows the requesting task's approval rules; this skill adds none of its own and deletes nothing.
+
+## Outputs
+
+- Artefacts: the photos found, each identified by its source (uploaded library or the named connected gallery), its date, and the evidence for any dating or locating claim.
+- Homes: photos stay in their libraries; this skill returns references and views, not copies — a durable copy is a separate act under the requesting task's rules.
+- Formats: the library's own item references, with the source named on every item so the two sources are never blended in one answer.
+- Verification: a reported photo is the item the search actually returned, checked against the request's subject, date, or place before it is presented.
+- Failure output: the named empty result per source — what was searched and where — never an unrelated photo offered as a stand-in.

@@ -87,3 +87,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `music-d
 - When playback cannot reach the intended endpoint, offer a playable link
   or let the user choose an available endpoint rather than switching on
   their behalf.
+
+## Guardrails
+
+- Preconditions: the host contract's bindings are present (catalogue search, playlist write, playback control) and the user's own service is identified before anything is searched or queued.
+- Forbidden: substituting a different recording, version, or remaster for the exact one asked for without saying so; building or editing a playlist the user did not ask for; starting playback on an endpoint the user did not name.
+- Stop conditions: the exact recording cannot be found on the user's service — report that, with the closest candidates named as candidates, never silently queued.
+- user-escalation: none in the ordinary run — purchases, subscriptions, and account changes on a music service are the user's own acts.
+
+## Outputs
+
+- Artefacts: the exact recording identified (title, artist, version, service), recommendation sets with the reason each fits, playlists created or updated on the user's service, and playback started on the named endpoint.
+- Homes: the user's own music service — playlists and library changes live there, not in local files.
+- Formats: the service's own track and playlist objects; every answer names the recording precisely enough to distinguish it from other versions.
+- Verification: the track queued or listed is read back from the service and matched against the requested recording before the result is reported.
+- Failure output: the named miss — the exact recording not on the user's service, with the closest candidates labelled as substitutes, never as the requested item.

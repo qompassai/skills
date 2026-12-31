@@ -7,6 +7,7 @@ description: >-
   provider chosen per shot instead of by habit.
 metadata:
   category: animation-motion
+compatibility: Requires primo for the local lane — the img2video-smoke venv python, an NVIDIA GPU of the named class (RTX 4070 8 GiB for the designated LTX-2.5 lane, with CUDA_DEVICE_ORDER=PCI_BUS_ID pinned), and the LTX-2.5 weight set restored into the models home from its HF survival copy before a local run; paid routes need their provider keys in the project secret store.
 ---
 
 
@@ -133,7 +134,10 @@ stop there (see `references/cost-ledger.md` for what each unlock costs).
 8. **Designated local lane: LTX-2.5 via the project driver (user
    ruling 2026-12-26).** LTX-2.5 (the `sky2274/LTX-2.5-uncensored-
    v1.1-FP8` split checkpoint, weights of record at primo
-   `~/.local/share/models/LTX-2.5-uncensored-v1.1-FP8/`), driven by
+   `~/.local/share/models/LTX-2.5-uncensored-v1.1-FP8/` — the local
+   set was verified ABSENT at that home on 2026-12-31; restore it
+   from the HF survival copy below before a local run, and treat
+   the lane as unproven until the restore is gated), driven by
    `bin/local_i2v_ltx25.py`, is the designated local path — the
    route `references/provider-matrix.md` designates. The driver is
    an project script: it assembles the LTX-2.5 pipeline from
@@ -264,3 +268,11 @@ Use this route when the deliverable is an explainer — exact text, numbers, cha
 4. **Dual-aspect readcheck before render (mandatory, bounded).** Render-check both 16:9 and 9:16 layouts pre-export: any text clipped at a frame edge, any label overlap over 32%, or any blank/frozen frame fails the check. Fix layout coordinates and re-run, at most 3 repair passes; a still-failing check stops the lane and is reported, never rendered around.
 5. **Finish deterministically.** Mix procedural Foley from the scene's event list, master narration-forward audio to the −14 LUFS explainer preset, render 1080p H.264 MP4 locally, then run `media-qa-run-gate` on the finished file and inspect 2–3 extracted frames before delivery. Render to a temp name and rename only when finished, per the presentation gate.
 6. **Style law.** Styles are authored project grammars or generic editorial grammars. Never name, target, or market a render as a named third-party channel's style, and never carry sponsor, upsell, or external-service recommendation steps into a production — this route has no paid fallback; a scene code cannot draw is redesigned in code or reported as a gap.
+
+## Outputs
+
+- Artefacts: the shot list (one clip = one subject, one motion, one camera move), the winning still with its prompt and pinned seed saved beside it, per-shot clips from the route the provider matrix assigns, and the finished silent master at a fixed canvas/fps/codec with its assemble_clips.py contact sheet; the generation record per the Provenance section.
+- Homes: the production's own project home; every clip carries its route, prompt, and seed record with it.
+- Formats: stills as PNG, clips finished to the fixed canvas/fps/codec silent master — audio is muxed from the separate audio master, never generated with the clip.
+- Verification: QA on the contact sheet before finishing, a dry-run before any paid run, and the local lane's byte-exactness evidence where the LTX-2.5 route is used.
+- Failure output: the named failure — an off-brief take rejected with its reason, or a route closed on the named hardware — never a patched-over clip presented as accepted.

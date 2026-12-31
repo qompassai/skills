@@ -2,6 +2,7 @@
 name: media-pose-grids-build
 description: "Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body, measures each frame's head position by normalised cross-correlation template matching, picks grid columns by measured head position rather than time, blends the selected frames onto one median plate with a feathered mask, and emits a debug contact sheet with a sidecar annotation JSON. Use when building a pose grid, a cursor rig, or a 2D companion rig or portrait rig whose keyframe grid must be spaced by measured head position, or when keyframes for a pose grid need body registration before compositing."
 license: MIT
+compatibility: Requires python3 with numpy and Pillow for scripts/pose_grid.py (FFT phase correlation and template matching are numpy work, plate blending is Pillow work) and the keyframe PNGs on one shared canvas size; the re-runnable gate additionally needs fixtures/make_fixture.py from this skill.
 ---
 
 # Pose Grid Builder
@@ -90,3 +91,18 @@ shifts within 0.024 px of planted jitter, measured head positions
 within 0.015 px of ground truth; the naive time-order/no-registration
 control shows 3.003 px max head error on the same frames. Full record:
 `records/`.
+
+## Guardrails
+
+- Preconditions: the keyframes are PNGs of one sequence on a shared canvas, and the head region for template matching is known or measured before columns are picked.
+- Forbidden: picking grid columns by time or frame order — columns are chosen by measured head position only; compositing unregistered frames onto the plate (registration to the first frame comes first); reporting a grid whose gate numbers were not re-run after a change to scripts/pose_grid.py.
+- Stop conditions: registration or head measurement fails on a frame — that frame is excluded and named, never silently placed by its time position.
+- user-escalation: none in the ordinary run — the fixture gate's planted-position numbers are the acceptance evidence, re-run by this skill's own act.
+
+## Outputs
+
+- Artefacts: the pose grid — selected frames blended onto one median plate with a feathered mask, columns picked by measured head position — plus the debug contact sheet and the sidecar annotation JSON carrying the measured positions and registration shifts.
+- Homes: the --out directory named on the scripts/pose_grid.py call; the sidecar JSON stays beside the grid it annotates.
+- Formats: the grid and contact sheet as PNG; the annotation as JSON — the machine-consumed contract for any rig built on the grid.
+- Verification: the re-runnable fixture gate — recovered shifts and measured head positions within the recorded tolerances of the planted ground truth, with the naive time-order control's error stated beside them.
+- Failure output: the named measurement failure (a frame excluded for failed registration or head match, with its numbers) — never a grid silently spaced by time.

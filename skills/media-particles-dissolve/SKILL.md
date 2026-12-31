@@ -121,3 +121,11 @@ their own commissions; this skill owns the dissolve. Whole-surface
 scan/reveal effects are the scan family (see the emissive-3D notes),
 not erosion. Timer-based particle trails belong to game-feel juice;
 this skill's emission is spatial, not temporal.
+
+## Outputs
+
+- Artefacts: the dissolve mechanism as specified for the project surface — the area-weighted sampling table, the one erosion function shared by the solid and point passes, and the frozen exposure parameter that drives it in project form.
+- Homes: the scene or surface's own project home in the project engine tree; this skill delivers the mechanism and its parameters, not a rendered asset.
+- Formats: the mechanism in the engine's own spec form, with per-grain seeds stable across runs.
+- Verification: the shared-threshold invariant — the solid clips and the grains fade over the same erosion threshold because both evaluate the one function at rest positions — checked against the Validation note's gate when a lane runs it.
+- Failure output: the named divergence (a second erosion path, picking against the dissolved surface) recorded as a defect against the mechanism, never tuned away per-pass.

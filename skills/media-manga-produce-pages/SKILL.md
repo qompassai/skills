@@ -2,6 +2,7 @@
 name: media-manga-produce-pages
 description: Produce manga/doujin pages with the project's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai on primo; identity anchored on the admitted keeper — img2img from keeper crops for close-ups, identity-prompt + fixed seeds for wides) and a PIL composition engine (RTL/LTR layout, focal cover-crops, procedural screentone, balloons + lettering) that renders a finished page with no hand steps and byte-identical re-runs. Trigger when the user asks for a manga page, doujin page, comic page, or a paginated sequence for an project character.
 metadata:
+compatibility: Requires primo for panel-art generation (wai txt2img as the origination route, with the admitted keeper present for img2img close-ups) and python3 with Pillow for the composition engine; the page spec is the artefact of record and renders byte-identically wherever the engine runs.
 ---
 
 # Manga Pages — spec → art → composed page
@@ -279,3 +280,18 @@ panel-video programme — see the sibling skill
 `~/workspace/m2w-programme-20261227/` (intake runs on primo, the
 project CV seat). Use it when a chapter exists only as flattened
 pages; author new pages spec-first with this skill as before.
+
+## Guardrails
+
+- Preconditions: the cast record and admitted keeper exist before any panel is generated, and the short English script is written before the page spec.
+- Forbidden: hand-editing rendered pixels to fix a page — every fix is a spec edit and a re-render; generating a close-up without the keeper anchor (img2img from keeper crops, or the identity-prompt plus fixed seed for wides); inventing a character's identity tags outside the cast record.
+- Stop conditions: a panel renders off-identity against the keeper — the spec is corrected and re-rendered, never patched over; reading direction is undeclared — the spec does not render.
+- user-escalation: the keeper itself is admitted by the user's eye at intake; a new character or a keeper change is his act, not this skill's.
+
+## Outputs
+
+- Artefacts: the finished page rendered by the PIL composition engine from the page spec (JSON) — panels in reading order with focal cover-crops, procedural screentone, balloons and lettering placed by the spec; the spec itself is delivered with the page as the page's source of record.
+- Homes: the production's own project home; the spec and the rendered page stay together.
+- Formats: the rendered page image at the spec's declared size and reading direction; re-runs from the same spec are byte-identical.
+- Verification: the page is re-rendered from the spec and compared byte-for-byte, and each panel is checked against the keeper identity before the page is filed.
+- Failure output: the named defect (off-identity panel, balloon tail off its speaker, layout overflow) with the spec edit that answers it — never a hand-patched page.
