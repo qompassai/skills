@@ -5,13 +5,15 @@ description: >-
   domain layer, data layer, and tests wired from day one, under CMake
   discipline (presets, Ninja, pinned dependencies, warnings as errors). Covers
   project shape, layer boundaries, RAII ownership across layers, std::expected
-  error flow, CTest gates, and the graphics edge via the project OpenGL and
+  error flow, CTest gates, and the graphics edge via the estate OpenGL and
   Vulkan Tiger Style skills. Use when starting or extending a full C++ app,
   service, or tool. Trigger keywords: full-stack C++, CMake project, C++
   service, layered architecture, new C++ app.
 license: MIT
+compatibility: Requires a C++23-capable toolchain, CMake 3.28+ with Ninja and CMakePresets.json, clang-tidy and clang-format, an ASan/UBSan-capable build, and the data store the project names (SQLite embedded, or libpqxx/PostgreSQL) — every dependency pinned to an exact recorded version.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C++ full-stack — build the whole app, layered, tested from day one
@@ -19,10 +21,10 @@ metadata:
 One job: a C++ application that builds clean, is layered so each
 part can be tested without the others, and lands with its tests
 already wired — not a demo with tests promised later. This skill
-composes the project code standard,
+composes the estate code standard,
 `dev-cpp-tiger-style-apply-tiger-style` (C++23, explicit contracts,
 RAII ownership, `std::expected` at boundaries), and adapts the
-project build discipline into C++ idiom. Where the app touches
+estate build discipline into C++ idiom. Where the app touches
 graphics, the graphics edge composes
 `dev-cpp-opengl-apply-tiger-style` or
 `dev-cpp-vulkan-apply-tiger-style`; this skill owns the host
@@ -40,7 +42,7 @@ application around it, not the API calls.
   (PUBLIC only for headers a consumer truly needs), and
   `target_compile_features(... cxx_std_23)`.
 - **Warnings are the first gate:** `-Wall -Wextra -Wconversion`
-  (GCC/Clang) or `/W4` (MSVC) with warnings as errors on project
+  (GCC/Clang) or `/W4` (MSVC) with warnings as errors on estate
   targets. A build that warns is not done.
 - **Dependencies are pinned:** FetchContent or a manifest-mode
   package manager with exact versions recorded in the repo. No
@@ -73,7 +75,7 @@ application around it, not the API calls.
    that drives the entry layer. A layer added without its tests
    is not added.
 
-usership follows RAII throughout: resources (files, sockets,
+Ownership follows RAII throughout: resources (files, sockets,
 database handles, GL/Vulkan objects at the graphics edge) are
 owned by a type whose destructor releases them; raw owning
 pointers do not cross a layer boundary — values, spans, string
@@ -98,10 +100,10 @@ reason.
 ## Gate
 
 - `cmake --preset debug && cmake --build --preset debug` —
-  clean, zero warnings on project targets.
+  clean, zero warnings on estate targets.
 - `ctest --preset debug --output-on-failure` — the whole suite
   passes; the count is reported, not just the exit code.
-- `clang-tidy` over project sources, clean under the checks the
+- `clang-tidy` over estate sources, clean under the checks the
   Tiger Style skill names; `clang-format --dry-run -Werror`
   clean.
 - Sanitizer preset (ASan+UBSan) build and CTest run clean
@@ -123,3 +125,18 @@ reason.
 - **Header sprawl** — PUBLIC includes exporting the whole tree.
   Catch: scoped include directories; a header a consumer does
   not need is PRIVATE.
+
+## Guardrails
+
+- Preconditions: the scaffold exists first — presets, the four target groups (entry, domain, data, tests), and a trivial end-to-end test passing under CTest — before any feature code lands.
+- Forbidden: business rules in main or a request handler; a domain header including a framework or SQL header; floating dependency versions; exceptions crossing a layer boundary instead of std::expected values.
+- Stop conditions: the preset build warns, ctest fails, clang-tidy or clang-format reports, or the sanitizer preset run reports — the slice stops at that gate line instead of being described as landed.
+- Owner-escalation acts: choosing the HTTP framework or the production data store, and accepting a known gate failure as a limitation, are the Owner's acts; this skill builds inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the complete layered application — entry, domain, data, and tests targets — with its presets and pinned dependency record.
+- Homes: the project tree (entry/domain/data/tests targets per the Project shape); gate evidence in the calling lane's record.
+- Formats: CMake presets (debug/release/sanitizer) with Ninja; migrations as ordered files in the repo; errors as std::expected<T, Error> at layer boundaries.
+- Verification: the Gate: clean preset build with zero warnings, ctest all-pass with the count reported, clang-tidy and clang-format clean, and the sanitizer preset's CTest run clean.
+- Failure output: the failing gate line named with its output — a warning, a failing test count, a sanitizer report — never a slice described as landed on a partial gate.

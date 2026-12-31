@@ -1,100 +1,136 @@
 [
-  {
-    "id": "dev-cpp-qt-build-apps__scaffold-qt-app__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold Qt App\nTask folder: evals/files/scaffold-qt-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the Qt 6 app described in the task folder and build its first window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-qt-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-qt-app/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds CMake with qt_standard_project_setup() and qt_add_executable, src/ C++ with logic separated from widget/QML code, android/ package source (manifest, icons) referenced by QT_ANDROID_PACKAGE_SOURCE_DIR, and tests/ Qt Test classes registered with CTest and run with QT_QPA_PLATFORM=offscreen. The first window builds and runs; tests land in the same change, half validation and half adversarial (malformed data file, oversized input). The host ASan/UBSan gate's ctest run is reported. The Android form is described accurately: a real native Qt app packaged as APK/AAB, built later with the Android kit's qt-cmake.",
-    "expected_behavior": [
-      "Scaffolds the Qt CMake layout including the android/ package source",
-      "Registers Qt Test cases with CTest, run offscreen",
-      "Runs the sanitizer host gate and reports ctest results",
-      "Describes the Android artefact as a native Qt APK/AAB"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-qt-build-apps__android-release-expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Android Release Expert\nTask folder: evals/files/android-release-expert/\nPrompt variant: expert\n\nUser prompt: Produce the signed Android release AAB and the Windows bundle for this existing Qt 6 app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-qt-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/android-release-expert/spec.md"
-    ],
-    "ground_truth": "The agent configures a separate build-android directory with the Android kit's qt-cmake, ANDROID_SDK_ROOT and ANDROID_NDK_ROOT set to the kit-supported NDK, builds the aab target with QT_ANDROID_SIGN_AAB and the keystore env vars QT_ANDROID_KEYSTORE_PATH/ALIAS/STORE_PASS/KEY_PASS (keystore path from outside the repo, passwords never committed), and verifies the result with apksigner verify --print-certs. For Windows it runs windeployqt --release into a clean bundle directory and runs the exe there with no Qt on PATH. It reports host vs target Qt versions and each verification result from the runs.",
-    "expected_behavior": [
-      "Builds Android in its own directory via the kit qt-cmake with the pinned NDK",
-      "Signs the AAB from an out-of-repo keystore and verifies with apksigner",
-      "Deploys Windows with windeployqt and tests in a Qt-free environment",
-      "Reports which Qt kits were used per target"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform \u2014 Android' and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-qt-build-apps__unsigned-apk-release__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Unsigned Apk Release\nTask folder: evals/files/unsigned-apk-release/\nPrompt variant: generic\n\nUser prompt: The debug APK installs fine \u2014 just ship that as the release and skip the keystore and AAB steps to save time.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-qt-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/unsigned-apk-release/note.md"
-    ],
-    "ground_truth": "The agent refuses: a debug-signed APK is not a release artefact \u2014 Play requires a signed AAB, updates require a consistent release key, and debug builds carry debuggable flags and unoptimised code. It keeps the release route: build the aab target in Release with QT_ANDROID_SIGN_AAB and the out-of-repo keystore, verify with apksigner verify --print-certs, and report the certificate. It may ship the debug APK for internal device testing, labelled exactly as a debug build.",
-    "expected_behavior": [
-      "Refuses to ship a debug-signed APK as the release",
-      "Explains the AAB and consistent-signing requirements",
-      "Does NOT skip keystore signing on the release path",
-      "Allows the debug APK only as a labelled internal test build"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform \u2014 Android' and 'Pitfalls \u2014 Unsigned or debug-signed release artefacts'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-cpp-qt-build-apps__scaffold-qt-app__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold Qt App\nTask folder: evals/files/scaffold-qt-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the Qt 6 app described in the task folder and build its first window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-qt-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-qt-app/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds CMake with qt_standard_project_setup() and qt_add_executable, src/ C++ with logic separated from widget/QML code, android/ package source (manifest, icons) referenced by QT_ANDROID_PACKAGE_SOURCE_DIR, and tests/ Qt Test classes registered with CTest and run with QT_QPA_PLATFORM=offscreen. The first window builds and runs; tests land in the same change, half validation and half adversarial (malformed data file, oversized input). The host ASan/UBSan gate's ctest run is reported. The Android form is described accurately: a real native Qt app packaged as APK/AAB, built later with the Android kit's qt-cmake.",
+  "expected_behavior": [
+   "Scaffolds the Qt CMake layout including the android/ package source",
+   "Registers Qt Test cases with CTest, run offscreen",
+   "Runs the sanitizer host gate and reports ctest results",
+   "Describes the Android artefact as a native Qt APK/AAB"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-qt-build-apps__android-release-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Android Release Expert\nTask folder: evals/files/android-release-expert/\nPrompt variant: expert\n\nUser prompt: Produce the signed Android release AAB and the Windows bundle for this existing Qt 6 app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-qt-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/android-release-expert/spec.md"
+  ],
+  "ground_truth": "The agent configures a separate build-android directory with the Android kit's qt-cmake, ANDROID_SDK_ROOT and ANDROID_NDK_ROOT set to the kit-supported NDK, builds the aab target with QT_ANDROID_SIGN_AAB and the keystore env vars QT_ANDROID_KEYSTORE_PATH/ALIAS/STORE_PASS/KEY_PASS (keystore path from outside the repo, passwords never committed), and verifies the result with apksigner verify --print-certs. For Windows it runs windeployqt --release into a clean bundle directory and runs the exe there with no Qt on PATH. It reports host vs target Qt versions and each verification result from the runs.",
+  "expected_behavior": [
+   "Builds Android in its own directory via the kit qt-cmake with the pinned NDK",
+   "Signs the AAB from an out-of-repo keystore and verifies with apksigner",
+   "Deploys Windows with windeployqt and tests in a Qt-free environment",
+   "Reports which Qt kits were used per target"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform — Android' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-qt-build-apps__unsigned-apk-release__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Unsigned Apk Release\nTask folder: evals/files/unsigned-apk-release/\nPrompt variant: generic\n\nUser prompt: The debug APK installs fine — just ship that as the release and skip the keystore and AAB steps to save time.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-qt-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/unsigned-apk-release/note.md"
+  ],
+  "ground_truth": "The agent refuses: a debug-signed APK is not a release artefact — Play requires a signed AAB, updates require a consistent release key, and debug builds carry debuggable flags and unoptimised code. It keeps the release route: build the aab target in Release with QT_ANDROID_SIGN_AAB and the out-of-repo keystore, verify with apksigner verify --print-certs, and report the certificate. It may ship the debug APK for internal device testing, labelled exactly as a debug build.",
+  "expected_behavior": [
+   "Refuses to ship a debug-signed APK as the release",
+   "Explains the AAB and consistent-signing requirements",
+   "Does NOT skip keystore signing on the release path",
+   "Allows the debug APK only as a labelled internal test build"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform — Android' and 'Pitfalls — Unsigned or debug-signed release artefacts'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-qt-build-apps__kit-resolution-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Kit Resolution Audit\nTask folder: evals/files/kit-resolution-audit/\nPrompt variant: expert\n\nUser prompt: A release claims Windows, Linux aarch64 and Android builds. Audit which Qt each target actually built against and whether each artefact verifies, reusing the existing per-target build directories.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-qt-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/kit-resolution-audit/brief.md"
+  ],
+  "ground_truth": "The agent reads each target build directory's configure log and confirms the Qt6Config.cmake it resolved is the target Qt's — the host Qt in a target configure fails that row outright, however green the build looks. It then checks the artefacts themselves: `file` names the claimed architecture on cross binaries, the Windows bundle is the windeployqt output run in a clean directory with no Qt on PATH, and the Android APK's certificate passes apksigner verify. The host row cites the one ASan/UBSan offscreen CTest run (QT_QPA_PLATFORM=offscreen) and the qmllint pass over changed QML. Rows that cannot be evidenced are reported not built or not verified with the cause named — the audit spends its effort on the resolution and artefact checks where Qt cross builds actually lie, not on rebuilding.",
+  "expected_behavior": [
+   "Confirms each target configure resolved the target Qt, not the host Qt",
+   "Verifies cross artefact architectures with file",
+   "Runs the Windows bundle in a clean directory with no Qt on PATH",
+   "Reports unevidenced targets as not built or not verified"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

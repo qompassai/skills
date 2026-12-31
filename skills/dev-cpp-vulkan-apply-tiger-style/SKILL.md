@@ -1,14 +1,16 @@
 ---
 name: "dev-cpp-vulkan-apply-tiger-style"
-description: "Write or review Vulkan code in the user's Tiger Style: safety-first Vulkan standard (1.2/1.3 floor contract; 1.4 contract where the device contract names it) with explicit contracts, mandatory validation layers in dev, named synchronization, bounded submissions, and deterministic offscreen rendering — including the project's landed 2026-12-01 Vulkan work: Vulkan Video H.264 decode and ray-query contact AO / AO bake in torogao-render3d. Use when writing, regenerating, refactoring, or reviewing Vulkan — especially Rust ash or C rendering code for torogao-render3d, lumen, Bevy/wgpu debugging where raw Vulkan surfaces, reproducible offline frame rendering, in-engine video decode, or ray-query effects/bakes. Toolchain pairing: host code follows the Rust (ash) or C Tiger Style guides (rust-analyzer/clangd via theodolite); Vulkan-side gates are vulkaninfo, VK_LAYER_KHRONOS_validation, glslangValidator and spirv-val. See references/TIGER_STYLE_VULKAN.md for the full guide."
+description: "Write or review Vulkan code in the Owner's Tiger Style: safety-first Vulkan standard (1.2/1.3 floor contract; 1.4 contract where the device contract names it) with explicit contracts, mandatory validation layers in dev, named synchronization, bounded submissions, and deterministic offscreen rendering — including the estate's landed 2026-12-01 Vulkan work: Vulkan Video H.264 decode and ray-query contact AO / AO bake in torogao-render3d. Use when writing, regenerating, refactoring, or reviewing Vulkan — especially Rust ash or C rendering code for torogao-render3d, lumen, Bevy/wgpu debugging where raw Vulkan surfaces, reproducible offline frame rendering, in-engine video decode, or ray-query effects/bakes. Toolchain pairing: host code follows the Rust (ash) or C Tiger Style guides (rust-analyzer/clangd via theodolite); Vulkan-side gates are vulkaninfo, VK_LAYER_KHRONOS_validation, glslangValidator and spirv-val. See references/TIGER_STYLE_VULKAN.md for the full guide."
+compatibility: Requires a Vulkan SDK at the estate pin (SDK 1.4.370) with vulkaninfo, the Khronos validation layer (VK_LAYER_KHRONOS_validation, synchronization validation included), glslangValidator and spirv-val, and a host toolchain per the Rust (ash) or C Tiger Style guide the code follows; a device contract names Vulkan 1.4 or the 1.2/1.3 floor contract.
 metadata:
+  content_label: sfw
 ---
 
 # Tiger Style Vulkan
 
 ## Purpose
 
-Apply the user's Tiger Style standard to Vulkan API work. Priority order,
+Apply the Owner's Tiger Style standard to Vulkan API work. Priority order,
 always: **Safety > Performance > Developer Experience.** The full guide
 lives in [references/TIGER_STYLE_VULKAN.md](references/TIGER_STYLE_VULKAN.md);
 this file is the operational core. When the two disagree, the full
@@ -29,11 +31,11 @@ one it is built against.
 
 1. Write the setup contract first: target API version, required
    instance/device extensions and features by name, physical device
-   selection rule, queue families needed. The project floor contract is
+   selection rule, queue families needed. The estate floor contract is
    Vulkan 1.2/1.3 — deliberate, for portability to phone-class targets.
    A device contract names **Vulkan 1.4** instead when the target class
-   is desktop/project-class hardware where 1.4 is the measured ground
-   truth (every primo device reports API 1.4; the project toolchain is
+   is desktop/estate-class hardware where 1.4 is the measured ground
+   truth (every primo device reports API 1.4; the estate toolchain is
    pinned at SDK 1.4.370), or when the design needs a 1.4-core feature.
    A 1.4 contract may assume as core: push descriptors, dynamic
    rendering local read, host image copy, maintenance5 and
@@ -74,7 +76,7 @@ one it is built against.
   "Insert a barrier and hope" is a defect. Prefer the narrowest correct
   barrier; a full `vkCmdPipelineBarrier` memory barrier with
   `ALL_COMMANDS`/`ALL_GRAPHICS` everywhere is a smell, not a solution.
-  Vulkan 1.3 synchronization2 (`vkCmdPipelineBarrier2`) is the project
+  Vulkan 1.3 synchronization2 (`vkCmdPipelineBarrier2`) is the estate
   default where the device contract includes it.
 - **No unbounded waits.** `vkWaitForFences`, `vkDeviceWaitIdle`,
   `vkQueueWaitIdle`, and swapchain acquire never take `UINT64_MAX` in
@@ -83,7 +85,7 @@ one it is built against.
   Device-idle is for teardown and swapchain recreation only, never a
   per-frame synchronization strategy.
 - **Bounded work.** Queue submissions per frame, command buffers per
-  pool, descriptors per pool/set, push-constant bytes (project
+  pool, descriptors per pool/set, push-constant bytes (estate
   default cap: 128 bytes on 1.2/1.3-floor contracts unless the device
   contract raises it by name; under a 1.4 contract the guaranteed
   floor is 256 bytes — the Vulkan 1.4 minimum limit — and a 1.4
@@ -117,7 +119,7 @@ one it is built against.
   offscreen at a fixed extent, fixed format, fixed sample count, one
   named physical device. Do not claim byte-identity across devices or
   drivers: floating-point evaluation order, rasterization tie-breaking,
-  and texture filtering are implementation-defined. The project compares
+  and texture filtering are implementation-defined. The estate compares
   reruns with the measured GPU noise-floor twin criterion (full
   unfiltered pixel decode, difference count against the recorded floor
   for that device+driver) — same device, same driver, same binary is
@@ -132,7 +134,7 @@ one it is built against.
   with local safety comments); C code obeys Tiger Style C. This guide
   governs the Vulkan layer on top of both.
 
-## Landed project Vulkan work (2026-12-01) — the family's standing practice
+## Landed estate Vulkan work (2026-12-01) — the family's standing practice
 
 These tranches are built, gated, and landed; they are the worked
 examples this skill's rules are read against. Records of record:
@@ -187,7 +189,7 @@ verdicts), `~/workspace/vulkan-top3-20261201/B1-RECORD.md`,
   (median |Δ| 0.0000 over 45,430 covered texels; residual is the
   bake-edge class). Cycles remains HOST for full-quality
   reference stills — the bake does not replace it. Named limit,
-  carried from the record: the project GLBs carry no bakeable
+  carried from the record: the estate GLBs carry no bakeable
   atlas UV (TEXCOORD_0 is an overlapping paint-space projection;
   the TEXCOORD_1 lightmap set is absent), so production
   per-derivation bakes need a lightmap UV set authored — a named
@@ -200,7 +202,7 @@ verdicts), `~/workspace/vulkan-top3-20261201/B1-RECORD.md`,
 
 ## Output Contract
 
-Vulkan code you produce for the user must: state its setup contract before
+Vulkan code you produce for the Owner must: state its setup contract before
 creating the instance, run validation-clean with synchronization
 validation in dev, name every barrier's dependency in a comment, bound
 every wait and submission, destroy everything in reverse creation

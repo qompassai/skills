@@ -1,8 +1,8 @@
 ---
 name: dev-cpp-testing-write-tests
 description: >-
-  Write C++ tests in project idiom: GoogleTest or Catch2 driven by CTest,
-  fixtures and parameterised cases, the project split of half validation and
+  Write C++ tests in estate idiom: GoogleTest or Catch2 driven by CTest,
+  fixtures and parameterised cases, the estate split of half validation and
   half adversarial tests, and separate sanitizer build trees (ASan, UBSan,
   TSan) as part of the gate. Covers what belongs in unit, integration, and
   end-to-end tests, bounded deterministic runs, and coverage as a diagnostic
@@ -10,16 +10,18 @@ description: >-
   suite. Trigger keywords: gtest, Catch2, ctest, C++ tests, sanitizer tests,
   parameterised test.
 license: MIT
+compatibility: Requires the project's C++ toolchain and CMake presets, one test framework per project (GoogleTest with GoogleMock, or Catch2 — chosen once, pinned, never mixed in one target), CTest, separate ASan+UBSan and (where threads are in scope) TSan build trees, and a coverage tool (llvm-cov or gcov) as a diagnostic.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# C++ testing — GoogleTest/Catch2, CTest, sanitizers, the project split
+# C++ testing — GoogleTest/Catch2, CTest, sanitizers, the estate split
 
 One job: a C++ test suite that proves the contract and attacks
 it, in equal halves, and that runs the same way on every machine.
 This skill composes `dev-cpp-tiger-style-apply-tiger-style` for
-the code under test and supplies the testing method the project
+the code under test and supplies the testing method the estate
 otherwise carries only in its Rust testing skill. It is the
 method `dev-cpp-tdd-drive-development` runs inside its loop and
 `dev-cpp-fullstack-build-apps` wires from day one.
@@ -60,7 +62,7 @@ method `dev-cpp-tdd-drive-development` runs inside its loop and
 - Death tests (`EXPECT_DEATH`) sparingly, only where an
   assertion-guarded contract is the specified behaviour.
 
-## The project split — half validation, half adversarial
+## The estate split — half validation, half adversarial
 
 For every behaviour, the suite carries both halves:
 
@@ -117,3 +119,18 @@ such, with the missing adversarial classes named.
   runs surface the dependence.
 - **Sleep-based synchronisation** in concurrency tests. Catch:
   latches/barriers and TSan, not timing luck.
+
+## Guardrails
+
+- Preconditions: the suite exercises code through its public interface only, every test is registered with CTest so one command runs everything, and runs are deterministic — no wall-clock sleeps, no network, no ambient files; time, randomness and I/O enter through seams the test controls.
+- Forbidden: asserting internal call counts for ordinary logic (testing the mock, not the code); an all-validation suite reported as complete; mixing sanitizers in one binary or into the release build; retry-until-green for a flaky test instead of quarantining it disabled with a named issue.
+- Stop conditions: any gate preset (debug, asan-ubsan, tsan where in scope) fails or a sanitizer reports — the suite stops at that line and the failure is surfaced as evidence about code or contract, not edited away.
+- Owner-escalation acts: deciding whether a failing test indicts the code or the contract, where the two genuinely conflict, is the Owner's call; this skill names which it believes and why.
+
+## Outputs
+
+- Artefacts: the C++ test suite: unit, integration and end-to-end tests per layer, with the validation/adversarial split countable from the suite, plus coverage reported as named uncovered regions.
+- Homes: tests/ mirroring the source tree, one test target per library target; gate evidence in the calling lane's record.
+- Formats: CTest-registered test programs in the project's one framework; parameterised tables (TEST_P / GENERATE) for boundary classes; fixtures only for genuinely shared setup.
+- Verification: the Gate: ctest all-pass in the debug preset with the count and split reported, the asan-ubsan preset clean with no sanitizer reports, and the tsan preset clean where threading is in scope.
+- Failure output: the failing preset or test named with its output — never a suite described as passing on one of its gate presets alone.

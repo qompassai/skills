@@ -3,8 +3,10 @@ name: dev-cpp-qt-build-apps
 description: >-
   Build a GUI application in C++ with Qt 6: CMake with qt_standard_project_setup and qt_add_executable, Widgets or Quick/QML, Qt Test under CTest with the offscreen platform, and an ASan/UBSan host gate. Covers Windows deployment with windeployqt, Linux x86_64, Linux aarch64 cross-compilation with a host Qt plus a target Qt (no official prebuilt aarch64 kit, stated), and Qt for Android as a real native app: qt-cmake with the Android kit, SDK and NDK, apk and aab targets, and keystore signing verified with apksigner. Use when scaffolding, extending, cross-compiling or packaging a Qt 6 C++ app for desktop or Android. Trigger keywords: Qt6, qt-cmake, Qt for Android, windeployqt, androiddeployqt, QML, qt_add_executable, AAB.
 license: MIT
+compatibility: Requires CMake and a Qt 6 kit (the estate apt route delivers Qt 6.4.2; this skill's docs were distilled from Qt 6.12 — APIs newer than the installed kit must be checked against it or a newer kit installed and pinned), a host Qt plus a target Qt for every cross build, and — for Android — the Qt for Android kit with its documented Android SDK, NDK and JDK.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # Qt 6 in C++ — desktop and Android GUI apps
@@ -14,14 +16,14 @@ Quick/QML — built with CMake, tested with Qt Test under CTest,
 shipped as a Windows bundle, Linux binaries for x86_64 and
 aarch64, and a **real native Android app**: Qt for Android
 compiles the same C++ into an APK/AAB whose UI is Qt itself,
-not a WebView. This is the project's default route when one C++
+not a WebView. This is the estate's default route when one C++
 codebase must reach desktop and phone.
 
 ## Platform table
 
 | Platform | Supported? | Artefact | Honesty label |
 |---|---|---|---|
-| Windows 11 | Yes | `.exe` plus Qt DLLs/plugins from `windeployqt`, as a folder or installer | Native app. Code signing for distribution is user-side |
+| Windows 11 | Yes | `.exe` plus Qt DLLs/plugins from `windeployqt`, as a folder or installer | Native app. Code signing for distribution is Owner-side |
 | Linux x86_64 | Yes | Binary plus the Qt libraries/plugins it needs (distro package, or a self-contained bundle) | Native app, first-class platform |
 | Linux aarch64 | Yes | Same forms, cross-built | Native, but there is no official prebuilt Qt kit for Linux-aarch64 targets: you cross-build Qt itself for the target (with a host Qt) or use the target distro's Qt in a sysroot. Budget for the Qt build |
 | Android | Yes | Signed APK (device install) / signed AAB (Play) per ABI, built with `qt-cmake` + Gradle packaging | Real native app: C++ and Qt libraries inside the package, Qt renders the UI. A small Java/Kotlin shim and the Qt Android platform plugin are part of every Qt Android app — that is the platform model, not a wrapper |
@@ -32,7 +34,7 @@ CMake with Qt's project setup is the only scaffold this skill
 teaches (qmake is legacy; do not start new work on it):
 
 Install-route honesty: this skill's docs were distilled from
-Qt 6.12, but the project apt route (`qt6-base-dev` on Ubuntu
+Qt 6.12, but the estate apt route (`qt6-base-dev` on Ubuntu
 24.04) delivers **Qt 6.4.2**. Everything taught here
 (`qt_standard_project_setup`, `qt_add_executable`, the signing
 variables) exists in 6.4.2; where a 6.12 doc names a newer API,
@@ -75,7 +77,7 @@ registered with `add_test` so CTest runs them.
   malformed data files, permission denied on Android, lifecycle
   kill-and-restore, oversized input rejected at the boundary).
 
-## Project defaults
+## Estate defaults
 
 - **Tiger Style, C/C++ profiles.** Follow `dev-cpp-tiger-style-apply-tiger-style`
   for the code standard: bounded loops and buffers with named
@@ -91,8 +93,8 @@ registered with `add_test` so CTest runs them.
   feature lands with its tests in the same change, wired through
   CTest (`ctest --output-on-failure`) or the framework's test runner
   named below. Compose `dev-cpp-testing-write-tests` and
-  `dev-cpp-fullstack-build-apps`; this skill does not rproject them.
-- **Toolchains pinned.** Where the project pins a toolchain, pin it in
+  `dev-cpp-fullstack-build-apps`; this skill does not restate them.
+- **Toolchains pinned.** Where the estate pins a toolchain, pin it in
   the project (Nix flake at the project root, a Meson native/cross
   file, or a CMake toolchain file in the repo) — never rely on
   whatever compiler happens to be on `PATH`. No Docker, no paid
@@ -190,3 +192,17 @@ reported as not built.
 - **Unsigned or debug-signed release artefacts** — Catch: the
   gate verifies the release APK signature with `apksigner`.
 
+## Guardrails
+
+- Preconditions: the scaffold is CMake with qt_standard_project_setup and qt_add_executable (qmake is legacy and never a start), model/logic classes are kept free of widget code where practical, and GUI tests run offscreen via QT_QPA_PLATFORM=offscreen — never the rejected -platform test argument.
+- Forbidden: starting new work on qmake; CMAKE_PREFIX_PATH pointing at the host Qt for a target build; keystore passwords committed (the keystore lives outside the repo); an unsigned or debug-signed APK presented as a release artefact.
+- Stop conditions: dependency resolution finds no Qt for a claimed target, the configure log shows the host Qt resolved for a target, the offscreen CTest run fails, or apksigner verification fails — that target stops and is reported not built, not tested, or not signed, as the case is.
+- Owner-escalation acts: code signing for distribution, choosing and provisioning a newer Qt kit, and accepting an Android build untested on a device are the Owner's acts; this skill builds and verifies inside the named kit.
+
+## Outputs
+
+- Artefacts: the Qt 6 application per claimed target: the Windows bundle from windeployqt, the Linux x86_64 and aarch64 binaries with their Qt libraries/plugins, and the signed Android APK/AAB per ABI.
+- Homes: the CMake project (src/, qml/, tests/, android/ package source); bundles at the project's packaging home; gate evidence in the calling lane's record.
+- Formats: CMake with qt_add_executable / qt_add_qml_module; Qt Test classes registered with add_test under CTest; QT_ANDROID_SIGN_APK / QT_ANDROID_SIGN_AAB with the keystore supplied by environment.
+- Verification: the Gate: the ASan/UBSan host build's offscreen ctest all-pass, qmllint clean on changed QML, `file` naming the target architecture on cross artefacts, a clean-directory bundle run, and apksigner verification of release Android artefacts.
+- Failure output: the platform or gate step that could not run named with its cause — an unprovisioned target Qt, a failing device test — never a bundle presented as verified untested.

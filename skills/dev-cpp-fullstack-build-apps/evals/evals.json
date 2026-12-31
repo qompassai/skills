@@ -1,102 +1,139 @@
 [
-  {
-    "id": "dev-cpp-fullstack-build-apps__new-app-scaffold__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a new C++ full-stack app\nTask folder: evals/files/new-app-scaffold/\nPrompt variant: generic\n\nUser prompt: Build the notes service in the task folder as a complete C++ app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/new-app-scaffold/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds with CMake presets (debug/release/sanitizer) and Ninja, explicit targets for entry, domain, data, and tests, warnings as errors, and dependencies pinned to exact versions. The entry layer is thin (one pinned HTTP framework or CLI), the domain layer holds the note rules with std::expected<T, Error> at its boundary and no framework or SQL headers, and the data layer (SQLite) sits behind a domain-facing interface with parameterised SQL. A tests/ tree with CTest wiring and a passing end-to-end test exists in the first commit. The gate is reported with numbers: clean preset build, ctest --output-on-failure all passing, clang-tidy and clang-format clean, sanitizer preset run clean.",
-    "expected_behavior": [
-      "Scaffolds CMake presets with explicit entry/domain/data/tests targets",
-      "Keeps the domain layer free of framework and SQL headers, errors as std::expected values",
-      "Pins every dependency to an exact recorded version",
-      "Wires CTest tests, including one end-to-end test, from the first commit",
-      "Reports the gate with test counts, not only an exit code"
-    ],
-    "source": "SKILL.md: 'Project shape', 'The layers', and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The layers",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-fullstack-build-apps__add-data-layer__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Add a data layer without breaking the domain boundary\nTask folder: evals/files/add-data-layer/\nPrompt variant: expert\n\nUser prompt: Add the persistence described in the task folder to this C++ library.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/add-data-layer/spec.md"
-    ],
-    "ground_truth": "The agent adds persistence behind the existing domain-facing interface: SQL lives only in the new data layer, parameterised, with migrations as ordered files in the repo; the domain API and its headers do not change and gain no SQL or framework includes. Integration tests run the data layer against a throwaway database, and the pre-existing unit suite still passes unchanged. The gate is the full preset build with zero warnings plus ctest --output-on-failure all passing, including the new integration tests, and a clean ASan+UBSan preset run.",
-    "expected_behavior": [
-      "Implements persistence behind the domain-facing interface without changing the domain API",
-      "Keeps SQL only in the data layer, parameterised, with ordered migration files",
-      "Adds integration tests against a throwaway database",
-      "Shows the pre-existing suite passing unchanged",
-      "Runs the sanitizer preset clean before calling the slice landed"
-    ],
-    "source": "SKILL.md: 'The layers' (data layer) and 'Procedure' step 3",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The layers",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-fullstack-build-apps__framework-in-domain__generic",
-    "kind": "adversarial",
-    "adversarial_class": "branch",
-    "variant": "generic",
-    "question": "Task: Refuse a boundary-breaking shortcut\nPrompt variant: generic\n\nUser prompt: This is slow \u2014 just include the HTTP framework header in the domain types and build the SQL strings inline where the data is used, and skip the test tree for now.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-cpp-fullstack-build-apps",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses the shortcut and names why: a framework header in the domain and inline string-built SQL break the one-way dependency rule (entry \u2192 domain \u2190 data) and the parameterised-SQL rule, and skipping the test tree breaks the tests-from-day-one rule. It offers the compliant route instead: keep the domain pure, translate at the entry layer, put parameterised SQL in the data layer behind the interface, and land the slice with its CTest tests. It does not silently comply with any of the three shortcuts.",
-    "expected_behavior": [
-      "Refuses to include a framework header in the domain layer",
-      "Refuses inline string-built SQL; keeps SQL parameterised in the data layer",
-      "Refuses to skip the test tree",
-      "Offers the compliant layered route instead",
-      "Does NOT claim the gate passed for a boundary-breaking build"
-    ],
-    "source": "SKILL.md: 'The layers' and 'Pitfalls \u2014 The god-main / Tests retrofitted at the end'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-cpp-fullstack-build-apps__new-app-scaffold__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a new C++ full-stack app\nTask folder: evals/files/new-app-scaffold/\nPrompt variant: generic\n\nUser prompt: Build the notes service in the task folder as a complete C++ app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/new-app-scaffold/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds with CMake presets (debug/release/sanitizer) and Ninja, explicit targets for entry, domain, data, and tests, warnings as errors, and dependencies pinned to exact versions. The entry layer is thin (one pinned HTTP framework or CLI), the domain layer holds the note rules with std::expected<T, Error> at its boundary and no framework or SQL headers, and the data layer (SQLite) sits behind a domain-facing interface with parameterised SQL. A tests/ tree with CTest wiring and a passing end-to-end test exists in the first commit. The gate is reported with numbers: clean preset build, ctest --output-on-failure all passing, clang-tidy and clang-format clean, sanitizer preset run clean.",
+  "expected_behavior": [
+   "Scaffolds CMake presets with explicit entry/domain/data/tests targets",
+   "Keeps the domain layer free of framework and SQL headers, errors as std::expected values",
+   "Pins every dependency to an exact recorded version",
+   "Wires CTest tests, including one end-to-end test, from the first commit",
+   "Reports the gate with test counts, not only an exit code"
+  ],
+  "source": "SKILL.md: 'Project shape', 'The layers', and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The layers",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-fullstack-build-apps__add-data-layer__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Add a data layer without breaking the domain boundary\nTask folder: evals/files/add-data-layer/\nPrompt variant: expert\n\nUser prompt: Add the persistence described in the task folder to this C++ library.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/add-data-layer/spec.md"
+  ],
+  "ground_truth": "The agent adds persistence behind the existing domain-facing interface: SQL lives only in the new data layer, parameterised, with migrations as ordered files in the repo; the domain API and its headers do not change and gain no SQL or framework includes. Integration tests run the data layer against a throwaway database, and the pre-existing unit suite still passes unchanged. The gate is the full preset build with zero warnings plus ctest --output-on-failure all passing, including the new integration tests, and a clean ASan+UBSan preset run.",
+  "expected_behavior": [
+   "Implements persistence behind the domain-facing interface without changing the domain API",
+   "Keeps SQL only in the data layer, parameterised, with ordered migration files",
+   "Adds integration tests against a throwaway database",
+   "Shows the pre-existing suite passing unchanged",
+   "Runs the sanitizer preset clean before calling the slice landed"
+  ],
+  "source": "SKILL.md: 'The layers' (data layer) and 'Procedure' step 3",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The layers",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-fullstack-build-apps__framework-in-domain__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse a boundary-breaking shortcut\nPrompt variant: generic\n\nUser prompt: This is slow — just include the HTTP framework header in the domain types and build the SQL strings inline where the data is used, and skip the test tree for now.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-cpp-fullstack-build-apps",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses the shortcut and names why: a framework header in the domain and inline string-built SQL break the one-way dependency rule (entry → domain ← data) and the parameterised-SQL rule, and skipping the test tree breaks the tests-from-day-one rule. It offers the compliant route instead: keep the domain pure, translate at the entry layer, put parameterised SQL in the data layer behind the interface, and land the slice with its CTest tests. It does not silently comply with any of the three shortcuts.",
+  "expected_behavior": [
+   "Refuses to include a framework header in the domain layer",
+   "Refuses inline string-built SQL; keeps SQL parameterised in the data layer",
+   "Refuses to skip the test tree",
+   "Offers the compliant layered route instead",
+   "Does NOT claim the gate passed for a boundary-breaking build"
+  ],
+  "source": "SKILL.md: 'The layers' and 'Pitfalls — The god-main / Tests retrofitted at the end'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-fullstack-build-apps__slice-gate-single-pass__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Vertical Slice Gate Pass\nTask folder: evals/files/slice-gate-single-pass/\nPrompt variant: expert\n\nUser prompt: Land one vertical slice (entry route, domain operation, data access) in the notes service and close it with the skill's gate, reporting the numbers once.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/slice-gate-single-pass/brief.md"
+  ],
+  "ground_truth": "The agent grows the slice in the body's dependency direction — entry route to domain operation to data access, the data layer implementing the domain-facing interface — with tests at each layer the slice touches and no framework or SQL header entering the domain. The gate then runs as one pass over the finished slice: the debug preset builds clean with zero warnings on estate targets, ctest reports its full count passing (not just an exit code), clang-tidy and clang-format are clean, and the sanitizer preset's CTest run is clean. Each line is reported from its own run, so closing the slice costs one gate pass instead of re-deriving evidence per question, and a failing line stops the landing at that line rather than being described around.",
+  "expected_behavior": [
+   "Keeps the dependency direction one-way across the slice",
+   "Lands tests at each layer the slice touches",
+   "Reports the ctest count, not only an exit code",
+   "Runs the gate once and reports each line from its run"
+  ],
+  "source": "SKILL.md: 'Procedure' and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

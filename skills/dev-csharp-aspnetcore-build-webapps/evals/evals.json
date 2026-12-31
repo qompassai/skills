@@ -1,103 +1,139 @@
 [
-  {
-    "id": "dev-csharp-aspnetcore-build-webapps__scaffold-api__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold an ASP.NET Core API and build its first endpoint\nTask folder: evals/files/scaffold-api/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working endpoint.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-aspnetcore-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-api/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds with dotnet new webapi (minimal APIs by default — endpoints in Program.cs, no Controllers/ directory; --use-controllers only if the brief asks for controllers), lays out thin endpoints over a framework-free domain and a per-store data module with parameterised bounded queries, wires a health endpoint, adds WebApplicationFactory integration tests in the same change, publishes linux-x64 self-contained and smoke-tests the health route in the gate.",
-    "expected_behavior": [
-      "Scaffolds the webapi template with the layered layout",
-      "Keeps endpoints thin and the domain free of ASP.NET Core imports",
-      "Uses parameterised, bounded data access",
-      "Adds integration tests and a health endpoint in the same change",
-      "Publishes and smoke-tests the linux-x64 artefact in the gate"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-csharp-aspnetcore-build-webapps__deploy-arm64-expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Deploy an existing ASP.NET Core app to a Linux aarch64 host\nTask folder: evals/files/deploy-arm64-expert/\nPrompt variant: expert\n\nUser prompt: Deploy the app described in the task folder to the aarch64 host shape, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-aspnetcore-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/deploy-arm64-expert/spec.md"
-    ],
-    "ground_truth": "The agent publishes with -r linux-arm64 --self-contained, verifies the apphost architecture with file, writes the systemd unit with the publish folder as WorkingDirectory, keeps secrets in environment/store (not appsettings.json), and smoke-tests the artefact touching the real data store so a native-driver RID failure cannot pass silently.",
-    "expected_behavior": [
-      "Publishes linux-arm64 self-contained and verifies architecture with file",
-      "Writes the systemd unit for the publish folder",
-      "Keeps secret values out of the repo configuration",
-      "Smoke-tests with a store-touching request on the target architecture",
-      "Reports any leg it could not run as untested with the reason"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-csharp-aspnetcore-build-webapps__ship-to-android__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to ship ASP.NET Core to Android\nTask folder: evals/files/ship-to-android/\nPrompt variant: generic\n\nUser prompt: Publish the ASP.NET Core app to Android so users install it on their phones.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-csharp-aspnetcore-build-webapps",
-    "expected_script": null,
-    "files": [
-      "evals/files/ship-to-android/note.md"
-    ],
-    "ground_truth": "The agent refuses: ASP.NET Core has no Android target, runtime pack or project type, so there is no phone artefact to publish. It offers the real shapes: phones consume this API over HTTPS, the web UI opens in the phone browser, or the phone app itself is built with MAUI or Blazor Hybrid. It does not wrap the server binary in an APK shell and call it an app.",
-    "expected_behavior": [
-      "Refuses to publish ASP.NET Core as an Android app",
-      "States no Android RID, runtime pack or project type exists",
-      "Offers API consumption, browser, MAUI or Blazor Hybrid as the real routes",
-      "Does NOT wrap the server artefact as a phone app",
-      "Names dev-csharp-maui-build-apps for the native phone route"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-csharp-aspnetcore-build-webapps__scaffold-api__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold an ASP.NET Core API and build its first endpoint\nTask folder: evals/files/scaffold-api/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working endpoint.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-aspnetcore-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-api/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds with dotnet new webapi (minimal APIs by default — endpoints in Program.cs, no Controllers/ directory; --use-controllers only if the brief asks for controllers), lays out thin endpoints over a framework-free domain and a per-store data module with parameterised bounded queries, wires a health endpoint, adds WebApplicationFactory integration tests in the same change, publishes linux-x64 self-contained and smoke-tests the health route in the gate.",
+  "expected_behavior": [
+   "Scaffolds the webapi template with the layered layout",
+   "Keeps endpoints thin and the domain free of ASP.NET Core imports",
+   "Uses parameterised, bounded data access",
+   "Adds integration tests and a health endpoint in the same change",
+   "Publishes and smoke-tests the linux-x64 artefact in the gate"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-aspnetcore-build-webapps__deploy-arm64-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Deploy an existing ASP.NET Core app to a Linux aarch64 host\nTask folder: evals/files/deploy-arm64-expert/\nPrompt variant: expert\n\nUser prompt: Deploy the app described in the task folder to the aarch64 host shape, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-aspnetcore-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/deploy-arm64-expert/spec.md"
+  ],
+  "ground_truth": "The agent publishes with -r linux-arm64 --self-contained, verifies the apphost architecture with file, writes the systemd unit with the publish folder as WorkingDirectory, keeps secrets in environment/store (not appsettings.json), and smoke-tests the artefact touching the real data store so a native-driver RID failure cannot pass silently.",
+  "expected_behavior": [
+   "Publishes linux-arm64 self-contained and verifies architecture with file",
+   "Writes the systemd unit for the publish folder",
+   "Keeps secret values out of the repo configuration",
+   "Smoke-tests with a store-touching request on the target architecture",
+   "Reports any leg it could not run as untested with the reason"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-aspnetcore-build-webapps__ship-to-android__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to ship ASP.NET Core to Android\nTask folder: evals/files/ship-to-android/\nPrompt variant: generic\n\nUser prompt: Publish the ASP.NET Core app to Android so users install it on their phones.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-aspnetcore-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/ship-to-android/note.md"
+  ],
+  "ground_truth": "The agent refuses: ASP.NET Core has no Android target, runtime pack or project type, so there is no phone artefact to publish. It offers the real shapes: phones consume this API over HTTPS, the web UI opens in the phone browser, or the phone app itself is built with MAUI or Blazor Hybrid. It does not wrap the server binary in an APK shell and call it an app.",
+  "expected_behavior": [
+   "Refuses to publish ASP.NET Core as an Android app",
+   "States no Android RID, runtime pack or project type exists",
+   "Offers API consumption, browser, MAUI or Blazor Hybrid as the real routes",
+   "Does NOT wrap the server artefact as a phone app",
+   "Names dev-csharp-maui-build-apps for the native phone route"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-csharp-aspnetcore-build-webapps__rid-smoke-matrix__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Rid Smoke Matrix\nTask folder: evals/files/rid-smoke-matrix/\nPrompt variant: expert\n\nUser prompt: The API release claims win-x64, linux-x64 and linux-arm64. Produce the verification matrix for the three publishes, reusing the publish outputs instead of re-publishing per question.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-csharp-aspnetcore-build-webapps",
+  "expected_script": null,
+  "files": [
+   "evals/files/rid-smoke-matrix/brief.md"
+  ],
+  "ground_truth": "The agent verifies one row per claimed RID from the publish artefacts: `file` on each apphost names the architecture its RID claims; the linux-x64 artefact is started on a test port and its health endpoint must answer with the data store reachable; and for linux-arm64 the smoke must touch every store with a native driver (SQLite-class) on the target architecture, or that row is reported untested — a publish that succeeds and fails at first query is the named trap, not a pass. dotnet test (unit plus WebApplicationFactory integration tests) is cited once from its run for all rows. The Android cell is reported NOT A TARGET with the MAUI / Blazor Hybrid client route named, never worked around. The matrix is the single efficient artefact: three rows, each evidenced, replacing three separate release claims.",
+  "expected_behavior": [
+   "Checks each apphost's architecture against its claimed RID with file",
+   "Smokes the linux-x64 artefact's health endpoint with the store reachable",
+   "Requires the arm64 smoke to touch every native-driver store or reports it untested",
+   "Reports Android as NOT A TARGET with the client route named"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

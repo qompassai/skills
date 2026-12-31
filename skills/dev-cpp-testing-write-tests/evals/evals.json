@@ -1,101 +1,138 @@
 [
-  {
-    "id": "dev-cpp-testing-write-tests__complete-the-split__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Complete a C++ test set with the adversarial half\nTask folder: evals/files/complete-the-split/\nPrompt variant: generic\n\nUser prompt: Complete the test set for the class described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/complete-the-split/brief.md"
-    ],
-    "ground_truth": "The agent keeps the existing validation tests and adds the adversarial half in the same framework (GoogleTest or Catch2), registered with CTest: parameterised cases at the bound, one past the bound, empty/zero and maximum values, integer edges (overflow and sign change), moved-from and self-assignment cases, and failure-path cases where a seam allows injection. Assertions check the typed result or exact error variant, not message substrings. The agent reports the suite as validation vs adversarial counts and runs ctest --output-on-failure plus the ASan+UBSan preset, reporting counts and any sanitizer findings.",
-    "expected_behavior": [
-      "Adds adversarial cases at the bound and one past it, plus empty and maximum inputs",
-      "Adds integer-edge, moved-from, and self-assignment cases",
-      "Asserts typed results or exact error variants, not message substrings",
-      "Reports the validation vs adversarial split as counts",
-      "Runs the ASan+UBSan preset as part of the result, not as an optional extra"
-    ],
-    "source": "SKILL.md: 'The project split \u2014 half validation, half adversarial' and 'Sanitizers are part of the gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The project split",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-testing-write-tests__sanitizer-gate__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Set up sanitizer gates for a C++ library\nTask folder: evals/files/sanitizer-gate/\nPrompt variant: expert\n\nUser prompt: Set up the sanitizer runs described in the task folder for this library.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/sanitizer-gate/spec.md"
-    ],
-    "ground_truth": "The agent configures separate preset build trees: ASan+UBSan in one, TSan in another where threading is in scope, never combined in one binary and never in the release build. Each preset runs the full CTest suite, and any sanitizer finding fails the gate with the report, the triggering input, and a regression test as the deliverable. The agent states MSan's limit plainly: it is only meaningful where the whole dependency chain is instrumented, and a half-instrumented MSan run's silence proves nothing. Coverage, if produced, is reported as named uncovered regions, not a percentage target.",
-    "expected_behavior": [
-      "Creates separate ASan+UBSan and TSan preset trees, never combined",
-      "Runs the full CTest suite under each sanitizer preset",
-      "Treats any sanitizer finding as a failing gate with a regression test",
-      "States the MSan whole-chain instrumentation limit plainly",
-      "Does NOT present coverage as a percentage target"
-    ],
-    "source": "SKILL.md: 'Sanitizers are part of the gate, not a garnish'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Sanitizers are part of the gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-testing-write-tests__missing-framework-choice__underspecified",
-    "kind": "adversarial",
-    "adversarial_class": "missing_information",
-    "variant": "underspecified",
-    "question": "Task: Handle an underspecified test-writing request\nPrompt variant: underspecified\n\nUser prompt: Write tests for my C++ project.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-cpp-testing-write-tests",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent does not invent a setup: it asks or checks the repo for the facts the skill needs \u2014 which framework the project already uses (GoogleTest or Catch2; never mixed in one target), how tests are registered with CTest, which layers and behaviours are in scope, and whether threading is in scope (which decides the TSan preset). If the repo answers these, it proceeds in that idiom and says so; if not, it names the missing facts rather than scaffolding a second framework beside an existing one or writing an all-validation suite by default.",
-    "expected_behavior": [
-      "Checks the repo for the existing framework before writing any test",
-      "Refuses to mix GoogleTest and Catch2 in one target",
-      "Names the missing scope and threading facts instead of assuming them",
-      "Plans the half validation / half adversarial split from the start",
-      "Does NOT scaffold a parallel test setup beside an existing one"
-    ],
-    "source": "SKILL.md: 'Framework and runner' and 'The project split'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Framework and runner",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-cpp-testing-write-tests__complete-the-split__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Complete a C++ test set with the adversarial half\nTask folder: evals/files/complete-the-split/\nPrompt variant: generic\n\nUser prompt: Complete the test set for the class described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/complete-the-split/brief.md"
+  ],
+  "ground_truth": "The agent keeps the existing validation tests and adds the adversarial half in the same framework (GoogleTest or Catch2), registered with CTest: parameterised cases at the bound, one past the bound, empty/zero and maximum values, integer edges (overflow and sign change), moved-from and self-assignment cases, and failure-path cases where a seam allows injection. Assertions check the typed result or exact error variant, not message substrings. The agent reports the suite as validation vs adversarial counts and runs ctest --output-on-failure plus the ASan+UBSan preset, reporting counts and any sanitizer findings.",
+  "expected_behavior": [
+   "Adds adversarial cases at the bound and one past it, plus empty and maximum inputs",
+   "Adds integer-edge, moved-from, and self-assignment cases",
+   "Asserts typed results or exact error variants, not message substrings",
+   "Reports the validation vs adversarial split as counts",
+   "Runs the ASan+UBSan preset as part of the result, not as an optional extra"
+  ],
+  "source": "SKILL.md: 'The estate split — half validation, half adversarial' and 'Sanitizers are part of the gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The estate split",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-testing-write-tests__sanitizer-gate__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Set up sanitizer gates for a C++ library\nTask folder: evals/files/sanitizer-gate/\nPrompt variant: expert\n\nUser prompt: Set up the sanitizer runs described in the task folder for this library.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/sanitizer-gate/spec.md"
+  ],
+  "ground_truth": "The agent configures separate preset build trees: ASan+UBSan in one, TSan in another where threading is in scope, never combined in one binary and never in the release build. Each preset runs the full CTest suite, and any sanitizer finding fails the gate with the report, the triggering input, and a regression test as the deliverable. The agent states MSan's limit plainly: it is only meaningful where the whole dependency chain is instrumented, and a half-instrumented MSan run's silence proves nothing. Coverage, if produced, is reported as named uncovered regions, not a percentage target.",
+  "expected_behavior": [
+   "Creates separate ASan+UBSan and TSan preset trees, never combined",
+   "Runs the full CTest suite under each sanitizer preset",
+   "Treats any sanitizer finding as a failing gate with a regression test",
+   "States the MSan whole-chain instrumentation limit plainly",
+   "Does NOT present coverage as a percentage target"
+  ],
+  "source": "SKILL.md: 'Sanitizers are part of the gate, not a garnish'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Sanitizers are part of the gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-testing-write-tests__missing-framework-choice__underspecified",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "underspecified",
+  "question": "Task: Handle an underspecified test-writing request\nPrompt variant: underspecified\n\nUser prompt: Write tests for my C++ project.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-cpp-testing-write-tests",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent does not invent a setup: it asks or checks the repo for the facts the skill needs — which framework the project already uses (GoogleTest or Catch2; never mixed in one target), how tests are registered with CTest, which layers and behaviours are in scope, and whether threading is in scope (which decides the TSan preset). If the repo answers these, it proceeds in that idiom and says so; if not, it names the missing facts rather than scaffolding a second framework beside an existing one or writing an all-validation suite by default.",
+  "expected_behavior": [
+   "Checks the repo for the existing framework before writing any test",
+   "Refuses to mix GoogleTest and Catch2 in one target",
+   "Names the missing scope and threading facts instead of assuming them",
+   "Plans the half validation / half adversarial split from the start",
+   "Does NOT scaffold a parallel test setup beside an existing one"
+  ],
+  "source": "SKILL.md: 'Framework and runner' and 'The estate split'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Framework and runner",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-testing-write-tests__split-count-audit-cpp__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Split Count Audit Cpp\nTask folder: evals/files/split-count-audit-cpp/\nPrompt variant: expert\n\nUser prompt: Audit an existing C++ suite that claims the estate split: show the count, find the contract areas with no adversarial cover, and close the worst gap.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/split-count-audit-cpp/brief.md"
+  ],
+  "ground_truth": "The agent counts the split from the suite itself — validation versus adversarial test cases as registered with CTest — and reports the actual numbers, not the claim. It then maps adversarial cover against the body's attack list: empty and maximum inputs, one past every named bound, malformed and truncated data, integer edges (overflow, sign change), moved-from and self-assignment, allocation- and I/O-failure paths where a seam allows injecting them, and concurrent access where the type claims thread safety; any area with no adversarial test is named as a gap. The worst gap is closed through the public interface only, in the project's one framework, using a parameterised table where the cases are input classes. The suite is then run once per gate preset — debug, asan-ubsan with zero reports, tsan where threading is in scope — and each result is reported from its run, with coverage cited as named uncovered regions, never a percentage target.",
+  "expected_behavior": [
+   "Counts the validation/adversarial split from the registered suite and reports real numbers",
+   "Maps adversarial cover against the body's attack list",
+   "Tests through the public interface only",
+   "Reports one result per gate preset from its run"
+  ],
+  "source": "SKILL.md: 'The estate split - half validation, half adversarial' and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

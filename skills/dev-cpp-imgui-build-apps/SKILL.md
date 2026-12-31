@@ -3,8 +3,10 @@ name: dev-cpp-imgui-build-apps
 description: >-
   Build an immediate-mode GUI application in C++ with Dear ImGui hosted by SDL3: vendored imgui sources with the SDL3 platform backend and one renderer backend, a logic layer that never includes imgui.h, CMake builds for Windows and Linux x86_64, aarch64 cross-compilation with vendored SDL3, and Android as a real native app through SDL3's android-project Gradle route and the NDK, with release signing verified by apksigner. Covers CTest unit tests, a scripted smoke run, and an ASan/UBSan gate. Use when scaffolding, extending or porting an ImGui plus SDL tool, editor or overlay app across desktop and Android. Trigger keywords: Dear ImGui, imgui_impl_sdl3, SDL3, immediate mode, android-project, Gradle NDK, smoke test.
 license: MIT
+compatibility: Requires a C++ toolchain and CMake, the pinned vendored sources fetched first (SDL3 release-3.2.28, Dear ImGui v1.92.5), and — for Android — SDL3's android-project Gradle route with the NDK and apksigner; cross targets need their named toolchain (MinGW for Windows, the aarch64 toolchain file for Linux aarch64).
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # Dear ImGui + SDL3 in C++ — immediate-mode GUI apps
@@ -96,7 +98,7 @@ the app testable.
   zero-size window, context loss / renderer reset on Android,
   malformed config file falling back to defaults).
 
-## Project defaults
+## Estate defaults
 
 - **Tiger Style, C/C++ profiles.** Follow `dev-cpp-tiger-style-apply-tiger-style`
   for the code standard: bounded loops and buffers with named
@@ -112,8 +114,8 @@ the app testable.
   feature lands with its tests in the same change, wired through
   CTest (`ctest --output-on-failure`) or the framework's test runner
   named below. Compose `dev-cpp-testing-write-tests` and
-  `dev-cpp-fullstack-build-apps`; this skill does not rproject them.
-- **Toolchains pinned.** Where the project pins a toolchain, pin it in
+  `dev-cpp-fullstack-build-apps`; this skill does not restate them.
+- **Toolchains pinned.** Where the estate pins a toolchain, pin it in
   the project (Nix flake at the project root, a Meson native/cross
   file, or a CMake toolchain file in the repo) — never rely on
   whatever compiler happens to be on `PATH`. No Docker, no paid
@@ -131,7 +133,7 @@ exercises far more of the UI than a single render would.
   the same target. Ship `SDL3.dll` beside the exe when SDL is
   shared; a static SDL removes the DLL and the licence-notice
   question does not change — SDL's licence file ships either
-  way. Signing for distribution is user-side.
+  way. Signing for distribution is Owner-side.
 - **Linux aarch64:** one CMake toolchain file
   (`aarch64-linux-gnu-gcc/g++`, sysroot with the target's
   libraries); SDL3 cross-builds from the same vendored tree
@@ -198,3 +200,17 @@ as not built.
 - **Debug-key "release" APK** — Catch: the gate verifies the
   release APK's certificate with `apksigner`.
 
+## Guardrails
+
+- Preconditions: the pinned vendored sources are acquired before any configure, exactly one renderer backend is chosen per project, and src/app.* holds logic with no ImGui calls — only the frame loop in src/main.cpp renders app state.
+- Forbidden: ImGui calls in the logic layer; imgui_demo.cpp or the demo window in a release build; a desktop GL renderer backend carried unmodified to Android GLES; a debug-key APK presented as a release.
+- Stop conditions: a claimed target cannot be configured or built from the vendored tree, the ASan/UBSan CTest run or the --smoke run fails, or apksigner verification fails — that target stops and is reported not built or not signed, never passed over.
+- Owner-escalation acts: changing a vendored pin, code signing for distribution, and accepting an unverified target as shipped are the Owner's acts; this skill builds and verifies inside the pinned route.
+
+## Outputs
+
+- Artefacts: the ImGui application per claimed target: desktop executable (with SDL3.dll where SDL is shared), the Linux aarch64 binary, and the signed Android APK/AAB per ABI.
+- Homes: the project tree (CMakeLists.txt, src/main.cpp, src/app.*, third_party/imgui/, third_party/SDL3/, android-project/ for Android); gate evidence in the calling lane's record.
+- Formats: CMake over the vendored trees with exactly two backend files (SDL3 platform backend + one renderer backend); Gradle assembleRelease for Android.
+- Verification: the Gate: the ASan/UBSan build's ctest all-pass, the --smoke run clean (dummy video driver where the renderer allows), `file` naming the target architecture on cross artefacts, and apksigner verification of every release APK.
+- Failure output: the target or gate step that could not run named with its cause — never an artefact list presented as complete on partial targets.

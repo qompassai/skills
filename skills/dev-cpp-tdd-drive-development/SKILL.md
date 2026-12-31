@@ -1,7 +1,7 @@
 ---
 name: dev-cpp-tdd-drive-development
 description: >-
-  Drive C++ development test-first in project idiom: dev-tdd-run's red-green-
+  Drive C++ development test-first in estate idiom: dev-tdd-run's red-green-
   refactor loop run through GoogleTest or Catch2 and CTest filters, one
   failing test observed before the minimum production change, refactoring only
   under a green suite, and the half validation / half adversarial split inside
@@ -10,16 +10,18 @@ description: >-
   refactoring C++ test-first. Trigger keywords: C++ TDD, red-green-refactor,
   failing test first, gtest TDD, Catch2 TDD.
 license: MIT
+compatibility: Requires the project's C++ toolchain and CMake presets, one test framework per target (GoogleTest or Catch2 — the project's existing choice, never mixed), CTest, an ASan/UBSan preset, and clang-tidy for the landing gate.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C++ TDD — dev-tdd-run's loop, in C++ idiom
 
-One job: no production C++ in this project lands ahead of the
+One job: no production C++ in this estate lands ahead of the
 test that specifies it. The method is the agnostic parent's —
 `dev-tdd-run`: red → green at pre-agreed seams, tests that
-verify behaviour through a public interface, the project's
+verify behaviour through a public interface, the estate's
 50/50 validation/adversarial split. This skill is that loop
 translated into C++ tooling and idiom; where the two disagree
 on C++ specifics, this skill governs. The code standard is
@@ -70,7 +72,7 @@ full is `dev-cpp-testing-write-tests`.
   the value, or the exact error variant — never a message
   substring. The test pins the variant; the surface owns the
   wording.
-- **The project split, inside the cycle:** the validation half
+- **The estate split, inside the cycle:** the validation half
   proves the contract for legitimate inputs; the adversarial
   half attacks it — empty, maximum, one past every named
   bound, malformed input, integer and lifetime edges
@@ -113,3 +115,18 @@ full is `dev-cpp-testing-write-tests`.
 - **Skipping the sanitizer close** — a landing that never ran
   under ASan+UBSan carries unseen memory risk. Catch: the
   sanitizer preset is in the landing gate, not a follow-up.
+
+## Guardrails
+
+- Preconditions: one behaviour is in flight per cycle, specified by a single test through the public interface, and its RED failure is observed — a compile error naming the missing item or an assertion failure on the behaviour — before any production change.
+- Forbidden: production code ahead of its test; hard-coding a return to pass a weak test instead of strengthening the test; refactoring on a red suite; deleting or weakening a failing test to land; a cycle that adds only validation tests reported as complete.
+- Stop conditions: a test passes immediately (not a RED), fails for a harness or CMake-target reason, or the suite goes red during refactor — the cycle stops, the step is reverted or the test fixed first, never pushed through.
+- Owner-escalation acts: changing the intended contract when a test contradicts it is a design question for the Owner; this skill surfaces it, it does not silently re-decide the contract.
+
+## Outputs
+
+- Artefacts: the production change and the tests that specify it, landed one cycle at a time, with the RED/GREEN evidence per cycle.
+- Homes: the project's production tree and tests/ tree mirroring it, registered with CTest (gtest_discover_tests / catch_discover_tests); cycle evidence in the calling lane's record.
+- Formats: GoogleTest or Catch2 tests through the public interface asserting std::expected values or exact error variants; per-cycle record of the filtered RED run, then the same test passing.
+- Verification: the Gate: per cycle the observed RED then GREEN; per landing the full CTest suite green in the debug and ASan+UBSan presets, clang-tidy clean, and the test count with the validation/adversarial split reported.
+- Failure output: the cycle or gate line that failed named with its output — never a landing described as test-led without the observed RED.

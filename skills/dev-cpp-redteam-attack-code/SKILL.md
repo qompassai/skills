@@ -5,13 +5,15 @@ description: >-
   and undefined-behaviour attack surfaces (bounds, lifetime, integer, race,
   parser, and deserialisation flaws), write libFuzzer harnesses, and run ASan,
   UBSan, and MSan evidence discipline where every finding carries a minimised
-  reproducer and a regression test. Composes the project security engagement
+  reproducer and a regression test. Composes the estate security engagement
   family. Use only on the owner's own code under authorised work. Trigger
   keywords: C++ red team, libFuzzer, fuzz harness, memory safety audit, UB
   hunting, attack own code.
 license: MIT
+compatibility: Requires the Owner's own C++ code (or a target under a named engagement authorisation recorded before probing), a Clang toolchain with libFuzzer (AFL++ as the named alternative), ASan/UBSan sanitizer presets (TSan where threads are in scope, MSan only where the whole chain is instrumented), and CTest.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C++ red team — attack your own code before someone else does
@@ -22,7 +24,7 @@ scrutiny — a minimised reproducer, the sanitizer report, and a
 regression test for every confirmed finding. Sheepdog posture:
 attack your own flock's fences. This skill is bounded to the
 owner's own code and authorised engagements; it composes the
-project engagement family — `security-engagement-govern-run`
+estate engagement family — `security-engagement-govern-run`
 for engagement bounds, `security-source-first-audit-run` for
 audit order, `security-wstg-run-checklist` and
 `security-asvs-commission-review` where a service surface is in
@@ -137,3 +139,18 @@ harness and finding traces back to a line in it.
 - **Scope drift to third-party code** — dependencies get
   version-and-advisory checks, not attack work, unless the
   engagement names them.
+
+## Guardrails
+
+- Preconditions: the threat model is written first — attacker-controlled inputs, lifetime, bounds, UB surfaces, trust boundaries — and scope and authorisation are on record before the first probe; every harness and finding traces to a threat-model line.
+- Forbidden: any part of this skill against third-party systems beyond version-and-advisory checks; reporting a static warning or an unreproduced crash as a finding; exploiting a finding beyond the proof it needs (no persistence, no exfiltration); fixing inside the red-team pass, which destroys the before/after evidence.
+- Stop conditions: the target drifts outside the recorded scope, ownership or authorisation is unclear, or a crash cannot be reproduced on the unmodified code — the work stops at that boundary and the item is recorded unconfirmed, never promoted.
+- Owner-escalation acts: extending scope to a neighbouring target or dependency, and accepting a confirmed finding as a known risk instead of fixing it, are the Owner's acts; confirmed findings are fixed test-first as separate work under dev-cpp-tdd-drive-development.
+
+## Outputs
+
+- Artefacts: the engagement evidence set: the threat-model file, the static pass, per-target fuzz campaign numbers (duration, executions, corpus size, coverage edges where reported), and each confirmed finding as minimised reproducer + sanitizer report + regression test.
+- Homes: the engagement record in the calling lane's record home; regression tests committed in the target's normal suite.
+- Formats: libFuzzer harnesses per attacker-controlled input with seed corpora from real valid inputs; findings carry the sanitizer report and the minimised reproducer.
+- Verification: the Gate: the threat model exists and traces, the asan-ubsan CTest preset run is reported (TSan too where threading is in scope), every fuzz target's bounded run statistics are recorded with crashes minimised and triaged, and every confirmed finding's regression test is observed failing on the pre-fix code.
+- Failure output: the surface or campaign leg that could not run named with its cause, and unconfirmed items listed as unconfirmed — never a clean bill stated as 'the code is safe'.
