@@ -15,7 +15,7 @@ description: >-
   Trigger keywords: versemend, domain authoring, guild trial,
   inscription repair, strand-proof, selftest, stage1-gates,
   gate2.sh, jitrunner, Spellwright.
-compatibility: Requires primo: the NTRanch/versemend repo, a Rust toolchain (Bevy 0.20 host, mlua vendored Lua 5.5.1, jitrunner), the nine root gate scripts run from the repo root against the re-host tree, and Android device drives targeting emulator-5560.
+compatibility: Requires primo — the NTRanch/versemend repo, a Rust toolchain (Bevy 0.20 host, mlua vendored Lua 5.5.1, jitrunner), the nine root gate scripts run from the repo root against the re-host tree, and Android device drives targeting emulator-5560.
 ---
 
 # Versemend — curriculum authoring and determinism proof

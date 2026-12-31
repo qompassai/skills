@@ -17,7 +17,7 @@ description: >-
   measures flat, when staging continuous takes after a sound-design
   sheet, or when the request is vague — "she sounds bored", "the
   scene feels flat", "tune his voice".
-compatibility: Requires a project-local voice seat verified per sitting: the character's locked voice of record on its project-local TTS route (Qwen3-TTS VoiceDesign, Kokoro, or Chatterbox), model snapshot present at its pinned revision and hash-checked, runtime importable, and a writable output seat; no hosted voice API route.
+compatibility: Requires a project-local voice seat verified per sitting — the character's locked voice of record on its project-local TTS route (Qwen3-TTS VoiceDesign, Kokoro, or Chatterbox), model snapshot present at its pinned revision and hash-checked, runtime importable, and a writable output seat; no hosted voice API route.
 metadata:
   content_label: sfw
   category: game-voice
