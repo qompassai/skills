@@ -38,7 +38,7 @@ metadata:
   the pre-T4 backup's hash (`2d25b6c8…`); it now pins
   lumen's own live build (`ae73b5d1…`), verified
   firsthand on primo the same day.
-- Also in /opt: `/opt/lumen/bin/lumen-factory`,
+- Also in /opt: `/opt/lumen/tools/lumen-factory`,
   `/opt/lumen/bin/geofunc_probe` (sha256 `ae73b5d1…`),
   `/opt/lumen/tools/lumen-gl-oracle`.
 - Config of record: `/opt/lumen/config/lumen-policy.toml`
