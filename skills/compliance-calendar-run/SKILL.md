@@ -9,6 +9,11 @@ description: >-
   obligation calendar, preparing an assessment cycle, assembling an
   evidence tree, or closing an obligation with a memo. Companion to
   bacchetta curriculum Module 01.
+compatibility: Requires the organisation's obligation sources (law, contracts, funder terms, policy) and the bacchetta MCP calendar instance for the tool-read leg at quarterly review.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
+  phi_handling: phi-adjacent
 ---
 
 # Audit Calendar — Module 01
@@ -72,3 +77,18 @@ and a next date that someone is watching.
 
 `audit-calendar.md` (instance) · `evidence-freeze-checklist.md` ·
 `closure-memo.md` · the evidence tree itself.
+
+## Guardrails
+
+- Preconditions: every obligation row names its driver, owner, cadence, evidence trail and next date before the cycle is run — an obligation without an owner or a next date is itself a finding.
+- Forbidden: marking a cycle complete without its closure memo filed; carrying a date correction without its source; letting an unknown stand without a named chaser and a chase date.
+- Stop conditions: an obligation's driver or due date cannot be established from its source, or the calendar instance disagrees with the filed evidence — stop and name the disagreement rather than reconciling by assumption.
+- Owner-escalation acts: changing an obligation's cadence, owner or driver, and accepting a lapsed obligation's risk, are leadership acts; this skill runs the calendar and surfaces lapses, it does not excuse them.
+
+## Outputs
+
+- Artefacts: the calendar work of record — the obligation set with owners and next dates, per-cycle evidence, closure memos, and the quarterly bacchetta obligations report (overdue and due-soon rows).
+- Homes: the evidence tree and calendar instance the environment names; memos filed with their obligation's evidence.
+- Formats: dated rows with driver, owner, cadence and next date; dates quoted with their sources, never as bare assertions.
+- Verification: no row lacks an owner or a next date at close; every completed cycle has its memo; the quarterly tool output is filed and reconciled against the calendar.
+- Failure output: the lapsed or unownable obligation named at its exact state, surfaced as overdue — never silently rolled forward.

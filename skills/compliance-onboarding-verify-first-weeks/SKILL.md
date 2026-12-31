@@ -12,8 +12,10 @@ description: >-
   brief. Use when onboarding into an environment described by
   someone else's paperwork. Companion to bacchetta curriculum
   Module 10.
+compatibility: Requires read access to the inherited environment's systems of record and a named human contact for each vendor and official the programme verifies.
 metadata:
   origin_lane: qompassai
+  content_label: sfw
   phi_handling: phi-adjacent
 ---
 
@@ -124,3 +126,18 @@ and the seed of the risk register.
 - At least one restore has been witnessed; at least one alert
   mailbox is read by a named human.
 - The day-14 brief exists and leadership has seen it.
+
+## Guardrails
+
+- Preconditions: the programme verifies before it changes — the first job is replacing questionnaire assertions with verified facts, in the order an auditor would ask for them.
+- Forbidden: changing configuration during the verification weeks on the strength of the inherited paperwork; recording an assertion as verified without its artefact; leaving an inventory unknown as a blank instead of a dated task.
+- Stop conditions: a named fact cannot be verified (an unnamed vendor, an impossible date, an unread restore) — it is filed as an open verification item with a chaser, never smoothed over in the brief.
+- Owner-escalation acts: any change the findings recommend, and the leadership response to the day-14 brief, are leadership acts; this programme verifies and briefs, it does not remediate.
+
+## Outputs
+
+- Artefacts: the verification record — every day-one question with its verbatim attributed answer, the vendor and BAA inventory, witnessed-restore proof, and the day-14 leadership brief.
+- Homes: the evidence tree (Module 01) for artefacts; the brief delivered to leadership as filed.
+- Formats: answers verbatim and attributed, inventories in their templates' shapes (templates/vendor-baa-inventory.md, templates/leadership-brief.md), dates with their sources.
+- Verification: at least one restore is witnessed, at least one alert mailbox is read by a named human, and every unknown is a dated task before the brief is filed.
+- Failure output: the item that could not be verified named as unverified with its chaser and date — the brief states the gap, never a clean bill on assumption.

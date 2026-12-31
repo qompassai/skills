@@ -7,6 +7,11 @@ description: >
   any post or concept request, even a quick caption, and to publish or
   schedule once the user approves the exact copy and media, then verify
   each post went out.
+compatibility: Requires a connected social account service binding for each network worked on; drafting needs no binding, publishing and scheduling do.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'social-publishing', method-only, 2026-12-17"
 ---
 
 # Social Publishing
@@ -29,7 +34,7 @@ Approval discipline: show the user the exact text and media for each destination
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `social-publishing`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `social-publishing` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `social-publishing`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `social-publishing` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Plan the content
 
@@ -91,3 +96,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `social-
 - Never retry a publish command automatically. When a result is uncertain, look up the post or schedule first, because the first attempt may have published.
 - Track each destination separately when posting to several networks, so recovering one failure cannot duplicate a post that already succeeded.
 - Report a saved draft, a scheduled post and a live post as different states. Return each public link, or each scheduled time with its timezone, and name any destination that failed and why.
+
+## Guardrails
+
+- Preconditions: the account, audience, goal and destination network are named, and the exact copy and media are shown to the user before anything is published or scheduled.
+- Forbidden: publishing or scheduling anything beyond the exact approved copy, media, audience, destination and time — a changed caption, crop, media order, audience or destination needs fresh approval; using another creator's work without permission; inventing account facts, prices or results for copy.
+- Stop conditions: a factual claim in a draft cannot be checked against a source, or the account service returns a different account than the one named — stop that post and name it.
+- Owner-escalation acts: the publish or schedule act itself is the user's act under their approval of the exact version shown; this skill drafts and verifies on its own authority only.
+
+## Outputs
+
+- Artefacts: the post work of record — drafts and concepts in the account's voice, the exact approved copy and media per destination, and the published or scheduled posts as read back.
+- Homes: the social account service for drafts, schedules and posts; plans and calendars land in the home the task names.
+- Formats: copy as final text per destination with its format limits observed, media in the destination's required shape, and times with their time zone named.
+- Verification: each published post is read back from the service and reconciled against the approved version; a schedule is verified in the service's own queue.
+- Failure output: the post that failed named with its stage (draft, approval, publish, verify) and nothing published, stated plainly.

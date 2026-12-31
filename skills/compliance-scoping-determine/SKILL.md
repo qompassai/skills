@@ -8,9 +8,15 @@ description: >-
   answers. Use when a customer asks "are you compliant", when entering a
   market, or when planning an audit. Not for doing the HIPAA analysis
   (compliance-hipaa-run-risk-assessment), state health and sector laws
-  (an external guide), audit dates (compliance-calendar-run) or testing an
+  (compliance-overlays-apply), audit dates (compliance-calendar-run) or testing an
   app's security (security-asvs-commission-review).
 license: Apache-2.0
+compatibility: Requires the official source pages for each candidate regime, opened at scoping time — the bundled instrument list holds dated starting points, not the law.
+metadata:
+  author: Qompass AI
+  category: security-crypto
+  content_label: sfw
+  phi_handling: phi-adjacent
 ---
 
 # Compliance Scoping
@@ -78,7 +84,7 @@ and a claim of compliance.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. The
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. The
 compliance router and its specialist skills in one collection were read
 for which questions decide scope and which official pages answer them. No
 source text, code or file was copied, and no source code was run.
@@ -87,12 +93,27 @@ source text, code or file was copied, and no source code was run.
   Hedemark, read at commit 61f5575)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - Every answer needs an official source checked within 90 days, and a
   claim of compliance is refused.
 - The CMMC date was corrected: the source predates the suspension of Phase
   2.
-- HIPAA and state health law point to the project skills that already cover
+- HIPAA and state health law point to the estate skills that already cover
   them.
+
+## Guardrails
+
+- Preconditions: the scope is stated in one sentence first — which company, which product, whose data, sold where — and every instrument is answered applies, does-not-apply or unknown before any regime's work begins.
+- Forbidden: presenting this scoping as legal advice — it is preparation for a lawyer or auditor; treating a dated starting point as the current law without opening the official page today; answering does-not-apply for an instrument whose deciding fact was never established.
+- Stop conditions: a deciding fact cannot be established, or official sources disagree — the instrument stays unknown with a named owner and next step, never resolved by preference.
+- Owner-escalation acts: the legal determination itself, and any decision to enter a market or commission an audit on this scoping, are the Owner's and counsel's acts; this skill scopes and hands over.
+
+## Outputs
+
+- Artefacts: the scoping of record — the dated question list with an answer and deciding fact per instrument, the official sources as opened, and the completed scope file from templates/scope.json checked by scripts/check_scope.py.
+- Homes: the calling task's record home; the scope file travels with the product or service it scopes.
+- Formats: structured scope JSON validated by the bundled checker, answers in the three-value form with owner and next step per row.
+- Verification: the checker passes on the scope file, and every applies or unknown row carries its deciding fact, owner and next step; sources are dated as opened.
+- Failure output: the instruments left unknown listed as unknown with their blockers — never a clean scope claimed over unanswered rows.

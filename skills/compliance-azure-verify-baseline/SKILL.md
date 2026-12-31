@@ -10,6 +10,11 @@ description: >-
   a new Azure service before it touches ePHI, or running the
   monthly monitoring report. Companion to bacchetta curriculum
   Module 05.
+compatibility: Requires an Azure tenant with read access to the services verified, or supplied evidence for evidence-only verification; BAA scope is read from the Microsoft Service Trust Portal at verification time.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
+  phi_handling: phi-adjacent
 ---
 
 # Azure Platform Baseline — Module 05
@@ -83,7 +88,7 @@ in-scope list and **file the dated check**
   (public blob access, missing private endpoints, missing TDE);
   Defender for Cloud regulatory-compliance dashboard (HIPAA
   initiative) as the continuous evidence feed. Management locks
-  on production; no standing user/Contributor beyond named
+  on production; no standing Owner/Contributor beyond named
   admins; PIM where licensed. Cost alerts per group — a runaway
   bill is also an anomaly signal.
 - **Web front end.** First establish what the resource actually
@@ -114,3 +119,18 @@ Module 01 calendar evidence and SRA "maintain" input.
 - Every checklist failure becomes a risk register row with an
   owner and a date — a checklist that only records passes is not
   evidence.
+
+## Guardrails
+
+- Preconditions: the tenant and the services in scope are named, and BAA in-scope status is verified per service before any configuration finding is filed — the BAA covers the service, never the configuration.
+- Forbidden: treating a preview feature, free tier or marketplace item as BAA in-scope without its listing saying so; changing production configuration as a verification step — verification and remediation are separate acts; recording a pass without its evidence artefact.
+- Stop conditions: a service's BAA status cannot be established, or live access is required but not permitted — stop that service's verification and name the missing evidence rather than filing a finding on assumption.
+- Owner-escalation acts: any production change, Key Vault secret handling, or network-rule change a finding recommends is an Owner act under their Azure authorization, never a lane act inside a verification.
+
+## Outputs
+
+- Artefacts: the baseline verification of record — the completed checklist per service, each finding with its evidence, and every checklist failure as a risk register row with an owner and a date.
+- Homes: the evidence tree the audit calendar names; the checklist artefact is templates/azure-baseline-checklist.md in this skill.
+- Formats: the checklist's own shape, with service, resource, date and quoted portal or portal-export values kept exact, never paraphrased into different figures.
+- Verification: every pass traces to a named evidence item; a restore test is witnessed and filed, not asserted; the register rows reconcile against the checklist failures one for one.
+- Failure output: the service or item that could not be verified named as unverified with the missing evidence stated — never a pass by implication.

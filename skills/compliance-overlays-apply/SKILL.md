@@ -11,6 +11,11 @@ description: >-
   data-mapping exercise, answering an HMIS applicability
   question, or building the grant register. Companion to
   bacchetta curriculum Module 09.
+compatibility: Requires the organisation's grant awards and funder terms, the CoC policies where HMIS may apply, and counsel for the legal determinations this skill frames but does not make.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
+  phi_handling: phi-adjacent
 ---
 
 # Washington & Sector Overlays — Module 09
@@ -114,3 +119,18 @@ application's security review (Module 04):
 - DV-programme data separation is verified, not presumed.
 - Every award is in the grant register with retention
   reconciled to the longest applicable period.
+
+## Guardrails
+
+- Preconditions: each overlay's applicability question is answered in writing with its evidence before any inventory or register work rests on it — HIPAA is the floor, not the ceiling.
+- Forbidden: treating the MHMDA carve-out as entity-level when it is data-level; presuming DV-programme data separation instead of verifying it; reconciling retention to anything shorter than the longest applicable period.
+- Stop conditions: an applicability question cannot be answered from the evidence in hand, or a funder term conflicts with a retention rule — stop that overlay and name the conflict for counsel rather than choosing by assumption.
+- Owner-escalation acts: the legal determinations (HMIS applicability, MHMDA scope, counsel's memo) and any funder negotiation are counsel's and leadership's acts; this skill builds the inventories and frames the questions.
+
+## Outputs
+
+- Artefacts: the overlay artefacts of record — the MHMDA inventory and privacy-policy status, the HMIS applicability determination with its evidence, and the grant register with retention reconciled per award.
+- Homes: the evidence tree the audit calendar names; the grant register in templates/grant-register.md in this skill.
+- Formats: determinations in writing with their evidence cited, register rows per award with funder, terms and retention period named.
+- Verification: every award is in the register, retention reconciles to the longest applicable period, and each determination traces to its named evidence.
+- Failure output: the overlay whose applicability stayed undetermined named as open with the missing evidence stated — never treated as not applicable by default.

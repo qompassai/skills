@@ -7,8 +7,14 @@ description: >-
   template. Use when setting up backups, before a schema change on a busy
   table, or when a database hangs. Not for how SQL is written
   (dev-sql-tiger-style-apply-tiger-style) or a read-only login for an agent
-  (an external guide).
+  (data-postgresql-provision-read-role).
 license: Apache-2.0
+compatibility: Requires a PostgreSQL install of the version under operation for the restore drill, and a throwaway folder for its private server — the drill touches nothing outside that folder.
+metadata:
+  author: Qompass AI
+  category: systems-admin
+  content_label: sfw
+  phi_handling: none
 ---
 
 # PostgreSQL Operations
@@ -86,7 +92,7 @@ validating before the backfill fails. Proved on PostgreSQL 18.7.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. Two
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. Two
 PostgreSQL skills were read for topics; PostgreSQL 18's behaviour on a
 throwaway server was the reference. No source text, code or file was
 copied, and no source code was run.
@@ -97,9 +103,24 @@ copied, and no source code was run.
   Hedemark, read at commit 61f5575)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - The restore is rehearsed and counted. The sources list backup commands.
 - A live change always carries a lock limit.
 - Ending a session on a real server needs the owner.
+
+## Guardrails
+
+- Preconditions: the restore is rehearsed on a throwaway server before any backup claim is made, and a busy-table change is planned around its lock before it runs — set a lock timeout and retry rather than queueing every reader.
+- Forbidden: restoring over the damaged server — it is kept until the new one is proven; reusing the drill's settings (disk syncing switched off for speed) on a real server; running a schema change on a busy table without the lock discipline the body names.
+- Stop conditions: the drill restore does not reach the moment before the deletion, or a change's lock cannot be acquired inside its timeout across retries — stop and name it rather than forcing the change through.
+- Owner-escalation acts: restoring production, changing a live schema, and choosing backup retention are the operator's acts under their own authorization; this skill proves the method and rehearses the acts.
+
+## Outputs
+
+- Artefacts: the operations evidence of record — the drill result (backup taken, rows deleted, point-in-time restore proven, timing recorded as the real recovery time) and the safe-change outcome per table.
+- Homes: the drill in its throwaway folder only; readings and timings land in the calling task's record home.
+- Formats: the drill script's own output and the safe-change template (scripts/safe_change.sql) applied in steps, row counts and timings quoted exactly.
+- Verification: the restored row count reconciles against the pre-deletion count, pg_verifybackup passes on a real backup, and a changed table's rules validate after the backfill completes.
+- Failure output: the step that failed named verbatim with the server left in its prior state — a failed drill is reported as a failed drill, never as a proven restore.

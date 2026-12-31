@@ -11,6 +11,11 @@ description: >-
   reports, not impressions. Use when baselining a tenant,
   auditing MFA coverage, or preparing identity evidence for a
   risk assessment. Companion to bacchetta curriculum Module 06.
+compatibility: Requires an Entra ID tenant with administrative read access and its actual licence SKUs verified first — Conditional Access needs Entra ID P1, risk policies and PIM need P2.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
+  phi_handling: phi-adjacent
 ---
 
 # Entra ID & Identity Baseline — Module 06
@@ -107,3 +112,18 @@ an untested break-glass account is a hope, not a control.
 - Permanent Global Admin list is the named minimum; guest and
   service-principal inventories are current within the quarter.
 - Licence gaps are register rows, not surprises.
+
+## Guardrails
+
+- Preconditions: the tenant's actual SKUs are verified before any policy is designed, and the current state is proven with exports and reports, not impressions.
+- Forbidden: designing a policy the tenant's licences cannot enforce and reporting it as a control; leaving a break-glass account unalarmed, untested or outside its CA exclusion discipline; treating a licence gap as a footnote instead of a risk register row.
+- Stop conditions: an export disagrees with the recorded state, or a policy's licence requirement cannot be met — stop and file the gap as a register row rather than building on the assumption.
+- Owner-escalation acts: granting permanent Global Admin, changing the break-glass pair, and accepting a licence gap are Owner acts under their tenant authorization; this skill builds and proves the baseline as authorized.
+
+## Outputs
+
+- Artefacts: the identity baseline of record — the Conditional Access policy set as built, MFA and legacy-auth reports, break-glass test evidence, privileged-access and guest and service-principal inventories, and quarterly access reviews.
+- Homes: the tenant for the policies themselves; reports and inventories filed in the evidence tree the audit calendar names.
+- Formats: exports and reports in the tenant's own shapes, with counts and dates quoted exactly as returned, never as impressions.
+- Verification: legacy-auth sign-ins read back at zero and MFA registration at full coverage from the reports; inventories are current within the quarter they claim.
+- Failure output: the gap or disagreement named with its register row — a baseline that could not be proven is reported as unproven, never as built.

@@ -12,8 +12,10 @@ description: >
   compliance-hipaa-run-risk-assessment (the §164.308(a)(1) SP 800-30 method)
   and ai-mcp-mcp-skill-async-serve-skills (the SEP-2640 serving mechanics);
   duplicates neither.
+compatibility: Requires the gunsmith serving tree, the HIPAA determination of record, and the vendor's current eligibility documentation re-derived at gate time.
 metadata:
   origin_lane: gunsmith-hipaa-20261220
+  content_label: sfw
   phi_handling: phi-adjacent
   determination: hatch ~/workspace/gunsmith-hipaa-20261220/DETERMINATION.md (§§4-6); risk register hatch ~/workspace/gunsmith-hipaa-20261220/RISK-REGISTER.md
 ---
@@ -22,7 +24,7 @@ metadata:
 
 ## What this skill is
 
-This is the project's **gate** for serving skills that handle protected
+This is the estate's **gate** for serving skills that handle protected
 health information (PHI) over MCP from gunsmith. It decides — it does
 not build, and it does not analyse risk. The law it applies is the
 determination of record (hatch
@@ -63,7 +65,7 @@ A plan is in scope when any of these is engaged (determination §1):
 - **D — Hosting shared with PHI systems.** Primo is barred as a CE
   ePHI hosting home (§164.310; hard limit 5).
 
-**Not in scope:** serving the project corpus locally to project
+**Not in scope:** serving the estate corpus locally to estate
 consumers, and a skill that merely *describes* PHI handling
 (procedure-only content, no CE arrangement, no PHI transit). Saying
 NOT IN SCOPE — with the facts that would bring the plan into scope —
@@ -101,7 +103,7 @@ is a first-class verdict of this gate, not a failure to engage
    preserved, never quietly edited clean (copies already served or
    synced are part of the incident).
 4. **Gate S — serving** (for any proposal to serve a `phi` skill):
-   check S-1…S-7 for local stdio serving to the operator's own project
+   check S-1…S-7 for local stdio serving to the operator's own estate
    consumers; **all of S-1…S-8 plus authenticated encrypted transport
    demonstrated on the live path** for anything remote or any CE/BA
    flow. Every item must be *evidenced by an artefact or a

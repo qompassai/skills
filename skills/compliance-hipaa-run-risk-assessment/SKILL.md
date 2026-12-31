@@ -3,12 +3,17 @@ name: compliance-hipaa-run-risk-assessment
 description: >-
   Run a HIPAA Security Rule risk analysis end to end on the NIST
   SP 800-30 Rev. 1 method for a small cloud-only healthcare
-  nonprofit: charter, asset inventory built from systems ,
+  nonprofit: charter, asset inventory built from systems of record,
   data-flow map, threat/vulnerability analysis, the risk register
   with full causal chains, and the risk management plan. Use when
   starting, refreshing, or delta-reviewing a security risk
   assessment, or when a register row needs a defensible likelihood/
   impact derivation. Companion to bacchetta curriculum Module 02.
+compatibility: Requires the systems of record for the asset inventory (system exports and the finance vendor list as independent sources) and leadership sign-off on the charter before analysis begins.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
+  phi_handling: phi-adjacent
 ---
 
 # HIPAA Risk Assessment (SP 800-30) — Module 02
@@ -29,7 +34,7 @@ risk traced as a causal chain, not asserted as an opinion.
    system**, assumptions, information sources, risk model.
    Semi-quantitative approach; 5×5 likelihood/impact scales
    (SP 800-30 Appendices G/H). Leadership signs the charter.
-2. **Build the asset inventory from systems **
+2. **Build the asset inventory from systems of record**
    (`templates/asset-inventory.md`) — portal/Resource Graph
    exports, identity tenant export, network controller exports,
    vendor consoles — then reconcile against finance's vendor list.
@@ -85,3 +90,18 @@ risk traced as a causal chain, not asserted as an opinion.
 - Inventory reconciles to at least two independent sources
   (system-of-record exports + finance vendor list); unexplained
   resources are register rows, not footnotes.
+
+## Guardrails
+
+- Preconditions: the charter is signed with scope set to all ePHI, every location and every vendor system, and the inventory is built from systems of record before any threat work starts.
+- Forbidden: narrowing the scope to make the analysis easier — a narrower scope is the classic deficient analysis; filing a register row that is only a threat and a rating without its full causal chain; accepting a High or Critical risk without a signature.
+- Stop conditions: the inventory cannot be reconciled to at least two independent sources, or an unexplained resource cannot be identified — it becomes a register row and the analysis is not closed over it.
+- Owner-escalation acts: risk acceptance signatures, the risk management plan's response choices, and any remediation spend are leadership acts; this skill analyses and plans, it does not accept risk.
+
+## Outputs
+
+- Artefacts: the two artefacts OCR asks for — the risk analysis (charter, inventory, data-flow map, register with full causal chains) and the risk management plan with owners, dates and response classes.
+- Homes: the evidence tree the audit calendar names, with the register as the living artefact the other compliance skills consume.
+- Formats: the SP 800-30 shape — semi-quantitative 5 by 5 likelihood and impact with the derivation shown per row, never a rating asserted without its chain.
+- Verification: every High and Critical row carries an owner, a date and a response class; the inventory reconciles to its two sources or every non-reconciling item is a row.
+- Failure output: the unreconciled item or unsigned acceptance named as open — the assessment is reported incomplete on that point, never closed by assertion.
