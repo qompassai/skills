@@ -207,3 +207,18 @@ timing and easing tables the beats are set against.
   the choreography beats draw on.
 - `game-motion-apply-design` — timing, easing, and choreography tables
   for the beats and interface motion.
+
+## Guardrails
+
+- Preconditions: the pack's scope is owned by one director skill before any specialist is written, and the evidence manifest is declared before any capture is taken.
+- Forbidden: a specialist loading outside its phase; QA that checks file existence instead of pixels, state hooks, and run identity; authoring project packs in the source pack's engine - only the organisation transfers, engine-neutrally.
+- Stop conditions: a run's captures do not match its declared manifest, or canvas inspection cannot identify the run - the pack's verification fails and is reported, not waved through.
+- user-escalation acts: none by default; adopting the pack structure for a new project programme is a commissioning act.
+
+## Outputs
+
+- Artefacts: the pack structure - the director skill (scope, routing, consolidated verification), the phase-named specialist skills, the evidence manifest, and the canvas-inspection QA definition.
+- Homes: pack artefacts land in the project tree the pack belongs to (ardor or Loaf homes), never in the source pack's tree.
+- Formats: specialists named by phase and loaded only when their phase begins; the manifest declares every capture a run must produce, in advance.
+- Verification: the consolidated verification pass checks captures against the manifest by pixels, state hooks, and run identity.
+- Failure output: the manifest line or inspection check that failed named - never a pack verified on file presence alone.

@@ -10,6 +10,7 @@ description: >-
   never a baked video. Use when a take must read as hand-drawn animation over a
   3D armature. Trigger keywords: rotoscope route, drawn-over-3D, stepped
   retime, GG method, ZZZ method, smear frame, cheat layer, take clip.
+compatibility: Requires the torogao tree on workstation with the torogao-rotoscope crate and the torogao-render3d toon model, and torogao-motion-clip validation for the take clip; comparables are mechanism evidence only and no foreign engine or paid route is used.
 metadata:
   origin_lane: ntranch/torogao-engine
   category: animation-motion
@@ -112,3 +113,11 @@ be expressed in the spec, it does not belong in the take.
   half of the look.
 - A camera/probe file that had to be synthesized is labelled
   SYNTHESIZED-CONSTRUCTION in every record it touches.
+
+## Outputs
+
+- Artefacts: the retime spec (ones/twos/threes and held extremes as data), the take clip with its frame_map, the cheat and smear delta layers, and the overlay spec (hand-placed shadow shapes, line, FX) - data at every stage, never a baked video.
+- Homes: artefacts land in the torogao work record for the take, beside the route spec they were produced under.
+- Formats: torogao-motion-clip form for the take clip; specs as the route's named data forms with their frame maps.
+- Verification: the take clip validates through torogao-motion-clip's own validation, and the stage chain leaves an artefact of record at every stage for re-checking.
+- Failure output: the stage and gate that failed named with its measured miss - never a stage's output carried forward on an unvalidated predecessor.

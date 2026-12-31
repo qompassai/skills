@@ -16,6 +16,7 @@ description: >-
   a reference video or clip. Trigger keywords: match this video,
   reference video animation, video to rig, motion spec, pose
   estimation lane, two-bone IK driver, seco_position match.
+compatibility: Requires workstation - the project Blender build for the rig and FK verification, a workstation broker seat for the IK driver round, and the Python measurement environment (opencv-python-headless plus MediaPipe) for the pose and tracking legs.
 ---
 
 # Video → rig animation — measure, freeze, drive, score
@@ -127,3 +128,18 @@ Technique adapted clean-room from KalidoKit (MIT; the solver mathematics — the
 Technique adapted clean-room from WHAM (MIT; SMPL body models carry their own terms — see (4)), link intake 2026-12-24. Record: link intake 2026-12-24.
 
 **World-grounding leg.** A take is not frozen until camera motion and root motion are separated. (1) Estimate the camera trajectory for the source clip (SLAM-class) alongside the pose solve; a take with no camera trajectory is labelled camera-local and may not be used where the character must travel. (2) Express the root trajectory in world space and re-derive foot contact there: during a labelled contact interval, the foot's world-space speed must fall under a named threshold; sliding contacts fail the take. (3) If a temporal refinement pass is run, it runs before the freeze and its settings are recorded in the take; refinement after freeze is a new take. (4) State the body-model dependency in the take record (model name, version, licence route) — a take whose body model cannot be named cannot be admitted.
+
+## Guardrails
+
+- Preconditions: the reference video exists and is measured first (tracking, pose, or grounding - each validated or rejected with numbers) before any motion spec is frozen.
+- Forbidden: calibrating composition from camera intuition instead of projection dumps; counting a driver round whose FK does not match Blender's evaluated pose at 0.0 m; inventing motion for spans the measurement rejected.
+- Stop conditions: a measurement leg is rejected by its own numbers, or the FK verification is non-zero - the round does not count and the pipeline stops at that leg with the number named.
+- user-escalation acts: none by default; accepting a non-zero FK tolerance is an user act, never a lane judgement.
+
+## Outputs
+
+- Artefacts: the frozen hashed motion spec, the synthesised joint targets and driven rig animation, the FK verification result, and the fluidity scores (seco_position position-form, velocity companion, HF share).
+- Homes: artefacts land in the job's work record beside the reference they were measured from; the frozen spec is the shipped artefact of record.
+- Formats: motion spec frozen and hashed before driving; scores quoted from the instruments of record, never rprojectd as impressions.
+- Verification: driver FK against Blender's evaluated pose at 0.0 m, and the fluidity instruments run on the result.
+- Failure output: the leg and its measured number named (tracking rejection, FK delta, or score miss) - never a round counted on a failed verification.

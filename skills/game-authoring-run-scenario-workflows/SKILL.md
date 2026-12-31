@@ -15,6 +15,7 @@ description: >-
   cycles, building a 2D card shot, or sourcing motion from reference video.
   Trigger keywords: blocking splining pillars, sprite sheet grid spec, seam
   closure, video to motion, mocap cleanup, parallax card shot.
+compatibility: Requires the project Blender bench (Blender 5.3 build of record) for the Blender families; version deltas are probed on the bench before stated Blender behaviour is trusted, and authoring stays in the project engines and the Blender bench.
 ---
 
 # Scenario Animation Workflows — expert families, clean-room
@@ -311,3 +312,18 @@ is never shipped uncleaned and unfrozen ().
   are priors it can overrule with a measured reason.
 - `game-2d-direct-sprite-acting` — direct 2D performance craft downstream of
   Family 2's production workflow.
+
+## Guardrails
+
+- Preconditions: the workflow family is selected and named first (Blender character animation, sprite animation, the 2D card shot, or video-to-motion), and the lead-plus-specialists pattern is set before specialist work starts.
+- Forbidden: treating capture or a rough video source as finished motion without cleanup; claiming a Blender version behaviour that was not probed on the bench; transferring a named non-transfer from the source collection into an project workflow.
+- Stop conditions: a family's measurement gate fails (frame-order, seam closure, or review measurement) - the work stops at that gate with the failing measure named.
+- user-escalation acts: none by default; adopting a new workflow family into the project set is a programme act, not a mid-run addition.
+
+## Outputs
+
+- Artefacts: the workflow result for the selected family (blocked and splined animation, the sprite cycle with its grid spec, the card-shot build, or the cleaned motion source), with its review-gate measurements.
+- Homes: artefacts land at the home the job names in the project engine or Blender bench tree they belong to.
+- Formats: per-family forms of record - grid-spec sheets and one shared palette for sprites, stepped timing data for blocking, the clip's own frames for card-shot loops.
+- Verification: the family's measured gates run on the artefact (frame-order verification, measured seam closure, baseline alignment, review measurements), not on the editor view.
+- Failure output: the gate and measure that failed named - never a cycle or shot advanced on a visual impression alone.

@@ -7,6 +7,7 @@ description: >-
   style needs a proven starting look, or when a user says find a
   look for a scene, beat, or render.
 license: MIT
+compatibility: Requires python3 (standard library only) for the bundled lookup tool scripts/style_recipes.py; no network, paid service, or third-party package is used by the find, show, code, extract, sample, or validate routes.
 ---
 
 # Style Recipes — the project look library
@@ -85,3 +86,18 @@ Write the JSON fresh against `references/style-recipe-schema.md`
 `build_sha256` computed by the hash rule in that reference —
 then run `--validate`; it must exit 0 before the recipe counts
 as part of the library.
+
+## Guardrails
+
+- Preconditions: the request is for a proven starting look (a style, look, or recipe request, or a clip or render needing one), and the library is searched before any new look is invented.
+- Forbidden: presenting an unproven look as a library recipe; editing a recipe's frozen fields without re-running the schema and hash gate; copying a recipe's build-specific values without the adaptation step.
+- Stop conditions: the validate gate fails (schema or build_sha256) - the recipe is not used or added until the failing field is named and fixed.
+- user-escalation acts: none by default; retiring a proven recipe from the library is a programme act, not a lookup-side decision.
+
+## Outputs
+
+- Artefacts: the matched recipe candidates (at most three from find), the full recipe on show, its code entry and shared sites on code, or the extracted entry written to the caller's work file on extract.
+- Homes: recipes live in the library (recipes/, one JSON document per look); extracted entries land at the caller-supplied path named in the request.
+- Formats: recipe JSON conforming to the schema of record, with the build_sha256 hash rule applied.
+- Verification: scripts/style_recipes.py --validate runs the schema plus hash gate over the library; a shown or extracted recipe is the validated document, not a rprojectment.
+- Failure output: the validate failure named by field - never a recipe handed over on a failed or unrun gate.

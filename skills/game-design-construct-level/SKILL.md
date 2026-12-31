@@ -510,3 +510,18 @@ The adaptation report's named 2.5D gap: grammars described finished
 - **Skill-trust:** record the outcome at lane close via
   `~/workspace/bin/skill-trust.py record` (self-reported unless a
   reviewer or independent verifier gated it).
+
+## Guardrails
+
+- Preconditions: the level's pieces and medium are named first, and the blockout or greybox is always the first artefact - no dressing before traversal exists.
+- Forbidden: implying the traversal half from the picture (playable bounds, collision, entrances and spawns, camera bounds are authored artefacts, never implied); presenting a named gap as existing machinery.
+- Stop conditions: a traversal or construction gate fails - the level stops at that half with the missing artefact named; a route awaiting its first consumer is reported as such, not as proven.
+- user-escalation acts: none by default; closing a named gap is a commissioned lane, not a step inside a level job.
+
+## Outputs
+
+- Artefacts: the level as assembled pieces - blockout, modular-kit or tile construction, set dressing, and the traversal artefacts (playable bounds, collision and blocking, entrances and spawns, camera bounds, interactive props).
+- Homes: artefacts land in the title's own tree at the home the job names; census and gap records stay with this skill's record of record.
+- Formats: per-medium construction forms (tilemaps with collision, modular kits, 2.5D parts by layers by stage pieces) under the frozen forms the route names.
+- Verification: the traversal half is gated as first-class artefacts - the level is playable end to end inside its declared bounds before it is called constructed.
+- Failure output: the missing or failing artefact named (bounds, collision, spawn, camera, or kit piece) - never a level passed on its picture.

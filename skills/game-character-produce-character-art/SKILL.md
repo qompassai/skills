@@ -235,3 +235,10 @@ move — plus the artifacts themselves, phone-readable, one per line.
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: the game's parameters are set before Stage 0, canonical governance is settled (two-model rule, governing references), and each character's keeper portrait governs her traits in the specs of record.
+- Forbidden: deriving new art from an unapproved or quarantined design; re-rolling generation for a measurable defect that deterministic pixel repair covers; relaying a pass the reviewer has not verified at deployment size with its disclosures attached.
+- Stop conditions: a measurement gate or consistency escalation fires - the set stops at that character and stage with the miss named; a filename or prompt claim that contradicts the artefact is treated as a defect, not evidence.
+- user-escalation acts: keeper, governing-reference, and quarantine rulings are the user's; this skill prepares the verdicts and never pre-decides them.

@@ -188,3 +188,18 @@ conforming step should price them in advance.
       before join (C-04), and the correspondence choice named per graft.
 - [ ] No record presents a donor head, statue, or Daz figure as a
       current registration target or production input.
+
+## Guardrails
+
+- Preconditions: none for production - this is a historical record skill; it is loaded only to read the retired route's history and its grafting failure modes.
+- Forbidden: building a head with this route (it is retired; the standing route is parametric); using donor or statue material as a registration target or shipping it in an project product.
+- Stop conditions: any request to run the historical method as a production route stops here and routes to the parametric head line instead.
+- user-escalation acts: reviving the route in any form is an user act, never a lane decision taken from this record.
+
+## Outputs
+
+- Artefacts: the historical record itself - the five-step method as history, the evidence status of each claim, and the reusable grafting failure modes (stray donor bones, UV-name join failure, the priced correspondence choice, the crease hunt).
+- Homes: the record lives in this skill; old headhack records are read in their own lane homes, never rewritten by this skill.
+- Formats: prose record with the retired status stated at the top; the acceptance criteria are carried unchanged for reading old records.
+- Verification: a claim in this record is used only at its stated evidence status; unverified historical claims are named as such.
+- Failure output: the refusal to run the retired route, with the standing parametric route named - never a donor graft produced from this record.

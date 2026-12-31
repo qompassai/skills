@@ -1,6 +1,7 @@
 ---
 name: game-character-groom-cloth-first
 description: Groom discipline (scalp→guides→clumps→baked hair cards) and cloth-first costume construction (2D pattern→sew→simulate→skin) for project characters, Blender local route. Proven end-to-end on Sadie in industry-methods pass 9 (2026-12-04). Use when building hair as a groom, baking hair cards, or drafting/sewing/simulating a garment instead of modelling it.
+compatibility: Requires the official project Blender build on workstation (5.3.0) run through workstation-ssh, with the bundled Blender Python scripts (groom_build.py, cloth_build.py, census_render.py, verify_controls.py) beside this file; the PATH/Arch build is never used.
 ---
 
 # Groom + Cloth-First (project adaptation of the industry methods)
@@ -94,3 +95,18 @@ cloth drape stats reproduced across runs) and parameterised at the top.
 Hand surface: every stage is an ordinary Blender object (guides = curves,
 pattern = data + grids, pins = a vertex group named `Pin`) a human can
 open, adjust, and re-run from the stage they changed.
+
+## Guardrails
+
+- Preconditions: the character's base and foundry identity exist, and the route is named first - groom (scalp, guides, clumps, cards) or cloth-first (pattern, sew, simulate, skin).
+- Forbidden: strands without a scalp; modelling a garment the cloth route covers; skipping the verifier controls or reporting a control as passed when it was not run.
+- Stop conditions: a verifier control flags its planted defect class on the real build (card root-map, skinning, or seam-length) - the build stops at that control with the count named.
+- user-escalation acts: none by default; keeper verdicts on the finished character belong to the user's eye.
+
+## Outputs
+
+- Artefacts: the groom (scalp, guides as a kept curve asset, clumps, baked hair cards) or the cloth-first garment (pattern, sewn and simulated cloth, skinned result), plus the verifier-control results.
+- Homes: artefacts land with the character's build record at the home the job names.
+- Formats: ordinary Blender objects at every stage (guides as curves, cards as meshes), produced by the bundled scripts on the official project Blender build.
+- Verification: the verifier controls ship with every use and run on the build (C1 card root-map, C2 skinning, C3 seam lengths, each with its planted-defect logic).
+- Failure output: the control and its flagged count named - never a groom or garment passed on a control that was not run.

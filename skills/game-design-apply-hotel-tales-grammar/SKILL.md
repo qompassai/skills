@@ -206,3 +206,18 @@ stack, at master resolution, with measured step-down derivatives.
 This skill carries visual grammar only — rendering, palette, UI
 registers, framing. The negative test is its boundary: no content
 from the reference, and no NSFW content, lives here.
+
+## Guardrails
+
+- Preconditions: the surface being art-directed is a MoonDeep surface in this grammar, and the register is chosen first (warm parchment or teal minimal-bar) under the duality chromatic law.
+- Forbidden: letting any character, composition, or costume from the reference survive into project art (the negative test); flattening the painting; mixing the two UI registers on one surface.
+- Stop conditions: the negative test or the style gate fails - the surface stops with the surviving element or flattening named, and is reworked before any keeper chain continues.
+- user-escalation acts: keeper verdicts in this grammar are the user's eye; this skill prepares the gated surface and its gate result.
+
+## Outputs
+
+- Artefacts: the art-directed surface in the chosen register (generation, edit, or direction record), with its palette tokens and the style-gate result.
+- Homes: artefacts land in the MoonDeep art record beside the art bible of record they were directed under.
+- Formats: painterly airbrushed rendering per the grammar, with the register's UI form (parchment dialogue UI or minimal-bar UI) as declared.
+- Verification: the acceptance style gate runs on the surface, including the negative test that no reference character, composition, or costume survives.
+- Failure output: the gate item that failed named (register mix, flattening, or a surviving reference element) - never a surface passed on palette resemblance alone.

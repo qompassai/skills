@@ -1,6 +1,7 @@
 ---
 name: game-authoring-video-reference-performance-transfer
 description: "Transfer a dance/performance from a reference video onto an project character rig as a frozen torogao-motion-clip/2: BlazePose stage extraction + guarded leg patch, RTMW/DWPose donor for hands and face (MediaPipe is a measured zero on stylized footage), rig extension-to-parity with its census gates, cleanup/retarget, VRMC-discipline spring secondary motion for hair/cloth, the project face-binding map (mocapface -> Fac_), epsilon-decimation for the 16 MiB envelope, twin-run freeze, the F_b-law Blender bake, a hoyo_toon presentation build, and the hand-finishing op set (torso/root instruments first). All scripts parameterized by a per-character config. Use when asked to mocap a video onto a character, close fidelity gaps in an existing transfer, hand-finish a frozen clip, or run this route for a new character. For code-authored (not extracted) animation see game-authoring-animate-a-character."
+compatibility: Requires the project Python script set in scripts/ (BlazePose extraction, the RTMW/DWPose donor, rig extension, bake and finishing scripts, each parameterised by a per-character config) and the project Blender build for the F_b-law bake on workstation.
 metadata:
   category: animation-motion
 ---
@@ -217,3 +218,18 @@ preempting a tenant (the proving case needed no GPU at all).
 Reference/evidence trees are never cleanup candidates; the
 previous version's clip and renders stay untouched as the
 comparison of record.
+
+## Guardrails
+
+- Preconditions: the reference video and the per-character config exist, and the target rig's extension-to-parity census is planned before extraction starts.
+- Forbidden: using MediaPipe Hands/Face as evidence on stylised footage (a measured zero in this route); silently inventing unobserved spans - they are held and flagged; shipping extracted pixels or donor data instead of the frozen clip.
+- Stop conditions: a census gate for rig parity fails, or the twin-run freeze is not identical - the transfer stops at that stage with the gap named.
+- user-escalation acts: none by default; keeper and finished-class verdicts on a transfer belong to the presenting pack and the user's eye.
+
+## Outputs
+
+- Artefacts: the frozen torogao-motion-clip/2 for the character, the rig extension with its census results, the spring secondary-motion set, and the hand-finishing record.
+- Homes: the frozen clip lands at the home the job names with its per-character config and fidelity record.
+- Formats: torogao-motion-clip/2, frozen by twin-run identity and held inside the 16 MiB envelope by epsilon-decimation where needed.
+- Verification: rig census gates, twin-run freeze identity, and the mirror control run on every transfer.
+- Failure output: the stage and gap named (extraction, donor, parity, freeze, or bake) - never a clip advanced past a failed census.
