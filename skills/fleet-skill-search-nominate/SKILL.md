@@ -1,7 +1,10 @@
 ---
 name: fleet-skill-search-nominate
-description: "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into per-lane scopes that are never merged (Bloch law — a skill classified for one lane never appears in the other lane's shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right project skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon."
+description: "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into per-lane scopes that are never merged (Bloch law — a skill classified for one lane never appears in the other lane's shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon."
+compatibility: >
+  Requires the bundled zero-dependency Rust tool (skill-catalog, built once with cargo build --release; hatch shells need $HOME/.cargo/bin on PATH and RUSTC_WRAPPER=) and the generated catalog/ shards in this skill directory.
 metadata:
+  content_label: sfw
 ---
 
 # Skill Search — the catalog nominates, you decide
@@ -29,15 +32,12 @@ the registry search does not enforce.
 
 - `catalog/sfw/_index.md` + one shard per category unit
   (`fleet-members-1.md`, `code-craft-2.md`, …)
-- This published copy ships the SFW scope only (generated with
-  `--scope sfw`; see Regeneration). The tool can generate the other
-  scope's tree from a census that classifies skills into it, but
-  that tree is not part of this publication.
-- `catalog/sfw/catalog.json` — machine sidecar: one row per shard
+- `catalog/nsfw/` — same shape, NSFW scope only
+- `catalog/<scope>/catalog.json` — machine sidecar: one row per shard
   placement (primary + cross-listed copies), full descriptions,
   provenance hashes, mined trigger phrases (`triggers`), and each
   skill's head path (`head_path`)
-- `catalog/sfw/heads/<skill>.md` — one **head** per skill
+- `catalog/<scope>/heads/<skill>.md` — one **head** per skill
   (T2.1): its frontmatter verbatim, its body through the first
   `## ` section, and a generated index of everything deeper. The
   head is the default load of a found skill; the full SKILL.md is
@@ -48,9 +48,7 @@ classification — a skill is NSFW-scope iff its census `side` is
 `NTRanch` or its `content_label` is `nsfw`/`nsfw-pure`. The two scopes
 are generated as separate trees; an NSFW-classified skill never appears
 in the other scope's shard. The `gates` subcommand proves this on every run
-(set equality per scope + zero overlap). In this published copy only
-the SFW tree is shipped, so the shipped shard set is the SFW scope
-set exactly.
+(set equality per scope + zero overlap).
 
 The taxonomy (10 categories: fleet-members, code-craft,
 extraction-corpus, character-animation, media-production,
@@ -70,8 +68,9 @@ cd ~/workspace/custom-skills/fleet-skill-search-nominate
 ./target/release/skill-catalog search --catalog catalog --scope sfw --top 5 -- "<task description>"
 ```
 
-- The working scope of this published copy is `--scope sfw`; it is
-  the only scope this copy ships. Never merge results across scopes.
+- The default working scope is this lane's (`--scope sfw`); use the
+  other lane's scope (`--scope nsfw`) only when the task itself is
+  that lane's work; never merge results across scopes.
 - Output is JSON: `shards_read`, `est_tokens` (the protocol cost of
   the search), and `nominations` — rank, name, score, description,
   member, side, canonical path, `head_path`, and `stale`.
@@ -96,7 +95,7 @@ cd ~/workspace/custom-skills/fleet-skill-search-nominate
   follow its index line to the full SKILL.md only when the task
   needs material past the first section.
 
-By hand (dual usability): read `catalog/sfw/_index.md`, pick the
+By hand (dual usability): read `catalog/<scope>/_index.md`, pick the
 unit whose Intent and Terms (starred terms are skill-name tokens) fit,
 read only that shard file (`<unit>.md`), and nominate from its
 entries. A second shard is justified only by an entry's `also in:`
@@ -118,10 +117,6 @@ audit manifest. Regenerate after any census refresh:
   --manifest ~/workspace/fleet-skills-audit-20261208/SKILLS-MANIFEST.json \
   --battery tests/recall_battery.json
 ```
-
-This published copy is generated with `--scope sfw` appended to the
-`generate` command above, so its `catalog/` carries only the SFW
-scope tree.
 
 `generate` accepts any census export of the same shape (a gunsmith
 census export is a drop-in replacement input). `gates` runs the
@@ -163,3 +158,19 @@ standing gates and exits non-zero on any failure:
   loads needed vocabulary past the head. When in doubt, go deeper —
   the head's index names exactly what is there.
 - Scores are comparable within one search, not across searches.
+
+## Guardrails
+
+- Preconditions: the task is stated and the right estate skill is not already known; the catalog index and at most one to three category shards are read, never the whole census.
+- Forbidden: executing, loading, editing, creating, or deleting a skill; merging results across Bloch scopes; hand-editing the generated catalog.
+- Stop conditions: the shards read nominate no candidate — the answer is that no catalogued capability matches, stated plainly.
+- Owner-escalation acts: none; choosing among nominations is the caller's act, and loading the chosen skill goes through the normal skill mechanism.
+
+## Outputs
+
+- Artefacts: a ranked nomination list — name, description, member, side classification, and path per candidate, carrying the census's own metadata.
+- Homes: the list lands in the conversation or brief that asked; this skill writes no files and changes no state.
+- Formats: nominations in ranked order with their catalog metadata verbatim; cross-scope candidates are never merged into one list.
+- Verification: each nomination traces to a line in a shard actually read in this session; staleness against the live skill is checked on the nominated skills' files only.
+- Failure output: "no match in the catalog" with the shards searched named — never a nomination invented to fill the list.
+

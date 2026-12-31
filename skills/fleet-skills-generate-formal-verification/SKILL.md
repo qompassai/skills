@@ -2,6 +2,8 @@
 name: fleet-skills-generate-formal-verification
 description: "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use when asked to model-check a race, prove an invariant, formally verify a state machine, parser, retry/concurrency logic, or unsafe code, or when tests cannot reach the case that breaks a promise the code makes."
 license: Apache-2.0
+metadata:
+  content_label: sfw
 ---
 
 # Create a Formal Verification Skill
@@ -9,9 +11,9 @@ license: Apache-2.0
 **Provenance:** Adapted 2026-11-23 from `cursor/plugins` —
 `pstack/skills/create-formal-verification-skill/SKILL.md`
 (https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md),
-fetched and reviewed by the assistant's pass at the user's request. The
+fetched and reviewed by Pax's lane at the Owner's request. The
 operational core below is upstream's, kept close to the original
-wording where it was already project-shaped. Project adaptations are
+wording where it was already estate-shaped. Estate adaptations are
 listed under "What changed in adaptation" at the end — read that
 section before assuming upstream behaviour.
 
@@ -36,7 +38,7 @@ users and tests rarely reach the case that breaks it. Choose the
 strongest such target in the repo, not the one that is easiest to
 verify.
 
-Typical project targets: a `decide()`-class gate that must never
+Typical estate targets: a `decide()`-class gate that must never
 admit what it should deny, an MCP server's session/revocation
 state machine, a parser that must never panic or mis-split on any
 input, a retry/admission lock where two workers must not both
@@ -57,12 +59,12 @@ A property that must hold at every size, where a bound is not
 enough, can need a proof. Prefer a tool that the repo's developers
 can install and run, and tell the user why you chose it.
 
-See `references/tool-selection.md` for the project-oriented tool
+See `references/tool-selection.md` for the estate-oriented tool
 table (Rust-first: Kani, Verus, Creusot, TLA+/Apalache, proptest as
 the honest fallback, and others).
 
-Project install fence: tools are installed user-level, via cargo,
-or via a Nix flake — never Docker or Podman (project container
+Estate install fence: tools are installed user-level, via cargo,
+or via a Nix flake — never Docker or Podman (estate container
 rule). Pin the exact tool version in the generated skill. Never
 put a credential, token, or secret value in a model, proof,
 script, or the generated skill; verification artifacts are repo
@@ -77,7 +79,7 @@ artifacts and follow the no-secrets-in-files rule.
 - **Able to fail.** A check that you have never seen fail proves
   nothing. Show each property failing on a broken variant of the
   code it guards, such as a removed check or a reordered step.
-  This is the adversarial half of the project's half-validation /
+  This is the adversarial half of the estate's half-validation /
   half-adversarial test split, applied to verification: the
   passing run is validation, the broken-variant run is adversarial.
 - **Findings stay findings.** When the current code breaks the
@@ -114,17 +116,17 @@ commit forward only after it confirms that the verification
 describes the code at the new commit. Use this repo's real
 commands, paths, and nouns, and leave no placeholders.
 
-Where the generated skill lives, in project order of preference:
+Where the generated skill lives, in estate order of preference:
 
 1. Inside the repo being verified, in the skill location that repo
    already uses, if it has one.
-2. Otherwise as a project custom skill in
-   `skills/`, named
+2. Otherwise as an estate custom skill in
+   `~/workspace/custom-skills/`, named
    `local-<repo>-verify-<area>` (directory and frontmatter `name:`
    identical, lowercase, hyphens), with the target repo's absolute
-   the workstation path recorded in its body.
+   primo path recorded in its body.
 
-The generated skill is Tiger Style like any project skill:
+The generated skill is Tiger Style like any estate skill:
 explicit contract up front, bounded work (state the model bound
 and the run budget), no hidden behaviour, one rerun command.
 
@@ -133,7 +135,7 @@ its shortest counterexample path in plain words, in the code's
 terms, and when the check passes, summarise how the system moves
 between states in plain words. (Upstream delegated this reading
 to a pstack `/statechart` skill; that skill does not exist in this
-project, so the generated skill must do the plain-words reading
+estate, so the generated skill must do the plain-words reading
 itself — see "What changed in adaptation".)
 
 ## Prove it before you hand off
@@ -146,13 +148,13 @@ findings you will report. A verify skill that was never run is a
 draft. If the skill misses the break or a step does not run, fix
 the skill or the verification, not the scratch change.
 
-Scratch changes follow `git-wip-guard` discipline: never
+Scratch changes follow `fleet-git-wip-guard` discipline: never
 break a property on a dirty tree you cannot restore exactly;
 snapshot or work on a clean tree, and verify the restore.
 
 Where the covered code is in a language with a theodolite LSP
 route, the generated skill's rerun should leave the covered files
-at zero LSP errors, as with any project code change.
+at zero LSP errors, as with any estate code change.
 
 ## Hand off
 
@@ -164,12 +166,12 @@ that did not recheck it, re-run this skill against the same target
 and move the generated skill's sync commit forward only after the
 recheck passes. (Upstream pointed at a separate
 `/maintain-formal-verification-skill`; that skill does not exist
-in this project, so maintenance folds back into this skill until
-the user commissions a separate one.)
+in this estate, so maintenance folds back into this skill until
+the Owner commissions a separate one.)
 
-Record the outcome at gate time per `skill-trust-record`: a gated
+Record the outcome at gate time per `fleet-skill-trust-record`: a gated
 first use of a generated verify skill is a reviewer-verified
-family for this skill; a task's own ungated run is `self-reported`
+family for this skill; a lane's own ungated run is `self-reported`
 bookkeeping only.
 
 ## What changed in adaptation
@@ -177,42 +179,58 @@ bookkeeping only.
 - **Dropped the pstack `/statechart` dependency.** Upstream tells
   the generated skill to refer TLA+ result-reading to pstack's
   `/statechart` skill by name. No such skill exists in this
-  project, and copying a dangling cross-reference into every
+  estate, and copying a dangling cross-reference into every
   generated skill would strand the next agent. Replaced with a
   direct requirement: the generated skill states counterexamples
   and state movement in plain words itself.
 - **Dropped the `/maintain-formal-verification-skill` pointer.**
-  That companion skill was not part of the user's request and
+  That companion skill was not part of the Owner's request and
   does not exist here. Maintenance is folded into this skill
   (re-run, recheck, advance the sync commit) until separately
   commissioned.
 - **Dropped `disable-model-invocation: true`.** Upstream ships
-  manual-invocation-only. Project skills are discovered by
+  manual-invocation-only. Estate skills are discovered by
   description matching, so the field is omitted and the trigger
-  conditions live in the `description:` instead. If the user
+  conditions live in the `description:` instead. If the Owner
   wants this skill manual-only, that is a one-line frontmatter
   change.
-- **Added project fences upstream does not carry:** `rg` not
+- **Added estate fences upstream does not carry:** `rg` not
   `grep`; no Docker/Podman tool installs (user-level, cargo, or
   Nix); no secrets in verification artifacts; provenance-first
-  numbers; `git-wip-guard` discipline for the scratch-break
+  numbers; `fleet-git-wip-guard` discipline for the scratch-break
   proof; theodolite zero-LSP-error expectation for covered files;
   skill-trust outcome recording.
-- **Named the generated skill's project home.** Upstream says
-  "project-local" without a path convention. The project order of
+- **Named the generated skill's estate home.** Upstream says
+  "project-local" without a path convention. The estate order of
   preference (repo-local first, else
-  `skills/local-<repo>-verify-<area>`) is an
-  adaptation decision, flagged for the user — see the report that
+  `~/workspace/custom-skills/local-<repo>-verify-<area>`) is an
+  adaptation decision, flagged for the Owner — see the report that
   installed this skill.
-- **Added the project tool table** as
+- **Added the estate tool table** as
   `references/tool-selection.md` (upstream names tool classes and
   the TLA+ default only).
-- **Frontmatter** follows project neighbours: `name:` is the
+- **Frontmatter** follows estate neighbours: `name:` is the
   directory name with the `local-` prefix, `description:` carries
-  the trigger conditions. (Corrected 2026-12-01, U-INFRA pass:
+  the trigger conditions. (Corrected 2026-12-01, U-INFRA lane:
   this bullet previously claimed a skill-trust `metadata.evidence`
   block "is present at `none / 0 / provisional`" — the frontmatter
   in fact carries no `metadata:` block at all, only
-  name/description/license. Per skill-trust-record, a missing block
+  name/description/license. Per fleet-skill-trust-record, a missing block
   means the skill is *unrated*; no block has been fabricated to
   match the old sentence.)
+
+## Guardrails
+
+- Preconditions: the target is chosen from the code — a promise whose breakage costs the most and tests reach the least — and the question the proof must answer is stated before a tool is chosen.
+- Forbidden: weakening the property or the model until it passes; installing tools via Docker or Podman; reporting a remembered or estimated verification result as a run result.
+- Stop conditions: no verification tool fits the target's language and question — the gap is named and reported, not papered over with a weaker claim.
+- Owner-escalation acts: none by default; the generated skill is handed off with its proof, and landing it follows the normal gate route.
+
+## Outputs
+
+- Artefacts: a project-local verification skill — frontmatter with a trigger-shaped description, the pinned verification tool and version, the properties or models, and the harnesses that run them.
+- Homes: the generated skill lands under ~/workspace/custom-skills/ (or the primo path recorded in its body), named for the project it verifies.
+- Formats: a complete skill in the estate authoring shape; tool versions pinned exactly, never floating.
+- Verification: the generated checks are run before hand-off and shown able to fail — a check never seen fail proves nothing; the outcome is recorded per fleet-skill-trust-record.
+- Failure output: the property that could not be proven or the tool gap named — never a generated skill handed off unproven.
+

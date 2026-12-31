@@ -1,8 +1,8 @@
 ---
 name: fleet-sessions-diagnose
 description: >-
-  Post-mortem a Muse/the assistant session that went wrong — repeated work,
-  ignored plans or briefs, stumbles and dead tasks, poor results, a
+  Post-mortem a Muse/Pax session that went wrong — repeated work,
+  ignored plans or briefs, stumbles and dead lanes, poor results, a
   skill that never fired, "it took too long", "why is it so
   expensive", "what was it doing" — for the current session or a past
   one identified by id, chat, or workdir. Pin a problem statement with
@@ -10,9 +10,11 @@ description: >-
   analyst subagents per dimension, and report with citations: every
   finding carries a record citation, every number comes from the
   records, never from memory. Ends — unlike its upstream — at a
-  diagnosis and a recommended cure. Use whenever the user asks why a
-  session, pass, or run went the way it did.
+  diagnosis and a recommended cure. Use whenever the Owner asks why a
+  session, lane, or run went the way it did.
 license: MIT
+metadata:
+  content_label: sfw
 ---
 
 # Diagnosing Sessions
@@ -24,7 +26,7 @@ account of what happened, why, and what to change — a post-mortem, not
 a vibe. The session's own records are the only evidence. Memory,
 plausibility, and the agent's self-report are not.
 
-This binds to the project's existing discipline rather than replacing
+This binds to the estate's existing discipline rather than replacing
 any of it: investigate-and-reproduce first (the confirmed cause, not
 the symptom, informs the cure), the verifier clause (countable things
 counted mechanically against the records, never tallied from
@@ -32,23 +34,23 @@ recollection), and rule 13 (a correction lands in the record that
 carried the original claim).
 
 **Core principle:** every finding cites its record — a `path:line`
-in a transcript or record file, or a named the session database query result
+in a transcript or record file, or a named `muse_db` query result
 (table, filter, and the row's identifying fields). No citation, no
 finding. Every number comes from the records or from a command run
 during the diagnosis, never from memory.
 
 ## Where the records live
 
-Project sessions leave records in more than one place; discovery
+Estate sessions leave records in more than one place; discovery
 establishes which apply before any analysis starts.
 
-- **the session database** — the runtime's database-backed records: chats and
+- **`muse_db`** — the runtime's database-backed records: chats and
   messages, agent sessions and executions, subagent spawns,
   compactions, token usage, tool calls and their outputs. Read the
-  session database's schema guide before composing queries; use
+  `muse_db` skill's schema guide before composing queries; use
   bounded, read-only SELECTs. A citation to a query names the tables,
   the filter, and the row identifiers so the result can be re-run.
-- **Workspace records** — the task or goal workdir : briefs,
+- **Workspace records** — the lane or goal workdir of record: briefs,
   gate records, STATUS / RECORD files, run logs, transcripts or
   exports the work itself wrote. These carry the plan the session was
   supposed to follow and the verdicts it claimed.
@@ -63,12 +65,12 @@ records are the human's own words (hook output, system reminders,
 injected context, and tool results are not), how tool calls match
 their results, whether a usage counter is incremental or cumulative,
 and what a compaction record means. In a subagent's records, "user"
-is the parent agent's dispatch, not the user.
+is the parent agent's dispatch, not the Owner.
 
 ## The protocol
 
 1. **Problem intake first.** Ask one question at a time until you can
-   write a statement naming the session(s) or pass(s), the turn or
+   write a statement naming the session(s) or lane(s), the turn or
    time range if known, what the partner expected, what happened, and
    the observable they care about (wall-clock, tokens/cost, repeated
    actions, one specific action, a missed gate). "It took too long"
@@ -82,7 +84,7 @@ is the parent agent's dispatch, not the user.
    verified records: confirm a past session by quoting its first
    prompt and timestamp, list every candidate you rejected with the
    reason (or "none"), and enumerate associated sessions (subagents,
-   tasks, retries of the same attempt). Recency alone is not
+   lanes, retries of the same attempt). Recency alone is not
    confirmation. Write the case file — problem statement, sessions,
    environment, discovered record meanings and the exact queries or
    commands that extract them — following
@@ -103,7 +105,7 @@ is the parent agent's dispatch, not the user.
 4. **Report.** Fill every section of the report template in
    `references/case-and-report.md`, in order: problem statement,
    verdict, environment, sessions examined, timeline, findings per
-   dimension, coverage notes. Write it to the workdir  (the
+   dimension, coverage notes. Write it to the workdir of record (the
    diagnosed work's workdir, or a named post-mortem workdir when
    there is none), show it, and give the path. Check that each cited
    record actually proves the claim made from it — a citation's
@@ -118,7 +120,7 @@ is the parent agent's dispatch, not the user.
    No fix is recommended from symptoms or plausibility alone.
    Diagnosis and recommendation are the end of this skill: applying
    the cure is separate work, under its own authorisation (a brief,
-   a gate,  where a push is involved), never a side effect of
+   a gate, D-1304 where a push is involved), never a side effect of
    the post-mortem.
 6. **Similar sessions — only when asked.** Turn confirmed findings
    into a signature (an error string, a repeated command or file, a
@@ -128,7 +130,7 @@ is the parent agent's dispatch, not the user.
    checked), or unknown (with the missing field named). Append the
    results to the report.
 7. **Evidence bundle — only when asked, never unprompted.** If the
-   partner wants the evidence to leave the project (an upstream bug
+   partner wants the evidence to leave the estate (an upstream bug
    report, a shared post-mortem), build a scrubbed bundle per
    `references/scrubbing.md`: agree the redaction level first
    (skeleton / evidence / full), scrub with one agent, audit with a
@@ -171,8 +173,8 @@ verdict:
   context, and tool results are not the partner's words, and are
   never quoted as if they were.
 - **Content labels travel with the evidence.** Records from an
-  NSFW-labelled pass keep their  label in the case file and the
-  report; a bundle that would carry such material across the 
+  NSFW-labelled lane keep their bloch label in the case file and the
+  report; a bundle that would carry such material across the bloch
   wall is not built — the scrubbing discipline in
   `references/scrubbing.md` includes the label check, and a conflict
   stops the export, not the post-mortem.
@@ -194,7 +196,7 @@ verdict:
 
 ## Attribution
 
-Adapted for this project from `diagnosing-superpowers` in
+Adapted for this estate from `diagnosing-superpowers` in
 [obra/superpowers](https://github.com/obra/superpowers) at commit
 `22f0b463e7a5e579904dd6211a520321035526f7` (read 2026-12-01), under the
 MIT License:
@@ -224,26 +226,42 @@ SOFTWARE.
 ```
 
 Substance changed from upstream, per the determination in
-`records/` §2: the
+`~/workspace/skill-library-audit-20261201/SUPERPOWERS.md` §2: the
 upstream hard rule that the investigator must *never* diagnose the
 cause or propose a change is **deleted** — it directly contradicts
-the project's curative doctrine (investigate-and-reproduce first; the
+the estate's curative doctrine (investigate-and-reproduce first; the
 confirmed cause informs the fix; corrections are volunteered), so
 this adaptation adds protocol step 5 and *ends* at diagnosis plus a
 recommended cure, with unconfirmed causes labelled hypotheses. The
 skill is generalised from superpowers-framework sessions to any
-Muse/the assistant session: session discovery runs over the session database records
+Muse/Pax session: session discovery runs over `muse_db` records
 and workspace records as well as on-disk transcripts; the timeline
 dimension covers skills, tools, subagents, and MCP use generally,
 not superpowers skills specifically; the `~/.superpowers/` case home
 and the superpowers GitHub-issue machinery (issue template,
 repo-specific search and filing) are dropped — case and report live
-in the project workdir , and any external filing is a
+in the estate workdir of record, and any external filing is a
 separately approved outward act. The scrubbing discipline is kept
-and extended with project rules: no credentials or personal data in
-any bundle leaving the project, and  content labels checked
+and extended with estate rules: no credentials or personal data in
+any bundle leaving the estate, and bloch content labels checked
 before export. Upstream supporting files were read in full at the
 pin (eleven analyst prompts, four references, four templates); the
 surviving material is carried, generalised, in `references/` —
 analyst dimensions, case/report templates with context safety, and
 the redaction policy with the scrub/audit loop.
+
+## Guardrails
+
+- Preconditions: the problem statement is pinned with the partner first, and the session's records (transcripts, lane records, database rows) are located before any analysis starts.
+- Forbidden: citing memory, summaries, or a lane's own say-so as evidence; modifying session records during a diagnosis; printing a whole record where bounded fields from specific lines suffice.
+- Stop conditions: the session cannot be identified or its records cannot be found — the diagnosis stops and says so, rather than reconstructing what the records would have said.
+- Owner-escalation acts: none by default; the diagnosis ends at a recommended cure — landing that cure is a separate commission.
+
+## Outputs
+
+- Artefacts: the diagnosis itself — what happened, why, and the recommended cure — with every finding carrying a record citation and every number counted mechanically from the records.
+- Homes: the diagnosis lands in the conversation or record that commissioned it; session records are never modified.
+- Formats: findings cited to their records (file, line, or query with its tables named); observed fact separated from inference.
+- Verification: each citation resolves to the record it names at report time; counts are recomputed from the records, never tallied from memory.
+- Failure output: the unlocatable session or missing record named plainly — never a diagnosis built on reconstructed evidence.
+

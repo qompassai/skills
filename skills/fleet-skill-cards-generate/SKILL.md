@@ -1,9 +1,11 @@
 ---
 name: fleet-skill-cards-generate
-description: Generate or refresh the governance card for a project skill from its actual source files — what it does, owner, licence, dependencies, limitations, risks — through a discover, render, validate pipeline. Use when a skill directory exists and its card is missing or stale.
+description: Generate or refresh the governance card for an estate skill from its actual source files — what it does, owner, licence, dependencies, limitations, risks — through a discover, render, validate pipeline. Use when a skill directory exists and its card is missing or stale.
+metadata:
+  content_label: sfw
 ---
 
-<!-- Provenance: adapted from NVIDIA skill `skill-card-generator` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Pipeline re-authored to project card formats (see local_agent_cards / local_boundary_card / local_pattern_cards). -->
+<!-- Provenance: adapted from NVIDIA skill `skill-card-generator` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Pipeline re-authored to estate card formats (see local_agent_cards / local_boundary_card / local_pattern_cards). -->
 
 # Skill card generation
 
@@ -15,7 +17,7 @@ Read the skill directory itself: SKILL.md (frontmatter + body), bundled scripts/
 
 ## 2. Render
 
-Fill the project card shape: name, one-line purpose, owner, licence, dependencies, limitations, risks. Risks are skill-specific: name the actual dangerous instruction or failure mode this skill carries. A boilerplate risk paragraph pasted onto every card (the failure visible across NVIDIA's own cards, whose Known Risks sections are identical) is a defect — if you cannot name a specific risk, write what you checked and that none was found.
+Fill the estate card shape: name, one-line purpose, owner, licence, dependencies, limitations, risks. Risks are skill-specific: name the actual dangerous instruction or failure mode this skill carries. A boilerplate risk paragraph pasted onto every card (the failure visible across NVIDIA's own cards, whose Known Risks sections are identical) is a defect — if you cannot name a specific risk, write what you checked and that none was found.
 
 ## 3. Validate
 
@@ -25,3 +27,12 @@ Cross-check the rendered card against the source: every dependency in the card a
 
 - Regeneration replaces the card whole; never hand-edit a generated card into divergence from the source — fix the skill or the generator inputs.
 - The card is a review surface, not a safety proof: a clean card does not authorise executing anything the skill bundles.
+
+## Outputs
+
+- Artefacts: the governance card for the skill — name, one-line purpose, owner, licence, dependencies, limitations, and skill-specific risks — generated from the skill's own files.
+- Homes: the card lands at the estate card home the generator writes to; regeneration replaces the card whole.
+- Formats: the estate card shape of record; licence reads "not stated" where the source states none, never a guess; credentials appear as presence only, never values.
+- Verification: every claim in the card is cross-checked against the source files, and a second reader (or the skill-evaluator Tier 1) confirms no claim lacks a file behind it.
+- Failure output: the source fact that could not be established named as such in the card — never a boilerplate risk paragraph or an invented dependency.
+

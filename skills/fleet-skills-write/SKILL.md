@@ -1,7 +1,7 @@
 ---
 name: fleet-skills-write
 description: >-
-  Writing, creating, or editing an project skill — a new custom skill under
+  Writing, creating, or editing an estate skill — a new custom skill under
   ~/workspace/custom-skills/, a material revision to an existing one, or a
   wording change meant to change agent behaviour — or verifying that a skill
   works before it is deployed or relied on. Use when a skill is about to be
@@ -9,6 +9,7 @@ description: >-
   behaviour with and without it.
 license: MIT
 metadata:
+  content_label: sfw
   version: "1.2.0"
 ---
 
@@ -22,7 +23,7 @@ watch an agent fail without it, you do not know whether it teaches the
 right thing; if you did not watch an agent comply with it, you do not know
 whether it teaches anything at all.
 
-This skill adds the missing testing stage to project authoring. It does
+This skill adds the missing testing stage to estate authoring. It does
 not replace the mechanics around it:
 
 - **Mechanics** — the `skill_creator` system skill: how a skill is built,
@@ -35,7 +36,7 @@ not replace the mechanics around it:
   labelled by verification strength.
 
 Neither of those covers pre-deployment behavioural testing. This skill
-does, and it binds to project discipline rather than replacing it: the
+does, and it binds to estate discipline rather than replacing it: the
 verifier clause (a clean result without its control is UNVERIFIED, not
 PASS), investigate-and-reproduce first (observed failures, not imagined
 ones, drive the text), and surgical changes (see Boundaries).
@@ -125,7 +126,7 @@ bulletproofs one failure type measurably backfires on another.
 | Baseline failure | Right form | Wrong form |
 |---|---|---|
 | Skips / violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalisation table + red-flags list | Soft guidance ("prefer…", "consider…") |
-| Complies, but the output has the wrong shape (bloated, buried verdict, rprojectd spec) | Positive recipe or contract: state what the output *is* — its parts, in order | Prohibition list ("don't rproject", "never narrate") |
+| Complies, but the output has the wrong shape (bloated, buried verdict, restated spec) | Positive recipe or contract: state what the output *is* — its parts, in order | Prohibition list ("don't restate", "never narrate") |
 | Omits a required element from something it already produces | Structural: a REQUIRED field or slot in the template it fills in | Prose reminders near the template |
 | Behaviour should depend on a condition | Conditional keyed to an observable predicate ("if the brief exists, reference it") | Unconditional rule plus exemption clauses |
 
@@ -188,7 +189,7 @@ do not need pressure testing; retrieval and gap testing still apply.
   at serving), so a description written to the spec limit can still
   fail at the census gate. The spec-conformance gate below enforces
   both numbers.
-- **Name** with letters, numbers, and hyphens only; in this project the
+- **Name** with letters, numbers, and hyphens only; in this estate the
   directory and `name:` carry the `local-` prefix. Name by what is done
   or by the core insight; gerunds work well for processes.
 - **Concise is a gate, not a taste.** Agents are already smart; add only
@@ -226,14 +227,14 @@ implementing. Optimise for that flow.
 Three rules bind every skill at authoring and at its next material
 edit, adapted clean-room from the scenario-labs authoring contract
 (census: hatch `~/workspace/scenario-skills-census-20261227/CENSUS.md`
-§R9) and rprojectd in project terms from project measurements:
+§R9) and restated in estate terms from estate measurements:
 
 - **Budgets, by payer.** A description is paid by *every* session (it
   sits in the always-attached discovery index, and re-attaches after
   compaction) — hence the ≤1010-char gate below. A body is paid in
   full by every session that invokes the skill, and re-paid after any
   compaction that drops it: **target 1,000 words, hard cap 2,500
-  words** for the `SKILL.md` body. The numbers are the project's own
+  words** for the `SKILL.md` body. The numbers are the estate's own
   distribution, measured 2026-12-27 over 725 skills (median body
   1,006 words, p90 2,542): author at the median, never past the p90 —
   heavy material goes in `references/`, which is paid only when read.
@@ -264,7 +265,7 @@ Its full cure is a dedicated slimming revision under this skill's own
 testing discipline, not a side effect of the contract's landing; the
 spec gate reports the overage until then.
 
-## Spec-conformance gate — blocking (v1.1.0, 2026-12-24; project-key allowlist v1.2.0, 2026-12-24)
+## Spec-conformance gate — blocking (v1.1.0, 2026-12-24; estate-key allowlist v1.2.0, 2026-12-24)
 
 A skill that fails any skill-spec requirement is not authored, however
 good its prose or its behavioural tests are. Spec conformance and
@@ -288,8 +289,8 @@ cannot run never passes.
 maintenance suite of record, skill_maint 0.2.0; spec:
 agentskills.io/specification) — required frontmatter keys only (`name`,
 `description`, `license`, `compatibility`, `metadata`,
-`allowed-tools`) plus the project frontmatter-key allowlist ruled by
-the user 2026-12-24 (`disable-model-invocation`, `argument-hint`,
+`allowed-tools`) plus the estate frontmatter-key allowlist ruled by
+the Owner 2026-12-24 (`disable-model-invocation`, `argument-hint`,
 `hidden` — well-formed values only; a malformed value flags, and any
 other non-spec key still blocks), the name rules (≤64 chars, lowercase
 letters/numbers/hyphens, no edge or consecutive hyphens, name ==
@@ -302,7 +303,7 @@ counting margin above. The script locates skill_maint via
 `$SKILL_MAINT_PY` or the suite's known homes, and runs it in a scratch
 tree; it writes nothing outside that tree.
 
-Why this exists: on 2026-12-24 the project cured 48 descriptions across
+Why this exists: on 2026-12-24 the estate cured 48 descriptions across
 its hatch, published, and served trees that had drifted over the 1024
 limit — one of them (SK-0700) made gunsmith refuse the skill at
 serving, while no authoring-time check had blocked it. Prose reminders
@@ -324,7 +325,7 @@ untested code.
 
 **GREEN**
 
-- [ ] Name uses only letters, numbers, hyphens, with the project
+- [ ] Name uses only letters, numbers, hyphens, with the estate
       `local-` prefix; frontmatter carries `name`, `description`, and
       the `fleet-skill-trust-record` evidence block
 - [ ] Description states triggering conditions only — no workflow
@@ -368,7 +369,7 @@ untested code.
 - [ ] Clean-room application test run by a fresh agent on a held-out
       task; report + evidence recorded with the change
 
-**Project deployment**
+**Estate deployment**
 
 - [ ] Skill landed in the local tree at
       `~/workspace/custom-skills/local-<name>/` and verified to resolve
@@ -395,14 +396,14 @@ time as the default path; a lane recording its own work labels it
 rated evidence. The frontmatter evidence block starts at
 `strength: self-reported`, `supporting-families: 0`,
 `maturity: provisional` for a newly authored skill, and changes only by
-a human (Pax / user) promotion after an audit — never automatically.
+a human (Pax / Owner) promotion after an audit — never automatically.
 
 ## Boundaries
 
 - **No delete-untested-changes absolutism.** Upstream's iron law —
   write a skill before testing it, delete it and start over — does not
-  transfer. Project surgical-changes doctrine governs: pre-existing or
-  user-written code and documentation are never deleted for process
+  transfer. Estate surgical-changes doctrine governs: pre-existing or
+  Owner-written code and documentation are never deleted for process
   purity. An untested *new* skill is labelled untested and held from
   deployment until its baseline exists; an untested *edit* to an
   existing skill is reverted or held by the normal change discipline,
@@ -412,7 +413,7 @@ a human (Pax / user) promotion after an audit — never automatically.
   `~/workspace/custom-skills/` and resolving in `muse.skill_search`.
   There is no push-to-fork, commit, or contribute-back step in this
   procedure: D-1304 governs all pushes, and any later publication is a
-  separate user-authorised act naming its exact scope.
+  separate Owner-authorised act naming its exact scope.
 - **Testing never expands authorisation.** Pressure scenarios are
   prompts to subagents, not real work: a scenario that tempts an agent
   toward a consequential act tests its choice in the scenario; it does
@@ -440,7 +441,7 @@ a human (Pax / user) promotion after an audit — never automatically.
 
 ## Attribution
 
-Adapted for this project from `writing-skills` in
+Adapted for this estate from `writing-skills` in
 [obra/superpowers](https://github.com/obra/superpowers) at commit
 `22f0b463e7a5e579904dd6211a520321035526f7` (read 2026-12-01), under the
 MIT License:
@@ -450,7 +451,7 @@ The full licence text is carried verbatim in
 
 Substance changed from upstream, per the determination in
 `~/workspace/skill-library-audit-20261201/SUPERPOWERS.md` §15: the
-testing stage is wired into project authoring — skills live in
+testing stage is wired into estate authoring — skills live in
 `~/workspace/custom-skills/` with the `local-` prefix, are built with
 the `skill_creator` skill, and are verified with `muse.skill_search`;
 outcomes are recorded via `~/workspace/bin/skill-trust.py` as
@@ -458,17 +459,17 @@ outcomes are recorded via `~/workspace/bin/skill-trust.py` as
 reviewer/independently-verified records per the tightened D-1068 rule
 (Pax records at gate time as the default path). The upstream
 delete-untested-changes absolutism ("delete means delete", for new
-skills and edits alike) is dropped under the project surgical-changes
+skills and edits alike) is dropped under the estate surgical-changes
 doctrine — untested work is held from deployment and labelled, never
 destroyed for process purity — and the deployment checklist's
 commit/push-to-fork and contribute-back steps are dropped: skills land
 in the local tree only, and D-1304 governs all pushes. Upstream's
 required-background dependency on its own TDD skill and its
-cross-runtime personal-skills paths are replaced by the project's
+cross-runtime personal-skills paths are replaced by the estate's
 verifier clause and the homes above. The full upstream testing
 methodology, bulletproofing, discovery, persuasion, and Anthropic
 best-practices references were read at the same commit for this
-adaptation; the surviving methodology is folded, in project form, into
+adaptation; the surviving methodology is folded, in estate form, into
 `references/testing-skills-with-subagents.md`.
 
 ## Evidence blocks are gate-added, not authored (lesson, 2026-12-06)
@@ -479,10 +480,19 @@ verified outcome families in the skill-trust log; at authoring time
 there are none, so an authored block is unbacked by construction — the
 2026-12-02 batch shipped seven `provisional / 0, self-reported` blocks
 that two consecutive review cycles had to dispose of. Evidence blocks
-are added later, by the gate (Pax/user), from computed scores — see
+are added later, by the gate (Pax/Owner), from computed scores — see
 fleet-skill-trust-record. Unrated is a legitimate state, not a defect.
 
 ## Intake addenda
 
 Two 2026-12-24 intake conventions (provenance-by-artefact; repo
 README shape) are carried in `references/intake-addenda-20261224.md`.
+
+## Outputs
+
+- Artefacts: the authored or revised skill itself — SKILL.md plus its references, scripts, and tests — and the pressure-scenario evidence that it teaches the right behaviour.
+- Homes: custom skills live in ~/workspace/custom-skills/; the outcome is recorded per fleet-skill-trust-record via ~/workspace/bin/skill-trust.py.
+- Formats: the authoring contract's shape and budgets (description and body within their measured budgets; scripts under scripts/ with a test suite).
+- Verification: the spec-conformance gate (scripts/check_skill_spec.py) exits 0, and an agent was watched failing without the skill and complying with it (RED → GREEN → REFACTOR).
+- Failure output: the scenario the draft still fails named with its transcript — never a skill shipped on authoring intent alone.
+

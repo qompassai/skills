@@ -9,6 +9,8 @@ description: >-
   skill is admitted or promoted (set its evidence block), or when auditing
   whether frontmatter maturity still matches the recorded evidence.
 license: Apache-2.0
+compatibility: >
+  Requires the estate skill-trust tool at ~/workspace/bin/skill-trust.py and the registry/outcome stores in this skill directory (registry.json, outcomes.jsonl); rated weight counts only reviewer/independent records with a cited artefact.
 metadata:
   content_label: sfw
   evidence:
@@ -209,3 +211,19 @@ No auto-admission, no auto-promotion, no vector retrieval, no change to
 paper never measured this ranking; the estate adopts it on mechanism
 fit, with the outcome-blind order retained as the control for unrated
 skills (memo §2, item 9).
+
+## Guardrails
+
+- Preconditions: the task that used the skill has finished, and its outcome can be tied to a citable artefact; the verifier's identity is known, since the strength label is set from it.
+- Forbidden: recording a strong outcome with no artefact to cite; presenting a self-reported record as rated evidence; letting declared maturity drift from the recorded evidence without an audit.
+- Stop conditions: no artefact exists to cite — a strong record is refused and the outcome is recorded weaker or not at all, never backfilled with a guess.
+- Owner-escalation acts: changing maturity by hand is a human act recorded as such; the statistics never edit themselves.
+
+## Outputs
+
+- Artefacts: the outcome record in outcomes.jsonl, the registry entry's evidence block, and the trust statistics (verification-strength labels, maturity tier, Wilson-interval trust) derived from them.
+- Homes: outcomes.jsonl and registry.json in this skill directory; the tool of record is ~/workspace/bin/skill-trust.py.
+- Formats: the outcome-log schema of record, each strong record carrying an `<absolute path>#sha256:<hex>` artefact citation.
+- Verification: a record whose artefact is moved or edited after recording stops counting; registry builds and checks are re-run after any recording pass.
+- Failure output: the refused record and its missing citation named — never a trust number asserted without the records behind it.
+
