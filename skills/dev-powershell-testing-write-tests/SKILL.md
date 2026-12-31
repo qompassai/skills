@@ -1,11 +1,11 @@
 ---
 name: dev-powershell-testing-write-tests
 description: >-
-  Write Pester tests for PowerShell in the project idiom:
+  Write Pester tests for PowerShell in the estate idiom:
   Describe/Context/It structure, BeforeAll setup, Should assertions on
   pipeline objects and error records, Mock and InModuleScope for
   module-internal seams, TestDrive for filesystem cases, and
-  data-driven -ForEach cases. Carries the project test split — half
+  data-driven -ForEach cases. Carries the estate test split — half
   validation, half adversarial — applied to cmdlets and scripts:
   parameter validation, $null/empty/boundary inputs, native exit-code
   failures, and mocked boundary failures. Use when writing or
@@ -13,15 +13,18 @@ description: >-
   a suite is all happy-path. Trigger keywords: Pester, Describe, It,
   Should, Mock, InModuleScope, TestDrive, Invoke-Pester.
 license: MIT
+compatibility: >
+  Requires PowerShell with Pester 5 (Describe/Context/It, BeforeAll, Mock, InModuleScope, TestDrive, -ForEach data-driven cases). The code under test follows dev-powershell-tiger-style-apply-tiger-style; this skill governs only the tests. A suite that cannot be run under Invoke-Pester is reported as never run.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# PowerShell testing — Pester, project shape
+# PowerShell testing — Pester, estate shape
 
-One job: a PowerShell test suite in this project proves the contract
+One job: a PowerShell test suite in this estate proves the contract
 twice — once that it holds for legitimate input, once that it refuses
-or survives illegitimate input. Pester 5 is the framework; the project
+or survives illegitimate input. Pester 5 is the framework; the estate
 split (half validation, half adversarial, by count of intent) is the
 discipline. The code under test follows
 `dev-powershell-tiger-style-apply-tiger-style`; this skill governs
@@ -70,7 +73,7 @@ only the tests.
   synchronisation, no dependence on hashtable enumeration order —
   sort before comparing serialized output.
 
-## The project split, in Pester terms
+## The estate split, in Pester terms
 
 For every behaviour under test, two halves:
 
@@ -123,3 +126,18 @@ gate. Nothing else.
 - **Weakening a red test to land** — never. A failing test that
   contradicts the intended contract is a design question to surface,
   not an obstacle to remove.
+
+## Guardrails
+
+- Preconditions: a module, script, or cmdlet to specify, and Pester 5 available
+- Forbidden: signing off an all-happy-path suite as complete; asserting error prose substrings instead of error records; mocking internal seams instead of boundary cmdlets; leaving filesystem cases writing outside TestDrive
+- Stop conditions: the suite cannot be run under Invoke-Pester — report it as never run, with the harness failure named
+- Owner-escalation acts: changing the estate split itself (half validation, half adversarial) — a standards decision for the Owner
+
+## Outputs
+
+- Artefacts: the Pester test files and the suite's run report
+- Homes: the tree under work, in its Tests/ layout mirroring the module structure
+- Formats: Describe/Context/It with BeforeAll setup, Should assertions on pipeline objects and error records, Mock/InModuleScope at module seams, TestDrive for filesystem cases, -ForEach for data-driven cases
+- Verification: Invoke-Pester run and reported with counts, and the validation-vs-adversarial ratio stated
+- Failure output: the failing It named with its output; a suite that never ran is reported as never run, not as passing

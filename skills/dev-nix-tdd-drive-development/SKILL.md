@@ -5,22 +5,25 @@ description: >-
   test is written before the expression that makes it pass (RED), the
   production change is the minimum expression change that turns it green
   (GREEN), and refactoring — nixfmt, statix, deadnix, Tiger Style cleanup
-  — happens only under a green nix flake check. Adapts the project TDD loop
+  — happens only under a green nix flake check. Adapts the estate TDD loop
   into Nix idiom, with forced evaluation so lazy values cannot fake a RED
   or a GREEN. Use when implementing, bug-fixing, or refactoring flakes,
   lib functions, derivations, or modules test-first. Trigger keywords: Nix
   TDD, check-first, red-green-refactor, failing check first, nix flake
   check.
 license: MIT
+compatibility: >
+  Requires Nix with flakes and a flake whose checks can be run (nix flake check), plus nixfmt, statix and deadnix for the refactor step. The agnostic loop this skill adapts is dev-tdd-run; the refactor standard is dev-nix-tiger-style-apply-tiger-style. Lazy evaluation must be forced so no RED or GREEN is faked by an unevaluated value.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Nix TDD — check-first flake development
 
-One job: no Nix expression in this project lands ahead of the check
+One job: no Nix expression in this estate lands ahead of the check
 that specifies it. This skill adapts the agnostic loop in
-`dev-tdd-run` into Nix idiom — it does not rproject that skill;
+`dev-tdd-run` into Nix idiom — it does not restate that skill;
 where the loop's rules (seams agreed first, anti-patterns,
 boundary-only mocking) are in question, `dev-tdd-run` governs.
 What Nix changes is the shape of a test: the RED is a failing
@@ -72,7 +75,7 @@ expression change, and the refactor step is the one Tiger Style
    proves nothing about its fields; a RED/GREEN observation on an
    unforced value is no observation. Force bounded values with
    `builtins.deepSeq` where the contract needs the fields.
-- **The project split, per cycle:** for every behaviour, the
+- **The estate split, per cycle:** for every behaviour, the
    validation case proves the contract for blessed inputs and
    the adversarial case attacks it — missing or unknown fields,
    absent vs `null` vs `false`, a bound at its limit and one past
@@ -113,3 +116,17 @@ expression change, and the refactor step is the one Tiger Style
 - **Deleting or weakening a failing check to land** — never. See
   the idiom section: surface the contract question instead.
 
+## Guardrails
+
+- Preconditions: a behaviour or bug to land, a flake whose checks run, and the seams agreed first per dev-tdd-run
+- Forbidden: writing the expression ahead of its failing check; deleting or weakening a failing check to land; refactoring on a red suite; accepting a RED or GREEN from a value lazy evaluation never forced
+- Stop conditions: the check fails for a harness or evaluation reason that cannot be confirmed — the cycle is unverified, never reported as TDD
+- Owner-escalation acts: a check that contradicts the intended contract — a design question surfaced to the Owner, not an obstacle to remove
+
+## Outputs
+
+- Artefacts: the new or fixed expression, its check, and the cycle's RED/GREEN record
+- Homes: checks in the flake under work (checks output); production expressions in the same tree
+- Formats: flake checks and evaluation tests that force evaluation; the minimum expression change that turns the check green
+- Verification: the RED failure observed for the right reason before the change, then nix flake check green with nixfmt, statix and deadnix clean
+- Failure output: the failing check and its observed failure, reported as the cycle's state — nothing lands on a suite made green by removal

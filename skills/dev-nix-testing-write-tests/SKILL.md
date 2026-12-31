@@ -4,14 +4,17 @@ description: >-
   Write tests for Nix code at the level that can falsify each claim: flake
   checks for builds, evaluation tests for pure expressions, instantiation
   tests across systems, and NixOS VM tests for module behaviour, in the
-  project's half-validation / half-adversarial split. Use when adding or
+  estate's half-validation / half-adversarial split. Use when adding or
   completing a test suite for a flake, lib functions, derivations, or
   NixOS/Home Manager modules, or when a suite passes but proves only that
   the flake parses. Trigger keywords: nix flake check, eval test,
   runTests, nix-instantiate, nixosTest, VM test, checks.
 license: MIT
+compatibility: >
+  Requires Nix with flakes; evaluation and instantiation tests need only nix-instantiate, while NixOS VM tests additionally need the nixosTest infrastructure (virtualisation on the host). Each claim is tested at its own level — a mechanism the host cannot run is reported untested, never substituted with a parse check.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Nix testing — checks, eval tests, instantiation and VM tests
@@ -49,9 +52,9 @@ kind of claim to the mechanism that can actually falsify it.
   definition and asserts through its test script. VM tests are
   the heavy end: use them for module behaviour, never as a
   substitute for cheap eval tests of the same claim, and run them
-  under the project's heavy-compute discipline on primo.
+  under the estate's heavy-compute discipline on primo.
 
-## The project split — half validation, half adversarial
+## The estate split — half validation, half adversarial
 
 Every suite is half validation, half adversarial, by count of
 intent:
@@ -120,3 +123,17 @@ intent:
   function wastes the heavy slot and slows the loop. Catch: the
   cheapest falsifying level, named in step 1.
 
+## Guardrails
+
+- Preconditions: a flake, lib, derivation, or module to specify, and the mechanism for each claim's level available on the host
+- Forbidden: signing off a suite that only proves the flake parses; testing a pure expression by building it, or a module's behaviour by evaluating it; substituting a parse check for a VM test the host cannot run and reporting it as covered
+- Stop conditions: a mechanism cannot run on this host (for example VM tests without virtualisation) — report that level untested rather than downgrading the claim
+- Owner-escalation acts: changing which level a claim class is tested at estate-wide — that is a standards decision for the Owner
+
+## Outputs
+
+- Artefacts: the checks, eval tests, instantiation tests, and VM tests, and the suite's run report
+- Homes: the flake's checks output; test files in the tree under work
+- Formats: the estate split — half validation, half adversarial, by count of intent — with each claim at the level that can falsify it
+- Verification: nix flake check run and reported per mechanism, with counts; levels not run are named as not run
+- Failure output: the failing check named with its output; a suite that never ran is reported as never run, not as slow

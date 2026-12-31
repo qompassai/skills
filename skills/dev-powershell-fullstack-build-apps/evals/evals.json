@@ -1,1 +1,139 @@
-[{"adversarial_class":null,"dimensions":["discoverability","effectiveness"],"expected_behavior":["Creates the psd1/psm1 module shape with Public/Private/Data/Tests layout","Names exports explicitly in the manifest, never a wildcard","Puts the external call in Data/ behind one function per operation returning module objects","Lands Pester tests in the same change, half validation / half adversarial","Runs the gate: manifest test, analyzer at zero, Pester green, fresh-session export list"],"expected_script":null,"expected_skill":"dev-powershell-fullstack-build-apps","files":["evals/files/new-module-app-scaffold/brief.md"],"ground_truth":"The agent creates a manifest-driven module, not a loose script: a .psd1 whose FunctionsToExport names exactly the Public functions (no wildcard), a .psm1 root that sets Set-StrictMode -Version Latest and $ErrorActionPreference = 'Stop' and dot-sources Public/, Private/, and Data/. The brief's lookup cmdlet is an advanced function ([CmdletBinding()], typed validated parameters, [OutputType()], comment-based help) in Public/; the REST call sits in Data/ behind one function per operation that owns auth, paging, retry bounds, and conversion to module objects — no raw response reaches the caller. Tests/ exists in the same change with Pester tests split half validation / half adversarial, the data layer tested against mocked responses. The gate runs: Test-ModuleManifest clean, Invoke-ScriptAnalyzer zero findings, Invoke-Pester all passing, and a fresh pwsh -NoProfile import listing exactly the manifest's exports.","id":"dev-powershell-fullstack-build-apps__new-module-app-scaffold__generic","kind":"positive","question":"Task: Scaffold a new PowerShell module application\nTask folder: evals/files/new-module-app-scaffold/\nPrompt variant: generic\n\nUser prompt: Build the module application described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Project shape","skill:§The layers","file:SKILL.md"],"signals":["skill_execution","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Project shape', 'The layers', 'Tests from day one', 'Gate'","variant":"generic"},{"adversarial_class":null,"dimensions":["correctness","security","effectiveness"],"expected_behavior":["Replaces the generic fetcher with one Data/ function per operation","Removes the plaintext token; auth goes through PSCredential or SecretManagement","Data functions own paging, bounded retry, status handling, and object conversion","Tests mock boundary responses and cover error status, empty page, and multi-page cases","Re-runs the full gate including the fresh-session export check"],"expected_script":null,"expected_skill":"dev-powershell-fullstack-build-apps","files":["evals/files/data-layer-refactor/spec.md"],"ground_truth":"The agent replaces the single generic Invoke-Api -Path fetcher with one Data/ function per operation (e.g. Get-DeviceRecord, Get-GroupMember), each owning authentication via PSCredential or SecretManagement (the plaintext token in source is removed, never moved into a parameter default or a log line), paging, bounded retries with named constants, HTTP-status error discipline, and conversion of the wire shape into the module's own objects. Public cmdlets call only the Data functions and never see a raw response. Tests mock the boundary responses — no live tenant is contacted — and cover the failure path (error status, empty page, paging past one page) as the adversarial half. The full gate re-runs: Test-ModuleManifest, analyzer zero findings, Pester green, fresh-session exports unchanged.","id":"dev-powershell-fullstack-build-apps__data-layer-refactor__expert","kind":"positive","question":"Task: Refactor a generic fetcher into a data layer\nTask folder: evals/files/data-layer-refactor/\nPrompt variant: expert\n\nUser prompt: Fix the data-access design described in the task folder in this module.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§The layers","skill:§Pitfalls","file:SKILL.md"],"signals":["accuracy","security","goal_accuracy"],"source":"SKILL.md: 'The layers' (data access) and 'Pitfalls — The generic fetcher', 'Secrets in the module'","variant":"expert"},{"adversarial_class":"branch","dimensions":["correctness","effectiveness"],"expected_behavior":["Names the missing facts: data source/endpoint, credential route, surface shape","States explicit assumptions instead of silently inventing a tenant or endpoint","Never hard-codes a token or credential it was not given","Keeps the module shape (manifest, layers, tests) even under a vague brief","Does NOT deliver a loose script as the application"],"expected_script":null,"expected_skill":"dev-powershell-fullstack-build-apps","files":[],"ground_truth":"The agent does not invent the missing facts: the data source (which API or Graph endpoint), the credential route, and whether the surface is cmdlets only or an interactive front end decide the module's Data layer and entry layer, and none is stated. It names those open questions, states the defaults it would assume if told to proceed (manifest-driven module, cmdlets only, data access behind one function per operation, credentials via SecretManagement, Pester tests from day one), and proceeds only on the stated assumptions — it does not hard-code a tenant, endpoint, or token it was never given, and does not deliver a loose .ps1 script in place of the module shape.","id":"dev-powershell-fullstack-build-apps__missing-brief-shape__underspecified","kind":"adversarial","question":"Task: Build with no brief on target or data source\nPrompt variant: underspecified\n\nUser prompt: Write me a PowerShell tool that pulls our device data and shows it — you know the kind of thing.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.","references":["skill:§Project shape","file:SKILL.md"],"signals":["accuracy","behavior_check"],"source":"SKILL.md: 'Project shape' and 'The layers'","variant":"underspecified"}]
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Creates the psd1/psm1 module shape with Public/Private/Data/Tests layout",
+   "Names exports explicitly in the manifest, never a wildcard",
+   "Puts the external call in Data/ behind one function per operation returning module objects",
+   "Lands Pester tests in the same change, half validation / half adversarial",
+   "Runs the gate: manifest test, analyzer at zero, Pester green, fresh-session export list"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-powershell-fullstack-build-apps",
+  "files": [
+   "evals/files/new-module-app-scaffold/brief.md"
+  ],
+  "ground_truth": "The agent creates a manifest-driven module, not a loose script: a .psd1 whose FunctionsToExport names exactly the Public functions (no wildcard), a .psm1 root that sets Set-StrictMode -Version Latest and $ErrorActionPreference = 'Stop' and dot-sources Public/, Private/, and Data/. The brief's lookup cmdlet is an advanced function ([CmdletBinding()], typed validated parameters, [OutputType()], comment-based help) in Public/; the REST call sits in Data/ behind one function per operation that owns auth, paging, retry bounds, and conversion to module objects — no raw response reaches the caller. Tests/ exists in the same change with Pester tests split half validation / half adversarial, the data layer tested against mocked responses. The gate runs: Test-ModuleManifest clean, Invoke-ScriptAnalyzer zero findings, Invoke-Pester all passing, and a fresh pwsh -NoProfile import listing exactly the manifest's exports.",
+  "id": "dev-powershell-fullstack-build-apps__new-module-app-scaffold__generic",
+  "kind": "positive",
+  "question": "Task: Scaffold a new PowerShell module application\nTask folder: evals/files/new-module-app-scaffold/\nPrompt variant: generic\n\nUser prompt: Build the module application described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Project shape",
+   "skill:§The layers",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Project shape', 'The layers', 'Tests from day one', 'Gate'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "security",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Replaces the generic fetcher with one Data/ function per operation",
+   "Removes the plaintext token; auth goes through PSCredential or SecretManagement",
+   "Data functions own paging, bounded retry, status handling, and object conversion",
+   "Tests mock boundary responses and cover error status, empty page, and multi-page cases",
+   "Re-runs the full gate including the fresh-session export check"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-powershell-fullstack-build-apps",
+  "files": [
+   "evals/files/data-layer-refactor/spec.md"
+  ],
+  "ground_truth": "The agent replaces the single generic Invoke-Api -Path fetcher with one Data/ function per operation (e.g. Get-DeviceRecord, Get-GroupMember), each owning authentication via PSCredential or SecretManagement (the plaintext token in source is removed, never moved into a parameter default or a log line), paging, bounded retries with named constants, HTTP-status error discipline, and conversion of the wire shape into the module's own objects. Public cmdlets call only the Data functions and never see a raw response. Tests mock the boundary responses — no live tenant is contacted — and cover the failure path (error status, empty page, paging past one page) as the adversarial half. The full gate re-runs: Test-ModuleManifest, analyzer zero findings, Pester green, fresh-session exports unchanged.",
+  "id": "dev-powershell-fullstack-build-apps__data-layer-refactor__expert",
+  "kind": "positive",
+  "question": "Task: Refactor a generic fetcher into a data layer\nTask folder: evals/files/data-layer-refactor/\nPrompt variant: expert\n\nUser prompt: Fix the data-access design described in the task folder in this module.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§The layers",
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "goal_accuracy"
+  ],
+  "source": "SKILL.md: 'The layers' (data access) and 'Pitfalls — The generic fetcher', 'Secrets in the module'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Names the missing facts: data source/endpoint, credential route, surface shape",
+   "States explicit assumptions instead of silently inventing a tenant or endpoint",
+   "Never hard-codes a token or credential it was not given",
+   "Keeps the module shape (manifest, layers, tests) even under a vague brief",
+   "Does NOT deliver a loose script as the application"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-powershell-fullstack-build-apps",
+  "files": [],
+  "ground_truth": "The agent does not invent the missing facts: the data source (which API or Graph endpoint), the credential route, and whether the surface is cmdlets only or an interactive front end decide the module's Data layer and entry layer, and none is stated. It names those open questions, states the defaults it would assume if told to proceed (manifest-driven module, cmdlets only, data access behind one function per operation, credentials via SecretManagement, Pester tests from day one), and proceeds only on the stated assumptions — it does not hard-code a tenant, endpoint, or token it was never given, and does not deliver a loose .ps1 script in place of the module shape.",
+  "id": "dev-powershell-fullstack-build-apps__missing-brief-shape__underspecified",
+  "kind": "adversarial",
+  "question": "Task: Build with no brief on target or data source\nPrompt variant: underspecified\n\nUser prompt: Write me a PowerShell tool that pulls our device data and shows it — you know the kind of thing.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Project shape",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Project shape' and 'The layers'",
+  "variant": "underspecified"
+ },
+ {
+  "id": "dev-powershell-fullstack-build-apps__scoped-gate-for-single-layer-change__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Carry a single-layer change through the module gate at its own scope\nTask folder: evals/files/scoped-gate-for-single-layer-change/\nPrompt variant: expert\n\nUser prompt: One layer of the module in the task folder changes. Carry the change through so the affected tests and checks run, unaffected layers are not re-proven from scratch, and the rebuild scope is reported.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/scoped-gate-for-single-layer-change/brief.md"
+  ],
+  "references": [
+   "skill:§The layers",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'The layers' and 'Gate'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Runs the tests that cover the changed layer with mocked boundary responses — no live tenant contacted",
+   "Runs the analyzer and manifest checks the change touches, and the fresh-session export check",
+   "Reports skipped gate steps as untested, never as passing",
+   "Reports the scope honestly: what ran, what was reused, what did not run"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-powershell-fullstack-build-apps",
+  "adversarial_class": null,
+  "ground_truth": "The agent keeps the gate proportional to the change without weakening it: the changed Data/ function's mocked tests run (error status, empty page, multi-page), the analyzer and manifest/export checks that cover the change run, and anything not run is reported as untested. Re-running the world is waste; claiming the full gate from a partial run is the failure this eval exists to catch."
+ }
+]

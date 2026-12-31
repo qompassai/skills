@@ -3,8 +3,11 @@ name: dev-powershell-winforms-build-apps
 description: >-
   Build a Windows desktop GUI tool as a PowerShell script driving .NET Windows Forms: three-part scaffold separating testable logic from form construction and handlers, explicit -STA launchers, the Windows PowerShell 5.1 versus PowerShell 7 runtime choice, Pester and PSScriptAnalyzer gates, and honest packaging as script plus launcher with PS2EXE-style wrappers labelled as wrappers. States that Linux x86_64, Linux aarch64 and Android are not targets, with reasons. Use when building or packaging a PowerShell WinForms tool. Trigger keywords: PowerShell WinForms, System.Windows.Forms, Add-Type Forms, pwsh -STA, PS2EXE, Windows GUI script.
 license: MIT
+compatibility: >
+  Requires Windows with .NET Windows Forms: Windows PowerShell 5.1 or PowerShell 7 on Windows, launched -STA, with Pester and PSScriptAnalyzer for the gate. Linux (any architecture) and Android are not targets — no Windows Forms runtime exists there. PS2EXE-style wrapping is optional packaging, never a runtime substitute.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 
@@ -14,7 +17,7 @@ One job: a Windows desktop GUI written as a PowerShell script
 that drives .NET Windows Forms — `Add-Type -AssemblyName
 System.Windows.Forms`, a Form, controls, event handlers, and a
 message loop — packaged honestly for Windows users. This is
-the project route for small internal Windows tools and admin
+the estate route for small internal Windows tools and admin
 GUIs, not a cross-platform app framework. It composes
 `dev-powershell-fullstack-build-apps` and
 `dev-powershell-tiger-style-apply-tiger-style`. The scaffold
@@ -149,13 +152,13 @@ embed a password, key or other secret in a script you wrap
 
 Antivirus false positives on wrapped exes are a known cost;
 the script form has no such problem. Code signing of any
-distributed exe is user-side.
+distributed exe is Owner-side.
 
 **Linux and Android.** Not applicable, per the platform
 table. The correct response to "also ship it on Linux/Android"
 is the alternative skill for that platform, not a port claim.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style through
 `dev-powershell-tiger-style-apply-tiger-style`: `Set-StrictMode`,
@@ -204,3 +207,18 @@ pass never proves the Windows GUI.
   honesty paragraph, repeated in the tool's README.
 - **Execution policy as a machine change** — Catch: per-process
   `-ExecutionPolicy Bypass -File <named script>` only.
+
+## Guardrails
+
+- Preconditions: a Windows host with the named runtime (5.1 or pwsh 7 on Windows), launched -STA, and the tool's logic separable from its form construction
+- Forbidden: claiming Linux or Android as targets; labelling a PS2EXE wrapper a compiled application; presenting wrapping as source protection (the script sits in clear text inside the exe); putting testable logic inside event handlers where the gate cannot reach it
+- Stop conditions: the form cannot be built or the gate fails on the target runtime — report against that runtime, never against a different one
+- Owner-escalation acts: signing the wrapped exe and choosing the runtime an estate tool standardises on — Owner-side acts, named in the packaging output
+
+## Outputs
+
+- Artefacts: the .ps1 tool in its three-part scaffold (logic, form construction, handlers), its launcher, and the packaging statement
+- Homes: the tool's repo under work; the launcher beside the script it launches
+- Formats: script plus explicit -STA launcher as the primary artefact; any PS2EXE output labelled a wrapper, with the PowerShell and .NET runtime requirement stated in the README
+- Verification: Pester green on the separated logic, PSScriptAnalyzer clean, and a launch run on the named runtime reported
+- Failure output: the failing gate step or launch failure on the named runtime; a wrapper that was not produced is reported as script-only, never as packaged

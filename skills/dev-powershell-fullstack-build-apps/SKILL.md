@@ -1,7 +1,7 @@
 ---
 name: dev-powershell-fullstack-build-apps
 description: >-
-  Build full-stack PowerShell module applications in the project idiom:
+  Build full-stack PowerShell module applications in the estate idiom:
   a manifest-driven module (psd1/psm1, Public/Private layout) with
   advanced-function cmdlets at the entry layer, a domain layer of pure
   functions, a data-access layer wrapping REST and Microsoft Graph calls
@@ -13,13 +13,16 @@ description: >-
   once. Trigger keywords: PowerShell module, psd1, psm1, advanced
   function, Invoke-RestMethod, Microsoft Graph, module packaging, InTUI.
 license: MIT
+compatibility: >
+  Requires PowerShell 7 (pwsh) for development and the gate, Pester 5 and PSScriptAnalyzer available, and — for data layers — the target API's auth route named (PSCredential or SecretManagement). Windows PowerShell 5.1 compatibility is a per-module decision, stated in the manifest, never assumed.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# PowerShell full-stack — module applications, project shape
+# PowerShell full-stack — module applications, estate shape
 
-One job: a PowerShell application in this project is a **module**, not a
+One job: a PowerShell application in this estate is a **module**, not a
 loose script — a manifest, layered functions, a data-access layer that
 owns every external call, packaging that another machine can install,
 and Pester tests present from the first commit. This is the shape of
@@ -79,7 +82,7 @@ each test is written.
    discipline for HTTP status, and conversion of the wire shape into
    the module's own objects. Callers above this layer never see a raw
    response. Execution policy is not a security boundary and is never
-   cited as one; deployed modules are signed where the target project
+   cited as one; deployed modules are signed where the target estate
    requires it.
 
 ## Tests from day one
@@ -97,7 +100,7 @@ layer with no tests is not a layer, it is a hope.
 - `build.ps1` runs, in order, each step bounded and failing the build
   on any finding: `Test-ModuleManifest`, PSScriptAnalyzer at zero
   findings, `Invoke-Formatter` check, the full Pester suite, then
-  packaging (`Publish-Module` to the project's internal repository, or
+  packaging (`Publish-Module` to the estate's internal repository, or
   a versioned zip of the module folder where no repository exists).
 - The packaged module installs clean on a fresh `pwsh -NoProfile`
   session: no profile state, no undeclared module dependencies
@@ -141,3 +144,18 @@ front end.
 - **Tests at the end** — a module "finished" before `Tests/` exists
   gets tests that ratify its bugs. Catch: tests land with each
   function, per the TDD skill when the work is test-led.
+
+## Guardrails
+
+- Preconditions: an application to build as a module, with its data source and credential route named or explicitly assumed on the record
+- Forbidden: delivering a loose .ps1 script as the application; wildcard FunctionsToExport; a generic Invoke-Api fetcher reaching callers with raw responses; a plaintext token in source, a parameter default, or a log line
+- Stop conditions: a gate step fails (manifest test, analyzer, Pester, fresh-session exports) — the module does not count until the full gate passes
+- Owner-escalation acts: inventing a tenant, endpoint, or credential the brief never gave — the missing facts are named and escalated, never fabricated
+
+## Outputs
+
+- Artefacts: one manifest-driven module: psd1/psm1, Public/Private/Data/Tests layout, and the gate report
+- Homes: the module repo under work; packaging targets the internal repository the estate names
+- Formats: advanced-function cmdlets at the entry layer, pure domain functions, one Data/ function per external operation returning module objects, Pester tests from day one (half validation, half adversarial)
+- Verification: Test-ModuleManifest clean, Invoke-ScriptAnalyzer zero findings, Invoke-Pester green, and a fresh pwsh -NoProfile import listing exactly the manifest's exports
+- Failure output: the failing gate step and its output; exports that differ from the manifest are reported as the defect, not trimmed silently

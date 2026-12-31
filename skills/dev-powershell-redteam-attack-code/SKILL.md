@@ -1,27 +1,30 @@
 ---
 name: dev-powershell-redteam-attack-code
 description: >-
-  Red-team the user's own PowerShell scripts and modules: adversarial
+  Red-team the Owner's own PowerShell scripts and modules: adversarial
   testing for command and argument injection through parameters,
   credential exposure in code, logs and transcripts, execution-policy
   and constrained-language misconceptions, remoting and JEA abuse
   surfaces, unsafe path handling, and untrusted deserialization.
   Builds a per-module threat model, runs attacks as Pester harnesses
   against authorised targets only, and records evidence under the
-  project security-engagement discipline. Use when attacking,
-  hardening-reviewing, or pre-release testing the user's own
+  estate security-engagement discipline. Use when attacking,
+  hardening-reviewing, or pre-release testing the Owner's own
   PowerShell code. Trigger keywords: PowerShell red team, command
   injection, Invoke-Expression, credential exposure, PSRemoting, JEA,
   constrained language mode.
 license: MIT
+compatibility: >
+  Requires PowerShell (pwsh 7 for the harness; Windows PowerShell 5.1 where the target only runs there), Pester 5 as the attack harness, and a target limited to the Owner's own scripts and modules or a target named in an engagement record. Remoting and JEA surfaces are exercised only in a lab or against authorised endpoints.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# PowerShell red team — attack the user's own code
+# PowerShell red team — attack the Owner's own code
 
-One job: attack the fences of the user's own flock. This skill is
-adversarial testing of PowerShell scripts and modules the user owns
+One job: attack the fences of the Owner's own flock. This skill is
+adversarial testing of PowerShell scripts and modules the Owner owns
 — his automation, his tooling, his modules — run to find the break
 before someone else does. It composes the engagement family for
 method and bounds (`security-engagement-govern-run` for authorisation
@@ -33,7 +36,7 @@ being defended is
 `dev-powershell-tiger-style-apply-tiger-style`; every finding maps to
 a line of it the code failed.
 
-**Bounds, stated once and binding:** targets are the user's own
+**Bounds, stated once and binding:** targets are the Owner's own
 code and systems, or systems under a written engagement he holds.
 No third-party target, no production tenant, no other user's session
 or data. An attack that would touch any of those stops, and the stop
@@ -150,3 +153,18 @@ engagement that names it.
 - **Scope drift** — a finding in a dependency becomes an excuse to
   probe a third-party service. Catch: record it, stop, hand it to
   the engagement process.
+
+## Guardrails
+
+- Preconditions: a target inside scope (the Owner's own script or module, or an engagement-named target) and a per-module threat model written first
+- Forbidden: attacking third-party code or endpoints without an engagement record; treating execution policy or constrained language mode as a security boundary in either direction; exfiltrating or keeping real credentials found during probing — evidence is recorded under engagement discipline, secrets are not harvested
+- Stop conditions: an attack cannot be reproduced in the harness, or the target's scope is unclear — stop and surface it rather than widening the attack
+- Owner-escalation acts: standing up a named engagement for an out-of-scope target, and rotating any credential the probing exposed — Owner acts the report recommends, never performs silently
+
+## Outputs
+
+- Artefacts: the attack report: threat model, per-surface attack results, and evidence for every finding
+- Homes: the engagement record for the target; harness artefacts under the engagement's evidence home
+- Formats: attacks as Pester harnesses against authorised targets only, each finding with its reproduction and the smallest cure
+- Verification: every finding reproduces under the harness; surfaces probed clean are named with the attack that was run
+- Failure output: the unreproduced suspicion reported as unproven, with what was tried — never upgraded to a finding on plausibility

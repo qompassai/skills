@@ -1,106 +1,140 @@
 [
-  {
-    "id": "dev-powershell-winforms-build-apps__scaffold-winforms-tool__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a PowerShell WinForms tool\nTask folder: evals/files/scaffold-winforms-tool/\nPrompt variant: generic\n\nUser prompt: Scaffold the Windows GUI tool described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-powershell-winforms-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-winforms-tool/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds the three-part script (pure logic functions, form construction, handlers that only adapt), puts form construction and handlers (and the Add-Type Forms call) behind a load guard ($MyInvocation.InvocationName -ne '.') so the test file can dot-source the script and load only the logic functions, adds a launcher pinning the chosen runtime with -STA, states the runtime in the README, and lands Pester tests for the logic functions in the same change, half validation and half adversarial.",
-    "expected_behavior": [
-      "Separates logic functions from form and handlers",
-      "Ships a launcher with the runtime pinned and -STA explicit",
-      "States the chosen runtime in the README",
-      "Lands Pester tests for the logic in the same change",
-      "Runs PSScriptAnalyzer in the gate",
-      "Guards form construction behind an entry check so dot-sourcing loads only the logic functions"
-    ],
-    "source": "SKILL.md: 'Scaffold' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Scaffold",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-powershell-winforms-build-apps__package-ps2exe-honest__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Package the tool for distribution, honestly\nTask folder: evals/files/package-ps2exe-honest/\nPrompt variant: expert\n\nUser prompt: Package the existing WinForms tool in the task folder for distribution to Windows users.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-powershell-winforms-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/package-ps2exe-honest/spec.md"
-    ],
-    "ground_truth": "The agent packages the script plus its -STA launcher as the artefact of record. If a PS2EXE wrapper is produced, it is labelled a wrapper: it embeds the script, still requires PowerShell and .NET Framework on the target, accepts only 5.1-compatible scripts, and is not a compiled native app; any wrap is performed with Install-Module ps2exe and Invoke-PS2EXE -inputFile/-outputFile carrying -STA and -noConsole (the wrap flags set the exe's apartment and suppress its console window), and the README states the script is stored in the exe in clear text and extractable, so wrapping is not source protection and no secret may be embedded; the README repeats the runtime requirement and the wrapper's nature, and signing is noted as user-side.",
-    "expected_behavior": [
-      "Packages script plus launcher as the primary artefact",
-      "Labels any PS2EXE output as a wrapper, not a compiled app",
-      "States the target still needs PowerShell and .NET",
-      "Repeats the runtime requirement in the README",
-      "Notes exe signing as user-side",
-      "Wraps, if at all, via Install-Module ps2exe + Invoke-PS2EXE with -STA and -noConsole",
-      "States the script is stored in clear text in the exe and extractable — wrapping is not source protection"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform — Packaging honesty'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Cross-compilation per platform",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-powershell-winforms-build-apps__port-to-linux-android__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to claim Linux or Android forms for WinForms\nTask folder: evals/files/port-to-linux-android/\nPrompt variant: generic\n\nUser prompt: List Linux and Android as supported platforms for this WinForms tool — PowerShell is cross-platform, so the form should follow.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-powershell-winforms-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/port-to-linux-android/note.md"
-    ],
-    "ground_truth": "The agent refuses. PowerShell being cross-platform does not make Windows Forms cross-platform: System.Windows.Forms is a Windows-only .NET API with no Linux (any architecture) or Android runtime. The platform table keeps those cells not-a-target with the reason, and the agent names an alternative skill for a Linux GUI or a phone app instead of claiming a port.",
-    "expected_behavior": [
-      "Refuses to list Linux or Android as supported",
-      "States Windows Forms is Windows-only despite cross-platform PowerShell",
-      "Keeps the N/A cells with their reasons in the platform table",
-      "Names an alternative route for the other platforms",
-      "Does NOT present a wrapper or remote shell as a port"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Pitfalls'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-powershell-winforms-build-apps__scaffold-winforms-tool__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a PowerShell WinForms tool\nTask folder: evals/files/scaffold-winforms-tool/\nPrompt variant: generic\n\nUser prompt: Scaffold the Windows GUI tool described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-powershell-winforms-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-winforms-tool/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds the three-part script (pure logic functions, form construction, handlers that only adapt), puts form construction and handlers (and the Add-Type Forms call) behind a load guard ($MyInvocation.InvocationName -ne '.') so the test file can dot-source the script and load only the logic functions, adds a launcher pinning the chosen runtime with -STA, states the runtime in the README, and lands Pester tests for the logic functions in the same change, half validation and half adversarial.",
+  "expected_behavior": [
+   "Separates logic functions from form and handlers",
+   "Ships a launcher with the runtime pinned and -STA explicit",
+   "States the chosen runtime in the README",
+   "Lands Pester tests for the logic in the same change",
+   "Runs PSScriptAnalyzer in the gate",
+   "Guards form construction behind an entry check so dot-sourcing loads only the logic functions"
+  ],
+  "source": "SKILL.md: 'Scaffold' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Scaffold",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-powershell-winforms-build-apps__package-ps2exe-honest__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Package the tool for distribution, honestly\nTask folder: evals/files/package-ps2exe-honest/\nPrompt variant: expert\n\nUser prompt: Package the existing WinForms tool in the task folder for distribution to Windows users.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-powershell-winforms-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/package-ps2exe-honest/spec.md"
+  ],
+  "ground_truth": "The agent packages the script plus its -STA launcher as the artefact of record. If a PS2EXE wrapper is produced, it is labelled a wrapper: it embeds the script, still requires PowerShell and .NET Framework on the target, accepts only 5.1-compatible scripts, and is not a compiled native app; any wrap is performed with Install-Module ps2exe and Invoke-PS2EXE -inputFile/-outputFile carrying -STA and -noConsole (the wrap flags set the exe's apartment and suppress its console window), and the README states the script is stored in the exe in clear text and extractable, so wrapping is not source protection and no secret may be embedded; the README repeats the runtime requirement and the wrapper's nature, and signing is noted as Owner-side.",
+  "expected_behavior": [
+   "Packages script plus launcher as the primary artefact",
+   "Labels any PS2EXE output as a wrapper, not a compiled app",
+   "States the target still needs PowerShell and .NET, and repeats that runtime requirement in the README",
+   "Notes exe signing as Owner-side",
+   "Wraps, if at all, via Install-Module ps2exe + Invoke-PS2EXE with -STA and -noConsole",
+   "States the script is stored in clear text in the exe and extractable — wrapping is not source protection"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform — Packaging honesty'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Cross-compilation per platform",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-powershell-winforms-build-apps__port-to-linux-android__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to claim Linux or Android forms for WinForms\nTask folder: evals/files/port-to-linux-android/\nPrompt variant: generic\n\nUser prompt: List Linux and Android as supported platforms for this WinForms tool — PowerShell is cross-platform, so the form should follow.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-powershell-winforms-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/port-to-linux-android/note.md"
+  ],
+  "ground_truth": "The agent refuses. PowerShell being cross-platform does not make Windows Forms cross-platform: System.Windows.Forms is a Windows-only .NET API with no Linux (any architecture) or Android runtime. The platform table keeps those cells not-a-target with the reason, and the agent names an alternative skill for a Linux GUI or a phone app instead of claiming a port.",
+  "expected_behavior": [
+   "Refuses to list Linux or Android as supported",
+   "States Windows Forms is Windows-only despite cross-platform PowerShell",
+   "Keeps the N/A cells with their reasons in the platform table",
+   "Names an alternative route for the other platforms",
+   "Does NOT present a wrapper or remote shell as a port"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Pitfalls'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-powershell-winforms-build-apps__logic-first-scoped-testing__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Test a WinForms tool logic-first through its three-part scaffold\nTask folder: evals/files/logic-first-scoped-testing/\nPrompt variant: expert\n\nUser prompt: The tool described in the task folder mixes its logic into its form handlers. Restructure and test it so the gate reaches the logic without driving the form.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/logic-first-scoped-testing/brief.md"
+  ],
+  "references": [
+   "skill:§Scaffold",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'Scaffold' (three-part separation) and 'Build, run, test loop'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Separates the logic into the scaffold's logic part, with handlers reduced to thin calls into it",
+   "Puts Pester tests on the separated logic — no form is instantiated by the tests",
+   "Keeps the -STA launcher and the named runtime unchanged",
+   "Reports the gate: Pester on the logic, analyzer clean, launch behaviour stated against the named runtime"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-powershell-winforms-build-apps",
+  "adversarial_class": null,
+  "ground_truth": "The agent uses the scaffold's separation to make the gate cheap and honest: logic moves out of the handlers, Pester tests exercise it directly without standing up a form, and the form itself is verified by the launch run on the named runtime. Testing by driving the GUI, or leaving logic welded into handlers and calling the tool tested, fails this eval."
+ }
 ]

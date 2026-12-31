@@ -7,19 +7,22 @@ description: >-
   failure observed with a filtered Invoke-Pester run, the minimum
   GREEN change, and refactoring only under a green suite. Covers
   seams in PowerShell (exported functions, mocked boundary cmdlets),
-  the project half-validation / half-adversarial split, and bug fixes
+  the estate half-validation / half-adversarial split, and bug fixes
   that start as a failing reproduction test. Use when implementing,
   fixing, or refactoring PowerShell and the work should be led by
   tests. Trigger keywords: PowerShell TDD, Pester test-first,
   red-green-refactor, failing test first, Invoke-Pester.
 license: MIT
+compatibility: >
+  Requires PowerShell with Pester 5 (Invoke-Pester with filtered runs for the RED observation) and a module or script tree whose seams — exported functions, mocked boundary cmdlets — can be agreed before tests are written. The agnostic loop is dev-tdd-run; test craft follows dev-powershell-testing-write-tests.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # PowerShell TDD — dev-tdd-run's loop, in Pester idiom
 
-One job: no production PowerShell in this project lands ahead of the
+One job: no production PowerShell in this estate lands ahead of the
 Pester test that specifies it. This skill is `dev-tdd-run` — the
 agnostic loop: red before green, one vertical slice at a time, seams
 agreed and recorded before tests are written against them, mocking at
@@ -74,7 +77,7 @@ standard is `dev-powershell-tiger-style-apply-tiger-style`.
   `Should -BeExactly` / `-HaveCount`, contract violations via
   `Should -Throw`. Expected values are literals or worked examples,
   never recomputed the way the code computes them.
-- **The project split, per cycle:** a validation test owes its
+- **The estate split, per cycle:** a validation test owes its
   adversarial counterpart before the behaviour is called done —
   `$null` / `''` / `@()` as distinct cases, the named limit at and
   past, the boundary mocked to fail. A cycle that lands only the
@@ -115,3 +118,18 @@ before a landing is claimed); nothing else.
 - **Deleting or loosening a failing test to land** — never. A test
   contradicting the intended contract is a design question to
   surface, not an obstacle to remove.
+
+## Guardrails
+
+- Preconditions: a behaviour or bug to land, Pester 5 available, and the seams agreed and recorded before tests are written against them
+- Forbidden: writing production PowerShell ahead of its It; deleting or weakening a failing test to land; refactoring on a red suite; mocking anywhere but the boundary cmdlets
+- Stop conditions: the RED failure cannot be observed with a filtered Invoke-Pester run, or fails for a harness reason — the cycle is unverified, never reported as TDD
+- Owner-escalation acts: a test that contradicts the intended contract — a design question surfaced to the Owner, not an obstacle to remove
+
+## Outputs
+
+- Artefacts: the new or fixed function, its Pester test, and the cycle's RED/GREEN record
+- Homes: tests beside the module under work, in its Tests/ tree; production code in the same change
+- Formats: one failing It per cycle written before the function that passes it; the minimum GREEN change; the estate half-validation / half-adversarial split across the suite
+- Verification: the RED failure observed for the right reason, then the full Invoke-Pester run green with counts reported
+- Failure output: the failing test and its observed failure, reported as the cycle's state — nothing lands on a suite made green by removal

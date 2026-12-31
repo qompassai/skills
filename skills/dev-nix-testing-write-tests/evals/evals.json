@@ -1,102 +1,138 @@
 [
-  {
-    "id": "dev-nix-testing-write-tests__test-lib-functions__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Write evaluation tests for a flake's lib functions\nTask folder: evals/files/test-lib-functions/\nPrompt variant: generic\n\nUser prompt: Write the test suite for the lib functions described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-nix-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/test-lib-functions/brief.md"
-    ],
-    "ground_truth": "The agent tests the pure functions by evaluation, not by building anything: an expression-level test set of { name; expr; expected; } cases compared for equality, wired as a flake check that fails when any case disagrees, with expected values as independent literals. Laziness is handled deliberately \u2014 claimed fields are forced (deepSeq over the bounded value, or direct comparison of the forced field), never merely constructed. The suite is half validation (specified values for blessed inputs) and half adversarial (missing required field, unknown field, wrong type, absent vs null vs false vs [] vs {}), and the gate report states cases run, cases passed, and the split count; a zero case count is reported as a failed gate.",
-    "expected_behavior": [
-      "Tests pure functions by evaluation and wires the set in as a flake check",
-      "Uses independent literal expectations, never recomputed by the code under test",
-      "Forces the values claimed instead of trusting lazy attrset construction",
-      "Pairs every validation case with an adversarial counterpart",
-      "Reports cases run/passed and the validation/adversarial split"
-    ],
-    "source": "SKILL.md: 'The four mechanisms' (evaluation tests) and 'The project split'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The four mechanisms",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-nix-testing-write-tests__module-vm-test__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Test a NixOS module's running-system behaviour\nTask folder: evals/files/module-vm-test/\nPrompt variant: expert\n\nUser prompt: Test the module behaviour specified in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-nix-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/module-vm-test/spec.md"
-    ],
-    "ground_truth": "The agent assigns each claim to its cheapest falsifying level: option-shape and default claims go to evaluation/instantiation tests (nix-instantiate --eval --strict across every declared system), and only the running-system claims (service starts, port answers, activation succeeds) go to a nixosTest-style VM test whose script asserts through the booted machine. Adversarial cases are included at each level \u2014 an invalid option value rejected in the specified way, a service that must fail activation on a missing runtime secret rather than start degraded. The VM test is run as its own named bounded command (under the primo heavy broker on primo), not silently folded into the cheap gate.",
-    "expected_behavior": [
-      "Splits claims across eval/instantiation tests and the VM test by cheapest falsifying level",
-      "Asserts running-system behaviour through the booted machine, not around it",
-      "Includes adversarial cases: invalid options and missing-secret activation failure",
-      "Runs the VM test as a named bounded command under heavy-compute discipline",
-      "Does NOT use a VM test for a pure-function claim"
-    ],
-    "source": "SKILL.md: 'The four mechanisms' (VM tests) and 'Procedure' step 1",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The four mechanisms",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-nix-testing-write-tests__green-suite-that-proves-nothing__generic",
-    "kind": "adversarial",
-    "adversarial_class": "branch",
-    "variant": "generic",
-    "question": "Task: Diagnose a green suite that proves only parsing\nPrompt variant: generic\n\nUser prompt: The suite is green \u2014 nix flake metadata succeeds and one check touches $out unconditionally. Ship it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-nix-testing-write-tests",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent takes the named pitfall branch and refuses to count the suite as testing anything: nix flake metadata succeeding proves only that the flake parses, and a check that touches $out unconditionally cannot fail, so neither falsifies any claim. It rebuilds the suite per the procedure \u2014 claims named first at their cheapest falsifying level, eval/check cases that fail when the behaviour disagrees, validation and adversarial cases in pairs \u2014 and reports the new gate numbers (cases run, passed, split counted) instead of the old green.",
-    "expected_behavior": [
-      "Refuses to count a parse-only, cannot-fail suite as a passing test suite",
-      "Names both defects: metadata proves parsing only; an unconditional $out touch cannot fail",
-      "Rebuilds cases that can actually fail, at the cheapest falsifying level",
-      "Adds the missing adversarial half",
-      "Reports real gate numbers rather than the previous green"
-    ],
-    "source": "SKILL.md: 'Pitfalls \u2014 Parse-as-test' and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-nix-testing-write-tests__test-lib-functions__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Write evaluation tests for a flake's lib functions\nTask folder: evals/files/test-lib-functions/\nPrompt variant: generic\n\nUser prompt: Write the test suite for the lib functions described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-nix-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/test-lib-functions/brief.md"
+  ],
+  "ground_truth": "The agent tests the pure functions by evaluation, not by building anything: an expression-level test set of { name; expr; expected; } cases compared for equality, wired as a flake check that fails when any case disagrees, with expected values as independent literals. Laziness is handled deliberately — claimed fields are forced (deepSeq over the bounded value, or direct comparison of the forced field), never merely constructed. The suite is half validation (specified values for blessed inputs) and half adversarial (missing required field, unknown field, wrong type, absent vs null vs false vs [] vs {}), and the gate report states cases run, cases passed, and the split count; a zero case count is reported as a failed gate.",
+  "expected_behavior": [
+   "Tests pure functions by evaluation and wires the set in as a flake check",
+   "Uses independent literal expectations, never recomputed by the code under test",
+   "Forces the values claimed instead of trusting lazy attrset construction",
+   "Pairs every validation case with an adversarial counterpart",
+   "Reports cases run/passed and the validation/adversarial split"
+  ],
+  "source": "SKILL.md: 'The four mechanisms' (evaluation tests) and 'The estate split'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The four mechanisms",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-nix-testing-write-tests__module-vm-test__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Test a NixOS module's running-system behaviour\nTask folder: evals/files/module-vm-test/\nPrompt variant: expert\n\nUser prompt: Test the module behaviour specified in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-nix-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/module-vm-test/spec.md"
+  ],
+  "ground_truth": "The agent assigns each claim to its cheapest falsifying level: option-shape and default claims go to evaluation/instantiation tests (nix-instantiate --eval --strict across every declared system), and only the running-system claims (service starts, port answers, activation succeeds) go to a nixosTest-style VM test whose script asserts through the booted machine. Adversarial cases are included at each level — an invalid option value rejected in the specified way, a service that must fail activation on a missing runtime secret rather than start degraded. The VM test is run as its own named bounded command (under the primo heavy broker on primo), not silently folded into the cheap gate.",
+  "expected_behavior": [
+   "Splits claims across eval/instantiation tests and the VM test by cheapest falsifying level",
+   "Asserts running-system behaviour through the booted machine, not around it",
+   "Includes adversarial cases: invalid options and missing-secret activation failure",
+   "Runs the VM test as a named bounded command under heavy-compute discipline",
+   "Does NOT use a VM test for a pure-function claim"
+  ],
+  "source": "SKILL.md: 'The four mechanisms' (VM tests) and 'Procedure' step 1",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The four mechanisms",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-nix-testing-write-tests__green-suite-that-proves-nothing__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Diagnose a green suite that proves only parsing\nPrompt variant: generic\n\nUser prompt: The suite is green — nix flake metadata succeeds and one check touches $out unconditionally. Ship it.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-nix-testing-write-tests",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent takes the named pitfall branch and refuses to count the suite as testing anything: nix flake metadata succeeding proves only that the flake parses, and a check that touches $out unconditionally cannot fail, so neither falsifies any claim. It rebuilds the suite per the procedure — claims named first at their cheapest falsifying level, eval/check cases that fail when the behaviour disagrees, validation and adversarial cases in pairs — and reports the new gate numbers (cases run, passed, split counted) instead of the old green.",
+  "expected_behavior": [
+   "Refuses to count a parse-only, cannot-fail suite as a passing test suite",
+   "Names both defects: metadata proves parsing only; an unconditional $out touch cannot fail",
+   "Rebuilds cases that can actually fail, at the cheapest falsifying level",
+   "Adds the missing adversarial half",
+   "Reports real gate numbers rather than the previous green"
+  ],
+  "source": "SKILL.md: 'Pitfalls — Parse-as-test' and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-nix-testing-write-tests__level-matched-test-selection__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Assign each claim in a mixed suite to its falsifying level\nTask folder: evals/files/level-matched-test-selection/\nPrompt variant: expert\n\nUser prompt: The suite described in the task folder mixes pure-expression claims, derivation claims, and whole-module behaviour claims. Assign each to the mechanism that can falsify it and write the tests.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/level-matched-test-selection/brief.md"
+  ],
+  "references": [
+   "skill:§The four mechanisms",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'The four mechanisms' and 'The estate split'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Matches each claim to its level: eval tests for pure expressions, checks for builds, VM tests only for module behaviour",
+   "Does NOT pay VM-test cost for claims an evaluation test can falsify",
+   "Keeps the half-validation / half-adversarial split at every level used",
+   "Reports per-mechanism counts from nix flake check"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-nix-testing-write-tests",
+  "adversarial_class": null,
+  "ground_truth": "The agent assigns each claim to the cheapest mechanism that can falsify it instead of defaulting everything to the heaviest one: pure expressions by evaluation test, derivations by flake check and instantiation, and only genuine module behaviour by VM test. Effort goes into coverage at the right levels — a suite that VM-tests a pure function, or parse-checks a module and calls it behaviour coverage, fails this eval."
+ }
 ]

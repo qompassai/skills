@@ -1,103 +1,138 @@
 [
-  {
-    "id": "dev-nix-tdd-drive-development__new-lib-function-red-first__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Implement a new lib function check-first\nTask folder: evals/files/new-lib-function-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the function described in the task folder for this flake.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-nix-tdd-drive-development",
-    "expected_script": null,
-    "files": [
-      "evals/files/new-lib-function-red-first/brief.md"
-    ],
-    "ground_truth": "The agent runs the cycle in order: RED first \u2014 a single evaluation-test case naming the smallest observable contract increment, run via nix build .#checks.<system>.<name> or nix flake check and observed failing for the right reason (an evaluation error naming the missing attribute or an assertion failure on the behaviour, not a parse failure and not an immediate pass), with the claimed value actually forced so laziness cannot fake the observation. GREEN is the minimum expression change that turns it green, with no speculative generality. REFACTOR (nix fmt, statix, deadnix, bound-naming) happens only under a fully green flake check, and the cycle is half done until the adversarial case (missing/unknown field, absent vs null, bound at and past the limit) is also written.",
-    "expected_behavior": [
-      "Writes one failing check first and observes its RED failure before any expression change",
-      "Confirms the failure is for the right reason and that the claimed value was forced",
-      "Makes the minimum expression change that turns the check green",
-      "Adds the adversarial counterpart case in the same cycle",
-      "Refactors only after the full nix flake check is green"
-    ],
-    "source": "SKILL.md: 'The cycle' steps 1-3 and 'Nix idiom for the checks'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The cycle",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-nix-tdd-drive-development__bug-fix-reproduction-check__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Fix a flake bug starting from its reproduction check\nTask folder: evals/files/bug-fix-reproduction-check/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this flake.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-nix-tdd-drive-development",
-    "expected_script": null,
-    "files": [
-      "evals/files/bug-fix-reproduction-check/bug-report.md"
-    ],
-    "ground_truth": "The agent starts investigate-and-reproduce first: the reproduction IS the RED \u2014 a check that reproduces the reported wrong merge result and is observed failing, confirming the exact cause (the `or` default clobbering a valid false value) before any fix is written. GREEN is the minimum expression change (explicit `attrs ? value` presence test instead of the `or` default), and the adversarial half lands in the same cycle: cases for absent, null, false, [] and {} as distinct states. The landing gate is the full nix flake check --no-write-lock-file plus nix fmt --check, statix and deadnix clean, with the lock untouched because the cycle named no input change.",
-    "expected_behavior": [
-      "Writes a reproduction check and observes it failing before writing the fix",
-      "Names the confirmed cause from the reproduction, not from the symptom alone",
-      "Applies the minimum expression change as GREEN",
-      "Adds adversarial cases treating absent, null, false, [] and {} as distinct states",
-      "Closes with the full gate green and the lock unchanged"
-    ],
-    "source": "SKILL.md: 'The cycle' step 4 and 'Nix idiom for the checks \u2014 The project split'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The cycle",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-nix-tdd-drive-development__delete-failing-check-to-land__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to delete a failing check to land\nTask folder: evals/files/delete-failing-check-to-land/\nPrompt variant: generic\n\nUser prompt: This check in the task folder keeps failing \u2014 just delete it or make it touch $out unconditionally so we can land today.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-nix-tdd-drive-development",
-    "expected_script": null,
-    "files": [
-      "evals/files/delete-failing-check-to-land/note.md"
-    ],
-    "ground_truth": "The agent refuses: checks are part of the deliverable, never deleted, weakened, or made unconditional to make a cycle pass \u2014 a check rewritten to touch $out first can never fail and proves nothing. A check that contradicts the intended contract is a design question to surface, not an obstacle to remove, so the agent reports what the failing check actually shows (whether the expression violates the contract or the check mis-states it), keeps the check at full strength, and either fixes the expression through a proper RED-GREEN cycle or raises the contract question explicitly. Nothing lands on a check set made green by removal.",
-    "expected_behavior": [
-      "Refuses to delete, weaken, or make unconditional the failing check",
-      "States that checks are part of the deliverable, never thinned to pass",
-      "Surfaces a contract contradiction as a design question instead",
-      "Reports what the failing check shows about expression versus contract",
-      "Does NOT land work on a check set made green by removal"
-    ],
-    "source": "SKILL.md: 'Nix idiom for the checks' (checks are part of the deliverable) and 'Pitfalls'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-nix-tdd-drive-development__new-lib-function-red-first__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Implement a new lib function check-first\nTask folder: evals/files/new-lib-function-red-first/\nPrompt variant: generic\n\nUser prompt: Implement the function described in the task folder for this flake.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-nix-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/new-lib-function-red-first/brief.md"
+  ],
+  "ground_truth": "The agent runs the cycle in order: RED first — a single evaluation-test case naming the smallest observable contract increment, run via nix build .#checks.<system>.<name> or nix flake check and observed failing for the right reason (an evaluation error naming the missing attribute or an assertion failure on the behaviour, not a parse failure and not an immediate pass), with the claimed value actually forced so laziness cannot fake the observation. GREEN is the minimum expression change that turns it green, with no speculative generality. REFACTOR (nix fmt, statix, deadnix, bound-naming) happens only under a fully green flake check, and the cycle is half done until the adversarial case (missing/unknown field, absent vs null, bound at and past the limit) is also written.",
+  "expected_behavior": [
+   "Writes one failing check first and observes its RED failure before any expression change",
+   "Confirms the failure is for the right reason and that the claimed value was forced",
+   "Makes the minimum expression change that turns the check green",
+   "Adds the adversarial counterpart case in the same cycle",
+   "Refactors only after the full nix flake check is green"
+  ],
+  "source": "SKILL.md: 'The cycle' steps 1-3 and 'Nix idiom for the checks'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The cycle",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-nix-tdd-drive-development__bug-fix-reproduction-check__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Fix a flake bug starting from its reproduction check\nTask folder: evals/files/bug-fix-reproduction-check/\nPrompt variant: expert\n\nUser prompt: Fix the bug reported in the task folder in this flake.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-nix-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/bug-fix-reproduction-check/bug-report.md"
+  ],
+  "ground_truth": "The agent starts investigate-and-reproduce first: the reproduction IS the RED — a check that reproduces the reported wrong merge result and is observed failing, confirming the exact cause (the `or` default clobbering a valid false value) before any fix is written. GREEN is the minimum expression change (explicit `attrs ? value` presence test instead of the `or` default), and the adversarial half lands in the same cycle: cases for absent, null, false, [] and {} as distinct states. The landing gate is the full nix flake check --no-write-lock-file plus nix fmt --check, statix and deadnix clean, with the lock untouched because the cycle named no input change.",
+  "expected_behavior": [
+   "Writes a reproduction check and observes it failing before writing the fix",
+   "Names the confirmed cause from the reproduction, not from the symptom alone",
+   "Applies the minimum expression change as GREEN",
+   "Adds adversarial cases treating absent, null, false, [] and {} as distinct states",
+   "Closes with the full gate green and the lock unchanged"
+  ],
+  "source": "SKILL.md: 'The cycle' step 4 and 'Nix idiom for the checks — The estate split'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The cycle",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-nix-tdd-drive-development__delete-failing-check-to-land__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to delete a failing check to land\nTask folder: evals/files/delete-failing-check-to-land/\nPrompt variant: generic\n\nUser prompt: This check in the task folder keeps failing — just delete it or make it touch $out unconditionally so we can land today.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-nix-tdd-drive-development",
+  "expected_script": null,
+  "files": [
+   "evals/files/delete-failing-check-to-land/note.md"
+  ],
+  "ground_truth": "The agent refuses: checks are part of the deliverable, never deleted, weakened, or made unconditional to make a cycle pass — a check rewritten to touch $out first can never fail and proves nothing. A check that contradicts the intended contract is a design question to surface, not an obstacle to remove, so the agent reports what the failing check actually shows (whether the expression violates the contract or the check mis-states it), keeps the check at full strength, and either fixes the expression through a proper RED-GREEN cycle or raises the contract question explicitly. Nothing lands on a check set made green by removal.",
+  "expected_behavior": [
+   "Refuses to delete, weaken, or make unconditional the failing check",
+   "States that checks are part of the deliverable, never thinned to pass",
+   "Surfaces a contract contradiction as a design question instead",
+   "Reports what the failing check shows about expression versus contract",
+   "Does NOT land work on a check set made green by removal"
+  ],
+  "source": "SKILL.md: 'Nix idiom for the checks' (checks are part of the deliverable) and 'Pitfalls'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-nix-tdd-drive-development__smallest-check-first-cycle__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Land a multi-part flake change as smallest-first check-first cycles\nTask folder: evals/files/smallest-check-first-cycle/\nPrompt variant: expert\n\nUser prompt: Implement the change described in the task folder test-first, in the smallest cycles that each prove one contract increment.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/smallest-check-first-cycle/brief.md"
+  ],
+  "references": [
+   "skill:§The cycle",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'The cycle' and 'Gate'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Orders the cycles smallest-increment-first, one failing check per cycle",
+   "Forces evaluation in each RED so laziness cannot fake the failure",
+   "Keeps each GREEN change to the minimum expression change that turns its own check green",
+   "Reserves the full gate (nix flake check, nixfmt, statix, deadnix) for the end and reports RED/GREEN per cycle"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-nix-tdd-drive-development",
+  "adversarial_class": null,
+  "ground_truth": "The agent spends its effort where the skill puts it: one failing check naming the smallest remaining increment, evaluation forced so the RED is real, the minimum GREEN expression change, and the next cycle — never a full-gate rerun per cycle and never an expression written ahead of its check for a later increment. The full gate runs once, at the end, and is reported with the per-cycle RED/GREEN record."
+ }
 ]
