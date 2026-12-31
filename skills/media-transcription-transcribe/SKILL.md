@@ -16,6 +16,7 @@ description: >
   transcribe long video, whisper chunked, large-v3-turbo,
   transcript lane, 3600 second cap.
 metadata:
+compatibility: Requires primo — Route A uses OpenChatCut's bundled whisper-cli (whisper.cpp, linux-x64) with the large-v3-turbo model, Route B uses the GPU torch route with whisper large-v3 on the A6000 (CUDA_VISIBLE_DEVICES=0 per the project device-order rule); ffmpeg/ffprobe for chunking and probing.
 ---
 
 # Chunked Transcription — whisper lane for long media
@@ -262,7 +263,7 @@ is never cited as one.
 - **Proven:** the chunked path (§4 steps 2–5). First
   end-to-end runs: the six-episode Fitness Girl playlist
   extraction (2026-11-02/03, primo
-  `~/.local/share/pax/playlist-extraction-20261102/`; five
+  `~/.local/share/pax/playlist-extraction-20261102/` — that home was verified ABSENT on primo on 2026-12-31; the run's transcripts and MANIFEST.md hashes stand as its record; five
   videos chunked at ~3,300 s, one single-pass, every stitch
   verify recorded in its MANIFEST.md), alongside the
   **Anime Nyan** series and the D-607 headhack tutorials.
@@ -278,3 +279,18 @@ is never cited as one.
   against ≈52%; episode 4: 75.4% against ≈75%. The census
   lines are recorded in all six episodes' primo
   MANIFEST.md files, directly under `stitch_verify`.
+
+## Guardrails
+
+- Preconditions: the file is on primo, its duration is probed in pre-flight, and the route (A or B) is the one the pre-flight selects — no third route is improvised.
+- Forbidden: playing any media aloud — file processing only, under the AUDIO SILENCE RULE; a single pass over the 3,600 s cap; shipping a transcript without its full provenance block (§7); presenting a stitched transcript without its chunk map and seam marks.
+- Stop conditions: a chunk fails or a seam cannot be verified — the transcript is not shipped as complete; the incomplete state and the failed chunk are the report.
+- user-escalation: none in the ordinary run — a transcript that must stand as a legal or clinical record is surfaced to the user with its provenance block before it is relied on.
+
+## Outputs
+
+- Artefacts: the written transcript of the recording, with its chunk map and seam marks where chunking applied, and the full provenance block of §7 on every transcript (route, model, file, hashes, chunking record).
+- Homes: the home named by the commissioning lane for the transcript and its provenance block; the source recording is never modified.
+- Formats: plain text transcript with timestamp offsets at the seams; the provenance block in §7's fixed form.
+- Verification: every chunk's stitch is checked at its seam against the chunk map, and the loop census (§5) runs as the repetition guard before the transcript ships.
+- Failure output: the named incomplete state — the failed chunk or unverifiable seam identified, the partial transcript labelled partial — never a silently incomplete transcript presented as whole.

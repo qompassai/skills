@@ -15,6 +15,7 @@ description: >-
   QA, check or validate a media file's levels, silence, captions, sync or
   format.
 metadata:
+compatibility: Requires ffmpeg and ffprobe on PATH and python3 (standard library only) for scripts/media_qa.py; fully local — no network, no API keys, no GPU — and a host without ffmpeg/ffprobe cannot run the gate at all.
 ---
 
 # Media QA Gate
@@ -174,3 +175,18 @@ be synthesised is recorded HELD-UNTESTED there, never claimed.
   (podcast episode gate, positive-control revalidation, SFX library
   WAV, YouTube clip checks). Open with `muse.read` when running or
   extending the evals.
+
+## Guardrails
+
+- Preconditions: the media file is finished and byte-stable (the presentation gate has passed) and ffmpeg/ffprobe are on PATH before the gate runs.
+- Forbidden: delivering media on a FAIL, or on a run that measured nothing — an unprobable file fails and a no-measurement run exits non-zero; estimating a value the probe could not measure instead of recording it as not measured; loosening a named preset's thresholds to make a file pass.
+- Stop conditions: any check FAILs — delivery stops and the failing measured values are the report; the positive controls stop validating — the gate itself is re-validated before any verdict on real media is trusted.
+- user-escalation: a threshold or preset change is a change to the gate of record, made deliberately and recorded — never an in-run adjustment to pass a delivery.
+
+## Outputs
+
+- Artefacts: the per-check verdict table — PASS/FAIL/SKIP per named check with its measured values (loudness against the named preset, true peak, loudness range, dead air, clipping, truncation, track presence, black/frozen frames, stream alignment, caption offset, narration pace, presenter-name and format conformance) — and the gate's overall verdict.
+- Homes: the verdict travels with the media's delivery record; the media files themselves are never modified by the gate.
+- Formats: the structured per-check table (machine-consumed by delivery lanes) with the human-readable summary rendered from the same values.
+- Verification: the positive controls of the 'Re-validating the gate' section — planted-defect files must return their planted verdicts before a run on real media is trusted.
+- Failure output: the FAIL verdict with the failing checks' measured values — never a delivery on a failed or empty run.

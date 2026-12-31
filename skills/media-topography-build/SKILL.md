@@ -122,3 +122,18 @@ you stand a subject in is `game-env-author-polar-landscape`; terrain as a
 game level is scene authoring's level work. The wave is a surface
 event, not a transition; scene-change burns and dissolves live in
 dream transitions and `media-particles-dissolve` respectively.
+
+## Guardrails
+
+- Preconditions: one reproducible height field exists before either view is built — plan and relief are both derived from it.
+- Forbidden: shading the relief from any heights other than the field the contours were extracted from — the two views can never disagree; a seismic grain that does not settle back to its exact rest position; a highlight that is not localised within its soft radius.
+- Stop conditions: contour extraction and relief disagree on a feature — the field or the extraction is wrong and is fixed at that level, never patched in one view.
+- user-escalation: none in the ordinary run — this skill supplies the mechanism; scene-level acceptance is the commissioning lane's gate.
+
+## Outputs
+
+- Artefacts: the dressed data surface — thin elevation contours (marching-triangles extraction or the GPU fract-level stroke) and the raised relief view shaded from the same heights, the localised highlight, and the press-triggered seismic wave over seeded grains.
+- Homes: the scene's own project home in the project tree; this skill delivers the surface mechanism and its parameters.
+- Formats: contours and relief in the scene surface's own forms, both derived from the one height field, grain seeds stable across runs.
+- Verification: the two views are compared feature by feature — plan and relief cannot disagree because both read the one field — and every grain is confirmed back at its exact rest position after the wave settles.
+- Failure output: the named disagreement (relief shaded from other heights, a grain off its rest position) recorded as a defect against the mechanism, never patched in one view.

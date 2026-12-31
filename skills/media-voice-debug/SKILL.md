@@ -248,3 +248,11 @@ Append after a fix is verified in a fresh log. Format:
 - Aggregate audio; never log per chunk.
 - One change per re-test so the log tells you which fix worked.
 - Diagnosis is file-only: never play audio aloud to test a fix.
+
+## Outputs
+
+- Artefacts: the diagnosed, repaired integration — the dev-only NDJSON log pipeline (client logger to a local sink, audio reduced to byte counts), the instrumentation plan as aligned, and the confirmed symptom → log signature → fix row appended to the skill's table.
+- Homes: the log pipeline lives in the target app's dev build only; the confirmed row lands in this skill's symptom table.
+- Formats: NDJSON log lines under the §3 contract — never raw audio, tokens, or keys in a log line.
+- Verification: the fix loop's re-test — the reported symptom is re-run against the logs after the one fix, and the row is marked confirmed only on that evidence.
+- Failure output: the unmatched symptom with the log evidence gathered and the next instrumentation step named — never a guessed fix presented as a diagnosis.

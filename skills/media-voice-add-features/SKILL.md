@@ -19,6 +19,7 @@ description: >-
   read aloud, TTS, voice mode, narration, voice route.
 metadata:
   category: audio-voice
+compatibility: Requires the project voice routes on primo — the whisper transcription lane, Kokoro-82M (ONNX, CPU) for utility read-aloud, and torori/Qwen3-TTS for locked character voices; the Grok realtime leg stays designed-unverified until the user provisions a console.x.ai key, and no paid voice signup substitutes for a named gap.
 ---
 
 # Voice Features — project routes, local first
@@ -241,3 +242,18 @@ settings — reuse is exact and free, regeneration happens once.
 Captions derive from the approved script and measured take
 durations. Code and cache-law evidence: hatch
 `~/workspace/m2w-programme-20261227/` (`src/panel_video/narration.py`).
+
+## Guardrails
+
+- Preconditions: the surface's need is named (dictation, read-aloud, voice notes, or voice mode) and the route is chosen from the §1 route table before wiring starts.
+- Forbidden: back-filling a named gap (realtime duplex, streaming STT, diarization) with a paid signup or an unverified route; treating the Grok leg as live — the project holds no xAI API key of record and Azoth is an agent, not an API backend; voicing a locked character through any route but torori/Qwen3-TTS under the Aria discipline.
+- Stop conditions: the chosen route's primo seat cannot be verified — the feature is wired to the route's contract and the unverified state is reported, never silently swapped to another voice.
+- user-escalation: provisioning or verifying a console.x.ai key, and any credit purchase, are the user's acts only.
+
+## Outputs
+
+- Artefacts: the working voice functionality in the target app or surface (dictation, read-aloud, voice notes, or voice mode as commissioned) and the chosen route recorded from the §1 route table, with the named gaps stated as gaps.
+- Homes: the target app's own tree; the route choice and any designed-unverified leg are recorded in that project's record.
+- Formats: the surface's own integration form per route (whisper lane, Kokoro, torori/Qwen3-TTS, or the spoken-audio surface) — no audio artefact is this skill's deliverable.
+- Verification: the wired feature is exercised end to end on its route (dictation transcribes, read-aloud speaks, the note plays back) before the feature is reported working; a route whose seat cannot be verified is reported as such.
+- Failure output: the named gap or unverified route with its state — never a feature reported live on a route that was not exercised.

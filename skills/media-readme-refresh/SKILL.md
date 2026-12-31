@@ -5,6 +5,7 @@ description: >-
   sprite sheets, 64x64 profile PNGs, consistent sizing, transparency
   cleanup, blank-image detection, and table updates. Trigger when README
   companion art looks wrong, has blank images, or needs new GIFs.
+compatibility: Requires python3 with Pillow (PIL) and a checkout of the light-show tree — the generation code reads the sprite sheets under game/assets/sprites and writes the companion set under assets/art/companions, so it runs in that tree, never against a bare sheet copy.
 ---
 
 
@@ -119,3 +120,18 @@ only.
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: the run is inside the light-show tree, the sprite sheets exist at the §1 paths, and the output set of record (the legacy *_animated.gif set) is the target — the superseded _base/_mature set is never regenerated.
+- Forbidden: hardcoding crop coordinates for profile heads — the head is found programmatically and the opaque-pixel count is asserted (a working profile has 1500+ opaque pixels of 4096); restoring the superseded two-row table or the superseded one-word labels; referencing a GIF or profile filename the run did not produce.
+- Stop conditions: a profile asserts blank (1000 opaque pixels or fewer) — the crop is re-derived, never shipped; a companion's sheet is missing — that companion is named as skipped, not silently dropped.
+- user-escalation: none in the ordinary run — commit and push follow §5 and the standing push discipline of the commissioning task.
+
+## Outputs
+
+- Artefacts: the legacy companion set — one *_animated.gif per companion (144×288, 180 ms, looped), one *_profile_64.png per companion (64×64, opaque-pixel verified), and the updated README table using the labels of record.
+- Homes: assets/art/companions/ in the light-show tree, with the README table updated in the same tree; commit and push per §5.
+- Formats: animated GIF, 64×64 PNG, and the README's one-row Markdown table.
+- Verification: every profile's opaque-pixel count is asserted over 1000 (working profiles 1500+ of 4096), every GIF is generated from the sheet of record at the proven parameters, and the table references only files the run produced.
+- Failure output: the named companion and the failed assertion (blank profile, missing sheet) — never a blank image shipped into the table.

@@ -19,6 +19,7 @@ description: >-
   Trigger keywords: section tour, chaptered animation, intent
   ribbon, scan mode, clay diorama, section-tour,
   ranch-section-tour, scroll-scrubbed tour.
+compatibility: Requires the wannier threejs cell environment — the templates of record live as wannier cells (fleet-section-tour in qompassai/wannier, ranch-section-tour in NTRanch/boudoir) and both pin three 0.187.0; a tour built outside the cell shape or on another three version is not the grammar of record.
 ---
 
 # Section-tour animation — the project grammar
@@ -134,3 +135,18 @@ warning-orange crate).
   grammar; SFW content enrols in the tool only as a
   link-record with the payload in its own home, per 
   law — content never crosses homes.
+
+## Guardrails
+
+- Preconditions: the template of record is chosen (fleet-section-tour or ranch-section-tour) and scene state is a pure function of progress before chapters are authored.
+- Forbidden: spending either accent outside its grammar — the one saturated accent and the one warning accent are each used exactly once; a transition that is not fade-through-background; chapter state that depends on wall-clock time or interaction history instead of the progress value.
+- Stop conditions: a chapter cannot be expressed on the one eased camera path — the grammar is extended deliberately in §4's form, never bypassed with a one-off scene.
+- user-escalation: a new template (a third cell beside the two of record) is a commissioning decision for the user's programme, not an in-run invention.
+
+## Outputs
+
+- Artefacts: the chaptered section tour — clay-diorama vignettes on one eased camera path with scene state a pure function of progress, the forward-projected intent ribbon, the mid-tour scan-mode inversion on the same geometry, hotspot glyphs and callout cards, and fade-through-background transitions closing in a loop.
+- Homes: the template's cell home — fleet-section-tour in qompassai/wannier or ranch-section-tour in NTRanch/boudoir, per the chosen template of record.
+- Formats: the wannier threejs cell shape, three pinned at 0.187.0, with the fixed type column and bottom chrome over the full-bleed scene.
+- Verification: the tour is played end to end — every chapter reachable on the one path, the loop closing cleanly, each accent spent exactly once.
+- Failure output: the named grammar break (an accent overspent, a non-fade transition, state off the progress function) with the chapter that carries it — never a tour shipped off-grammar.

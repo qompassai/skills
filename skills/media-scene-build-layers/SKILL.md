@@ -149,3 +149,11 @@ different, smaller technique — filed as a note in
 Environment plates proper are Route E (`game-env-build-environments`); a
 depth-mapped stack becomes an environment only by entering that
 route's lock/unify/freeze discipline.
+
+## Outputs
+
+- Artefacts: the layered 2.5D scene — the registered passes (decoded depth, normals, object-ID mattes, authored roughness) sharing the reference camera's UV rectangle, layers split wherever depth jumps and inpainted behind occluders out to the declared camera move, the layer manifest (ranges in scene units), and the relight stage shown in full material and in clay from the same camera.
+- Homes: the composition's own project home beside scene-3d/1 authoring; the manifest stays with the scene it describes.
+- Formats: the passes in their registered forms (soft coverage kept separate from binary ID labels), the manifest in the skill's layer-record form.
+- Verification: registration is checked before any resize (decode before resize, nearest for categorical IDs), and the relight is compared between the material and clay renders from the one camera.
+- Failure output: the named registration or disocclusion failure (a pass off-register, an occluder gap beyond the declared move) — never a layer stack presented as registered when a pass is not.

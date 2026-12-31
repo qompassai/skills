@@ -86,3 +86,18 @@ Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the plat
 
 - Attach the finished file in the conversation on its own line, using its workspace path.
 - For a document or scheduled task, pass the file through that task's own output and delivery steps.
+
+## Guardrails
+
+- Preconditions: the input is finished text the user has already written, and the output is a single short spoken file.
+- Forbidden: researching a topic, writing an episode script, or building a series, feed, or catalogue — those are other skills' work; altering the supplied wording beyond what rendering it aloud requires; transcribing a recording or holding a live voice conversation under this skill.
+- Stop conditions: the text is not finished (a draft needing authorship, not rendering) — the run stops and the text goes back for writing first.
+- user-escalation: none in the ordinary run — sending the voice note follows the requesting task's own approval rules.
+
+## Outputs
+
+- Artefacts: the single short spoken audio file rendered from the supplied finished text, in a single voice or a short dialogue reading as the text calls for.
+- Homes: the delivery home named by the requesting task (the voice note or message it was rendered for); no catalogue or series home is created.
+- Formats: one audio file in the spoken-audio surface's delivery format, the wording rendered as given.
+- Verification: the file is checked as a finished, playable, byte-stable artefact of the full supplied text before it is sent or delivered.
+- Failure output: the named render failure with no partial file delivered — never a truncated reading sent as the whole text.

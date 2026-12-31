@@ -91,3 +91,18 @@ code or prose was carried over. The wireframe-scan, survey-scan,
 dot-grid and project-scan siblings in the same collection were
 censused as STUDY and fold into this skill's family notes (see the
 adaptation record).
+
+## Guardrails
+
+- Preconditions: the scanner's space is chosen first (§ 'Choose the scanner's space first') and the cage and the one signed distance field exist before any pass renders.
+- Forbidden: a screen-space or fade substitute for the topology-sampled scan; a second distance field for a later pass — dots, wireframe and the resolving solid all read the one field; leaving renderer state mutated after the reveal — the scene returns to its pre-scan state.
+- Stop conditions: the front does not stay fixed in the scene under the validation moves — the mechanism is corrected before the reveal is used in a scene.
+- user-escalation: none in the ordinary run — this skill supplies the mechanism; scene-level acceptance is the commissioning lane's gate.
+
+## Outputs
+
+- Artefacts: the scan-reveal mechanism as specified for the project surface — the cage, the one signed distance field, and the front whose passes (dots, wireframe, resolving solid) all sample the mesh's actual topology.
+- Homes: the scene's own project home in the project tree; this skill delivers the mechanism and its parameters, not a rendered asset.
+- Formats: the mechanism in the scene surface's own spec form, with the field shared by every pass.
+- Verification: the Validation section's check — the ring stays fixed in the scene and renderer state is restored after the reveal.
+- Failure output: the named divergence (a second field, a screen-space substitute, unrestored renderer state) recorded as a defect against the mechanism, never tuned away per-pass.

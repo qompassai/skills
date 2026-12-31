@@ -15,6 +15,7 @@ description: >-
   candidate for adaptation, a delivered cut to characterise), when a plan
   needs the reference's cut density / cadence / geometry / loudness, or when
   asked to census, characterise, or take the measure of a video file.
+compatibility: Requires ffmpeg and ffprobe on PATH and python3 (standard library only) for scripts/video_census.py; fully local — nothing is played aloud and no network or API key is used — and a host without ffmpeg/ffprobe cannot take the census at all.
 ---
 
 # Video Census
@@ -138,3 +139,18 @@ trusting the tool after any ffmpeg major-version change.
   truth (e.g. the MoonDeep fight-scene production plan).
 - **Delivery characterisation** — what a finished project cut
   measurably is, beside the media-QA gate's ship/no-ship verdict.
+
+## Guardrails
+
+- Preconditions: the video file is local and byte-stable, and ffmpeg/ffprobe are on PATH before the census runs.
+- Forbidden: estimating anything unmeasurable — it is recorded NOT MEASURED, never filled in; playing the file aloud; reporting a number without its method beside it in the census.
+- Stop conditions: a stream or segment the census cannot probe — that census leg is recorded NOT MEASURED with the reason, and a census with no measured legs is no census at all.
+- user-escalation: none in the ordinary run — the positive controls are re-run by this skill's own act whenever scripts/video_census.py changes.
+
+## Outputs
+
+- Artefacts: the one structured census — stream/format facts, the cut census (shot count, shot-length distribution, cuts per minute), the cadence census (duplicate-frame ratio), active-area geometry over time (letterbox/pillarbox and black segments), the audio census (integrated LUFS, true peak, loudness range, silence map), and captioned evidence stills.
+- Homes: the --out directory named on the scripts/video_census.py call; the census travels with the audit or planning record that commissioned it.
+- Formats: JSON + Markdown from the same measured values — the JSON is the machine-consumed contract; anything unmeasurable is NOT MEASURED in both.
+- Verification: the positive controls of the 'Re-validating the tool' section — planted-property files must return their planted numbers before a census of real input is trusted.
+- Failure output: the NOT MEASURED entries with their reasons, per leg — never an estimated number in a measured field.

@@ -16,6 +16,7 @@ description: >
   archive.org acquisition for a tutorial set. Trigger keywords:
   tutorial corpus acquisition, archive.org census, cross-platform
   dedupe, creator catalogue census, video RE corpus.
+compatibility: Requires network access to archive.org (metadata and file endpoints) and to the creator's live platform catalogue for the census leg, and primo for the acquisition driver and its ledger home; an offline run can plan tiers but can neither census nor acquire.
 ---
 
 # Video Corpus Acquisition — census, dedupe, verified download
@@ -221,3 +222,18 @@ Nothing is downloaded until both listings are exhausted.
   `records/`).
 
 The video programme's retroactive fold-back  is the authoring machine `records/` §4; R-2 (64 extractions), R-3 (23 AUDIO.md), and the Item-9 measurement pass remain NOT RUN and are scoped in that pass's Brief G4 — a later run re-derives its queue from the completion ledger, not from this skill.
+
+## Guardrails
+
+- Preconditions: both surfaces (the live platform catalogue and its archive.org mirrors) are censused completely and deduped into works before anything downloads, and the volume cap with tiers is computed before the first download.
+- Forbidden: deduping on platform id — works are keyed on title + duration; downloading a file that archive.org metadata has not chosen and sized; treating QUEUED-CAP as a cut — it is a state, lifted when volume frees, never a silent drop.
+- Stop conditions: a file's size, md5 or sha1 disagrees with its archive.org metadata — the job is recorded FAILED in the ledger and the file is not acquired, whatever is on disk.
+- user-escalation: raising the volume cap or widening the classified scope beyond the title-level evidence is the commissioning programme's decision, surfaced with the census numbers.
+
+## Outputs
+
+- Artefacts: the corpus itself — one verified file per work — plus the census of both surfaces, the dedupe matrix (works keyed on title + duration), the tier plan under the computed volume cap, and the per-file ledger (size + md5 + sha1, outcome per job).
+- Homes: on primo under the driver's named home for the programme (plan.json, ledger.jsonl, status.txt beside the acquired files); the ledger travels with the corpus.
+- Formats: files in their archive.org published formats; the ledger as JSONL, one record per job.
+- Verification: every file is verified against its archive.org metadata on all three values (size, md5, sha1) before it counts as acquired — a file not in the ledger as verified is not acquired, whatever is on disk.
+- Failure output: the FAILED ledger record with the mismatching value named — never a silent skip or an unverified file counted in the corpus.
