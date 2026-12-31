@@ -1,14 +1,17 @@
 ---
 name: dev-lua-tiger-style-apply-tiger-style
-description: "Write or review Lua code in the user's Tiger Style: safety-first Lua standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Lua — especially Neovim config and plugins. See references/TIGER_STYLE_LUA.md for the full guide."
+description: "Write or review Lua code in the Owner's Tiger Style: safety-first Lua standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Lua — especially Neovim config and plugins. See references/TIGER_STYLE_LUA.md for the full guide."
+compatibility: >
+  Requires a Lua tree (Neovim config, plugin, or library) and the full guide at references/TIGER_STYLE_LUA.md, which wins wherever this operational core and the guide disagree. Style gates are the tree's own: LuaLS diagnostics, StyLua --check, and the busted suite where one exists.
 metadata:
+  content_label: sfw
 ---
 
 # Tiger Style Lua
 
 ## Purpose
 
-Apply the user's Tiger Style standard to Lua code. Priority order, always:
+Apply the Owner's Tiger Style standard to Lua code. Priority order, always:
 **Safety > Performance > Developer Experience.** The full guide lives in
 [references/TIGER_STYLE_LUA.md](references/TIGER_STYLE_LUA.md); this file is
 the operational core. When the two disagree, the full guide wins.
@@ -69,8 +72,8 @@ the operational core. When the two disagree, the full guide wins.
 - **Neovim:** prefer `vim.api`, `vim.fs`, `vim.system`, `vim.uv`; keep
   `setup()` idempotent; `require()` loads definitions, not global side
   effects.
-- **Alphabetization hazard (nvim config; AGENTS.md, the user 2026-10-05,
-  hazard learned 2026-10-06):** the user's Neovim config is kept in as much
+- **Alphabetization hazard (nvim config; AGENTS.md, the Owner 2026-10-05,
+  hazard learned 2026-10-06):** the Owner's Neovim config is kept in as much
   alphabetical order as possible (module components, functions,
   constants, commands, list entries; dependency order wins only where
   the language requires it). But reordering top-level `local function`
@@ -97,7 +100,7 @@ the operational core. When the two disagree, the full guide wins.
 
 ## Output Contract
 
-Lua you produce for the user must: compile cleanly, carry LuaCATS types on
+Lua you produce for the Owner must: compile cleanly, carry LuaCATS types on
 exported functions, assert its invariants, return `(nil, err)` on expected
 failures, bound all loops/retries/queues, stay within 100 columns and ~70
 lines per function, and pass the review checklist.

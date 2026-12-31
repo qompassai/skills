@@ -4,10 +4,17 @@ description: >-
   Move one Nix flake input, most often nixpkgs, to a new revision across many
   repositories. Ships a read-only tool that shows which lock files disagree
   with the shared pin and prints the order to bump them in. Use when the
-  project's pin moves, when two repositories build against different nixpkgs, or
+  fleet's pin moves, when two repositories build against different nixpkgs, or
   when a flake picks up an old input through another repository. Not for how to
   write or lint Nix code (dev-nix-tiger-style-apply-tiger-style).
 license: Apache-2.0
+compatibility: >
+  Requires Nix and a folder of estate repositories whose flakes share the one pin, each readable with its flake.lock and origin address. The shipped tool (scripts/flake_fleet.py) is read-only: it reports which locks disagree with the pin and the bump order; whether a new revision is good is decided by nix flake check and each repo's tests.
+metadata:
+  author: Qompass AI
+  category: nix-flakes
+  content_label: sfw
+  phi_handling: none
 ---
 
 # Flake Input Bumps
@@ -39,7 +46,7 @@ each other in a circle are reported, because no order is right for them.
 
 ## Do each bump
 
-1. Choose the revision once, for the whole run. In the project the revision is
+1. Choose the revision once, for the whole run. In the estate the revision is
    written in the input's address in flake.nix, so change it there.
 2. Work in a new branch, or a new worktree if someone else has the repository
    open. Never bump on top of another person's unfinished work.
@@ -74,12 +81,12 @@ say whether the new revision is good; `nix flake check` and your tests do.
 
 `python3 tests/test_flake_fleet.py` runs 13 tests: 6 of ordinary use and 7 that
 try to get a wrong answer, such as a branch name given as a revision, a circle
-of repositories and a broken lock file that must not be skipped. On the project's
+of repositories and a broken lock file that must not be skipped. On the estate's
 own repositories, 2026-12-17, it read 530 lock files.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 8. The
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 8. The
 source's guide to bumping inputs across repositories was read for the idea of
 working from the suppliers outward. No source text, code or file was copied, and
 no source code was run or evaluated.
@@ -89,10 +96,18 @@ no source code was run or evaluated.
 
 The source was audited first and is FLAGGED: it lets an agent make any GitHub
 API call without asking, and tells it to create flakes unasked. Neither is
-here. Pass record: `references/CENSUS.md`. Where the project's rules differ from
-the source, the project's rules win:
+here. Lane record: `references/CENSUS.md`. Where the estate's rules differ from
+the source, the estate's rules win:
 
-- The project writes the revision in the input's address. The source calls that
+- The estate writes the revision in the input's address. The source calls that
   drift and keeps it only in the lock.
-- Pushing waits for the user. The source opens pull requests as it goes.
+- Pushing waits for the Owner. The source opens pull requests as it goes.
 - The order comes from a tool that reads files, not from network calls.
+
+## Outputs
+
+- Artefacts: the bump order, the per-repo bump, and the confirmation that every lock in scope agrees on the new revision
+- Homes: each repo under the named folder, bumped in supplier-outward order; flake.lock changes stay in the repo they belong to
+- Formats: named-input updates only (nix flake update <name>); the flake.lock git diff is the record of what moved
+- Verification: the read-only census tool's report before and after, the lock diff read to confirm only the named input and what it brings moved, and nix flake check passing per repo
+- Failure output: a repo whose check fails after its bump is reported un-bumped, with the failing check named — the run does not count it

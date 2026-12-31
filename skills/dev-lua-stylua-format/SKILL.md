@@ -1,7 +1,7 @@
 ---
 name: dev-lua-stylua-format
 description: >-
-  Format Lua with StyLua the project way: one stylua.toml per tree
+  Format Lua with StyLua the estate way: one stylua.toml per tree
   carrying the Tiger Style values, a pinned StyLua version,
   format-as-gate with --check in lanes, and a diff-noise-safe
   adoption route for unformatted trees — format in its own commit,
@@ -9,13 +9,16 @@ description: >-
   gating on, or adopting StyLua in a Lua tree. Trigger keywords:
   StyLua, stylua.toml, .stylua.toml, format gate, stylua --check,
   adoption.
+compatibility: >
+  Requires StyLua at the version the tree pins (the pin is part of the format), a committed stylua.toml or .stylua.toml at the tree root carrying the Tiger Style Lua guide's values, and a Lua tree to format. A tree with no config at its root silently inherits an ancestor's config, so the gate is run from the tree root, never a parent.
 metadata:
   origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # StyLua — formatting as a pinned, gated discipline
 
-One job: Lua formatting in this project is decided once, by a
+One job: Lua formatting in this estate is decided once, by a
 committed config and a pinned formatter version, and then enforced
 mechanically — never re-litigated per file, per lane, or per diff.
 StyLua (JohnnyMorganz/StyLua) is the formatter. The style values
@@ -34,7 +37,7 @@ around it).
   root. StyLua searches parent directories for it, so a tree
   without one silently inherits whatever an ancestor carries —
   an unconfigured tree is a defect, not a default.
-- The project values, from the Tiger Style Lua guide's formatting
+- The estate values, from the Tiger Style Lua guide's formatting
   section: `column_width = 100`, `indent_type = "Spaces"`,
   `indent_width = 4`, `line_endings = "Unix"`,
   `quote_style = "AutoPreferDouble"`. A tree that deviates (a
@@ -46,7 +49,7 @@ around it).
   is golf — the anti-golf order applies to the formatter too),
   and `collapse_simple_statement` stays `"Never"` — collapsing a
   function or conditional onto one line is exactly the density
-  the project removed from its own config by hand.
+  the estate removed from its own config by hand.
 - `sort_requires` (StyLua 2.x) is opt-in per tree: enabling it
   reorders require blocks, which is a real diff on first run.
   Adopt it only as part of the adoption commit below, never as a
@@ -56,10 +59,10 @@ around it).
 
 - A format is a function of (config × StyLua version): the same
   config under two versions can produce different bytes. Pin the
-  version wherever the gate runs — the project pin of record is
-  StyLua 2.7.0 (moved from 2.6.0 by user ruling 2026-12-21,
+  version wherever the gate runs — the estate pin of record is
+  StyLua 2.7.0 (moved from 2.6.0 by Owner ruling 2026-12-21,
   after an A/B re-verification showed byte-identical output on
-  project code; the 2.6.0 adoption rode the branch of record
+  estate code; the 2.6.0 adoption rode the branch of record
   `pax/stylua-260-adoption-20261208`) — and record the pinned
   version beside the
   config or in the tree's gate script, never as tribal knowledge.
@@ -112,7 +115,7 @@ stylua --check --config-path stylua.toml <tree>
   with the reason named per entry — an ignore entry without a
   reason is reviewed as a hole in the gate.
 - Range formatting (`--range-start`/`--range-end`) is an editor
-  convenience for foreign trees you do not own; in project trees
+  convenience for foreign trees you do not own; in estate trees
   the whole file is formatted or the file is in `.styluaignore`.
 
 ## Companions
@@ -122,3 +125,18 @@ stylua --check --config-path stylua.toml <tree>
   StyLua proves the shape, LuaLS proves the contract.
 - `diver-lsp-regenerate-configs` — regenerates diver's `stylua_ls`
   formatter profile; this skill is the discipline it serves.
+
+## Guardrails
+
+- Preconditions: a committed stylua.toml at the tree root carrying the guide's values, and the pinned StyLua version available
+- Forbidden: reformatting a tree mixed into a behaviour-change commit; changing style values per file, per lane, or per diff; formatting a tree with no config at its root and accepting an inherited ancestor config as the tree's own
+- Stop conditions: the pinned version is unavailable, or --check fails after a format run — the format did not take; stop and report rather than hand-editing style
+- Owner-escalation acts: changing the estate style values themselves, or the pinned StyLua version — both are guide/pin decisions for the Owner
+
+## Outputs
+
+- Artefacts: the formatted Lua tree and, on adoption, a format-only commit
+- Homes: the tree under work; the format-only commit stands alone in its history
+- Formats: stylua.toml values from the Tiger Style Lua guide; StyLua's own output, unedited by hand
+- Verification: stylua --check clean over the tree at the pinned version, and the adoption diff shown to be format-only
+- Failure output: the --check output naming each unformatted file; no partial adoption is reported as formatted

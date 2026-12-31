@@ -1,7 +1,7 @@
 ---
 name: dev-nix-flake-foundry-scaffold
 description: >-
-  Scaffold a new test/build/project dir with the project's Tiger Style Nix
+  Scaffold a new test/build/project dir with the estate's Tiger Style Nix
   flake — pinned nixpkgs, committed lock, nixfmt formatter, checks wired to
   the project battery (+ clippy for Rust kinds) — by hand or through the
   flake-foundry MCP server (scaffold_flake / verify_flake; server
@@ -9,11 +9,16 @@ description: >-
   existing dir's flake against the same conventions. Trigger keywords: flake
   scaffold, new test dir, nix flake template, flake foundry, verify flake,
   nixpkgs pin.
+compatibility: >
+  Requires Nix flakes at the estate's one pinned nixpkgs revision, the kind set as data (references/kinds.json), and either door: by hand, or over MCP through the foundry. Locks are generated with nix flake lock, never hand-written; a scaffold whose lock names a non-pin revision has failed its own verify procedure.
+metadata:
+  origin_lane: flake-foundry-20261218
+  content_label: sfw
 ---
 
-# Flake Foundry — scaffold and verify project Nix flakes
+# Flake Foundry — scaffold and verify estate Nix flakes
 
-Every new test, build, or project dir in the project starts from a foundry
+Every new test, build, or project dir in the estate starts from a foundry
 flake, not a hand-rolled one. This skill carries the conventions, the kind
 set as data, and the templates. It has two doors — by hand from this file,
 or over MCP through the `flake-foundry` server — and both doors produce
@@ -22,8 +27,8 @@ and check exactly the same artefacts. Nix expressions here follow
 
 ## The one pin
 
-- The collection has exactly one nixpkgs pin: rev
-  `c555305170f8bdcc9d420912c04cdf3d6d61d08c`,  in
+- The fleet has exactly one nixpkgs pin: rev
+  `c555305170f8bdcc9d420912c04cdf3d6d61d08c`, of record in
   `skill-runtime`'s `flake.lock` (skill-flakes DESIGN.md §2).
 - Every foundry flake takes that rev by full revision in its `nixpkgs`
   input URL. A `flake.lock` naming any other nixpkgs rev is **drift**,
@@ -44,7 +49,7 @@ and check exactly the same artefacts. Nix expressions here follow
   lock disagrees with the flake, regenerate it; never patch it by hand.
 - **Formatter output is the pin's nixfmt:**
   `formatter = forEachSystem (system: (pkgsFor system).nixfmt);`
-  declared in every flake, so `nix fmt` is the formatter .
+  declared in every flake, so `nix fmt` is the formatter of record.
 - **Checks are wired to the project's own battery:** `checks` runs the
   project's tests (its cargo test battery via the package build, its
   `unittest` suite, its byte-compile), and Rust kinds additionally carry
@@ -68,7 +73,7 @@ The kinds live in `references/kinds.json` (spec
 | `rust-crate` | Single Rust crate, edition 2024 | `battery`, `clippy` |
 | `rust-workspace` | Rust workspace, edition 2024: core + surface members | `battery`, `clippy` |
 | `python` | Python package (flat layout) with a `unittest` battery | `battery` |
-| `blender-python` | Blender driver-script dir (project `/opt/Blender` build) | `battery` |
+| `blender-python` | Blender driver-script dir (estate `/opt/Blender` build) | `battery` |
 
 Each kind entry names its flake template, its skeleton files (path +
 template per file; skeleton paths may themselves contain placeholders),
@@ -106,10 +111,10 @@ places does not exist.
 
 ## Door two — over MCP
 
-The `flake-foundry` server (deployment target: the workstation
+The `flake-foundry` server (deployment target: primo
 `~/.local/share/flake-foundry` — **not yet deployed**; the foundry
 programme's server build and deploy steps are pending, so until the
-deployment lands, Door one is the route ) serves the same
+deployment lands, Door one is the route of record) serves the same
 templates from a digest-verified snapshot of this skill tree. Its
 verbs:
 
@@ -131,7 +136,7 @@ hand:
    `nix flake metadata` (or any `nix eval` of the flake) succeeds.
 2. **Lock present** — `flake.lock` exists beside `flake.nix`.
 3. **Pin currency** — the nixpkgs rev recorded in `flake.lock` equals
-   the pin  (`c555305170f8bdcc9d420912c04cdf3d6d61d08c`). Any
+   the pin of record (`c555305170f8bdcc9d420912c04cdf3d6d61d08c`). Any
    other rev is drift (see Failure handling).
 4. **Formatter declared** — the flake's `formatter` output is the pin's
    `nixfmt`, in the shape the conventions above state.
@@ -160,3 +165,18 @@ A dir passes only when all six pass.
 - **Fmt drift** (check 6 fails): run `nix fmt` with the pin's nixfmt
   and keep the result. Hand-wrapped formatting that the formatter
   rewrites is drift, not style.
+
+## Guardrails
+
+- Preconditions: a new test/build/project dir to scaffold, its kind named from the kind set, and Nix available at the estate pin
+- Forbidden: hand-writing or hand-editing a flake.lock; re-pinning a single dir locally when the pin itself blocks the work; scaffolding a kind the kind set does not carry
+- Stop conditions: the lock cannot be generated from the flake, or the verify procedure's pin check fails — regenerate or stop; a scaffold that names a non-pin revision has not landed
+- Owner-escalation acts: moving the estate pin itself — a batch act (update skill-runtime's lock, re-snapshot the foundry, re-lock consumers), escalated, never done inside one scaffold
+
+## Outputs
+
+- Artefacts: the scaffolded dir: flake.nix, generated flake.lock, and the project's starting tree
+- Homes: the dir named for the scaffold; the kind set stays data at references/kinds.json
+- Formats: the foundry conventions: pinned nixpkgs input at the full revision, committed lock, nixfmt formatter, checks wired to the project battery (plus clippy for Rust kinds)
+- Verification: the verify procedure run and reported, pin currency included: lock names the pin, nix fmt -- --check clean, nix flake check passes
+- Failure output: the failed verify step named with its cure from the Failure handling section; no scaffold is reported ready on a partial verify
