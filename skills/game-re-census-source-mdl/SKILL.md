@@ -235,3 +235,16 @@ the extraction records it cites.
   question the corpus (or the post-ruling engine run) answers.
 - : SFW mechanism; nothing here crosses pass content
   boundaries.
+
+## Guardrails
+
+- Preconditions: the per-rung default-deny config (fathom-source.toml) allows exactly the named source tools and target roots; shared fixtures are hash-verified before use and never silently regenerated.
+- Forbidden: downloading game content to feed the rung (the project owns no Source corpus); treating the landing branch as fathom main; writing a VPK entry whose CRC-32 does not cover its preload + data concatenation.
+- Stop conditions: a fixture hash mismatch voids the comparison; a CRC mismatch is recorded and the entry is never written; corpus-dependent gates stay NOT RUN until the user's Steam act supplies a corpus.
+- user-escalation: merging the landing branch to fathom main, and any Source-corpus acquisition, are the user's acts.
+
+## Outputs
+
+- Census and extraction results from the fathom source tools (VPK inventory/extraction, MDL header census) and, on the validation path, Crowbar X decompile output deposited as the clean-room build's reference set.
+- The cross-examination record: engine output censused by the fathom tools before it counts as reference, inputs hashed into the manifest.
+- Verification: the gate batteries and planted-corruption refusals of record (truncated MDL, bad MDL magic, CRC-flipped VPK entry refused by name). Failure output: the named refusal or status per file — never a silent skip.

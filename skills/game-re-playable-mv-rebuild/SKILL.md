@@ -16,6 +16,7 @@ description: >-
   Instrument of record: the exploited-innocence lane's converter +
   interpreter (primo seat
   ~/.local/share/pax/pixelart-exploited-innocence-20261220/{convert.py,build/}).
+compatibility: Requires Rust (edition 2024, std-only) for the player, Python 3 stdlib for the converter, the mingw linker for the Windows target, and cargo-ndk with an installed Android NDK for the Android target; the play gate runs natively on Linux.
 metadata:
 ---
 
@@ -106,3 +107,16 @@ Authored in the Exploited Innocence full-RE lane, 2026-12-20
 play transcripts with the opening story beats played natively.
 
 <!-- signature slot: unsigned -->
+
+## Guardrails
+
+- Preconditions: extraction is closed for the title (images/audio decrypted and verified, dialogue dumped, event census taken) and the converter reads the original's www/data/ read-only.
+- Forbidden: re-authoring content the converter can carry verbatim; implementing the player in the original's JS or with non-std dependencies; counting a mechanism model, smoke harness, or --script replay as the play gate; silently dropping unimplemented command codes (205/505, 355/655, 356) instead of counting them in stats.
+- Stop conditions: the content pack's census does not reconcile with the extraction census (maps, events, pages, messages, text lines, choice sets) — the build does not proceed on an unreconciled pack.
+- user-escalation: none in the build itself; the user's own play remains his verdict when he chooses it and is never a progression blocker.
+
+## Outputs
+
+- The content pack (content.json) emitted by the converter, and the project Rust player's builds for Linux, Windows (x86_64-pc-windows-gnu), and Android (aarch64-linux-android), each recorded with file output and sha256 — an Android ELF is reported as a build proof, not an APK.
+- The native-Linux play transcript: title, opening dialogue from the game's own data, at least one map transfer, movement to distinct tiles, and the state the game's own events set.
+- Verification: interpreter unit gates on synthetic lists, the content-integrity test against the real pack, and the pty play gate itself. Failure output: the reconciliation gap or the missing transcript element named in the residual line — never a gate claimed from a replay.

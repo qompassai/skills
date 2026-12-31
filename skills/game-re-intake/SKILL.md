@@ -15,6 +15,7 @@ description: >
   Trigger keywords: game intake, RE tree intake, downloads
   sweep, archive extraction pipeline, hash dedupe, engine
   census.
+compatibility: Requires primo (RE tree at ~/.local/share/ntranch-game-re/) and fathom's intake module (intake_declare / intake_verify_declaration / intake_preflight / intake_screen, the execute-class pair named in the fathom config's allow_tools).
 metadata:
 ---
 
@@ -254,3 +255,16 @@ From the manifest, each status carries its reason:
   after two mechanically independent enumerations agree (the
   fleet-census-reconcile driver or equivalent). A surprising count is
   a harness defect until reconciliation proves otherwise.
+
+## Guardrails
+
+- Preconditions: every archive is sha256'd before extraction and named in a corpus declaration; the screening listing verdict gates the job.
+- Forbidden: bare host extraction (unrar/7z/unzip) of an untrusted holding — extraction runs only inside the screening sandbox into quarantine; opening or moving PERSONAL sweep entries; acting on INCOMPLETE entries; shipping anything from the RE tree into a publishable build (knowledge transfers, assets never ship).
+- Stop conditions: a multipart set missing later parts is FAILED and named, never worked around; only a screening-CLEARED tree is placed into the per-game directory.
+- user-escalation: a superseding whole-file copy supplied by the user replaces a multipart set of record; corpus posture changes are the user's ruling.
+
+## Outputs
+
+- One manifest.jsonl line per job (slug, game_dir, archive, bytes, sha256, tool, extract_rc, status, extracted counts, screen_run, screen_verdict) and the placed per-game directory under primo ~/.local/share/ntranch-game-re/.
+- The sweep classification (GAME / ASSET / PERSONAL / INCOMPLETE), the hash-dedupe verdicts, the two-layer engine census, and INTAKE-REPORT.md for the pass.
+- Verification: the manifest hash is the identity dedupe and re-download comparisons rely on; extracted counts reconcile against the archive listing. Failure output: the FAILED status with its named reason in the manifest — never a partial placement.

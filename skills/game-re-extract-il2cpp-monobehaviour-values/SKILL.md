@@ -14,6 +14,7 @@ description: >-
   Use when a census counts MonoBehaviour instances but every tuning
   value is an UNMEASURED placeholder. Proven instrument: yusha-prototype
   lane 2026-12-20, walker self-test PASS on a synthetic nested payload.
+compatibility: Requires the title's own IL2CPP metadata slice and Cpp2IL or Il2CppDumper (DummyDll + script.json) generated from that same slice; layouts taken from any other build do not apply.
 metadata:
 ---
 
@@ -39,3 +40,16 @@ metadata:
    in the clean-room build one class at a time, each replacement citing
    the instance set it was measured from (median/range, not one scene's
    outlier).
+
+## Guardrails
+
+- Preconditions: the layout source is the same build's IL2CPP metadata slice (or a DummyDll + script.json generated from that slice); field order from any other build is not evidence.
+- Forbidden: silently dropping a field the walker cannot map; dereferencing pointer/object-reference fields blindly; replacing an UNMEASURED placeholder from one scene's outlier instead of the measured instance set.
+- Stop conditions: a class still carries unmapped fields that are neither zero nor named in the closure census — the class is reported unreconciled, not passed.
+- user-escalation: none in the walk itself; values enter the clean-room build one class at a time under that build's own gates.
+
+## Outputs
+
+- JSONL, one record per MonoBehaviour instance, with recovered field values in the serialized-layout type map and every unmapped field emitted as {"__unmapped__": "<type>"}.
+- The run summary: per-class unmapped counts, each remainder named for the closure census.
+- Verification: the walker self-test on a synthetic nested payload (of record: PASS, yusha-prototype pass 2026-12-20); a class reconciles only at zero unmapped or with each remainder named. Failure output: the __unmapped__ markers and counts themselves — never an absent field.

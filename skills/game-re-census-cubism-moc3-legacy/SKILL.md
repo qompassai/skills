@@ -11,6 +11,7 @@ description: >-
   models' own .cdi3.json records before trusting a count. Use when a
   holding ships .moc3 files whose version byte is 2, 3 or 4, or when
   census_cubism_model refuses a model on its version.
+compatibility: Requires fathom's census_cubism_model on primo or the stdlib-Python moc3_probe.py, and the holding's sibling .cdi3.json records where shipped, for the cross-check leg.
 metadata:
 ---
 
@@ -72,3 +73,16 @@ extended sections gated to version 5. Instrument of derivation:
 primo `~/.local/share/pax/pixelart-hypnosis-night-princess-20261220/`,
 copy in the lane's hatch `tools/`). Gate for any new corpus: re-run the
 probe and re-derive the delta distribution before citing counts.
+
+## Guardrails
+
+- Preconditions: the .moc3 magic and version byte are read first; a byte-order flag other than little-endian fails closed.
+- Forbidden: parsing the version-5-only extended sections by analogy on legacy versions — they are recorded as unrecorded; forcing cdi3 and moc3 sums to agree; failing a census over a missing or non-JSON cdi3.
+- Stop conditions: the derived layout does not reproduce against the corpus's own cdi3 records — re-derive per corpus with the probe before any count is cited.
+- user-escalation: none in the census itself; extending the parser past the verified core layout is a fathom change, gated separately.
+
+## Outputs
+
+- The per-model core census (counts, canvas, part/drawable/parameter IDs, parameter ranges) from the moc3's own tables — the census of record.
+- The cdi3 cross-check with its per-model delta distribution (parts and parameters), and the counts of non-JSON and missing cdi3 files.
+- Verification: the internal identity deformers == warp + rotation, finite ranges with min <= default <= max, and first IDs matched against sibling cdi3 records. Failure output: the delta or identity failure named per model, never an adjusted count.

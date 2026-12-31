@@ -11,6 +11,7 @@ description: >
   the D-1563 remake programme. Trigger keywords: rpgmvp, rpg maker mv,
   rpg maker mz, mv/mz decrypt, encryptionKey, never-record, fake header,
   RPGMV, extract_rpgmaker_mv_images.
+compatibility: Requires fathom on primo with the extract_rpgmaker_mv_images tool and the title's own data/System.json encryptionKey read at runtime; decryption runs on primo only and plaintext stays in the RE-tree study area.
 metadata:
 ---
 
@@ -158,3 +159,15 @@ catalog of record is now **195** — composition.rs lineage
   lesson text lives in this skill and in the rung report. A second
   lesson rides with it when the lease exists: the census `.rpgmvm`
   "movies" mislabel against the m4a truth.
+
+## Guardrails
+
+- Preconditions: the target sits under configured target roots and its data/System.json carries an encryptionKey; decryption runs on primo only.
+- Forbidden — the rung's reason to exist: recording the key anywhere (logs, manifests, error messages, census output, fixtures, commits); error paths may name a malformed key's length, never its value; writing a payload that does not parse as PNG (verify-before-write — the image pass never writes decrypted_unverified).
+- Stop conditions: missing key is a typed unsupported_target error; a payload failing header or PNG verification is a per-file refusal status, never a partial plaintext file and never an aborted title.
+- user-escalation: none in a run; a never-record violation fails the rung outright, however well the decryption worked.
+
+## Outputs
+
+- The decrypted PNG tree in the caller's output dir and its manifest.json: per-file status (verified / bad_header / unverified / failed / skipped_budget), verified rows carrying bytes, width, height, and sha256 — and no key material in any field.
+- Verification: the functional run, the never-record scan (of record: 528 files, 0 hits, with the System.json sanity match proving the negative), and the fail-closed live fixtures of the landing record. Failure output: the typed refusal per file in the manifest — never an echoed key or an unverified write.

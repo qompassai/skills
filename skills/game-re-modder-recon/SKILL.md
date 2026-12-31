@@ -231,3 +231,16 @@ Recon and notes are the front of the RE task, not the task:
 - `an external guide` — the milestone harvest of a game's
   codified lessons into the project's MCPs; field notes are its
   raw material.
+
+## Guardrails
+
+- Preconditions: the record is searched first (field notes, bloch, intake manifest) and any prior note is re-verified against the artefact in front of the pass before it is built on.
+- Forbidden: choosing a route before the fingerprint; taking versions from memory or a store page; modifying originals; carrying the upstream toolkit's paid generation services, code, or per-host configuration into the project (parked and excluded under the no-spend rule).
+- Stop conditions: a title that fails closed on protection, online-only structure, §3, or licence posture is recorded as such, with what study remains possible named instead of a route forced.
+- user-escalation: §3 and licence determinations follow project rules and the user's rulings; a fail-closed title reopens only on a new ruling.
+
+## Outputs
+
+- The recon plan, one short document per title kept with its intake record: install path and exact version, engine and code kind, protection verdict, host compatibility with its verification, save/config/log locations, the community route (loader, version, home, install steps, example), the chosen route and its reason, and the lab plan.
+- The field note, filed at the end in the templated, versioned form (gotchas in symptom-cause-fix form) and indexed, so the next pass starts from it.
+- Verification: engine and version are read from file headers, version strings, and bundle signatures, and the plan names how each load-bearing fact was verified. Failure output: the fail-closed record with the study that remains possible — never an unplanned extraction.

@@ -92,3 +92,15 @@ one of these four labels with its evidence. Method re-expressed in
 project words under the project's ADAPT-AS-SKILL ruling of 2026-12-16;
 GameFrame's documentation and skills prose is CC0 1.0 and its code
 Apache-2.0. No upstream text or code is copied here.
+
+## Guardrails
+
+- Preconditions: every RE claim carries one of the four labels (observed, measured, inferred, unknown) with the evidence the label's burden requires, at the claim itself.
+- Forbidden: stating runtime behaviour from static reading alone as more than observed; promoting a label by re-reading the same evidence; letting a claim travel (record, bloch, tracker, contract) without its label — an unlabelled claim ingests as unknown.
+- Stop conditions: a claim whose label outruns its cited evidence is marked down at review, with the doubt recorded beside the claim, not in a side channel.
+- user-escalation: none; promotion from inferred to measured is an act — running the named confirmation and filing the artefact — never a judgement call.
+
+## Outputs
+
+- Labelled claims in the artefact under work: pass records and gate reports (labels inline), bloch entries (label in the provenance), clean-room contracts (every clause labelled), and verify reports (the measured result plus its unknown residue).
+- Verification: each label meets its burden — observed names what was read, measured names the instrument and inputs and files the run artefact, inferred names its confirmation path, unknown is written down as an open question. Failure output: the marked-down claim with its corrected label and the doubt recorded beside it.

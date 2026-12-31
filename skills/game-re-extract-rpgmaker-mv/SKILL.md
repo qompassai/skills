@@ -13,6 +13,7 @@ description: >-
   (stdlib Python, census / dialogue / decrypt / stamp modes) authored in
   the Cowgirl Maid Milk Cafe full-RE lane (hatch
   ~/workspace/pixel-art-re-20261220/cowgirl-maid-milk-cafe/tools/).
+compatibility: Requires Python 3 (stdlib only) for mv_extract.py, the holding's www/data/System.json encryptionKey for the decrypt mode, and node with the holding's own www/js/libs/lz-string.js for the Stamp.json lz-string route.
 metadata:
 ---
 
@@ -84,3 +85,8 @@ decrypt round-trip byte-identical, bad-header counted failed, stamp
 zlib chain recovered). Fleet home of record for the instrument class
 is fathom; this skill carries the procedure until the fathom MV
 decrypt rung lands.
+
+## Outputs
+
+- The census record (file census, System.json slots and flags, database row counts, event-command histogram, locale key counts), the reconciled dialogue walk with its {KEY} counts, the decrypted image/audio tree in the seat output with restored signatures validated, and the Stamp-blob structural report where one is present.
+- Verification: census file count == archive listing count; dialogue messages == raw code-101 count in the same run; decrypt ok + failed == encrypted count per class with every retained file's signature valid. Failure output: the failed-file counts and rc=1 — a failure is counted and reported, never skipped or passed through.

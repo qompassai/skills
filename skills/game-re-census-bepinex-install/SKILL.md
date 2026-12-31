@@ -197,3 +197,17 @@ version-compatibility procedure for a third-party mod loader — no
 title content, no corpus material, and no per-title dump crosses
 into it; per-title artefacts stay in their own title homes on their
 own side.
+
+## Guardrails
+
+- Preconditions: the install or package is censused as found, on a copy; versions are read from the artefacts (.doorstop_version, monodis --assembly on BepInEx.dll), never from a folder name, README, or download page.
+- Forbidden: running corpus binaries outside the isolated trial seat; modifying a held original; believing a live dump that has not passed its planted control; pairing 5.4.23.2 / Doorstop 4.3.0 with a Unity 6000.3-class Mono build.
+- Stop conditions: the three read-only layers of the live census disagree, the planted control's diff-of-diffs is not exactly the planted set, or a version pairing lacks its vanilla and zero-plugin controls — the census is reported with the gap named, not smoothed over.
+- user-escalation: building the design-only runtime half (Doorstop proxy, preloader hosting, Il2CppInterop) is commissioned per title, never assumed by this skill.
+
+## Outputs
+
+- The static census record: Doorstop artefact hashes and versions, the core/config/cache/plugins/logs inventory, and decompile output in the pass seat, feeding the mechanism spec and chainloader planning.
+- The version-pairing verdict with its controls (vanilla, zero-plugin) stated beside the claim.
+- The live EstateCensusDump output, evidence-class only, diffed against the static census with every disagreement enumerated into a named class.
+- Verification: before/after sha256 manifests prove the original untouched; the planted control (of record: 37.5 found 44/44) proves the dump before any output is believed. Failure output: the named gap or disagreement class, recorded in the census record — never a silent pass.

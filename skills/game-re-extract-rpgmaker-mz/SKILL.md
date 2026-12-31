@@ -10,6 +10,7 @@ description: >-
   js/rmmz_*.js core scripts. Instrument: mz_extract.py (stdlib Python,
   census / dialogue / decrypt modes) authored in the Sakurako lane
   (hatch ~/workspace/pixel-art-re-20261220/sakurakos-cuckolding-tale/tools/).
+compatibility: Requires Python 3 (stdlib only) for mz_extract.py and the holding's data/System.json encryptionKey for the decrypt mode.
 metadata:
 ---
 
@@ -75,3 +76,8 @@ closing sentence above stands as its period record. Registry note:
 this skill is registered as **SK-0671** (the SK-0670 number claimed
 by the Sakurako lane went to another skill in the registry build —
 the collision the Hypnosis CLOSURE named).
+
+## Outputs
+
+- The census record (file census, System.json slot counts, map/tile/event counts, event-command histogram), the dialogue extraction reconciled under the v2 grouping rule, and the decrypted asset tree in the seat output.
+- Verification: census file count == archive listing count; grouped messages == raw code-101 count with the raw 401 total reported alongside; decrypted + failed == encrypted file count. Failure output: the failed-file count and rc=1 on a reconciliation mismatch — never a silently skipped file or an unreconciled total.

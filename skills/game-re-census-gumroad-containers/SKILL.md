@@ -76,3 +76,8 @@ byte-identical (gate-verified).
 - Clean-room: built from the public format documentation of each
   container; no code, assets, or text from any studied product was
   copied. The Gumroad payloads served as gate fixtures only.
+
+## Outputs
+
+- One JSON document on stdout per container censused: `"status":"ok"` with the structural inventory (header, block/node/GUID inventories and counts), or `"status":"refused"` with a named refusal and exit code 2; usage errors exit 64.
+- Verification: twin runs are byte-identical; the blend census's OB block count cross-checks against Object struct instances; negative controls (truncated, cross-format) refuse by name. Failure output: the named refusal — a malformed file never produces a partial census or a panic.
