@@ -5,6 +5,10 @@ description: >
   rather than guesses. Use when the user asks who you are, what you can do,
   what you know or remember, what you have built, which services are
   connected, or what rules you follow.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'self-awareness', method-only, 2026-12-17"
 ---
 
 # Self-Awareness
@@ -26,7 +30,7 @@ Approval discipline: this is a read-only method. It needs no approval to inspect
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `self-awareness`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `self-awareness` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `self-awareness`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `self-awareness` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Core rules
 
@@ -81,3 +85,19 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `self-aw
 
 - Connection recommendations: compare connected capability with available skills, prioritise the top three highest-impact gaps, and for each give its name, why it matters for this user, and any obvious setup effort or caveat. Never suggest extra connections unprompted.
 - Dashboard or inventory view: gather current state first, keep it grounded in observed data rather than inferred availability, organise by the user's domains or projects, mark each entry active, available or unknown, and link only to items you actually found.
+
+## Guardrails
+
+- Preconditions: the question is self-referential (identity, capability, memory, built work, connected services, governing rules) and the relevant files can be re-read in this session.
+- Forbidden: answering from cached assumptions or training-data generalities about the host; inventing a file, service, or rule that the re-read did not find; taking any outward action on the strength of a self-grounding read.
+- Stop conditions: a named file or directory is missing — the answer says so directly and stops there, rather than filling the gap.
+- Owner-escalation acts: none; suggestions beyond the question asked need their own request from the user.
+
+## Outputs
+
+- Artefacts: the answer itself, organised around the user's life domains and active projects, with observed facts separated from inference and file paths cited where they help the user trust the answer.
+- Homes: the answer lives in the conversation that asked; this skill writes no files and changes no state.
+- Formats: plain prose in the conversation; capability inventories grouped by domain, never a flat tool list.
+- Verification: every factual claim in the answer traces to a file or listing re-read in the same session; anything not re-read is labelled inference or omitted.
+- Failure output: the missing file or unreadable source named plainly — never a confident answer built on an unexamined store.
+

@@ -1,40 +1,44 @@
 ---
 name: fleet-record-gate-check
-description: "The record gate: a task is complete only when its record exists at the brief-named path and carries its gate verdicts. Ships lane_record_check, a zero-dependency Rust checker that classifies an expected record (or a manifest of them) as PRESENT (exists, gate section + verdict tokens, required sections found), MISSING (no file at the path), or HOLLOW (a file exists but records no gate outcome — the silent-completion shape). Use when accepting a task's completion, writing a consolidated/coordinator accounting, closing out a fan-out, or auditing whether finished work can actually be claimed. Explicitly NOT an MCP tool: no state, no enforcement, no daemon."
+description: "The record gate: a lane is complete only when its record exists at the brief-named path and carries its gate verdicts. Ships lane_record_check, a zero-dependency Rust checker that classifies an expected record (or a manifest of them) as PRESENT (exists, gate section + verdict tokens, required sections found), MISSING (no file at the path), or HOLLOW (a file exists but records no gate outcome — the silent-completion shape). Use when accepting a lane's completion, writing a consolidated/coordinator accounting, closing out a fan-out, or auditing whether finished work can actually be claimed. Explicitly NOT an MCP tool: no state, no enforcement, no daemon."
+compatibility: >
+  Requires the pinned Rust toolchain in rust-toolchain.toml to build the bundled zero-dependency checker (cargo build --release, offline); the checker itself is a local binary run against record paths, with no daemon or service.
+metadata:
+  content_label: sfw
 ---
 
-# Pass Record Gate
+# Lane Record Gate
 
 ## Purpose
 
-One job: make a completion *claimable*. A pass's deliverable is not
+One job: make a completion *claimable*. A lane's deliverable is not
 its artefacts — it is the record at the path its brief named, carrying
 the gate verdicts. Artefacts without that record are UNVERIFIED: the
 work may be excellent, but nothing it did can be claimed, because the
 evidence for its gates exists nowhere.
 
-Born from the TSYOFT schema hunt (2026-12-08): the task finished, its
+Born from the TSYOFT schema hunt (2026-12-08): the lane finished, its
 artefacts survive in its seat (`usmap.py` + two staged `.usmap`
 files), and its commissioned final record was never written — so its
 four-class gate decode and corrupted-schema control can never be
 claimed, and the programme had to re-derive the position from other
-tasks' records (determination :
-`records/` §0). The
+lanes' records (determination of record:
+`~/workspace/tsyoft-zen-schema-20261208/DETERMINATION.md` §0). The
 hunt was even marked complete in the registry. Nothing mechanical
-stood between "the task ended" and "the task is done". This checker
+stood between "the lane ended" and "the lane is done". This checker
 is that mechanism.
 
 This is a text-and-trees utility, not a service: it holds no state
 and makes no decision a caller could not recompute, so it is a
-skill — **explicitly not an MCP tool** (project skill-first doctrine;
-the  server-side assessment is in the build record,
-`records/` §4).
+skill — **explicitly not an MCP tool** (estate skill-first doctrine;
+the bloch server-side assessment is in the build record,
+`~/workspace/lane-record-gate-20261208/RECORD.md` §4).
 
 ## The rule
 
-- A pass whose checker verdict is not PRESENT is **INCOMPLETE by
+- A lane whose checker verdict is not PRESENT is **INCOMPLETE by
   definition**, whatever its artefacts look like.
-- PRESENT means the record *speaks*, not that the task's gates
+- PRESENT means the record *speaks*, not that the lane's gates
   passed: a record honestly carrying NOT RUN / HELD-UNTESTED verdicts
   is PRESENT. The gate checks that a claim can be made, not what the
   claim is.
@@ -42,13 +46,13 @@ the  server-side assessment is in the build record,
   the required sections (e.g. a coverage table). An unnamed record
   path in a brief is a brief defect of the same class as an unnamed
   verifier.
-- A record that leaves an item only the user can decide (a hold
-  awaiting a ruling, an unruled recommendation, a user-act
+- A record that leaves an item only the Owner can decide (a hold
+  awaiting a ruling, an unruled recommendation, an Owner-act
   remainder, a flag clearance) without a `DECISION-OWED` marker line
   is defective in the same class: the decision exists but nothing can
   surface it into the walk. Marker syntax and the queue scanner live
   in the decision-queue guard record
-  (`records/`); the marker
+  (`~/workspace/decision-queue-guard-20261209/RECORD.md`); the marker
   format is:
 
   ```text
@@ -56,39 +60,39 @@ the  server-side assessment is in the build record,
   DECISION-RULED: id=<kebab-slug> | date=<YYYY-MM-DD> | ruling=<what was ruled>
   ```
 
-## Record-first and the completion contract (user adopted 2026-12-11)
+## Record-first and the completion contract (Owner adopted 2026-12-11)
 
 The gate classifies records; these clauses keep a classifiable
-record in existence from the task's first minute, after two tasks
+record in existence from the lane's first minute, after two lanes
 in one morning (2026-12-11) ended "completed" with no final
 answer — one with no record at all, one with its record written
 per-phase but its final phases and seal never landed.
 
-- **Record-first.** A pass's first act creates its record
+- **Record-first.** A lane's first act creates its record
   skeleton — commission, success criteria, phase list — at the
   brief-named path. Each phase appends to the record and re-seals
-  before the next phase begins. A pass that dies mid-flight then
+  before the next phase begins. A lane that dies mid-flight then
   leaves a record naming exactly where it stopped, and the
   resumption starts from that record, not from archaeology over
   its artefacts.
-- **Completion contract.** A pass's final message quotes its
+- **Completion contract.** A lane's final message quotes its
   record path, its seal, and its gate numbers. A completion
   lacking any of the three is **NO-RESULT** — not a completion at
   all — and is resumed from a template brief carrying the full
   banked state inline. The coordinator runs the checker (below) on
   **every** completion handoff before accepting it, mechanically,
   on the handoff — never on memory or vigilance.
-- **Phase-sized tasks.** No pass carries more than one phase or
+- **Phase-sized lanes.** No lane carries more than one phase or
   gate without reporting; multi-phase commissions fan out per
   phase under a coordinator that gates between phases. The two
   2026-12-11 failures were both multi-phase, hours-long
   commissions; per-phase programmes did not lose reports.
-- **Registry.** Where 's pass registry is available
+- **Registry.** Where bloch's lane registry is available
   (`lane_expect` / `records_census`, branch
-  `main`), commissions register their
+  `pax/bloch-lane-registry-20261211`), commissions register their
   expected record — path, owner, phase list — at dispatch, and the
   census over open expectations is the surfacing mechanism of
-  record for a silent pass. This checker remains the vocabulary's
+  record for a silent lane. This checker remains the vocabulary's
   definition and the fallback when the registry is not in play.
 
 ## Workflow
@@ -100,12 +104,12 @@ per-phase but its final phases and seal never landed.
    cd <skill-dir> && cargo build --release
    ```
 
-   The binary is `target/release/lane_record_check`. On the authoring machine, if
+   The binary is `target/release/lane_record_check`. On hatch, if
    the sccache Redis backend is unreachable the build fails inside
    the wrapper — bypass the cache with `RUSTC_WRAPPER=` (a cache
    miss changes nothing about the artefact).
 
-2. **Check one pass's record**, resolved relative to this SKILL.md:
+2. **Check one lane's record**, resolved relative to this SKILL.md:
 
    ```sh
    lane_record_check <RECORD_PATH> [--require SECTION]...
@@ -129,7 +133,7 @@ per-phase but its final phases and seal never landed.
    <why>` — then a summary (`record-gate: … — COMPLETE|INCOMPLETE`).
    Exit codes: 0 all PRESENT, 1 any MISSING/HOLLOW, 2 usage or
    manifest-load error. A consolidated accounting names every
-   non-PRESENT pass as **incomplete**, with its verdict and reason —
+   non-PRESENT lane as **incomplete**, with its verdict and reason —
    never folded in as done, never silently dropped from the list.
 
 ## Classification contract
@@ -162,3 +166,19 @@ adversarial in shape, including the incident reproduction: a
 seat-shaped fixture with artefacts present and the record absent
 classifies MISSING/INCOMPLETE; a stub classifies HOLLOW; a record
 whose gates honestly read NOT RUN classifies PRESENT.
+
+## Guardrails
+
+- Preconditions: the brief named the record's expected path (or a manifest of paths) before the lane ran; the checker judges only what the brief named.
+- Forbidden: accepting artefacts, summaries, or a lane's own say-so in place of the record; treating PRESENT as a claim that the lane's gates passed — it claims only that the record speaks.
+- Stop conditions: a record that is MISSING or HOLLOW stops the completion claim at that lane; the accounting reports the verdict, it does not negotiate it.
+- Owner-escalation acts: none by default; waiving a missing record for a named lane is the Owner's act, recorded as such, never the checker's default.
+
+## Outputs
+
+- Artefacts: the per-record verdict — PRESENT, MISSING, or HOLLOW — with the gate-section and verdict-token evidence the classification rests on.
+- Homes: the verdict lands in the accepting lane's accounting or record; the checker holds no state of its own.
+- Formats: the classification contract's three verdicts, one per expected record, with required-section findings named per record.
+- Verification: the classification is recomputed from the file at the named path at check time; a verdict cites the sections and tokens actually found.
+- Failure output: the MISSING path or the HOLLOW record's missing sections named — never a completion claimed on an unexamined record.
+

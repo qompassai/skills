@@ -1,15 +1,17 @@
 ---
 name: fleet-review-receive
 description: >-
-  Receive code review feedback — a the assistant gate verdict on pass work, reviewer
+  Receive code review feedback — a Pax gate verdict on lane work, reviewer
   comments on a pull request (upstream projects, NUR, F-Droid/fdroiddata),
-  or the user's corrections — without implementing any of it blind.
+  or the Owner's corrections — without implementing any of it blind.
   Verify each finding against the code or artefact before acting, clarify
   everything unclear up front, push back with evidence when a finding is
   wrong, and answer reviewers factually: what was checked, what changed,
   what was verified. Use whenever review feedback, a gate verdict, or
-  reviewer comments land on work in this project.
+  reviewer comments land on work in this estate.
 license: MIT
+metadata:
+  content_label: sfw
 ---
 
 # Receiving Code Review
@@ -22,7 +24,7 @@ against the artefact before it is acted on; what survives checking gets
 implemented one item at a time; what the evidence contradicts gets
 answered with the evidence.
 
-This binds to the project's existing discipline rather than replacing
+This binds to the estate's existing discipline rather than replacing
 any of it: investigate-and-reproduce first (a finding is reproduced or
 read against the code before it informs a change), the verifier clause
 (a fix is claimed only with the check that proves it), and rule 13 (a
@@ -64,7 +66,7 @@ correction lands in the record that carried the original claim).
    what changed, and what verified the change — nothing else. No
    performative agreement ("you're absolutely right", "great point"),
    no reflexive thanks-or-apology boilerplate, no "let me implement
-   that now" before verification has happened. The project's voice is
+   that now" before verification has happened. The estate's voice is
    plain and warm; a factual acknowledgment is fine, a performance of
    one is not.
 6. **Implement one item at a time, in order, testing each.** Blocking
@@ -80,7 +82,7 @@ technically wrong for this stack, it elaborates an unused feature, or
 it conflicts with a standing decision.
 
 - Push back with evidence, not rhetoric: the reproduction, the test
-  output, the code as it actually reads, the ruling . A
+  output, the code as it actually reads, the ruling of record. A
   finding the evidence contradicts is answered with that evidence —
   not complied with, and not argued with in the abstract.
 - Ask specific questions where the reviewer's intent is the missing
@@ -94,13 +96,13 @@ it conflicts with a standing decision.
 
 ## Who the reviewer is changes the weight, not the protocol
 
-- **The user.** Trusted, and his rulings govern. Still clarify scope
+- **The Owner.** Trusted, and his rulings govern. Still clarify scope
   when an instruction is ambiguous, and still verify a factual claim
   about the code before acting on it — a claim the evidence contradicts
   is surfaced with the evidence, in the same breath, not silently
   complied with.
-- **A the assistant gate verdict on pass work.** The gate is the verifier of
-  record: its findings are answered in the task record with the same
+- **A Pax gate verdict on lane work.** The gate is the verifier of
+  record: its findings are answered in the lane record with the same
   checked / changed / verified form, and a gate's correction is written
   into the record that carried the original verdict.
 - **External and upstream reviewers** (GitHub PRs, NUR, F-Droid). Be
@@ -113,10 +115,10 @@ it conflicts with a standing decision.
 - **Scope never expands.** A reviewer's suggestion is not an
   authorisation. Work outside the task's commissioned scope is flagged
   as a separate item, not folded into the fix.
-- **A conflict with an user ruling stops the item.** If implementing
+- **A conflict with an Owner ruling stops the item.** If implementing
   a suggestion would contradict a standing ruling or boundary, stop
-  and surface the conflict to the user; do not resolve it yourself.
-- **Reception never authorises a push.**  stands untouched:
+  and surface the conflict to the Owner; do not resolve it yourself.
+- **Reception never authorises a push.** D-1304 stands untouched:
   acting on review feedback changes the working tree; landing it still
   needs the per-push confirmation naming the exact scope.
 
@@ -135,7 +137,7 @@ it conflicts with a standing decision.
 
 ## Attribution
 
-Adapted for this project from `receiving-code-review` in
+Adapted for this estate from `receiving-code-review` in
 [obra/superpowers](https://github.com/obra/superpowers) at commit
 `22f0b463e7a5e579904dd6211a520321035526f7` (read 2026-12-01), under the
 MIT License:
@@ -165,10 +167,19 @@ SOFTWARE.
 ```
 
 Substance changed from upstream, per the determination in
-`records/` §6: the
-absolute ban on any thanks is softened to the project's anti-performative
-stance; the YAGNI search uses `rg` per the ripgrep standard; and project
+`~/workspace/skill-library-audit-20261201/SUPERPOWERS.md` §6: the
+absolute ban on any thanks is softened to the estate's anti-performative
+stance; the YAGNI search uses `rg` per the ripgrep standard; and estate
 clauses are added — verification binds to the gate/verifier discipline
 and investigate-and-reproduce, corrections follow rule 13, reviewer
-suggestions never expand authorisation scope, conflicts with an user
-ruling stop and surface, and  push discipline is untouched.
+suggestions never expand authorisation scope, conflicts with an Owner
+ruling stop and surface, and D-1304 push discipline is untouched.
+
+## Outputs
+
+- Artefacts: the per-finding disposition — verified and implemented, verified and answered with evidence, or clarified before acting — and the reply to the reviewer carrying what was checked, what changed, and what was verified.
+- Homes: fixes land in the work under review; the disposition and reply ride the review thread and the receiving lane's record.
+- Formats: one disposition per finding, in the review's own thread form; verification cited as the check that was run, not a summary of intent.
+- Verification: every implemented fix carries its proving check; every pushback carries the artefact evidence that contradicts the finding.
+- Failure output: the finding that could not be verified either way, named as undecided — never a finding silently dropped or blindly implemented.
+
