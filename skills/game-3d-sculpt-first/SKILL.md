@@ -1,14 +1,17 @@
 ---
 name: game-3d-sculpt-first
-description: "Sculpt-first hero character pipeline in Blender (the project's local route for the industry ZBrush-class workflow): blockout -> high-res sculpt (primary/secondary/tertiary) -> manual retopology with authored loop clusters -> authored UV seams -> high-to-low bake (normal/AO/albedo) -> texture -> rig/skin -> project gates. Use when a hero character needs sculpted form the parametric factory cannot author, when distilling a sculpt's lessons into factory spec (generative-first), or when diagnosing sculpt/bake/retopo failures. Proven end-to-end on Wrenna (industry-methods programme Pass 3, 2026-12-04); every rule below names the build moment and gate that proved it."
+description: "Sculpt-first hero character pipeline in Blender (the estate's local route for the industry ZBrush-class workflow): blockout -> high-res sculpt (primary/secondary/tertiary) -> manual retopology with authored loop clusters -> authored UV seams -> high-to-low bake (normal/AO/albedo) -> texture -> rig/skin -> estate gates. Use when a hero character needs sculpted form the parametric factory cannot author, when distilling a sculpt's lessons into factory spec (generative-first), or when diagnosing sculpt/bake/retopo failures. Proven end-to-end on Wrenna (industry-methods programme Lane 3, 2026-12-04); every rule below names the build moment and gate that proved it."
+compatibility: Requires the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) run headlessly; the PATH/Arch build segfaults on IK and is barred for this pipeline.
+metadata:
+  content_label: sfw
 ---
 
 # Sculpt-First Hero Pipeline (Blender, local route)
 
-Source pass: `records/`
+Source lane: `~/workspace/industry-methods-programme-20261204/sculpt-first/`
 (build script `tools/build_sculpt_first.py`, gates `tools/gates.py`,
-bend battery `tools/bend_battery.py`). Subject : Wrenna.
-Blender OFFICIAL build on the workstation only (PATH/Arch build segfaults on IK).
+bend battery `tools/bend_battery.py`). Subject of record: Wrenna.
+Blender OFFICIAL build on primo only (PATH/Arch build segfaults on IK).
 
 ## Stage discipline (dependency order IS the discipline)
 
@@ -40,14 +43,14 @@ Blender OFFICIAL build on the workstation only (PATH/Arch build segfaults on IK)
    twin-run at 1e-6 tolerance (byte-identity is NOT claimed: float LSB
    noise + Cycles PNG bytes differ run to run).
 
-## Bake law (all rules gate-proven in Pass 3)
+## Bake law (all rules gate-proven in Lane 3)
 
 - **Albedo never comes from selected-to-active diffuse.** Two confirmed
   failure modes: (a) ~20% black ray-miss pixels at lathe profile
   mismatch bands; (b) voxel remesh does not carry the sculpt's
   vertex-colour albedo — s2a diffuse returned uniform grey (227,227,227)
   while the palette said otherwise (run5, pixel-census evidence).
-  Albedo route : **EMIT bake of the low mesh's own vertex
+  Albedo route of record: **EMIT bake of the low mesh's own vertex
   colours** (its retopo-stage palette assignment), in the SAME material
   tree as the other bakes.
 - **Non-selected-to-active bakes process every selected object.** A
@@ -58,7 +61,7 @@ Blender OFFICIAL build on the workstation only (PATH/Arch build segfaults on IK)
   then select only the bake target, before any self-bake.
 - **Bake variance is a gate, not a hope.** A flat normal map is a
   failed bake: log sampled pixel variance per bake (healthy ≈0.12 in
-  Pass 3; flat = ~0). Identical hashes across two different parts'
+  Lane 3; flat = ~0). Identical hashes across two different parts'
   normal maps = both flat (run1 defect).
 - **Active-node retargeting:** assign `node_tree.nodes.active` to the
   per-kind node object; assigning `.image` on the active node also
@@ -73,9 +76,9 @@ Blender OFFICIAL build on the workstation only (PATH/Arch build segfaults on IK)
   flags set in object mode are ignored and a delete removes EVERYTHING
   (probe: 54 marked, 362 deleted). Prime first: EDIT → select_all
   DESELECT → OBJECT, then set flags, then EDIT → operate. (Hair-cap
-  cut, Pass 3 runs 2-3.)
+  cut, Lane 3 runs 2-3.)
 - **Never combine a stdin-pipe file transfer with a backgrounded
-  launch in one the workstation-ssh call** — the `&` backgrounds the whole remote
+  launch in one primo-ssh call** — the `&` backgrounds the whole remote
   chain, ssh closes, and the transfer lands as a 0-byte file that
   Blender happily "runs" (happened twice, runs 2 and 7). Transfer,
   hash-verify, launch: three separate calls.
@@ -91,9 +94,24 @@ keys, stroke lists (feature, centre, radius, depth) as a portable
 "sculpt recipe" a factory morph can approximate. A sculpt result is
 evidence about the bar, not a shippable pipeline stage, until distilled.
 
-## Honest limits (Pass 3 verdict)
+## Honest limits (Lane 3 verdict)
 
 Scripted-stroke sculpting reached construction grade, not hero grade:
 organic subtlety (asymmetry, skin micro-structure, garment drape logic)
 is where hand sculpting hours live. Budget sculpt-first for heroes
-only; factory-first remains the collection route. See the task VERDICT.md.
+only; factory-first remains the fleet route. See the lane VERDICT.md.
+
+## Guardrails
+
+- Preconditions: the character is a hero the parametric factory cannot author (the sculpt-first premise), and the stage order is fixed before work starts — blockout, sculpt, retopo, UV, bake, texture, rig — because the dependency order is the discipline.
+- Forbidden: treating a sculpt result as a shippable pipeline stage before its lessons are distilled into factory spec; skipping the manual retopo loop clusters for authored topology; relying on the PATH/Arch Blender build for any IK-carrying stage.
+- Stop conditions: a bake or stage gate fails — the pipeline stops at that stage with the trap or failure named; a sculpt that only reaches construction grade is reported as such, never presented as hero grade.
+- Owner-escalation acts: none by default; budget calls (sculpt-first is heroes-only spend) belong to the commissioning job, not to this skill mid-run.
+
+## Outputs
+
+- Artefacts: the sculpted hero (high-res sculpt, retopologised mesh with authored loop clusters, UV seams, normal/AO/albedo bakes, texture), and the distilled factory lessons (keeper ratios, loop-cluster rules, palette keys, the portable sculpt recipe).
+- Homes: the hero lands at the home the job names; the distilled lessons land in the factory spec they amend.
+- Formats: bakes and textures from the estate Blender route; the sculpt recipe as a stroke list (feature, centre, radius, depth) a factory morph can approximate.
+- Verification: the estate gates for the sculpt/bake stages run on the artefacts themselves; headless-Blender traps are probe-verified, not assumed absent.
+- Failure output: the stage and its named failure (bake class or trap) — never a downstream stage built on an ungated bake.

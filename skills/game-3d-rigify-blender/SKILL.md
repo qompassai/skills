@@ -1,26 +1,29 @@
 ---
 name: game-3d-rigify-blender
-description: "Rig Blender characters in the user's Tiger Style. The production route is parametric: the builder (build_character.py) authors skeleton and weights by construction from a foundry spec, verified by the A10.1 rotation-from-rest battery and the A10.2 export census. Rigify is a named legacy/special-case route in this skill — meta-rig placement, the bone-roll gate, weight painting, IK/FK conventions — for characters the parametric route does not cover. Use when building or verifying a parametric fleet rig, running the A10 gates, diagnosing a weight-transfer failure, or rigging a special case with Rigify in Blender. Distilled in part from Noggi's beginner Rigify tutorial (YouTube KgAdfoa32IA), with the Blender manual as primary source where the two differ."
+description: "Rig Blender characters in the Owner's Tiger Style. The production route is parametric: the D-654 builder (build_character.py) authors skeleton and weights by construction from a foundry spec, verified by the A10.1 rotation-from-rest battery and the A10.2 export census. Rigify is a named legacy/special-case route in this skill — meta-rig placement, the bone-roll gate, weight painting, IK/FK conventions — for characters the parametric route does not cover. Use when building or verifying a parametric fleet rig, running the A10 gates, diagnosing a weight-transfer failure, or rigging a special case with Rigify in Blender. Distilled in part from Noggi's beginner Rigify tutorial (YouTube KgAdfoa32IA), with the Blender manual as primary source where the two differ."
+compatibility: Requires the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) — the PATH/Arch build segfaults on IK-carrying files and is never used for rig work; GPU runs are pinned with the NVIDIA Vulkan ICD.
+metadata:
+  content_label: sfw
 ---
 
-<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (639 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (user ruling 2026-12-12, conventions audit §11). -->
+<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (639 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (Owner ruling 2026-12-12, conventions audit §11). -->
 
 # Blender Character Rigging — parametric route primary, Rigify legacy
 
 ## Purpose
 
 Produce character rigs that deform correctly, survive adversarial poses,
-and export cleanly into the project's hub format. Safety order, always:
+and export cleanly into the estate's hub format. Safety order, always:
 **Safety > Performance > Developer Experience.** Two routes live in this
 skill, in this order:
 
-1. **The parametric route (production, primary).** The parametric
+1. **The parametric route (production, primary).** The D-654 parametric
    builder (`build_character.py`) authors the skeleton, skin weights and
    morph panel from the character's foundry spec in one pass — the rig
    is carried by construction, there is no skeleton fit and no weight
    transfer, and the A10 gates (§Production verification surface) are the
    verification surface. This is how the fleet is built
-   (`RIGS-BATCH1-RECORD.md`,
+   (`~/workspace/fleet-buildout-20261201/RIGS-BATCH1-RECORD.md`,
    `RIGS-BATCH2-RECORD.md`; ledger L-159).
 2. **The Rigify route (legacy / special-case).** Place a meta-rig,
    generate the control rig, customize, weight-paint, gate — the full
@@ -31,7 +34,7 @@ skill, in this order:
    not start a fleet rig here.
 
 Anything this file states about Blender behavior that matters to a
-gate gets verified on the workstation's actual Blender before it is relied on (see
+gate gets verified on primo's actual Blender before it is relied on (see
 Determinism and version rules).
 
 ## Production verification surface — A10.1 battery and A10.2 census
@@ -92,8 +95,8 @@ parametric builds, where the failure modes themselves cannot occur.
 
 Primary sources, in order of authority:
 
-- Project terminology register
-  (`TERMINOLOGY.md`) —
+- Estate terminology register
+  (`~/workspace/engine-terminology-20261103/TERMINOLOGY.md`, D-655) —
   platform terms and crosswalks for everything this skill names.
 - Blender manual, Rigify add-on documentation and its **Bone Placement
   Guide** — primary source wherever it and any tutorial differ.
@@ -109,7 +112,7 @@ Primary sources, in order of authority:
 ## Doctrine
 
 0. **Parametric first for fleet characters.** A character with a foundry
-   spec is built by the builder (§Purpose, route 1) and verified
+   spec is built by the D-654 builder (§Purpose, route 1) and verified
    by the A10 surface — not rigged by hand in Blender. The doctrines
    below govern the Rigify legacy/special-case route and any manual
    rigging work.
@@ -143,7 +146,7 @@ The annex names the `rigify_type` values for each meta-rig part; the pointer sum
 Retopology is not a session habit; it is a declared bench. A shell
 built over a sculpt runs under a recorded bench configuration, and
 the output carries the record that produced it, so the result can
-be re-run or audited. The project record is `lumen.retopo-bench` v1
+be re-run or audited. The estate record is `lumen.retopo-bench` v1
 (loader/validator in lumen-factory's `retopo` module; the checked-in
 face bench is `assets/retopo-bench-face.v1.json` in that crate, and
 the bench run is its `blender/retopo_bench.py`).
@@ -189,7 +192,7 @@ typed refusal, not a silent no-op zone.
   bench record and its SHA-256; a shell without its sidecar is an
   unaudited shell.
 
-## Project wiring
+## Estate wiring
 
 - **Hub first.** A rig built here is an intermediate. The character's
   canonical definition — bone hierarchy, proportions, control scope, style
@@ -198,18 +201,18 @@ typed refusal, not a silent no-op zone.
   the pipeline's named converters; a rig feature with no hub
   representation is escalated before it is built on.
 - **The Blender connector today** (`custom.blender`,
-  the `custom.blender` connector doc) provides
+  `~/workspace/custom-connectors/custom.blender/CONNECTOR.md`) provides
   exactly: `version` probe, `glb-census`, `blend-census` (objects,
   armature bone counts, shape keys, actions, materials, images), and
   `render-frame`. It **reads and renders; it does not edit, save, or
   convert.** Those are this skill's honest verification limits: census
   and render evidence come from the connector; rig *construction* runs
-  as task-local bpy scripts on the workstation under the connector's rules
+  as task-local bpy scripts on primo under the connector's rules
   (stock Blender Python API, script auto-execution kept off for
-  untrusted files, workstation paths absolute), and a task script graduates
+  untrusted files, primo paths absolute), and a task script graduates
   into the connector only after it proves out repeatedly — the
   connector's own rule.
-- **GPU pinning.** Any Blender invocation that touches the GPU on the workstation
+- **GPU pinning.** Any Blender invocation that touches the GPU on primo
   (rendering included) runs with
   `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json` in the
   environment, so Vulkan enumerates only the NVIDIA device and never
@@ -228,12 +231,12 @@ typed refusal, not a silent no-op zone.
 When the export target is Source (an SFM-ready MDL set), the rig
 and its face work obey a second discipline on top of the Rigify
 route above. Codified from the PteJack/SFM study programme
-(PteJack/SFM study programme, extractions
+(`~/workspace/ptejack-sfm-tutorials-20261129/`, extractions
 A-2/A-13/A-36/A-39; Bloch: SFW mechanism, provenance tagged per
 item). Terminology is the register's Source crosswalk
-(`TERMINOLOGY.md`): in
+(`~/workspace/engine-terminology-20261103/TERMINOLOGY.md`): in
 Source sentences the per-vertex deformation is a **flex**,
-authored here as a shape key, and project-neutral text calls it a
+authored here as a shape key, and estate-neutral text calls it a
 morph target.
 
 **Interchange.** Blender Source Tools (BST, the BleST lineage)
@@ -253,7 +256,7 @@ re-derived per job).
 - **Decide bone vs flex by motion shape:** rotation → bone;
   short straight-line travel → flex/shape key.
 - **Underscore is a demotion.** A `_` in a key name makes it a
-  corrective (no flex control of its own). Project face channels
+  corrective (no flex control of its own). Estate face channels
   destined for Source export carry no underscores.
 - **Object topology is decided before keys.** SMD/VTA export
   produces one VTA per model — flexes split across objects may
@@ -307,7 +310,7 @@ not a weights failure.
 flex round-trip replication (programme PLAN test 3 — author a
 flex here, export via BST, verify it moves in SFM with its
 mechanism named, hero-review rule 10) is **NOT RUN**: it is
-gated on the user's Steam corpus (SFM install) and the
+gated on the Owner's Steam corpus (SFM install) and the
 Crowbar programme's §9.4 entry criteria. Until that gate runs,
 flex work shipped through this annex is proven at the Blender
 side only, and the brief must say so.
@@ -336,7 +339,7 @@ side only, and the brief must say so.
   version-sensitive; when the probed version differs from 5.3.0,
   re-verify the operator names in this skill against that Blender
   before running them, and record the discrepancy.
-- **Two-build trap.** The workstation carries two Blender builds: the PATH/Arch
+- **Two-build trap.** Primo carries two Blender builds: the PATH/Arch
   build and the pinned official build. The Arch build segfaults during
   depsgraph evaluation of any active IK pose-bone constraint, so any
   IK-carrying file dies on a plain headless open under it and opens
@@ -362,7 +365,7 @@ side only, and the brief must say so.
       Transfer and coverage verified by count (L-157.1); per-joint mass
       compared against the source (L-157.2); region-scoped cure applied
       where rest poses diverge.
-- [ ] Rigify enabled by script; Blender version probed on the workstation and
+- [ ] Rigify enabled by script; Blender version probed on primo and
       recorded (official 5.3.0 expected; official build used for any
       IK-carrying file).
 - [ ] Meta-rig first (Rigify route): stock meta-rig used; no hand-built production rig.
@@ -401,12 +404,27 @@ side only, and the brief must say so.
 
 ## Intake addendum 2026-12-24 — Cage topology contract (Doctrine subsection)
 
-Technique adapted clean-room from BYORig (MIT; its ComfyUI generation stage is excluded by project doctrine — cage/audit discipline only), link intake 2026-12-24. Record: link intake 2026-12-24.
+Technique adapted clean-room from BYORig (MIT; its ComfyUI generation stage is excluded by estate doctrine — cage/audit discipline only), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 **Cage topology contract (before weights).** A deform cage is admitted to weight work only if its joint topology is built, not hoped for. (1) Every hinge joint (elbow, knee, finger) carries a diamond hinge construction — three loop rings on the outer side, one on the inner — so the joint has geometry to fold into instead of collapsing to a crease. (2) Every twist segment (forearm, shin, neck) carries at least four uniform axial rings; twist distributed over fewer rings shears. (3) Shoulder/armpit carries concentric buffer rings separating the arm's deformation field from the torso's. (4) Audit before weights, fail-closed: watertight where the archetype requires it, zero non-manifold edges/vertices, zero degenerate faces, quad ratio at the archetype's floor, and a landmark check that each named joint's rings sit at the measured joint positions. A cage failing the audit is rebuilt, not weight-painted around. (5) Garments fit outside the body surface by a named clearance offset and take their weights by sync from the body beneath them; a garment with independently invented weights will poke through at the first deep bend.
 
 ## Intake addendum 2026-12-24 — Learned auto-rig proposals and the skin audit
 
-Technique adapted clean-room from SkinTokens / TokenRig (MIT code; checkpoints are model intakes under (1)), link intake 2026-12-24. Record: link intake 2026-12-24.
+Technique adapted clean-room from SkinTokens / TokenRig (MIT code; checkpoints are model intakes under (1)), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
-**Learned auto-rig proposals and the skin audit.** A learned auto-rigger is an oracle, never an authority: it may propose a skeleton and weights; admission is decided only by project gates. (1) Gate the model first: weights/checkpoints pass the model-intake gate before first load, with provenance (source, licence, hash) recorded; an ungated model does not run. (2) Audit the proposal before the bend battery, on five named measures: bone containment (every bone segment inside the mesh volume it deforms), joint coverage (every deforming region within reach of a joint that should move it), skin sparsity (per-vertex influencing bones at or under the archetype cap), deformation smoothness (weight gradients free of single-vertex spikes), and cross-part bleeding (no weight shared between disconnected mesh parts). Any measure failing rejects the proposal whole — do not hand-repair a learned rig into admissibility; re-propose or rig by hand. (3) A proposal passing the audit still faces A10.1/A10.2 unchanged; the audit is a cheaper earlier gate, not a substitute. (4) Record proposer, checkpoint hash, and audit numbers in the rig's record, so a later deformation defect can be attributed to the proposal or to the hand work that followed it.
+**Learned auto-rig proposals and the skin audit.** A learned auto-rigger is an oracle, never an authority: it may propose a skeleton and weights; admission is decided only by estate gates. (1) Gate the model first: weights/checkpoints pass the model-intake gate before first load, with provenance (source, licence, hash) recorded; an ungated model does not run. (2) Audit the proposal before the bend battery, on five named measures: bone containment (every bone segment inside the mesh volume it deforms), joint coverage (every deforming region within reach of a joint that should move it), skin sparsity (per-vertex influencing bones at or under the archetype cap), deformation smoothness (weight gradients free of single-vertex spikes), and cross-part bleeding (no weight shared between disconnected mesh parts). Any measure failing rejects the proposal whole — do not hand-repair a learned rig into admissibility; re-propose or rig by hand. (3) A proposal passing the audit still faces A10.1/A10.2 unchanged; the audit is a cheaper earlier gate, not a substitute. (4) Record proposer, checkpoint hash, and audit numbers in the rig's record, so a later deformation defect can be attributed to the proposal or to the hand work that followed it.
+
+## Guardrails
+
+- Preconditions: the route is chosen first — the parametric D-654 builder for fleet characters, Rigify only for a named special case the parametric route does not cover — and the Blender version is probed on primo before any gate relies on stated Blender behaviour.
+- Forbidden: rigging a fleet character by hand in Blender where the parametric route covers it; shipping Blender-only rig features silently past the hub format; treating a zero-weight count alone as an A10.2 pass; admitting a learned auto-rig proposal that fails any of the five skin-audit measures.
+- Stop conditions: the A10.1 bend battery or the A10.2 export census fails — the rig stops at that gate with the failing measure named; a cage failing the topology audit is rebuilt, not weight-painted around.
+- Owner-escalation acts: none by default; graduating a candidate Blender-connector tool into a gate is a programme act recorded in the rig's record, not assumed here.
+
+## Outputs
+
+- Artefacts: the rig (skeleton and weights authored by construction from the foundry spec, or the Rigify special-case rig), the A10.1 rotation-from-rest battery result, and the A10.2 export census.
+- Homes: the rig lands with the character's build record; export artefacts land in the hub format at the home the job names.
+- Formats: skeleton and weights from the spec by construction; census and battery numbers quoted from the gate runs, not from the editor view.
+- Verification: A10.1 (bend battery from rest) and A10.2 (export census) both run and pass; learned proposals additionally pass the five-measure skin audit before the battery.
+- Failure output: the failing gate and measure named (weight-transfer class, cage-audit item, or census line) — never a rig shipped on a partial gate.

@@ -1,7 +1,7 @@
 ---
 name: game-authoring-run-mocap-pipeline
 description: >-
-  End-to-end project character pipeline from an admitted concept to a gated,
+  End-to-end estate character pipeline from an admitted concept to a gated,
   mocap-animated GLB: concept confirmation gate, mesh intake and clean-up,
   binding to the 66-bone humanoid rig of record, Mixamo-class FBX retargeting
   with T-pose to A-pose compensation, weapon-hand mirroring, off-axis yaw
@@ -14,11 +14,15 @@ description: >-
   swings the wrong hand, faces off-axis, or collapses wrongly on death.
   Trigger keywords: mocap pipeline, retarget, Mixamo, 66-bone rig, GLB
   contract, cloth bake, weapon socket, T-pose A-pose compensation.
+compatibility: Requires the estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) run headlessly for clean-up, retarget and the secondary-motion bake (the upstream Blender 4.2 pin is superseded by the estate 5.3 build), and FBX mocap source clips in the Mixamo shape.
+metadata:
+  category: animation-motion
+  content_label: sfw
 ---
 
 # Mocap Pipeline — concept to contract-gated, mocap-animated GLB
 
-The project's end-to-end chain for a character that arrives as a concept or a
+The estate's end-to-end chain for a character that arrives as a concept or a
 raw mesh and must leave as a rigged, animated, gated GLB. This skill owns
 the **chain and its retarget/contract discipline**. It does not re-teach the
 stages other skills own: identity and art governance belong to
@@ -32,8 +36,8 @@ things they do not carry: the retarget recipe and the GLB contract gate.
 **Provenance.** Adapted clean-room from henney1000's
 `3d-character-mocap-pipeline` (github.com/henney1000/3d-character-mocap-pipeline,
 MIT, © 2026 henney1000; seat read 2026-12-16, LICENSE verified MIT from the
-seat's own file). Every stage is re-expressed in project terms and re-pointed
-at project benches; no upstream script, template, or text is carried.
+seat's own file). Every stage is re-expressed in estate terms and re-pointed
+at estate benches; no upstream script, template, or text is carried.
 
 ## Doctrine bindings
 
@@ -41,13 +45,13 @@ at project benches; no upstream script, template, or text is carried.
   is not locked against its keeper references (`game-authoring-animate-a-character`).
   The upstream pipeline's human confirmation gate before any 3D spend is
   the same instinct, kept here as a hard gate, not a courtesy pause.
-- **Shipped animation is code.** Retargeted and baked motion is
+- **Shipped animation is code (D-1397).** Retargeted and baked motion is
   frozen into the clip/spec record with its hash; the GLB is an export of
   that record, judged on the artefact (export census), never in the editor.
-- **Project Blender of record.** The upstream pipeline targets Blender 4.2;
-  the project build is 5.3 (official build, IK rule — see
+- **Estate Blender of record.** The upstream pipeline targets Blender 4.2;
+  the estate build is 5.3 (official build, IK rule — see
   `game-3d-drive-blender-authoring-loop`). Every recipe below must be re-proven on
-  5.3 on its first project run and the result recorded; version drift is a
+  5.3 on its first estate run and the result recorded; version drift is a
   named risk, never an assumption.
 - **No silent substitution.** If a mesh source or a clip fails, stop, name
   the failure, and let the lane choose the next source. Never fall back to
@@ -66,17 +70,17 @@ at project benches; no upstream script, template, or text is carried.
   left, right) on a plain background; single-view generators take the
   single front image, not a cropped panel sheet (panel crops halve the
   pixel density the reconstruction gets).
-- The user confirms the concept before any mesh spend. Unconfirmed
+- The Owner confirms the concept before any mesh spend. Unconfirmed
   concept, no Stage 1.
 
 ### Stage 1 — Mesh intake and clean-up
 
-- Meshes arrive only through project intake routes (the sprite-to-3D and
+- Meshes arrive only through estate intake routes (the sprite-to-3D and
   parametric routes in `game-authoring-animate-a-character` /
   `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d`, or an admitted existing mesh with its
   provenance record). This skill does not name a mesh-generation service:
   generation routes are intake's business, and any external or hosted
-  generator is reference/intake material under the project's no-spend,
+  generator is reference/intake material under the estate's no-spend,
   local-route-of-record rule.
 - Clean-up in headless Blender: weld split vertices **before** any
   decimation (decimating an unwelded mesh shreds it), reduce toward the
@@ -92,7 +96,7 @@ at project benches; no upstream script, template, or text is carried.
 
 ### Stage 2 — Bind to the humanoid rig
 
-- Bind to the project humanoid rig of record: a 66-bone humanoid skeleton
+- Bind to the estate humanoid rig of record: a 66-bone humanoid skeleton
   (pelvis, spine, chest, neck, head; upper arm / forearm / hand and thigh /
   shin / foot chains per side, plus fingers and secondary bones per the
   rig's own record). Rig construction, weight discipline, and the bend
@@ -111,7 +115,7 @@ hand, and per-clip flags for mirroring, looping, death, yaw re-zeroing,
 yaw damping, and walk tuning. The five compensations, and why each exists:
 
 1. **T-pose → A-pose compensation.** Source clips are authored on a
-   T-pose skeleton; project rigs rest in A-pose. Compute the per-bone
+   T-pose skeleton; estate rigs rest in A-pose. Compute the per-bone
    compensation from the source arm direction to the target rest arm
    vector and pre-apply its inverse, or every clip's arms clip into the
    torso for the whole performance.
@@ -148,8 +152,9 @@ clip configuration.
   secondary-motion bake in headless Blender: settle the simulation for
   several frames at the clip's first pose before recording, bake the
   simulated rotations to keyframes, and set quaternion rotation mode on
-  every baked bone. Live simulation never ships; the bake is frozen data and is re-derived when the clip changes.
-- This bake is the project's authored secondary layer for mocap-sourced
+  every baked bone. Live simulation never ships; the bake is frozen data
+  (D-1397) and is re-derived when the clip changes.
+- This bake is the estate's authored secondary layer for mocap-sourced
   motion: captured curves carry no spring life of their own, so the layer
   is added deliberately here, with named bones and named parameters —
   never as an unrecorded viewport effect. Deeper cloth authoring lives in
@@ -161,7 +166,7 @@ clip configuration.
   pass is measured: the rest-pose vector from the hand bone's head to the
   palm centre becomes the prop's local offset, so the grip stays locked
   through every clip.
-- Fine tuning is dual-surface, per project doctrine: a human drags and
+- Fine tuning is dual-surface, per estate doctrine: a human drags and
   rotates the prop on the animated character by hand (gizmo, sliders,
   numeric fields, clip scrubbing), and the exact result — bone name,
   position, rotation in degrees and radians, quaternion, scale — is
@@ -181,7 +186,7 @@ GLB (or the whole character folder) before the character is admitted:
   `game-authoring-animate-a-character`).
 - **Active rotation channels**: at least the configured minimum number of
   bones carry real rotation animation — a GLB whose clips exist but move
-  nothing fails here, not at the user's eye.
+  nothing fails here, not at the Owner's eye.
 - **Clean action names**: no armature or duplicate suffixes leaking into
   shipped action names.
 
@@ -207,19 +212,19 @@ the sheet is read by eye, and frames are captioned by class (Rule 9).
 ## Named non-transfers
 
 - The upstream runner scripts, its socket-tuner HTML template, and its
-  validator implementation: mechanisms and contracts only; project tooling
+  validator implementation: mechanisms and contracts only; estate tooling
   re-implements them natively when a lane commissions that work.
 - The upstream hosted and token-gated mesh-generation routes, and its
-  third-party web mesh services: not adopted in any form. Project mesh
+  third-party web mesh services: not adopted in any form. Estate mesh
   intake is the local route of record (see Stage 1); no account, token,
   or hosted quota is load-bearing anywhere in this chain.
-- The upstream Blender 4.2 pin: superseded by the project 5.3 build of
+- The upstream Blender 4.2 pin: superseded by the estate 5.3 build of
   record, with re-proof required (Doctrine bindings).
 - BVH mocap: the source pipeline claims none, and neither does this
   skill. BVH enters only through the named converter route in
   `game-authoring-animate-a-character`.
 
-## Adjacent project skills
+## Adjacent estate skills
 
 - `game-authoring-animate-a-character` — route selection and the shipping gate
   stack this chain feeds (identity lock, bend battery, export census,
@@ -237,6 +242,21 @@ the sheet is read by eye, and frames are captioned by class (Rule 9).
 
 ## Intake addendum 2026-12-24 — 2D avatar driving channels
 
-Technique adapted clean-room from EasyVtuber's input-channel design (MIT; its learned warp model is NOT adapted — non-deterministic, Windows-only, external weights), link intake 2026-12-24. Record: link intake 2026-12-24.
+Technique adapted clean-room from EasyVtuber's input-channel design (MIT; its learned warp model is NOT adapted — non-deterministic, Windows-only, external weights), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 A 2D avatar (mesh avatar, Live2D-class, or learned-warp) is driven by one normalised channel vector, independent of capture source: head pitch/yaw/roll, eye openness L/R, gaze X/Y, mouth open, mouth form, brow L/R. Sources form a fallback ladder, highest fidelity first: structured-light phone face capture (52-coefficient class) → webcam landmark tracking → audio amplitude (mouth only) → pointer control. Switching source never changes the channel names, ranges, or the downstream rig/spec mapping — only the estimator. Record the source used in every run record; a performance captured on one source must replay identically from the recorded channel stream on any other (determinism lives in the channel stream, not the tracker).
+
+## Guardrails
+
+- Preconditions: the concept confirmation gate has passed, the source clips are FBX mocap exports in the Mixamo shape, and scale is measured from the decompressed mesh in Blender — never from a wrapper's claim.
+- Forbidden: transferring a named non-transfer (a mechanism this skill lists as not carried); baking secondary motion before the settle discipline runs; claiming BVH support the source pipeline does not have; admitting upstream weights or media the intake gate has not passed.
+- Stop conditions: a retarget failure from the failure table fires — the clip stops at that stage with the failure named; clean-up welds split vertices before any other edit, or the stage does not proceed.
+- Owner-escalation acts: the concept confirmation gate is the Owner's act; downstream stages never re-open it silently — a concept change returns to the gate.
+
+## Outputs
+
+- Artefacts: the mocap-animated GLB bound to the 66-bone humanoid rig of record, with its retarget record and the authored secondary-motion bake.
+- Homes: the GLB lands at the home the job names, beside the concept and intake records it was gated under.
+- Formats: GLB on the 66-bone rig; source FBX clips retained as provenance, never shipped as the artefact.
+- Verification: the pipeline's stage gates run in order (intake, clean-up, binding, retarget, bake), and the retarget failure table is checked against the result before the GLB is called gated.
+- Failure output: the retarget failure-table entry named with the clip and stage — never a GLB advanced on a clip whose failure was waved through.

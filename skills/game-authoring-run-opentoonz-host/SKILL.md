@@ -1,7 +1,7 @@
 ---
 name: game-authoring-run-opentoonz-host
 description: >-
-  Run OpenToonz as a hosted engine for the project: the host driver 
+  Run OpenToonz as a hosted engine for the estate: the host driver of record
   renders on the DISPLAY route by default (driver-managed private Xvfb,
   QT_QPA_PLATFORM=xcb, flock-serialised), with the legacy offscreen route only
   behind an explicit flag. Use when rendering a .tnz scene through the hosted
@@ -9,26 +9,34 @@ description: >-
   landing a driver change, or when scoping an OpenToonz adaptation item.
   Trigger keywords: OpenToonz host, toonz_driver, tcomposer hosted render,
   offscreen segfault, Xvfb xcb render route, opentoonz adaptation.
+compatibility: Requires primo — the host driver of record (toonz_driver.py) with its manifest-pinned Arch tcomposer binary (OpenToonz 1.8.0, sha256-pinned and re-hashed at every invocation) and a private Xvfb for the DISPLAY render route.
+metadata:
+  evidence:
+    strength: self-reported
+    supporting-families: 0
+    maturity: unrated
+  origin_lane: qompass
+  content_label: sfw
 ---
 
 # OpenToonz Host — the hosted route
 
-SFW tooling (origin_task: qompass, content_label: sfw). OpenToonz mechanisms
-are **hosted, not transplanted** — see §5. Records :
-`records/` (attribution) and
+SFW tooling (origin_lane: qompass, content_label: sfw). OpenToonz mechanisms
+are **hosted, not transplanted** — see §5. Records of record:
+`~/workspace/opentoonz-host-followon-20261201/RECORD.md` (attribution) and
 `LANDING-RECORD.md` in the same directory (the cure, landed 2026-12-01);
-adaptation context in `records/`
+adaptation context in `~/workspace/opentoonz-adaptation-20261201/`
 (`INVENTORY.md` ITEM1–17, `HOST-TRIAL-RECORD.md`, `HOST-FIX-RECORD.md`).
 
-## 1. Driver 
+## 1. Driver of record
 
-- The workstation: `~/app`
+- Primo: `~/.local/share/pax/opentoonz-host-trial-20261201/driver/toonz_driver.py`
   — post-F13 sha256 `761d6d76587f6c727e8a7881ef494fee1b6264a7b37fd1c095ffabe02ac67f65`
-  (`~/app` trial minimum; post-cure driver was
-  `03cbf3ff…`, preserved on the workstation as `toonz_driver.py.pre-f13`). Pre-cure driver preserved on
-  the workstation at `~/app`
+  (`ardor-toonz-driver-spec/1` trial minimum; post-cure driver was
+  `03cbf3ff…`, preserved on primo as `toonz_driver.py.pre-f13`). Pre-cure driver preserved on
+  primo at `~/.local/share/pax/opentoonz-host-cure-20261201/toonz_driver.py.pre-cure`
   (sha256 `9e0802b7…`).
-- Byte-identical mirror: `records/`.
+- Byte-identical mirror: `~/workspace/opentoonz-adaptation-20261201/host-trial-driver/toonz_driver.py`.
   After any install, verify the two copies hash-identical.
 - Host binary is manifest-pinned and re-hashed by the driver at every
   invocation (Arch `tcomposer` sha256 `b211de0c…`, OpenToonz 1.8.0).
@@ -88,7 +96,7 @@ Check the platform in the render's provenance before opening the scene.
 
 ## 4. Gates for a driver change (the landing pattern)
 
-Run every gate through the driver being landed, on the workstation:
+Run every gate through the driver being landed, on primo:
 
 | Gate | Bar |
 |---|---|
@@ -106,14 +114,14 @@ unrun arms NOT RUN with their blocker named.
 
 ## 5. Adaptation context — host, don't transplant; build the gap
 
-- **Adapt-vs-host ruling (user, 2026-11-30, Fyrox walk F8):** when a title
+- **Adapt-vs-host ruling (Owner, 2026-11-30, Fyrox walk F8):** when a title
   needs an external engine's mechanism whole, the answer is a host ruling for
   that engine with its core-waiver — never a transplant. OpenToonz is a
-  C++/Qt monolith; code transplant into the Rust-pure the engine tree is a hard
+  C++/Qt monolith; code transplant into the Rust-pure torogao tree is a hard
   no, and the inventory's candidate route is mechanism-level clean-room
   reimplementation in Rust, with HOST only where the mechanism is worthless
   unless whole (`INVENTORY.md` §0).
-- **Gap-build rule (user, 2026-12-01):** where an audit identifies value but
+- **Gap-build rule (Owner, 2026-12-01):** where an audit identifies value but
   no consumer / front end / adapter / tool exists to use it, build that gap
   as part of the adaptation's cost (shape, home, interfaces, effort scoped).
   A missing consumer is a buildable gap priced into the adaptation — never a
@@ -147,10 +155,18 @@ unrun arms NOT RUN with their blocker named.
 
 ## Clauses
 
-- **:** SFW tooling throughout; nothing NSFW crosses through this route.
+- **Bloch:** SFW tooling throughout; nothing NSFW crosses through this route.
 - **Verifier:** every landing ships its positive control in the same session
   (the forced-offscreen segfault); a clean result without its control is
   UNVERIFIED, not PASS.
-- **Skill-trust:** record the outcome at pass close via
-  `~/bin/skill-trust.py record` (self-reported unless independently
+- **Skill-trust:** record the outcome at lane close via
+  `~/workspace/bin/skill-trust.py record` (self-reported unless independently
   gated).
+
+## Outputs
+
+- Artefacts: the hosted render output for the scene, produced through the driver of record on the DISPLAY route, and the render record (driver hash, host binary hash, route, display number).
+- Homes: renders land at the home the job names; the driver and its preserved pre-cure copies stay in their primo homes of record and are never edited in place by a render job.
+- Formats: renders via tcomposer under the driver's private Xvfb; cleanup by SIGKILL (SIGTERM is intercepted by the crash handler and does not quit OpenToonz).
+- Verification: every landing ships its positive control in the same session (the forced-offscreen segfault); a clean result without its control is UNVERIFIED, not PASS.
+- Failure output: the defect named under the defect law (empty render, offscreen segfault, modal-popup input loss) with the route state — never a render claimed from the offscreen route the record has already falsified.

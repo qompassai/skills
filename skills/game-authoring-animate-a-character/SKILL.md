@@ -15,6 +15,7 @@ description: >-
   build a clip, pose a rig, make an idle loop, add motion to any estate
   character in any medium, or present a character candidate (still or clip)
   for a keeper, admission, or finished-class verdict.
+compatibility: Requires the estate routes this skill selects between — the torogao-motion-clip/2 compiler for code-authored clips, and the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) for the model workflow's bench and A10 gates; a route whose tooling is absent is reported, never simulated.
 metadata:
   category: animation-motion
   content_label: sfw
@@ -397,7 +398,8 @@ Pose library, drawn pose sheets, retargeting, Motion Matching, shader animation,
    more characters — or a character–prop binding under
    interaction — the pack also runs the multi-character
    checklist (atlas
-   `references/CHECKLIST-MULTI-CHARACTER-ANIMACT.md`, §17):
+   CHECKLIST-MULTI-CHARACTER-ANIMACT.md in the
+   `game-motion-extract-grammar-atlas` skill's references, §17):
    the ANIMACT-derived scene criteria and probes, scored per
    entity against the SHOULD statement and the identity
    locks, with a clean pack requiring every applicable line
@@ -470,3 +472,17 @@ Every visual verdict pack carries three passes of the same frame at the same tim
 - [references/touch-map.md](references/touch-map.md) — the MCP tools, binaries, and estate paths this skill touches; open it before dispatching a lane that must stage them.
 - [evals/evals.json](evals/evals.json) — the eval cases for this skill, starter files under `evals/files/`; open it when grading or extending the skill.
 
+## Guardrails
+
+- Preconditions: the route is selected and named first, identity is locked at Step 0, and the governing portrait or admitted reference for the character exists before any finished-class claim is prepared.
+- Forbidden: presenting a candidate for a keeper verdict on gate numbers alone; using shipped pixels from reference frames (intake is provenance, never shipped pixels); capping-free claims — a missing governing portrait or admitted reference caps a candidate at construction-class; authoring motion by generation into the shipped artefact.
+- Stop conditions: any gate in the stack fails — the run stops at that gate with the failure mode named from the catalogue; the multi-character checklist (in the grammar-atlas skill) must pass per entity for multi-character packs.
+- Owner-escalation acts: the keeper, admission and finished-class verdicts are the Owner's eye; this skill prepares the verdict pack and never pre-decides it.
+
+## Outputs
+
+- Artefacts: the gated animation result for the chosen route (clip, strip, or rig motion), the gate-stack record, and — for presentations — the three-pass verdict pack with the presenter's judged-size read.
+- Homes: artefacts land at the home the job names with their spec and hashes; verdict packs land complete as one artefact.
+- Formats: motion authored into a frozen, hashed spec and compiled (D-1397 determinism: twin renders byte-identical); stills presented at judging size.
+- Verification: the full gate stack for the route (identity lock, determinism, expression proof, form-realisation comparison, realised-playback proof) run on the exported artefact, not the editor view.
+- Failure output: the failure-mode catalogue entry named with the gate that caught it — never a candidate advanced on a partial stack.

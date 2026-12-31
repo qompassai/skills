@@ -1,13 +1,16 @@
 ---
 name: game-3d-voxel-apply-tiger-style
-description: "Write or review voxel data and tooling in the user's Tiger Style: safety-first voxel standard with explicit asset contracts, palette discipline, deterministic meshing, and bounded chunk work. Use when writing, regenerating, refactoring, or reviewing voxel work — especially MagicaVoxel .vox interchange, Goxel authoring, chunk storage and meshing (naive, face-culled, greedy), SVO/octree structures, and Bevy voxel pipelines for games and lumen. Toolchain pairing: Goxel 0.15.1 (verified installed on the workstation) as the open authoring tool, MagicaVoxel as the format's reference editor (freeware, Windows/macOS; not installed on the workstation), meshing and runtime code in Rust per dev-rust-tiger-style-apply-tiger-style; no voxel LSP, formatter, or DAP is catalogued in diver. See references/TIGER_STYLE_VOXEL.md for the full guide."
+description: "Write or review voxel data and tooling in the Owner's Tiger Style: safety-first voxel standard with explicit asset contracts, palette discipline, deterministic meshing, and bounded chunk work. Use when writing, regenerating, refactoring, or reviewing voxel work — especially MagicaVoxel .vox interchange, Goxel authoring, chunk storage and meshing (naive, face-culled, greedy), SVO/octree structures, and Bevy voxel pipelines for games and lumen. Toolchain pairing: Goxel 0.15.1 (verified installed on primo) as the open authoring tool, MagicaVoxel as the format's reference editor (freeware, Windows/macOS; not installed on primo), meshing and runtime code in Rust per dev-rust-tiger-style-apply-tiger-style; no voxel LSP, formatter, or DAP is catalogued in diver. See references/TIGER_STYLE_VOXEL.md for the full guide."
+compatibility: Requires Goxel 0.15.1 (installed on primo) as the open authoring tool for .vox work; MagicaVoxel is the format's reference editor only (Windows/macOS, not installed on primo — the Wine route is unverified and not relied on); meshing and runtime code is Rust.
+metadata:
+  content_label: sfw
 ---
 
 # Tiger Style Voxel
 
 ## Purpose
 
-Apply the user's Tiger Style standard to voxel assets and runtime voxel data.
+Apply the Owner's Tiger Style standard to voxel assets and runtime voxel data.
 Priority order, always: **Safety > Performance > Developer Experience.**
 The full guide lives in
 [references/TIGER_STYLE_VOXEL.md](references/TIGER_STYLE_VOXEL.md); this
@@ -90,11 +93,11 @@ come first, meshing cleverness second.
 
 ## Toolchain Pairing
 
-- **Authoring:** Goxel 0.15.1 — open source (GPL), installed on the workstation
+- **Authoring:** Goxel 0.15.1 — open source (GPL), installed on primo
   at `/usr/bin/goxel` (verified 2026-11-26). MagicaVoxel (ephtracy) is
   the `.vox` format's reference editor: freeware, closed source,
-  Windows/macOS builds only, **not installed on the workstation**; the workstation has
-  Wine, but MagicaVoxel-under-Wine on the workstation is **unverified** — do not
+  Windows/macOS builds only, **not installed on primo**; primo has
+  Wine, but MagicaVoxel-under-Wine on primo is **unverified** — do not
   plan work around it until someone runs it.
 - **Runtime/meshing code:** Rust per `dev-rust-tiger-style-apply-tiger-style`
   (rust-analyzer, rustfmt, clippy, theodolite LSP bridge gate).
@@ -115,3 +118,11 @@ come first, meshing cleverness second.
 - [ ] Adversarial set passes: palette overflow, empty chunk,
       non-power-of-two grid, pivot trap, colour-index off-by-one
 - [ ] Palette remaps, if any, are versioned asset revisions
+
+## Outputs
+
+- Artefacts: the voxel asset under its contract (dimensions, palette, pivot, scale), the named converter's deterministic meshing output, and the census of the result (voxel count, bounds, palette usage).
+- Homes: assets land at the home the job names in the engine's own tree; `.vox` is the only interchange artefact that crosses trees.
+- Formats: `.vox` interchange only; engine-native chunk formats are internal and versioned separately; chunk constants named with units.
+- Verification: the census matches the source (count, bounds, palette), the meshing output is byte-stable across runs, and the adversarial set passes (palette overflow, empty chunk, non-power-of-two grid, pivot trap, colour-index off-by-one).
+- Failure output: the contract line the asset broke named with its measured value — never an asset admitted on a converter's say-so without the census.

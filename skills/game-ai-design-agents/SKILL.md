@@ -1,13 +1,14 @@
 ---
 name: game-ai-design-agents
 license: Apache-2.0
-description: Design and build simulated enemy/NPC agents for project titles — pick FSM, hierarchical FSM, behaviour tree, utility scoring or GOAP by fit; one perception pass writing blackboard facts; A* or flow fields on the coarsest graph that works; priority-truncated steering — all re-implemented in Rust on the project seeded fixed-step core. Use when choosing a decision model, building or debugging agent perception, steering or pathfinding, or diagnosing agents that get stuck, oscillate, or see through walls. Simulated agents only — timeline actor direction under the frozen-spec discipline (D-1397) is a different system.
+description: Design and build simulated enemy/NPC agents for estate titles — pick FSM, hierarchical FSM, behaviour tree, utility scoring or GOAP by fit; one perception pass writing blackboard facts; A* or flow fields on the coarsest graph that works; priority-truncated steering — all re-implemented in Rust on the estate seeded fixed-step core. Use when choosing a decision model, building or debugging agent perception, steering or pathfinding, or diagnosing agents that get stuck, oscillate, or see through walls. Simulated agents only — timeline actor direction under the frozen-spec discipline (D-1397) is a different system.
 metadata:
+  content_label: sfw
 ---
 
-# Game AI — simulated agents (project)
+# Game AI — simulated agents (estate)
 
-Adapted for the project from `game-ai` in
+Adapted for the estate from `game-ai` in
 gamedev-skills/awesome-gamedev-agent-skills @ 47ad6542 (Apache-2.0) —
 see [references/upstream-provenance.md](references/upstream-provenance.md).
 
@@ -26,8 +27,8 @@ timeline is authored, not simulated. Do not use this skill to make
 timeline playback dynamic, and do not use timeline tooling to fake
 simulation.
 
-**Project realisation.** Everything here is re-implemented in Rust
-(Tiger Style) on the project's seeded fixed-step simulation core: the
+**Estate realisation.** Everything here is re-implemented in Rust
+(Tiger Style) on the estate's seeded fixed-step simulation core: the
 sensor phase draws from the core's seeded RNG stream in a fixed
 order, so a run is reproducible from its seed — upstream's unseeded
 random calls (`randf()` and friends) have no place in it. The
@@ -81,7 +82,7 @@ its transitions stop fitting on one screen.
   agent.
 
 Whether movement *quality* — the chase reads fair, the patrol feels
-alive — is good is the user's eye verdict on captures, never a gate
+alive — is good is the Owner's eye verdict on captures, never a gate
 number from this skill.
 
 ## Gotchas
@@ -140,3 +141,18 @@ number from this skill.
 - Stuck forever: if progress toward the next waypoint stalls ~2 s,
   repath; after two failed repaths, change state (give up, relocate,
   or pick a new goal).
+
+## Guardrails
+
+- Preconditions: the decision model is picked for the agent's actual problem (pathfinding, state, or steering) before any heuristic is tuned, and the map's movement costs are known — heuristic admissibility depends on them.
+- Forbidden: using a heuristic the terrain costs make inadmissible (octile where diagonals cost 1, any grid heuristic where terrain weights drop below 1); allowing a diagonal through a wall corner whose orthogonal neighbours are not both open; repathing every tick without a budget.
+- Stop conditions: an unreachable goal is detected by region labelling, not by flooding the map per request; an agent stalled past the named threshold changes state instead of searching forever.
+- Owner-escalation acts: none by default; changing an agent's decision model mid-title is a design act recorded in the job, not a tuning tweak.
+
+## Outputs
+
+- Artefacts: the agent design for the title — decision model, pathfinding configuration (heuristic matched to movement costs), region labelling, repath policy and per-tick search budget.
+- Homes: the design lands in the title's design record; runtime code lands in the engine's own tree (lumen or torogao, never across the separation line).
+- Formats: costs, budgets and thresholds stated as numbers with units (cells, metres, seconds), never as tuning adjectives.
+- Verification: the gotcha set is checked against the design (corner cutting, inadmissible heuristic, unreachable-goal flood, repath storm, stuck-forever) before the design is called done.
+- Failure output: the failure mode named with the configuration that causes it — never an agent shipped on a heuristic whose admissibility was not checked.

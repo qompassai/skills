@@ -1,7 +1,7 @@
 ---
 name: game-authoring-author-animation
 description: >-
-  Author animation across the project's media — 2D rig,
+  Author animation across the estate's media — 2D rig,
   sprites/pixel, 3D skeletal, cel, GIF, and composite — under
   one discipline: shipped motion is a frozen deterministic
   spec (never a runtime generation), identity locks before
@@ -11,7 +11,7 @@ description: >-
   (torogao-motion-clip/2 for rig/skeletal clips, strip sheets
   for sprites, frame lists for cel/GIF) and their gates
   (sentinel pair, key-level diff, double-run determinism).
-  Distilled from the project's animation lanes including the
+  Distilled from the estate's animation lanes including the
   2026-12-17 Godot conversion census. Use when starting any
   animation work, converting animation out of an extracted
   title, or reviewing a motion candidate. Trigger keywords:
@@ -21,6 +21,7 @@ description: >-
   contact sheet, keyed reseeding, boil.
 metadata:
   origin_lane: modapp-skills-mcp-20261217
+  content_label: sfw
 ---
 
 # Animation authoring — one discipline, six media
@@ -42,9 +43,9 @@ metadata:
   labelled finished-class, compare it against the source's
   actual motion (range, weight, timing) — internal numeric
   gates passing is not evidence the motion matches. The
-  project's standing counterexample: a delivered scene pair
+  estate's standing counterexample: a delivered scene pair
   whose gates passed and whose motion was a fraction of the
-  source's full-body movement; the user's eye rejected both.
+  source's full-body movement; the Owner's eye rejected both.
 - **Sentinel pair before population runs.** Any converter or
   batch authoring path first runs one engineered-PASS artefact
   and one engineered-FAIL artefact through the identical path.
@@ -64,7 +65,7 @@ metadata:
 
 - Census the rig before animating: parameters, groups, parts,
   deformers, art meshes — the counts are the rig's contract
-  (a recovered rig on the project record: 27 parameters /
+  (a recovered rig on the estate record: 27 parameters /
   8 groups / 28 parts / 50 deformers / 61 art meshes).
 - Author against parameters, not pixels; a motion is a
   parameter curve set. Physics (pendulum/spring secondaries)
@@ -217,3 +218,18 @@ not evidence the loop ran.
 - FC-7 unspent review budget — a piece advanced without its
   sheet/strip/crop spend recorded; its review claims are
   void until the spend exists.
+
+## Guardrails
+
+- Preconditions: the medium and its route are named first, and the storyboard's reads timing sheet exists before production frames are spent.
+- Forbidden: overlapping two important story reads in one interval; spending frames on a piece whose review budget (sheet/strip/crop) is not recorded; shipping the first of two non-identical freeze runs and hoping; expressing emotion as a face-only swap.
+- Stop conditions: a failure class FC-1 to FC-7 fires — the piece stops at that class with its cure named; an unspent review budget voids the piece's review claims until the spend exists.
+- Owner-escalation acts: none by default; keeper and finished-class verdicts on a piece belong to the presenting skill's pack and the Owner's eye, not to this skill.
+
+## Outputs
+
+- Artefacts: the authored animation for the medium's route (frames, strip, or clip), its reads timing sheet, and the recorded three-zoom review spend (sheet, strip, crop).
+- Homes: artefacts land at the home the job names, with the timing sheet and review record beside them.
+- Formats: per-medium route formats under the frozen spec for the piece; static elements keyed to their own random streams (per-element reseeding), never a shared stream.
+- Verification: twin freeze runs byte-identical; the reads table checked at storyboard time and by the frame-step walk at review; the review spend recorded before any review claim.
+- Failure output: the failure class (FC-1 to FC-7) named with its cure — never a piece advanced on an unspent or unrecorded review.

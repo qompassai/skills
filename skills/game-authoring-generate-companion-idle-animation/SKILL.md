@@ -6,10 +6,13 @@ description: >-
   story, RJ45 crimp), the two-halves generation method, prop-persistence
   wording, strip splitting, GIF assembly, and README deployment. A strip
   passes only if posture AND expression visibly change (the Séraphine
-  standard). Trigger when the user wants companion idle animations, new idle
+  standard). Trigger when the Owner wants companion idle animations, new idle
   strips, or new GIFs for the README. For the full character-art pipeline
   (governance, portraits, face sets, expression portraits), see the
   character-art-production skill.
+metadata:
+  category: animation-motion
+  content_label: sfw
 ---
 
 
@@ -26,7 +29,7 @@ Plain-English version: each girl performs her job as a tiny looping
 story — hands working, posture and face changing as the job progresses —
 for 12 frames that loop seamlessly.
 
-**Standard revision (2026-10-06, the user — supersedes the 2026-10-02
+**Standard revision (2026-10-06, the Owner — supersedes the 2026-10-02
 "one pose" premise below):** the acceptance bar is now the
 **Séraphine standard**: clean, crisp design (no residue, clutter, or
 muddy outlines) + genuinely fluid animation, with **posture AND
@@ -54,7 +57,7 @@ beats (see §2b), not a frozen pose and not a tutorial.
 background (`#FF00FF`, no gradient, no shading) — never white. White lives
 inside the characters (visors, eye glints, highlights) and causes fringe;
 magenta doesn't. Key it out with the chrominance matting pipeline
-(`~/light-show/magenta-matte/magenta_matte.py`, ported from
+(`~/workspace/light-show/magenta-matte/magenta_matte.py`, ported from
 gykim80/perfectpixel-studio's `chroma.go`, MIT): YCbCr chrominance-only
 distance, corner-histogram key detection, Hermite smoothstep soft alpha,
 chroma-space despill, border flood-fill. Validated 2026-10-03 on a Linka
@@ -80,14 +83,14 @@ Reference images:
 - Séraphine: `workspace/user/files/2393_0_pjx1.webp`
 - Ondine: `workspace/user/files/2388_0_tljz.webp`
 - Linka: `workspace/user/files/2404_12_neyd.webp`
-- Lattice: use her latest keeper from `~/wave2-drafts/`
+- Lattice: use her latest keeper from `~/workspace/wave2-drafts/`
 
-Output to `~/wave2-drafts/` with name `<char>_idle_12frame`.
+Output to `~/workspace/wave2-drafts/` with name `<char>_idle_12frame`.
 
 The prompt pattern above is the breathing baseline. Production strips
 under the 2026-10-06 standard use the method in §2b instead — the
 staging record for the program is
-`~/light-show-readme-idles/README.md` (per-character
+`~/workspace/light-show-readme-idles/README.md` (per-character
 sections, gate numbers, and every failure's cause).
 
 ## 2b. Production strips — story arcs, two halves, gates (2026-10-06)
@@ -175,7 +178,8 @@ instead of fighting the model.
    with the row's other steps.
 3. **Cleanliness:** no residue/speckle (deterministic repair beats
    regeneration — see character-art-production
-   `references/06-deterministic-repairs.md`).
+   06-deterministic-repairs.md in the
+   `game-character-produce-character-art` skill's references).
 
 **Refusals:** the media service sometimes refuses a generation call
 outright. Report it plainly; do not retry in-session in any reworded
@@ -226,9 +230,9 @@ frames[0].save("<char>_idle_12f.gif", save_all=True,
 ## 4. Deploy
 
 ```bash
-# Copy to the workstation
-scp <char>_idle_12f.gif the workstation:.../assets/art/companions/<char>_animated_mature.gif
-# On the workstation: update legacy name too
+# Copy to primo
+scp <char>_idle_12f.gif primo:.../assets/art/companions/<char>_animated_mature.gif
+# On primo: update legacy name too
 cp <char>_animated_mature.gif <char>_animated.gif
 ```
 
@@ -268,3 +272,18 @@ gate, §2b). A strip that reads well frozen can still fail as a loop.
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: the companion's discipline arc is named, the anchor frame exists, and the wider character-art process (the `game-character-produce-character-art` skill) has been read before a strip program — not just a strip — runs.
+- Forbidden: using another character's strip as a reference; restructuring a prompt that has solved its half of the seesaw; claiming a pass the reviewer has not personally verified at deployment size; prompt-gaming a service refusal.
+- Stop conditions: posture and expression do not both visibly change across the frames (the Séraphine standard) — the strip fails and is not deployed; a service refusal is reported plainly and the exact prompt archived for a later round.
+- Owner-escalation acts: none by default; the reviewer's personal loop-read at 144×288 is the gate before any strip is relayed as passing.
+
+## Outputs
+
+- Artefacts: the 12-frame idle strip (generated in two halves, 6+6), the assembled looping GIF, and the deployment README entry.
+- Homes: the GIF deploys to the companions' assets home on primo under the character's animated name, with the legacy name updated as the body directs; the strip and halves stay with the job's staging record.
+- Formats: exactly 12 figures, one component each, one facing direction; the GIF loops seamlessly at deployment size (144×288).
+- Verification: strip-read of the frozen row plus loop-read of the assembled GIF at deployment size, the component audit (12 figures ×1 component, 2× crops, seam diff), and the cleanliness audit — metrics are a sanity floor only.
+- Failure output: the failed read named (posture, expression, loop closure, component, or cleanliness) — never a strip deployed on a metric band alone.
