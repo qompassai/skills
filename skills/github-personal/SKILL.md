@@ -2,6 +2,7 @@
 name: "github-personal"
 description: "Call the GitHub REST API on the user's personal account: read and write repos, files, PRs, and issues."
 metadata:
+compatibility: Requires python3 and the stored custom.github-personal credential, attached only through the dynamic-credential surrogate helper at /opt/hatch/skills/skill-creator/bin/dynamic_credentials.py; authenticated requests go only to api.github.com. No raw key is collected, set, or passed by this skill.
 ---
 
 # GitHub Personal
@@ -69,3 +70,11 @@ at the target SHA) and the boudoir description cure — both landed via
 Git Data API, read-back byte-identical. The route changes nothing
 about authorization: rule 5 above governs whether a push may happen
 at all.
+
+## Outputs
+
+- Artefacts: the API result printed by `bin/gh.py` (`{"ok": true, "status", "ratelimit_remaining", "data": ...}` on success, `{"ok": false, "status", "error": ...}` on failure, non-zero exit on failure); for a push, the Git Data API commit and ref update with its independent read-back.
+- Homes: the GitHub personal account's repos, files, PRs, and issues, through api.github.com only; nothing is written locally except what the user asked the API call itself to create.
+- Formats: JSON request bodies via `--data`; paginated GET results as the concatenated list `--paginate` returns.
+- Verification: every push is verified byte-identical by remote read-back (remote tree/commit against local) before it is reported landed; an auth result is believed only from a request that carried the credential.
+- Failure output: the helper's error object with its status — never a raw credential, and never a push reported on the strength of the request alone.

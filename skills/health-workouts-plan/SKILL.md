@@ -82,3 +82,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `workout
   the plan from the sessions actually completed.
 - Suggest a coach or physical therapist when technique, an injury, or
   a condition needs hands-on assessment.
+
+## Guardrails
+
+- Preconditions: the user's goal and any injury, condition, or clinician restriction are known before a program is written (ask once if either is unknown); available time, equipment, and recent training are established or a conservative assumption is stated.
+- Forbidden: prescribing maximal single-repetition testing to a beginner or anyone without a spotter or safety equipment; basing loads on invented weights or percentages without known recent work; setting or adjusting medication doses around exercise, including insulin; booking, buying, or messaging a coach or clinician on the user's behalf without explicit approval.
+- Stop conditions: chest pain, dizziness, faintness, or sudden sharp pain while exercising — stop the coaching and direct the user to urgent care if it is severe or does not settle; pain and restrictions modify, substitute, or stop a session, never push through.
+- user-escalation: changes to the user's class schedule need their agreement on the specific change; hands-on assessment needs (technique, injury, condition) go to a coach or physical therapist.
+
+## Outputs
+
+- Artefacts: the program — its purpose and progression, and each session complete (warm-up, exercises or intervals, sets and repetitions or duration, effort target, rest, cool-down), plus substitutes for short equipment, space, or time, and adjustments made from completed sessions.
+- Homes: the conversation with the user; class-schedule entries change only through the class catalogue binding with the user's agreement on the specific change.
+- Formats: effort as reps in reserve or a one-to-ten scale where recent loads are unknown; at least forty-eight hours before the same muscle group is trained hard again; lighter weeks built into longer programs.
+- Verification: adjustments decided from work actually completed, reported effort, and recovery — a planned session is never counted as a completed one; starting loads rest on work the user can already do.
+- Failure output: the named missing input and the conservative assumption taken in its place — never an invented load, and never a diagnosis of pain.

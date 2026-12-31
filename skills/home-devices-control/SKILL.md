@@ -66,3 +66,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `home-co
 - Prefer the smallest change that satisfies the request: adjust the named item, not a whole zone or scene, unless the user asked for the wider change.
 - For a scene or routine affecting several items at once, report which items confirmed and which did not, item by item, rather than reporting the scene as simply done.
 - Record nothing about the household's occupancy patterns beyond what the user's own routines already state.
+
+## Guardrails
+
+- Preconditions: the intended home, room, and item are resolved unambiguously, and its current state and supported controls are read before any change.
+- Forbidden: toggling where an explicit target state is possible; inventing an endpoint or command the binding does not advertise; re-sending a command after a timeout before re-reading state; reporting a scene as done when only some items confirmed.
+- Stop conditions: two candidates fit and the user has not resolved them, or an item stays unreachable — stop, name the unfinished action and the physical control the user can use themselves.
+- user-escalation: anything affecting security or safety (arming a system, unlocking an entry, sounding an alarm) is the user's own step in the manufacturer's app unless they explicitly direct otherwise here; a standing routine or presence trigger needs their explicit agreement to its terms.
+
+## Outputs
+
+- Artefacts: the applied change at its explicit target state, per-item confirmation for scenes and routines, camera answers drawn from recorded events or saved images, and timed or presence routines set on their bindings.
+- Homes: the user's home through its control bindings; nothing about the household's occupancy patterns is recorded beyond what the user's own routines already state.
+- Formats: state reported as verified after the change (read back, not as requested); a scene or routine reported item by item — which items confirmed and which did not.
+- Verification: current state and supported controls read before acting, state re-read after a timeout or uncertain result before any retry, and confirmation given only for the state actually verified.
+- Failure output: the named item and the part of the request that did not take effect, with the physical control the user can use themselves — never a queued request reported as a confirmed change.

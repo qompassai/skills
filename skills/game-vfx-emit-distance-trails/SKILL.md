@@ -138,3 +138,18 @@ determinism; no source code or prose was carried over. The tuned
 instance `pollen-pointer-trail` and the GPU-pool variant
 `build-interactive-particle-trail` were censused as STUDY and fold
 into this skill's family notes (see the adaptation record).
+
+## Guardrails
+
+- Preconditions: the driver and the plane the trail hangs on are named before tuning; scatter is expressed against that plane's extent at the trail's camera distance.
+- Forbidden: timer-based emission as the primary form; spawning every mote of a frame at the driver's current position; advancing the ring-buffer index before taking the slot; a per-particle angle on round motes.
+- Stop conditions: mote count following the clock instead of the path (≈1.6× spread), a spawn storm on a teleport (cap not holding), or a permanent column under a still driver — stop and fix the emitter rule, not the artwork.
+- user-escalation: whether a trail reads as continuous in the finished scene is the user's eye verdict, not this skill's.
+
+## Outputs
+
+- Artefacts: the authored trail — distance-stepped emission with sub-segment placement, the ring buffer in take-then-advance order, lag/coast/scatter parameters expressed against the hanging plane's extent, and the idle breath for a still driver.
+- Homes: the requesting scene's own tree and frozen spec; this skill authors the emitter mechanism and its starting numbers, integration is the scene's task.
+- Formats: the starting-numbers table's parameters, with spatial values scaled by the plane extent; deterministic under the frozen spec's seed.
+- Verification: the Validation section's legs — slow/fast sweep counts at ≈1.0× spread, constant spacing from the spawn log, the planted ring-buffer inversion caught and restored, the teleport spawn cap holding, and the 10 s still-driver aura without a column.
+- Failure output: the named rule that under-specifies the emitter — never a timer-emitted trail shipped as a distance trail.

@@ -22,6 +22,7 @@ metadata:
     maturity: unrated
   origin_lane: animation-gap-g8-20261211
   category: animation-motion
+compatibility: Requires the torogao repo's gated clip-export tool (crates/torogao-format, clip-export gate bin) on the branch of record — check the branch state before relying on it, as it was merge-ready and not on main at distillation; the Unity Humanoid target is a contract document only, as no Unity Editor exists in-estate.
 ---
 
 # Clip Export — the H4 exporter discipline
@@ -198,3 +199,18 @@ claims.
   clip has yet been played in a target engine under this
   discipline. The loss ledger is the proof that exists; do not
   present it as an in-engine verdict.
+
+## Guardrails
+
+- Preconditions: the clip validates under the gated exporter first (`validate_clip` runs before any write), the target is named (glTF unless the consumer is specifically a Unity Humanoid rig), and the branch state of the tooling of record is checked before relying on it.
+- Forbidden: writing an artefact whose round-trip does not reconcile; omitting a dropped channel or understating its magnitude; presenting a stream-copy cut as frame-accurate; presenting the loss ledger as an in-engine playback verdict.
+- Stop conditions: any named refusal (TG-EXPORT-UNKNOWN-NODE, TG-EXPORT-RECONCILE-UNDERSTATED, TG-CLIP-FLOAT-FRAME, TG-CLIP-FREEZE-MISMATCH) — stop at the refusal; no partial artefact and no report for a refused clip.
+- user-escalation: accepting an export whose named wart channel (e.g. a LINEARised step-interp morph at its measured magnitude) matters to the work is the user's call, on the ledger entry.
+
+## Outputs
+
+- Artefacts: the exported artefact (glTF GLB, or the torogao-unity-humanoid/1 muscle-curve JSON) with its loss report — a per-channel predicted-vs-measured ledger in which dropped channels are named with magnitudes; for media cuts, the export record per segment (requested in/out, keyframe snap with signed delta, applied packet count and duration, declared mode).
+- Homes: the requesting task's tree beside the source clip or media file; the segment list itself (CSV floor form, plus EDL or chapters) is the edit's record.
+- Formats: torogao-motion-clip/2 in; GLB or torogao-unity-humanoid/1 out; segment lists in CSV (`in,out,label,tags`), EDL, or ffmetadata chapters.
+- Verification: the round-trip gate run before the write — per channel, measured ≤ predicted + 1e-6 and |measured − predicted| within the stated tolerance; dropped channels named in the report and absent from the artefact.
+- Failure output: the named refusal — no partial artefact and no report for a refused clip; a stream-copy export whose snap is undeclared is not an output of this skill.

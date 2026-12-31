@@ -17,6 +17,7 @@ description: >-
   regenerate, skill-verify, skills-list.
 metadata:
   origin_lane: modapp-gunsmith-cure-20261217
+compatibility: Requires the gunsmith checkout of record on primo (mirror ~/.GH/Qompass/gunsmith, main is the source of record) with its CLI and registry store, and the bespoke twin kept in lockstep; census-export and card routes run against that live registry, never a stale copy.
 ---
 
 # Gunsmith — the Qompass registry twin, as cured
@@ -434,3 +435,18 @@ What would change the verdict: gunsmith taking ownership
 of a stored avatar corpus (GLB/VRM with the node tree
 retained as data), or a card surface that itself carries
 manipulable avatar documents.
+
+## Guardrails
+
+- Preconditions: the checkout of record is the primo mirror's main; a card, contract, or receipt is read back from the live registry store before any diagnosis of a mismatch.
+- Forbidden: filing a wrapped receipt envelope (the bare receipt object is the only accepted form); declaring a lane record as an output (the record is evidence, never an output); blanket-regenerating cards or bindings outside the named scope; treating a partial manifest as admitting.
+- Stop conditions: a receipt refusal, a producer mismatch against the stored card, a sibling-scan block, or a manifest over its bound — stop at the named error and restate it; nothing is stored on a refusal.
+- user-escalation: lockstep changes shared with the bespoke twin, and any ruling that changes the receipt envelope or the manifest bound, are user acts.
+
+## Outputs
+
+- Artefacts: registered artefact cards in the registry store, filed task contracts, submitted gate receipts (the bare receipt object only), task-run verdicts, and census exports carrying the provenance contract.
+- Homes: the gunsmith registry store of record (primo mirror, main) and the evidence records each receipt binds; a lane's record is evidence for its outputs, never itself an output.
+- Formats: cards, contracts, and receipts in the registry's own JSON forms; a receipt counts only while its evidence record verifies under record-seal/1 and binds the artefact.
+- Verification: producer resolution checked against the stored card, receipt digests validated at submit, manifests within the 262,144-file bound, and card/skill verification read back from the live registry (skill-verify, skills-list) rather than asserted.
+- Failure output: the named refusal with its restated envelope or condition — nothing stored, nothing registered, on a refusal.

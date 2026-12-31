@@ -64,3 +64,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `fitness
 
 - Keep health history out of reusable skills and files.
 - Save only explicit preferences, such as goals or preferred units, where they help later work.
+
+## Guardrails
+
+- Preconditions: the user's question and a date range are scoped first (the last seven days when they ask about recent trends without dates); source coverage is checked before any reading is used.
+- Forbidden: treating missing days as zero; adding unlike calorie definitions together; presenting a device estimate as a diagnosis; deleting health records, or sharing health data onward, without the user's explicit approval.
+- Stop conditions: a reading that stays implausible or concerning after sync and wear errors are ruled out — stop the trend review and say when it is worth raising with a clinician; symptoms such as chest pain or fainting need urgent care, not a review.
+- user-escalation: deletion and onward sharing of health data are the user's explicit acts; clinical judgement belongs to their clinician.
+
+## Outputs
+
+- Artefacts: the trend review — the pattern over the scoped period against a useful baseline, with device, wear, or routine changes that could explain a difference, and disagreements between sources kept visible.
+- Homes: the conversation with the user; only explicit preferences (goals, preferred units) are saved where they help later work — health history is kept out of reusable skills and files.
+- Formats: consistent units and definitions throughout (active, total, and workout calories never added together); sleep as time asleep, distinguished from time in bed.
+- Verification: coverage checked per source before use (missing days named as unknown, never zero), duplicate device records matched before totals are combined, and concerning readings re-checked against sync and wear error before they are reported.
+- Failure output: the named gap — the days, source, or definition that could not be established — never a trend built on silently incomplete data.

@@ -74,3 +74,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `home-se
 
 - In a fast-moving market, offer a recurring check for new matching listings; set one up only with the user's agreement, and state its cadence when you offer it.
 - When the user's criteria change, re-run the comparison rather than patching the old shortlist, and say what changed.
+
+## Guardrails
+
+- Preconditions: the area, budget, property needs, and timing are established, with firm requirements separated from preferences, and buy-versus-rent noted before comparing.
+- Forbidden: inventing a listing, a price, or a viewing time; presenting an unverified fact without saying so beside its candidate; counting a private tour as arranged before the agent or booking service confirms it; treating a tour confirmation as authorising an offer.
+- Stop conditions: portals disagree on price, status, or viewing times and the original listing or agent cannot settle it — stop and report the disagreement; a stale portal entry does not prove a home is available.
+- user-escalation: booking a private tour, creating calendar events, and any step toward an offer or purchase need the user's explicit approval first.
+
+## Outputs
+
+- Artefacts: the shortlist — a few homes, each with its listing link, the reason it fits, and its main tradeoff — over deduplicated candidates carrying price or rent, availability status, layout, condition, recurring charges, and location; and, when the user asks, a planned visit day.
+- Homes: the conversation with the user; visit events live on the user's calendar (one event per visit titled with the street address, full address as location, listing link as its only description, plus a separate drive event), created only after the tour itself is confirmed.
+- Formats: full monthly cost beside headline price, with estimates labelled as estimates and listing facts kept apart from missing information; travel compared as route-service times, not distance.
+- Verification: duplicates merged across portals keeping the most complete and recent facts, portal disagreements checked against the original listing or the agent, and existing calendar events checked before any are created.
+- Failure output: the named unverified fact beside its candidate — never an invented listing, price, or viewing time.

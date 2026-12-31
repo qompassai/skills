@@ -65,3 +65,11 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `health-
 - Where a result's units or reference range are missing from the record, say the comparison cannot be made rather than assuming a standard range.
 - Keep the summary in the user's own language and reading level, expanding a technical term the first time it appears.
 - If the user asks what a result means for them personally, answer with what the record shows and what questions it raises, and route the judgement itself to the clinician.
+
+## Outputs
+
+- Artefacts: the visit summary — a short timeline of current concerns, relevant changes, and prioritised questions for the clinician, usually one page for a single appointment, with each value's source, dates, units, and reference range attached.
+- Homes: the conversation with the user; the summary is shared outside it, or clinical details saved into memory or files, only at the user's explicit request.
+- Formats: statements marked by kind — from records, the user's own reports, or interpretation; patient-education explanations kept separate from the user's own results.
+- Verification: every value traced to a record that actually contains it, comparisons made only where units, methods, and ranges allow, and conflicts checked against the original report where one exists.
+- Failure output: the named gap or conflict, raised as a question for the clinician — never a filled-in value, a called-missing result on a partial search, or a medication suggestion.
