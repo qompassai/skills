@@ -16,6 +16,7 @@ description: >
   the product. Trigger keywords: source mdl, vpk census, vpk
   extract, mdl census, crowbar, crowbar x, source engine rung,
   mdl decompile, sfm model census.
+compatibility: Requires fathom with the source-rung tools on primo under the per-rung fathom-source.toml config; the Crowbar X decompile leg additionally requires .NET 8 with DOTNET_ROLL_FORWARD=LatestMajor.
 ---
 
 # Source MDL Rung (split route)

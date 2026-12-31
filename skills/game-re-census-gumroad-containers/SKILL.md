@@ -1,6 +1,7 @@
 ---
 name: "game-re-census-gumroad-containers"
 description: "Pure-Rust structural censuses for the three container formats the extraction programme meets in third-party/asset-pack material: .blend (incl. gzip-compressed), binary FBX (all field-width generations), and .unitypackage. Use when triaging a .blend, .fbx, or .unitypackage before deciding which extraction rung opens it — counts and structure only, no Blender, no FBX SDK, no Unity, payloads never parsed."
+compatibility: Requires the three census tools built from the estate workspace homes named in the body (blend-census, fbx-census, unitypackage-census); no Blender, FBX SDK, or Unity is used.
 ---
 
 # Gumroad Census Tools — .blend / FBX / .unitypackage structure

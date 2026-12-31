@@ -16,6 +16,7 @@ description: >-
   bepinex version crash, 5.4.23. Not the fathom mod-layer census of a
   game tree (that is the extract/pipeline skills' surface) and not
   chainloader planning (chainloader-core, a separate tool).
+compatibility: Requires monodis and ilspycmd on PATH for the static route, and the isolated trial seat on primo for the EstateCensusDump live census; corpus binaries run only in that seat, never on a held original.
 ---
 
 # BepInEx census — static route, version law, live dump
