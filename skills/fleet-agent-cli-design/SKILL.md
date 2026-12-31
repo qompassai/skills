@@ -1,7 +1,10 @@
 ---
 name: fleet-agent-cli-design
-description: "Design or review a command-line tool so an agent can run it without getting stuck: flags before prompts, layered --help with real examples, errors that show the correct command, safe retries, a dry run before destructive acts, and machine-readable results. Use when building a project CLI or adding a subcommand, when writing --help text, or when a tool hangs, prompts, or mis-parses --help under an agent."
+description: "Design or review a command-line tool so an agent can run it without getting stuck: flags before prompts, layered --help with real examples, errors that show the correct command, safe retries, a dry run before destructive acts, and machine-readable results. Use when building an estate CLI or adding a subcommand, when writing --help text, or when a tool hangs, prompts, or mis-parses --help under an agent."
 license: MIT
+metadata:
+  content_label: sfw
+  phi_handling: none
 ---
 
 # CLIs for Agents
@@ -24,8 +27,8 @@ and from error text. A CLI that assumes a person at a terminal stalls it.
    or an explicit "already done", not a second side effect.
 5. **Destructive acts preview.** Offer `--dry-run`, and make it truthful:
    same checks, no writes. Require an explicit flag to proceed without a
-   terminal. A skip-confirmation flag never bypasses a project gate or an
-   user approval.
+   terminal. A skip-confirmation flag never bypasses an estate gate or an
+   Owner approval.
 6. **One shape.** If `thing list` exists, the next noun gets `list` too.
    No order-sensitive positional arguments where flags would do.
 7. **Results are data.** Print identifiers, paths, hashes, counts, and
@@ -48,7 +51,7 @@ Run these; do not judge from the source.
 Half of these are refusals on purpose: a CLI that only works when called
 correctly has not been tested.
 
-## Seen in the project
+## Seen in the estate
 
 Firsthand, 2026-12-17:
 
@@ -58,27 +61,36 @@ Firsthand, 2026-12-17:
   returns a not-found error. Its usage text lists every subcommand on one
   line, with no examples.
 
-Both are rule 2. Neither is fixed here; each belongs to its repo's pass.
+Both are rule 2. Neither is fixed here; each belongs to its repo's lane.
 
 ## Validation
 
 - `bespoke skill-verify` and `bespoke adapt-verify` results are in the
-  pass record named below.
+  lane record named below.
 - The first two rows of the checklist were run against the two tools
   above and found the failures listed.
 - Not done: no agent has been observed with and without this skill. It
-  is unrated under `skill-trust-record`.
+  is unrated under `fleet-skill-trust-record`.
 
 ## Provenance
 
-Rewritten 2026-12-17 for the project from `cursor/plugins`
+Rewritten 2026-12-17 for the estate from `cursor/plugins`
 (https://github.com/cursor/plugins),
 `cli-for-agent/skills/cli-for-agents`, read at commit
 21fd23b108e61ccfbc99f48a07a3168dbec8e052. MIT License, Copyright (c)
 2026 Cursor.
-Pass record: `records/`,
-for the the authoring machine record records/
+Lane record: `~/.local/share/claude/skills-deep-pass-20261217/RECORD.md`,
+for the hatch record cursor-plugins-review-20261217.
 
-Project changes: the runnable checklist, stdout and stderr separation,
+Estate changes: the runnable checklist, stdout and stderr separation,
 the rule that a confirmation bypass never bypasses a gate, and the
 observed cases.
+
+## Outputs
+
+- Artefacts: the CLI design or review itself — the flag surface, the layered `--help` text with real examples, the error shapes, and the review checklist's findings run against the real tool.
+- Homes: the tool's own repository for design changes; review findings ride the calling lane's record.
+- Formats: `--help` and error text as the tool prints them; machine-readable results as `--json` with only JSON on stdout and progress on stderr.
+- Verification: every checklist item is run against the tool, not judged from source — `--help` at every level exits 0, a missing input errors without a terminal, a repeat run is a no-op or an explicit already-done.
+- Failure output: the failing checklist item named with the command that showed it — never a design signed off from reading the source alone.
+

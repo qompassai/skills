@@ -1,6 +1,10 @@
 ---
 name: fleet-census-reconcile
 description: "Reconcile a file count against an independent NUL-delimited enumeration before the count is reported: the driver counts a tree itself (filenames as data, never through a shell), takes the harness's count as an integer or from a shell-free command, and returns AGREE (exit 0) or DISAGREE (both counts printed, exit 1). Ships a hostile-name fixture generator (spaces, leading dashes, an embedded newline, a trailing space, unicode, flag-shaped names) that any census harness can be pointed at as a standing control. Zero-dependency Rust, no state. Use when a census or count will carry a verdict — corpus censuses, extraction totals, coverage counts — or when a count looks surprising. Explicitly NOT an MCP tool: no state, no enforcement, no daemon."
+compatibility: >
+  Requires the bundled zero-dependency Rust binary at scripts/census-reconcile; rebuilding it needs cargo (on hatch at ~/.cargo/bin, builds run with RUSTC_WRAPPER= to bypass the sccache Redis backend) and the pinned rust-toolchain.toml.
+metadata:
+  content_label: sfw
 ---
 
 # Census Reconcile
@@ -17,7 +21,7 @@ silently lose.
 
 Born from the spina landing incident (2026-12-08): an ad-hoc shell
 loop word-split space-bearing filenames and reported a corpus census
-of 246/260 against a true 249/253. The pass caught it by eye because
+of 246/260 against a true 249/253. The lane caught it by eye because
 the number looked wrong; nothing mechanical stood in its way. This
 driver is the mechanism that should have: the naive counter's figure
 and the driver's figure disagree, and the disagreement — not a
@@ -25,7 +29,7 @@ judgement call — is what stops the number.
 
 This is a text-and-trees utility, not a service: it holds no state and
 makes no decision a caller could not recompute, so it is a skill —
-**explicitly not an MCP tool** (project skill-first doctrine).
+**explicitly not an MCP tool** (estate skill-first doctrine).
 
 ## Workflow
 
@@ -70,7 +74,7 @@ makes no decision a caller could not recompute, so it is a skill —
    ```
 
    (Toolchain: the crate pins `nightly-2026-10-30` in
-   `rust-toolchain.toml`; on the authoring machine, cargo lives at `~/.cargo/bin`
+   `rust-toolchain.toml`; on hatch, cargo lives at `~/.cargo/bin`
    and builds run with `RUSTC_WRAPPER=` to bypass the sccache
    wrapper. Rebuilds replace `scripts/census-reconcile`.)
 
@@ -95,7 +99,7 @@ makes no decision a caller could not recompute, so it is a skill —
   otherwise. DISAGREE is a result, not an inconvenience.
 
 ## Duplicate-based removal requires whole-tree SHA-256 (Colony City, 2026-12-15)
-> A duplicate verdict that will carry a removal requires per-file SHA-256 over BOTH copies, reconciled (path sets equal, sizes equal, hashes equal, every extra path accounted). CRC32, size, name, and archive-catalogue metadata are leads that may nominate a candidate — never a basis for deletion. Archive contents are verified by stream-decompressing and hashing each entry in place, with per-entry CRC/byte-count self-checks against the catalogue; no extraction to disk is required. Evidence: Colony City 27 Lambda — the prior CRC32-only proof had never read the archive's content bytes (its extraction leg failed and guessed "password?"; the archive was unencrypted); the SHA-256 pass proved 178/178 files identical, 0 mismatches (the authoring machine `records/`, seal e860513c…).
+> A duplicate verdict that will carry a removal requires per-file SHA-256 over BOTH copies, reconciled (path sets equal, sizes equal, hashes equal, every extra path accounted). CRC32, size, name, and archive-catalogue metadata are leads that may nominate a candidate — never a basis for deletion. Archive contents are verified by stream-decompressing and hashing each entry in place, with per-entry CRC/byte-count self-checks against the catalogue; no extraction to disk is required. Evidence: Colony City 27 Lambda — the prior CRC32-only proof had never read the archive's content bytes (its extraction leg failed and guessed "password?"; the archive was unencrypted); the SHA-256 pass proved 178/178 files identical, 0 mismatches (hatch `~/workspace/colony-city-sha256-verify-20261215/RECORD.md`, seal e860513c…).
 
 ## Register reconciliation — variant, canonical-key and merged-state rules (2026-12-19 audit)
 
@@ -103,10 +107,10 @@ The count driver above reconciles *numbers*. This section reconciles
 *registers*: two keyed lists of the same works (a register keyed by
 `title_key`, a tracker keyed by slug) that disagree because the same
 work appears under variant keys. The rules below are the ratified
-rules  from the DISTANCE.tsv ↔ night-school tracker
-reconciliation (the authoring machine
-`records/` §§3,
-5R–7R; user ratified §7R's two rules 2026-12-19 18:17 PT and the
+rules of record from the DISTANCE.tsv ↔ night-school tracker
+reconciliation (hatch
+`~/workspace/re-completeness-audit-20261219/RECONCILIATION.md` §§3,
+5R–7R; Owner ratified §7R's two rules 2026-12-19 18:17 PT and the
 merge executed under them the same day).
 
 **Variant definition + umbrella rule.** Two keys are the same work
@@ -143,13 +147,13 @@ dropped.
 already adjudicated by the T1 pack / DEDUP-MAP-v2, that survivor
 stands. Otherwise the survivor is the cluster's
 **extraction-of-record key** — the key whose row carries the
-cluster's extraction evidence (its intake  / non-`none`
+cluster's extraction evidence (its intake of record / non-`none`
 state) — with holding-alias keys folding into it. Ties break, in
 order, to (i) the tracker slug, (ii) the key carrying the more
 advanced state, (iii) the fuller (more specific) key. "Tracker
 slug survives" is **not** the general rule: 21 of the 23 executed
 T1 folds went away from the tracker slug, because the versioned
-or opaque extraction key was the artefact .
+or opaque extraction key was the artefact of record.
 
 **Merged-state rule (ratified).** The merged row carries the
 surviving key's state **unchanged**; the folded keys' states are
@@ -181,23 +185,32 @@ clusters / 256 keys / 67 state-disagreeing** (tier 1: 104 / 216 /
 ratified merge folded 136 keys (877 → 741 rows after the 110
 non-title keys were retired), every merged row carrying its
 survivor's state, folded states preserved verbatim in
-`records/` beside the register; post-edit
+`MERGED-KEYS-20261219.md` beside the register; post-edit
 verification re-ran the sweep over the merged register and found
 zero accepted clusters remaining. The lost original §§5–8 summary
 (279 keys / 58 disagreeing) was **not** reproduced by the
-reconstruction and is struck as a census  — the number
+reconstruction and is struck as a census of record — the number
 that survives is the one the artefacts support. The census
-machinery  is preserved in `references/scripts/`; see
+machinery of record is preserved in `references/scripts/`; see
 `references/sweep-scripts.md` for why those scripts are one-shots
 that a future reconciliation adapts rather than re-runs.
 
 ## Port note (2026-12-08)
 
 The driver was originally a stdlib-only Python script
-(`scripts/census_reconcile.py`). Under the user's everything-in-Rust
+(`scripts/census_reconcile.py`). Under the Owner's everything-in-Rust
 ruling (2026-12-08) it was ported to zero-dependency Rust
 (`src/`, binary at `scripts/census-reconcile`) and the Python file
 removed — only after the Rust build reproduced the Python verdicts
 and counts exactly on the hostile fixture and on real corpus trees,
 with the full test suite carried over (10/10). Record:
-`records/`.
+`~/workspace/rust-ports-20261208/RECORD.md`.
+
+## Outputs
+
+- Artefacts: the reconciliation verdict — AGREE (exit 0) or DISAGREE (both counts printed, exit 1) — and, from `make-fixture`, the hostile-name fixture tree a new harness is proven against.
+- Homes: the verdict goes to the calling lane's record; the driver holds no state and writes nothing outside a caller-named fixture directory.
+- Formats: the driver's printed counts and exit code; fixture names cover spaces, leading dashes, an embedded newline, a trailing space, unicode, and flag-shaped names.
+- Verification: two mechanically independent enumerations agree before any count is reported; a count that will carry a removal additionally meets the whole-tree SHA-256 rule above.
+- Failure output: DISAGREE with both counts printed — the surprising count is reported as unreconciled, never rounded to the expected figure.
+

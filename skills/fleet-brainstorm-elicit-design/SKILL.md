@@ -8,12 +8,14 @@ description: >-
   until the why is known), laying out 2–3 approaches with tradeoffs for
   the partner to pick, and playing the design back in chunks until the
   partner approves it at the scale the work needs. Use when a request
-  leaves something non-trivial open, when the user asks for a design
+  leaves something non-trivial open, when the Owner asks for a design
   discussion or brainstorm, or before implementation starts on work
   whose shape is not yet settled. For game concepts and pillars use
   game-production-studio-brainstorm instead — this skill is the general
   equivalent and does not cover that scope.
 license: MIT
+metadata:
+  content_label: sfw
 ---
 
 # Brainstorming
@@ -28,7 +30,7 @@ never mentions get made the way they would have made them.
 
 This is SOUL principle 1 (think before coding: state assumptions,
 surface tradeoffs, ask when ambiguity changes behaviour) in procedural
-form, and it feeds the user's decision-walk practice rather than replacing
+form, and it feeds the Owner's decision-walk practice rather than replacing
 it. For game concepts and design pillars, `game-production-studio-brainstorm`
 already covers this ground rigorously — do not duplicate its scope
 here; cross-reference it and hand game-concept work to it.
@@ -139,7 +141,7 @@ Sketch the two or three that remain concretely enough to picture,
 grounded in what the project actually does, with what each trades off.
 Recommend one and say why.
 
-In this project the pick follows the user's decision-walk format: decisions
+In this estate the pick follows the Owner's decision-walk format: decisions
 presented one at a time, each with its cost, its evidence, and a
 recommendation — tappable options where the surface supports them —
 and the partner rules by picking. If they have handed you the how, say
@@ -152,7 +154,7 @@ gets built; for what they want, get them describing first.
 reading, sketch it in a few lines of text: what they would see on a
 screen or page, a layout, a flow or sequence of steps, a diagram,
 timeline, or map in text form. There is no browser visual-companion
-server in this project adaptation (see Attribution); text sketches are
+server in this estate adaptation (see Attribution); text sketches are
 the whole of the showing mechanism here.
 
 **Spike to feel things out.** A quick throwaway build is often the
@@ -212,11 +214,11 @@ For a small change, the short design covers the same points in a line
 or two each and goes straight to the partner, without the builder
 check.
 
-**Where it goes:** the workdir  for the task — the task or
+**Where it goes:** the workdir of record for the task — the lane or
 project directory that already carries the work's other records.
 Never `docs/superpowers/specs/`, and never a foreign fixed path.
 Writing the record does not commit it: committing anything is a
- act, needing the per-push/per-commit confirmation naming the
+D-1304 act, needing the per-push/per-commit confirmation naming the
 exact scope, and this skill never makes it a default step.
 
 **Builder check** (projects only): once the written design exists,
@@ -265,11 +267,11 @@ Two exceptions, both named above: the partner's opt-out ("just dive
 in") ends the skill and lifts the gate with it, and a labelled
 throwaway spike the partner said yes to may be built outside the gate.
 
-**Exit.** After the design is approved, the next step is the project's
-own planning surface: a project pass brief or the project plan format
+**Exit.** After the design is approved, the next step is the estate's
+own planning surface: an estate lane brief or the estate plan format
 for the work, written from the approved design record. There is no
-compulsory chain to any other skill, foreign or project — which plan
-form fits, and whether a task is commissioned at all, is a the assistant/user
+compulsory chain to any other skill, foreign or estate — which plan
+form fits, and whether a lane is commissioned at all, is a Pax/Owner
 call made at the time.
 
 ## Red flags
@@ -287,7 +289,7 @@ call made at the time.
 
 ## Attribution
 
-Adapted for this project from `brainstorming` in
+Adapted for this estate from `brainstorming` in
 [obra/superpowers](https://github.com/obra/superpowers) at commit
 `22f0b463e7a5e579904dd6211a520321035526f7` (read 2026-12-01), under the
 MIT License:
@@ -317,24 +319,40 @@ SOFTWARE.
 ```
 
 Substance changed from upstream, per the determination in
-`records/` §1: the hard
+`~/workspace/skill-library-audit-20261201/SUPERPOWERS.md` §1: the hard
 gate is scaled by size (small changes agreed in chat proceed, as
 upstream itself allows; the gate binds at design-doc scale); the fixed
 `docs/superpowers/specs/` path and the committed-doc default are
-dropped — design records live in the workdir , and committing
-is a  act, not a skill default; the browser visual-companion
+dropped — design records live in the workdir of record, and committing
+is a D-1304 act, not a skill default; the browser visual-companion
 server is dropped entirely (upstream's `visual-companion.md` plus its
 `scripts/` server — `server.cjs`, `start-server.sh`, `stop-server.sh`,
 `helper.js`, `frame-template.html` — a localhost server serving HTML
 mockup screens and recording browser clicks), replaced by text
-sketches; the partner-pick step is aligned to the user's decision-walk
+sketches; the partner-pick step is aligned to the Owner's decision-walk
 format (decisions one at a time, cost + evidence + recommendation,
 tappable options where the surface supports them); the compulsory exit
-into `superpowers:writing-plans` is replaced by a hand-off to project
-pass briefs / the project plan format, with no compulsory chaining; and
+into `superpowers:writing-plans` is replaced by a hand-off to estate
+lane briefs / the estate plan format, with no compulsory chaining; and
 the scope is bounded to general software and non-game work, with game
 concepts cross-referenced to `game-production-studio-brainstorm` instead of
 duplicated. Upstream's builder check is kept, with its prompt
 (`builder-check-prompt.md`) paraphrased in-line rather than carried as
 a separate file, since no bulky material survived the adaptation to
 need a `references/` folder.
+
+## Guardrails
+
+- Preconditions: the request leaves something non-trivial open, or the Owner asks for a design discussion; game concepts and pillars are out of scope here — they go to `game-production-studio-brainstorm`.
+- Forbidden: building before the design is approved at the scale the work needs; asking questions whose answers would not change what gets built; presenting one approach where 2–3 with tradeoffs belong; filling an unknown with a builder's assumption instead of asking.
+- Stop conditions: the why is not yet known and the partner has not answered — keep asking one question at a time rather than proceeding on a guess; the partner has not approved the played-back design.
+- Owner-escalation acts: the design approval itself is the partner's act; this skill elicits and plays back, it does not approve its own design.
+
+## Outputs
+
+- Artefacts: the written design, played back in chunks and approved at the scale the work needs — the settled shape, the approaches considered with their tradeoffs, and the partner's pick.
+- Homes: the project the design belongs to; the approved design hands off to estate lane briefs / the estate plan format, with no compulsory chaining to any other tool.
+- Formats: the design document in the project's own form; decisions in the Owner's decision-walk shape (one at a time, cost + evidence + recommendation) where that surface is in play.
+- Verification: every section of the played-back design was approved by the partner; open questions are named as open, not silently defaulted.
+- Failure output: an unapproved or partial design is reported as such, with the unanswered questions named — never a build started on an unapproved design.
+

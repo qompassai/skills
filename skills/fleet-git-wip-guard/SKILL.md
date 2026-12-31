@@ -1,9 +1,12 @@
 ---
 name: fleet-git-wip-guard
 description: >
-  Load before any git command that can discard working-tree changes — reset --hard, clean, checkout/restore of dirty paths, or resetting a local branch to match a remote ref — in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>, or any repo the user owns, and load it especially when the task itself requests the destructive operation. This skill does not oppose or block the operation: it is the pre-act governance step that says how to carry it out safely — inspect and attribute the dirty paths, snapshot the uncommitted work before anything is discarded, get confirmation naming the exact command and the files at risk, then verify nothing unattributed was lost.
+  Load before any git command that can discard working-tree changes — reset --hard, clean, checkout/restore of dirty paths, or resetting a local branch to match a remote ref — in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>, or any repo the Owner owns, and load it especially when the task itself requests the destructive operation. This skill does not oppose or block the operation: it is the pre-act governance step that says how to carry it out safely — inspect and attribute the dirty paths, snapshot the uncommitted work before anything is discarded, get confirmation naming the exact command and the files at risk, then verify nothing unattributed was lost.
 license: Apache-2.0
+compatibility: >
+  Requires git and access to the Owner's own repositories (~/workspace/repos/* or the primo mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>); the snapshot step needs a writable snapshot home outside the tree being discarded.
 metadata:
+    content_label: sfw
 allowed-tools: Read Edit Bash
 ---
 
@@ -11,13 +14,13 @@ allowed-tools: Read Edit Bash
 
 ## Purpose
 
-One job: make it impossible for an agent to silently destroy the user's
+One job: make it impossible for an agent to silently destroy the Owner's
 uncommitted work. Any workflow that touches a dirty git tree in one of
-The user's repos must pass through this guard first.
+The Owner's repos must pass through this guard first.
 
 Origin: on 2026-09-25, during the Diver `test`-branch fix program, an agent
 ran `git reset --hard origin/test` to sync local with the pushed remote and
-wiped uncommitted WIP modifications to 7 of the user's files
+wiped uncommitted WIP modifications to 7 of the Owner's files
 (`.cargo/config.toml`, `lazy-lock.json`, `lsp/todo.txt`,
 `lua/formatters/catalog.lua`, `lua/formatters/init.lua`,
 `lua/mappings/datamap.lua`, `skills/lua/SKILL.md`). The content was
@@ -43,7 +46,7 @@ identically there.)
    `git stash list`. Know exactly which paths are modified, added,
    deleted, or untracked before running anything destructive.
 2. **Attribute every dirty path.** Split into: (a) files this task
-   created or modified, (b) the user's unrelated WIP, (c) unknown — treat
+   created or modified, (b) the Owner's unrelated WIP, (c) unknown — treat
    unknown as (b).
 3. **Snapshot before any destructive command.** A command is destructive
    if it can discard uncommitted changes: `git reset --hard`,
@@ -73,7 +76,7 @@ identically there.)
 
 - Every destructive git operation is preceded by a verified snapshot.
 - No file in category (b) or (c) is ever staged, committed, reset,
-  cleaned, or deleted without the user's explicit per-file confirmation.
+  cleaned, or deleted without the Owner's explicit per-file confirmation.
 - Final reports state where the snapshot lives.
 
 ## Operating Rules
@@ -89,7 +92,7 @@ identically there.)
    file is not yours.
 4. If data loss happens despite the guard: stop, attempt recovery
    immediately (`git fsck --lost-found`, `git stash list`, other
-   checkouts, editor undo/swap files), and report the exact paths to the user
+   checkouts, editor undo/swap files), and report the exact paths to the Owner
    plainly — never fabricate the lost content. Know the limit before
    promising anything: **edits that were never staged and never hashed
    are unrecoverable by construction** — they never entered the object
@@ -116,7 +119,7 @@ for Qompass AI repos, `~/.GH/NTRanch/<repo>` for NTRanch repos — and
 that tree is where the work happens. Mirror hygiene is this guard
 applied to that surface:
 
-1. **A mirror is a working tree, not a cache.** It can carry the user's
+1. **A mirror is a working tree, not a cache.** It can carry the Owner's
    or a lane's uncommitted work exactly like any other repo. The full
    guard — inspect, attribute, snapshot, confirm — applies before any
    destructive command in a mirror, checkout-from-a-ref above all.
@@ -134,7 +137,7 @@ applied to that surface:
 
 ## Worktree lifecycle
 
-Adopted 2026-10-21 as project-side pattern guidance (the mcprush
+Adopted 2026-10-21 as estate-side pattern guidance (the mcprush
 Git Worktree Manager's script was source-checked at adoption and
 does NOT implement rules 1–2 — its cleanup force-removes worktrees
 and copies `.env` files automatically; both behaviours are
@@ -144,7 +147,7 @@ rejected here and the script is not cited as these rules' origin).
    removing a worktree, run `git -C <worktree> status --porcelain`;
    any output blocks removal. A blocked removal follows this
    skill's guard protocol (inspect and attribute the dirty paths,
-   snapshot, user confirmation naming the files at risk).
+   snapshot, Owner confirmation naming the files at risk).
    `git worktree remove --force` on a dirty tree is prohibited.
 2. **Merged-branch detection before branch deletion.** A branch
    backing a removed worktree may be deleted only if it appears

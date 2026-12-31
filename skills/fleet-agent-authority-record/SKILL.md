@@ -8,8 +8,15 @@ description: >-
   whether it has earned more freedom, or when reviewing who may do what. Not
   for choosing the safety layers around agents (security-agent-guard-commands), the
   visible boundary an agent shows (local-boundary-card) or past performance
-  (skill-trust-record).
+  (fleet-skill-trust-record).
 license: Apache-2.0
+compatibility: >
+  Requires python3 (standard library only) to run the bundled checker scripts/authority.py and its test suite; the record and its people list are local files supplied by the caller.
+metadata:
+  author: Qompass AI
+  category: agent-ops
+  content_label: sfw
+  phi_handling: none
 ---
 
 # Agent Authority Record
@@ -78,8 +85,8 @@ and a wildcard.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. The
-governance skill of one collection was read for topics; the project's
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. The
+governance skill of one collection was read for topics; the estate's
 one-time approval rule set the design. No source text, code or file was
 copied, and no source code was run.
 
@@ -87,11 +94,20 @@ copied, and no source code was run.
   Hedemark, read at commit 61f5575)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - Approvals can be one-time and are then spent, which the source does not
   have.
 - Standing grants end within 90 days, and some acts are never granted.
 - The answer comes from a checker, not from the agent reading its own
   permission.
+
+## Outputs
+
+- Artefacts: the authority record itself (one grant per record: agent, action, target, approver, granted/expires, uses/used, evidence, revoke) and the checker's allow/refuse answer for a named request.
+- Homes: the record file the caller names, started from `templates/authority.json`; the checker writes nothing of its own.
+- Formats: the bundle's JSON record format, validated by `scripts/authority.py`; decisions are the checker's printed verdict, not an agent's reading of its own permission.
+- Verification: `python3 scripts/authority.py check` validates the record and `decide` answers a concrete request; the bundled test suite (21 requests) passes.
+- Failure output: a refuse verdict or a record that fails validation, named with the field that failed — never a grant inferred from prose.
+

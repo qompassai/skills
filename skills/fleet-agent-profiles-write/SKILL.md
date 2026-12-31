@@ -8,11 +8,14 @@ description: >-
   from the same metadata), a single host table as the one source of
   install locations, and per-host install tests that prove a generated
   profile lands where each host actually looks. Use when authoring or
-  generating project agent profiles or skill bundles that must be
+  generating estate agent profiles or skill bundles that must be
   written once and installed, tested, and updated across several agent
   hosts without hand-edited files. Trigger keywords: profile writer,
   generated skill, schema-validated profile, per-host install, host
   table, skill manifest, portable slug.
+metadata:
+  category: fleet-ops
+  content_label: sfw
 ---
 
 # Profile machinery — schema-validated writing, one host table, tested installs
@@ -21,13 +24,13 @@ Some profile systems earn their keep not from what the profiles say
 but from how they are made: every generated profile passes through
 one writer, one schema, and one host table, and every host route is
 covered by an install test. This skill carries that mechanism into
-the project as a pattern for agent and skill profile authoring. It
+the estate as a pattern for agent and skill profile authoring. It
 carries nothing else from its source.
 
-**Category choice.** `ops`: the job is agent infrastructure —
+**Category choice.** `fleet-ops`: the job is agent infrastructure —
 authoring, installing, and testing the profiles and skill bundles
-the collection's hosts load. The artefact is an installed, verified
-profile, which is collection operations, not content.
+the fleet's hosts load. The artefact is an installed, verified
+profile, which is fleet operations, not content.
 
 **Provenance.** Adapted clean-room from titanwings/distilly
 (github.com/titanwings/distilly, MIT, (c) 2026 titanwings; seat
@@ -37,11 +40,11 @@ source product builds profiles of people from their messages and
 posts; **no part of that product transfers** — no person-profiling
 content, no source-material collectors, no credential handling, and
 no profile of any real person is authored, stored, or described
-under this skill. Project profiles under this pattern describe
+under this skill. Estate profiles under this pattern describe
 agents, skills, and configurations — artefacts, not people.
 **Non-transfers:** the upstream code is not copied or run; its
 collectors, hosted services, and installers are not adopted; the
-mechanisms below are specified for native project re-implementation.
+mechanisms below are specified for native estate re-implementation.
 
 ## 1. One writer, no hand-built files
 
@@ -136,9 +139,9 @@ the host's directory from the table. The discipline:
    invocation per host are checked against the table, so a host
    rename breaks a test instead of misleading an operator.
 
-## 5. The project pattern, applied
+## 5. The estate pattern, applied
 
-When a project system generates profiles or skill bundles:
+When an estate system generates profiles or skill bundles:
 
 - Name the writer and make it the only write path before the second
   profile is generated; retrofitting one writer over hand-built
@@ -148,15 +151,32 @@ When a project system generates profiles or skill bundles:
 - Put host locations in one table the moment a second host appears.
 - Treat install tests as gate evidence: a profile is not "ready"
   until the per-host tests pass, in the same spirit as
-  treating a probed capability card as the capability claim.
+  `a2a-agent-cards-author` treats a probed card as the capability claim.
 - Keep generated profiles' content inside the writer's templates
   and presets; free-form content belongs in skills a human authors,
   not in generated artefacts.
 
 ## Cross-references
 
-- Capability-manifest authoring guides — the manifest-from-one-source
-  rule there is the same discipline applied to generated profiles.
-- The collection's memory tooling — profile metadata that must be
-  remembered across tasks belongs there, not in a generated file's
-  free text.
+- `a2a-agent-cards-author` — the fleet's capability manifests; the
+  manifest-from-one-source rule here is the same discipline applied
+  to generated profiles.
+- `ai-mcp-mcp-skill-over-mcp-async-operate-bloch` — fleet memory under lane law; profile metadata
+  that must be remembered across lanes belongs there, not in a
+  generated file's free text.
+
+## Guardrails
+
+- Preconditions: the profile's metadata is complete enough to validate against the versioned schema, and the host table entry for every target host is present — a host with no table entry is not installed to.
+- Forbidden: hand-built or hand-edited profile files (the schema-validated writer is the only write path); install locations named anywhere except the single host table; person-profiling content of any kind — only the transferable machinery is in scope, per the provenance note.
+- Stop conditions: schema validation fails, a slug or path segment fails its containment check, or a per-host install test fails — fix the writer, schema, or table, never the generated file.
+- Owner-escalation acts: adding a new host to the table or changing the metadata schema version is a design act proposed on the record, not landed silently inside a generation run.
+
+## Outputs
+
+- Artefacts: the generated profile files and their manifest, built by the one writer from the same metadata the manifest carries, with deterministic portable slugs and safe path segments.
+- Homes: each host's install location exactly as the single host table names it — no other home is written.
+- Formats: the writer's template/preset output under the versioned metadata schema; the manifest in the bundle's recorded form.
+- Verification: per-host install tests prove each generated profile lands where that host actually looks; schema validation passes before any write.
+- Failure output: the failing host, schema field, or containment check named — never a hand-patched generated file presented as writer output.
+
