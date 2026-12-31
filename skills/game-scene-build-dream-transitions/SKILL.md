@@ -93,3 +93,11 @@ Concrete Bevy/Rust sketches: [references/bevy-notes.md](references/bevy-notes.md
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Outputs
+
+- Artefacts: the chosen transition design — emotional direction, the one passage technique with its timing, the matched cut point, and the audio bridge note — as guidance and sketches for the integrating task.
+- Homes: the requesting task's record or the scene's design notes; this skill never writes to a game repo (Operating Rule 6).
+- Formats: technique and timing per references/techniques.md; concrete Bevy/Rust sketches per references/bevy-notes.md.
+- Verification: the round trip watched A→B→A; total budget 0.5–1.5 s; gameplay state frozen mid-transition; flash forms are HELD under OE-1b and are never a delivered output.
+- Failure output: a named betraying direction or an over-budget passage, reported as such — never a second passage layered on to mask it.

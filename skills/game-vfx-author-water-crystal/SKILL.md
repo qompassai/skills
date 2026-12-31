@@ -85,3 +85,18 @@ MengTo/Skills (MIT, © 2026 Meng To,
 https://github.com/MengTo/Skills). The mechanism was re-derived in
 project terms (frozen-spec determinism, native render surface); no
 source code, shader text or prose was carried over.
+
+## Guardrails
+
+- Preconditions: the terrain/pool ground is built first — the orb, streams and shards all read it; the mirror pass and heightfield are the same data the renderer draws.
+- Forbidden: a tinted-body shortcut for water (the named painted-glass failure — keep its failure switch in every test scene); rigid rotation or scrolling on the orb; "fixing" the pre-tone-curve vignette to match the sibling languages without a verdict capture.
+- Stop conditions: a shard resting sunk or floating off the heightfield, or a mirror pass missing the orb or crystals by object id — stop and name the stage (field, tracing, shatter, mirror).
+- user-escalation: any rapid luminance flashing must pass the OE-1b fence and the user's eye, as in the family discipline.
+
+## Outputs
+
+- Artefacts: the water/crystal effect — the sphere-traced orb with spring modes and capillary rings, beaded streams and the lash with its splash crown, plane-set crystals with their resonance band, Voronoi shatter on the heightfield, the mirror pass, glitter and caustics.
+- Homes: the project title's 3D render surface and its frozen spec; terrain, heightfield and mirror data are the renderer's own.
+- Formats: the frozen-spec deterministic form — fixed-step captures twin-render identically; crystal hulls as half-space plane sets shared by tracing and shatter.
+- Verification: the Validation section's legs — twin-render diff, the painted-glass failure switch flipped and restored, shatter rest assertions on the real heightfield, and the mirror-pass reflection census by object id.
+- Failure output: the named stage (field, tracing, shatter, mirror) that under-specifies the mechanism — never a tinted body presented as clear water.

@@ -112,3 +112,18 @@ MengTo/Skills (MIT, © 2026 Meng To,
 https://github.com/MengTo/Skills), re-derived as an ambient-life
 mechanism for 2D plates and 3D scenes under frozen-spec
 determinism; no source code or prose was carried over.
+
+## Guardrails
+
+- Preconditions: the shape must be recognisable (a named silhouette — maple, petal, blossom, ash); for generic motes and atmosphere use game-scene-animate-ambient-life instead.
+- Forbidden: point sprites in 3D (they can never go edge-on); an independent sine on x instead of the tumble-coupled slip; a single shared fall/tumble/roll rate across the field; raising the count before tightening the recycle band.
+- Stop conditions: a field where leaves share a common rhythm, or density that only reads right at one viewport size — stop and fix the per-leaf variation or the band, not the artwork.
+- user-escalation: whether the drift reads as leaves in the finished scene is the user's eye verdict, not this skill's.
+
+## Outputs
+
+- Artefacts: the authored leaf field — tumble/slip coupling per leaf, both baked faces per colour, per-leaf randomised parameters from the frozen spec's seed, and the layering (far/mid/near) with its colour ramp.
+- Homes: the requesting scene's own tree and frozen spec; this skill authors guidance and parameters, integration is the scene's task.
+- Formats: the frozen spec's seed and parameter ranges; captures from the validation stepper for the diff and density checks.
+- Verification: the Validation section's four legs — seeded double-step diff (identical required), coupling measured from the step log, ≈4× density on halving the recycle radius at fixed count, and the edge-on/faces/variation checklist, plus a designed still under reduced motion.
+- Failure output: the named rule that under-specifies the field (coupling, faces, variation, recycling, density) — never a field shipped on a shared rhythm.

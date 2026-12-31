@@ -118,3 +118,11 @@ https://github.com/MengTo/Skills), re-derived as one composite pass
 in the project transition stack under the timeline clock; no GLSL
 or prose was carried over. Ramp constants are starting values in
 linear HDR, to be re-measured on project scenes.
+
+## Outputs
+
+- Artefacts: the burn transition as one composite pass — frozen old frame, live new scene, the signed-distance ember front with its charcoal bed, scorch and heat shimmer, seeded per burn.
+- Homes: the project transition stack beside the dream-transitions catalogue it extends; ramp constants are starting values, re-measured on estate scenes.
+- Formats: the pass in the timeline clock's deterministic form (D-1397); the same seed always gives the same burn.
+- Verification: the Validation section's legs — seeded double-run diff (identical required) plus a second seed's different silhouette, planted-failure checks, a real-time held clip judged for moving heat (not stills), and the reduced-motion still cross-fade.
+- Failure output: the named rule that under-specifies the pass — never a cross-fade presented as a burn.

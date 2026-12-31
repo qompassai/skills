@@ -17,6 +17,7 @@ description: >-
   measures flat, when staging continuous takes after a sound-design
   sheet, or when the request is vague — "she sounds bored", "the
   scene feels flat", "tune his voice".
+compatibility: Requires a project-local voice seat verified per sitting: the character's locked voice of record on its project-local TTS route (Qwen3-TTS VoiceDesign, Kokoro, or Chatterbox), model snapshot present at its pinned revision and hash-checked, runtime importable, and a writable output seat; no hosted voice API route.
 metadata:
   content_label: sfw
   category: game-voice
@@ -145,3 +146,11 @@ pre-flight, then one detached brokered job).
 - Synthetic per-character voices only; no real-person cloning, ever.
 - Content stays inside the title's scope; this skill never
   widens it.
+
+## Outputs
+
+- Artefacts: the per-character performance sheet (per-segment level targets at 48 kHz mono, per-second RMS bands, floor and crest placement), the sitting's seat-verification record with environment pins, and the accepted continuous takes with per-segment PASS/MISS measurements.
+- Homes: the sheet and sitting record in the character/title's record set; takes as audio files only — nothing is played aloud on any device, ever.
+- Formats: per-second RMS numbers against the sheet's bands, segment by segment; the tuned sheet records what the locked voice can and cannot reach.
+- Verification: measured acceptance only — per-segment RMS vs the sheet, PASS/MISS by number; measurement admits a take to the verdict set, it does not pass it.
+- Failure output: a second consecutive miss recorded as a voice/sheet-mismatch finding for that character, escalated — never a gain-ridden fake of the contour, and never a substitute voice.

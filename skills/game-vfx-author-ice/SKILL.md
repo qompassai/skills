@@ -100,3 +100,18 @@ MengTo/Skills (MIT, © 2026 Meng To,
 https://github.com/MengTo/Skills). The mechanism was re-derived in
 project terms (deterministic seeded growth, native render surface);
 no source code, shader text or prose was carried over.
+
+## Guardrails
+
+- Preconditions: the frost field is grown and its baked distance field inspected alone before any ice exists; spike placement reads the grown tree's spine.
+- Forbidden: re-rolling or scrolling the frost pattern (it grows once, deterministically); a general MSAA resolve on a half-float target (the named garbage failure — anti-aliasing runs only on ice-marked pixels); shatter planes that differ from the crack planes the viewer watched.
+- Stop conditions: two segments claiming the same patch, non-monotone arrival times along a stem, or a shattered piece resting on a point, floating, or sunk — stop and name the stage (growth, bake, tracing, rest).
+- user-escalation: any rapid luminance flashing must pass the OE-1b fence and the user's eye, as in the family discipline.
+
+## Outputs
+
+- Artefacts: the grown frost tree baked into its distance field, the plane-set ice spikes with their crack/shatter planes, mist banks, the column wind field, and diamond dust — placed on the frost spine.
+- Homes: the project title's 3D render surface and its frozen spec; the growth-to-distance-field stage stays a named, separately testable stage.
+- Formats: the baked distance field with per-segment arrival times; deterministic seeded growth — the same seed bakes byte-identical fields.
+- Verification: the Validation section's legs — double-growth diff (byte-identical), the competition and monotone-arrival invariants, shatter rest assertions over N trials, and spine-order eruption checks.
+- Failure output: the named stage (growth, bake, tracing, rest) that under-specifies the mechanism — never a painted fern presented as grown frost.

@@ -2,6 +2,7 @@
 name: game-ui-design-hud
 license: Apache-2.0
 description: Design a game's HUD and menu flow for project titles — anchor-and-container layout, one recorded scaling policy, safe-area insetting, full gamepad focus discipline, screens as a stack, and event-driven HUD state, on the project Slint + deterministic-core idiom. Use when building or fixing a HUD, menu, inventory or overlay screen; when UI breaks at other resolutions, ignores safe areas, strands a gamepad user, or polls game state every frame. Mechanical layout gates live here; whether a HUD reads well in play is the user's eye verdict, not this skill's.
+compatibility: Requires an project title tree with a framework-free deterministic Rust core (layout, focus and stack state as core state) and its Slint surface crate, built separately in the torogao and lumen trees; reference resolution and scaling policy are recorded per project, never inherited.
 metadata:
 ---
 
@@ -112,3 +113,18 @@ HUD is good".
 - **Pixel-art UI at a fractional scale** shimmers; pick a reference
   resolution that divides target displays evenly or use integer
   scaling for pixel-art surfaces.
+
+## Guardrails
+
+- Preconditions: the project's recorded scaling policy, theme, fonts, screen-switching code and targeted input devices are inspected first; the reference resolution is recorded per project, never inherited as a default.
+- Forbidden: hard-coded (x, y) layout; menu flow as boolean flags instead of the screen stack; polling game state every frame from the UI; reporting a green mechanical sweep as "the HUD is good" — legibility and hierarchy are the user's eye verdicts.
+- Stop conditions: any screen opening with no focus owner, focus escaping a modal, or pop not restoring the previous screen's focus — stop and fix the core state, not the surface.
+- user-escalation: whether a HUD reads well in play, and any capture presented for that verdict (captioned by class), are the user's acts.
+
+## Outputs
+
+- Artefacts: the HUD/menu implementation in the title's core + Slint surface — anchor/container layout under the one recorded scaling policy, safe-area insetting, the screen stack with full gamepad focus discipline, and event-driven HUD state.
+- Homes: the title's own tree, built separately in the torogao and lumen trees; the reference resolution and scaling policy are written into the project's design record.
+- Formats: layout, focus and stack state as deterministic core state; the Slint surface renders the core contract and holds no policy of its own.
+- Verification: the mechanical gates — headless focus check per screen, the three-size sweep (1280×720, 2560×1080, 1080×2340) by layout geometry against the safe area, and the pointer-free gamepad/keyboard walkthrough (recorded as synthetic).
+- Failure output: the failing gate named by screen and size — a mechanical pass is reported as exactly that, never as a quality verdict; legibility in play is the user's eye.

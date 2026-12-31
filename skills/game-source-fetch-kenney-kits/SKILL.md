@@ -1,6 +1,7 @@
 ---
 name: game-source-fetch-kenney-kits
 description: "Source Kenney game-asset kits (kenney.nl — 2D sprites, 3D kits, UI, audio) with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and a kit becomes usable only when kenney_fetch.py confirms the CC0 assertion on that kit's OWN page, downloads that one kit through the site's own free-download flow, cross-checks the zip's bundled licence file, and writes a per-item terms ledger entry with the SHA-256. Use when the user wants coherent shippable kits for build-ahead trial titles ~/app or meister example content. Kenney also hosts/sells non-CC0 content (the paid All-in-1 bundle, the Kenney logo) — never ship, download into a title tree, or catalogue a kit on the site-wide CC0 position alone."
+compatibility: Requires python3 (stdlib only) and network access to kenney.nl for the search and fetch scripts in scripts/; downloads run one kit at a time through the site's own free-download flow — the paid All-in-1 bundle and kenney.itch.io are out of scope.
 ---
 
 # Kenney Sourcing — search-plus-verification for CC0 game kits
@@ -153,3 +154,18 @@ ADOPT) under the repo-review verdict for Kenney
 `batch6-partB.md` §3). Pass record:
 `records/` — design, gate
 semantics, control results, the live proof run, stated limits.
+
+## Guardrails
+
+- Preconditions: a named consumer (a trial title or meister example need) is named before any search; kits are banked per consumer with the ledger beside that title's records.
+- Forbidden: downloading, shipping, or cataloguing a kit on a search lead or the site-wide CC0 position alone; guessing URLs, walking the catalogue, or mirroring; touching the paid All-in-1 bundle, kenney.itch.io, or the Kenney logo.
+- Stop conditions: a page asserting a non-CC0 licence (REFUSED-CONTRADICTION, final for that kit), an unreachable or licence-silent page (HELD), or a zip licence contradicting its page (CONTRADICTION-AFTER-DOWNLOAD, quarantined by rename) — stop there; a positive control that stops tripping means the gate is broken and no VERIFIED it emits is trusted.
+- user-escalation: purchases (the All-in-1 bundle) and any use beyond the VERIFIED ledger entry's CC0 terms are the user's acts.
+
+## Outputs
+
+- Artefacts: search leads (every kit stamped UNVERIFIED-CLAIM) and, from the gate, one verified kit zip with its bundled License.txt kept beside it, plus the per-item terms ledger entry.
+- Homes: kits land per-title under the consuming title's own tree, with the ledger filed beside that title/project's records (the ASSET_CREDITS pattern).
+- Formats: the ledger entry states route (`verified-claim via Kenney`), kit name, licence, page evidence, source URL, fetch date, size, SHA-256, zip file count, the zip-licence witness, and the checker; fetch exit codes 0 VERIFIED / 1 REFUSED / 2 HELD / 3 input error or contradiction-after-download.
+- Verification: the kit page's own CC0 assertion plus the zip's bundled licence as second witness, and the SHA-256 of the bytes fetched; the three fixture positive controls must trip as specified before any VERIFIED is trusted.
+- Failure output: a REFUSED or HELD ledger entry with its reason — pass, refusal, and hold alike are ledger entries; a held or refused kit is never usable.

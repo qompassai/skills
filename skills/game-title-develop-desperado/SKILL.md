@@ -12,6 +12,7 @@ description: >-
   generating assets for, exporting, or submitting Desperado.
   Trigger keywords: desperado, La Forma, selftest.gd, smoke.gd,
   Game Off 2026, San Aurelia, grade_plates, flash_gate.
+compatibility: Requires the NTRanch/desperado repo on Godot 4.7 (GDScript, GL Compatibility) with its headless gates, the tools/*.py generation toolchain, and ComfyUI on :8191 for the gen_art/gen_music routes; the single Linux export preset is the only export route.
 ---
 
 # Desperado — Godot jam title
@@ -102,3 +103,18 @@ model / kept / fixed for every keeper. Style :
 For Godot headless capture recipes and silent-failure traps (owner
 chain, pack validation, `SCRIPT ERROR` gating), use
 `game-engine-capture-traps`.
+
+## Guardrails
+
+- Preconditions: DESIGN.md (fiction/mechanic) and DESIGN-ADDENDUM-20261109.md (deltas) are the design of record; a change is gated only when the relevant headless gate's own output says so.
+- Forbidden: adding export presets speculatively (one Linux preset only); playing generated audio (AUDIO SILENCE RULE — music/SFX are written, never played); claiming keeper status for any generated asset (every asset is born candidate; keeper is the user's eye/ear only).
+- Stop conditions: a selftest or smoke gate that does not print its PASS lines with zero failures, or a flash_gate refusal (exit 1) — stop and record; never summarise a gate as passed.
+- user-escalation: jam submission itself — upload, the honest AI-use disclosure filing, and deadline acts against the Game Off window — is an user act; this skill prepares the gated build and records.
+
+## Outputs
+
+- Artefacts: the gated jam build (single Linux preset → ../build/desperado.x86_64), generated candidate assets with one JSON provenance line each, assets/ASSET-RECORDS.json (the D-865 record with per-file SHA-256 and frozen record hash), and the iteration record of gate outputs.
+- Homes: the NTRanch/desperado repo; gate outputs and asset records stay with the build they describe.
+- Formats: gate evidence as the gates' own printed lines (SELFTEST RESULT / SMOKE PASS); assets born candidate until the user's eye/ear grants keeper status.
+- Verification: both headless gates run against the real game and cited by output; flash_gate at ≤3.0 flashes/s (OE-1b posture); dawn/midnight plates byte-identical re-grades of one plate.
+- Failure output: the failing gate named with its output — never a summary claim of a pass, and never a submission package without its records.

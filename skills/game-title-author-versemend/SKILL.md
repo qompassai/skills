@@ -15,6 +15,7 @@ description: >-
   Trigger keywords: versemend, domain authoring, guild trial,
   inscription repair, strand-proof, selftest, stage1-gates,
   gate2.sh, jitrunner, Spellwright.
+compatibility: Requires primo: the NTRanch/versemend repo, a Rust toolchain (Bevy 0.20 host, mlua vendored Lua 5.5.1, jitrunner), the nine root gate scripts run from the repo root against the re-host tree, and Android device drives targeting emulator-5560.
 ---
 
 # Versemend — curriculum authoring and determinism proof
@@ -131,3 +132,18 @@ Device drives target `emulator-5560` and package
 `ai.qompass.versemend`. A drive script's screenshots are
 evidence only with its version assert in the same run — never
 carry a screenshot from an unverified install.
+
+## Guardrails
+
+- Preconditions: domains are built in curriculum order, one at a time; a later domain uses only mechanisms earlier domains taught; reference solutions live in host/tests/fixtures.lua, never in the game.
+- Forbidden: silently bumping or correcting the recorded version-register anomaly (host 1.0.0 vs satellites 0.1.0 — re-versioning is an user act); a repair starter that can be passed without learning the level's mechanism; citing the README's 147/0 figure for new work without re-deriving it from a fresh run.
+- Stop conditions: a checksum mismatch on any of the three determinism routes, or any non-zero failure count — a proof mismatch is a stop, not a rounding error; a drive screenshot without its version assert in the same run is not evidence.
+- user-escalation: re-versioning, release and Android packaging verdicts, and play verdicts are the user's acts.
+
+## Outputs
+
+- Artefacts: authored domains in curriculum order — level records in host/game/levels.lua, in-game text in host/game/content.lua, reference solutions in host/tests/fixtures.lua, and guild-trial suites split half validation (v*) / half adversarial (a*), each test with its `say` line.
+- Homes: the NTRanch/versemend repo on primo; gate evidence lands in the re-host tree's evidence/ dir.
+- Formats: the level record format of record (id, domain, number, title, mechanism, verb, brief, demo, contract, starter with the seam planted, provides, tests, hint ladder).
+- Verification: the three-route determinism proof (identical transcripts, zero failures across in-process mlua, system Lua, and the LuaJIT strand) and the nine root gate scripts in pipeline order, cited by their own output.
+- Failure output: the failing gate's finding spoken in-fiction (backlash charges time, never knowledge) and the lane-side stop recorded — never a silently corrected version register or a rounded checksum.

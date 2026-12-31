@@ -98,3 +98,18 @@ https://github.com/MengTo/Skills). The mechanism and the family
 discipline were re-derived in project terms (frozen-spec
 determinism, native render surface, OE-1b fence); no source code,
 shader text or prose was carried over.
+
+## Guardrails
+
+- Preconditions: beats and anchors are named before any geometry; this file governs the shared clock, composite, impact frames and flash limiter where siblings disagree.
+- Forbidden: any layer reading wall time instead of the one effect clock; a second distortion buffer or a second bloom/tone-map pass; drawing the impact frame before tone mapping; treating the flash cap (≤3 inversions/s, then dim) as a target.
+- Stop conditions: a vertex rendering before its arrival time, a ground flash on any frame but the arrival frame, or a hold that leaves any layer moving — stop and name the shared discipline that under-specifies it.
+- user-escalation: any rapid luminance flashing must pass the OE-1b gate of record and the user's eye.
+
+## Outputs
+
+- Artefacts: the lightning effect — the seeded channel tree (trunk, forks, hair branchlets) in its one point ring, the plasma orb with internal arcs, ground-crack crawling, ink impact frames, and the shared clock/composite pair sibling languages plug into.
+- Homes: the project title's 3D render surface and its frozen spec; this skill is the family head — its shared discipline governs where siblings disagree.
+- Formats: vertex-carried arrival times on the lightning clock (30 Hz re-roll, 30–90 ms leader growth); fixed-step captures twin-render identically.
+- Verification: the Validation section's legs — twin-render diff, the leader-arrival invariant from vertex data, a 0.1 s hold freezing every layer in one frame, and the ≤3/s inversion cap counted over a 10 s worst-case cast loop.
+- Failure output: the named shared discipline (clock, composite, tree, cap) that under-specifies the mechanism — never a per-effect clock or buffer written to route around it.

@@ -125,3 +125,18 @@ project terms (frozen-spec determinism, native render surface,
 OE-1b fence); no source code, shader text or prose was carried
 over. Shipped parameter values are cited as starting numbers, to
 be re-measured on project scenes.
+
+## Guardrails
+
+- Preconditions: the brief is cut into beats first, each naming its shapes, lights claimed, and heat left behind; sibling languages plug into the one shared clock and composite.
+- Forbidden: a second flame shader for a new shape; a scrolled texture over a flame; additive smoke; shipping a test scene without its failure-mode switches (scrolled noise, additive smoke, low bloom threshold).
+- Stop conditions: a beat change where a size or intensity pops, or a hold that does not freeze flames, smoke, embers, haze and lights in the same frame — stop and fix the shared clock wiring.
+- user-escalation: any rapid luminance flashing must pass the OE-1b gate of record and the user's eye; when in doubt, carry the beat in a non-flash channel.
+
+## Outputs
+
+- Artefacts: the fire effect built from the one flame field — beat shapes (plume, arc/wall, ball, whirl), the firelight pool wiring, smoke kinds and ember pools, the world-space heat map, and the test scene with its failure-mode switches.
+- Homes: the project title's 3D render surface and its frozen spec; sibling languages share the one clock and composite in the same scene.
+- Formats: the frozen-spec deterministic form — fixed-step captures twin-render byte-identically; shipped numbers are starting values, re-measured on estate scenes.
+- Verification: the Validation section's legs — the five-beat test scene built from this skill alone, twin-render diff, each failure switch flipped and restored, and a 0.1 s hold freezing every layer in the same frame.
+- Failure output: the named section that under-specifies the mechanism — never a second flame shader written to route around it.
