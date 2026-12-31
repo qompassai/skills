@@ -3,6 +3,7 @@ name: writing-for-agents
 description: Reference for writing and editing agent-consumed documents well — skills, AGENTS.md / CLAUDE.md, and documents reached by a pointer — the vocabulary and principles that make a document predictable.
 disable-model-invocation: true
 metadata:
+  content_label: sfw
 ---
 
 A document an agent consumes exists to wrangle determinism out of a stochastic system. **Predictability** — the agent taking the same _process_ every run, not producing the same output — is the root virtue; every lever below serves it. The scope is any agent-consumed document: a skill, an `AGENTS.md` / `CLAUDE.md`, a lane brief, a doc reached by a pointer. The packaging differs; the writing does not — the same levers make each one predictable. Skill-specific mechanics (invocation, descriptions, splitting by invocation) are stated as the skill case of the general rule.
@@ -59,7 +60,7 @@ Where the ladder decides _how far down_ a piece sits, **co-location** decides _w
 
 Keep each meaning in a **single source of truth**: one authoritative place, so changing the behaviour is a one-place edit.
 
-The **environment** is a source of truth too — `package.json` scripts, config files, the directory layout, `--help` output — and a document that rprojects it is a **cache**: a copy of a lookup, earning its load only when the lookup is expensive. Cache what the agent cannot find by looking: the unwritten convention, the reason behind a choice, the gotcha no config confesses. Leave one-file, one-command lookups to the environment, where they cannot go stale.
+The **environment** is a source of truth too — `package.json` scripts, config files, the directory layout, `--help` output — and a document that restates it is a **cache**: a copy of a lookup, earning its load only when the lookup is expensive. Cache what the agent cannot find by looking: the unwritten convention, the reason behind a choice, the gotcha no config confesses. Leave one-file, one-command lookups to the environment, where they cannot go stale.
 
 Check every line for **relevance**: does it still bear on what the document does?
 
@@ -73,10 +74,10 @@ It serves predictability twice. In the body it anchors _execution_: the agent re
 
 Hunt for opportunities to refactor skills to use leading words. A triad spelled out at three sites (**duplication**), a description spending a sentence to gesture at one idea — each is a passage begging to **collapse** into a single token. Examples include:
 
-- "fast, deterministic, low-overhead" -> _tight_ — one quality rprojectd across a phase — into a single pretrained word (a _tight_ loop).
+- "fast, deterministic, low-overhead" -> _tight_ — one quality restated across a phase — into a single pretrained word (a _tight_ loop).
 - "a loop you believe in" -> _red_ — converts a fuzzy gate into a binary observable state (the loop goes _red_ on the bug, or it doesn't).
 
-You win twice over: fewer tokens, _and_ a sharper hook for the agent to hang its thinking on. Assume every skill is carrying rprojectments that leading words retire — go find them.
+You win twice over: fewer tokens, _and_ a sharper hook for the agent to hang its thinking on. Assume every skill is carrying restatements that leading words retire — go find them.
 
 ## Failure modes
 
@@ -88,3 +89,18 @@ Use these to diagnose issues the user may be having with the skill.
 - **Sprawl** — a skill simply too long, even when every line is live and unique. Hurts readability and maintainability and wastes tokens. The cure is the ladder: disclose **reference** behind pointers, and split by **branch** or sequence so each path carries only what it needs.
 - **No-op** — a line the model already obeys by default, so you pay load to say nothing. The test: does it change behaviour versus the default? The test is model-relative: a disagreement about a no-op is a disagreement about the default, settled by running the document, not by debate. A weak leading word (_be thorough_ when the agent is already thorough-ish) is a no-op; the fix is a stronger word (_relentless_), not a different technique.
 - **Negation** — steering by prohibition backfires: _don't think of an elephant_ names the elephant and makes it more available, not less — the negation is a weak modifier and the strongly-activated concept overruns it, so the ban half-reads as an instruction to do the thing. Prompt the **positive** — state the target behaviour so the banned one is never spoken; keep a prohibition only as a hard guardrail you can't phrase positively, and even then pair it with what to do instead.
+
+## Guardrails
+
+- Preconditions: the document being written or edited is agent-consumed (a skill, an AGENTS.md / CLAUDE.md, a lane brief, or a doc reached by a pointer), and its invocation case — model-invoked or user-invoked — is settled before description advice is applied.
+- Forbidden: deleting or adding a `disable-model-invocation` field as a prose edit — that field is the invocation contract the host honours, and changing it changes who can fire the skill; restating what the environment already shows (a cache with no unwritten convention behind it); keeping a sentence that fails the no-op test by trimming words instead of deleting the sentence.
+- Stop conditions: a disagreement about whether a line is a no-op is a disagreement about the model's default — it is settled by running the document, not by debate or assertion in the edit.
+- Owner-escalation: none in the writing itself; a change to a document's invocation contract follows the owning skill's or document's own ruling route.
+
+## Outputs
+
+- Artefacts: the written or edited agent-consumed document itself — skill, AGENTS.md / CLAUDE.md, lane brief, or pointed-to doc — with each meaning in a single source of truth and reference disclosed behind pointers where the ladder puts it.
+- Homes: the document lives at its own home (the skill directory, the repo root, the brief's record home); this skill writes no artefact of its own beside the edit.
+- Formats: the document's own format governs; a model-invoked description states what the skill is plus one trigger per branch, and bold terms are the GLOSSARY.md terms.
+- Verification: every line re-checked for relevance, every sentence run through the no-op test, duplication and scattering hunted, and each step's completion criterion made checkable — the edit is verified against the document's own run, not its plausibility.
+- Failure output: the diagnosis in the failure-mode vocabulary (premature completion, duplication, sediment, sprawl, no-op, negation) with the passage named — never an edit whose only claim is that it reads better.

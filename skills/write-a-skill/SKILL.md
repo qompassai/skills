@@ -2,7 +2,9 @@
 name: write-a-skill
 description: Create a new agent skill with proper structure, progressive disclosure, and bundled resources.
 disable-model-invocation: true
+compatibility: Requires the estate skill tree on hatch and the fleet-skills-write spec gate at ~/workspace/custom-skills/fleet-skills-write/scripts/check_skill_spec.py, run before a drafted skill counts as done; drafting itself needs only the conversation and the target skill directory.
 metadata:
+  content_label: sfw
 ---
 
 # Writing Skills
@@ -124,3 +126,18 @@ After drafting, verify:
 - [ ] Consistent terminology
 - [ ] Concrete examples included
 - [ ] References one level deep
+
+## Guardrails
+
+- Preconditions: the task, domain, and use cases are gathered from the user before drafting, and whether the skill needs executable scripts or instructions only is settled up front.
+- Forbidden: shipping a skill whose spec gate has not exited 0 — any finding means stop and cure, never ship; a description over the spec length or without specific triggers; burying rarely-needed content in SKILL.md instead of disclosing it to a reference file.
+- Stop conditions: the spec gate (fleet-skills-write's check_skill_spec.py) reports a finding that cannot be cured in the draft's own terms — the draft stops there and the finding is reported, not worked around.
+- Owner-escalation: retiring or superseding an existing skill (as this skill itself was superseded by writing-for-agents) is an Owner ruling, never a side effect of drafting a new one.
+
+## Outputs
+
+- Artefacts: the drafted skill directory — SKILL.md with a spec-shaped description, plus reference files where content exceeds the disclosure threshold and utility scripts where a deterministic operation needs one.
+- Homes: the skill directory lives in the estate skill tree the task names; nothing about the draft lives only in the conversation.
+- Formats: SKILL.md frontmatter per the template (name, description with specific triggers); references one level deep from SKILL.md.
+- Verification: the review checklist (triggers present, SKILL.md under 100 lines, no time-sensitive info, consistent terminology, concrete examples) and the blocking spec gate — fleet-skills-write's check_skill_spec.py exits 0 on the skill directory.
+- Failure output: the spec gate's findings, reported as the stop reason — never a skill presented as done with the gate unrun or failing.
