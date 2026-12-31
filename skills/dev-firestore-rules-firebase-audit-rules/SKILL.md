@@ -2,20 +2,24 @@
 name: dev-firestore-rules-firebase-audit-rules
 description: >-
   Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities, privilege escalation, role bypasses, create vs update inconsistencies, resource exhaustion, type safety, size limits, and hasOnly ownership checks. Use when auditing/reviewing rules, running red-team rule assessments, or scoring against auditor checklists. Don't use for Firebase CLI (login, deploy), Auth, Crashlytics, Remote Config, or database queries.
+metadata:
+  author: Google LLC
+  category: security-compliance
+  content_label: sfw
 ---
 
-> **Project note — provenance (not upstream content).** Reference skill vendored
+> **Estate note — provenance (not upstream content).** Reference skill vendored
 > verbatim from Google's firebase/agent-skills repo (commit
 > 99954a30898bb5ddc8152ee10e124dc3b4106bf7), Apache-2.0 (see LICENSE in this
-> directory), vendored 2026-11-29 under the user's explicit approval.
-> Everything below this note is upstream Google content, not project rulings.
-> Project posture overrides upstream guidance where they conflict: Firebase
+> directory), vendored 2026-11-29 under the Owner's explicit approval.
+> Everything below this note is upstream Google content, not estate rulings.
+> Estate posture overrides upstream guidance where they conflict: Firebase
 > work here is **Spark-plan-only** (no Blaze), and deploys, CLI logins,
-> project creation, and other external/account actions are **user-gated** —
-> prepare and verify locally; the user executes. No direct conflict: this
-> skill is audit-only; any remediation it motivates still follows project
+> project creation, and other external/account actions are **Owner-gated** —
+> prepare and verify locally; the Owner executes. No direct conflict: this
+> skill is audit-only; any remediation it motivates still follows estate
 > posture — rules changes are verified locally and deployed only on the
-> user's word.
+> Owner's word.
 
 # Overview
 
@@ -93,3 +97,18 @@ Return your assessment in JSON format using the following structure:
   ]
 }
 ```
+
+## Guardrails
+
+- Preconditions: the ruleset under audit is fixed and identified first — the exact firestore.rules / storage rules text and the app context it serves — and the audit works on that text as given.
+- Forbidden: editing, fixing, or deploying the rules under audit (remediation is a separate, Owner-gated act that follows the authoring skill); writing Firestore queries or application code; Firebase CLI actions of any kind (login, deploy) — this skill audits rules text only.
+- Stop conditions: a checklist item cannot be decided from the rules text as given — the item is reported undecidable with the missing context named, never scored on assumption; an attack sequence that succeeds is scored, not softened.
+- Owner-escalation acts: deploying any remediated rules, accepting a scored risk into a live project, and commissioning remediation are the Owner's acts; this skill reports findings and scores only.
+
+## Outputs
+
+- Artefacts: the audit report — per-item findings against the mandatory checklist (update bypass, authority source, business-logic fit, storage abuse, type safety, field-level vs identity-level security), each with the attack sequence or evidence behind it, and the 1–5 score with its criteria named.
+- Homes: the calling lane's record or the report home the caller names; the audit creates no files inside the audited project.
+- Formats: findings keyed to the checklist items with rule citations (match path and clause) and the scoring criteria of record (1 Critical to 5 as the skill's scale states them).
+- Verification: every checklist item is dispositioned — finding, clean with the deciding clause cited, or undecidable with the missing context named — and the score follows the stated criteria from the findings, not from the ruleset's apparent complexity.
+- Failure output: an item that cannot be decided is reported undecidable with its reason — never a clean bill inferred from silence.

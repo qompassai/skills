@@ -5,7 +5,7 @@ description: >-
   tests for scripts and logic, scene tests that instance real
   scenes and drive them through their public surface, signal
   watching, doubles and stubs at system boundaries only, and
-  parameterized cases. Carries the project test split — half
+  parameterized cases. Carries the estate test split — half
   validation, half adversarial — into Godot: malformed save data,
   out-of-range values, wrong-state calls, freed-node and
   missing-resource cases beside the happy path. Use when writing,
@@ -13,8 +13,11 @@ description: >-
   GUT, GutTest, unit test, scene test, test suite, Godot testing,
   assert_eq, watch_signals, headless test run.
 license: MIT
+compatibility: >
+  Requires Godot 4 (the project's pinned editor version) with headless mode available, the GUT addon vendored at addons/gut in the project, and the GDScript Tiger Style pair applied to every script produced or reviewed. All gate runs are headless and bounded with timeout; the editor is never the verification route.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # GDScript testing — GUT, unit and scene, half adversarial
@@ -24,17 +27,17 @@ will actually have — logic errors in scripts, broken scene wiring,
 and hostile or corrupt input — written in GUT's idiom and run
 headlessly with recorded counts.
 
-GUT (Godot Unit Test) is the project's GDScript test framework:
+GUT (Godot Unit Test) is the estate's GDScript test framework:
 test scripts extend `GutTest`, live under `test/` mirroring the
 code they cover, and run from the command line with
-`addons/gut/gut_cmdln.gd`. This skill is project-authored; the
-method it adapts is the project's standing test discipline — the
+`addons/gut/gut_cmdln.gd`. This skill is estate-authored; the
+method it adapts is the estate's standing test discipline — the
 50/50 split from `dev-tdd-run` — expressed in GUT. Code standard:
 `dev-gdscript-tiger-style-apply-tiger-style`. Test-first work is
 `dev-gdscript-tdd-drive-development`; this skill is the reference
 for tests written in any order.
 
-## The project split, in GUT idiom
+## The estate split, in GUT idiom
 
 Every behaviour gets both halves, by count of intent:
 
@@ -129,3 +132,18 @@ that tests the double. Where a real instance is cheap (a real
   real scenes; doubles live only at boundaries.
 - **Deleting a failing test to go green** — never. A failing test
   is evidence about code or contract; surface which, fix that.
+
+## Guardrails
+
+- Preconditions: the contract each test names is settled first — one behaviour per test — and scene tests instance the real scenes from the project under test.
+- Forbidden: doubles for the script under test or its internal collaborators (doubles live only at system boundaries — files, network, time, randomness); expected values recomputed from the code under test instead of independent literals; assertions that depend on frame counts or sleep-and-hope timing; deleting a failing test to go green.
+- Stop conditions: the full-suite gate reports any failing test, a pending test without a named reason, or an orphan count that cannot be explained — the suite stops at that line instead of being reported green; a failing test that indicts the contract stops as a design question.
+- Owner-escalation acts: changing the contract a failing test encodes, and accepting a suite whose split is all validation, are the Owner's acts; this skill writes tests inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the GUT test suite — GutTest unit scripts under test/, scene tests instancing the real scenes, signal-watching and parameterized cases — plus the gate report with the totals recorded verbatim and the validation/adversarial split counted.
+- Homes: the project tree under test/; the gate report in the calling lane's record.
+- Formats: headless GUT runs per the Gate (full -gdir suite, per-file during development), gated on GUT's summary line; doubles only at system boundaries; autofree helpers by default so instanced nodes do not leak as orphans.
+- Verification: the Gate: the full suite exits 0 with zero failing and zero pending without a named reason, totals recorded verbatim, the validation/adversarial split counted and named (an all-validation suite does not pass review regardless of its green state), and the orphan count read as part of the gate.
+- Failure output: the failing or unexplained line named with its output — a failing count, an uncounted split, an orphan leak — never a suite described as green on a partial read.

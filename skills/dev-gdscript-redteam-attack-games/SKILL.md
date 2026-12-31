@@ -1,7 +1,7 @@
 ---
 name: dev-gdscript-redteam-attack-games
 description: >-
-  Adversarially test the user's own Godot 4 games and apps:
+  Adversarially test the Owner's own Godot 4 games and apps:
   save and state tampering (edited user:// saves, replayed old
   versions, corrupted dictionaries), RPC and network abuse
   (unauthenticated any_peer calls, forged peer ids, replicated-state
@@ -14,21 +14,24 @@ description: >-
   RPC abuse, multiplayer security, resource injection, Godot
   penetration test, cheat resistance.
 license: MIT
+compatibility: >
+  Requires the Owner's own Godot 4 game or app as the target, an isolated copy with a throwaway user:// for every attack run, and the build identifier recorded for each finding. Attacks never run against a live server, another player's session, or a third-party build.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# GDScript red team — attacking the user's own Godot games
+# GDScript red team — attacking the Owner's own Godot games
 
-One job: find out how the user's own Godot game breaks under a
+One job: find out how the Owner's own Godot game breaks under a
 hostile player or a hostile peer, before anyone else does —
 sheepdog work: attack your own flock's fences. The targets are
 the three surfaces a Godot game actually exposes: the save file
 the player controls, the network the peer controls, and the
 resources and code paths that load external content.
 
-**Bounds.** Own builds only: project Godot projects, or builds the
-user has explicitly named for the engagement. Never a third-party
+**Bounds.** Own builds only: estate Godot projects, or builds the
+Owner has explicitly named for the engagement. Never a third-party
 game, never a live service or another player's session, never a
 build whose provenance is unclear. The engagement method comes
 from the `security-*` family — `security-engagement-govern-run`
@@ -147,3 +150,18 @@ threat-model reference.
 - **Scope creep to live systems** — the moment an attack would
   touch a real server, another player, or a third-party build,
   stop: that is outside this skill's bounds, full stop.
+
+## Guardrails
+
+- Preconditions: the engagement is scoped before attacking — target build, surfaces in scope, isolation, and stop conditions recorded — and every attack runs on the isolated copy with its throwaway user://.
+- Forbidden: attacking a live system, another player, or a third-party build; treating a checksum as integrity proof; reporting a code-reading hypothesis as a finding without a reproduction; attacking the debug build and reporting the result against the export without naming the difference.
+- Stop conditions: an attack would touch a real server, another player, or anything outside the recorded scope — the engagement stops there, full stop; a finding that does not reproduce on a second run against the same build identifier is withdrawn to a suspicion.
+- Owner-escalation acts: extending the scope to any networked or third-party target, and accepting a confirmed finding as a known risk, are the Owner's acts; this skill attacks only the Owner's own builds inside the recorded scope.
+
+## Outputs
+
+- Artefacts: the engagement report — confirmed findings each with a scripted reproduction artefact, the coverage fractions (save fields, RPC entry points, and external loaders attacked over their totals), and the post-fix re-run record against the new build identifier.
+- Homes: the calling lane's record home; reproduction scripts and artefacts with the report, never in the target project's tree.
+- Formats: one scripted attack per surface, re-runnable against a named build identifier; coverage reported as counted fractions, not adjectives.
+- Verification: the Gate: every confirmed finding's reproduction is confirmed by a second run against the same build identifier, coverage fractions appear in the report, and after fixes the same harness re-runs — fixed findings fail to reproduce and the re-run is recorded against the new build.
+- Failure output: an unreproduced item reported as a suspicion with its hypothesis named — never promoted to a finding on a class name or a code reading alone.

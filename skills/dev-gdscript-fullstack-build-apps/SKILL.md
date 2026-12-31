@@ -6,15 +6,18 @@ description: >-
   scripts under Tiger Style, data and resources (Resource classes,
   .tres data, config), save systems with versioned formats, and GUT
   tests wired in from day one. Composes the Godot Tiger Style pair
-  and the project Godot scene-builder: draft the node tree from a
+  and the estate Godot scene-builder: draft the node tree from a
   spec, create containers before contents, set required properties
   explicitly, verify with a headless run. Use when starting,
   extending, or restructuring a Godot project in GDScript. Trigger
   keywords: Godot project, full-stack Godot, scene tree, autoload,
   save system, Resource, project.godot, GUT, headless build.
 license: MIT
+compatibility: >
+  Requires Godot 4 (the project's pinned editor version) with headless mode available, the GUT addon vendored at addons/gut in the project, and the GDScript Tiger Style pair applied to every script produced or reviewed. All gate runs are headless and bounded with timeout; the editor is never the verification route.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # GDScript full-stack — building whole Godot apps
@@ -25,7 +28,7 @@ present from the first working build, each layer built in its own
 idiom and verified headlessly.
 
 This skill is an adaptation (ADAPT cell): it composes existing
-project material into the full-stack shape. The language and engine
+estate material into the full-stack shape. The language and engine
 standard is `dev-gdscript-tiger-style-apply-tiger-style` plus
 `dev-gdscript-godot-apply-tiger-style` — apply both to every file
 this skill produces. Scene construction follows
@@ -142,3 +145,18 @@ feature is being driven test-first. Nothing else loads by default.
 - **Editor-only verification** — clicking through the editor is
   not a gate and leaves no record. All verification is headless,
   bounded, and logged.
+
+## Guardrails
+
+- Preconditions: the spec exists first — scene trees, data fields, and the save format with its version field written before building — and project.godot's main scene and autoloads are set explicitly, with the data layer in place before the second feature.
+- Forbidden: values hard-coded in scripts instead of the data layer; autoload sprawl where every system is a singleton reaching into the others; a save format that emerges by accident from the first store_var with no version field or validation; editor-only verification presented as a gate.
+- Stop conditions: the headless import reports SCRIPT ERROR lines or a non-zero exit, the main-scene run's log is not clean, or the GUT run reports any failing test — the build stops at that gate line instead of being described as landed.
+- Owner-escalation acts: choosing the export targets and signing identities, accepting a known gate failure as a limitation, and any change to the save format's version policy are the Owner's acts; this skill builds inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the complete Godot project — project.godot, scene tree, GDScript scripts, Resource/.tres data layer, the versioned save system, and GUT tests wired in from day one — plus the gate evidence (import log, run log, GUT counts).
+- Homes: the project tree; gate evidence in the calling lane's record.
+- Formats: headless import, headless main-scene run, and the GUT command of the Gate, each under its stated timeout; save data in the versioned format with named migration functions.
+- Verification: the Gate: import exit 0 with no SCRIPT ERROR lines, a clean main-scene run log, GUT reporting zero failing tests with the count recorded not paraphrased, and every GDScript file passing the Tiger Style pair's review (gdformat/gdlint where installed, their absence reported).
+- Failure output: the failing gate line named with its output — a SCRIPT ERROR, a dirty run log, a failing GUT count — never a project described as built on a partial gate.

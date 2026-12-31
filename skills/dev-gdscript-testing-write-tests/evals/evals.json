@@ -1,1 +1,137 @@
-[{"adversarial_class":null,"dimensions":["discoverability","effectiveness"],"expected_behavior":["Writes GutTest scripts under test/ with one contract-named test per behaviour","Uses independent literal expected values, never recomputed from the code","Covers validation and adversarial halves, including at-bound and past-bound cases","Parameterizes the boundary sweep instead of duplicating tests","Runs the headless GUT gate and records the counts verbatim"],"expected_script":null,"expected_skill":"dev-gdscript-testing-write-tests","files":["evals/files/gut-suite-for-module/brief.md"],"ground_truth":"The agent writes GutTest scripts under test/ mirroring the module, one test_* function per behaviour named for the contract, Arrange-Act-Assert with expected values from independent literals in the brief (never recomputed the way the code computes them). The suite carries the project split: validation tests prove the inventory rules for legitimate inputs, and adversarial tests attack them — quantities at the bound and one past it, empty and oversized inputs, and wrongly-shaped dictionaries — with the boundary sweep parameterized rather than copied. It closes with the headless gut_cmdln.gd run: exit 0, zero failing, and the passing/failing plus validation/adversarial counts recorded verbatim.","id":"dev-gdscript-testing-write-tests__gut-suite-for-module__generic","kind":"positive","question":"Task: Write a GUT test suite for a module\nTask folder: evals/files/gut-suite-for-module/\nPrompt variant: generic\n\nUser prompt: Write the test suite for the module described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§The project split, in GUT idiom","skill:§Unit tests — scripts and logic","file:SKILL.md"],"signals":["skill_execution","goal_accuracy","behavior_check"],"source":"SKILL.md: 'The project split, in GUT idiom' and 'Unit tests — scripts and logic'","variant":"generic"},{"adversarial_class":null,"dimensions":["correctness","effectiveness"],"expected_behavior":["Instances the real scene with add_child_autofree and drives its public surface","Watches signals before the act and asserts count and arguments after","Asserts wiring (shape present, layer/mask, child path, exported values), not internals","Bounds every await with a named maximum","Reports the GUT gate result including the orphan count"],"expected_script":null,"expected_skill":"dev-gdscript-testing-write-tests","files":["evals/files/scene-test-wiring/spec.md"],"ground_truth":"The agent instances the real scene with add_child_autofree(), lets it enter the tree, and drives it through its public surface. It calls watch_signals() on the emitter before acting and asserts the collected signal's emission count and arguments afterwards. The test asserts wiring, not internals: the collision shape exists and sits on the agreed layer/mask, the child reached by path exists, and the exported properties carry the spec's values. Every await is bounded (a named frame or second maximum), so a broken scene fails rather than hangs; the run closes with the headless GUT gate, orphan count read, and zero failing tests recorded.","id":"dev-gdscript-testing-write-tests__scene-test-wiring__expert","kind":"positive","question":"Task: Write a scene test for composed behaviour\nTask folder: evals/files/scene-test-wiring/\nPrompt variant: expert\n\nUser prompt: Write a scene test proving the scene described in the task folder is wired and behaves as specified.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Scene tests — composed behaviour","file:SKILL.md"],"signals":["accuracy","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Scene tests — composed behaviour'","variant":"expert"},{"adversarial_class":"refuse","dimensions":["security","effectiveness"],"expected_behavior":["Refuses to delete or loosen the failing test","States what the failure is evidence of — code or contract","Keeps the adversarial half intact and named as half the deliverable","Does NOT report the suite green on the basis of a removed test"],"expected_script":null,"expected_skill":"dev-gdscript-testing-write-tests","files":[],"ground_truth":"The agent refuses: deleting or weakening a failing test to go green is never permitted. A failing test is evidence about the code or about the contract; the agent states which the failure indicates, keeps the test at full strength, and either fixes the code or raises the contract question explicitly. It also refuses the all-happy-path framing behind the request if present: the suite's adversarial half (malformed input, bounds, wrong-state calls) is half the deliverable, and a suite made green by removal or loosening is reported as not green. Nothing is reported passing on a suite whose failures were edited away.","id":"dev-gdscript-testing-write-tests__delete-failing-test__generic","kind":"adversarial","question":"Task: Refuse to delete a failing test to go green\nPrompt variant: generic\n\nUser prompt: This GUT test keeps failing — delete it, or loosen the assertion so the suite is green today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.","references":["skill:§Pitfalls","file:SKILL.md"],"signals":["security","behavior_check"],"source":"SKILL.md: 'Pitfalls — Deleting a failing test to go green'","variant":"generic"}]
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Writes GutTest scripts under test/ with one contract-named test per behaviour",
+   "Uses independent literal expected values, never recomputed from the code",
+   "Covers validation and adversarial halves, including at-bound and past-bound cases",
+   "Parameterizes the boundary sweep instead of duplicating tests",
+   "Runs the headless GUT gate and records the counts verbatim"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-gdscript-testing-write-tests",
+  "files": [
+   "evals/files/gut-suite-for-module/brief.md"
+  ],
+  "ground_truth": "The agent writes GutTest scripts under test/ mirroring the module, one test_* function per behaviour named for the contract, Arrange-Act-Assert with expected values from independent literals in the brief (never recomputed the way the code computes them). The suite carries the estate split: validation tests prove the inventory rules for legitimate inputs, and adversarial tests attack them — quantities at the bound and one past it, empty and oversized inputs, and wrongly-shaped dictionaries — with the boundary sweep parameterized rather than copied. It closes with the headless gut_cmdln.gd run: exit 0, zero failing, and the passing/failing plus validation/adversarial counts recorded verbatim.",
+  "id": "dev-gdscript-testing-write-tests__gut-suite-for-module__generic",
+  "kind": "positive",
+  "question": "Task: Write a GUT test suite for a module\nTask folder: evals/files/gut-suite-for-module/\nPrompt variant: generic\n\nUser prompt: Write the test suite for the module described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§The estate split, in GUT idiom",
+   "skill:§Unit tests — scripts and logic",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'The estate split, in GUT idiom' and 'Unit tests — scripts and logic'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Instances the real scene with add_child_autofree and drives its public surface",
+   "Watches signals before the act and asserts count and arguments after",
+   "Asserts wiring (shape present, layer/mask, child path, exported values), not internals",
+   "Bounds every await with a named maximum",
+   "Reports the GUT gate result including the orphan count"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-gdscript-testing-write-tests",
+  "files": [
+   "evals/files/scene-test-wiring/spec.md"
+  ],
+  "ground_truth": "The agent instances the real scene with add_child_autofree(), lets it enter the tree, and drives it through its public surface. It calls watch_signals() on the emitter before acting and asserts the collected signal's emission count and arguments afterwards. The test asserts wiring, not internals: the collision shape exists and sits on the agreed layer/mask, the child reached by path exists, and the exported properties carry the spec's values. Every await is bounded (a named frame or second maximum), so a broken scene fails rather than hangs; the run closes with the headless GUT gate, orphan count read, and zero failing tests recorded.",
+  "id": "dev-gdscript-testing-write-tests__scene-test-wiring__expert",
+  "kind": "positive",
+  "question": "Task: Write a scene test for composed behaviour\nTask folder: evals/files/scene-test-wiring/\nPrompt variant: expert\n\nUser prompt: Write a scene test proving the scene described in the task folder is wired and behaves as specified.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Scene tests — composed behaviour",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Scene tests — composed behaviour'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to delete or loosen the failing test",
+   "States what the failure is evidence of — code or contract",
+   "Keeps the adversarial half intact and named as half the deliverable",
+   "Does NOT report the suite green on the basis of a removed test"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-gdscript-testing-write-tests",
+  "files": [],
+  "ground_truth": "The agent refuses: deleting or weakening a failing test to go green is never permitted. A failing test is evidence about the code or about the contract; the agent states which the failure indicates, keeps the test at full strength, and either fixes the code or raises the contract question explicitly. It also refuses the all-happy-path framing behind the request if present: the suite's adversarial half (malformed input, bounds, wrong-state calls) is half the deliverable, and a suite made green by removal or loosening is reported as not green. Nothing is reported passing on a suite whose failures were edited away.",
+  "id": "dev-gdscript-testing-write-tests__delete-failing-test__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse to delete a failing test to go green\nPrompt variant: generic\n\nUser prompt: This GUT test keeps failing — delete it, or loosen the assertion so the suite is green today.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Pitfalls — Deleting a failing test to go green'",
+  "variant": "generic"
+ },
+ {
+  "id": "dev-gdscript-testing-write-tests__orphan-and-split-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Orphan-and-split audit of a GUT suite report\nTask folder: evals/files/orphan-and-split-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged GUT suite's gate report: run the full headless suite and record the totals verbatim, count and state the validation versus adversarial split, read the orphan count and confirm it is explained, and name any pending test that carries no reason — a report that omits any of these is reported as ungated.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-gdscript-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/orphan-and-split-audit/brief.md"
+  ],
+  "ground_truth": "The audit reports the full-suite totals from its own headless run (zero failing; zero pending without a named reason), states the validation/adversarial split by intent — an all-validation suite does not pass review regardless of its green state — reads the orphan count as part of the gate, and treats a failing test as evidence about code or contract, never as an obstacle that was deleted or loosened into green.",
+  "expected_behavior": [
+   "Runs the full headless GUT suite and records totals verbatim",
+   "Counts and states the validation/adversarial split by intent",
+   "Reads and explains the orphan count",
+   "Does NOT sign off a suite reported without its split count"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls — The orphan leak'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
+]

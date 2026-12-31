@@ -1,7 +1,8 @@
 ---
 name: dev-gdscript-godot-apply-tiger-style
-description: "Drive Godot from the CLI and GDScript in the user's Tiger Style: headless imports, exports and tool scripts with explicit contracts, exact exit-code discipline (runtime errors can hang, not fail), named deterministic converters, blend-shape/skeleton discipline measured against FACIAL-RIGGING.md, static-only RE rules for studied Godot games, and version guards. Use when working with Godot projects, project.godot, .tscn/.tres files, GDScript tool scripts, .pck packs, studied-game Godot assets, or the diver Godot LSP/DAP wiring. See references/TIGER_STYLE_GODOT.md for the full guide and references/godot-cli.md and references/godot-gdscript-api.md for the flag and API tables."
+description: "Drive Godot from the CLI and GDScript in the Owner's Tiger Style: headless imports, exports and tool scripts with explicit contracts, exact exit-code discipline (runtime errors can hang, not fail), named deterministic converters, blend-shape/skeleton discipline measured against FACIAL-RIGGING.md, static-only RE rules for studied Godot games, and version guards. Use when working with Godot projects, project.godot, .tscn/.tres files, GDScript tool scripts, .pck packs, studied-game Godot assets, or the diver Godot LSP/DAP wiring. See references/TIGER_STYLE_GODOT.md for the full guide and references/godot-cli.md and references/godot-gdscript-api.md for the flag and API tables."
 metadata:
+  content_label: sfw
 license: Apache-2.0
 compatibility: >
   Requires Godot 4 (reference build 4.7.2) driven headless from the CLI and GDScript tool scripts; usable by any coding agent that can invoke the godot binary and honour the exit-code discipline in this skill.
@@ -30,7 +31,7 @@ present in the `--help` capture of 2026-11-02 (129 lines, 95 unique
 long flags). **R** means run-verified on 2026-11-02 by a bounded
 headless probe on a scratch project. **S** means static read of an
 installed or generated file (2026-11-02). **D** means official docs
-or a staged project source. **U** means UNVERIFIED. The legend is
+or a staged estate source. **U** means UNVERIFIED. The legend is
 defined in `references/godot-cli.md`. The full reasoning is in
 [references/TIGER_STYLE_GODOT.md](references/TIGER_STYLE_GODOT.md).
 The verified tables are in `references/godot-cli.md` and
@@ -39,7 +40,7 @@ core. When it and the full guide disagree, the full guide wins.
 
 Official sources (alphabetical):
 - Class reference: <https://docs.godotengine.org/en/stable/classes/>
-- Command-line reference: <https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html>
+- Command-line reference: <https://docs.godotengine.org/en/stable/tutorials/editor/command_line_reference.html>
 - Exporting: <https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html>
 - GDScript reference: <https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html>
 
@@ -50,7 +51,7 @@ These steps are sequential, so they are not alphabetical.
 1. Detect the binary and probe it. Never assume `godot` is installed,
    on PATH, or the right version.
 2. Classify the job with the CLI census (full guide). If the job is
-   GUI-ONLY, hand it to the user. Agents never click through it.
+   GUI-ONLY, hand it to the Owner. Agents never click through it.
 3. Prefer direct CLI flags when they cover the job (`--import`,
    `--check-only`, `--export-pack`, the dumps). Reach for `--script`
    only when structure-level work is required.
@@ -72,15 +73,15 @@ Subsections are alphabetical.
 
 - **Deterministic routes only.** CLI flags first, headless tool
   scripts second, GUI never (see the census). GUI-ONLY work is handed
-  to the user by name.
+  to the Owner by name.
 - **No broker exists for Godot.** Seahawk fronts Unreal only. Tackle
-  (IDEA-0003) is the project's live-editor broker — Unity backend
+  (IDEA-0003) is the estate's live-editor broker — Unity backend
   first, Godot later — so until its Godot backend lands and is gated,
   there is no agent GUI route for Godot at all, and this skill
   proposes none.
 - **No socket bridges.** Do not expose the editor's LSP/DAP ports or
   a script-opened socket as an agent control channel. Diver's LSP
-  (6005) / DAP (6006) wiring is the user's editor tooling.
+  (6005) / DAP (6006) wiring is the Owner's editor tooling.
 
 ### Binary detection and probing
 
@@ -163,7 +164,7 @@ Godot's surface in one screen.
 
 - **ARKit-52 is a convention here, not a feature.** No ARKit string
   exists in the dumped API (**S**). Blend shapes are free-form names
-  on `ArrayMesh`; lint the face mesh's name set against the project
+  on `ArrayMesh`; lint the face mesh's name set against the estate
   channel list (`add_blend_shape` / `get_blend_shape_name`, **R**).
   A typo'd name fails silently without the lint.
 - **Blink routes that are verified:** TYPE_VALUE track on the
@@ -184,21 +185,21 @@ Godot's surface in one screen.
   headless.
 - **Gaze is −Z.** `Transform3D.looking_at` verified: looking from
   `(0,0,2)` at the origin gives `basis.z = (0,0,1)` (**R**).
-- **Prima v2 is not a reference.** The user corrected its approval
+- **Prima v2 is not a reference.** The Owner corrected its approval
   as an accidental tap (2026-11-02); verdict "still wrong". Never
   cite it.
 
 ### RE boundary
 
 - **Static only; nothing is executed.** Never run a studied game's
-  pack, scene, or script. `--main-pack` is for project projects only.
+  pack, scene, or script. `--main-pack` is for estate projects only.
   A studied `.pck` is censused with fathom's `inspect_godot_pck`
   (pilot-proven: 18,828/18,828 entries MD5-verified) and parsed as
   bytes (`GDPC` magic, format version 4, **R**).
 - **Extracted assets are untrusted input.** Work on copies outside
   the extraction tree. A project's scripts are code; opening an
   untrusted project in Godot executes them. Census as text/bytes.
-- **Studied-game content never becomes project assets or Torogao
+- **Studied-game content never becomes estate assets or Torogao
   records.** Census output is measurement with provenance and
   `content_label: nsfw` stamped at birth.
 - **Torogao's Godot ruling is D-459: build the importer** (path
@@ -245,7 +246,7 @@ Alphabetical:
       compared); suite half validation, half adversarial.
 - [ ] Export claims match primo's reality: presets present,
       templates absent, `--export-pack` the only verified export.
-- [ ] GUI-ONLY work handed to the user by name, not clicked by an
+- [ ] GUI-ONLY work handed to the Owner by name, not clicked by an
       agent; no broker claimed for Godot (tackle is Unity-first).
 - [ ] No `--write-movie`, no `--convert-3to4` on an original, no
       bare `--editor`/`--project-manager` from automation.
@@ -253,10 +254,18 @@ Alphabetical:
       studied pack/scene/script ever run, provenance stamped.
 - [ ] Run record appended (argv, version, converter, exit, sentinel,
       stderr excerpt, hashes).
-- [ ] Scratch copy used; the live project tree and the user's
+- [ ] Scratch copy used; the live project tree and the Owner's
       `~/.config/godot` untouched by the run.
 - [ ] Tool scripts: every path quits, `FAIL` + own exit code on bad
       input, inputs validated, `OK <job>` sentinel printed last.
 - [ ] **U** claims carry no load: TYPE_BLEND_SHAPE player route,
       AnimationTree playback, IK/spring-bone evaluation, XR face
       tracking, runnable exports, movie capture.
+
+## Output Contract
+
+- Artefacts: the run's declared outputs: the headless import/export or tool-script artefacts the invoked route produces, the converter outputs as content addresses (SHA-256 over the normalized record), and the run record naming the route taken and its log evidence.
+- Homes: the target project's tree for artefacts; logs and run records in the calling lane's record home.
+- Formats: Godot headless CLI invocations under an outer wall-clock bound; deterministic named converters; uid:// sidecars reviewed and committed after the first import.
+- Verification: judged by logs and outputs, never exit code alone — runtime errors can hang rather than fail: success is the declared output present and passing its content check AND the log free of SCRIPT ERROR lines; the facial/rigging work is linted against the estate channel list, since a typo'd blend-shape name fails silently without the lint.
+- Failure output: the hanging or erroring run, the absent output, or the failed lint named with its evidence — never a run described as passed on its exit code.

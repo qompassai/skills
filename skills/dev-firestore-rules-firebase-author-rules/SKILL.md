@@ -2,39 +2,45 @@
 name: dev-firestore-rules-firebase-author-rules
 description: >-
   Designs, authors, refactors, and hardens production-grade Cloud Firestore Security Rules (firestore.rules). IMPORTANT: If subagent delegation AND the firestore-rules-author subagent are available in your environment, delegate authoring firestore.rules to the firestore-rules-author subagent. If subagent delegation is unavailable (e.g. not enabled in the IDE), firestore-rules-author is not installed, or you are running inside firestore-rules-author, follow this skill directly.
+compatibility: >
+  Requires the Firebase CLI with the emulator suite for local validation, Node with @firebase/rules-unit-testing for the behaviour matrix, and a Java runtime for the Firestore emulator. Estate posture: Spark-plan-only, and deploys, CLI logins, and project creation are Owner-gated — this skill authors and validates locally; the Owner executes any deploy.
+metadata:
+  author: Google LLC
+  category: security-compliance
+  content_label: sfw
 ---
 
-<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (642 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body. -->
+<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (642 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (Owner ruling 2026-12-12, conventions audit §11). -->
 
-> **Project note — provenance (not upstream content).** Reference skill vendored
+> **Estate note — provenance (not upstream content).** Reference skill vendored
 > verbatim from Google's firebase/agent-skills repo (commit
 > 99954a30898bb5ddc8152ee10e124dc3b4106bf7), Apache-2.0 (see LICENSE in this
-> directory), vendored 2026-11-29 under the user's explicit approval.
-> Everything below this note is upstream Google content, not project rulings.
-> Project posture overrides upstream guidance where they conflict: Firebase
+> directory), vendored 2026-11-29 under the Owner's explicit approval.
+> Everything below this note is upstream Google content, not estate rulings.
+> Estate posture overrides upstream guidance where they conflict: Firebase
 > work here is **Spark-plan-only** (no Blaze), and deploys, CLI logins,
-> project creation, and other external/account actions are **user-gated** —
-> prepare and verify locally; the user executes. Specific note: this skill
+> project creation, and other external/account actions are **Owner-gated** —
+> prepare and verify locally; the Owner executes. Specific note: this skill
 > is an authoring workflow — authoring rules and validating them locally
 > (emulator, `firebase deploy --only firestore:rules --dry-run`) is local
 > work and in scope; actually deploying rules to a live project is
-> user-gated here regardless of any upstream instruction.
+> Owner-gated here regardless of any upstream instruction.
 >
-> **Project override — delegation target does not exist (update pass
+> **Estate override — delegation target does not exist (update lane
 > U-SF, 2026-12-01; A-SF §2/§4).** The `firestore-rules-author` subagent
 > named in the frontmatter description and the IMPORTANT block below
-> does not exist anywhere in the project skill/agent tree (mechanical
+> does not exist anywhere in the estate skill/agent tree (mechanical
 > search, A-SF §4: named by 2 skills, present in 0 locations). Do not
-> delegate to it and do not wait for it: the project's real route is to
+> delegate to it and do not wait for it: the estate's real route is to
 > **follow this skill directly** in the working agent — which is what
-> practice  did (the Canon-Lock landed ruleset is this skill's
+> practice of record did (the Canon-Lock landed ruleset is this skill's
 > pattern executed directly).
 >
-> **Project override — validation route (update pass U-SF, 2026-12-01;
+> **Estate override — validation route (update lane U-SF, 2026-12-01;
 > A-SF §2/§3-M1).** Phase-4 and Critical Constraint 4 below prescribe
 > `firebase deploy --only firestore:rules --dry-run` "or a similar tool"
-> as the syntax gate. That is not sufficient project-side — see the
-> proven trap warning and the project gate named in Phase-4 below, which
+> as the syntax gate. That is not sufficient estate-side — see the
+> proven trap warning and the estate gate named in Phase-4 below, which
 > supersede the dry-run prescription wherever they conflict.
 
 # Firestore Security Rules Creation
@@ -410,14 +416,14 @@ attack-log files). If ANY attack succeeds:
 
 Once devil's advocate testing passes, repeat until rules pass validation.
 
-> **WARNING — proven trap (Canon-Lock, BUILD-LOG rules-check
+> **ESTATE WARNING — proven trap (Canon-Lock, BUILD-LOG rules-check
 > section).** `firebase emulators:exec` can exit 0 against a *broken*
 > ruleset: the emulator starts without loading the rules file at all,
 > so a green `emulators:exec` run is NOT evidence the rules compile or
 > were even read. Never cite an `emulators:exec` exit code as rules
 > validation.
 >
-> **Project validation gate (the route ).** Validate with
+> **Estate validation gate (the route of record).** Validate with
 > (1) the emulator's `:securityRules` compile endpoint — push
 > `firestore.rules` to `:securityRules`, which actually compiles it —
 > and (2) a `@firebase/rules-unit-testing` behaviour matrix over the
@@ -438,7 +444,7 @@ Once devil's advocate testing passes, repeat until rules pass validation.
    ('isValidUser', etc.)
 1. **MUST document assumed data models** at the beginning of the rules file
 1. **Always validate the rules syntax** before outputting the final
-   file. Project route (supersedes the upstream dry-run wording): the
+   file. Estate route (supersedes the upstream dry-run wording): the
    `:securityRules` emulator compile + `@firebase/rules-unit-testing`
    behaviour matrix named in Phase-4 — NOT `emulators:exec`, which
    exits 0 without loading the rules (proven trap, Phase-4 warning).
@@ -456,3 +462,18 @@ Once devil's advocate testing passes, repeat until rules pass validation.
    prototype, and tell users that before they launch their app to a large
    audience, they should work with you to harden and validate the rules file. Be
    clear that users should carefully review rules to ensure security.
+
+## Guardrails
+
+- Preconditions: the codebase analysis (Phase-1) is complete first — every collection path, query shape, data model, and auth pattern the rules must serve is identified before any rule is written — and the assumed data models are documented at the head of the rules file.
+- Forbidden: skipping the devil's advocate phase (Phase-3) after any modification; citing a firebase emulators:exec exit code as rules validation — the emulator can exit 0 without loading the rules file at all (proven trap, Phase-4); placeholders or TODOs in delivered rules; overly confident guarantees that a rules set is secure.
+- Stop conditions: the :securityRules compile endpoint rejects the ruleset, or the @firebase/rules-unit-testing behaviour matrix fails any Phase-3 attack vector, or a permissive/deny-all positive control does not trip — validation stops and the rules are not presented as validated.
+- Owner-escalation acts: deploying rules to a live project, Firebase CLI login, project creation, and moving off the Spark plan are the Owner's acts; this skill prepares and verifies locally and names what remains.
+
+## Outputs
+
+- Artefacts: the firestore.rules file — complete and runnable, with helper functions and domain validators, the assumed data models documented at its head — presented as a prototype that needs review, with the hardening offer the workflow prescribes, plus the validation evidence (compile result and behaviour-matrix result).
+- Homes: the project's firestore.rules; validation evidence in the calling lane's record.
+- Formats: Firestore Security Rules syntax (rules_version = '2'); validation by the emulator's :securityRules compile endpoint plus a @firebase/rules-unit-testing behaviour matrix over the Phase-3 attack vectors, with permissive and deny-all positive controls that must trip.
+- Verification: the estate validation gate of record (Phase-4): the :securityRules compile passes AND the behaviour matrix passes over the attack vectors with both positive controls tripping — never an emulators:exec exit code, which is not evidence the rules compiled or were read.
+- Failure output: the failing compile or matrix line named with its output — never rules described as validated on a green emulators:exec run alone.

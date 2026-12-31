@@ -6,7 +6,7 @@ description: >-
   scene that makes it pass, the RED failure is observed in a
   headless GUT run, the production change is the minimum that turns
   it green, and refactoring happens only under a green suite.
-  Adapts the project TDD loop (dev-tdd-run) to Godot: GutTest unit
+  Adapts the estate TDD loop (dev-tdd-run) to Godot: GutTest unit
   tests, instanced scene tests as tracer bullets, signal-based
   assertions, and the half-validation / half-adversarial split.
   Use when implementing, bug-fixing, or refactoring GDScript and
@@ -14,15 +14,18 @@ description: >-
   red-green-refactor, failing test first, GUT test-first, tracer
   bullet, regression test scene.
 license: MIT
+compatibility: >
+  Requires Godot 4 (the project's pinned editor version) with headless mode available, the GUT addon vendored at addons/gut in the project, and the GDScript Tiger Style pair applied to every script produced or reviewed. All gate runs are headless and bounded with timeout; the editor is never the verification route.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # GDScript TDD — the loop in GUT idiom
 
-One job: no GDScript in this project lands ahead of the GUT test
-that specifies it. The loop is the project's — `dev-tdd-run` is the
-parent method and governs where this skill is silent — rprojectd in
+One job: no GDScript in this estate lands ahead of the GUT test
+that specifies it. The loop is the estate's — `dev-tdd-run` is the
+parent method and governs where this skill is silent — restated in
 Godot's tools: the failing test is a `GutTest` script or a test
 scene, RED is observed in a bounded headless GUT run, GREEN is the
 minimum script or scene change, and refactoring happens only
@@ -74,7 +77,7 @@ Code standard: `dev-gdscript-tiger-style-apply-tiger-style` and
   no asserting on private variables, node-internal call order, or
   a child's implementation. Internals may be rebuilt wholesale;
   the test should not notice.
-- **The project split applies per behaviour:** the validation test
+- **The estate split applies per behaviour:** the validation test
   proves the contract for legitimate inputs; the adversarial
   counterpart attacks it — empty and out-of-range values,
   wrongly-shaped dictionaries, calls in the wrong state, work
@@ -120,3 +123,18 @@ Code standard: `dev-gdscript-tiger-style-apply-tiger-style` and
 - **Editor-green, headless-red** — a cycle verified only by
   pressing play in the editor leaves no evidence and misses
   export-only behaviour. All gate runs are headless and logged.
+
+## Guardrails
+
+- Preconditions: a seam is agreed and recorded before the cycle starts, and the cycle's test names the smallest contract increment at that seam.
+- Forbidden: production code written before its test, with the test retrofitted to ratify whatever the code does; a refactor folded into a behaviour change in the same step; stubbing the very script under test or its internal collaborators and asserting on the stub; deleting or weakening a failing test to land.
+- Stop conditions: the RED run does not fail, or fails for a harness reason rather than the named behaviour — the cycle stops and the harness or test is fixed first; a test that contradicts the intended contract stops the cycle as a design question, never an obstacle to remove.
+- Owner-escalation acts: changing the intended contract a test encodes, and accepting a cycle whose RED was never observed, are the Owner's acts; this skill runs the loop inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the cycle's production change with its GUT test written first, the adversarial counterpart added in the same cycle, and the cycle record — the RED observation, the GREEN pass, the refactor step where taken, and the landing counts (passing/failing, orphan count).
+- Homes: scripts and tests in the project tree (tests under test/); the cycle record in the calling lane's record.
+- Formats: headless GUT runs per the Gate — per-file during the cycle, the full -gdir suite per landing — gated on GUT's own summary line and the log's freedom from SCRIPT ERROR, not the exit code alone.
+- Verification: the Gate: the RED failure is observed and recorded before the production change and the GREEN pass after it; per landing the full suite is green with zero failing, the orphan count read and explained, gate numbers quoted in the record, and every GDScript file clean under the Tiger Style pair's review.
+- Failure output: the missing observation named — a RED never seen, counts not quoted, an orphan count unexplained — never a cycle described as TDD on an editor-only green.

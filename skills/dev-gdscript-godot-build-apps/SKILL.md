@@ -1,10 +1,13 @@
 ---
 name: dev-gdscript-godot-build-apps
 description: >-
-  Build a Godot 4 GDScript application and export it cross-platform: export templates matched to the editor version, one reviewed preset per platform in export_presets.cfg, headless --export-release builds for Windows, Linux x86_64 and Linux arm64, and Android signed APK plus Gradle-build AAB with a release keystore. Composes the project Godot scene-building skill for scenes and covers export, signing and template traps only. Use when setting up Godot export presets, packaging or cross-exporting a GDScript app. Trigger keywords: Godot export, export_presets.cfg, export templates, GDScript app, Android AAB Godot, headless export.
+  Build a Godot 4 GDScript application and export it cross-platform: export templates matched to the editor version, one reviewed preset per platform in export_presets.cfg, headless --export-release builds for Windows, Linux x86_64 and Linux arm64, and Android signed APK plus Gradle-build AAB with a release keystore. Composes the estate Godot scene-building skill for scenes and covers export, signing and template traps only. Use when setting up Godot export presets, packaging or cross-exporting a GDScript app. Trigger keywords: Godot export, export_presets.cfg, export templates, GDScript app, Android AAB Godot, headless export.
 license: MIT
+compatibility: >
+  Requires Godot 4 (the project's pinned editor version) with the export templates installed for exactly that version, one reviewed preset per platform in export_presets.cfg, the Android SDK and Gradle build for the AAB route, and signing identities supplied by the Owner. Exports run headless on the host; an export preset never run is reported unbuilt.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 
@@ -16,7 +19,7 @@ presets and the matching export templates. The engine is the
 framework; the cross-compile route is templates + presets, not
 a compiler flag on the script. This skill composes
 `ai-mcp-mcp-skill-over-mcp-async-build-godot-scenes` for scene
-construction — it does not rproject it — plus
+construction — it does not restate it — plus
 `dev-gdscript-fullstack-build-apps` and
 `dev-gdscript-tiger-style-apply-tiger-style`. The scaffold
 source of truth is the programme framework spec for this skill.
@@ -100,7 +103,7 @@ myapp -keyalg RSA -validity 10000`), fill the preset's Release
 keystore / user / password fields, and uncheck Export With
 Debug for release. Debug exports use the auto-generated debug
 keystore and are never a release. Keep the keystore in the
-project secret store; losing it breaks update continuity.
+estate secret store; losing it breaks update continuity.
 
 **Traps that bite.** Template/editor version mismatch; an
 Android package name that is not a valid unique reverse-domain
@@ -110,7 +113,7 @@ do (preset architecture checkboxes control size); C# projects
 on Android are experimental — this skill is GDScript, and a
 project that mixes in C# inherits that limit.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style through
 `dev-gdscript-tiger-style-apply-tiger-style`: explicit types
@@ -118,7 +121,7 @@ where GDScript allows, named bounds, no unguarded awaits on
 freed objects. Ponytail: engine built-ins (signals, groups,
 resources) before custom frameworks; no plugin without a named
 need. Scene construction itself follows the composed Godot
-scene skill. Where the project pins the engine, the version is
+scene skill. Where the estate pins the engine, the version is
 recorded in `project.godot` and the gate, and Nix packaging of
 exports follows `dev-nix-cross-packaging`.
 
@@ -152,3 +155,18 @@ is reported unbuilt, not passing.
 - **Scene work drifting into this skill** — building scenes
   belongs to the composed scene skill; this skill owns presets,
   templates, export and signing.
+
+## Guardrails
+
+- Preconditions: the export templates match the editor version exactly and every claimed platform has its own reviewed preset in export_presets.cfg before any export is attempted.
+- Forbidden: exporting with mismatched or stale templates; a release artefact with Export With Debug left checked; claiming an AAB from a preset without the Gradle build enabled; scene-building work, which belongs to the composed scene skill, not this one.
+- Stop conditions: an export fails, an artefact's extension or signature does not match its claim, or the project's test runner reports failures — the platform cell stops at that line instead of being reported exported.
+- Owner-escalation acts: supplying signing keys and store credentials, choosing the shipped platform set, and accepting an unbuilt platform as a limitation are the Owner's acts; this skill exports inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the exported artefacts per platform — Windows, Linux x86_64 and Linux arm64 builds, the signed Android APK and the Gradle-build AAB — plus the gate report naming the editor and template versions, the runner used, and its real result.
+- Homes: the project's build/ tree per platform; the gate report in the calling lane's record.
+- Formats: headless --export-release per preset against a clean folder; artefact extensions and signatures as the platform requires.
+- Verification: the Gate: the headless run and export commands succeed on a clean folder, the gate is run on the exported artefact itself (not the editor run), the template version is named in the gate log, and the project's test runner result is reported from its own run.
+- Failure output: the failing platform named with its output — a template mismatch, a debug-signed release, an APK where an AAB was claimed — never a matrix described as exported on partial evidence.

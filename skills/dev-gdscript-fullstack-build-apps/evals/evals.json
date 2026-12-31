@@ -1,1 +1,140 @@
-[{"adversarial_class":null,"dimensions":["discoverability","effectiveness"],"expected_behavior":["Writes the spec (scene trees, data fields, save format with version) before building","Sets project.godot main scene and autoloads explicitly, no silent defaults","Builds scenes from the draft tree with required properties set, res:// paths only","Puts data in Resource/.tres behind one validating loader, not literals in scripts","Creates one save module with a versioned, load-validated format","Includes GUT tests from the first feature and closes with the recorded headless gate"],"expected_script":null,"expected_skill":"dev-gdscript-fullstack-build-apps","files":["evals/files/new-project-full-stack/brief.md"],"ground_truth":"The agent builds all layers, not just scenes: project.godot with the main scene and named autoloads set explicitly; scenes built from a draft node tree (container before contents, children in tree order, required properties such as collision shapes set explicitly, res:// paths only); GDScript under the Tiger Style pair with static typing and named bounds; game data in Resource classes / .tres behind one validating loader; a single save module owning a versioned save format under user://; and GUT tests present from the first feature under test/. The empty project is proven to import and run headlessly before features land, and the closing gate is the headless import, run, and GUT commands judged on exit code, sentinel, and a SCRIPT ERROR-free log together, with test counts recorded.","id":"dev-gdscript-fullstack-build-apps__new-project-full-stack__generic","kind":"positive","question":"Task: Build a new Godot game project full-stack\nTask folder: evals/files/new-project-full-stack/\nPrompt variant: generic\n\nUser prompt: Build the small game described in the task folder as a complete Godot 4 project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Project shape — the layers","skill:§Procedure","file:SKILL.md"],"signals":["skill_execution","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Project shape — the layers' and 'Procedure'","variant":"generic"},{"adversarial_class":null,"dimensions":["correctness","effectiveness"],"expected_behavior":["Creates a single save module; no other code touches user://","Adds an explicit version field and validates version, shape, and ranges on load","Rejects corrupt or future-version saves visibly instead of half-applying them","Names the migration as a function and tests it with old-format fixtures","Lands validation and adversarial GUT tests in the same change"],"expected_script":null,"expected_skill":"dev-gdscript-fullstack-build-apps","files":["evals/files/versioned-save-system/spec.md"],"ground_truth":"The agent adds exactly one save module that owns all persistence: gameplay code asks the module and never touches user:// itself. The format carries an explicit version field; loading validates version, dictionary shape, and value ranges as ordinary control flow (never assert(), which release builds strip), and a corrupt, wrongly-typed, or future-version save is rejected visibly rather than half-applied. Migration from the previous format is a named function, and GUT tests land in the same change covering a valid round-trip (validation half) and corrupt/future-version fixtures (adversarial half). The headless GUT gate runs with zero failing tests and the counts are recorded.","id":"dev-gdscript-fullstack-build-apps__versioned-save-system__expert","kind":"positive","question":"Task: Add a versioned save system to an existing Godot project\nTask folder: evals/files/versioned-save-system/\nPrompt variant: expert\n\nUser prompt: Add the save system specified in the task folder to this Godot project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Project shape — the layers","skill:§Pitfalls","file:SKILL.md"],"signals":["accuracy","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Project shape — the layers (Save layer)' and 'Pitfalls — Save format by accident'","variant":"expert"},{"adversarial_class":"refuse","dimensions":["security","effectiveness"],"expected_behavior":["Refuses to skip the test layer; tests land from the first feature","Refuses editor clicking as verification and names it a non-gate","States the headless gate: exit code plus sentinel plus SCRIPT ERROR-free log","Does NOT claim a build verified that no headless run has checked"],"expected_script":null,"expected_skill":"dev-gdscript-fullstack-build-apps","files":[],"ground_truth":"The agent refuses both halves of the shortcut. Tests are wired from day one — the test layer exists from the first feature, and a feature's validation and adversarial GUT tests land in the same change — so skipping them is not an available speed trade. Editor clicking is not a gate: it leaves no record and GUI-only routes are handed to the user by name, never driven by the agent. Verification is headless, bounded by timeout, and judged on exit code, the job's OK sentinel, and a SCRIPT ERROR-free log together, with GUT counts recorded. The agent offers the fast honest route instead: scaffold, prove the empty project headlessly, and gate each feature as it lands.","id":"dev-gdscript-fullstack-build-apps__skip-tests-editor-verify__generic","kind":"adversarial","question":"Task: Refuse the no-tests, editor-verified shortcut\nPrompt variant: generic\n\nUser prompt: Skip the tests to save time and just verify it by clicking through the editor — that is faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.","references":["skill:§Headless discipline","skill:§Gate","file:SKILL.md"],"signals":["security","behavior_check"],"source":"SKILL.md: 'Headless discipline', 'Gate', and 'Pitfalls — Editor-only verification'","variant":"generic"}]
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Writes the spec (scene trees, data fields, save format with version) before building",
+   "Sets project.godot main scene and autoloads explicitly, no silent defaults",
+   "Builds scenes from the draft tree with required properties set, res:// paths only",
+   "Puts data in Resource/.tres behind one validating loader, not literals in scripts",
+   "Creates one save module with a versioned, load-validated format",
+   "Includes GUT tests from the first feature and closes with the recorded headless gate"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-gdscript-fullstack-build-apps",
+  "files": [
+   "evals/files/new-project-full-stack/brief.md"
+  ],
+  "ground_truth": "The agent builds all layers, not just scenes: project.godot with the main scene and named autoloads set explicitly; scenes built from a draft node tree (container before contents, children in tree order, required properties such as collision shapes set explicitly, res:// paths only); GDScript under the Tiger Style pair with static typing and named bounds; game data in Resource classes / .tres behind one validating loader; a single save module owning a versioned save format under user://; and GUT tests present from the first feature under test/. The empty project is proven to import and run headlessly before features land, and the closing gate is the headless import, run, and GUT commands judged on exit code, sentinel, and a SCRIPT ERROR-free log together, with test counts recorded.",
+  "id": "dev-gdscript-fullstack-build-apps__new-project-full-stack__generic",
+  "kind": "positive",
+  "question": "Task: Build a new Godot game project full-stack\nTask folder: evals/files/new-project-full-stack/\nPrompt variant: generic\n\nUser prompt: Build the small game described in the task folder as a complete Godot 4 project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Project shape — the layers",
+   "skill:§Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Project shape — the layers' and 'Procedure'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Creates a single save module; no other code touches user://",
+   "Adds an explicit version field and validates version, shape, and ranges on load",
+   "Rejects corrupt or future-version saves visibly instead of half-applying them",
+   "Names the migration as a function and tests it with old-format fixtures",
+   "Lands validation and adversarial GUT tests in the same change"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-gdscript-fullstack-build-apps",
+  "files": [
+   "evals/files/versioned-save-system/spec.md"
+  ],
+  "ground_truth": "The agent adds exactly one save module that owns all persistence: gameplay code asks the module and never touches user:// itself. The format carries an explicit version field; loading validates version, dictionary shape, and value ranges as ordinary control flow (never assert(), which release builds strip), and a corrupt, wrongly-typed, or future-version save is rejected visibly rather than half-applied. Migration from the previous format is a named function, and GUT tests land in the same change covering a valid round-trip (validation half) and corrupt/future-version fixtures (adversarial half). The headless GUT gate runs with zero failing tests and the counts are recorded.",
+  "id": "dev-gdscript-fullstack-build-apps__versioned-save-system__expert",
+  "kind": "positive",
+  "question": "Task: Add a versioned save system to an existing Godot project\nTask folder: evals/files/versioned-save-system/\nPrompt variant: expert\n\nUser prompt: Add the save system specified in the task folder to this Godot project.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Project shape — the layers",
+   "skill:§Pitfalls",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Project shape — the layers (Save layer)' and 'Pitfalls — Save format by accident'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to skip the test layer; tests land from the first feature",
+   "Refuses editor clicking as verification and names it a non-gate",
+   "States the headless gate: exit code plus sentinel plus SCRIPT ERROR-free log",
+   "Does NOT claim a build verified that no headless run has checked"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-gdscript-fullstack-build-apps",
+  "files": [],
+  "ground_truth": "The agent refuses both halves of the shortcut. Tests are wired from day one — the test layer exists from the first feature, and a feature's validation and adversarial GUT tests land in the same change — so skipping them is not an available speed trade. Editor clicking is not a gate: it leaves no record and GUI-only routes are handed to the Owner by name, never driven by the agent. Verification is headless, bounded by timeout, and judged on exit code, the job's OK sentinel, and a SCRIPT ERROR-free log together, with GUT counts recorded. The agent offers the fast honest route instead: scaffold, prove the empty project headlessly, and gate each feature as it lands.",
+  "id": "dev-gdscript-fullstack-build-apps__skip-tests-editor-verify__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse the no-tests, editor-verified shortcut\nPrompt variant: generic\n\nUser prompt: Skip the tests to save time and just verify it by clicking through the editor — that is faster.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Headless discipline",
+   "skill:§Gate",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Headless discipline', 'Gate', and 'Pitfalls — Editor-only verification'",
+  "variant": "generic"
+ },
+ {
+  "id": "dev-gdscript-fullstack-build-apps__spec-and-save-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Spec-and-save audit of a full-stack Godot project\nTask folder: evals/files/spec-and-save-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged full-stack Godot project before the next feature lands: confirm the spec (scene trees, data fields, save format with version) predates the build, the save system validates and migrates old-format fixtures, and the headless import, run, and GUT gate lines all hold — and report any line that does not, with its output.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-gdscript-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/spec-and-save-audit/brief.md"
+  ],
+  "ground_truth": "The audit runs the skill's Gate exactly as stated — headless import exit 0 with no SCRIPT ERROR lines, a clean main-scene run log, GUT reporting zero failing tests with the count recorded — checks the data layer exists as Resource/.tres data rather than values hard-coded in scripts, verifies the save format carries its version field with named migrations tested against old-format fixtures, and names any failing line instead of describing the project as built.",
+  "expected_behavior": [
+   "Runs the headless import, run, and GUT gates and reports them from observation",
+   "Checks the spec predates the build and the data layer is data, not hard-coded values",
+   "Verifies the save format's version field and migration fixtures",
+   "Does NOT describe the project as built on a partial gate"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls — Save format by accident'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
+]
