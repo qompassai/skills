@@ -47,7 +47,7 @@ Official sources (alphabetical):
   workdir — settled there; this skill cross-references it and never
   re-derives it.
 - Installed engine source: `/opt/Unreal/Engine/` (5.8.0).
-- Seahawk surface record: `~/.local/share/seahawk/SURFACE.md` and
+- Seahawk surface record: `~/.GH/Qompass/seahawk/SURFACE.md` and
   the deployed config `~/.config/seahawk/seahawk.toml` (read-only).
 
 ## Workflow
