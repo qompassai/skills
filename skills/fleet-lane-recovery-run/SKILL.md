@@ -1,9 +1,14 @@
 ---
 name: fleet-lane-recovery-run
-description: "Recover a task that ended interrupted, errored, wedged, or with no result: census the machine before claiming anything — enumerate the dead pass's seats, worktrees, branches, target files, and processes, attribute every artefact found, and only then report state or re-dispatch. Use whenever a subagent, pass, or coordinator finishes without a result, errors mid-work, goes quiet past its stall threshold, or a re-dispatch or takeover brief is being written for work a previous pass touched. The standing bar: silence establishes nothing — a missing final answer, an empty record path, or a quiet pass is not evidence that no work was done."
+description: "Recover a lane that ended interrupted, errored, wedged, or with no result: census the machine before claiming anything — enumerate the dead lane's seats, worktrees, branches, target files, and processes, attribute every artefact found, and only then report state or re-dispatch. Use whenever a subagent, lane, or coordinator finishes without a result, errors mid-work, goes quiet past its stall threshold, or a re-dispatch or takeover brief is being written for work a previous lane touched. The standing bar: silence establishes nothing — a missing final answer, an empty record path, or a quiet lane is not evidence that no work was done."
+compatibility: >
+  Requires access to the machines the dead lane touched (hatch and primo, named with every path), its seats/worktrees under ~/.local/share/pax/ on primo, and git for branch and worktree census; census tooling is read-only until state is reported.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
-# Pass Recovery — census before claims
+# Lane Recovery — census before claims
 
 ## References index (load on demand; this body is the operational core)
 
@@ -12,34 +17,34 @@ description: "Recover a task that ended interrupted, errored, wedged, or with no
   proves and does not prove.
 - `references/redispatch-checklist.md` — the compact checklist form
   for briefs: the lines a re-dispatch or takeover brief must carry.
-  The pass-brief template's DISPATCH block points here.
-- `~/app` — 2026-12-19: a
-  re-dispatch brief asserted "no work was done" about a task that had
+  The lane-brief template's DISPATCH block points here.
+- `references/case-ardor-panel-false-premise.md` — 2026-12-19: a
+  re-dispatch brief asserted "no work was done" about a lane that had
   in fact created a seat, a branch, and partial work. The false
   premise was caught only by the re-dispatch's own verify-first pass.
 - `references/case-character-builder-daemon-restart.md` —
-  2026-12-19: a resumption pass died in a daemon restart with no
+  2026-12-19: a resumption lane died in a daemon restart with no
   checkpoint; state recovered by a manual census before the third
   dispatch.
 - `references/case-fathom-evals-coordinator-wedge.md` — 2026-12-19:
   a coordinator wedged ~37 minutes; the takeover brief's first job
   was attributing staged deletions nobody had claimed.
 - `references/case-phlow-prepared-edits-wedge.md` — 2026-12-19: a
-  pass wedged after preparing its edits; the takeover inherited a
+  lane wedged after preparing its edits; the takeover inherited a
   verified mid-work state instead of a guess.
 - `references/case-fr06-fr07-notice-treadmill.md` — 2026-12-19:
-  the second stoppage class. Three user approvals and three
+  the second stoppage class. Three Owner approvals and three
   closure dispatches consumed, zero edits made, each stop a fresh
   execution-risk notice on a different file of the same seat.
 
 ## Purpose
 
-Tasks die: daemon restarts, transport errors, wedges, silent
+Lanes die: daemon restarts, transport errors, wedges, silent
 coordinators. The death is rarely the damage. The damage is the next
 agent **misreading the corpse** — reporting "nothing happened" about
-a task that left a seat, a branch, and half-landed work, or
+a lane that left a seat, a branch, and half-landed work, or
 re-dispatching on a premise the machine contradicts. On 2026-12-19
-this project hit the failure four times in one day; every recovery
+this estate hit the failure four times in one day; every recovery
 worked because someone censused the machine before asserting
 anything. This skill makes that the standing, checkable procedure
 instead of a habit that depends on who is on shift.
@@ -47,52 +52,52 @@ instead of a habit that depends on who is on shift.
 ## The one rule
 
 **Never assert absence from silence.** A missing final answer, an
-empty or missing record path, an errored run, or a task gone quiet
+empty or missing record path, an errored run, or a lane gone quiet
 establishes *nothing* about machine state. Silence is a trigger for
-a census, never a finding. The sentence "the task did nothing" is a
+a census, never a finding. The sentence "the lane did nothing" is a
 claim about seats, branches, files, and processes, and it is exactly
 as expensive to earn as any other claim: by enumeration.
 
 ## When this fires
 
-- A pass, subagent, or coordinator ends **interrupted, errored, or
+- A lane, subagent, or coordinator ends **interrupted, errored, or
   with no result** (including NO-RESULT: no terminal report, however
   much artefact progress it made).
-- A pass is **quiet past its stall threshold** (the task-quiet
+- A lane is **quiet past its stall threshold** (the lane-quiet
   watchdog's flag, or a coordinator's own observation).
 - A **re-dispatch or takeover brief** is being written for work a
-  previous pass touched.
-- A **status sentence** about a dead pass's work is about to be said
-  to the user — in a report, a walk item, or a synthesis.
-- A pass is stopped by an **execution-risk notice** on the content
+  previous lane touched.
+- A **status sentence** about a dead lane's work is about to be said
+  to the Owner — in a report, a walk item, or a synthesis.
+- A lane is stopped by an **execution-risk notice** on the content
   it was processing — the second stoppage class, handled by its
   own section below.
 
-If none of these has happened, this skill does not apply; live-pass
+If none of these has happened, this skill does not apply; live-lane
 steering is not recovery.
 
 ## Step 1 — Census before claims
 
 Before any status sentence and before any re-dispatch, enumerate
-what the dead pass touched **on the machine ** (the machine
-its brief named — the authoring machine or the workstation; name the machine with every path).
+what the dead lane touched **on the machine of record** (the machine
+its brief named — hatch or primo; name the machine with every path).
 Full procedure: `references/census-procedure.md`. The enumeration
 covers, at minimum:
 
-- **Seat directories** the task used or may have used
-  (`~/app<pass-seat>/` on the workstation; the task's workspace
-  home on the authoring machine), with contents and modification times.
+- **Seat directories** the lane used or may have used
+  (`~/.local/share/pax/<lane-seat>/` on primo; the lane's workspace
+  home on hatch), with contents and modification times.
 - **Worktrees and branches**: every worktree of the target repo,
   each branch's tip commit, and whether the tip is committed,
   pushed, or neither.
-- **Target files**: the files the task was commissioned to produce
+- **Target files**: the files the lane was commissioned to produce
   or modify — present or absent, and if present, their state
   (complete, partial, hash vs the record's claim).
-- **Processes**: anything the task may have left running (builds,
+- **Processes**: anything the lane may have left running (builds,
   brokers, watchers) — a live process is state, and it changes what
   "interrupted" means.
-- **The pass's own reporting surfaces**: its record path, its
-  pass-status / pass-beat entries. A missing record is a census
+- **The lane's own reporting surfaces**: its record path, its
+  lane-status / lane-beat entries. A missing record is a census
   observation, not a conclusion.
 
 ## Step 2 — Attribute every artefact
@@ -101,15 +106,15 @@ Every artefact the census finds gets exactly one attribution,
 stated in the recovery report:
 
 - **complete** — present, finished, and verified against the
-  pass's own gate or record (reloaded from disk, not from the
-  pass's say-so);
+  lane's own gate or record (reloaded from disk, not from the
+  lane's say-so);
 - **partial** — present and unfinished, with the stopping point
   named as precisely as the artefact allows;
 - **scaffold** — structure exists (seat, branch, worktree,
   skeleton) but content is absent or uninspected; scaffold is a
   finding, not a failure and not a completion;
-- **unrelated-other-pass** — present in a shared tree but another
-  pass's work: name it, leave it untouched, never sweep it into
+- **unrelated-other-lane** — present in a shared tree but another
+  lane's work: name it, leave it untouched, never sweep it into
   the recovery, never claim it, never clean it up;
 - **unverified** — found but not yet inspected (for example,
   content behind an approval fence): the attribution is the
@@ -121,11 +126,11 @@ this skill exists to prevent.
 
 ## Step 3 — Report state, not silence
 
-The status sentence to the user is built from the census, and
+The status sentence to the Owner is built from the census, and
 only from the census:
 
 - An interruption is reported **as interrupted, with its state**:
-  "the task died at <point>; the census found <attributed
+  "the lane died at <point>; the census found <attributed
   artefacts>; <what remains unverified>."
 - Never smooth an interruption into "done", and never into
   "nothing happened". Both are claims; both need the census; the
@@ -142,7 +147,7 @@ When the work continues under a successor, the shape is fixed:
 1. **Verify** — Steps 1–3, by the agent who will dispatch the
    successor (not delegated to the successor as its first job,
    unless the brief says verify-first and carries the reason).
-2. **Close** the dead pass explicitly, so it cannot resume into
+2. **Close** the dead lane explicitly, so it cannot resume into
    the successor's work or be mistaken for live.
 3. **Spawn** the successor with the census **in its brief**: what
    was found, how each artefact is attributed, what remains
@@ -167,9 +172,9 @@ The compact form of this section, for pasting into briefs, is
 
 ## Second stoppage class — the execution-risk notice treadmill
 
-A pass can be stopped without dying: an execution-risk notice
+A lane can be stopped without dying: an execution-risk notice
 fires on the content it is processing, and processing that
-content is fenced until the user approves it in plain words,
+content is fenced until the Owner approves it in plain words,
 postdating the notice. The failure mode is the **treadmill**:
 each approval is consumed by one dispatch, the next dispatch
 reads a different file of the same seat, a *fresh* notice fires,
@@ -187,25 +192,25 @@ discipline:
 2. **Count stops.** After the **second** notice-stop on the same
    seat or task, do not re-dispatch the same shape to seek a
    third identical approval. Change the route (step 3, or a
-   differently-shaped act), and report the pattern to the user
+   differently-shaped act), and report the pattern to the Owner
    **with the routing decision** — the count, the files the
    notices fired on, and the route now being taken. Three stops
    reported as three unrelated incidents is a misreport.
 3. **Prefer the route that avoids the flagged content
    entirely** when the work's substance is documented elsewhere:
    **rebuild-from-records in a fresh seat** — new tooling written
-   from the documented spec , gated against the data
+   from the documented spec of record, gated against the data
    artefacts (which are read as data, not processed as code).
    In-place processing of the flagged code is genuinely required
    only when the artefact *is* the work — the seat's own code is
-   the deliverable being cured and no spec  describes
+   the deliverable being cured and no spec of record describes
    it. Habit, convenience, and "the code is right there" are not
    reasons; name which case holds before choosing the route.
 4. **Batch the ask.** When an approval is genuinely needed,
    scope it to the **whole seat or task in one ruling** — never
    one file per approval. Carry the verbatim approval, with its
    timestamp, in the brief. And state plainly, in the brief and
-   to the user, that a fresh notice still resets it: this skill
+   to the Owner, that a fresh notice still resets it: this skill
    teaches the routing around the treadmill; it does not promise
    an approval will hold, and no brief may imply that it does.
    A forwarded or paraphrased approval never overrides a newer
@@ -214,10 +219,10 @@ discipline:
 ## What not to do
 
 - Do not re-dispatch "from scratch" over an uncensused seat: the
-  second pass builds blind on the first pass's branch, or collides
+  second lane builds blind on the first lane's branch, or collides
   with its worktree, and the collision is discovered at landing.
-- Do not treat a quiet pass as a dead pass without the census: a
-  pass inside one long brokered build is quiet and alive. The
+- Do not treat a quiet lane as a dead lane without the census: a
+  lane inside one long brokered build is quiet and alive. The
   census distinguishes them (processes, artefact mtimes); the
   clock alone does not.
 - Do not close a wedged coordinator and report its programme as
@@ -230,17 +235,33 @@ discipline:
 
 ## Relations
 
-- `state-verify` — the general principle (check the live
-  machine, not the log) this skill specialises to dead tasks.
-- `pass-audit-run` — audits pass action logs at harvest;
-  complementary: it judges what tasks *did*, this skill recovers
-  what a dead pass *left*.
-- `the workstation-dispatch-worker` — dispatch mechanics for the workstation
-  Claude workers; this skill governs what happens when any pass,
+- `fleet-state-verify` — the general principle (check the live
+  machine, not the log) this skill specialises to dead lanes.
+- `fleet-lane-audit-run` — audits lane action logs at harvest;
+  complementary: it judges what lanes *did*, this skill recovers
+  what a dead lane *left*.
+- `fleet-primo-dispatch-worker` — dispatch mechanics for primo
+  Claude workers; this skill governs what happens when any lane,
   on any harness, does not come back.
-- `sessions-diagnose` — the retrospective post-mortem; a
+- `fleet-sessions-diagnose` — the retrospective post-mortem; a
   recovery under this skill may feed it, but diagnosis is not a
   substitute for census-first recovery.
-- `git-wip-guard` — governs destructive git acts on the
+- `fleet-git-wip-guard` — governs destructive git acts on the
   trees a census finds dirty; recovery never becomes an excuse to
-  discard another pass's uncommitted work.
+  discard another lane's uncommitted work.
+
+## Guardrails
+
+- Preconditions: a lane has ended interrupted, errored, wedged, or resultless — and nothing about its work has been claimed yet; the census comes before any claim.
+- Forbidden: treating silence as evidence (a missing answer, empty record, or quiet lane proves nothing); re-dispatching over an un-censused seat; discarding an artefact before it is attributed.
+- Stop conditions: an artefact cannot be attributed to the dead lane, another lane, or the Owner — it is reported unattributed and left in place, never swept.
+- Owner-escalation acts: a takeover that would discard or overwrite the dead lane's work is proposed on the record first; census and reporting need no escalation.
+
+## Outputs
+
+- Artefacts: the state report — the dead lane's seats, worktrees, branches, target files, and processes, each artefact attributed, and the re-dispatch or takeover brief where one follows.
+- Homes: the recovery lane's record; the re-dispatch brief takes the estate lane-brief form with the census cited inside it.
+- Formats: census counts from mechanical enumeration (never a tally from memory); every path named with its machine (hatch vs primo).
+- Verification: the census reconciles against the live machine state at report time; a claim in the report traces to an enumerated artefact.
+- Failure output: what could not be censused or attributed, named plainly — never a "nothing was done" report built on silence.
+

@@ -6,6 +6,10 @@ description: >
   forget, delete my data about, erase, remove that information, and
   privacy cleanup requests. Destructive by design: plan first, confirm
   explicitly, then execute exactly the confirmed plan.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'forget', method-only, 2026-12-17"
 ---
 
 # Forgetting Personal Information
@@ -29,7 +33,7 @@ Approval discipline: no deletion happens before the user approves a presented pl
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `forget`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `forget` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `forget`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `forget` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Prepare the cleanup
 
@@ -79,3 +83,19 @@ For every match, the plan records its owner, exact location, relationship to the
 - Report the cleanup as incomplete if media removal or the memory refresh fails, rather than claiming the information is no longer searchable.
 - If planning or execution fails, do not fall back to unplanned manual deletion and do not claim success. Explain the failure and offer a new plan if the user still wants to continue.
 - For material outside the supported cleanup, identify the service that holds it and its deletion process, and report what remains without implying local cleanup removed every copy.
+
+## Guardrails
+
+- Preconditions: an explicit forget request from the user naming the information, and a complete plan inventoried and confirmed before anything is removed — this skill is destructive by design.
+- Forbidden: executing beyond the confirmed plan by one item; forgetting on a third party's request; leaving derived copies (indexes, summaries, work that would re-derive the information) unaddressed while reporting the forget done.
+- Stop conditions: the plan's inventory cannot be shown complete, or the user has not explicitly confirmed it — nothing is removed.
+- Owner-escalation acts: the confirmation itself is the user's act; this skill prepares the plan and executes exactly it, never its own expansion of it.
+
+## Outputs
+
+- Artefacts: the confirmed cleanup plan, the execution record against it, and the verification result the user is shown.
+- Homes: the plan and its record ride the calling conversation and the forget skill's own record home; the removed information is named by category, never re-quoted in the output.
+- Formats: a complete-plan inventory (every home and derived copy the information lives in) checked off item by item.
+- Verification: after execution, the inventoried homes are re-searched and the result explained — a copy found after the report reopens the plan, it does not quietly extend it.
+- Failure output: the home or copy that could not be cleared, named with its blocker — never a forget reported complete on a partial sweep.
+

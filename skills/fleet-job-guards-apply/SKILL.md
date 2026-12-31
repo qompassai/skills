@@ -3,18 +3,22 @@ name: fleet-job-guards-apply
 description: >-
   Job guards for local-model work: the guard contract for any local-model
   job or queue dispatch, local-model staffing, and overnight runs on
-  the workstation — heartbeat cadence into worker-watch, per-unit step and
+  primo — heartbeat cadence into worker-watch, per-unit step and
   wall-clock budgets, the no-progress breaker (progress token unchanged
   across 3 checks), restart cap 2 from checkpoint, per-job timeboxes and
   queue hard stops, workdir disk caps, the endpoint circuit breaker
   (3 failed health checks), fail-closed trips with STATUS reasons, and
   checkpoint + idempotent resume. Codified from the proven
-  records/ queue (//) with per-guard evidence
+  night-20261116 queue (D-1667/D-1668/D-1669) with per-guard evidence
   verdicts; untested trip paths are labelled UNTESTED, never proven.
   Use whenever dispatching, staffing, briefing, or supervising a job
   that runs on local models (rose/phlow/gauntlet-style runners), a
   sequential overnight queue, or any long unattended local job.
 license: Apache-2.0
+compatibility: >
+  Requires primo and the local-model runners the guards supervise (rose/phlow/gauntlet-style), with the reference guard scripts in references/ (guard.sh, job-wrapper-template.sh, run-queue.sh) copied into the job's own workdir before dispatch.
+metadata:
+  content_label: sfw
 ---
 
 # Job Guards — the guard layer for local-model jobs and queues
@@ -26,25 +30,25 @@ is not dispatched; a guard trip is a normal, recorded outcome, never a
 surprise and never a retry loop.
 
 Origin: the five-job local-model overnight queue of 2026-11-16
-(/), staffed in `records/`,
-run on the workstation under `guard.sh` + `run-queue.sh`, harvested and codified
-under . Per-guard evidence verdicts — what tripped and worked,
+(D-1667/D-1668), staffed in `~/workspace/night-20261116/STAFFING.md`,
+run on primo under `guard.sh` + `run-queue.sh`, harvested and codified
+under D-1669. Per-guard evidence verdicts — what tripped and worked,
 what held untested, what misfired — are in
-`records/`. Read it before changing any number
+`references/EVIDENCE-20261116.md`. Read it before changing any number
 below: numbers marked UNTESTED are design values, not proven ones.
 
 ## Sibling relationship
 
-`the workstation-dispatch-worker` is the dispatch skill: preflight, single-focus,
-phase signalling, pickup confirmation for the workstation worker tasks. **This
+`fleet-primo-dispatch-worker` is the dispatch skill: preflight, single-focus,
+phase signalling, pickup confirmation for primo worker lanes. **This
 skill is its guard layer** — the liveness, budget, breaker, and
 checkpoint contract a dispatched job runs under, written for
-local-model jobs and queues where `the workstation-dispatch-worker`'s
-cloud-worker assumptions do not hold (no pass to nudge, no pickup to
+local-model jobs and queues where `fleet-primo-dispatch-worker`'s
+cloud-worker assumptions do not hold (no lane to nudge, no pickup to
 confirm; the STATUS file and the guards are the whole supervision
-surface). Dispatch with `the workstation-dispatch-worker`; guard with this skill.
-(The the workstation-dispatch skill does not point back here yet — that edit is
-the user's to make; this direction is stated here only.)
+surface). Dispatch with `fleet-primo-dispatch-worker`; guard with this skill.
+(The primo-dispatch skill does not point back here yet — that edit is
+the Owner's to make; this direction is stated here only.)
 
 Not this skill: `security-agent-guard-commands` (deterministic
 catastrophic-command denylist — command safety, not job liveness) and
@@ -61,7 +65,7 @@ ran long, looped, or died silently.
 
 ## The guard contract
 
-Numbers are the records/ values — the ones that held. A brief
+Numbers are the night-20261116 values — the ones that held. A brief
 may tighten them; loosening one needs a stated reason in the brief.
 
 | # | Guard | Contract | 2026-11-16 verdict |
@@ -73,7 +77,7 @@ may tighten them; loosening one needs a stated reason in the brief.
 | 5 | Timeboxes + hard stops | Per-job envelope (night: 10800 / 14400 / 7200 / 10800 / 7200 s) is a cap, not a reservation — later jobs get what remains; optional earlier per-job stop (gauntlet 05:00); queue-wide hard stop (07:00). **Last job yields first**: its envelope is clipped first | TRIPPED AND WORKED (envelope expiry ×3; final envelope clipped to 2416 s; queue complete 06:27) |
 | 6 | Disk cap | Per-workdir cap in the brief (night: 500 / 8192 / 200 / 10240 / 200 MB), checked at job start and before every unit. Trip → STATUS reason, exit **77**, queue advances, no restart | HELD — never tripped, UNTESTED (all workdirs ended under cap) |
 | 7 | Endpoint circuit breaker | Before each unit, health-check the endpoint (rose `127.0.0.1:11434`; Kev-serve `127.0.0.1:9931` where a job actually depends on it). **3 consecutive failed checks** → job pauses (heartbeats continue, pause + endpoint recorded in STATUS), recheck every 120 s, resume on recovery; still down at the job deadline → exit **78** | HELD — never tripped, UNTESTED (rose never failed a check; no job depended on Kev-serve) |
-| 8 | Fail-closed trips | Every trip and failure: stop the unit, record the reason in STATUS, advance. No retry loops anywhere — not in wrappers, not in drivers, not in model prompts. A failed batch/unit is recorded as a null/failed result with its error kept, never silently dropped and never re-asked in a loop (parse discipline per : bounded re-ask at most, parser never loosened) | TRIPPED AND WORKED (setup fail, 24/24 unparseable batches nulled + advanced, per-target panic recorded + advanced, SKIPPED-NOT-FOUND) |
+| 8 | Fail-closed trips | Every trip and failure: stop the unit, record the reason in STATUS, advance. No retry loops anywhere — not in wrappers, not in drivers, not in model prompts. A failed batch/unit is recorded as a null/failed result with its error kept, never silently dropped and never re-asked in a loop (parse discipline per D-1076: bounded re-ask at most, parser never loosened) | TRIPPED AND WORKED (setup fail, 24/24 unparseable batches nulled + advanced, per-target panic recorded + advanced, SKIPPED-NOT-FOUND) |
 | 9 | Checkpoint + idempotent resume | Each job names its checkpoint artifact per unit (a findings file, a spec file, an outcomes row, a state.json next-index, an existing draft). A unit whose artifact exists is skipped on (re)start. Success is the **artifact's presence**, not the runner's exit code, when the runner's rc is unreliable | WORKED for successes (fathom-ntr restart skips ×4; gauntlet morning re-run). Proven gap: failed units leave no marker and are fully re-attempted on restart — for expensive units, record a failure marker and make the restart policy for it explicit in the brief |
 
 **Rule T — terminal-state marker (new, from the night's one real
@@ -91,7 +95,7 @@ takeover candidate.
 GPU retry launchers fall under Rule T too — a wall-clock cap
 beside the attempt cap, a terminal STATUS line on every exit
 path, and an escalation note after ~100 broker refusals. The
-launcher discipline  lives in `models-serving-preflight`.
+launcher discipline of record lives in `models-serving-preflight`.
 
 ## The heartbeat / STATUS format worker-watch consumes
 
@@ -116,7 +120,7 @@ morning reader rely on — keep it exact:
 - Terminal line, exactly once: `STATUS: DONE — …` or
   `STATUS: DOWN — …`.
 
-Register every job in `~/the workstation-link/worker-watch.registry`
+Register every job in `~/workspace/primo-link/worker-watch.registry`
 at dispatch time in the registry's own format
 (`name|tmux_session|report_path|state_path|heartbeat_path`, heartbeat
 path = the job's STATUS.md), and retire the line when completion is
@@ -143,7 +147,7 @@ continue; every trip fail-closed (stop, record reason, advance).
    contract (draft/evidence class, where artifacts land), the budget
    table row, the checkpoint artifact per unit, the endpoint it
    depends on, and the common-guards block. Endpoint facts are probed,
-   not assumed — the 2026-11-16  job was re-routed at staffing
+   not assumed — the 2026-11-16 bloch job was re-routed at staffing
    because its briefed endpoint (Kev-4B) proved decision-only
    (`/v1/chat/completions` → 501).
 2. **Wrapper per job** (`references/job-wrapper-template.sh`): sources
@@ -159,9 +163,9 @@ continue; every trip fail-closed (stop, record reason, advance).
    sequence (one heavy job at a time), envelopes clipped to the
    global stop, per-job early stops, restart cap, exit-code contract,
    waiter for queued jobs' waiting lines, `queue.log` for every
-   transition. The workstation discipline from the night: `nice -n 10` on every
+   transition. Primo discipline from the night: `nice -n 10` on every
    wrapper; cargo builds take the night build lock
-   (`flock ~/app`); shared
+   (`flock ~/.local/share/pax/night-locks/build.lock`); shared
    endpoints are health-checked, never restarted.
 4. **Recovery is a separate, bounded supervisor**, never a driver
    feature: the night's `recovery.sh` waited for queue drain, had a
@@ -171,7 +175,7 @@ continue; every trip fail-closed (stop, record reason, advance).
    untested in your staffing record.
 5. **Morning verification reads artifacts, not intentions**: queue.log
    transitions, each STATUS.md's terminal line, checkpoint artifacts,
-   and workdir sizes. A job's own completion line is a claim — 's
+   and workdir sizes. A job's own completion line is a claim — bloch's
    "600/933 candidates proposed" counted null proposals; STATUS.md
    showed the usable yield was 0. Report yield from the artifacts.
 
@@ -179,11 +183,27 @@ continue; every trip fail-closed (stop, record reason, advance).
 
 An **in-runtime repeat-call breaker** — a decide()-class check inside
 phlow that kills a run repeating an identical tool call — is a
-separate user decision and **no phlow code changes are authorized by
+separate Owner decision and **no phlow code changes are authorized by
 this skill**. Tonight's evidence, attached for that decision
-(`records/` §Follow-on): no unit was observed
+(`references/EVIDENCE-20261116.md` §Follow-on): no unit was observed
 repeating an identical call and the wrapper no-progress breaker never
 fired; the night's phlow failures were size/parse-class (the
 runtime.rs:1810 oversized-result panic, the 262,144 B file_read
 refusal, rc=1 without findings). There is as yet no recorded loop
 instance to gate the build on.
+
+## Guardrails
+
+- Preconditions: every dispatched job carries the full guard contract — heartbeat cadence, step and wall-clock budgets, the no-progress breaker, restart cap, timebox, and disk cap — before it starts, not retrofitted after a stall.
+- Forbidden: raising a budget, cap, or timebox mid-run to keep a failing job alive; labelling an untested trip path proven (untested paths stay UNTESTED); a resume that is not checkpointed and idempotent.
+- Stop conditions: any guard trips — the job stops fail-closed with its STATUS reason recorded; the queue's hard stop ends the queue, not just the current job.
+- Owner-escalation acts: changing a guard number in the contract is a codified-evidence act (a new evidence record), not a dispatch-time judgement.
+
+## Outputs
+
+- Artefacts: the guarded job's STATUS stream (heartbeat / terminal lines in the format worker-watch consumes), its checkpoint state, and the trip record for any guard that fired.
+- Homes: the job's own workdir on primo; STATUS is consumed by worker-watch from there.
+- Formats: the heartbeat / STATUS format named in the body; trip reasons as the fail-closed STATUS reasons the contract defines.
+- Verification: a trip is proven by its STATUS reason and checkpoint, not by a supervisor's summary; resume correctness is shown by the idempotent re-run, not asserted.
+- Failure output: the tripped guard named with its STATUS reason — never a stalled or tripped job reported as still running.
+

@@ -2,7 +2,7 @@
 name: fleet-plans-write
 description: >-
   Write an implementation plan for an implementer with no context — a
-  fresh pass worker, a future session after compaction, or the user himself
+  fresh lane worker, a future session after compaction, or the Owner himself
   working by hand — from a spec or requirements for a multi-step task,
   before touching code. Map the file structure first, right-size tasks
   to the smallest unit with its own test cycle and a reviewer's gate,
@@ -10,8 +10,10 @@ description: >-
   exact commands and expected outputs, name the Review Focus the spec
   implies but no task yet exercises, and self-review for coverage and
   proportion. Use whenever a spec, design, or commissioned multi-step
-  task needs a plan or pass brief in this project.
+  task needs a plan or lane brief in this estate.
 license: MIT
+metadata:
+  content_label: sfw
 ---
 
 # Writing Plans
@@ -19,29 +21,29 @@ license: MIT
 ## Purpose
 
 One job: make a plan carry every decision the implementer cannot make
-alone, and nothing else. The implementer — a fresh pass, a future
-session, or the user by hand, per the dual-usability doctrine — is assumed
+alone, and nothing else. The implementer — a fresh lane, a future
+session, or the Owner by hand, per the dual-usability doctrine — is assumed
 to write idiomatic code in the project's language once they know the
 exact interface and the exact test. What they cannot know is what was
 decided: which files, which names and signatures, which values from
 the spec, which tests prove each task. Document those.
 
-This codifies the project's pass-brief practice into one pick-up-able
+This codifies the estate's lane-brief practice into one pick-up-able
 format. It binds to standing law rather than replacing any of it:
 Tiger Style bounds (safety > performance > developer experience,
 explicit contracts, bounded work, no hidden behaviour), the verifier
 clause, the canon pin where generation or editing is involved, the
- clause, and the  push boundary. Project skills are
+bloch clause, and the D-1304 push boundary. Estate skills are
 playbooks under law, not law themselves — nothing in this skill
 creates an authorisation the task did not already carry.
 
 ## Where the plan lives
 
-The plan lives with the task or workdir  — the brief, record,
-or plan file that pass already keeps — never in
+The plan lives with the lane or workdir of record — the brief, record,
+or plan file that lane already keeps — never in
 `docs/superpowers/plans/` or any other foreign default path. If the
-work has no workdir yet, creating one under the project's normal homes
-(named pass workdirs, the workstation local mirrors under `~/.GH/<org>/<repo>`
+work has no workdir yet, creating one under the estate's normal homes
+(named lane workdirs, primo local mirrors under `~/.GH/<org>/<repo>`
 for GitHub work) is part of the first task, not a side effect of
 writing the plan.
 
@@ -95,7 +97,7 @@ Each step is one action with a checkable result:
 ## Plan document header
 
 Every plan starts with this header. The upstream fields are kept;
-the project clauses are added — a plan without them is not a project
+the estate clauses are added — a plan without them is not an estate
 brief, however good its tasks are.
 
 ```markdown
@@ -111,13 +113,13 @@ brief, however good its tasks are.
 plan argues from the spec, so the spec travels with it; executors
 read both]
 
-**Origin / content label ():** origin_task: [pass of origin] ·
-content_label: [sfw | nsfw | unclassified — unclassified
-defaults to nsfw]
+**Origin / content label (bloch):** origin_lane: [lane of origin] ·
+content_label: [sfw | nsfw | unclassified — unclassified NTRanch-origin
+defaults to nsfw; NSFW-pure material never crosses to qompassai]
 
-**Verifier:** [named verifier for this task — the theodolite session,
+**Verifier:** [named verifier for this lane — the theodolite session,
 a CPU reference + route suite, corpus ground truth, the other build's
-outputs, the read-back tool, the user's eye/ear where that is the
+outputs, the read-back tool, the Owner's eye/ear where that is the
 gate. A plan that cannot name its verifier has an UNVERIFIED gate by
 construction and says so here.]
 
@@ -127,7 +129,7 @@ stating that no generation/editing is involved. A ruling made after
 the pin does not silently supersede in-flight work; it becomes a
 named re-run decision in the record.]
 
-**Push boundary ():** No push or merge without per-push user
+**Push boundary (D-1304):** No push or merge without per-push Owner
 confirmation naming the exact files and content. This plan authorises
 work in the working tree only, except where a standing exception or a
 consumed one-time authorisation is named here with its exact scope.
@@ -159,7 +161,7 @@ step style.]
 
 ### Review Focus and the 50/50 split
 
-Review Focus is the planning-time twin of the project's 50/50
+Review Focus is the planning-time twin of the estate's 50/50
 validation / adversarial test split. Validation tests prove the spec's
 promised behaviour; the Review Focus list is where the adversarial
 half is planned — the inputs, conditions, and failure modes the spec
@@ -213,7 +215,7 @@ Expected: PASS
 Record the gate and its positive control as TRIPPED, HELD-UNTESTED,
 or NOT RUN, with evidence, per the verifier clause. A commit step
 belongs here only where the task's commission includes one, with the
-exact pathspec named; a commit never implies a push ( above).
+exact pathspec named; a commit never implies a push (D-1304 above).
 ````
 
 ## What a step contains
@@ -258,7 +260,7 @@ and a claim the measurement contradicts is corrected in the record
 that carried it.
 
 Where a surface has no test-first route at all — Blender and art
-tasks gated by visual / verdict-pack doctrine, audio by the user's
+lanes gated by visual / verdict-pack doctrine, audio by the Owner's
 ear — the task says so and names that gate instead of inventing a
 unit test. The verifier clause still applies: positive control,
 mechanical counting where counting is possible, honest NOT RUN
@@ -291,7 +293,7 @@ a subagent dispatch.
    of the program, not a plan. If code blocks are most of the
    document, replace bodies with signatures, test names and
    assertions, and check that each step is still unambiguous.
-6. **Project clauses:** Header complete —  origin_task and
+6. **Estate clauses:** Header complete — bloch origin_lane and
    content_label present, verifier named (or UNVERIFIED stated),
    canon pin present where generation/editing is involved, push
    boundary stated, Global Constraints copied verbatim from the spec
@@ -303,14 +305,14 @@ task.
 
 ## Handoff
 
-After saving and self-reviewing the plan, link it for the assistant / the user
+After saving and self-reviewing the plan, link it for Pax / the Owner
 to read and ask for review of the plan itself: does it capture what
 was commissioned?
 
 There is no mandatory execution-method menu and no compulsory
-sub-skill chain. How the plan is executed — inline by the assistant, fanned out
-to tasks under , worked by hand by the user — is the assistant's / the
-user's call per standing doctrine, made per plan from its shape
+sub-skill chain. How the plan is executed — inline by Pax, fanned out
+to lanes under D-1074, worked by hand by the Owner — is Pax's / the
+Owner's call per standing doctrine, made per plan from its shape
 (how much the tasks depend on each other's interfaces, how many there
 are, what a shipped mistake would cost), not a choice this skill
 imposes or a chain (brainstorming → writing-plans → execution) that
@@ -323,7 +325,7 @@ supplied with the commission, preserve it and say so; do not re-ask.
   purchases, and external submissions stay governed by the
   commission and standing boundaries named in the header.
 - **No foreign homes.** Plans, specs, and records live in the
-  workdir . Committing any of them is a  act, not a
+  workdir of record. Committing any of them is a D-1304 act, not a
   default step of planning.
 - **Dual usability.** The finished plan must be executable two ways:
   to surgical precision through code (exact, deterministic,
@@ -344,12 +346,12 @@ supplied with the commission, preserve it and say so; do not re-ask.
 | Global Constraints paraphrased from memory | Copy the spec's values verbatim into the header |
 | Plan longer than the code it describes | Proportion check: signatures and assertions, not bodies |
 | Gate claimed on a clean run alone | Positive control in the same session, or the gate is UNVERIFIED |
-| Plan saved to a default foreign path | Save it with the task / workdir  |
-| Execution method imposed by the skill | the assistant / user choose per plan, under standing doctrine |
+| Plan saved to a default foreign path | Save it with the lane / workdir of record |
+| Execution method imposed by the skill | Pax / Owner choose per plan, under standing doctrine |
 
 ## Attribution
 
-Adapted for this project from `writing-plans` in
+Adapted for this estate from `writing-plans` in
 [obra/superpowers](https://github.com/obra/superpowers) at commit
 `22f0b463e7a5e579904dd6211a520321035526f7` (read 2026-12-01), under the
 MIT License:
@@ -379,21 +381,30 @@ SOFTWARE.
 ```
 
 Substance changed from upstream, per the determination in
-`records/` §14: the
-plan's home is the task/workdir , never
-`docs/superpowers/plans/`; the header carries project clauses in
-addition to upstream's —  origin_task + content_label, a
-verifier named per pass under the verifier clause (positive controls,
+`~/workspace/skill-library-audit-20261201/SUPERPOWERS.md` §14: the
+plan's home is the lane/workdir of record, never
+`docs/superpowers/plans/`; the header carries estate clauses in
+addition to upstream's — bloch origin_lane + content_label, a
+verifier named per lane under the verifier clause (positive controls,
 TRIPPED / HELD-UNTESTED / NOT RUN), a canon pin where generation or
-editing is involved, the  push boundary, and Tiger Style
-bounds; Review Focus is bound explicitly to the project's 50/50
+editing is involved, the D-1304 push boundary, and Tiger Style
+bounds; Review Focus is bound explicitly to the estate's 50/50
 validation/adversarial test split, and the self-review gains an
-project-clauses check beside upstream's five; the mandatory sub-skill
+estate-clauses check beside upstream's five; the mandatory sub-skill
 handoff chain and the imposed execution-method menu are dropped —
-execution method is the assistant's / the user's call per standing doctrine,
-and project skills are playbooks under law, not law. Upstream's
+execution method is Pax's / the Owner's call per standing doctrine,
+and estate skills are playbooks under law, not law. Upstream's
 announce-at-start line, worktree context note, and per-task commit
 step as a default are also dropped (a commit step appears only where
 the commission includes one). No supporting files existed in the
 upstream skill folder at the pinned commit — `SKILL.md` was its only
 file — so no `references/` material is carried.
+
+## Outputs
+
+- Artefacts: the implementation plan itself — file structure mapped first, tasks right-sized to the smallest unit with its own test cycle and reviewer gate, each task carrying exact Files, Interfaces, checkbox steps with exact commands and expected outputs, plus the Review Focus no task yet exercises.
+- Homes: the plan lives where the body's "Where the plan lives" section names it — the estate lane-brief / plan home for the work it commissions.
+- Formats: the plan document header and task structure of this skill; steps are checkbox items an implementer with no context can execute in order.
+- Verification: the self-review passes — spec coverage, proportion, and every task's verifier clause present; a plan whose steps need context the plan does not carry fails its own review.
+- Failure output: the spec area the plan could not cover, named in the Review Focus — never a plan presented complete with a gap only the implementer would find.
+

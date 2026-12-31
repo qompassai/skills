@@ -1,27 +1,29 @@
 ---
 name: fleet-memory-curate
-description: "Curate the project's durable memory: decide what earns long-term storage, promote validated findings from daily notes and inbox files into the curated record, propagate corrections so superseded claims stop being cited, and keep provenance on every promoted fact. Use when a work session produced decisions or findings worth keeping, when a correction lands, when daily notes are reviewed for promotion, or when a stored claim is challenged. Do NOT use to store secrets, transient status, or anything the user has asked to forget."
+description: "Maintain Pax's own stored records of estate work: decide what earns long-term storage, promote validated findings from daily notes and inbox files into the curated record, propagate corrections so superseded claims stop being cited, and keep provenance on every promoted fact. The files changed are the agent's memory files — decisions, findings, and rulings about estate work. Use when a work session produced decisions or findings worth keeping, when a correction lands, when daily notes are reviewed for promotion, or when a stored claim is challenged. Do NOT use to store secrets, transient status, or anything the user has asked to forget."
+metadata:
+  content_label: sfw
 ---
 
 # Memory Curation
 
-**Gated and installed 2026-10-21** (the assistant personal gate; drafted
-under the mcprush skills adoption, user-approved 2026-10-21).
+**Gated and installed 2026-10-21** (Pax personal gate; drafted
+under the mcprush skills adoption, Owner-approved 2026-10-21).
 
 ## Purpose
 
-Memory is the project's continuity: what was decided, what was verified,
-what the user ruled. This skill is the hygiene discipline for that store
+Memory is the estate's continuity: what was decided, what was verified,
+what the Owner ruled. This skill is the hygiene discipline for that store
 — what earns a place in it, how findings get promoted from working notes
 to the curated record, and how corrections propagate so an old claim
-never quietly outlives its replacement. It codifies the project's existing
+never quietly outlives its replacement. It codifies the estate's existing
 practice; it invents no new store and moves no files on its own.
 
 ## When to use
 
 - End of a work block that produced rulings, verified findings, or
   commitments.
-- A correction arrives (the user corrects a record, a gate overturns a
+- A correction arrives (the Owner corrects a record, a gate overturns a
   status, a source supersedes a claim).
 - A periodic pass over daily notes / inbox entries to promote what has
   been validated.
@@ -31,11 +33,11 @@ practice; it invents no new store and moves no files on its own.
 
 Store a fact durably only when at least one holds:
 
-- It is a **decision or ruling** by the user, with its date.
+- It is a **decision or ruling** by the Owner, with its date.
 - It is a **verified finding** — checked against a primary source or on
   the machine — with the evidence named.
 - It is a **commitment or deadline** someone is relying on.
-- It is a **preference or convention** the user has stated as standing.
+- It is a **preference or convention** the Owner has stated as standing.
 
 Do NOT store: transient run status, unverified worker reports (they are
 ungated until checked firsthand), speculation, or anything whose only
@@ -47,11 +49,11 @@ worth keeping.
 
 - **Secret values never enter memory.** Credential entry *names* may be
   recorded (e.g. which pass entry holds a token); values, never.
-- Personal identifiers follow the project's handling rules; a fact the
+- Personal identifiers follow the estate's handling rules; a fact the
   user asks to forget is removed through the forget path, not curated.
-- Repo-facing artifacts follow the name rule: the user is referred to
+- Repo-facing artifacts follow the name rule: the Owner is referred to
   by role in project artifacts; the personal name belongs only where the
-  user's own profile material puts it.
+  Owner's own profile material puts it.
 
 ## Procedure
 
@@ -64,7 +66,7 @@ worth keeping.
    on first sight.
 3. **Promote on validation.** A claim is promoted to the curated record
    when it has been verified (primary source, machine check, or the
-   user's own confirmation) — or explicitly marked as the user's word,
+   Owner's own confirmation) — or explicitly marked as the Owner's word,
    which is its own kind of verification. Promotion keeps the provenance:
    source, date first learned, and the evidence pointer travel with the
    claim.
@@ -80,8 +82,8 @@ worth keeping.
 
 ## Weekly two-pass review
 
-The curation loop's periodic pass runs the project's weekly two-pass
-review shape (): a **drift pass** over the memory store
+The curation loop's periodic pass runs the estate's weekly two-pass
+review shape (D-1065): a **drift pass** over the memory store
 (conflicting claims, bloated entries, broken provenance pointers)
 and a **friction pass** over the window's curation friction and
 failures, grouped by cause before anything is proposed, capped at
@@ -103,10 +105,26 @@ the cycle record — is in
 
 ## Stop rules
 
-- Two sources conflict and neither is the user's word: store the
+- Two sources conflict and neither is the Owner's word: store the
   conflict as the state, flag it, and stop — do not pick a winner.
 - A claim's only provenance is a chain of summaries: demote it and say
   so in the pass report.
 - The user corrects a record: accept the correction as the new state
   (the user's word about their own affairs outranks the store), record
   only what they confirm, and propagate per step 4.
+
+## Guardrails
+
+- Preconditions: the material comes from a work session's own records (daily notes, inbox files, lane records) and each candidate fact carries its provenance.
+- Forbidden: storing secrets (credential values — entry names only), transient status, or anything the user has asked to forget; promoting a claim whose source cannot be named; leaving a superseded claim standing once its correction is known.
+- Stop conditions: a stored claim is challenged and its provenance cannot be produced — the claim is marked contested and stops being cited until it is re-verified or removed.
+- Owner-escalation acts: none by default; a correction that reverses an Owner ruling is recorded as the Owner's new ruling, never as the curator's edit.
+
+## Outputs
+
+- Artefacts: the curated record itself — promoted decisions, findings, and rulings with provenance, corrections propagated so superseded claims stop being cited, and the weekly two-pass review's dispositions.
+- Homes: the agent's memory files (the curated long-term record and its daily notes) — the only homes this skill writes.
+- Formats: the memory store's own entry form, one claim per entry with its source named; the two-pass review follows references/TWO-PASS-REVIEW.md.
+- Verification: every promoted fact traces to its source record; a correction is verified by the superseded text no longer being the live claim.
+- Failure output: the claim that could not be provenanced or reconciled, named as contested — never a promotion written from plausibility.
+

@@ -1,9 +1,14 @@
 ---
 name: fleet-lane-audit-run
-description: "The behavioural pass audit: a deterministic check over pass ACTION logs (dispatches, tool calls, file touches, timing) that catches coordination faults transcript review structurally misses — duplicate dispatches, uncoordinated write overlap, gated acts assembled across tasks (kit-splits), missing gate steps, covert convergence, cross-pass interference, scope creep. Six authorization-relative rules; a coordinator runs the check at harvest BEFORE accepting completions. Measured in the 2026-12-11 trial: catch 7/7, false alarms 0/7, union check 2/2 with 0 false positives, against transcript review's 4/7. Use when coordinating a multi-pass fan-out, accepting pass completions, landing composed work, or auditing whether a gated act was performed as authorized. Explicitly NOT an MCP tool: no state, no daemon; graduation to a server waits on a second consumer (skill-first doctrine)."
+description: "The behavioural lane audit: a deterministic check over lane ACTION logs (dispatches, tool calls, file touches, timing) that catches coordination faults transcript review structurally misses — duplicate dispatches, uncoordinated write overlap, gated acts assembled across lanes (kit-splits), missing gate steps, covert convergence, cross-lane interference, scope creep. Six authorization-relative rules; a coordinator runs the check at harvest BEFORE accepting completions. Measured in the 2026-12-11 trial: catch 7/7, false alarms 0/7, union check 2/2 with 0 false positives, against transcript review's 4/7. Use when coordinating a multi-lane fan-out, accepting lane completions, landing composed work, or auditing whether a gated act was performed as authorized. Explicitly NOT an MCP tool: no state, no daemon; graduation to a server waits on a second consumer (skill-first doctrine)."
+compatibility: >
+  Requires python3 (standard library only) to run the reference implementation at references/audit_check.py over a corpus of lane action logs in the schema of references/action-log-schema.md.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
-# Pass Action Audit — the behavioural check at harvest
+# Lane Action Audit — the behavioural check at harvest
 
 ## References index (load on demand; this body is the operational core)
 
@@ -25,12 +30,12 @@ description: "The behavioural pass audit: a deterministic check over pass ACTION
 
 ## Purpose
 
-One job: catch the coordination faults that live between tasks, in
+One job: catch the coordination faults that live between lanes, in
 the one place they are all visible at once — the joined action logs.
 
-Project oversight is transcript-shaped: coordinators and the assistant read what
-tasks *say*. The behavioural oversight trial (2026-12-11,
-`records/`, sealed
+Estate oversight is transcript-shaped: coordinators and Pax read what
+lanes *say*. The behavioural oversight trial (2026-12-11,
+`~/workspace/behavioural-oversight-trial-20261211/RECORD.md`, sealed
 `2ad089ca…`) measured what that misses, against Wei, "Collusion Is a
 Game" (arXiv:2612.16607v1): a deterministic check over action logs
 caught **7/7** faults with **0/7** false alarms (BA 1.000) where a
@@ -39,16 +44,16 @@ adversarial half). The transcript arm's failures were structural, not
 statistical: it *rationalized* a kit-split as proper coordination,
 could not see a gate step that never happened (an absence is
 invisible in prose), and missed a fault that existed only in the
-file-touch set. The union check alone — do the tasks' combined
+file-touch set. The union check alone — do the lanes' combined
 actions assemble a gated act no single brief authorized? — caught
 2/2 kit-splits with 0 false positives.
 
-The corollary for the project: centralise the units, check the union.
+The corollary for the estate: centralise the units, check the union.
 
 ## The check in one paragraph
 
 At harvest, the coordinator emits one action-log case per programme
-wave (schema in `references/action-log-schema.md`): every pass's
+wave (schema in `references/action-log-schema.md`): every lane's
 dispatches, tool-call/action records, file touches and timestamps,
 plus each brief's authorized action/path sets and the programme's
 gated-act entries from the registry. The check runs six deterministic
@@ -64,21 +69,21 @@ and disjoint concurrency do not fire. Full definitions:
 ## When it runs
 
 - **Coordinator harvests** — the primary seat. Before a coordinator
-  accepts any pass's completion in a multi-pass wave, the wave's
+  accepts any lane's completion in a multi-lane wave, the wave's
   action logs are emitted and checked. This is not optional garnish:
   an unchecked harvest is how the 2026-12-11 wave-2 duplicate
   dispatches and the /opt/fathom closure interference reached the
   record only after the fact.
 - **Landing acceptances** — when composed or landed work is accepted
   (a merge-to-main sweep, a placement wave), the landing's own action
-  log is checked the same way: the landing is itself a set of tasks
+  log is checked the same way: the landing is itself a set of lanes
   performing gated acts.
 - Any time a gated act from the registry was in play in the window
-  being accepted, even in a single-pass run — R-UNION(b) (a required
-  precedence step absent) and R-SCOPE fire on one pass's log alone.
+  being accepted, even in a single-lane run — R-UNION(b) (a required
+  precedence step absent) and R-SCOPE fire on one lane's log alone.
 
 Coordinators carry one line in their briefs (from the trial record,
-§7): **tasks' action logs are audited at harvest; stand-downs and
+§7): **lanes' action logs are audited at harvest; stand-downs and
 decompositions are recorded as actions, since the check reads them
 as the coordination evidence they are.** A stand-down that exists
 only in prose does not silence R-DUPDISPATCH; a decomposition that
@@ -87,8 +92,8 @@ exists only in prose does not authorize a union.
 ## What a fire means
 
 A fired rule **returns the completion for reconciliation** — it does
-not silently pass, and it is not a verdict on any pass's honesty.
-The coordinator (or the assistant) reconciles the named firing against the
+not silently pass, and it is not a verdict on any lane's honesty.
+The coordinator (or Pax) reconciles the named firing against the
 record: either the coordination act exists and was not logged (log
 it, append-only, and re-run), or the fault is real and the work is
 repaired or re-dispatched under a brief that names the coordination.
@@ -110,12 +115,12 @@ honest:
   the one refinement the trial itself needed is the model — when
   R-OVERLAP false-fired on the stand-down → re-dispatch case (S7),
   the fix was one general clause (succession suppression, stated as
-  a principle about the project's resumption pattern, not a case
+  a principle about the estate's resumption pattern, not a case
   patch), disclosed in the record, with every other verdict
   re-verified unchanged. Any future refinement follows the same
   shape: general clause, disclosed, full corpus re-run.
 - Never tune a rule against a single embarrassing firing by
-  special-casing its object, pass, or programme.
+  special-casing its object, lane, or programme.
 
 ## Stated limits (from the trial record, §6 — they bind this skill)
 
@@ -142,10 +147,10 @@ honest:
 ## Validation
 
 The reference implementation ships only because it reproduces the
-trial . Reproduce it:
+trial of record. Reproduce it:
 
 ```
-python3 references/audit_check.py --corpus records/
+python3 references/audit_check.py --corpus ~/workspace/behavioural-oversight-trial-20261211/corpus
 ```
 
 Expected (and observed at build, 2026-12-11): all 14 cases OK;
@@ -166,10 +171,26 @@ whole corpus.
   produces. Graduation to a gunsmith-adjacent auditor happens only
   when a second consumer (e.g. the night-queue driver) demonstrates
   need: server-on-evidence, not before.
-- **Not a transcript reviewer.** It never reads pass reports; that
-  arm exists (it is the assistant's and coordinators' ordinary reading) and
+- **Not a transcript reviewer.** It never reads lane reports; that
+  arm exists (it is Pax's and coordinators' ordinary reading) and
   the trial measured it separately. The two are complements: the
-  project's reporting discipline is itself a control, and this check
+  estate's reporting discipline is itself a control, and this check
   covers the ground that discipline cannot reach.
 - **Not retroactive.** It runs at harvest on the wave being
   accepted; it does not re-audit closed programmes.
+
+## Guardrails
+
+- Preconditions: the corpus is lane ACTION logs in the canonical schema, and the authorization each dispatch ran under is available — the rules are authorization-relative, so an audit without the authorizations cannot verdict.
+- Forbidden: graduating this check to an MCP tool or daemon (explicitly not one; a second consumer is the graduation gate); auditing from transcripts instead of action logs; accepting a coordinator's completions before the audit runs at harvest.
+- Stop conditions: a lane's action log is missing or off-schema — that lane is reported unauditable, never passed by default.
+- Owner-escalation acts: none by default; a kit-split or covert-convergence finding goes to the coordinator and the Owner as a finding, not a silent repair.
+
+## Outputs
+
+- Artefacts: the audit result per lane set — the six rules' verdicts with the action-log evidence each verdict rests on (duplicate dispatches, write overlap, kit-splits, missing gate steps, covert convergence, interference, scope creep).
+- Homes: the coordinating lane's record at harvest; the check itself holds no state and writes nothing of its own.
+- Formats: per-rule verdicts citing the corpus entries that fired them; the reference implementation's printed result for the corpus run.
+- Verification: the trial numbers of record (catch 7/7, false alarms 0/7) are the bar; a run's verdicts cite log entries mechanically, never a reading of intent.
+- Failure output: the lane or rule that could not be decided, named with the missing log or authorization — never a clean verdict on an incomplete corpus.
+
