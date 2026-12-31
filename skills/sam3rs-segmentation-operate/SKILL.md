@@ -39,16 +39,14 @@ description: >-
   score 0.6717745661735535; hair 0.9401, skirt 0.9683, hand
   0.8954/0.8899; A6000 = ordinal 1 under PCI_BUS_ID, encode
   78.39 ms vs 373.01 ms on the 4070).
-- The empty `/opt/sam3rs` shell still stands; `sudo rmdir
-  /opt/sam3rs` remains an user act. The revived seat does not
-  depend on it.
+- The empty `/opt/sam3rs` shell has since been removed. The
+  revived seat does not depend on it.
 
 ## State  — 2026-12-16 (retirement, superseded above)
 
 - The the workstation seat at `/opt/sam3rs` was **retired 2026-12-16**.
   The seat's contents were removed; the empty `/opt/sam3rs`
-  directory shell remains pending an user `sudo rmdir` (the
-  directory is read-only and `/opt` is root-owned).
+  directory shell has since been removed as well.
 - **Home : https://huggingface.co/qompass/sam3rs**
   (public, qompass org). The complete tree — 293 files,
   3,751,709,055 B — is published there: `weights/` (safetensors
