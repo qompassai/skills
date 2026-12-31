@@ -8,11 +8,16 @@ description: >-
   as the pass/fail gate. Use when annotating Lua, setting up LuaLS, or
   gating Lua changes. Trigger keywords: LuaCATS, LuaLS, lua_ls,
   annotations, .luarc.json, diagnostics gate.
+compatibility: >
+  Requires LuaLS (lua-language-server) pinned for the gate — 3.19.x was current at authoring and diagnostics change between minors — a .luarc.json configured per runtime (plain Lua, LuaJIT, Neovim, or LÖVE), and headless lua-language-server --check as the pass/fail gate.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # LuaCATS contracts — annotations and LuaLS as the gate
 
-One job: Lua code in this project carries its contracts in LuaCATS
+One job: Lua code in this estate carries its contracts in LuaCATS
 annotations, and LuaLS (lua-language-server, MIT, LuaLS org) is the
 machine that checks them — in the editor and headlessly. The Tiger
 Style Lua guide (`dev-lua-tiger-style-apply-tiger-style`, guide §24) already requires
@@ -128,7 +133,7 @@ territory; this skill complements it and does not restate it.)
   `.luarc.json` (with `runtime.pluginArgs` for its arguments). The
   plugin hooks the server's own pipeline: text transforms when a
   document is set, node-level hooks while LuaCATS comments are
-  parsed, and require-path resolution. The project uses for a
+  parsed, and require-path resolution. The estate uses for a
   plugin are narrow: teach the server a house require convention,
   or a house annotation shorthand — never business logic.
 - A plugin runs with the language server's privileges, inside
@@ -150,7 +155,7 @@ territory; this skill complements it and does not restate it.)
   manager for anything a gate depends on: the addon manager
   resolves third-party sets (the LÖVE and Neovim definition sets
   among them) at editor time, which is convenient interactively
-  and unreproducible headlessly. A pass gate names the exact
+  and unreproducible headlessly. A lane gate names the exact
   library paths in `.luarc.json`; an interactive session may add
   addons on top, never instead.
 
@@ -169,9 +174,9 @@ territory; this skill complements it and does not restate it.)
   as text; the export is derived, so it is regenerated at release
   time, never edited by hand or committed as a source of truth.
 
-### The gate at pass scale
+### The gate at lane scale
 
-- One tree's `--check` is the unit gate (above). A pass touching
+- One tree's `--check` is the unit gate (above). A lane touching
   several Lua trees runs the same pinned binary per tree, each
   with its own `.luarc.json`, and triages from each tree's
   `check.json` — never from a merged log, and never by lowering a
@@ -194,3 +199,18 @@ territory; this skill complements it and does not restate it.)
 - `dev-lua-tiger-style-apply-tiger-style` — the style standard this skill enforces.
 - `dev-lua-neovim-write-config`, `dev-lua-love2d-build-games` — the two host-API surfaces
   whose definition files this skill wires in.
+
+## Guardrails
+
+- Preconditions: the LuaLS version is pinned for the gate and a .luarc.json exists for the runtime the code targets (plain Lua, LuaJIT, Neovim, or LÖVE) before annotations are judged.
+- Forbidden: weakening annotations to silence a diagnostic (blanket ---@diagnostic disable, any-typed escapes) instead of fixing the contract; claiming a gate pass from an unpinned or editor-only check.
+- Stop conditions: lua-language-server --check cannot run headlessly, the version cannot be pinned, or a diagnostic class cannot be raised without breaking the runtime's config — name it and stop.
+- Owner-escalation acts: changing the estate's annotation standard itself (the Tiger Style Lua guide's §24 requirement) is the Owner's act; this skill operates it, it does not amend it.
+
+## Outputs
+
+- Artefacts: LuaCATS annotations on the code (---@class/---@field/---@param/---@return and kin), the per-runtime .luarc.json, and the headless check result for the gated tree.
+- Homes: annotations in the source files themselves; .luarc.json at the project root it governs; the check log in the calling lane's record.
+- Formats: annotations in the exact forms LuaLS parses; .luarc.json as JSON; the gate as lua-language-server --check output with its exit state.
+- Verification: the headless --check run passes at the pinned version with the gating diagnostics raised, and every exported function and cross-module table shape carries its contract.
+- Failure output: the failing diagnostic named with file and line — never a contract described as gated on an editor-only or partial check.

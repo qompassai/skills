@@ -1,6 +1,10 @@
 ---
 name: dev-lua-moonwalk-debug
-description: 'Debug any Lua work with Moonwalk (the user''s Lua DAP debugger) inside headless Neovim nightly running his latest diver config. Includes the self-improvement loop: fix Moonwalk itself when it is at fault, rebuild, reinstall, and re-run.'
+description: 'Debug any Lua work with Moonwalk (the Owner''s Lua DAP debugger) inside headless Neovim nightly running his latest diver config. Includes the self-improvement loop: fix Moonwalk itself when it is at fault, rebuild, reinstall, and re-run.'
+compatibility: >
+  Requires Moonwalk (the Owner's Lua DAP debugger): its adapter binary at ~/workspace/repos/moonwalk/publish/bin/moonwalk, the harness tree at ~/workspace/moonwalk-live/, a refreshed diver clone, and a Neovim nightly binary resolved before the session — the former tools/neovim-nightly install under the workspace is gone from hatch, so a session stops until a nightly is named. Standalone lua/luac is syntax only.
+metadata:
+  content_label: sfw
 ---
 
 # Moonwalk Debug
@@ -11,14 +15,14 @@ Moonwalk is the default debugger for **all** Lua work: diver modules, test
 suites, debuggees, anything Lua. No ad-hoc print-debugging as a substitute —
 use probe mode (below) instead, so even cheap debugging is captured and
 verifiable. Debug sessions always run the Lua under test inside headless
-Neovim nightly with the user's most up-to-date diver config, so `vim.*` is real
+Neovim nightly with the Owner's most up-to-date diver config, so `vim.*` is real
 and the code under test is the code he will run.
 
 ## Probe mode vs full DAP sessions
 
 Two gears, chosen by the shape of the bug:
 
-- **Probe mode** (`python3 ~/moonwalk-live/probe.py --name NAME
+- **Probe mode** (`python3 ~/workspace/moonwalk-live/probe.py --name NAME
   --snippet '...'` or `--script file.lua`): one-shot headless run under the
   real nightly + current diver config, no DAP adapter involved. Use it when
   the failure boundary is already known — a failing test case, a traceback
@@ -41,7 +45,7 @@ the question.
   diver config loads; the probe runner executes every snippet through a
   generated xpcall/os.exit wrapper, so failures surface as real results
   (exit 1 runtime, 2 load error) with the traceback on stderr.
-- Every run writes a transcript to `~/moonwalk-live/logs/` and
+- Every run writes a transcript to `~/workspace/moonwalk-live/logs/` and
   appends one JSON line to `logs/attestations.jsonl` (timestamp, mode,
   target, result, transcript path). Full DAP sessions attest the same way
   via `SessionLog.save_transcript`.
@@ -51,33 +55,36 @@ the question.
 ## Workflow
 
 1. **Refresh the config first.** Before any session, bring the local diver
-   clone to the user's latest: `~/repos/refresh.sh` (or
-   `git -C ~/repos/diver pull --ff-only`). Never validate against a
+   clone to the Owner's latest: `~/workspace/repos/refresh.sh` (or
+   `git -C ~/workspace/repos/diver pull --ff-only`). Never validate against a
    stale clone. Never disturb a builder's dirty tree — validate against the
    committed HEAD or a clean `git worktree`, never by stashing someone's WIP.
 2. **Run inside Neovim nightly, headless.** The debuggee executes under
-   `~/tools/neovim-nightly/bin/nvim --headless` with the diver repo
-   on the runtimepath. Standalone `lua`/`luac` is for syntax only; behavior is
+   the Neovim nightly binary resolved before the session (`nvim --headless`;
+   the former tools/neovim-nightly install is gone from hatch —
+   stop and name the gap until a nightly binary is in place) with the diver
+   repo on the runtimepath. Standalone `lua`/`luac` is for syntax only; behavior is
    proven under nvim. See `references/debug-session.md` for the session recipe.
 3. **Drive Moonwalk over DAP.** Adapter binary:
-   `~/repos/moonwalk/publish/bin/moonwalk` — **renamed**
+   `~/workspace/repos/moonwalk/publish/bin/moonwalk` — **renamed**
    (corrected 2026-12-01, U-DIVER; verified by light read of both the
-   sandbox tree and the workstation `~/moonwalk/publish/bin/`
-   @ `adf5682`: both contain `moonwalk`, `main.lua` — the workstation also
+   sandbox tree and primo `~/.GH/Qompass/moonwalk/publish/bin/`
+   @ `adf5682`: both contain `moonwalk`, `main.lua` — primo also
    `launcher.so` — and **no `lua-debug` exists in either tree**).
-   Harness: `~/moonwalk-live/dapclient.py` (`Session`),
-   debuggees under `~/moonwalk-live/debuggees/`. Set
+   Harness: `~/workspace/moonwalk-live/dapclient.py` (`Session`),
+   debuggees under `~/workspace/moonwalk-live/debuggees/`. Set
    breakpoints, continue, inspect scopes — assert on variable values,
    not on vibes.
-   **Harness adapter path — LANDED 2026-12-01**:
+   **Harness adapter path — LANDED 2026-12-01** (Owner ruling;
+   supersedes the earlier "remainder, not yet landed" note):
    `dapclient.py:21` and `probe_stream_repro.py:17` now point at
    `publish/bin/moonwalk`, and `restart_autopsy.py`'s pgrep pattern
    matches `moonwalk`. The fix landed as
-   `records/`
-   applied to `~/moonwalk-live/`, and the live DAP
+   `~/workspace/skill-library-audit-20261201/buildout/dapclient-adapter-path.patch`
+   applied to `~/workspace/moonwalk-live/`, and the live DAP
    re-proof PASSED the same evening (driver
-   `~/moonwalk-live/reproof_adapter_path.py`, transcript
-   in `~/moonwalk-live/logs/`, attested). Full DAP
+   `~/workspace/moonwalk-live/reproof_adapter_path.py`, transcript
+   in `~/workspace/moonwalk-live/logs/`, attested). Full DAP
    sessions start as documented; if a future upstream rename breaks
    the path again, the re-proof driver is the regression check.
 4. **Blame order when a session misbehaves.** The 2026-09-27 lesson: a
@@ -88,12 +95,12 @@ the question.
    proven correct does Moonwalk become the suspect.
 5. **Self-improvement loop.** When Moonwalk is genuinely at fault (missed
    breakpoint, wrong values, crash, hang):
-   - Fix it in `~/repos/moonwalk` (tiger-style-lua for Lua,
+   - Fix it in `~/workspace/repos/moonwalk` (tiger-style-lua for Lua,
      tiger-style-c / cpp for the C/C++ core; read the repo's own AGENTS.md).
    - Rebuild via the repo's documented build (`make.lua` / luamake) and
      re-publish the adapter binary so the next session uses the fix.
    - Re-run the debug session that exposed the bug; it must now pass.
-   - Commit locally. The user granted standing authorization to push
+   - Commit locally. The Owner granted standing authorization to push
      **Moonwalk-only** fixes to `qompassai/moonwalk@test` — report the SHA and
      file list every time, never force-push, never bundle unrelated changes.
 6. **Diver-failure rule.** If Moonwalk genuinely fails while validating
@@ -108,7 +115,7 @@ against, breakpoint/variable assertions with PASS/FAIL counts, and — if the
 loop ran — the Moonwalk fix commit SHA and push report. Red is reported red.
 Every probe run ends with: the result (pass/fail/timeout), exit code,
 elapsed time, transcript path, and its attestation line. The progress
-tracker reads `~/moonwalk-live/logs/attestations.jsonl`; if a
+tracker reads `~/workspace/moonwalk-live/logs/attestations.jsonl`; if a
 debugging act isn't in that log, it didn't happen.
 
 ## Operating Rules
@@ -119,10 +126,10 @@ debugging act isn't in that log, it didn't happen.
 3. Moonwalk fixes follow the repo's own build and style rules; the rebuilt
    binary is re-published before the session re-runs.
 4. Pushes are Moonwalk-repo-only and always reported; diver pushes still need
-   the user's per-push confirmation.
+   the Owner's per-push confirmation.
 5. Half the tests adversarial, half validation — including tests that prove
    the Moonwalk fix (a regression probe that failed before, passes after).
-6. Keep `~/moonwalk-live/` harnesses: a session worth running once
+6. Keep `~/workspace/moonwalk-live/` harnesses: a session worth running once
    is worth keeping as a probe script.
 ## Available connectors
 

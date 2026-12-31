@@ -1,29 +1,32 @@
 ---
 name: dev-lua-redteam-attack-code
 description: >-
-  Red-team the user's own Lua: adversarial testing of Lua code,
-  embedded scripting layers, and interpreter hosts the user ships
+  Red-team the Owner's own Lua: adversarial testing of Lua code,
+  embedded scripting layers, and interpreter hosts the Owner ships
   or runs. Covers the Lua threat model (sandbox escapes,
   load/loadstring and bytecode surfaces, debug library and FFI
   reach, hostile metatables, resource exhaustion), the attack
   harness in Lua pentest idiom, and evidence discipline under the
-  project engagement rules. Own systems and written authorization
+  estate engagement rules. Own systems and written authorization
   only. Use when attacking, auditing adversarially, or hardening
-  the user's Lua applications, plugins, or embedded interpreters.
+  the Owner's Lua applications, plugins, or embedded interpreters.
   Trigger keywords: Lua red team, sandbox escape, loadstring,
   LuaJIT FFI abuse, interpreter abuse, embedded Lua security.
+compatibility: >
+  Requires the Owner's own Lua code, embedded scripting layer, or interpreter host — or a system under written authorization for the engagement — the Lua runtime under test in its production environment-table form, and the security-* engagement method family this skill composes. No authorization, no engagement.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# Red-teaming the user's own Lua
+# Red-teaming the Owner's own Lua
 
-One job: attack the Lua the user owns — his applications, his
+One job: attack the Lua the Owner owns — his applications, his
 Neovim plugins, his embedded scripting layers — the way an
 adversary would, so the fences are tested before someone else
 tests them. Sheepdog posture: this is the flock's own fences,
-under the project's engagement rules. **Authorization scope: the
-user's own systems, or systems under written authorization for
+under the estate's engagement rules. **Authorization scope: the
+Owner's own systems, or systems under written authorization for
 the engagement, only.** Engagement method is the `security-*`
 family's (`security-engagement-govern-run`,
 `security-redteam-hackerone-run`, `security-wstg-run-checklist`
@@ -66,14 +69,14 @@ classes that decide most engagements:
 3. **Interpreter abuse as a LOLBin.** A Lua/LuaJIT host on a
    system is a scriptable native-code bridge — FFI resolves
    system APIs at runtime, so they never appear in an import
-   table. Against the user's own hosts, demonstrate the reach
+   table. Against the Owner's own hosts, demonstrate the reach
    (per `dev-lua-pentest-script-engagements`), then hand the
    behaviour to `dev-lua-interpreter-defend-against-abuse`:
    detection is behavioural — credential-store access, memory
    reads, listeners, egress — because signatures structurally
    underperform here.
 4. **Memory analysis.** Cheat Engine-class tooling against the
-   user's own processes (the project's own bridge included):
+   Owner's own processes (the estate's own bridge included):
    what state is readable or writable from outside the process,
    and what that buys an attacker. Defence pair:
    `dev-lua-memory-analysis-defend`.
@@ -101,7 +104,7 @@ classes that decide most engagements:
   before any cure is proposed; the confirmed mechanism is what
   the defence is built against.
 - **Containment:** probes run against a designated target (the
-  user's test host, an isolated seat, a copy of the plugin
+  Owner's test host, an isolated seat, a copy of the plugin
   tree) — never against a live editor session or a production
   store. Probes that load code run with the target's real
   environment table and the engagement's stated bounds.
@@ -153,6 +156,21 @@ tooling only inside the engagement's stated scope.
   produces exploits but no detections, hardenings, or regression
   specs leaves the flock weaker (the probes exist, the fences
   unchanged). Catch: the gate's pairing requirement.
-- **Scope drift** — techniques proven on the user's host get
+- **Scope drift** — techniques proven on the Owner's host get
   pointed at a third-party system "to check". Never: outside
   written authorization there is no engagement.
+
+## Guardrails
+
+- Preconditions: authorization is confirmed first — the Owner's own systems, or written authorization for the engagement — and the target and bounds are stated in the engagement record before any probe runs.
+- Forbidden: probing a third-party system without written authorization; probing with a simplified environment table instead of production's; filing a source-only suspicion as a confirmed finding; leaving a confirmed escape without its defence pairing and regression spec.
+- Stop conditions: authorization is absent or ambiguous, the production environment table cannot be loaded, or a probe's effects cannot be bounded — stop; outside written authorization there is no engagement.
+- Owner-escalation acts: widening scope to a new target or system is the Owner's (or the authorizing owner's) act; adopting a finding's fix into a shipped product follows that product's own route.
+
+## Outputs
+
+- Artefacts: the engagement record: authorization, target, and bounds; per threat-model class, the probe run (or the named reason it does not apply), each confirmed escape as a runnable reproduction, its defence pairing, and its regression spec.
+- Homes: the engagement record in the home the engagement names; reproductions and regression specs with the target's own test tree (dev-lua-testing-write-tests carries the specs).
+- Formats: probes as runnable Lua scripts loaded with the production environment table; findings as a written per-class account pairing reproduction, defence, and spec.
+- Verification: the Gate worked line by line: every in-scope class probed or named not-applicable, every confirmed probe re-run after its fix and observed failing, and the record stating authorization, target, bounds, and results.
+- Failure output: the unprobed class, unreproduced suspicion (labelled a hypothesis), or unpaired finding named — never a class silently skipped or a fix claimed without the re-run.

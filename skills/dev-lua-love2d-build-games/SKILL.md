@@ -7,6 +7,11 @@ description: >-
   packaging and fused distribution. Use when writing, reviewing, or
   packaging LÖVE/love2d Lua. Trigger keywords: LÖVE, love2d, love.load,
   love.update, love.draw, conf.lua, .love file.
+compatibility: >
+  Requires LÖVE 11.5 (the shipped stable taught here; 12.0 APIs are not taught) running Lua 5.1 via LuaJIT, a project folder or .love archive with main.lua and conf.lua at its root, and the Tiger Style Lua guide for style gates. Behaviour is proven under the LÖVE runtime itself, not a substitute runtime.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # LÖVE Lua — 11.5, callback-driven, Tiger Style
@@ -21,10 +26,10 @@ needed). All Lua follows the Tiger Style Lua guide
 constants for capacities — and in a frame loop, "bounded" includes
 per-frame allocation discipline (guide §15, §16).
 
-Note the project already holds diver-side love2d topic skills
+Note the estate already holds diver-side love2d topic skills
 (basics, graphics, audio, physics, input, distribute, platforms,
 scaffold) under the diver repo's `skills/lua/tiger-style-lua/`. This
-skill is the project-level orientation and the version/correctness
+skill is the estate-level orientation and the version/correctness
 contract; reach for those for per-module depth.
 
 ## The model — LÖVE calls you
@@ -106,5 +111,20 @@ contract; reach for those for per-module depth.
 - `dev-lua-luacats-write-contracts` — annotation and LuaLS gating; LÖVE
   trees set `runtime.version = "LuaJIT"` and load LÖVE definitions
   via `workspace.library`.
-- `an external guide`, `game-authoring-author-animation` —
-  project 2D character/animation work that feeds LÖVE titles.
+- `game-authoring-author-cubism-inochi2d`, `game-authoring-author-animation` —
+  estate 2D character/animation work that feeds LÖVE titles.
+
+## Guardrails
+
+- Preconditions: the target is a LÖVE 11.5 project (folder or .love archive) and the runtime version is pinned from conf.lua before any code is written or judged.
+- Forbidden: inventing engine APIs LÖVE does not have (no scene graph, entity system, editor, or UI toolkit exists to call); teaching or using 12.0 APIs; integer division or native bitwise operators in 5.1/LuaJIT code.
+- Stop conditions: the runtime is not 11.5, conf.lua cannot be pinned, or a frame-loop change cannot be bounded — name the gap instead of shipping an unbounded or wrong-version build.
+- Owner-escalation acts: starting an estate title in LÖVE (a host ruling for that title), and republishing or re-binding a project under new names — both are the Owner's acts.
+
+## Outputs
+
+- Artefacts: the LÖVE project code (callbacks, conf.lua, modules) and its packaged form: the .love archive and any fused distribution the brief calls for.
+- Homes: the project folder the brief names (the .love root holds main.lua and conf.lua); packaged artefacts at the paths the brief names.
+- Formats: Lua 5.1-compatible source (LuaJIT bit where needed), 0-1 float colours, sandboxed love.filesystem paths; .love as a zip-shaped archive with the game root at its top level.
+- Verification: the game runs under LÖVE 11.5 with the pinned conf.lua, the callback model exercised (load/update/draw), and the packaged archive launched as shipped — not only the loose folder.
+- Failure output: the failing callback, version mismatch, or packaging step named with its output — never a build described as packaged on a partial pass.

@@ -1,13 +1,16 @@
 ---
 name: dev-lua-luarocks-upload-packages
-description: "Upload and manage LuaRocks packages on luarocks.org using the user's stored API key via the custom.luarocks connector: pack, upload (moonrocks protocol), and verify public listings. Use when asked to publish, upload, or check rocks on luarocks.org."
+description: "Upload and manage LuaRocks packages on luarocks.org using the Owner's stored API key via the custom.luarocks connector: pack, upload (moonrocks protocol), and verify public listings. Use when asked to publish, upload, or check rocks on luarocks.org."
+compatibility: >
+  Requires the custom.luarocks connector with the Owner's stored API key (never a raw key in chat, an env var, or a file), LuaRocks on primo for the pre-upload gate and luarocks pack, authenticated requests to luarocks.org only, and bin/upload.py for the moonrocks two-step upload.
 metadata:
+  content_label: sfw
 ---
 
 # LuaRocks
 
 ## Purpose
-Publish the user's diver-* rocks (and future rocks) to luarocks.org through the authenticated API without ever handling the raw API key.
+Publish the Owner's diver-* rocks (and future rocks) to luarocks.org through the authenticated API without ever handling the raw API key.
 
 ## Tooling
 Add service-specific CLIs under `~/workspace/custom-skills/dev-lua-luarocks-upload-packages/bin/`.
@@ -44,7 +47,7 @@ by the probe.
    Placement history: luarocks.org reads the API key ONLY as a URL path
    segment — `POST /api/1/<key>/upload` (query-param keys are ignored:
    HTML 404). The connector was originally provisioned with query-param
-   placement; the user re-provisioned it with url_path_segment placement on
+   placement; the Owner re-provisioned it with url_path_segment placement on
    2026-10-09. ENCODING FINDING (2026-10-10, the real cause of the
    repeated 401s): the helper `url_with_surrogate_path_segment(...)`
    percent-encodes the surrogate's ':' (`hsurr%3A...`), and Sentinel's
@@ -65,3 +68,11 @@ by the probe.
 2. Restrict authenticated requests to: luarocks.org.
 3. Do not print, log, or persist raw credentials.
 4. If auth is missing or rejected, follow the Auth section rather than asking for a key.
+
+## Outputs
+
+- Artefacts: the uploaded rock on luarocks.org (rockspec plus .src.rock, via the moonrocks two-step) and its verified public listing.
+- Homes: luarocks.org under the Owner's account (the modules page for the package); the upload record in the calling lane's record.
+- Formats: a packed .src.rock from the repo-root layout (luarocks pack <group>/<spec>), uploaded with bin/upload.py <rockspec> <src.rock> — rockspec first, then the rock file against the returned version id.
+- Verification: the pre-upload gate already passed on primo, then after upload the modules page returns 200 and luarocks search finds the package in the live manifest — probed for this one rock before any batch.
+- Failure output: the failing gate, pack, upload, or verification step named with its response — never a rock described as published on an unverified listing.

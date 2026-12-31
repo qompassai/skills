@@ -2,13 +2,18 @@
 name: dev-lua-luarocks-manage-lifecycle
 description: >-
   Make, update, test, and validate Lua rocks before publishing:
-  rockspec authoring in the project layout, the luarocks make
+  rockspec authoring in the estate layout, the luarocks make
   loop, version-and-revision bump discipline, the busted route
   through luarocks test, and the four-gate validation stack
   (lint, LuaLS, StyLua, clean-tree install). Use when creating,
   changing, or bumping a rock, or preparing one for release.
   Trigger keywords: rockspec, luarocks make, luarocks test,
   luarocks lint, busted.
+compatibility: >
+  Requires LuaRocks with the estate layout (working home qompassai/Diver under luarocks/, publishing source of record qompassai/luarocks), busted through luarocks test, and the four-gate validation stack: luarocks lint, LuaLS, StyLua, and a clean-tree install. Publishing itself is the companion upload skill's route, not this one.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # LuaRocks lifecycle — make, update, test, validate
@@ -19,19 +24,19 @@ release-shaped. Publishing itself (pack, moonrocks upload, public
 verification) is the `luarocks` skill's route, through the
 `custom.luarocks` connector; this skill ends where that one
 begins, and hands over a rock that has passed every gate below.
-It is the Lua analogue of what `an external guide` is for Rust
+It is the Lua analogue of what `dev-rust-cargo-publish-crates` is for Rust
 crates — except the crates skill covers the publish act itself,
 while here the publish act already had a home and the missing
 half was the lifecycle in front of it.
 
-## The project layout ()
+## The estate layout (of record)
 
 - Working home for the diver-* rocks is `qompassai/Diver` under
-  `luarocks/`; the publishing source stays
+  `luarocks/`; the publishing source of record stays
   `qompassai/luarocks`, and published rockspecs bind to it by
   name (`source.url = git+https://github.com/qompassai/luarocks.git`).
   Develop in Diver's tree; never "fix" a rockspec's source to the
-  working home — republishing under new bindings is an user act.
+  working home — republishing under new bindings is an Owner act.
 - Rockspecs sit at `<group>/<spec>` from the repo root and use
   `source.dir = 'luarocks/<group>'` (the git-clone layout). A
   plain `'<group>'` dir works under `luarocks make` and then
@@ -94,7 +99,7 @@ half was the lifecycle in front of it.
   file at the tree root (helpers, pattern, lua path), written to
   the Tiger Style Lua guide's testing section (§28): half
   validation, half adversarial, every gate with a falsifier.
-- For Neovim-carried rocks the project's existing gate pattern is
+- For Neovim-carried rocks the estate's existing gate pattern is
   the floor: every declared module required in bare
   `nvim -u NONE`, in a fresh scratch tree, installed in dependency
   order (the `luarocks` skill's gate-first step states the same
@@ -128,17 +133,32 @@ upload through the connector, probe one rock, verify the public
 listing — is the `luarocks` skill, unchanged. This skill's
 deliverable to it: the rockspec path, the version, and the four
 gate results, recorded. When the lifecycle verbs themselves are
-wanted as MCP tools and tasks, `an external guide` is
+wanted as MCP tools and tasks, `ai-mcp-mcp-tool-async-serve-luarocks-lifecycle` is
 the composition that wraps this procedure.
 
 ## Companions
 
-- `luarocks` — the publish route  (pack, upload, verify).
+- `luarocks` — the publish route of record (pack, upload, verify).
 - `dev-lua-luacats-write-contracts`, `dev-lua-stylua-format` — gates 2
   and 3 of the validation stack.
 - `dev-lua-tiger-style-apply-tiger-style` — the style the rockspec and the code
   are written to.
-- `an external guide` — this lifecycle served as MCP
+- `ai-mcp-mcp-tool-async-serve-luarocks-lifecycle` — this lifecycle served as MCP
   tools and tasks.
-- `an external guide` — the Rust analogue; the authorization
+- `dev-rust-cargo-publish-crates` — the Rust analogue; the authorization
   discipline for the publish act is shared with it in spirit.
+
+## Guardrails
+
+- Preconditions: the rock lives in the estate layout (working home qompassai/Diver under luarocks/) and its rockspec binds to the publishing source of record before any make/test loop starts.
+- Forbidden: fixing a rockspec's source to the working home; publishing from this skill (pack, upload, and public verification are the companion upload skill's route); bumping a version without its revision discipline.
+- Stop conditions: any of the four validation gates fails (lint, LuaLS, StyLua, clean-tree install) — the rock is not release-shaped and does not hand off.
+- Owner-escalation acts: republishing under new bindings or a new name is an Owner act; the hand-off to publishing follows the Owner's release call.
+
+## Outputs
+
+- Artefacts: the authored or updated rockspec, the rock built and tested through the make loop, and the four-gate validation record that proves it release-shaped.
+- Homes: rockspecs at <group>/<spec> from the Diver repo root with source.dir = 'luarocks/<group>'; the validation record in the calling lane's record.
+- Formats: rockspec in the estate layout; tests through busted via luarocks test; the validation stack run in its stated order (lint, LuaLS, StyLua, clean-tree install).
+- Verification: all four gates pass in order and the clean-tree install succeeds from a fresh tree — the hand-off names the gate outputs, not a summary claim.
+- Failure output: the failing gate named with its output and the rock held from hand-off — never a rock described as release-shaped on a partial stack.

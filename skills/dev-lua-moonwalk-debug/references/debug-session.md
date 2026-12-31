@@ -1,19 +1,19 @@
 # Debug session recipe
 
 Concrete mechanics for a Moonwalk session. Adapt the existing probes in
-`~/moonwalk-live/` rather than inventing new scaffolding.
+`~/workspace/moonwalk-live/` rather than inventing new scaffolding.
 
 ## Pieces
 
-- Adapter: `~/repos/moonwalk/publish/bin/moonwalk` (renamed
+- Adapter: `~/workspace/repos/moonwalk/publish/bin/moonwalk` (renamed
   from `lua-debug`, which no longer exists in either tree — corrected
-  2026-12-01, U-DIVER; rebuilt from `~/repos/moonwalk` via
+  2026-12-01, U-DIVER; rebuilt from `~/workspace/repos/moonwalk` via
   `make.lua` / luamake, then re-published).
-- DAP client: `~/moonwalk-live/dapclient.py` — `Session(log, port)`
+- DAP client: `~/workspace/moonwalk-live/dapclient.py` — `Session(log, port)`
   speaks DAP Content-Length framing over the adapter's stdio.
-- Existing probes: `~/moonwalk-live/probe_*.py` — copy the newest
+- Existing probes: `~/workspace/moonwalk-live/probe_*.py` — copy the newest
   one as a template.
-- Debuggees: `~/moonwalk-live/debuggees/` — small Lua programs that
+- Debuggees: `~/workspace/moonwalk-live/debuggees/` — small Lua programs that
   `require` the real diver module under test and exercise it.
 
 ## Session shape (attach flow — the only working nvim mechanism)
@@ -26,8 +26,8 @@ the adapter in listen mode itself, the probe connects to it.
 ```python
 from session import Session, SessionLog
 
-TARGET = "/home/the authoring machine/workspace/repos/diver/lua/<module>/init.lua"
-PROG = "/home/the authoring machine/workspace/moonwalk-live/debuggees/<name>.lua"
+TARGET = "/home/hatch/workspace/repos/diver/lua/<module>/init.lua"
+PROG = "/home/hatch/workspace/moonwalk-live/debuggees/<name>.lua"
 
 log = SessionLog("<name>")
 with Session(log, <port>) as s:
@@ -77,9 +77,9 @@ The debuggee must execute inside headless nvim nightly with diver on the
 runtimepath, so `vim.*` calls in the module under test are real:
 
 ```sh
-~/tools/neovim-nightly/bin/nvim --headless --clean \
-  --cmd "set runtimepath+=/home/the authoring machine/workspace/repos/diver" \
-  -l /home/the authoring machine/workspace/moonwalk-live/debuggees/<name>.lua
+nvim --headless --clean \
+  --cmd "set runtimepath+=/home/hatch/workspace/repos/diver" \
+  -l /home/hatch/workspace/moonwalk-live/debuggees/<name>.lua
 ```
 
 (`-l` runs a Lua script; `--clean` keeps the nightly's own defaults while the
@@ -99,7 +99,7 @@ Run the debuggee standalone with the exact command above and assert:
 
 ## Rebuild / re-publish after a Moonwalk fix
 
-1. Fix in `~/repos/moonwalk` per its AGENTS.md and the applicable
+1. Fix in `~/workspace/repos/moonwalk` per its AGENTS.md and the applicable
    tiger-style skill.
 2. Rebuild with the repo's documented entry point (`make.lua` via luamake).
 3. Re-publish so `publish/bin/moonwalk` is the fresh binary.

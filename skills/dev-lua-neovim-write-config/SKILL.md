@@ -10,13 +10,18 @@ description: >-
   plugins, or adding, moving, or shelving keymaps. Trigger keywords:
   Neovim Lua, init.lua, vim.api, vim.keymap, leader, blank buffer,
   autocmd, vim.pack, lua_ls.
+compatibility: >
+  Requires Neovim on the 0.14-dev line (the estate runs v0.14.0-dev; the documented surface taught is the cumulative 0.11-0.13 line), Lua 5.1 via LuaJIT, a config home with init.lua at stdpath('config') and modules under lua/, and headless nvim (-l / --headless) for testing. LuaLS annotations follow the LuaCATS companion skill.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # Neovim Lua — the 0.14-dev surface, taught honestly
 
 One job: Neovim Lua written against what is actually documented and
 shipped, in Tiger Style (`dev-lua-tiger-style-apply-tiger-style`, guide §26). The
-project runs Neovim v0.14.0-dev. Read this caveat before anything
+estate runs Neovim v0.14.0-dev. Read this caveat before anything
 else: **0.14's own news and deprecations pages are still `todo`
 placeholders** (checked 2026-12-18; current stable is 0.13). So this
 skill teaches the cumulative documented 0.11–0.13 surface a 0.14-dev
@@ -63,7 +68,7 @@ Lua change.
 
 - Validation: `vim.validate` in its **new positional signature**
   (0.11+) — the old table-per-argument form is legacy idiom; the
-  project's 0.14 audit already burned a task on stale forms.
+  estate's 0.14 audit already burned a lane on stale forms.
 
 - LSP: define with `vim.lsp.config()`, activate with
   `vim.lsp.enable()`; configs are also discovered from
@@ -80,7 +85,7 @@ Lua change.
 - Processes: `vim.system` with an argv array, never a shell string
   (guide §18, §20). Since 0.13, `SystemObj:wait()` accepts a
   predicate, and stop escalates SIGTERM → SIGKILL after 2 s. Note
-  the project trap in TOOLS.md: `SystemObj:wait()` can return nil
+  the estate trap in TOOLS.md: `SystemObj:wait()` can return nil
   under load — guard every `:wait()` result.
 
 ## Keymap scope — the blank buffer is the test
@@ -143,8 +148,8 @@ gating project, and report that matrix with the change.
   `nvim --headless` for RPC/stdio-driven runs; `nvim --clean` is the
   fresh-install reproducer baseline.
 
-- Neovim core ships **no Lua test framework**. The project's busted
-  route (lua5.1 `busted` CLI via `scripts/run-specs.sh` on the workstation —
+- Neovim core ships **no Lua test framework**. The estate's busted
+  route (lua5.1 `busted` CLI via `scripts/run-specs.sh` on primo —
   see TOOLS.md) is a community tool wired into diver, not a builtin;
   never present it as one, and never run specs through
   `nvim --headless -c "lua require('busted.runner')"`.
@@ -159,15 +164,30 @@ gating project, and report that matrix with the change.
 This skill has no detail files. Companion skills, open with
 `muse.read` when their subject is in play:
 
-- `skills/dev-lua-tiger-style-apply-tiger-style/SKILL.md` — the
+- `~/workspace/custom-skills/dev-lua-tiger-style-apply-tiger-style/SKILL.md` — the
   governing style; open before writing or reviewing config Lua
   (§26 is this skill's checklist source).
-- `skills/dev-lua-luacats-write-contracts/SKILL.md` —
+- `~/workspace/custom-skills/dev-lua-luacats-write-contracts/SKILL.md` —
   LuaLS setup and gating; open when wiring or gating the config
   tree's language server.
-- `skills/diver-docs-query/SKILL.md` — versioned
+- `~/workspace/custom-skills/diver-docs-query/SKILL.md` — versioned
   language-reference lookup; open before fetching any language
   documentation from the network.
-- `skills/diver-lsp-regenerate-configs/SKILL.md` —
+- `~/workspace/custom-skills/diver-lsp-regenerate-configs/SKILL.md` —
   diver LSP config regeneration; open when adding code actions to a
   diver `lsp/<server>_ls.lua` config.
+
+## Guardrails
+
+- Preconditions: the target is the estate's Neovim line (0.14-dev; documented surface 0.11-0.13) and the config shape is init.lua plus lua/ modules before any code is written.
+- Forbidden: presenting a roadmap item as current idiom (the planned vim.o-over-vim.opt soft-deprecation, ui2-by-default); carrying both init.lua and init.vim; buffer-unsafe keymaps that fire in the blank buffer or the wrong scope.
+- Stop conditions: a claimed 0.14-specific Lua change cannot be re-checked against news-0.14, or a change cannot be tested headlessly — it is labelled untested instead of shipped as proven.
+- Owner-escalation acts: changing diver's own config conventions or shelving/moving the Owner's keymaps wholesale is the Owner's act; per-change work follows his validation route.
+
+## Outputs
+
+- Artefacts: Neovim Lua config code: init.lua and lua/ modules, keymaps with desc and declared scope, augrouped autocmds, native vim.lsp.config/enable wiring, and the headless test result.
+- Homes: the config home (init.lua at stdpath('config'), modules under lua/) or the plugin tree the brief names; test output in the calling lane's record.
+- Formats: Lua 5.1 (LuaJIT) source in diver idiom; tests as headless nvim runs (nvim -l / --headless) with their output quoted.
+- Verification: the blank-buffer test passes for every keymap (scope proven, not assumed), startup is clean headlessly, and each deprecation claim traces to the official page it was checked against.
+- Failure output: the failing startup, keymap-scope, or test result named with its output — never config described as working on an untested tree.

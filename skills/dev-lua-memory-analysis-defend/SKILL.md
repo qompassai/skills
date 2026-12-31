@@ -8,12 +8,17 @@ description: >-
   channels. Use when protecting software you ship or systems you
   oversee. Trigger keywords: anti-cheat, DBVM detection, injection
   detection, hardware breakpoints, memory tampering, EDR.
+compatibility: >
+  Applies to software the reader ships or systems they oversee, on platforms where process-handle, injection, debug-register, and memory-protection telemetry is observable (EDR-class tooling). The surfaces named are Cheat Engine-class specific (including DBVM/DBK); other memory-tooling classes need their own surfaces derived.
+metadata:
+  origin_lane: lua-skills-set-20261218
+  content_label: sfw
 ---
 
 # Defence — memory-analysis tooling (Cheat Engine class)
 
 The defence pair for `ai-mcp-mcp-skill-over-mcp-async-drive-cheatengine`. The same bridge
-the project uses for reverse engineering is, pointed at software
+the estate uses for reverse engineering is, pointed at software
 you ship or systems you defend, the canonical memory-tampering
 toolkit. Defend in layers, and be honest about which layer each
 technique actually reaches.
@@ -103,3 +108,18 @@ finding and let platform controls carry it.
   signature discipline shared across this set.
 - `dev-lua-autonomous-agent-defend` — governing agent-driven
   tooling on your network generally.
+
+## Guardrails
+
+- Preconditions: the work is defence of software the reader ships or systems they oversee, and each technique is assigned to the layer it actually reaches before a countermeasure is claimed.
+- Forbidden: using the detection surfaces offensively against systems the reader does not oversee; claiming a user-mode control stops a kernel/hypervisor-class (DBVM/DBK) technique; shipping a detection with no false-positive budget.
+- Stop conditions: a technique's surface is not observable on the target platform, or a countermeasure cannot be verified against the real tool — the gap is named, not papered over.
+- Owner-escalation acts: weakening a shipped product's own protections, or pointing the estate's analysis bridges at third-party software, is the Owner's call, never this skill's.
+
+## Outputs
+
+- Artefacts: the defence design: per technique class, its detection surfaces, the hardening applied (including to the analysis channels themselves), and the verification result for each layer.
+- Homes: the calling lane's record; hardening changes in the shipped software's own tree under its own review route.
+- Formats: a written per-class account (user-mode access, injection, hardware breakpoints, hypervisor/kernel) naming surface, control, and evidence; detections as telemetry queries or code in the product's own idiom.
+- Verification: each control was exercised against the real Cheat Engine-class technique it names, and its layer (user/kernel/hypervisor) stated — a control verified only by reading is labelled unverified.
+- Failure output: the technique class with no working surface or control named plainly — never a defence described as layered where a layer is missing.

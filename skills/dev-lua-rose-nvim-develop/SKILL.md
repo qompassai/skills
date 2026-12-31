@@ -1,6 +1,10 @@
 ---
 name: dev-lua-rose-nvim-develop
-description: 'Work on the user''s rose.nvim plugin: local in-Neovim AI chat and bounded planner→coder→validation→reviewer workflows, Ollama backend, MCP/flow integration. Use when editing rose.nvim Lua, config, docs, or tests, or when debugging the rose↔flow link.'
+description: 'Work on the Owner''s rose.nvim plugin: local in-Neovim AI chat and bounded planner→coder→validation→reviewer workflows, Ollama backend, MCP/flow integration. Use when editing rose.nvim Lua, config, docs, or tests, or when debugging the rose↔flow link.'
+compatibility: >
+  Requires Neovim 0.13 nightly (rose.nvim's primary target; native mode needs no Plenary, plugin manager, or build step), the rose tree being edited named before editing (in-diver lua/ai/rose/, the Rust serving tree, or the standalone clone), and Flow over MCP stdio for the rose-to-flow link.
+metadata:
+  content_label: sfw
 ---
 
 # rose.nvim
@@ -16,34 +20,34 @@ calls back into Rose's native editor tools over a private Neovim socket.
 
 Rose no longer lives only in the standalone plugin clone. Three homes:
 
-1. **In-diver module — `lua/ai/rose/` inside Diver** (the workstation
-   `~/Diver` @ `63bc481b`). This is the "rose.nvim in-diver
+1. **In-diver module — `lua/ai/rose/` inside Diver** (primo
+   `~/.GH/Qompass/Diver` @ `63bc481b`). This is the "rose.nvim in-diver
    module" MEMORY.md names, and where rose↔diver integration work
    actually lands. Core modules verified at the pin: `agent`,
    `backend`, `bridge`, `commands`, `config`, `flow`, `http`, `init`,
    `mcp`, `model` (the tree carries further files beside these).
-2. **Rust serving tree — the workstation `~/rose`** @ `9ff29677`
+2. **Rust serving tree — primo `~/.GH/Qompass/rose`** @ `9ff29677`
    (2026-11-27, llama.cpp b11556): the serving backend, separate from
    both Lua trees.
-3. **Standalone plugin clone** — `~/repos/rose.nvim`
-   (sandbox HEAD `f2de502`, 2026-09-30; the workstation mirror `2c75128`,
+3. **Standalone plugin clone** — `~/workspace/repos/rose.nvim`
+   (sandbox HEAD `f2de502`, 2026-09-30; primo mirror `2c75128`,
    2026-10-04). Both clones are old; the architecture list below
-   describes this tree, verified 10/10 against the workstation rose.nvim at the
+   describes this tree, verified 10/10 against primo rose.nvim at the
    pin.
 
 **Route-5 pilot (2026-11-27 shape decision, `memory/2026-11-27.md`):**
 rose's protocol future is **gRPC-primary, package `rose.core.v1`** —
 a versioned protobuf contract, with "diver via sidecar (rose.nvim
-folded in, no separate item)". A rose pass briefed without this does
+folded in, no separate item)". A rose lane briefed without this does
 not know the pilot exists; check its current state before designing
 any new rose wire surface.
 
 ## Repo location (standalone clone)
 
-Live shallow clone at `~/repos/rose.nvim`. Refresh before work:
+Live shallow clone at `~/workspace/repos/rose.nvim`. Refresh before work:
 
 ```sh
-git -C ~/repos/rose.nvim pull --ff-only
+git -C ~/workspace/repos/rose.nvim pull --ff-only
 ```
 
 ## Before editing
@@ -74,9 +78,9 @@ authoritative and stricter than general guidance. Essentials:
     line, no shell/LSP framing/plugins. **Era note (U-DIVER, 2026-12-01):**
     this client already moved to discover-first (the standalone clone's
     HEAD commit, 2026-09-30: "probe server/discover first, fall back to
-    legacy initialize") — the prerequisite step for the  flip.
-    The collection ruling ( 2026-10-27) is rmcp + **modern-era ONLY
-    (`2026-07-28`)** for Rust project MCPs, with the rose/diver Lua
+    legacy initialize") — the prerequisite step for the D-113 flip.
+    The fleet ruling (D-113, 2026-10-27) is rmcp + **modern-era ONLY
+    (`2026-07-28`)** for Rust estate MCPs, with the rose/diver Lua
     clients gaining modern-era support first; phlow's Rust
     `phlow-mcp` is that target now, **not** the legacy Python
     `flow/mcp.py` version set. Diver's client already stamps
@@ -94,9 +98,24 @@ claim the repo's gates passed.
 
 ## Output contract
 
-Surgical diffs against the clone. Deliver files/diffs; never push to the user's
+Surgical diffs against the clone. Deliver files/diffs; never push to the Owner's
 repos without explicit confirmation.
 ## Available connectors
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: the rose tree being edited is named before editing (in-diver lua/ai/rose/, the Rust serving tree, or the standalone clone) and its current state checked — a lane briefed without the Route-5 pilot's state does not design protocol work.
+- Forbidden: pushing to the Owner's repos without explicit confirmation; adding a Plenary, plugin-manager, or build-step dependency to native mode; presenting a stub-vim session as validation of rose's editor behaviour.
+- Stop conditions: the tree's identity or pin cannot be verified, the rose-to-flow link cannot be exercised, or a change cannot be validated in this environment — it is labelled untested and stops there.
+- Owner-escalation acts: repo creation, pushes, and any change to rose's protocol future (the gRPC-primary Route-5 shape) are the Owner's acts.
+
+## Outputs
+
+- Artefacts: surgical diffs against the named rose clone: the Lua/config/docs/tests changed, the validation result in this environment, and the rose-to-flow link state where the change touches it.
+- Homes: the named rose tree itself; the change record in the calling lane's record. Files and diffs are delivered; nothing is pushed without explicit confirmation.
+- Formats: native Neovim Lua (vim.system-based, require("rose").setup(opts)) in the tree's own idiom; diffs as the delivery form.
+- Verification: the change loads in Neovim 0.13 nightly against the real tree, its tests or headless checks run and quoted, and any flow-link claim was exercised over MCP stdio — not inferred from code reading.
+- Failure output: the failing load, test, or link check named with its output — never a diff described as validated on an unrun tree.

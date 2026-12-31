@@ -8,23 +8,34 @@ description: >-
   graphics-state, module-loading, and save-location failures. Use for
   LÖVE oracle, study, interoperability, or reproduction work involving
   main.lua, conf.lua, love.* callbacks, or a .love archive. This is
-  not the project's general LÖVE authoring guide and does not make
-  LÖVE a project product engine.
+  not the estate's general LÖVE authoring guide and does not make
+  LÖVE an estate product engine.
+compatibility: >
+  Requires a LÖVE 11.x artefact (project folder or .love archive whose conf.lua pins its target version) and the matching LÖVE runtime to run finite deterministic probes. LÖVE is an oracle, study, and interop endpoint only; starting an estate title in LÖVE requires the Owner's host ruling for that title and mechanism.
+metadata:
+  origin_lane: skills-sh-intake-20261218
+  content_label: sfw
+  source: >-
+    Clean-room estate adaptation of concepts evaluated from
+    gamedev-skills/awesome-gamedev-agent-skills love2d-core,
+    Apache License 2.0, on 2026-12-18. The procedures are rewritten
+    for the estate and subordinated to dev-lua-love2d-build-games; no source
+    example or reference file is reproduced.
 ---
 
 # LÖVE Core — oracle checks and deterministic runtime probes
 
-## Position in the project
+## Position in the estate
 
-LÖVE is a third-party Lua framework. Under the project's native-tooling
+LÖVE is a third-party Lua framework. Under the estate's native-tooling
 doctrine it is an **oracle, study target, and interoperability
-endpoint**, not the home for a new project product. Use this skill to
+endpoint**, not the home for a new estate product. Use this skill to
 inspect, reproduce, compare, or extract reliable behaviour from an
 external LÖVE artefact. A separately commissioned existing LÖVE
-project may also use it for maintenance. Starting a project title in
-LÖVE requires the user's host ruling for that title and mechanism.
+project may also use it for maintenance. Starting an estate title in
+LÖVE requires the Owner's host ruling for that title and mechanism.
 
-`dev-lua-love2d-build-games` remains the project's general LÖVE orientation: the
+`dev-lua-love2d-build-games` remains the estate's general LÖVE orientation: the
 callback model, module inventory, `conf.lua`, sandboxed filesystem,
 colours, packaging, and distribution. This companion adds the narrower
 operational discipline that the evaluated source demonstrated well:
@@ -151,7 +162,7 @@ order, scale, and camera rounding have been separated.
 | A held key behaves like a single press, or the reverse | Separate event callbacks, polling, and key-repeat state before changing input code. |
 | A scripted run hangs on an error | Determine whether the interactive error handler is waiting; make the probe path report text and exit status. |
 
-Follow the project bug law: reproduce first, state falsifiable
+Follow the estate bug law: reproduce first, state falsifiable
 hypotheses, instrument one variable at a time, fix the confirmed
 cause, and rerun the same probe. A plausible LÖVE idiom is not a
 confirmed cause.
@@ -172,10 +183,25 @@ Report:
 
 ## Companions
 
-- `dev-lua-love2d-build-games` — general project LÖVE orientation and packaging.
-- `engineering-apply-workflows` — feedback-loop diagnosis, TDD at
+- `dev-lua-love2d-build-games` — general estate LÖVE orientation and packaging.
+- `fleet-engineering-apply-workflows` — feedback-loop diagnosis, TDD at
   seams, and two-axis review.
 - `dev-lua-luacats-write-contracts` — LuaCATS and LuaLS gating.
 - `dev-lua-tiger-style-apply-tiger-style` — governing Lua style.
 - `game-engine-capture-traps` — deterministic capture discipline for
   engine artefacts.
+
+## Guardrails
+
+- Preconditions: the artefact is an external LÖVE 11.x project or .love archive, its target version is pinned from conf.lua first, and the work is classified (oracle, study, interop, or reproduction) before behaviour is touched.
+- Forbidden: authoring estate products in LÖVE under this skill; changing the artefact's behaviour to make a probe pass; presenting a simplified substitute runtime's behaviour as the artefact's.
+- Stop conditions: the version cannot be pinned, the probe cannot be made finite and deterministic, or a symptom cannot be reproduced — the evaluation reports the gap instead of a verdict.
+- Owner-escalation acts: starting an estate title in LÖVE requires the Owner's host ruling for that title and mechanism; adopting the artefact into the estate is likewise the Owner's act.
+
+## Outputs
+
+- Artefacts: the evaluation report: classification, static-audit findings, the finite deterministic probe and its result, fixed-step simulation findings where used, and symptom-led diagnoses with their evidence.
+- Homes: the calling lane's record; probe scripts and logs kept with the evaluation's evidence, not in the artefact under study.
+- Formats: a written report naming artefact, pinned version, probe, and result per finding; probes as runnable Lua scripts with fixed-step parameters stated.
+- Verification: every reported behaviour was observed in a probe run against the pinned runtime, and each diagnosis traces to a reproduced symptom — untested items are labelled hypotheses.
+- Failure output: the unreproduced symptom or unpinnable version named with what was tried — never a diagnosis asserted from source reading alone.

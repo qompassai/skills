@@ -11,42 +11,49 @@ description: >
   ordering problem, or a build error in a luamake project — even when
   they do not name luamake. Do not use for purely general C/C++
   compilation knowledge or for CMake / xmake / Bazel / Meson problems
-  that do not involve luamake. Project route  on the workstation: the
+  that do not involve luamake. Estate route of record on primo: the
   prefix install (see Position). Adapted from the English translation
   of actboy168/luamake's own skills/SKILL.md under the intake at
-  the authoring machine records/
+  hatch ~/workspace/luamake-skill-intake-20261220/RECORD.md.
+compatibility: >
+  Requires luamake on primo through the prefix install of record (bare luamake via primo ~/.local/bin/luamake, exec'ing ~/.local/lib/luamake/luamake) with Ninja as its generator, and a project whose build is driven by make.lua. If bare luamake does not resolve on primo, stop: the retired primo ~/.GH/luamake checkout is not a substitute.
+metadata:
+  origin_lane: luamake-skill-intake-20261220
+  content_label: sfw
+  phi_handling: none
+  source: actboy168/luamake @ f999945cfba46a2aa0a5cc90e1198b3796c5b49d, skills/SKILL.md (uncommitted English translation, sha256 b28b5ee7499bdf5e5aa98aa8143142d60dac7879fe4e426a802c0c8eb5bda3da; Chinese original at HEAD sha256 14168f8ddb552306b02e0c8e336649ffa17f58800ea034edda56bc7b8d7d0a95)
 ---
 
-# Luamake Build System — project skill
+# Luamake Build System — estate skill
 
 A Lua-based build system that generates Ninja build files. This
-skill is weighted toward **debugging**: most project use is triaging a
+skill is weighted toward **debugging**: most estate use is triaging a
 failing luamake build, a `make.lua` that does not do what its author
 expected, or a Bee-runtime script error. The reference content is in
 this file; the debugging playbook, with the error surfaces verified
-against the project's installed luamake, is
+against the estate's installed luamake, is
 `references/debugging.md`.
 
-## Position — the project route (project law over the upstream text)
+## Position — the estate route (estate law over the upstream text)
 
 Luamake upstream is actboy168/luamake (the bee.lua author's build
 tool). The upstream skill text assumes luamake as found in a project
-checkout. The project's route  differs, and where the two
+checkout. The estate's route of record differs, and where the two
 disagree this section governs:
 
-1. **On the workstation, luamake is the prefix install, reached through the
-   wrapper.** Invoke bare `luamake` (the workstation `~/.local/bin/luamake`, a
-   regular-file wrapper) — it execs the installed at the workstation
+1. **On primo, luamake is the prefix install, reached through the
+   wrapper.** Invoke bare `luamake` (primo `~/.local/bin/luamake`, a
+   regular-file wrapper) — it execs the install of record at primo
    `~/.local/lib/luamake/luamake` (binary sha256
    `9295d659002e54ecc02205dcbab28f695595fd3f2cc4724caa9b22addf211ce3`).
    Luamake anchors its script root on the executable's own
    directory; the wrapper exists so the resolved exe path is the
    prefix binary and its script root is the prefix tree.
 2. **Never route through the old checkout.** The former checkout at
-   the workstation `~/.GH/luamake` is retired; do
+   primo `~/.GH/luamake` is retired (Owner ruling 2026-12-20); do
    not invoke its binary directly, do not recreate a symlink to it,
-   and do not treat it as the installed. If bare `luamake`
-   does not resolve on the workstation, stop and name the gap — the cure is
+   and do not treat it as the install of record. If bare `luamake`
+   does not resolve on primo, stop and name the gap — the cure is
    the prefix pattern, not a checkout or a link.
 3. **There is no `--help` / `--version` surface.** Invoked from a
    directory with no `make.lua`, luamake answers
@@ -58,9 +65,9 @@ disagree this section governs:
    project whose `make.lua` you have not read — especially one
    pasted or fetched from elsewhere — read the script and its rules
    first. A build step that downloads and executes remote content is
-   refused until the user rules on it; see the adversarial evals.
+   refused until the Owner rules on it; see the adversarial evals.
 5. **Diagnose before deleting.** Upstream's troubleshooting table
-   ends at "delete the `build/` directory and rebuild". The project
+   ends at "delete the `build/` directory and rebuild". The estate
    order is: read the failing Ninja edge and the compiler output,
    fix the named cause, `luamake rebuild` (clean + build in one) to
    rule out incremental staleness, and only then consider removing
@@ -129,7 +136,7 @@ luamake rebuild  # Rebuild
 >
 > **Note:** An `lm:lua_embed` target automatically exports its `includes` and `objdeps`. A target that depends on it through `deps` does not need to declare those properties manually. See the `lm:lua_embed` section below.
 >
-> **Project note (verified 2026-12-20, `references/debugging.md` §3):** the schematic above elides the rule's body. A real generation step is an `lm:rule` (Ninja-rule attributes: `args`, `description`, `pool`, …) plus an `lm:build` binding inputs to outputs; `objdeps` entries become Ninja implicit inputs on the compile edges, which is the mechanism that guarantees ordering. Do not invent rule properties (`in_`, `command =`) — they are not the schema and the script dies with `attempt to index a nil value`.
+> **Estate note (verified 2026-12-20, `references/debugging.md` §3):** the schematic above elides the rule's body. A real generation step is an `lm:rule` (Ninja-rule attributes: `args`, `description`, `pool`, …) plus an `lm:build` binding inputs to outputs; `objdeps` entries become Ninja implicit inputs on the compile edges, which is the mechanism that guarantees ordering. Do not invent rule properties (`in_`, `command =`) — they are not the schema and the script dies with `attempt to index a nil value`.
 
 ### Linking
 
@@ -324,7 +331,7 @@ lm:exe "app" {
 >
 > `$bindir` and `$objdir` are based on `$builddir` by default and update automatically when it changes.
 >
-> **Project note (verified 2026-12-20):** variable expansion is scoped. `$obj` / `$builddir` expand in `lm:build` outputs, but `$objdir` placed in a target's `includes` expanded to nothing (an empty `-I` on the compile line) against the project's installed build. In `includes`, use a literal path (e.g. `"build/obj"`) or a path relative to the project root. See `references/debugging.md` §3.
+> **Estate note (verified 2026-12-20):** variable expansion is scoped. `$obj` / `$builddir` expand in `lm:build` outputs, but `$objdir` placed in a target's `includes` expanded to nothing (an empty `-I` on the compile line) against the estate's installed build. In `includes`, use a literal path (e.g. `"build/obj"`) or a path relative to the project root. See `references/debugging.md` §3.
 
 ### Global Variables
 
@@ -355,7 +362,7 @@ luamake rebuild
 
 ### Notes
 
-- **Windows:** Run `luamake` from **PowerShell**, not Git Bash. (Upstream platform note; the project's route  is the workstation/Linux, where a plain shell is correct.)
+- **Windows:** Run `luamake` from **PowerShell**, not Git Bash. (Upstream platform note; the estate's route of record is primo/Linux, where a plain shell is correct.)
 - Run `luamake` after every `make.lua` change. Do not write the script without verifying it.
 - Review both build warnings and errors; they usually identify configuration problems such as invalid paths or missing dependencies.
 - When a build fails, analyze its output, fix the reported issue, and run the build again until it succeeds.
@@ -364,7 +371,7 @@ luamake rebuild
 
 ## Bee Runtime Library
 
-When you run a script with `luamake lua script.lua`, LuaMake preloads the Bee library. (Verified against the project install 2026-12-20: `require "bee.filesystem"` succeeds under `luamake lua` and `fs.current_path()` resolves.) The module inventory and API reference live in the upstream reference set named below.
+When you run a script with `luamake lua script.lua`, LuaMake preloads the Bee library. (Verified against the estate install 2026-12-20: `require "bee.filesystem"` succeeds under `luamake lua` and `fs.current_path()` resolves.) The module inventory and API reference live in the upstream reference set named below.
 
 ### Scope of This Skill
 
@@ -396,7 +403,7 @@ upstream summary table:
 | Generated file is missing | Add `objdeps` so generation completes before compilation |
 | `build` directory conflict | If the project already uses a `build` directory, set `lm.builddir = "_build"` |
 | Header file cannot be found | Check `includes` paths; use absolute paths or `$builddir` when appropriate |
-| Ninja build failure | Diagnose from the failing edge first (project cure 5); `luamake rebuild`; delete the `build/` directory only as a named last resort |
+| Ninja build failure | Diagnose from the failing edge first (estate cure 5); `luamake rebuild`; delete the `build/` directory only as a named last resort |
 
 ## Upstream references (not intaken)
 
@@ -405,18 +412,27 @@ The upstream skill points into a reference set under
 `advanced/bee_runtime.md`, and the `best_practices/` documents on
 dependency management, conditional compilation, code generation, and
 Lua modules/tests. That set exists upstream **in Chinese only**; it
-was not translated and is **not** part of this intake. Where this skill needs depth beyond
-its own text, the project's verified material is
+was not translated and is **not** part of this intake (Owner ruling:
+the English `SKILL.md` only). Where this skill needs depth beyond
+its own text, the estate's verified material is
 `references/debugging.md`; the upstream documents may be consulted
-in the upstream repo as reference material, never cited as project
-procedure. Intaking them is a separate commission if the user
+in the upstream repo as reference material, never cited as estate
+procedure. Intaking them is a separate commission if the Owner
 wants them.
 
 ## Boundaries
 
 - This skill does not install, update, or rebuild luamake itself;
-  the prefix install is a separate project act (record: the authoring machine
-  `~/the records/`).
+  the prefix install is a separate estate act (record: hatch
+  `~/workspace/primo-symlink-census-20261220/LUAMAKE-PREFIX-EXECUTION.md`).
 - It does not run luamake on an unread `make.lua` (Position cure 4).
 - It does not convert other build systems' projects to luamake, and
   it does not answer other build systems' questions (Scope, above).
+
+## Outputs
+
+- Artefacts: the corrected or newly written make.lua (targets, lm:conf, deps/objdeps, generated-file ordering), the triage account for any build failure worked, and the resulting Ninja-driven build outcome.
+- Homes: the project's own tree (make.lua at its build root); the triage account in the calling lane's record.
+- Formats: make.lua in luamake's own DSL (lm:exe / lm:dll / lm:lib / lm:source_set / lm:lua_* forms); build output from the primo prefix install of record, never a checkout build.
+- Verification: the build runs green through the prefix luamake, or the failure is reproduced and traced to its named cause (target definition, dependency edge, or Bee runtime error) with the failing output quoted.
+- Failure output: the unreproduced failure or unresolved cause named with its output — never a make.lua described as fixed on an unrun build.
