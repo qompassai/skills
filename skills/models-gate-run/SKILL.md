@@ -13,6 +13,7 @@ description: >-
   quarantine, control battery.
 metadata:
   origin_lane: qompassai
+compatibility: Requires the project install of record on primo — python3 with /opt/model-gate/bin/model_gate.py v1.8.1 (stdlib-only) and its specs tree at /opt/model-gate/specs/; GGUF artefacts additionally require gguf-radar, and a host without the /opt install cannot run the gate.
 ---
 
 # model-gate — model artefact intake gate (install of record)
@@ -202,3 +203,18 @@ both control families plus the deferral controls is
 UNVERIFIED. The
 same gate is folded into fathom as
 `scan_model_artifact` (see ai-mcp-mcp-skill-over-mcp-async-drive-fathom).
+
+## Guardrails
+
+- Preconditions: the artefact is a non-GGUF model artefact (GGUF goes to gguf-radar first), the gate is the /opt install of record at its adopted version, and the artefact has not been loaded, served, or used by any agent before the scan.
+- Forbidden: loading, serving, or agent-using a FAIL or SUSPICIOUS artefact; deleting a blocked artefact on scan authority alone — quarantine is by move, and sanitize-then-rescan is the only cure path; citing a gate verdict from any copy other than the /opt install of record; claiming battery evidence across versions — a gate change that does not re-run both control families plus the deferral controls is UNVERIFIED.
+- Stop conditions: the verdict is FAIL or SUSPICIOUS — the artefact stops at quarantine and nothing downstream proceeds on it; the gate's version or battery state cannot be verified — the scan is not cited until it can.
+- user-escalation: un-quarantining an artefact, or adopting a new gate version as the install of record, is the user's act — the lane reports the verdict and the battery evidence, it does not clear its own blocks.
+
+## Outputs
+
+- Artefacts: the gate verdict per artefact (PASS / FAIL / SUSPICIOUS) with its findings, the quarantine move record for any blocked artefact, and — for set-mode directory scans — the schema-identity and split accounting findings.
+- Homes: the verdict is cited from the intake record that commissioned the scan; quarantined artefacts live in the quarantine home the move names, never deleted on scan authority.
+- Formats: the gate's own verdict output from the /opt install of record, cited with the gate version (v1.8.1) and, where battery state is claimed, the control battery of record and its run record.
+- Verification: the verdict reproduces by re-running `python3 /opt/model-gate/bin/model_gate.py PATH` on the same bytes — adjudications are recorded per-sha256 and carry across copies.
+- Failure output: the FAIL/SUSPICIOUS verdict with its findings and the quarantine destination — never a load, and never a verdict softened to a warning.

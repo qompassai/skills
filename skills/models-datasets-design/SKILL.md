@@ -26,3 +26,11 @@ Run the project verifier over the preview batch against the SPEC and read a huma
 - Do not install anything without the user's permission (carried from the source skill, and project law regardless).
 - Synthetic provenance is recorded with the dataset: generator, design file, seed set, date. Synthetic data is never relabelled as measured or corpus-derived data.
 - Failure classes are named in the design (drift, leakage, mode collapse, spec-gaming) and each is reported fired/not-fired for the preview.
+
+## Outputs
+
+- Artefacts: the dataset design file (fields with types and ranges/grammars, distributions and seed material, required and forbidden correlations, the verifier spec, intended use and split), the validation report on the design and the preview batch (schema conformance, drift, duplicate rate, split leakage), the verifier's preview scores against the SPEC, and the fired/not-fired failure-class report (drift, leakage, mode collapse, spec-gaming).
+- Homes: the design file lives in the task record, reviewable on its own; the preview batch and its scores stay with that record — bulk generation, once approved, writes to the home the design names.
+- Formats: the design in its declarative file form; validation and scoring results in the project verifier's structured form.
+- Verification: the preview batch passes the mechanical checks against the design AND the project verifier against the SPEC, and a human-sized sample has been read — all three before bulk generation starts.
+- Failure output: the named failing check or failure class with its measured rate — never a scaled-up run on a failing design.

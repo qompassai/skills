@@ -24,3 +24,18 @@ For the candidate: compute the mean score and the standard error of the baseline
 
 - This gate complements, never replaces, the user's eye/ear verdicts where the output is perceptual: a statistically clean audio or image change can still fail the user, and that failure governs.
 - Pairs naturally with the quantisation trials (e.g. W4A8 vs FP8): the frozen set and the paired-difference rule are what turn "looks fine" into a number a ruling can rest on.
+
+## Guardrails
+
+- Preconditions: the eval set is frozen and hashed before the candidate exists, the baseline's per-item scores are recorded, and any guard slices are named in advance.
+- Forbidden: changing the eval set mid-comparison; deciding on means alone where per-item pairing is available; loosening the two-standard-error threshold or a guard-slice threshold to pass a near-threshold candidate — it gets more items, never a quieter threshold.
+- Stop conditions: the candidate's drop reaches two standard errors, or a guard slice breaches its threshold — the change does not ship and the measured drop is the report.
+- user-escalation: where the output is perceptual, the user's eye/ear verdict governs over a statistically clean result — a perceptual failure is surfaced, never argued away with the gate's numbers.
+
+## Outputs
+
+- Artefacts: the gate verdict for the change — pass or fail — with the measured effect size and its standard error (e.g. −0.4 pp ± 0.9 pp (SE)), the per-item score record for baseline and candidate, and each guard slice's result against its own threshold.
+- Homes: the trial or intake record that commissioned the gate; the frozen eval set and its per-item records stay with that record.
+- Formats: the verdict as a number-bearing line, never a qualitative summary — "about the same" is not an output of this gate.
+- Verification: the comparison is reproducible from the frozen set and the per-item records — paired differences recomputed from them give the reported mean and standard error.
+- Failure output: the fail verdict with the measured drop and the breached slice named — never a quieter threshold or a rerun-until-pass.

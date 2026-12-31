@@ -20,3 +20,18 @@ Tokens-per-second is only as honest as the token count. For every benchmark cell
 ## Reporting
 
 Per cell: request count, concurrency, input/output token distributions (from the cross-checked count), TTFT and inter-token latency as percentiles, throughput as a range across repeats. Any cell failing cross-validation is listed as invalid with its discrepancy — an honest invalid cell is worth more than a clean-looking wrong one.
+
+## Guardrails
+
+- Preconditions: one server process, one configuration, one environment state — the session is defined before the first measured cell, and warm-up cells are discarded by rule.
+- Forbidden: comparing numbers across sessions as if they were one experiment; publishing an average where the harness and server token counts disagree beyond tolerance — the cell is invalid and the disagreement is published; reporting a throughput figure from an unreconciled token count.
+- Stop conditions: a cell fails token cross-validation — it is listed invalid with its discrepancy and no claim rests on it.
+- user-escalation: none in the ordinary run — a capacity or serving decision the numbers feed is the commissioning task's ruling, taken on the reported ranges.
+
+## Outputs
+
+- Artefacts: the per-cell benchmark results — request count, concurrency, input/output token distributions from the cross-checked count, TTFT and inter-token latency as percentiles, throughput as a range across repeats — with the environment record (card, driver, device-order rule, co-running workloads, server build hash).
+- Homes: the result file named by the commissioning task's benchmark record; raw traces stay with the summaries they produced.
+- Formats: per-cell structured results; any cell failing token cross-validation is listed as invalid with its discrepancy stated.
+- Verification: every cell's token count is reconciled between the load harness and the server's own accounting within the stated tolerance before any number from that cell is reported.
+- Failure output: the invalid cell with its two disagreeing counts — never an average of the disagreement, and never a cross-session comparison presented as one experiment.

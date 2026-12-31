@@ -21,3 +21,11 @@ Run the current model across the whole candidate task suite first (evaluation co
 - Profile with enough repeats per task to separate "impossible" from "unlucky" — state the repeat count and the confidence it buys.
 - The profile is a file in the task record (per-task rates, bucket, decision). Re-profile after each training round; buckets move.
 - Dropping tasks is a recorded decision with the profile as evidence — never a quiet edit to the suite, which would make before/after scores incomparable.
+
+## Outputs
+
+- Artefacts: the reward profile — per-task pass rates with the repeat count and the confidence it buys, each task's bucket (saturated, impossible, noisy, informative), and the training-set decision per task (keep as guard, drop from training, fix the checker/harness, train) — plus the list of broken tasks found (bad checker, ambiguous spec) as suite bugs.
+- Homes: the profile is a file in the task record; re-profiles after each training round are new files beside it, so bucket movement is visible.
+- Formats: the per-task profile table in the record's structured form; dropped tasks are recorded decisions with the profile as evidence.
+- Verification: the bucket boundaries are applied mechanically to the measured rates and repeat variances — a task's bucket can be re-derived from its row.
+- Failure output: the named un-profilable leg (too few repeats to separate impossible from unlucky, a checker that cannot be run) — never a bucket assigned on a single attempt.

@@ -15,6 +15,7 @@ description: >-
   heavier, less reproducible machinery than the effect needs. Refusal-class
   probes are measurement only — no removal-class artefact is built. Explicitly
   NOT an MCP tool: no state, no enforcement, no daemon.
+compatibility: Requires a Rust toolchain (cargo) at the pinned nightly-2026-10-30 of rust-toolchain.toml and a locally served GGUF via llama-server for capture; GPU pinning follows the caller's own device pin (on primo the broker pin names the A6000); no network, daemon, or MCP server is involved.
 ---
 
 # Constructed Adapter Toolbench
@@ -199,3 +200,18 @@ the workstation (pinned nightly-2026-10-30 both). Demonstrations on
 Qwen2.5-Coder-7B-Instruct F16 (the harness canary's base) are
 recorded in the build record:
 `records/`.
+
+## Guardrails
+
+- Preconditions: the capture's tensor hashes to its manifest, the prompt set follows the split discipline (builders read train, measurements read heldout), and the artefact class is a construction this toolbench builds — measurement and steering shapes only.
+- Forbidden: building a removal-class artefact — refusal-class probes are measurement only; banking an artefact whose rebuild gate has not returned REBUILD-MATCH; treating a gain the permuted null also produces as an effect.
+- Stop conditions: the rebuild gate returns REBUILD-MISMATCH, a capture hash disagrees with its manifest, or nothing of a steering direction survives null-space projection (the named NO EFFECT) — the build stops and the refusal is the report.
+- user-escalation: none in the ordinary run — admitting a constructed adapter to serving follows the intake gates of record (models-gate-run, models-gguf-radar-scan) and the commissioning task's own discipline.
+
+## Outputs
+
+- Artefacts: the capture pair (<name>.hs.bin + <name>.hs.json manifest), the constructed artefact (.safetensors, F32) with its construction record (<artefact>.record.json — builder, every input path and hash, every parameter, the artefact's SHA-256, the builder's statistics), and the measure commands' reports (held-out mass and permuted null, split-half cosine and null ratio, preservation drift against steering gain).
+- Homes: the caller's --out and --work-dir paths beside the base model and prompt set they were built from; banking follows the construction record, never the artefact alone.
+- Formats: safetensors (LoRA-shaped, lora_A/lora_B, alpha/rank 1, targeted at lm_head), JSON manifests and records, the rebuild gate's REBUILD-MATCH / REBUILD-MISMATCH verdict line.
+- Verification: `catb verify --record …` — the banked artefact still hashes to its record and a re-run of the construction from the recorded inputs rebuilds it byte-identically; exit 0 is REBUILD-MATCH.
+- Failure output: a named error on stderr, exit 2 (degenerate prompt set, hash disagreement, singular system, empty token mask) — nothing degrades silently and no unverified artefact banks.
