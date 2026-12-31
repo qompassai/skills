@@ -17,7 +17,7 @@ description: >-
   recording, prove it works, P-Stack, poteto.
 metadata:
   origin_lane: qompassai
-compatibility: Requires the surface under verification to be drivable in session: for CLI/MCP/conversational surfaces on hatch, a real interactive shell in tmux under script(1) for the recording route, and the target's own control surface or tool set; graded runs additionally require blinding-clean working directories and prompts.
+compatibility: Requires the surface under verification to be drivable in session — for CLI/MCP/conversational surfaces on hatch, a real interactive shell in tmux under script(1) for the recording route, and the target's own control surface or tool set; graded runs additionally require blinding-clean working directories and prompts.
 ---
 
 # Verify with session evidence — the project verification standard
