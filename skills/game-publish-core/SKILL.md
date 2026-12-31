@@ -1,6 +1,7 @@
 ---
 name: game-publish-core
 description: "Shared core for publishing an project game: the interactive field sheet every channel needs, artifact-level verification, the agent/user split, and the release record shape. Use first when asked to publish, release, ship, or check release readiness for any project game on any channel; the per-channel skills (game-publish-google-play, game-publish-fdroid, game-publish-website) build on this core."
+compatibility: Requires an estate game release artefact with named provenance (commit, build command, byte size, SHA-256) and Owner-held channel accounts and signing keys; fees, signing, and submissions are Owner acts the environment must route to the Owner.
 metadata:
 ---
 
@@ -88,3 +89,24 @@ reported as ready-unpublished, never as published.
 3. Channel-specific traps live in the channel skills; when a channel
    skill and this core disagree, the channel skill wins for its channel
    and the disagreement is reported.
+
+## Outputs
+
+- Artefacts: the release record per channel — release commit SHA;
+  artefact path, byte size, SHA-256, and read-back values; the checks
+  run on the shipped tree with their counts; the field sheet as
+  filled, with unfilled fields named as gaps; and the user gates
+  still open, named one by one.
+- Homes: the release record lands with the game's release
+  documentation in its repo; channel-specific records follow the
+  channel skill's own output contract.
+- Formats: one record per channel in the release record shape above;
+  artefact identity always as path plus byte size plus SHA-256,
+  never a bare filename.
+- Verification: every value in the record was read back from the
+  shipped artefact or the shipped tree (manifest dump, archive
+  listing, checksum, suite counts on that tree), never copied from
+  build config.
+- Failure output: a channel with no completed publish run is reported
+  ready-unpublished, never as published; a step that is an user act
+  is reported as the open gate, never as done.

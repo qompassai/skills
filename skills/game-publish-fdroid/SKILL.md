@@ -1,6 +1,7 @@
 ---
 name: game-publish-fdroid
 description: "Publish an project game to F-Droid: FLOSS eligibility, the fdroiddata recipe, from-source build proof, and the signing choice. Use when asked to publish, submit, or check F-Droid readiness for an project game. Generic F-Droid mechanics live in release-fdroid-publish; read game-publish-core first for the field sheet and the agent/user split."
+compatibility: Requires a public FLOSS source repo at a pinned commit, a fdroiddata checkout, and the fdroid build tooling (fdroid build plus keytool) on the working host; the merge-request submission runs under the Owner's forge account.
 metadata:
 ---
 
@@ -110,3 +111,24 @@ text, then the user's merge request.
 Per `game-publish-core`: the pin used; the recipe text as submitted;
 the `fdroid build` verdict on that exact text (or why it has not run);
 the signing route chosen; the user gates still open, named.
+
+## Guardrails
+
+- Preconditions: `game-publish-core` has been read and the core field
+  sheet filled or its gaps named; the game's licence and dependency
+  census are in hand before any recipe work.
+- Forbidden: shipping a flavour carrying proprietary tracking,
+  advertising, or analytics SDKs; pinning a commit past the channel
+  split (for Light Show, never the Play release commit, and never
+  giving F-Droid the production answer key); treating lint passing as
+  build proof; shipping a local-mode `Repo:` override in the
+  submitted recipe.
+- Stop conditions: the eligibility pass fails (non-FLOSS licence,
+  forbidden SDK, non-FLOSS toolchain), or the final recipe text has
+  not passed a real `fdroid build` — the channel stops there with the
+  defect named.
+- user-escalation acts: the merge-request submission under the
+  user's forge account is an **OWNER ACT**; the signing-route choice
+  (F-Droid key or reproducible build) is decided before first
+  inclusion and is the user's call where it is not already on
+  record.

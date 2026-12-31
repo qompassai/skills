@@ -1,6 +1,7 @@
 ---
 name: game-publish-google-play
 description: "Publish an project game to Google Play: build and artefact verification, signing split, Play Console forms, the closed-test rule for newer personal accounts, and the target-API floor. Use when asked to publish, release, ship, or check Play readiness for an project game. Read game-publish-core first for the field sheet and the agent/user split."
+compatibility: Requires an Android release build (AAB) with bundletool or aapt2 and readelf available for artefact read-back, Java 17 for the Gradle step on primo, and the Owner's Play Console developer account for signing, enrollment, and submission.
 metadata:
 ---
 
@@ -127,3 +128,23 @@ for it). Production release follows approval.
 Per `game-publish-core`: commit SHA; AAB path, byte size, SHA-256, and
 manifest read-back values; per-ABI alignment results; suite counts on
 the shipped tree; the user gates still open, named one by one.
+
+## Guardrails
+
+- Preconditions: `game-publish-core` has been read and the core field
+  sheet filled or its gaps named; the release AAB is built from the
+  release tree before any readiness claim.
+- Forbidden: treating Gradle or build config as proof of target API,
+  version, or permissions; running keystore tooling for real or
+  handling the upload key or its passwords; submitting any Play
+  Console form; describing a release-ready game as published (Light
+  Show is release-ready, not published).
+- Stop conditions: the AAB read-back disagrees with the intended
+  targetSdk, version, or permission set, or any native library fails
+  the 16 KB alignment check — the release stops at that defect with
+  it named.
+- user-escalation acts: the US$25 registration fee, identity
+  verification, keystore creation and signing, Play App Signing
+  enrollment, and every Console submission are **OWNER ACT** steps;
+  the closed-test requirement is read from the app's dashboard,
+  never assumed away.

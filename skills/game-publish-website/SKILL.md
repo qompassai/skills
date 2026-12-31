@@ -1,6 +1,7 @@
 ---
 name: game-publish-website
 description: "Publish an project game by direct distribution: a verified desktop build on the qompass.ai download page and attached to a GitHub Release. Use when asked to publish, release, or check direct-download readiness for an project game for Windows or desktop. Read game-publish-core first for the field sheet and the agent/user split."
+compatibility: Requires a desktop build artefact (zip) verifiable from Linux (CRC and SHA-256), the estate site deploy route for qompass.ai, and a real Windows machine for the Owner's first-run check before publication.
 metadata:
 ---
 
@@ -64,3 +65,21 @@ an agent performs inside a release.
 Per `game-publish-core`: artefact byte size + SHA-256 and the CRC
 verdict; the first-run state stated honestly; the deployed page URL and
 the release URL once published; the user gates still open, named.
+
+## Guardrails
+
+- Preconditions: `game-publish-core` has been read and the core field
+  sheet filled or its gaps named; the desktop artefact is packaged
+  and CRC- and SHA-256-verified before any page work.
+- Forbidden: publishing before the user's first-run check on a real
+  Windows machine; carrying different bytes under the same version
+  name on the page and the GitHub Release; buying a code-signing
+  certificate or treating signing as an agent step inside a release;
+  claiming more verification than CRC and checksum from Linux.
+- Stop conditions: the first-run check has not happened (the channel
+  stands packaged-unproven), or the page artefact and the release
+  artefact differ in SHA-256 — publication stops with the state
+  named.
+- user-escalation acts: the first-run check is the user's; a
+  code-signing certificate is a paid user decision taken as a
+  separate ruling, never inside a release.

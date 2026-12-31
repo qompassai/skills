@@ -80,3 +80,22 @@ named.
   proof which run produced these files): do not reconstruct a story
   from vibes. Send it back for a real work record, or re-run the
   checks that can still be run and stamp exactly which were re-run.
+
+## Outputs
+
+- Artefacts: the evidence stamp on the story record (date, seats that
+  worked it, each closure check and its result, evidence paths, gate
+  verdicts verbatim, deviations and any dated user risk-acceptances),
+  the updated state file, and the decision log entries.
+- Homes: the stamp lands on the story record itself; phase and
+  progress state lands in the project state file; decisions land in
+  the decision log — artefact names, homes, and formats per the single
+  definition in `game-production-studio-start`.
+- Formats: gate verdicts in the fixed vocabulary only; one
+  decision-log line per decision actually made.
+- Verification: every artifact-out named in the story was checked
+  `artifact-exists` and `artifact-parses`, and the stamp names exactly
+  which checks ran and which were re-run.
+- Failure output: the failing check named, and the story returned to
+  `game-production-studio-execute-story` with that check as the brief —
+  never a stamp written around a failure.

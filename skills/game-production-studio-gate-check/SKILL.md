@@ -96,3 +96,22 @@ standard with fewer reviewers.
 - Reviewer returns free prose instead of the vocabulary: re-ask once
   for the verdict form; if it still fails, record NOT ASSESSED and
   attach the prose as evidence, unedited.
+
+## Outputs
+
+- Artefacts: the gate result record — gate id, target, the
+  deterministic-layer observations per check, the judgment verdict in
+  the fixed vocabulary, named concerns or blockers, and the date.
+- Homes: the full result is recorded in the project state file, and
+  any resulting decision in the decision log — artefact names, homes,
+  and formats per the single definition in
+  `game-production-studio-start`.
+- Formats: verdicts only from the fixed vocabulary (APPROVE /
+  CONCERNS / REJECT; phase-gate PASS / CONCERNS / NOT ASSESSED /
+  FAIL); NOT ASSESSED always carries its reason.
+- Verification: `registry-intact` ran before the gate's own checks,
+  and every deterministic check the gate definition names is reported
+  with its observation.
+- Failure output: FAIL or NOT ASSESSED with the reason string
+  (unknown gate id, broken registry, deterministic failure) — never
+  an approximated gate or an upgraded verdict.
