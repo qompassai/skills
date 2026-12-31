@@ -12,9 +12,12 @@ description: >-
   (whole-pixel held steps, clusters not speckle, seeded determinism,
   byte-identical loop closure). Use making/reviewing pixel art, pixel
   loops/films/stills, parallax scenes, character sheets, or 2D computed
-  lighting for ~/app 2D emission. Trigger keywords: pixel animation,
+  lighting for lumen/torogao 2D emission. Trigger keywords: pixel animation,
   pixel art composition, depth planes, deferred 2D lighting, light operators,
   motion operators, no sprite sheets, look rounds, palette snap.
+metadata:
+  category: animation-motion
+  content_label: sfw
 ---
 
 # Pixelcore Animation — frames composed, lit, and moved by operators
@@ -24,18 +27,18 @@ surfaces built from shape + form + material, light computed over the stack,
 and motion applied as operators to the painted shapes. Because every frame
 is a composition of named primitives, a frame is a spec — animatable by
 construction, measurable per operator, and reproducible from a seed. That
-is the project's code-as-animation doctrine () expressed in the pixel
+is the estate's code-as-animation doctrine (D-1397) expressed in the pixel
 medium: the spec is the truth, the pixels are its emission.
 
 **Provenance.** Adapted clean-room from xikhar/pixelcore
 (github.com/xikhar/pixelcore, MIT, © 2026 Shikhar; seat LICENSE verified
 2026-12-16 in the linkwalk2 tranche-1 build — see the programme record).
 The method — primitive families, deferred-2D light model, frame spec, and
-the round/shot/record gate discipline — is re-expressed here in project
-words for the project's pixel medium. **Non-transfers:** the upstream
-WebGL2/Node engine and its scripts are *study material only*, not a project
+the round/shot/record gate discipline — is re-expressed here in estate
+words for the estate's pixel medium. **Non-transfers:** the upstream
+WebGL2/Node engine and its scripts are *study material only*, not an estate
 dependency (native-tooling doctrine: the mechanism is re-implemented in
-project tooling — lumen's computed-light / WebGPU authoring pass is the
+estate tooling — lumen's computed-light / WebGPU authoring lane is the
 nearest home — never imported as JS); upstream subject kits, gallery
 frames, palettes, and page templates are not adopted; no upstream code is
 copied into this skill.
@@ -248,7 +251,7 @@ Checks are a floor, not a verdict: a frame can pass every band and still
 be wrong; when a frame that matches its target fails a band, the band is
 wrong for this subject — say so in the record instead of bending the frame.
 
-## 8. Adjacent project skills (integrate, don't duplicate)
+## 8. Adjacent estate skills (integrate, don't duplicate)
 
 - `game-authoring-animate-a-character` — owns route selection and gates for
   character animation generally; this skill is the pixel-medium route it
@@ -261,7 +264,7 @@ wrong for this subject — say so in the record instead of bending the frame.
   this skill's shot/record steps are executed through it.
 - `game-motion-apply-design` — owns duration/easing/choreography judgement;
   motion operators here take their timing from it.
-- `media-scene-build-layers` and `an external guide` — adjacent
+- `media-scene-build-layers` and `game-nsfw-3d-author-scenes` — adjacent
   depth/layer composition routes outside the pixel medium.
 
 ## Activation
@@ -274,3 +277,19 @@ wrong for this subject — say so in the record instead of bending the frame.
 - **Subagent delegation:** fine for censusing a reference or drafting a
   plane/material decomposition, but keep the frame spec and the round
   verdicts in the main session — composition judgement does not parallelize.
+
+## Guardrails
+
+- Preconditions: the frame spec is written before any pixels — depth planes, surfaces (shape, form, material), light operators, and motion operators named.
+- Forbidden: painted shading or pasted bitmaps in place of computed light; speckle in place of clusters; unseeded variation — every frame must reproduce byte-identically from its seed; skipping a gate in the workflow to reach a look sooner.
+- Stop conditions: a round's verdict fails its gate — the workflow stops at that gate and the failing operator is named, rather than the frame pushed through.
+- Owner-escalation acts: none by default; the look verdict at the look rounds is the commissioning reviewer's, recorded as such.
+
+## Outputs
+
+- Artefacts: the frame spec and the pixel frames, loops, or stills it produces — composed, lit, and moved by the named operators — plus the debug views and capture set the workflow's gates produce.
+- Homes: frames and captures land at the home the job names; the frame spec travels with them as the reproducibility contract.
+- Formats: whole-pixel held steps; loop closure byte-identical; palette snapped to the frame's declared palette.
+- Verification: re-rendering from the spec and seed reproduces the frames byte-identically; each workflow gate's check list is run and its verdict recorded.
+- Failure output: the operator or gate that failed named with its evidence — never a frame presented on the author's eye alone.
+

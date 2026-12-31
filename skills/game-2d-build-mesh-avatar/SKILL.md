@@ -1,7 +1,7 @@
 ---
 name: game-2d-build-mesh-avatar
 description: >-
-  Turn one illustration into a live 2D mesh avatar the project way: a
+  Turn one illustration into a live 2D mesh avatar the estate way: a
   coordinate-accuracy self-check before any rig placement, zoomed-grid rig
   drafting in source-image coordinates, layered mesh construction (inpainted
   base, per-part layers, hair mask, eye curves), drawn expression and vowel
@@ -14,18 +14,21 @@ description: >-
   bundle format, or reviewing a mesh avatar's rig quality. Trigger
   keywords: mesh avatar, single illustration avatar, layered 2D rig,
   .mavatar, expression variants, lip sync avatar, live avatar.
+metadata:
+  category: animation-motion
+  content_label: sfw
 ---
 
 # Mesh Avatar — one illustration to a layered, live-driven 2D avatar
 
-The single-illustration branch of the project's 2D puppet work: an
+The single-illustration branch of the estate's 2D puppet work: an
 illustration becomes a **layered mesh rig** — parts cut into layers over an
 inpainted base, deformed by parameters, swapped with drawn variants for
 expressions and vowels, driven live by numeric motion values — and ships
 as **one validated bundle file**. Construction grammar for parameter-and-
-deformer puppets lives in `an external guide`; bone-skinned
-part-set puppets in `an external guide`; loop cadence in
-`an external guide`. This skill owns the single-image intake, the
+deformer puppets lives in `game-authoring-author-cubism-inochi2d`; bone-skinned
+part-set puppets in `game-2d-author-weighted-mesh-puppet`; loop cadence in
+`game-nsfw-grammar-author-tweened-puppet-loops`. This skill owns the single-image intake, the
 layer-build discipline, the review gate, and the bundle-format design
 lessons. It is the authoring end of the live-avatar line that lumen
 performs.
@@ -33,7 +36,7 @@ performs.
 **Provenance.** Adapted clean-room from shinshin86's `mesh-avatar-studio`
 (github.com/shinshin86/mesh-avatar-studio, MIT, © 2026 Yuki Shindo; seat
 read 2026-12-16, LICENSE verified MIT from the seat's own file). The
-method, format shape, and metrics are re-expressed in project terms; no
+method, format shape, and metrics are re-expressed in estate terms; no
 upstream code, editor, or text is carried. Two carve-outs are named under
 Non-transfers and bind every use of this skill.
 
@@ -45,7 +48,7 @@ Non-transfers and bind every use of this skill.
 - **Dual usability.** The agent authors by code (a rig file of named
   fields and coordinates), the human corrects by hand (dragging control
   points over the image with live preview), and the bundle format — not
-  either tool — is the artefact . A rig only an agent can adjust,
+  either tool — is the artefact of record. A rig only an agent can adjust,
   or only a human can, is incomplete.
 - **Expression is proven by mechanism (Rule 10).** This branch has two
   expression mechanisms and the record must say which one carries each
@@ -55,10 +58,10 @@ Non-transfers and bind every use of this skill.
   is a lid deform are different claims with different failure modes.
 - **The source image stays home.** The illustration and everything derived
   from it live in the character's project folder. Nothing is sent to an
-  external image service except by the user's explicit per-avatar
+  external image service except by the Owner's explicit per-avatar
   decision (see Variants); there is no pre-consent flag, no unattended
   upload, and no approval shortcut of any kind in this workflow. Every
-  tool request in this pipeline is reviewed by a human or by the task's
+  tool request in this pipeline is reviewed by a human or by the lane's
   normal gate — an auto-approve mode is never enabled, inherited, or
   recreated.
 
@@ -81,7 +84,7 @@ This is the intake gate for the whole branch.
   shoulders; which optional parts exist (a hand near the face, hair buns,
   hanging accessories, long hair over the shoulders); and anything the rig
   cannot represent (hats, glasses, held objects) — those move rigidly
-  with head or body, and the user hears that at survey time, not at
+  with head or body, and the Owner hears that at survey time, not at
   review.
 - Draft the rig part by part. For each part, make a **zoomed grid of that
   part's region** and read coordinates from it — never estimate a part
@@ -170,8 +173,8 @@ mouths (angry, sad, smile). Discipline:
   runtime interprets hopefully.
 - **Consent gate.** Drawing variants with an external image generator
   sends the illustration and a mask to that generator. That happens only
-  with the user's explicit agreement for that avatar, asked before the
-  first send. Project-local generation needs no such send and is the
+  with the Owner's explicit agreement for that avatar, asked before the
+  first send. Estate-local generation needs no such send and is the
   default route. A declined consent ends the variant pass; the avatar
   ships deformation-only and the record says so.
 
@@ -181,7 +184,7 @@ mouths (angry, sad, smile). Discipline:
   parameters, gaze, head angles — which drive the rig locally. The camera
   and microphone stay on the performer's machine; what crosses to a
   stream view is numbers, never images or audio. That boundary is the
-  privacy architecture of the live end, and a project live surface keeps
+  privacy architecture of the live end, and an estate live surface keeps
   it.
 - Calibration is a first-class step: a neutral calibration pose, mirror
   and sensitivity settings, and smoothing are recorded per performer, not
@@ -193,12 +196,12 @@ mouths (angry, sad, smile). Discipline:
 - The autonomous life layer runs under the driven layer: blink, breath,
   gaze drift, and hair sway continue when no tracking input arrives, so
   the avatar never freezes mid-performance (the life-layer pattern the
-  project also uses in `game-authoring-generate-companion-idle-animation`).
+  estate also uses in `game-authoring-generate-companion-idle-animation`).
 
 ## The bundle format (design reference for a Loaf avatar bundle)
 
 The upstream `.mavatar` is a worked example of a portable avatar bundle,
-and its shape is the reference for a project bundle in Loaf's
+and its shape is the reference for an estate bundle in Loaf's
 core-plus-surface sense: one format, several surfaces (editor, player,
 live view, a native runtime) all reading the same files.
 
@@ -210,7 +213,7 @@ live view, a native runtime) all reading the same files.
   paths are all part of the format, not importer habits.
 - **Manifest is validated, unknown keys are ignored.** Format name and
   version are required literals; name and author are display data, never
-  paths; an artwork-licence field exists because its licence does
+  paths; an artwork-licence field exists because the tool's licence does
   not grant rights to the artwork inside.
 - **Playable vs editable is an honest distinction.** With the source
   image, the bundle can be re-edited and its layers rebuilt; without it,
@@ -256,35 +259,51 @@ same rig, images, duration, and seed giving a byte-identical report:
   with the source (the Miko character, © its original author, under its
   own character usage guidelines) is excluded from the MIT grant: it may
   not be redistributed standalone or as an asset collection, and it is
-  not project material. No sample asset, image, or rig from the source is
+  not estate material. No sample asset, image, or rig from the source is
   transferred, referenced as available, or used as a fixture.
 - **The vendored face/pose tracking models** in the source are under
   their own licence (Apache-2.0, per the source's census) and are not
-  part of the MIT grant this skill adapts; project tracking choices are
+  part of the MIT grant this skill adapts; estate tracking choices are
   made under their own intake gates.
 - **The auto-approve agent pattern is stripped entirely.** The source's
   documented unattended-approval flow for running tools outside a
   sandbox, and its pre-consent flag for sending images out, are named
-  here only as exclusions: no project workflow auto-approves its own tool
+  here only as exclusions: no estate workflow auto-approves its own tool
   requests, and no consent in this skill is ever pre-granted by a flag.
 - **The upstream editor/runtime stack** (web editor, element and player
   packages): study material for the format and the review discipline
-  only. The project implementation home is lumen's live-avatar surface
+  only. The estate implementation home is lumen's live-avatar surface
   and the Loaf bundle design; no upstream code is adopted.
-- **The upstream hosted player and CDN element routes**: not project
-  surfaces; a project bundle is opened by project players.
+- **The upstream hosted player and CDN element routes**: not estate
+  surfaces; an estate bundle is opened by estate players.
 
-## Adjacent project skills
+## Adjacent estate skills
 
-- `an external guide` — the parameter/deformer construction
+- `game-authoring-author-cubism-inochi2d` — the parameter/deformer construction
   grammar this branch's rigs are judged against (parts complete under
   overlaps, keyforms at extremes and corners, extremes sweep).
-- `an external guide` — the bone-skinned part-set grammar; the
+- `game-2d-author-weighted-mesh-puppet` — the bone-skinned part-set grammar; the
   other 2D puppet construction, not interchangeable with this one.
-- `an external guide` — loop cadence for rigged 2D puppets.
+- `game-nsfw-grammar-author-tweened-puppet-loops` — loop cadence for rigged 2D puppets.
 - `game-authoring-animate-a-character` — route selection and gates; this branch is
   its single-illustration 2D route with a live end.
 - `game-authoring-generate-companion-idle-animation` — idle-strip discipline; the live
   avatar's autonomous life layer follows the same never-frozen rule.
 - `game-authoring-run-mocap-pipeline` — the 3D counterpart chain (concept to gated
   GLB); this skill is the 2D counterpart (illustration to gated bundle).
+
+## Guardrails
+
+- Preconditions: the source illustration is fixed and the coordinate-accuracy self-check passes before any rig placement begins.
+- Forbidden: placing rig points by eye without the zoomed-grid draft in source-image coordinates; presenting appeal metrics as quality proof — the metrics locate defects, they do not judge appeal; shipping a bundle whose playable and editable forms are not separated as the format declares.
+- Stop conditions: the self-check fails or the fixed-pose motion review fails — construction stops at that gate and the failing measure is named.
+- Owner-escalation acts: none by default; the motion-review verdict is the authoring gate of record, recorded with its metrics.
+
+## Outputs
+
+- Artefacts: the layered mesh avatar (inpainted base, per-part layers, hair mask, eye curves), its expression and vowel sprite-swap variants, the fixed-pose motion review, and the validated single-file avatar bundle.
+- Homes: the bundle lands at the home the job names; the editable form is kept distinct from the playable artefact the bundle carries.
+- Formats: rig drafted in source-image coordinates; deformation and temporal quality metrics (flipped triangles, area ratio, vertex jitter) reported with the bundle.
+- Verification: the coordinate self-check, the fixed-pose motion review as the authoring gate, and bundle validation all pass before the avatar is handed over.
+- Failure output: the failing check or metric named with its value — never a bundle shipped on a still frame alone.
+

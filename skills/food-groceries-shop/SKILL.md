@@ -6,6 +6,10 @@ description: >
   for a meal. Use for grocery lists, supermarket shopping, restocking,
   recipe ingredients, and household essentials. Load this method first for
   any grocery intent.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'groceries', method-only, 2026-12-17"
 ---
 
 # Groceries
@@ -30,7 +34,7 @@ Approval discipline: building a list needs no approval, and a request for a list
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `groceries`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `groceries` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `groceries`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `groceries` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Clarify the ask
 
@@ -70,3 +74,19 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `groceri
 - Say clearly which substitutions or delivery details remain provisional and which are final.
 - Offer pickup as an alternative when delivery fees, minimum-order thresholds, or tips outweigh the convenience of delivery.
 - If placement fails or the outcome is uncertain, say so, re-read the order state before retrying, and never submit a duplicate order blindly.
+
+## Guardrails
+
+- Preconditions: the store, fulfilment route (delivery or pickup), and the list's purpose are established before a basket is built.
+- Forbidden: reporting a price, availability, or cart state that was not read back live; substituting an item silently where the user's list names a specific product; placing an order on assumed approval.
+- Stop conditions: no connected grocery service can serve the chosen store — the list is delivered as a list, with the gap named, rather than an order invented.
+- Owner-escalation acts: checkout that charges the user needs their explicit approval of the final items and total first.
+
+## Outputs
+
+- Artefacts: the grocery list and, where a service is bound, the built basket or cart and the authoritative order record after checkout.
+- Homes: the cart lives in the bound grocery service; the list lands in the conversation or the user's own list source where they keep one.
+- Formats: items with quantities and units; pack-size and unit-price comparisons on like-for-like terms; the order record's own identifiers quoted verbatim.
+- Verification: cart and order state are read back live before being reported as fact.
+- Failure output: the unavailable item or unserved store named with the alternatives found — never a substituted basket presented as the list asked for.
+

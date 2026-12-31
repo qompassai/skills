@@ -10,7 +10,10 @@ description: >-
   lanes, when claiming a slice of one, and before calling such a pool
   complete. Use before calling a holding, file or registry entry
   missing, unlocated or a registry-versus-disk gap.
+compatibility: >
+  Requires the skill environment provisioned by the flake in this directory (flake.nix, generated from references/touch-map.md) plus live access to the checkouts, remotes and machines a claim names; a claim whose live source cannot be reached is reported unverified, never carried on a stale record.
 metadata:
+  content_label: sfw
 ---
 
 # Verify Current State Before Deciding
@@ -69,7 +72,7 @@ metadata:
 
 - Search by identity, not by one folder name: alternate spellings, scripts and transliterations, distributor and publisher nesting, the archive beside an extracted tree, and the file count, byte count or hash the record gives. A name search that misses the nesting or the script proves only that the name search missed.
 
-- Classify each candidate separately before presenting a count: present at the cited path, absent as the record intends, or a genuinely stale registry entry. Presenting three unlike findings as one gap count sends the user a decision that does not exist.
+- Classify each candidate separately before presenting a count: present at the cited path, absent as the record intends, or a genuinely stale registry entry. Presenting three unlike findings as one gap count sends the Owner a decision that does not exist.
 
 ## Prove the partition before dispatch, not at the recount
 
@@ -124,3 +127,19 @@ metadata:
 - Open `evals/evals.json` with `muse.read` when you need the worked cases for each section, including the partition-hole and registry-gap-absence cases; the staged fixtures they run against live under `evals/files/`, one directory per case.
 
 - Open `flake.nix` with `muse.read` only when provisioning or refreshing the skill environment; it is generated from the touch map, so cure the touch map rather than hand-editing the package list, and `flake.lock` beside it pins the inputs.
+
+## Guardrails
+
+- Preconditions: the claim under decision is stated, and its live sources (remote tip, local checkout, the machine or service itself) are identified before any of them is read.
+- Forbidden: trusting an implementer log, a finish-up record, or an earlier session note over a live read; calling a machine, tunnel or service down on a heartbeat or probe failure without naming the exact leg that failed; presenting a holding or registry entry as missing before absence is proven against the primary list.
+- Stop conditions: a live source cannot be reached — the claim is reported unverified with the unreachable leg named, never decided from stale evidence.
+- Owner-escalation acts: none by default; the verification ends at the stated claim and its evidence — acting on it is the caller's commission.
+
+## Outputs
+
+- Artefacts: the verified claim — confirmed, refuted, or unverified — with the live evidence behind it: remote tip, checkout HEAD and dirty state, live machine/service state, and recounts from the primary list.
+- Homes: the verdict lands in the conversation, board, or record that asked; the sources read are never modified by the verification.
+- Formats: each claim carries its source and its date; observed fact is separated from inference; a failed leg is named exactly.
+- Verification: every number is recounted mechanically from its primary list at report time; a remote that moved during the check is re-read before the verdict stands.
+- Failure output: the unreachable source or unproven absence named plainly — never a verdict built on a stale checkout or log.
+

@@ -9,14 +9,15 @@ description: >-
   drawing, never crossfaded, poses as angle data on a skeleton, animation on
   twos with snap-and-hold timing, and anime staging (establish, react, impact,
   focus-line emotional beats). Every frame is a pure function of the shot spec
-  — the project's code-as-animation law. The shading law is shared with
+  — the estate's code-as-animation law. The shading law is shared with
   game-3d-blender-cel-shading. Use when building or animating a 2D cel
-  character in an project renderer, adding a character or expression to a rig,
+  character in an estate renderer, adding a character or expression to a rig,
   or staging a drawn-anime shot. Trigger keywords: 2D cel character, drawn
   anime rig, character design spec, expression system, on twos, cel shadow
   crescent, anime staging, code-drawn anime.
 metadata:
   category: animation-2d
+  content_label: sfw
 ---
 
 # Drawn cel characters — the rig is a spec, the frame is a function
@@ -25,7 +26,7 @@ A drawn anime character that animates well is not drawn per scene. It is
 *specified* once — proportions, hair, clothes, expressions, poses — and
 then rendered by a deterministic function of the shot's time and staging
 data. Scenes pose characters; they never draw body parts. This skill is
-that discipline for the project's 2D renderers.
+that discipline for the estate's 2D renderers.
 
 ## 0. Lane and provenance
 
@@ -38,8 +39,8 @@ that discipline for the project's 2D renderers.
   source is a working JavaScript/Canvas renderer with two built-in
   characters. What is adapted here is its *discipline* — the rig spec
   shape, the cel rule, the timing and staging grammar — rewritten for
-  project renderers. The source engine is **not adopted**: project
-  animation ships on project engines under the frozen-spec law
+  estate renderers. The source engine is **not adopted**: estate
+  animation ships on estate engines under the frozen-spec law
   (D-1397), and external engines are study material, not production
   homes. No source code or text is reproduced.
 - **Shading folds to the sibling cel skill.** The cel *shading law*
@@ -55,7 +56,7 @@ that discipline for the project's 2D renderers.
   randomness, no state carried between frames. Random-looking
   variation comes from keyed hash functions of stable IDs.
 - Deterministic double-render is the admission test for any rig or
-  scene change (project code-as-animation law): same spec, byte-equal
+  scene change (estate code-as-animation law): same spec, byte-equal
   frames.
 - Springs and follow-through are functions of time (evaluated, not
   simulated statefully), so any frame can be rendered in isolation.
@@ -106,7 +107,7 @@ an explicit light vector):
    on the side away from the light, thin and tapered inside (folds,
    strands, lashes). One line colour per character, never pure black.
 
-**Proof of record:** the project intake driver implemented exactly this
+**Proof of record:** the estate intake driver implemented exactly this
 rule and censused the result — 5 distinct values total in frame
 (background + line + base + shadow + rim), **zero** intermediate
 values, shadow crescent and rim band both present
@@ -200,3 +201,19 @@ Technique adapted clean-room from AniDoc (Apache-2.0), link intake 2026-12-24. R
 Technique adapted clean-room from ToonCrafter (Apache-2.0), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 **Learned in-betweens (Route C component).** A learned interpolator may generate frames between two authored keyframes only under these rules. (1) Both endpoint keyframes are authored and frozen first; the interpolator never authors an endpoint. (2) Where the move matters, supply a sparse authored guide sketch for the middle of the move; an unguided interpolation of a story beat is not admissible. (3) Grade every generated span with the motion legs: mean luminance jump of changed pixels ≤0.20, coherent-motion fraction ≥0.20 on every frame pair, transition purity ≤0.98. A span failing any leg is rejected whole — never pick the good frames out of a failed span. (4) Identity is re-measured on generated frames (signature distance, face-region edge density); drift past the still tolerance rejects the span. (5) Record model, checkpoint hash, seed, and guide sketches in the clip's provenance; an unrecorded span is not performable. Determinism here means the recorded artefact is the artefact — regeneration is a new take, not a re-render.
+
+## Guardrails
+
+- Preconditions: the character's design spec exists (proportions, hair locks, clothes branches) and the shot spec names the characters, poses, and expressions it calls.
+- Forbidden: drawing body parts ad hoc in a scene; crossfading expressions; running an external engine as the production home; shading with a soft gradient source against the cel rule.
+- Stop conditions: a pose or expression the shot needs is absent from the rig — stop and extend the design spec or expression data first, never improvise it in the scene.
+- Owner-escalation acts: none by default; identity-bearing design changes follow the character's keeper governance, not this skill.
+
+## Outputs
+
+- Artefacts: the rig additions the job makes (design-spec entries, expression data, pose angle data) and the rendered frames or strips the shot produces, each a pure function of the shot spec.
+- Homes: rig data lands in the character's rig home; renders land at the home the job names, with the shot spec beside them.
+- Formats: expressions as component data tuples; poses as angle data on the skeleton; timing on twos with snap-and-hold; the cel census at a handful of distinct values with zero intermediates.
+- Verification: the review loop — key frames, strips, and face stills judged from renders, plus the determinism admission test (same spec, same frames).
+- Failure output: the missing pose, expression, or census violation named — never a frame hand-patched to look right once.
+

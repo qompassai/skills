@@ -15,6 +15,8 @@ description: >-
   Trigger keywords: sprite sheet assembly, filmstrip, tileset assembly, sheet
   manifest, cell grid, slice round-trip, sheet-forge, trim-strip, mount
   points, collision footprint.
+compatibility: >
+  Requires python3 to run the bundled scripts/measure_alignment.py against a sheet and its manifest; assembly geometry comes from the frozen spec named by the job, never from the frames' own bounds.
 metadata:
   category: game-2d
   content_label: sfw
@@ -352,3 +354,19 @@ twin reports byte-identical. 17/17 checks.
 Technique adapted clean-room from ply2d (MIT), link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 **Slice-stack volumes.** A slice stack presents a voxel volume as horizontal slices drawn back-to-front with a per-slice vertical offset; rotation is faked by re-slicing or by a pre-rendered turntable cache, never by rotating slices in-plane (that shears). (1) Convert once, at a frozen resolution and palette count, into a slice strip plus a manifest naming slice count, pivot, and offset; the strip and manifest are the asset — the source model is provenance. (2) Shade at conversion time (cel bands + outline + projected shadow baked per slice); a stack that needs runtime lighting is a 3D asset wearing a sprite's clothes — send it to the rig route. (3) Cache rotations as discrete steps and name the step size in the manifest; playback picks the nearest cached step, never interpolates between steps. (4) Articulated stack walkers solve limbs with analytic two-bone IK and a gait phase per leg; foot targets come from the gait, not from keyframed slice swaps.
+
+## Guardrails
+
+- Preconditions: the frozen spec for the job is named — cell geometry or trim-strip form, role/state/frame order, mount points and collision footprints as the spec declares them.
+- Forbidden: resampling a frame, ever; deriving geometry from the frames' own bounds instead of the spec; presenting alignment as correct without the measured report.
+- Stop conditions: the spec is missing or contradicts the frames supplied — assembly stops and the contradiction is named, rather than a geometry improvised.
+- Owner-escalation acts: none by default; changing the frozen spec is the spec owner's act, not this skill's.
+
+## Outputs
+
+- Artefacts: the assembled sheet (fixed-cell or trim-strip form), the assembly manifest (cell or trim/sheet rects, role, state, index, mount points, collision footprints), the twin-assembly hash proof, the slicing round-trip check, and the measure_alignment.py report.
+- Homes: the sheet and manifest land at the home the job names; the manifest is the consumer's contract and travels with the sheet.
+- Formats: row-major role/state/frame order; per-frame baseline offsets reported against row and sheet references.
+- Verification: twin assembly hashes agree, slicing the sheet by the manifest reproduces the frames, and alignment is measured by the bundled script — never assumed.
+- Failure output: the off-grid, resampled, or misaligned frame named with its measured offset — never a sheet shipped on a visual once-over.
+

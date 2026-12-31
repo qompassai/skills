@@ -7,7 +7,7 @@ description: >-
   a shared base, the idle as one strict commensurate cycle of small rotations
   distributed across the body chain plus per-bone breathing scale, blinks
   baked as eye-bone scale pulses into the long idle only, and reactions as
-  named animations over the same body cycle — on the project route with
+  named animations over the same body cycle — on the estate route with
   grammar-timed face transitions, not a t=0 swap (see §5).
   Reference implementation measured from Elven Watcher's Elf_Queen (Spine
   4.1, 122 bones). Use when building or animating a 2D puppet character for
@@ -24,6 +24,7 @@ metadata:
 
   origin_lane: ntranch-study
   category: animation-motion
+  content_label: sfw
 ---
 
 # Weighted-Mesh Puppet — one skeleton, part-set faces, a shared body cycle
@@ -39,8 +40,8 @@ clips are put together. The loop's measured cadence signature is
 sprites is `game-2d-direct-sprite-acting`. Neither owns this construction.
 
 Value tags used throughout: **[EW]** = measured on the Elven
-Watcher reference implementation (canon pin, §0). **[project]** =
-project doctrine or default, not measured there.
+Watcher reference implementation (canon pin, §0). **[estate]** =
+estate doctrine or default, not measured there.
 
 ## 0. Lane and provenance
 
@@ -61,13 +62,13 @@ project doctrine or default, not measured there.
   2021.3.23f1 Mono build; heroine model `Elf_Queen`, Spine 4.1.21
   binary skeleton.
 - Clean-room: measured grammar and method only. No Spine asset,
-  file, or code ships in any project artefact (D-1397); the native
+  file, or code ships in any estate artefact (D-1397); the native
   mapping is [references/native-mapping.md](references/native-mapping.md).
 - **Built status (2026-11-29):** this grammar is no longer
   paper-only on the native side — weighted skinning and part-set
   collections were built in `torogao-rig` and proven against §8
   (Lanes A+B, branch `pax/weighted-mesh-puppet-20261129`, tip
-  `7947c33`; no push/merge — landing is an user ruling). See §6
+  `7947c33`; no push/merge — landing is an Owner ruling). See §6
   and the mapping doc for the built shape and what remains
   paper-only.
 
@@ -96,7 +97,7 @@ other because they are skinned, not because layers translate.
    a separate weighted mesh with its own bones. If a part is
    baked into a neighbour's mesh, no later clip can move it;
    piece granularity at build time is the animation vocabulary
-   forever. [EW shape; project rule]
+   forever. [EW shape; estate rule]
 2. **One atlas page, named regions.** All pieces live on a
    single page; region names are the part names (`arm_01_L`,
    `cloth_03`, `hair01`…). The atlas is the part census: if it
@@ -126,7 +127,7 @@ other because they are skinned, not because layers translate.
 5. **Variant parts are pre-authored, not generated.** Hand
    poses, tear pieces, blush — if a reaction needs a part, the
    part exists in the bind pose and the clip only swaps it in.
-   Nothing is drawn at runtime. [EW shape; project rule]
+   Nothing is drawn at runtime. [EW shape; estate rule]
 6. **Extraction hand-off and the Cubism crosswalk.** When a
    puppet is commissioned from an extraction, the part census
    above is the receiving shape, and the extraction must be
@@ -137,7 +138,7 @@ other because they are skinned, not because layers translate.
    inventory. Every part in the census also records its
    **bone-local pivot/origin** — a part whose pivot is not
    recorded cannot be re-posed by a later lane, only admired.
-   The analogy is named as analogy (project
+   The analogy is named as analogy (estate
    terminology discipline): an ArtMesh is *like* a weighted
    mesh region, a Cubism Part is *like* a swap group — the
    mechanisms are cousins, not synonyms. Two fields the
@@ -177,7 +178,7 @@ sombrero example, parts cropped from its atlas): feature
 matching placed 5/10 parts at a consistent ~0.32 scale with
 plausible rotations; the upstream template fallback then
 produced unbounded (`Infinity`) scores and corner placements
-on the other 5 — the fallback's project form therefore
+on the other 5 — the fallback's estate form therefore
 **bounds its score and refuses by name on no-match**, and a
 proposed layout is frozen only after the composite check
 (assembled proposals vs the reference, read at judged size).
@@ -185,7 +186,7 @@ proposed layout is frozen only after the composite check
 **Draw order (evidence, tooled).** Where parts overlap, the
 reference itself testifies: sample the overlap, and the part
 whose colour is closer to the reference pixel is on top.
-Project form — `puppet_draw_order_derive` (torogao registry,
+Estate form — `puppet_draw_order_derive` (torogao registry,
 over `torogao-part-assembly`'s occlusion module): pairwise
 evidence is resolved as a directed graph and topologically
 sorted; **cyclic evidence is refused `DRAW_ORDER_CYCLE`**,
@@ -205,7 +206,7 @@ command's precondition, delta is the command payload, final
 is its asserted postcondition — so rounds compose, revert
 (negate the delta), and audit. Zero-delta entries are kept:
 presence in the record is the evidence the part was
-reviewed, not skipped. Project extension over the reviewed
+reviewed, not skipped. Estate extension over the reviewed
 format: rotation is carried through (`original_offset.rot` /
 `final_offset.rot`), so a rotation delta is verifiable
 rather than recorded-and-dropped. Validate before applying:
@@ -253,14 +254,14 @@ incommensurate cycles). The cycle's content [EW]:
   the cycle (peak ≈153 units ≈ 4.4% of skeleton width, mostly
   horizontal) — the head drifts against the body instead of
   riding it rigidly.
-- **Project defaults [project]** (idle length corrected
-  2026-12-01, audit U7): the project idle default is the
+- **Estate defaults [estate]** (idle length corrected
+  2026-12-01, audit U7): the estate idle default is the
   **measured band, not 2 s** — admitted MoonDeep idle loops
   are **72f = 3.0 s**, inside the measured Kotama idle band
   **2.67–3.33 s** (`kotama-re-20261201/INTERACTION-ANIMATION.md`
   §2; `moondeep-kotama-battle-20261201/EMULATION-RESTAGE-RECORD.md`
   §1). The 2 s cycle above remains the [EW] reference's
-  measured construction, not an project prescription.
+  measured construction, not an estate prescription.
   Body-chain rotation amplitudes in the 2–2.5° band;
   breathing squash in the 6–8% band; everything keyed at
   cycle start/midpoint with matched end values, so loop
@@ -282,7 +283,7 @@ incommensurate cycles). The cycle's content [EW]:
   idle embeds one one-off gesture (a `face_center` excursion,
   t≈4.2–8.6 s) between blink beats. Rule: a loop is pure cycle;
   a long idle is cycle + sparse baked events (blinks, a look, a
-  gesture), each one authored, none procedural. [EW + project]
+  gesture), each one authored, none procedural. [EW + estate]
 - Contrast, so the doctrines don't blur: flat sprites blink by
   timer (`game-2d-direct-sprite-acting`); N-3 puppets layer a blink cycle
   at an incommensurate rate. The baked pulse belongs to this
@@ -300,9 +301,9 @@ adds only reaction-specific extras (a hand-variant swap;
 eye shaping — in Angry, the eye bones scale through a
 squint range over the first ~2 s).
 
-**Project prescription — superseded for the MoonDeep/plate
+**Estate prescription — superseded for the MoonDeep/plate
 route (2026-12-01, audit U7).** The t=0 swap is **not** how
-project reactions are built on the MoonDeep/plate route.
+estate reactions are built on the MoonDeep/plate route.
 There, expression changes are **grammar-timed transitions**
 measured from the Kotama Spine grammar
 (`kotama-re-20261201/INTERACTION-ANIMATION.md` §2): the
@@ -328,7 +329,7 @@ description of the source puppet's own construction.
   asks for an animation by its name string; the puppet carries
   no reaction logic. Name reactions by their dialogue intent,
   keep the name list a closed set, and treat a missing name as
-  a content bug, not a fallback case. [EW shape; project rule]
+  a content bug, not a fallback case. [EW shape; estate rule]
 - Expression verdicts on this medium follow Rule 10 with the
   mechanism named as it actually is: the moving mechanism is
   *part-set swap + eye-bone scale*, cited from the clip's
@@ -343,7 +344,7 @@ The shape of it:
 - **Built status (2026-11-29):** the weighted-mesh puppet build
   (Lanes A+B) landed on torogao branch
   `pax/weighted-mesh-puppet-20261129` (tip `7947c33`). No push,
-  no merge — landing remains an user ruling. The mapping doc's
+  no merge — landing remains an Owner ruling. The mapping doc's
   rows 2, 4, and 5 and its gap note A were updated the same day
   to the built reality; this summary matches them.
 - **Puppet runtime:** torogao's 2D puppet route (`torogao-rig`,
@@ -368,7 +369,7 @@ The shape of it:
   weights per frame; discrete part-set *selection* stays a
   stepped clip channel — the two are complementary, not rivals.
 - **Spine itself: NOT ADOPTED.** The Spine runtime and editor
-  are proprietary-licensed (Esoteric Software); the project's
+  are proprietary-licensed (Esoteric Software); the estate's
   formats are native and its shipped animation is code
   (D-1397). What transfers is the measured grammar, never the
   toolchain, the file formats, or the assets. Spine import
@@ -423,7 +424,7 @@ The shape of it:
 - **Swap-at-zero (reference census only):** on the [EW]
   reference, each reaction's part-set channel steps at frame
   0 and nowhere else unless a second swap is authored and
-  named. This is a census of the source, **not** an project
+  named. This is a census of the source, **not** an estate
   gate: on the MoonDeep/plate route the governing gate is
   **G-EMU-T** (§5) — performed transition spans inside the
   settle 28–36f / peak 13–19f / settle-after 20–28f bands,
@@ -433,7 +434,7 @@ The shape of it:
 
 ## 9. Freeze-hash admission — how a clip becomes performable (added 2026-12-01, audit U7)
 
-Authoring a clip does not make it performable. The project
+Authoring a clip does not make it performable. The estate
 admission workflow, as practised on the MoonDeep routes:
 
 1. **Freeze with a hash.** Clips are frozen with
@@ -471,4 +472,13 @@ admission workflow, as practised on the MoonDeep routes:
 
 Technique adapted clean-room from Keshin2D-Unlimited (sa2kiryo; code MIT, fork of rotejin/Keshin2D; bundled sample characters carry separate art terms — no sample art is used), licence verified firsthand 2026-12-24, link intake 2026-12-24. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
-**Machine-split parts intake.** When parts arrive split from one flat illustration by a generator, treat every part as unregistered until proven otherwise. (1) Solve each part's scale, rotation, and translation against the source illustration independently — expect per-part scale spread, not one global factor; record the solved transform per part in the model data. (2) Verify by overlay: composite the registered parts and diff against the source; a part whose composite error stays high after the solve gets a landmark solve (named feature points, least squares) or is rejected — never nudged by eye. (3) Treat generator-completed occluded regions as suspect by default: they are invented pixels; mark them in the part record and keep them out of any identity-bearing zone (face, hands) unless the user's reference confirms them. (4) Registration lives in image coordinates, so deformers written against image coordinates survive re-registration unchanged; a rig that breaks when a part is re-registered was written against the wrong frame.
+**Machine-split parts intake.** When parts arrive split from one flat illustration by a generator, treat every part as unregistered until proven otherwise. (1) Solve each part's scale, rotation, and translation against the source illustration independently — expect per-part scale spread, not one global factor; record the solved transform per part in the model data. (2) Verify by overlay: composite the registered parts and diff against the source; a part whose composite error stays high after the solve gets a landmark solve (named feature points, least squares) or is rejected — never nudged by eye. (3) Treat generator-completed occluded regions as suspect by default: they are invented pixels; mark them in the part record and keep them out of any identity-bearing zone (face, hands) unless the Owner's reference confirms them. (4) Registration lives in image coordinates, so deformers written against image coordinates survive re-registration unchanged; a rig that breaks when a part is re-registered was written against the wrong frame.
+
+## Outputs
+
+- Artefacts: the puppet as authored data — weighted meshes on one atlas page, part-set face data, the idle and reaction animations over the shared body cycle, and the native mapping onto torogao-motion-clip/2 and torogao-facecurves/1.
+- Homes: the puppet and its atlas land at the home the job names; the freeze-hash admission record rides with the clip it admits.
+- Formats: one strict commensurate idle cycle with blinks baked into the long idle only; face transitions grammar-timed, never a t=0 swap; reactions as named animations over the same cycle.
+- Verification: the §8 gates are run and the freeze-hash admission test passes before a clip is performable; construction is checked against the grammar's discriminators.
+- Failure output: the gate or discriminator that failed named with its measure — never a puppet admitted on a single pleasing frame.
+

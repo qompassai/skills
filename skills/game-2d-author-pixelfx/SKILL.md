@@ -12,9 +12,12 @@ description: >-
   phased choreography, reads at 1x); sprite-sheet export: transparent grid +
   Aseprite JSON (rects, durations, fps, loop, pivot, act). Use
   creating/reviewing pixel, impact/spell/weather/UI effects, chained moves, or
-  game juice for ~/app Trigger keywords: pixel VFX, pixel effects,
+  game juice for torogao/lumen. Trigger keywords: pixel VFX, pixel effects,
   act model, hitstop, wind-up recovery, two-buffer compositing, light buffer,
   contact sheet, sprite sheet export.
+metadata:
+  category: animation-motion
+  content_label: sfw
 ---
 
 # PixelFX — code-authored pixel effects with acted timing
@@ -35,9 +38,9 @@ mechanism's origin to Hollow Crown (MIT, © 2026 rehan-remade) and the
 particle-simulation techniques to Sprite Fusion's open-source pixel VFX
 (MIT, © 2026 Hugo Duprez); those credits travel with the mechanisms.
 **Non-transfers:** the upstream JS library and its effect catalogue are
-not copied or depended on — mechanisms are re-expressed here for project
-implementation in ~/app the upstream installer and publishing
-CLI/flow are **never** run or adopted (project distribution is its own
+not copied or depended on — mechanisms are re-expressed here for estate
+implementation in torogao/lumen; the upstream installer and publishing
+CLI/flow are **never** run or adopted (estate distribution is its own
 route); the gallery font in the upstream repo is **not** under its MIT
 licence (per its NOTICE) and is excluded entirely — no font material was
 read for, or is carried by, this skill; no specific game's sprites,
@@ -85,7 +88,7 @@ Both kinds share the contract:
   position, flip, angle, light strength.
 - **Deterministic.** Every random draw comes from the seeded generator
   carried in the options. Unseeded randomness is a lint failure (§4),
-  not a style choice — frame *N* must be identical every run ().
+  not a style choice — frame *N* must be identical every run (D-1397).
 - **Endings.** A one-shot draws nothing at t = duration: set the duration
   long enough for the last smoke to clear, and let the tail shrink,
   dither out, or fall away rather than pop off.
@@ -141,7 +144,7 @@ act = {
   attacker's animation `windup` seconds early, and at each hit, stop
   updating the world for `stop` seconds.
 
-This is the project's anticipation/hitstop/recovery choreography in data
+This is the estate's anticipation/hitstop/recovery choreography in data
 form — the secondary-motion layer the fluidity programme (tiers F3a–c)
 measures. `game-motion-add-game-feel-juice` owns the general technique inventory;
 this section owns its pixel-effect data contract.
@@ -233,7 +236,7 @@ against the original side by side, frame by frame.
 10. **Clean.** Fits its canvas, ends empty or loops clean, deterministic,
     inside its per-frame time budget, lint-clean (§4).
 
-## 7. Adjacent project skills (integrate, don't duplicate)
+## 7. Adjacent estate skills (integrate, don't duplicate)
 
 - `game-motion-add-game-feel-juice` — owns the general juice inventory (hit-stop,
   trauma shake, bursts, debris) across media; this skill is its
@@ -244,7 +247,7 @@ against the original side by side, frame by frame.
   compositing.
 - `game-authoring-animate-a-character` — owns character route selection and
   gates; an act's poses are authored under its identity/pose discipline
-  when the character is a project character.
+  when the character is an estate character.
 - `game-motion-apply-design` — owns duration/easing/choreography judgement;
   act timings and effect phases are set from its tables.
 - `media-capture-frame-exact` — owns deterministic capture; contact
@@ -260,3 +263,19 @@ against the original side by side, frame by frame.
 - **Subagent delegation:** fine for drafting variant effects or censusing
   existing effects for reuse, but keep the look/fix rounds and the act
   timing in the main session — effect judgement does not parallelize.
+
+## Guardrails
+
+- Preconditions: the effect's act block is readable without the effect code — bodies, pose keys, wind-up, release, and hits declared before the effect is tuned.
+- Forbidden: unseeded randomness; painting fills where the quality bar calls for lines and light; an effect whose timing cannot be read from its act data; skipping the lint gate (spills, seams, unseeded randomness, slow frames, act order).
+- Stop conditions: the lint gate fails or a look round names a defect the next round cannot fix by tuning — the effect stops at that round and the defect is named.
+- Owner-escalation acts: none by default; the look verdict is the commissioning reviewer's, recorded as such.
+
+## Outputs
+
+- Artefacts: the effect as deterministic code (pure, fixed-step functions of t into colour plus additive light), its act block, the contact sheet from the look rounds, and the sprite-sheet export where an engine consumes it.
+- Homes: effect code and exports land at the home the job names; the contact sheet travels with the effect as its review evidence.
+- Formats: two-buffer compositing (colour + light); export as a transparent grid plus Aseprite JSON (rects, durations, fps, loop, pivot, act).
+- Verification: the lint gate passes and re-rendering from the same seed reproduces the effect; 3+ look rounds are run with the worst defect fixed per round.
+- Failure output: the lint finding or look-round defect named — never an effect shipped on its first render.
+

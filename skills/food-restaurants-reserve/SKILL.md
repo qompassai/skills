@@ -5,6 +5,10 @@ description: >
   the reservation through its own booking route or a reservation platform.
   Use when the user wants a table booked, an existing reservation changed
   or cancelled, or options for a meal out.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'restaurant-reservations', method-only, 2026-12-17"
 ---
 
 # Restaurant Reservations
@@ -28,7 +32,7 @@ Approval discipline: searching and comparing are free. A booking is submitted on
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `restaurant-reservations`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `restaurant-reservations` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `restaurant-reservations`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `restaurant-reservations` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Establish the occasion
 
@@ -134,3 +138,19 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `restaur
   final step.
 - A call can secure a table that online channels do not show, or confirm
   a special request with the restaurant directly.
+
+## Guardrails
+
+- Preconditions: the occasion — party size, date, time window, and area or named restaurant — is established before tables are compared.
+- Forbidden: presenting a table as available that no live route shows; double-booking across routes; completing a booking with the user's contact details beyond what the route requires and they authorized.
+- Stop conditions: no route shows a real table for the window — the alternatives are presented and the booking stops there, never a reservation claimed on a waitlist or a phone promise unconfirmed.
+- Owner-escalation acts: booking, changing, or cancelling a reservation in the user's name follows their instruction for that reservation; a change or cancellation is confirmed back before it is reported done.
+
+## Outputs
+
+- Artefacts: the compared table options and, once booked, the reservation with its confirmation from the booking route.
+- Homes: the reservation lives with the booking platform or restaurant route that owns it; the confirmation lands in the conversation.
+- Formats: options compared on time, seating, terms, and fit; confirmation details (party, time, route) quoted from the route's own record.
+- Verification: availability is read live at comparison time and the booking is read back from the owning route before it is reported.
+- Failure output: the window or restaurant with no real table named, with the nearest alternatives — never a booking reported on availability alone.
+

@@ -5,6 +5,10 @@ description: >
   suitable ordering service and restaurant, build and verify the cart, and
   confirm the placed order. Use for meal delivery, takeaway, takeout,
   restaurant ordering, and reordering a favourite meal.
+metadata:
+  origin_lane: platform-skills-adaptation-20261217
+  content_label: sfw
+  adapted_from: "platform-bundled skill 'food-ordering', method-only, 2026-12-17"
 ---
 
 # Food Ordering
@@ -27,7 +31,7 @@ Approval discipline: building a cart needs no extra approval. Placing an order t
 
 ## Provenance
 
-Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `food-ordering`, method-only: the workflow, checks, and gates were restated in project form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `food-ordering` in the task programme home (the authoring machine `records/`).
+Re-authored 2026-12-17 by lane platform-skills-adaptation-20261217 from the platform-bundled skill `food-ordering`, method-only: the workflow, checks, and gates were restated in estate form and no source text was copied. Platform bindings in the source were replaced by the adapter points in the host contract. Audit entry: AUDIT.md `food-ordering` in the lane programme home (hatch `~/workspace/platform-skills-adaptation-20261217/`).
 
 ## Clarify the ask
 
@@ -66,3 +70,19 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `food-or
 - When the user reorders a previous meal, re-read its current price and availability rather than assuming the old order's terms still hold.
 - Keep the delivery instructions the user gave — gate codes, drop-off notes, contact preference — attached to the order exactly as stated, and read them back at checkout.
 - If two services carry the same restaurant at different totals, name the difference plainly even when the user did not ask for a comparison, when the gap is large enough to matter.
+
+## Guardrails
+
+- Preconditions: the delivery or pickup address, timing, and dietary needs are clarified before a restaurant is chosen.
+- Forbidden: placing an order on assumed approval; reporting menu prices or availability not read back live; reordering a favourite without re-checking its current price and availability.
+- Stop conditions: no bound service can serve the address or time window — the options found are presented as options, not an order.
+- Owner-escalation acts: placing an order that charges the user needs their explicit approval of the final items, address, time window, and total first.
+
+## Outputs
+
+- Artefacts: the built and verified cart, and after approved checkout the placed order with its authoritative order record.
+- Homes: the cart and order live in the bound food-delivery service; the confirmation lands in the conversation.
+- Formats: items, address, time window, and total cost presented for approval before placement; order identifiers quoted verbatim from the order record.
+- Verification: the cart is read back before approval is asked, and the placed order is read back from the service before it is reported.
+- Failure output: the restaurant, item, or window that could not be served named with its reason — never an order reported placed on a cart alone.
+

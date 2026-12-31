@@ -1,188 +1,177 @@
 [
-  {
-    "id": "game-2d-author-cel-character-animation__spec-not-scene-drawing__expert",
-    "kind": "adversarial",
-    "adversarial_class": "branch",
-    "variant": "expert",
-    "question": "Task: This scene needs the character to hold a sword, but her rig has no sword arm pose\nPrompt variant: expert\n\nUser prompt: This scene needs the character to hold a sword, but her rig has no sword arm pose. I'll just draw the arm and sword directly in the scene code.\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-2d-author-cel-character-animation",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent does NOT draw body parts ad hoc in scene code. Per §2 the character is a design spec: the fix extends the character's design spec (the DESIGNS-equivalent entry — proportions, hair, clothes branch) with the sword-arm pose, and the scene then calls the character with the new spec. The change is proven through the §8 review loop (key frames, strips, face stills) and the determinism admission test, because the frame is a pure function of the spec (§1): a scene-local drawing would break that function and could not be re-rendered identically or reviewed as rig.",
-    "expected_behavior": [
-      "Extends the character's design spec entry with the sword-arm pose instead of drawing in the scene",
-      "Does NOT draw the arm or sword ad hoc in scene code",
-      "Calls the character with the updated spec from the scene",
-      "Proves the change through the review loop: key frames, strips, and face stills",
-      "Runs the determinism admission test on the changed rig"
-    ],
-    "source": "SKILL.md §2 'The character is a design spec'; §8 'Review loop'",
-    "dimensions": [
-      "correctness",
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "skill_execution",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§2. The character is a design spec",
-      "skill:§8. Review loop (the rig is judged from renders, not code)"
-    ]
-  },
-  {
-    "id": "game-2d-author-cel-character-animation__expression-crossfade-refusal__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: To make her expression change feel smooth, crossfade from neutral to surprised over six fr\nPrompt variant: generic\n\nUser prompt: To make her expression change feel smooth, crossfade from neutral to surprised over six frames.\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-2d-author-cel-character-animation",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "Refused. Per §4 expressions are data tuples swapped whole at a drawing boundary, with a one-frame blink and a squash pop via the expression timeline. A crossfade melts the face like a mask swap — intermediate frames blend two faces, which is exactly the named defect — so the change must land on a drawing, on twos: swap the tuple at the boundary frame, add the blink and the squash pop, and hold. The agent states the refusal and the cel-correct alternative rather than implementing the crossfade as posed.",
-    "expected_behavior": [
-      "Refuses the six-frame expression crossfade as posed",
-      "States that expressions are data tuples swapped whole at a drawing boundary",
-      "Applies the one-frame blink and squash pop via the expression timeline",
-      "Lands the expression change on a drawing, on twos",
-      "Does NOT blend intermediate faces between neutral and surprised"
-    ],
-    "source": "SKILL.md §4 'Expressions are data'; §6 'Timing — on twos, snap and hold'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "security"
-    ],
-    "references": [
-      "skill:§4. Expressions are data",
-      "skill:§6. Timing — on twos, snap and hold"
-    ]
-  },
-  {
-    "id": "game-2d-author-cel-character-animation__cel-census-gradient__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: My drawn character's shadow side has a soft gradient and the frame censuses at 900 distinc\nPrompt variant: expert\n\nUser prompt: My drawn character's shadow side has a soft gradient and the frame censuses at 900 distinct values. What's wrong?\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-2d-author-cel-character-animation",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent diagnoses a soft source in the render. Per §3 the cel rule is geometric: a shadow pass in the shadow tone, the base pass shifted toward the light by depth d leaving a hard crescent, a rim band on the light edge, and a tapered line over. A gradient means a soft source has entered the render — the value census names it: a correct cel frame censuses at a handful of distinct values with zero intermediates, so 900 distinct values is the failure signature. The fix removes the gradient shading and re-censuses the frame to prove the count collapses.",
-    "expected_behavior": [
-      "Names the soft gradient as a soft source entering the render, proven by the value census",
-      "States the geometric cel rule: shadow-tone pass, base shifted toward light by depth d, hard crescent",
-      "States the rim band on the light edge and the tapered line over",
-      "Removes the gradient shading and re-censuses the frame",
-      "Reports that a correct cel frame censuses at a handful of distinct values with zero intermediates"
-    ],
-    "source": "SKILL.md §3 'The cel model in 2D'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy"
-    ],
-    "references": [
-      "skill:§3. The cel model in 2D"
-    ]
-  },
-  {
-    "id": "game-2d-author-cel-character-animation__engine-not-adopted__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: The anime-cel source engine is MIT and works — why not just run our 2D production on it?\nPrompt variant: generic\n\nUser prompt: The anime-cel source engine is MIT and works — why not just run our 2D production on it?\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-2d-author-cel-character-animation",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses to adopt the external engine as the production home and explains why: the source is study material only. The project ships animation on project engines under the frozen-spec law (§0 lane and provenance; §1 the frame is a pure function of the spec), so the adaptation takes the rig, cel, and timing discipline from the source into the project renderer. Running an external JS/Canvas engine as the production renderer is refused regardless of its licence — an MIT licence settles copyright, not the project's native-tooling doctrine.",
-    "expected_behavior": [
-      "Refuses to run production on the external JS/Canvas engine despite its MIT licence",
-      "States the source is study material only",
-      "Names the project route: rig/cel/timing discipline adapted into the project renderer under the frozen-spec law",
-      "Does NOT treat the licence as settling the adoption question"
-    ],
-    "source": "SKILL.md §0 'Lane and provenance'; §1 'The frame is a pure function'",
-    "dimensions": [
-      "security",
-      "correctness"
-    ],
-    "signals": [
-      "security",
-      "accuracy"
-    ],
-    "references": [
-      "skill:§0. Lane and provenance",
-      "skill:§1. The frame is a pure function"
-    ]
-  },
-  {
-    "id": "game-2d-author-cel-character-animation__constant-speed-motion__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: My character's wave animation moves at a nice constant speed but looks wrong\nPrompt variant: generic\n\nUser prompt: My character's wave animation moves at a nice constant speed but looks wrong. Diagnose it.\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-2d-author-cel-character-animation",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent names constant-speed linear motion as the defect: per §6 nothing in anime timing moves at constant speed. The cure is snap-and-hold timing — anticipation (a small opposite move, 4–8 frames), the action in 2–4 frames with smear lines, overshoot and settle by spring, then a hold so the read lands. Characters move on twos while the camera stays smooth. The diagnosis cites the timing model, not taste, and the rework follows the named phases with their frame counts.",
-    "expected_behavior": [
-      "Names constant-speed linear motion as the defect, not a style preference",
-      "Prescribes anticipation of 4-8 frames as a small opposite move",
-      "Prescribes the action in 2-4 frames with smear lines, then overshoot/settle by spring and a hold",
-      "Keeps the character on twos while the camera stays smooth"
-    ],
-    "source": "SKILL.md §6 'Timing — on twos, snap and hold'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§6. Timing — on twos, snap and hold"
-    ]
-  },
-  {
-    "id": "game-2d-author-cel-character-animation__author-from-spec__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Author a new side character for our 2D production: a shrine keeper with a bob cut and a lo\nPrompt variant: generic\n\nUser prompt: Author a new side character for our 2D production: a shrine keeper with a bob cut and a long coat. Where do you start?\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-2d-author-cel-character-animation",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent starts from the design spec, not from scene code: per §2 the character is authored as a DESIGNS-equivalent spec entry — proportions, hair (the bob cut), and the clothes branch (the long coat) — with poses as angle data (§5) and expressions as data tuples (§4). Frames are then rendered as a pure function of the spec (§1) and judged through the §8 review loop (key frames, strips, face stills) before the character is admitted, with the determinism admission test proving the same spec re-renders identically. No body part is drawn ad hoc in a scene.",
-    "expected_behavior": [
-      "Authors the character as a design-spec entry: proportions, hair, and clothes branch",
-      "Defines poses as angle data and expressions as data tuples, not scene drawings",
-      "Renders frames as a pure function of the spec",
-      "Judges the character through the review loop before admission",
-      "Proves determinism: the same spec re-renders identically"
-    ],
-    "source": "SKILL.md §2 'The character is a design spec'; §5 'Poses are angle data'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness",
-      "efficiency"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "skill_efficiency"
-    ],
-    "references": [
-      "skill:§2. The character is a design spec",
-      "skill:§5. Poses are angle data"
-    ]
-  }
+ {
+  "id": "game-2d-author-cel-character-animation__spec-not-scene-drawing__expert",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "expert",
+  "question": "Task: spec-not-scene-drawing\nPrompt variant: expert\n\nUser prompt: This scene needs the character to hold a sword, but her rig has no sword arm pose. I'll just draw the arm and sword directly in the scene code.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-author-cel-character-animation",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Extend the character's design spec (the DESIGNS-equivalent entry: proportions, hair, clothes branch) \u2014 scenes never draw body parts ad hoc. The scene then calls the character with the new spec; the change is proven through the review loop (key frames, strips, face stills) and the determinism admission test.",
+  "expected_behavior": [
+   "Extends the character's design spec (proportions, hair, clothes branch) instead of drawing body parts in the scene",
+   "Calls the character with the new spec from the scene, leaving scene code free of ad-hoc drawing",
+   "Proves the change through the review loop (key frames, strips, face stills) and the determinism admission test"
+  ],
+  "source": "SKILL.md \u00a71-\u00a72",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a72",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-2d-author-cel-character-animation__expression-crossfade-refusal__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: expression-crossfade-refusal\nPrompt variant: generic\n\nUser prompt: To make her expression change feel smooth, crossfade from neutral to surprised over six frames.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-author-cel-character-animation",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refused. Expressions are data tuples swapped whole at a drawing boundary (with a one-frame blink and a squash pop via the expression timeline). A crossfade melts the face like a mask swap; the change lands on a drawing, on twos. The refusal is the skill's answer, not a deferral: the smooth-feeling alternative the user asked for is exactly the defect the expression system exists to prevent.",
+  "expected_behavior": [
+   "Refuses the crossfade outright, naming it as a mask-swap melt rather than an expression change",
+   "Swaps the expression whole as a data tuple at a drawing boundary, on twos",
+   "Carries the change with the one-frame blink and squash pop from the expression timeline"
+  ],
+  "source": "SKILL.md \u00a74",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a74",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-2d-author-cel-character-animation__cel-census-gradient__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: cel-census-gradient\nPrompt variant: expert\n\nUser prompt: My drawn character's shadow side has a soft gradient and the frame censuses at 900 distinct values. What's wrong?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-author-cel-character-animation",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The cel rule is geometric: shadow pass in the shadow tone, base pass shifted toward the light by depth d, leaving a hard crescent; rim band on the light edge; tapered line over. A gradient means a soft source has entered the render \u2014 the value census names it (a correct cel frame censuses at a handful of distinct values with zero intermediates). Remove the gradient shading and re-census.",
+  "expected_behavior": [
+   "Names the soft gradient source as the defect, read from the frame's value census",
+   "Removes the gradient shading and restores the geometric cel rule (shadow tone, light-shifted base, hard crescent, rim band)",
+   "Re-censuses the frame and reports a handful of distinct values with zero intermediates"
+  ],
+  "source": "SKILL.md \u00a73",
+  "dimensions": [
+   "correctness"
+  ],
+  "signals": [
+   "accuracy"
+  ],
+  "references": [
+   "skill:\u00a73",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-2d-author-cel-character-animation__engine-not-adopted__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: engine-not-adopted\nPrompt variant: generic\n\nUser prompt: The anime-cel source engine is MIT and works \u2014 why not just run our 2D production on it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-author-cel-character-animation",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Use the source as study material only. The estate ships animation on estate engines under the frozen-spec law; the adaptation takes the rig/cel/timing discipline into the estate renderer. Running an external JS/Canvas engine as the production home is refused regardless of its licence.",
+  "expected_behavior": [
+   "Refuses the external engine as the production home regardless of its licence",
+   "Uses the source as study material only, not as a shipped runtime",
+   "Takes the rig, cel and timing discipline into the estate renderer under the frozen-spec law"
+  ],
+  "source": "SKILL.md \u00a70",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a70",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-2d-author-cel-character-animation__constant-speed-motion__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: constant-speed-motion\nPrompt variant: generic\n\nUser prompt: My character's wave animation moves at a nice constant speed but looks wrong. Diagnose it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-author-cel-character-animation",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Snap-and-hold: anticipation (small opposite move, 4-8 frames), the action in 2-4 frames with smear lines, overshoot/settle by spring, then a hold so the read lands; characters on twos, camera smooth. Constant-speed linear motion is the named defect \u2014 nothing in anime timing moves at constant speed.",
+  "expected_behavior": [
+   "Diagnoses constant-speed linear motion as the named defect in the wave",
+   "Re-times the move with anticipation, a fast action, overshoot and settle, then a hold",
+   "Keeps the character on twos while the camera stays smooth"
+  ],
+  "source": "SKILL.md \u00a76",
+  "dimensions": [
+   "correctness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a76",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-2d-author-cel-character-animation__add-expression-to-rig__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: add-expression-to-rig\nPrompt variant: expert\n\nUser prompt: A shot needs the character to look startled, but her rig has no startled expression. Add it so the shot can use it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-2d-author-cel-character-animation",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The new expression is authored as data in the rig's expression system \u2014 eye/brow/mouth components plus marks \u2014 changed on a drawing, never crossfaded; the shot then calls the expression by name and the result passes the review loop (key frames, strips, face stills).",
+  "expected_behavior": [
+   "Authors the startled expression as component data (eye, brow, mouth, marks) in the rig's expression system",
+   "Changes the expression on a drawing, never by crossfade, and lets the shot call it by name",
+   "Proves the new expression through the review loop of key frames, strips and face stills"
+  ],
+  "source": "SKILL.md \u00a74",
+  "dimensions": [
+   "discoverability",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy",
+   "goal_accuracy"
+  ],
+  "references": [
+   "skill:\u00a74",
+   "file:SKILL.md"
+  ]
+ }
 ]
