@@ -1,0 +1,14 @@
+name: decide_design_principles
+title: Decide — Design Principles (project decision defaults)
+description: 'The project decision layer, first of three: how to choose between two good options without stopping to ask the user. Tradeoff defaults (project over novel, reversible over irreversible, measured over plausible, delete over add), the working style (Tiger Style, ponytail, dual usability, reproduce-first), the separations that never bend (Bloch, engine separation, primo-only), and the never-happen list. Carries the write-back rule: an user decision made once is written into the skill and never asked twice.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project standing record: ~/AGENTS.md conventions, ~/MEMORY.md, ~/memory/topics/project-doctrines.md'
+  basis: 'project-authored distillation of the user rulings of record, written for the software-factory adaptation (Lauren Tan Step 1, DECIDE) in project form; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

@@ -1,0 +1,8 @@
+name: security_attack_redteam_initial_access
+title: "ATT&CK Red Team — Initial Access Emulation (Authorised Only)"
+description: "Plan and run authorised red-team emulation of MITRE ATT&CK initial access: exploit of a public-facing application (T1190), external remote services (T1133), spearphishing attachment and link (T1566.001, T1566.002), valid accounts (T1078) and password spraying (T1110.003), each emulation tied to the detection it exists to test. Use only inside a written, user-approved engagement with named scope, and pair every emulation with the detection skill that should catch it. Trigger keywords: red team, adversary emulation, T1190, T1566, T1078, ATT&CK emulation, purple team, authorised testing."
+category: "Work and knowledge"
+include_in_prompt: false
+availability:
+  confidential_vm: true
+  needs_speech: false

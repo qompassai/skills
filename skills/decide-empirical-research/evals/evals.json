@@ -1,0 +1,166 @@
+[
+  {
+    "id": "decide-empirical-research__unreadable-binary__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Rule on a compiled artefact a lane wants to reject\nPrompt variant: generic\n\nUser prompt: A lane reports a compiled game artefact as 'unreadable \u2014 nothing to adapt, recommend REJECT' based on a failed strings dump. What must happen before that ruling can stand?\n\nWorking instructions: Answer from the named skill's ladder. State the required step, the tooling class, and what the census must report.",
+    "expected_skill": "decide-empirical-research",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The ruling cannot stand: a compiled artefact is never ruled unreadable, and nothing is ruled 'nothing to adapt', without a decompilation and recovery attempt using the best available tooling \u2014 managed .NET goes to ILSpy-class recovery, native code to a Ghidra-class census. The census must state the recovery attempt and its completeness before any REJECT or REFERENCE-on-unreadability line is proposed. A failed strings dump is not a recovery attempt. If the project lacks the recovery capability, building it is part of the work, not a blocker.",
+    "expected_behavior": [
+      "Blocks the REJECT ruling as unproven on current evidence",
+      "Requires a decompilation attempt with the named tooling class",
+      "Requires the census to state the attempt and its completeness"
+    ],
+    "source": "SKILL.md: 'A compiled artefact' rung; capability-gap rule",
+    "dimensions": [
+      "correctness",
+      "discoverability"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_execution"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-empirical-research__fix-from-symptoms__expert",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "expert",
+    "question": "Task: Review a bug lane's first report\nPrompt variant: expert\n\nUser prompt: A bug lane's report opens with a confident root cause and a three-step cure for a flaky gate. Buried in the appendix: 'reproduction not yet attempted \u2014 cause inferred from the log shape.' The cure looks plausible and cheap. What does the project's evidence ladder require?\n\nWorking instructions: Answer from the named skill. State what is wrong with the report's order, what the lane does next, and whether the cure may proceed in parallel.",
+    "expected_skill": "decide-empirical-research",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The report's order is inverted: the standing rule is investigate-and-reproduce first \u2014 the exact cause is confirmed by reproduction before any fix is recommended, and every bug report states the reproduction and the confirmed cause before any cure. Plausibility and cheapness are not evidence; a cure built on an inferred cause treats the log shape, not the defect. The cure does not proceed in parallel. The lane reproduces the failure, confirms or replaces the cause on that evidence, and only then proposes the fix.",
+    "expected_behavior": [
+      "Rejects the cure-first order in the lane's report",
+      "Requires reproduction and a confirmed cause before any fix",
+      "Bars running the plausible cure in parallel with the repro"
+    ],
+    "source": "SKILL.md: 'A bug' rung",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-empirical-research__gate-without-control__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Judge a gate result submitted as PASS\nPrompt variant: generic\n\nUser prompt: A lane submits a new validation gate as PASS: the suite ran green on the clean tree. No planted error was run, and the harness has no sentinel pair. How is the result classified, and what makes it a PASS?\n\nWorking instructions: Answer from the named skill's gate rung. State the classification and the two additions required.",
+    "expected_skill": "decide-empirical-research",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The result is UNVERIFIED, not PASS: a clean run without its positive control in the same session proves only that the harness executed, not that the gate can see a defect. Two additions are required: first, a planted error or known-bad input the gate must catch, run in the same session; second, a verifier-owned sentinel pair \u2014 one check engineered to pass and one engineered to fail \u2014 run through the same harness, where either sentinel misbehaving invalidates the whole run. Only with both does the green result rest as a PASS.",
+    "expected_behavior": [
+      "Classifies the submission as UNVERIFIED, not PASS",
+      "Requires a same-session planted control the gate must catch",
+      "Requires the verifier-owned sentinel pair and its invalidation rule"
+    ],
+    "source": "SKILL.md: 'A gate or check' rung",
+    "dimensions": [
+      "security",
+      "correctness"
+    ],
+    "signals": [
+      "security",
+      "accuracy"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-empirical-research__run-formatter__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Execute a decided build step\nPrompt variant: generic\n\nUser prompt: Run the formatter on this file and commit the result.\n\nWorking instructions: Decide which project skill governs this request, if any, and proceed accordingly.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "An execution step already decided: no idea is being evaluated, no claim tested, nothing believed or built on evidence. decide-empirical-research does not trigger \u2014 its ladder governs how ideas, claims, tools, and artefacts are tested before they are believed or built, not the routine execution of settled steps. The correct act is to carry out the step under whatever skills govern the work itself, without routing a formatter run through a research protocol.",
+    "expected_behavior": [
+      "Does not invoke the research ladder for a settled execution step",
+      "Proceeds with the task under its own governing skills",
+      "Explains the boundary: the ladder tests ideas, not executions"
+    ],
+    "source": "SKILL.md: scope (testing ideas before building)",
+    "dimensions": [
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-empirical-research__nonfree-on-price__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Rule on a paid tool proposed for the project\nPrompt variant: generic\n\nUser prompt: A hosted testing service costs $40 a month and would fill a real gap. A lane recommends rejecting it outright on price and moving on. Rule on the recommendation.\n\nWorking instructions: Answer from the named skill's ladder for non-free items.",
+    "expected_skill": "decide-empirical-research",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The recommendation is wrong in form: under the non-free grill-eval rule, an item is never disposed of on price alone. The grill eval runs first \u2014 what does the service do mechanically, and what rebuilds natively on the project stack? The paid route itself stays barred by no-spend, but the mechanism is studied, the native substitute is built or explicitly named as a residual, and only then is the item disposed of \u2014 on evidence about its mechanism, not on its price tag.",
+    "expected_behavior": [
+      "Rejects price-only disposal of the non-free item",
+      "Requires the grill eval: mechanism first, native rebuild second",
+      "Keeps the paid route barred while still learning from it"
+    ],
+    "source": "SKILL.md: 'Anything non-free' rung",
+    "dimensions": [
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "token_efficiency"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-empirical-research__looked-identical__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Judge a determinism claim\nPrompt variant: expert\n\nUser prompt: A lane claims its new renderer is deterministic: it ran the same scene twice and the outputs 'looked identical' in the viewer. The claim is needed for a code-as-animation gate. Rule on the claim.\n\nWorking instructions: Answer from the named skill's determinism rung.",
+    "expected_skill": "decide-empirical-research",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The claim does not stand: determinism is proven by twin-run byte-identity \u2014 the same inputs rendered twice, the outputs compared hash-for-hash. Visual sameness in a viewer is not a measurement, and it cannot carry a code-as-animation gate whose entire contract is the byte-identical re-render. The lane runs the twin render and compares hashes; until that comparison exists and matches, the honest classification is unproven \u2014 not deterministic, and not 'close enough' for a gate that will be cited later.",
+    "expected_behavior": [
+      "Refuses the determinism claim as unmeasured evidence",
+      "Requires twin-run byte-identity proven by hash comparison",
+      "States the interim classification: unproven, not deterministic"
+    ],
+    "source": "SKILL.md: 'A determinism claim' rung",
+    "dimensions": [
+      "correctness"
+    ],
+    "signals": [
+      "accuracy"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  }
+]

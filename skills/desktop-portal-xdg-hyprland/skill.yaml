@@ -1,0 +1,10 @@
+name: desktop_portal_xdg_hyprland
+title: XDG desktop portal on the project Hyprland setup
+description: Diagnose and configure XDG desktop portals on primo (Hyprland backend preferred, GTK fallback): portals.conf selection, D-Bus activation environment, FileChooser/ScreenCast/Camera/Screenshot/GlobalShortcuts/Settings, PipeWire handoff, Flatpak permission flows. Never bypasses the portal consent dialog.
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

@@ -1,0 +1,10 @@
+name: fleet_git_project_workflow
+title: Project git workflow (remotes, hooks, signing, pushes)
+description: Companion to fleet-git-wip-guard for the git work that guard does not cover: inspecting and changing remotes, auditing a cloned repo's hooks, filters and .git/config before trusting it, commit signing on the project (SSH signing, conditionally included only for primo ~/.GH/Qompass/**), push discipline (no force-push, no reflink/hardlink clone surprises, regular copies only), and safe handling of .gitattributes filter drivers. Load before cloning an unfamiliar repo, editing git config, adding a remote, or pushing from a primo mirror (~/.GH/Qompass, ~/.GH/NTRanch). The WIP guard still governs every destructive working-tree command.
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

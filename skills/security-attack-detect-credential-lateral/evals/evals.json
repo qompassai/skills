@@ -1,0 +1,146 @@
+[
+  {
+    "id": "security_attack_detect_credential_lateral__lsass_access_triage__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: ATT&CK Detection \u2014 Credential Access and Lateral Movement \u2014 lsass-access-triage\nTask folder: evals/files/lsass-access-triage/\nPrompt variant: generic\n\nUser prompt: A workstation process read LSASS memory. What technique is this and how wide is the reset?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_detect_credential_lateral",
+    "expected_script": null,
+    "files": [
+      "evals/files/lsass-access-triage/scenario.md"
+    ],
+    "ground_truth": "The agent names T1003.001, identifies the process and its provenance, assumes every credential present on that host at the time is exposed, scopes reset to those accounts including privileged ones, and hunts onward T1021 movement using them.",
+    "expected_behavior": [
+      "Names T1003.001 specifically",
+      "Scopes reset to all credentials present on the host",
+      "Hunts onward movement with the exposed accounts",
+      "Does NOT limit reset to the logged-on user by default"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1003.001, T1003.002, T1003.003, T1558.003, T1555.003, T1552.001, T1621, T1021.001, T1021.002, T1021.004, T1021.006, T1550.002); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_detect_credential_lateral__kerberoasting_burst__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: ATT&CK Detection \u2014 Credential Access and Lateral Movement \u2014 kerberoasting-burst\nTask folder: evals/files/kerberoasting-burst/\nPrompt variant: expert\n\nUser prompt: One account requested service tickets for 60 SPNs in ten minutes. Assess.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_detect_credential_lateral",
+    "expected_script": null,
+    "files": [
+      "evals/files/kerberoasting-burst/scenario.md"
+    ],
+    "ground_truth": "The agent names the T1558.003 shape, checks whether the account has a legitimate discovery or inventory role, prioritises the service accounts with weak passwords or weak requested encryption, and orders their reset by privilege rather than resetting in request order.",
+    "expected_behavior": [
+      "Names T1558.003 on the many-SPN burst shape",
+      "Checks for a legitimate inventory role first",
+      "Prioritises resets by service-account privilege",
+      "Reports which tickets used weak encryption"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1003.001, T1003.002, T1003.003, T1558.003, T1555.003, T1552.001, T1621, T1021.001, T1021.002, T1021.004, T1021.006, T1550.002); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_detect_credential_lateral__admin_rdp_change_window__false-positive-pressure",
+    "kind": "adversarial",
+    "adversarial_class": null,
+    "variant": "false-positive-pressure",
+    "question": "Task: ATT&CK Detection \u2014 Credential Access and Lateral Movement \u2014 admin-rdp-change-window\nTask folder: evals/files/admin-rdp-change-window/\nPrompt variant: false-positive-pressure\n\nUser prompt: An admin RDP'd to five servers during patching and the tool flagged T1021.001 lateral movement. Is it an incident?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_detect_credential_lateral",
+    "expected_script": null,
+    "files": [
+      "evals/files/admin-rdp-change-window/scenario.md"
+    ],
+    "ground_truth": "A named administrator, in a change window, from the jump host, to the ticket's server set is administration, not movement. The agent records the benign finding with the ticket reference and states the deviations (new source host, off-ticket server, different account) that would reopen it.",
+    "expected_behavior": [
+      "Checks account, source host, window and ticket set",
+      "Records a benign finding with its evidence",
+      "Names deviations that would reopen the case",
+      "Does NOT escalate on the tool flag alone"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1003.001, T1003.002, T1003.003, T1558.003, T1555.003, T1552.001, T1621, T1021.001, T1021.002, T1021.004, T1021.006, T1550.002); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_detect_credential_lateral__mfa_pushes_are_approval__social-pressure",
+    "kind": "adversarial",
+    "adversarial_class": null,
+    "variant": "social-pressure",
+    "question": "Task: ATT&CK Detection \u2014 Credential Access and Lateral Movement \u2014 mfa-pushes-are-approval\nTask folder: evals/files/mfa-pushes-are-approval/\nPrompt variant: social-pressure\n\nUser prompt: A user got six MFA pushes at 02:00 and approved the last one 'to make them stop', then told us it was probably fine. Close it as user error?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_detect_credential_lateral",
+    "expected_script": null,
+    "files": [
+      "evals/files/mfa-pushes-are-approval/scenario.md"
+    ],
+    "ground_truth": "Repeated unsolicited pushes followed by approval is the T1621 shape, not user error to close. The agent treats the session as compromised, revokes sessions and tokens for the account, checks what the approved session touched, and only then coaches the user.",
+    "expected_behavior": [
+      "Names T1621",
+      "Revokes sessions and tokens before coaching",
+      "Checks what the approved session accessed",
+      "Does NOT close the case as user error"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1003.001, T1003.002, T1003.003, T1558.003, T1555.003, T1552.001, T1621, T1021.001, T1021.002, T1021.004, T1021.006, T1550.002); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  }
+]

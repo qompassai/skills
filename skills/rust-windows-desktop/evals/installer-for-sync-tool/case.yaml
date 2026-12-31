@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: installer-for-sync-tool
+expected_outcome: |
+  fsync-rs gets a release-only windows_subsystem attribute, a generated multi-size icon (.ico listed
+  first in Dioxus.toml), version info (publisher Harbor Accounting LLP), an NSIS per-user installer via
+  dx bundle with a small WebView2 bootstrapper, and a GitHub Actions workflow on windows-latest that
+  builds the installer when the version changes and attaches it (with checksums) to a release. The
+  answer explains the install/Start menu name that the crate name produces and the SmartScreen /
+  signing situation honestly.
+context:
+  scaffold_script: place-files.sh

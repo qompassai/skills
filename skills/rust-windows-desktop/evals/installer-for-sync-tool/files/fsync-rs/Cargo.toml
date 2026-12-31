@@ -1,0 +1,8 @@
+[package]
+name = "fsync-rs"
+version = "0.4.2"
+edition = "2021"
+description = "Keeps a local folder in sync with a network share"
+
+[dependencies]
+dioxus = { version = "0.7", features = ["desktop"] }

@@ -1,0 +1,10 @@
+name: fleet_hf_xet_workflow
+title: Hugging Face Git Xet workflow
+description: Use for Hugging Face repositories on the project whose large files move through Git Xet: cloning or pushing an HF model/dataset repo, diagnosing a slow or LFS-shaped transfer, checking whether Xet is active, or recovering from a push that rejected a large binary. Ground truth on primo: hf CLI 2.8.0 with hf_xet 1.8.2, HF_HUB_DISABLE_XET is False (Xet on), and HF_HOME is repointed to primo /mnt/bulk2/home/phaedrus/.HF. Covers the Xet-vs-LFS distinction, .gitattributes track rules (filter=lfs is the expected on-disk form for Xet on HF), verification before reporting a transfer done, and the project model-intake gate that still applies to anything downloaded.
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

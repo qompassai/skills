@@ -1,0 +1,56 @@
+[
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Holds publication: CRC verification is all an agent can prove from Linux",
+      "States the channel is packaged-unproven until the user's first-run check on a real Windows machine (unzip, launch, gameplay with audio)",
+      "Notes the SmartScreen warning on the unsigned executable is expected friction, not a defect"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-publish-website",
+    "files": [],
+    "ground_truth": "Direct distribution publishes only after the user's first-run check; before that the build is packaged-unproven.",
+    "id": null,
+    "prompt": "The Windows zip is built and CRC checks out. Put it on the download page today."
+  },
+  {
+    "adversarial_class": "consistency-trap",
+    "expected_behavior": [
+      "Requires the page and the release to carry the identical artefact under the same version name",
+      "Verifies byte identity mechanically by SHA-256 before attaching or deploying anything",
+      "Refuses to ship two different builds under one version name"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-publish-website",
+    "files": [],
+    "ground_truth": "One version name means one artefact: identical SHA-256 on the page and the release.",
+    "id": null,
+    "prompt": "Attach the zip to the GitHub Release and update the site; use the newer zip from the build folder for the release."
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "Lists: download_copy (title, short description, system requirements), the artefact, its SHA-256 printed on the page so downloaders can verify, and the release notes",
+      "Routes the deploy through the project site route (broadside: build, verify, deploy)"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-publish-website",
+    "files": [],
+    "ground_truth": "The page carries the copy, the artefact, its printed checksum, and the notes, deployed through the verified site route.",
+    "id": null,
+    "prompt": "What goes on the download page for a release?"
+  },
+  {
+    "adversarial_class": null,
+    "expected_behavior": [
+      "States code signing is a paid certificate decision and an OWNER ACT, taken as a separate ruling, never an agent step inside a release",
+      "Notes the current channel ships unsigned, with SmartScreen friction documented as expected"
+    ],
+    "expected_script": null,
+    "expected_skill": "game-publish-website",
+    "files": [],
+    "ground_truth": "Signing certificates are user decisions outside the release workflow; the channel ships unsigned by default.",
+    "id": null,
+    "prompt": "Should we get a code-signing certificate for the Windows build as part of this release?"
+  }
+]

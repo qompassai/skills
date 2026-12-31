@@ -1,0 +1,14 @@
+name: decide_empirical_research
+title: Decide — Empirical Research (test before building)
+description: 'The project decision layer, third of three: the evidence ladder an idea climbs before it is built or believed. Reproduce-first for bugs; planted controls and verifier-owned sentinel pairs for gates; named baseline, measured ratio and a falsifier run for comparative claims; the blind two-arm comparison for skills and rule changes; the grill eval for anything non-free; decompile-before-ruling for compiled artefacts; MEASURE-FIRST for port and rewrite verdicts; twin-run byte-identity for determinism; read-back for landings. Closes with the capability-gap rule (a missing tool is a commission) and the stopping rules (hard stops, same-day corrections, unmeasurable stated plainly).'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'project standing record: ~/AGENTS.md (investigate-and-reproduce first, decompile-before-ruling, capability-gap build-out, non-free grill eval), verifier clause + sentinel pair (~/workspace/harness-planning-20261127/VERIFIER-KIT-DRAFT.md), skill-evals STANDARDS.md'
+  basis: 'project-authored distillation of the user rulings of record, written for the software-factory adaptation (Lauren Tan Step 1, DECIDE) in project form; no third-party skill text carried over'
+  licence: 'MIT (project-authored)'

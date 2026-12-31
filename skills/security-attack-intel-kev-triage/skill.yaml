@@ -1,0 +1,8 @@
+name: security_attack_intel_kev_triage
+title: "ATT&CK Threat Intel — CISA KEV Triage and Technique Mapping"
+description: "Triage current threat intelligence into project action using the CISA Known Exploited Vulnerabilities catalog as the dated source of record: rank KEV additions by due date, ransomware-campaign flag and project exposure, and map each kept item to the MITRE ATT&CK techniques its exploitation actually enables (for example T1190, T1133, T1078, T1068) with the source named. Use for weekly KEV reviews, patch-priority disputes, or turning a new advisory into a hunt. Trigger keywords: CISA KEV, known exploited vulnerabilities, threat intel triage, ATT&CK mapping, CVE priority, BOD due date."
+category: "Work and knowledge"
+include_in_prompt: false
+availability:
+  confidential_vm: true
+  needs_speech: false

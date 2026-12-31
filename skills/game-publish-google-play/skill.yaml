@@ -1,0 +1,10 @@
+name: game_publish_google_play
+title: Game publish Google Play
+description: 'Publish an project game to Google Play: build and artefact verification, signing split, Play Console forms, the closed-test rule for newer personal accounts, and the target-API floor. Use when asked to publish, release, ship, or check Play readiness for an project game. Read game-publish-core first for the field sheet and the agent/user split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

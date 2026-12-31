@@ -1,0 +1,10 @@
+name: game_publish_website
+title: Game publish website
+description: 'Publish an project game by direct distribution: a verified desktop build on the qompass.ai download page and attached to a GitHub Release. Use when asked to publish, release, or check direct-download readiness for an project game for Windows or desktop. Read game-publish-core first for the field sheet and the agent/user split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

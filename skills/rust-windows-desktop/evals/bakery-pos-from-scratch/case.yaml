@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: bakery-pos-from-scratch
+expected_outcome: |
+  A new Dioxus 0.7 desktop project in bakery-pos/ that compiles, with today's orders (customer, items,
+  total, paid, picked up), actions to mark paid / picked up, a way to add an order, and a settings
+  screen for shop name and GST rate. It looks like a Windows 11 app (system font, neutral layers,
+  list layout, light and dark), opens no console window in release, has no default menu bar, sets a
+  window icon, ships a multi-size .ico as the exe icon, and is packaged as an NSIS installer through
+  dx bundle with a CI workflow on windows-latest. Screenshots of the screens were produced without
+  opening a window on the user's display.

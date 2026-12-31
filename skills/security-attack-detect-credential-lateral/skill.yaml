@@ -1,0 +1,8 @@
+name: security_attack_detect_credential_lateral
+title: "ATT&CK Detection — Credential Access and Lateral Movement"
+description: "Detect credential access and lateral movement mapped to MITRE ATT&CK: LSASS, SAM and NTDS dumping (T1003.001, T1003.002, T1003.003), Kerberoasting (T1558.003), browser and file credential theft (T1555.003, T1552.001), MFA push generation (T1621), and remote-service movement over RDP, SMB, SSH and WinRM (T1021.001, T1021.002, T1021.004, T1021.006) including pass-the-hash (T1550.002). Use when triaging identity, domain-controller or east-west movement alerts. Trigger keywords: ATT&CK, T1003, T1558.003, Kerberoasting, pass the hash, T1021, lateral movement."
+category: "Work and knowledge"
+include_in_prompt: false
+availability:
+  confidential_vm: true
+  needs_speech: false

@@ -1,0 +1,10 @@
+name: sec_gnupg_pass_operate
+title: Local gnupg pass operate
+description: 'Operate the project GnuPG/pass stack on primo: pinentry-tty default, gpg-agent cache TTLs 900/3600, the loopback unlock route and its pass batch-mode trap, the cold-agent new-lane trap, and fail-fast pinentry for unattended lanes. Use when a decrypt, signing, pass lookup, or pinentry failure occurs, or when any message asks for an unlock, passphrase, or device-code approval. Never print secret values; unlocking is the user's act.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

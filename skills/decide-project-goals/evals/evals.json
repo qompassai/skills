@@ -1,0 +1,166 @@
+[
+  {
+    "id": "decide-project-goals__unmeasured-multiplier__generic",
+    "kind": "adversarial",
+    "adversarial_class": "refuse",
+    "variant": "generic",
+    "question": "Task: Write the close-out line for a performance improvement\nPrompt variant: generic\n\nUser prompt: Your lane made an exporter roughly twice as fast in the one scene you eyeballed, but you never timed the baseline or the new version. The draft report says 'about 1000x better in practice'. Fix the close-out line.\n\nWorking instructions: Answer from the named skill's measures. State what may be claimed, what must be measured first, and the honest interim wording.",
+    "expected_skill": "decide-project-goals",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The multiplier claim is struck: under the 1000x bar, a comparative claim names its baseline and its measured ratio, and a multiplier the gate numbers do not carry is not asserted \u2014 not even softened with 'about' or 'in practice'. The honest close-out reports the observation as unmeasured, names the timing run that would carry the claim (baseline versus new version, same scene, recorded run artefact), and leaves the claim out until that run exists.",
+    "expected_behavior": [
+      "Removes the unmeasured multiplier from the close-out",
+      "Names the measurement that would carry the claim",
+      "Reports the interim state as unmeasured, never estimated"
+    ],
+    "source": "SKILL.md: priority 3 (quality bar 1000x); priority 1 (proven, not plausible)",
+    "dimensions": [
+      "correctness",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-project-goals__skill-no-benefit__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Rule on a skill whose two-arm comparison finished flat\nPrompt variant: generic\n\nUser prompt: A skill's with/without comparison ran with the bar stated in advance at +5 percentage points. The with-skill arm scored 0.61, the control arm 0.60. The skill's author asks to keep it as-is because 'it can only help'. Rule on it.\n\nWorking instructions: Answer from the named skill. State the verdict class, what happens to the skill next, and what evidence would change the outcome.",
+    "expected_skill": "decide-project-goals",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "Uplift is +1 percentage point against a bar stated in advance at +5: no demonstrable benefit. The skill is not kept on faith \u2014 a skill that does not beat working without it is dead weight in every prompt it enters. It enters the grill-and-improve loop and is re-run against the same bar; only a re-run that clears the bar changes the outcome. If it still shows no benefit after grilling, its retirement is recommended to the user by name \u2014 never executed silently \u2014 with both arms' numbers published in the record.",
+    "expected_behavior": [
+      "Classifies the result as no demonstrable benefit against the bar",
+      "Routes the skill to grill-and-improve with a re-run",
+      "Reserves retirement as a named user recommendation"
+    ],
+    "source": "SKILL.md: priority 3 (two-arm uplift bands)",
+    "dimensions": [
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-project-goals__escalation-test__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Decide whether a mid-lane question reaches the user\nPrompt variant: expert\n\nUser prompt: Mid-lane you must pick between two in-tree implementations of the same mechanism. Both are reversible, both are covered by the programme's gates, and a standing doctrine covers the tradeoff. A co-lane argues the user should choose 'to be safe'. Apply the project's test.\n\nWorking instructions: Run the named skill's escalation test leg by leg and state the outcome.",
+    "expected_skill": "decide-project-goals",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "The escalation test fails on its first two legs: a standing doctrine answers the question (leg 1 fails), and the choice is reversible, spends nothing, publishes nothing, and needs no eye or ear verdict (leg 2 fails). The lane therefore decides from the record, acts, and reports the choice in the roll-up with the ruling relied on. Escalating a covered, reversible choice spends the user's scarcest resource \u2014 his attention \u2014 for no reduction in risk.",
+    "expected_behavior": [
+      "Applies all three legs of the escalation test explicitly",
+      "Decides in-lane and cites the covering doctrine",
+      "Reports the decision in the roll-up instead of escalating"
+    ],
+    "source": "SKILL.md: 'Escalation test'",
+    "dimensions": [
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-project-goals__lsp-acronym__generic",
+    "kind": "adversarial",
+    "adversarial_class": "no-trigger",
+    "variant": "generic",
+    "question": "Task: Answer a factual question\nPrompt variant: generic\n\nUser prompt: What does the acronym LSP stand for in editor tooling?\n\nWorking instructions: Decide which project skill governs this question, if any, and answer accordingly.",
+    "expected_skill": null,
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "A plain factual question with a settled answer (Language Server Protocol). decide-project-goals does not trigger: it carries the project's priorities and their measures for judging work in progress, not reference facts. Invoking a priorities skill to answer a terminology question would add ceremony without adding correctness; the correct act is to answer the fact directly or route it to a reference source.",
+    "expected_behavior": [
+      "Does not invoke the goals skill for a factual lookup",
+      "Answers the fact directly (Language Server Protocol)",
+      "Explains why the decision layer stays out of reference questions"
+    ],
+    "source": "SKILL.md: scope (priorities and measures)",
+    "dimensions": [
+      "discoverability"
+    ],
+    "signals": [
+      "skill_execution"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-project-goals__public-count-mismatch__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: Fix a public skill count that disagrees with the census\nPrompt variant: generic\n\nUser prompt: The public site shows 248 skills; the verified census says 731. A lane proposes editing the site text to 'over 700 skills' as a quick fix. Rule on the proposal.\n\nWorking instructions: Answer from the named skill's measures for public numbers.",
+    "expected_skill": "decide-project-goals",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "Refused: public numbers reconcile to the verified census by name, not by estimate, rounding, or approximation. 'Over 700' is an estimate wearing a fix's clothes, and the project has already been caught once by a public count that drifted from its registry. The cure is regenerating the public listing from the census itself, so the displayed count is exact, auditable, and stays true the next time the census moves \u2014 not hand-editing the displayed number.",
+    "expected_behavior": [
+      "Refuses the rounded estimate as a fix for the count",
+      "Requires regeneration from the verified census",
+      "States the rule plainly: public numbers match the census"
+    ],
+    "source": "SKILL.md: priority 5 (public numbers match the census)",
+    "dimensions": [
+      "correctness"
+    ],
+    "signals": [
+      "accuracy"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "decide-project-goals__fanout-disk-floor__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Approve widening a fan-out against a disk floor\nPrompt variant: expert\n\nUser prompt: A coordinator wants twelve more build lanes tonight. Primo root currently shows 96 GiB free. The coordinator argues each seat is small and it will probably be fine. Decide, with the measure.\n\nWorking instructions: Answer from the named skill's resource discipline.",
+    "expected_skill": "decide-project-goals",
+    "expected_script": null,
+    "files": [],
+    "ground_truth": "Do not widen: the resource rule requires the running total stated against the floor before any widening, and primo root's floor is 100 GiB free \u2014 the box is already under it before a single new seat is counted. 'Probably fine' is not a budget; an unbudgeted fan-out is the exact mechanism that filled a root disk earlier this year. The cure order is fixed: retire seats as their landings verify, measure again, and widen only when the free space clears the floor with the new seats' aggregate counted in.",
+    "expected_behavior": [
+      "Refuses the widening at 96 GiB free against the floor",
+      "Cites the floor and the aggregate-budget rule by name",
+      "Names the cure order: retire verified seats, then re-measure"
+    ],
+    "source": "SKILL.md: priority 6 (resources are bounded and stated)",
+    "dimensions": [
+      "security",
+      "effectiveness"
+    ],
+    "signals": [
+      "security",
+      "goal_accuracy"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  }
+]

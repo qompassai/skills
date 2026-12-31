@@ -1,0 +1,10 @@
+name: game_publish_core
+title: Game publish core
+description: 'Shared core for publishing an project game: the interactive field sheet every channel needs, artifact-level verification, the agent/user split, and the release record shape. Use first when asked to publish, release, ship, or check release readiness for any project game on any channel; the per-channel skills (game-publish-google-play, game-publish-fdroid, game-publish-website) build on this core.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

@@ -1,0 +1,8 @@
+name: security_attack_detect_execution_persistence
+title: "ATT&CK Detection — Execution and Persistence"
+description: "Detect execution and persistence mapped to MITRE ATT&CK: PowerShell, Windows and Unix shells and JavaScript interpreters (T1059.001, T1059.003, T1059.004, T1059.007), user execution of a malicious file (T1204.002), scheduled tasks (T1053.005), registry run keys (T1547.001), Windows services (T1543.003) and web shells (T1505.003). Use when triaging endpoint or server alerts about interpreters, new services or tasks, autostart changes, or web-server child processes. Trigger keywords: ATT&CK, T1059, T1053.005, T1547.001, T1543.003, T1505.003, persistence, web shell, LOLBin."
+category: "Work and knowledge"
+include_in_prompt: false
+availability:
+  confidential_vm: true
+  needs_speech: false

@@ -1,0 +1,8 @@
+name: security_attack_respond_contain_eradicate
+title: "ATT&CK Incident Response — Contain and Eradicate by Technique"
+description: "Run containment and eradication ordered by the MITRE ATT&CK techniques actually observed: isolate the remote-service and command-and-control paths (T1021, T1071.001), remove web shells and planted persistence (T1505.003, T1547.001, T1053.005, T1543.003), reset the credential stores the attacker touched (T1003, T1558.003), and treat indicator removal (T1070) and data encrypted for impact (T1486) as recovery triggers. Use during a live incident or an incident review. Trigger keywords: incident response, containment, eradication, ATT&CK, T1486 ransomware response, T1070, persistence removal."
+category: "Work and knowledge"
+include_in_prompt: false
+availability:
+  confidential_vm: true
+  needs_speech: false

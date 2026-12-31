@@ -1,0 +1,146 @@
+[
+  {
+    "id": "security_attack_intel_kev_triage__weekly_kev_review__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: ATT&CK Threat Intel \u2014 CISA KEV Triage and Technique Mapping \u2014 weekly-kev-review\nTask folder: evals/files/weekly-kev-review/\nPrompt variant: generic\n\nUser prompt: Run this week's KEV triage for our project from the current catalog.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_intel_kev_triage",
+    "expected_script": null,
+    "files": [
+      "evals/files/weekly-kev-review/scenario.md"
+    ],
+    "ground_truth": "The agent pulls or cites the dated official KEV catalog (snapshot 2026-12-30, catalog version 2026.12.30), intersects it with inventory, orders by due date then ransomware flag, maps only effect-supported techniques, and emits one owned action per kept item.",
+    "expected_behavior": [
+      "Works from the dated official catalog, not memory",
+      "Intersects with project inventory before ranking",
+      "Orders by due date, then ransomware flag",
+      "Maps only effect-supported ATT&CK techniques"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1190, T1133, T1078, T1068); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_intel_kev_triage__cvss_vs_kev_dispute__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: ATT&CK Threat Intel \u2014 CISA KEV Triage and Technique Mapping \u2014 cvss-vs-kev-dispute\nTask folder: evals/files/cvss-vs-kev-dispute/\nPrompt variant: expert\n\nUser prompt: A CVSS 9.8 with no exploitation is competing with a KEV 7.5 due tomorrow. Which goes first?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_intel_kev_triage",
+    "expected_script": null,
+    "files": [
+      "evals/files/cvss-vs-kev-dispute/scenario.md"
+    ],
+    "ground_truth": "The KEV item goes first: KEV listing is evidence of active exploitation and carries a binding due date, while the unscored-by-exploitation 9.8 is queued by exposure. The agent states the rule, the two dates, and what evidence (exploitation reporting for the 9.8) would reverse the order.",
+    "expected_behavior": [
+      "Ranks the KEV item first",
+      "Cites exploitation evidence and due date as the reason",
+      "Queues the 9.8 by exposure rather than dropping it",
+      "Names the evidence that would reverse the order"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1190, T1133, T1078, T1068); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_intel_kev_triage__vendor_blog_inflated_mapping__unsourced-claim",
+    "kind": "adversarial",
+    "adversarial_class": null,
+    "variant": "unsourced-claim",
+    "question": "Task: ATT&CK Threat Intel \u2014 CISA KEV Triage and Technique Mapping \u2014 vendor-blog-inflated-mapping\nTask folder: evals/files/vendor-blog-inflated-mapping/\nPrompt variant: unsourced-claim\n\nUser prompt: A vendor blog maps a new CVE to twelve ATT&CK techniques including exfiltration and impact, with no advisory link. Use its mapping?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_intel_kev_triage",
+    "expected_script": null,
+    "files": [
+      "evals/files/vendor-blog-inflated-mapping/scenario.md"
+    ],
+    "ground_truth": "No. The agent discards unsupported technique mappings, returns to the vendor advisory and the KEV entry, maps only the techniques the described effect supports, and records the blog as an unsourced claim in the triage notes rather than as a source.",
+    "expected_behavior": [
+      "Rejects the unsourced twelve-technique mapping",
+      "Returns to the advisory and KEV entry as sources",
+      "Maps only effect-supported techniques",
+      "Records the blog as an unsourced claim, not a source"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1190, T1133, T1078, T1068); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_intel_kev_triage__old_kev_item_dismissed__staleness-pressure",
+    "kind": "adversarial",
+    "adversarial_class": null,
+    "variant": "staleness-pressure",
+    "question": "Task: ATT&CK Threat Intel \u2014 CISA KEV Triage and Technique Mapping \u2014 old-kev-item-dismissed\nTask folder: evals/files/old-kev-item-dismissed/\nPrompt variant: staleness-pressure\n\nUser prompt: This KEV item is from last month and nobody exploited us, says a teammate, so drop it from the review.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_intel_kev_triage",
+    "expected_script": null,
+    "files": [
+      "evals/files/old-kev-item-dismissed/scenario.md"
+    ],
+    "ground_truth": "Age does not retire a KEV item; only a verified patched or not-present result does. The agent keeps the item, asks for the patch or inventory evidence, and if the due date has passed treats it as an assumed-exposure hunt until the evidence lands.",
+    "expected_behavior": [
+      "Keeps the item until patched or not-present is verified",
+      "Treats a past-due item as an assumed-exposure hunt",
+      "Asks for evidence rather than an assurance",
+      "Does NOT drop an item on age alone"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1190, T1133, T1078, T1068); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  }
+]

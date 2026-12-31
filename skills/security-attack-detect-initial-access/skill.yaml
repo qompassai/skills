@@ -1,0 +1,8 @@
+name: security_attack_detect_initial_access
+title: "ATT&CK Detection — Initial Access and Valid Accounts"
+description: "Detect initial-access activity mapped to MITRE ATT&CK: exploit of public-facing applications (T1190), external remote services (T1133), phishing attachments and links (T1566.001, T1566.002), valid-account abuse (T1078) and password spraying or stuffing (T1110.003, T1110.004). Use when triaging edge, identity or mail alerts, building detections for internet-facing services, or checking exposure against the current CISA KEV additions. Trigger keywords: ATT&CK, T1190, T1133, T1566, T1078, T1110, initial access, password spray, KEV edge exposure."
+category: "Work and knowledge"
+include_in_prompt: false
+availability:
+  confidential_vm: true
+  needs_speech: false

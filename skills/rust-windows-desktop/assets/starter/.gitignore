@@ -1,0 +1,6 @@
+/target
+/dist
+/temp
+# keep Cargo.lock: CI builds with --locked
+# node_modules is only needed for the screenshot script
+node_modules/

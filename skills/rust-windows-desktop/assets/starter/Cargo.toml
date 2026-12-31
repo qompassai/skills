@@ -1,0 +1,24 @@
+[package]
+name = "starter-app"           # the binary (and installer product name: "StarterApp") comes from this
+version = "0.1.0"              # becomes the exe's FileVersion; bump for every release
+edition = "2021"
+description = "Starter - a native-feeling Dioxus desktop app"
+
+[features]
+# Dev-only: render every screen to static HTML for screenshots (see `just ui-shots`). Never in releases.
+preview = ["dioxus/ssr"]
+
+[[example]]
+name = "ui_preview"
+required-features = ["preview"]
+
+[dependencies]
+dioxus = { version = "0.7", features = ["desktop"] }
+png = "0.17"                   # decodes assets/icon.png for the window icon
+tokio = { version = "1", features = ["time"] }   # timers in the shell's refresh future
+
+[profile.release]
+opt-level = "s"                # small binary; the UI is not CPU-bound
+lto = true
+codegen-units = 1
+strip = true

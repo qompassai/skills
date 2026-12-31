@@ -1,0 +1,10 @@
+name: game_publish_fdroid
+title: Game publish F-Droid
+description: 'Publish an project game to F-Droid: FLOSS eligibility, the fdroiddata recipe, from-source build proof, and the signing choice. Use when asked to publish, submit, or check F-Droid readiness for an project game. Generic F-Droid mechanics live in release-fdroid-publish; read game-publish-core first for the field sheet and the agent/user split.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

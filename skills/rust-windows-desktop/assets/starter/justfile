@@ -1,0 +1,25 @@
+# Starter tasks. Install: https://github.com/casey/just
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+default:
+    @just --list
+
+# Same checks as CI
+check:
+    cargo fmt --check
+    cargo clippy --locked --all-targets -- -D warnings
+    cargo test --locked
+
+# Render every screen to static HTML (no window is opened)
+preview out="temp/ui-shots":
+    rm -rf {{out}}
+    cargo run --locked --example ui_preview --features preview -- {{out}}
+
+# Render, then screenshot every screen in light + dark and at the minimum size.
+# One-time setup: npm i -D playwright && npx playwright install chromium
+ui-shots *ARGS: preview
+    node scripts/ui-shots.mjs temp/ui-shots {{ARGS}}
+
+# Build the Windows installer (run on Windows, or let CI do it; needs `cargo install dioxus-cli --version 0.7.10 --locked`)
+bundle:
+    dx bundle --platform desktop --release --package-types nsis

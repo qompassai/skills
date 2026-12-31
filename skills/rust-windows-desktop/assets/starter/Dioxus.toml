@@ -1,0 +1,55 @@
+# Dioxus.toml - read by `dx bundle` (dioxus-cli 0.7; keys checked against v0.7.10:
+# packages/cli/src/config/{app,bundle}.rs and bundler/windows.rs).
+#
+# Naming, the part that surprises people: the INSTALLER product name (install folder
+# %LOCALAPPDATA%\Programs\<Name>, Start menu entry, Add/Remove Programs entry, installer file
+# <Name>_<version>_x64-setup.exe) is the Cargo binary name, Pascal-cased: `starter-app` becomes
+# "StarterApp". No Dioxus.toml key overrides it (only a custom NSIS template can). To get "Starter",
+# rename the crate or add `[[bin]] name = "starter"` before the first release.
+
+[application]
+# Sets the exe's VERSIONINFO ProductName (otherwise the Pascal-cased binary name is used).
+name = "Starter"
+
+[bundle]
+# Reverse-DNS id. It keys the uninstall entry, so choose it once and never change it.
+identifier = "com.example.starter"
+# Becomes the exe's CompanyName and the Publisher in Add/Remove Programs.
+publisher = "Example Publisher"
+copyright = "Copyright (c) Example Publisher"   # exe LegalCopyright
+category = "Productivity"
+# Becomes the exe's FileDescription (shown by Task Manager and UAC): one short line, no marketing.
+short_description = "Starter - a native-feeling desktop app"
+long_description = "A starter Dioxus desktop app that looks and installs like Windows 11 software."
+# The exe icon is the FIRST .ico in this list (with none, the exe gets the default Dioxus icon).
+# Build both files from one master with scripts/make_icons.py (16-256 px sizes).
+icon = ["assets/icon.png", "assets/icon.ico"]
+# Other [bundle] keys you may need: version / file_version (default: Cargo.toml version),
+# original_file_name, trademark, external_bin.
+# Extra files installed next to the exe (paths relative to this file), e.g. a bundled tool and its
+# licence notice. The release workflow can then check they made it into the installer.
+# resources = ["helper.exe", "THIRD-PARTY-NOTICES.txt"]
+
+[bundle.windows]
+# Windows 10/11 already ship the WebView2 runtime. DownloadBootstrapper fetches Microsoft's small
+# bootstrapper only on a PC that lacks it, keeping the installer small. The default
+# (OfflineInstaller) embeds the ~170 MB runtime installer in every download.
+webview_install_mode = { DownloadBootstrapper = { silent = true } }
+# Code signing (unsigned installers trigger SmartScreen). Either a certificate:
+#   certificate_thumbprint = "...", digest_algorithm = "sha256", timestamp_url = "http://timestamp.digicert.com"
+# or a custom command, e.g. for Azure Trusted Signing:
+#   sign_command = { cmd = "trusted-signing-cli", args = ["-e", "https://...", "%1"] }
+
+[bundle.windows.nsis]
+# CurrentUser (dx's default, stated explicitly): no administrator prompt; installs to
+# %LOCALAPPDATA%\Programs\<Name> and registers the uninstaller for that user. Other values:
+# PerMachine (admin prompt, Program Files) and Both (the user chooses).
+install_mode = "CurrentUser"
+# Overrides only the Start menu folder name, not the install folder or shortcut name.
+# start_menu_folder = "Starter"
+# Other keys: license, header_image, sidebar_image, installer_icon, languages, installer_hooks.
+# A custom NSIS template is only needed to change the installer script itself, e.g. a different
+# product name for a side-by-side test build. Start from a verbatim copy of the template of the
+# dx version you build with (dioxus-cli packages/cli/src/bundler/windows.rs), keep its
+# {{placeholders}}, and re-copy it whenever you bump dx.
+# template = "installer/nsis-template.nsi"

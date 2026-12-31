@@ -1,0 +1,10 @@
+name: build_sccache_distcc_operate
+title: Local sccache distcc operate
+description: 'Operate the project sccache setup and judge distcc fit: primo's Redis-backend selection (SCCACHE_DIR ignored, stats Cache-location is the proof), sccache 0.19.0 with cargo jobs cap 8 (not sccache scheduling), hatch's Redis-refusal bypass RUSTC_WRAPPER=, the systemd-run CUDA-flag scrub, the SOURCE_DATE_EPOCH='' Android trap, and broker memory accounting. Use when a build is slow, a cache looks cold, or distributed compilation is proposed. distcc is not used by the project; this skill teaches when it would and would not help a Rust/CUDA project.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

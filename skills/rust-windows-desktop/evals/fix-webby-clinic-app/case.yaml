@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: fix-webby-clinic-app
+expected_outcome: |
+  The clinic-queue app keeps every behaviour (call next, call in, skip, mark done, selection, the
+  next_waiting rule and its tests) but now looks like a Windows 11 app: no Google/web fonts, system
+  Segoe UI Variable stack, neutral grey layers instead of beige, no cards-in-cards or gradient hero,
+  no uppercase letter-spaced labels, one accent action, dark mode, and no console window in release
+  builds, no default menu bar. Before and after screenshots exist and no window was opened on the
+  user's display.
+context:
+  scaffold_script: place-files.sh

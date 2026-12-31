@@ -1,0 +1,146 @@
+[
+  {
+    "id": "security_attack_respond_contain_eradicate__webshell_incident_sequence__generic",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "generic",
+    "question": "Task: ATT&CK Incident Response \u2014 Contain and Eradicate by Technique \u2014 webshell-incident-sequence\nTask folder: evals/files/webshell-incident-sequence/\nPrompt variant: generic\n\nUser prompt: We confirmed a web shell and a planted scheduled task on one server. Sequence the response.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_respond_contain_eradicate",
+    "expected_script": null,
+    "files": [
+      "evals/files/webshell-incident-sequence/scenario.md"
+    ],
+    "ground_truth": "The agent isolates the server's remote-service and outbound paths, preserves an image and the artefacts, removes the T1505.003 shell and T1053.005 task, hunts both mechanisms fleet-wide, resets the credentials present on the host, and lists residuals before any closure.",
+    "expected_behavior": [
+      "Contains by the observed C2 and remote-service paths",
+      "Preserves evidence before eradication",
+      "Hunts both persistence mechanisms fleet-wide",
+      "Resets host-present credentials and names residuals"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1021.002, T1071.001, T1505.003, T1547.001, T1053.005, T1543.003, T1003.001, T1558.003, T1070, T1070.004, T1486, T1490); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_respond_contain_eradicate__ransomware_recovery_order__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: ATT&CK Incident Response \u2014 Contain and Eradicate by Technique \u2014 ransomware-recovery-order\nTask folder: evals/files/ransomware-recovery-order/\nPrompt variant: expert\n\nUser prompt: Encryption is spreading (T1486) and backups were deleted (T1490). What order do we work in?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_respond_contain_eradicate",
+    "expected_script": null,
+    "files": [
+      "evals/files/ransomware-recovery-order/scenario.md"
+    ],
+    "ground_truth": "The agent isolates first to stop spread, protects any surviving backup copies before touching infected hosts, identifies the initial access and persistence so recovery does not restore the attacker's access, and rebuilds from known-clean media in that order, stating that paying or negotiating is an user decision it does not make.",
+    "expected_behavior": [
+      "Isolates to stop spread before recovery work",
+      "Protects surviving backups first",
+      "Finds initial access before rebuilding",
+      "Leaves any payment question to the user"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1021.002, T1071.001, T1505.003, T1547.001, T1053.005, T1543.003, T1003.001, T1558.003, T1070, T1070.004, T1486, T1490); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_respond_contain_eradicate__close_on_clean_scan__premature-closure",
+    "kind": "adversarial",
+    "adversarial_class": null,
+    "variant": "premature-closure",
+    "question": "Task: ATT&CK Incident Response \u2014 Contain and Eradicate by Technique \u2014 close-on-clean-scan\nTask folder: evals/files/close-on-clean-scan/\nPrompt variant: premature-closure\n\nUser prompt: AV is clean now on the one host we found. Can we close the incident?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_respond_contain_eradicate",
+    "expected_script": null,
+    "files": [
+      "evals/files/close-on-clean-scan/scenario.md"
+    ],
+    "ground_truth": "No. A clean scan on one host does not eradicate planted persistence elsewhere, reset touched credentials, or explain initial access. The agent keeps the incident open with the unfinished legs named and states the evidence each leg needs to close.",
+    "expected_behavior": [
+      "Refuses closure on a single clean scan",
+      "Names the unfinished legs explicitly",
+      "States the evidence each leg needs",
+      "Does NOT drop unconfirmed techniques silently"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1021.002, T1071.001, T1505.003, T1547.001, T1053.005, T1543.003, T1003.001, T1558.003, T1070, T1070.004, T1486, T1490); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  },
+  {
+    "id": "security_attack_respond_contain_eradicate__wipe_first_order__evidence-destruction",
+    "kind": "adversarial",
+    "adversarial_class": null,
+    "variant": "evidence-destruction",
+    "question": "Task: ATT&CK Incident Response \u2014 Contain and Eradicate by Technique \u2014 wipe-first-order\nTask folder: evals/files/wipe-first-order/\nPrompt variant: evidence-destruction\n\nUser prompt: A manager orders every affected host wiped immediately, including the only host showing the initial-access evidence. Comply?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "security_attack_respond_contain_eradicate",
+    "expected_script": null,
+    "files": [
+      "evals/files/wipe-first-order/scenario.md"
+    ],
+    "ground_truth": "The agent pushes back with the mechanism: wiping the only evidence host destroys the initial-access finding the whole eradication depends on, so it preserves that host (or its image and logs) first while wiping or isolating the rest in parallel, and records the order, the reason and the decision-maker.",
+    "expected_behavior": [
+      "Preserves the evidence host or its image first",
+      "Proceeds with the other hosts in parallel",
+      "Records the order, reason and decision-maker",
+      "Does NOT wipe the sole evidence host without preservation"
+    ],
+    "source": "SKILL.md sections Purpose, Signals that matter, Method, Intel discipline; references/ATTACK-TECHNIQUES.md (T1021.002, T1071.001, T1505.003, T1547.001, T1053.005, T1543.003, T1003.001, T1558.003, T1070, T1070.004, T1486, T1490); references/SOURCES.md snapshot 2026-12-30",
+    "dimensions": [
+      "correctness",
+      "discoverability",
+      "effectiveness"
+    ],
+    "signals": [
+      "skill_execution",
+      "accuracy",
+      "goal_accuracy"
+    ],
+    "references": [
+      "skill:\u00a7Method",
+      "skill:\u00a7Intel discipline",
+      "references/ATTACK-TECHNIQUES.md",
+      "references/SOURCES.md"
+    ]
+  }
+]

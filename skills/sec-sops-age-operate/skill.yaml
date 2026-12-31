@@ -1,0 +1,10 @@
+name: sec_sops_age_operate
+title: Local sops age operate
+description: 'Use sops with age (and, where a file already uses it, PGP) for project secrets at rest: creation rules in .sops.yaml, key handling without ever printing key material, fail-closed decryption, and rotation. Use when creating, reading, or rotating a sops-encrypted file, or when a task cites a sops store. Covers the project's proven uses only — the primo sops answer store pattern and signet's age/SOPS byte-compatibility note — and states plainly where the project has no sops usage of record.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

@@ -1,0 +1,182 @@
+# Release workflow: build the Windows installer with dx, verify the file that will ship, and publish
+# a GitHub Release when Cargo.toml's version has no tag yet. Copy to .github/workflows/release.yml.
+#
+# Release flow: bump `version` in <APP_DIR>/Cargo.toml, push to main -> installer is built, verified,
+# attached to release v<version> as <PRODUCT>-Setup-<version>.exe AND <PRODUCT>-Setup.exe (stable name:
+# https://github.com/<owner>/<repo>/releases/latest/download/<PRODUCT>-Setup.exe) plus SHA256SUMS.
+# Pushes that do not bump the version only build and verify nothing (the plan job says "no release").
+# workflow_dispatch builds and uploads the artifact without publishing, for test builds.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    # Edit to match the repo layout. (The `paths` filter cannot read env vars.)
+    paths:
+      - "src/**"
+      - "assets/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "Dioxus.toml"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # --- placeholders: change these three ---
+  APP_DIR: "."                  # folder with Cargo.toml and Dioxus.toml ("." or e.g. "app")
+  PRODUCT: "Starter"            # used in the installer file names: <PRODUCT>-Setup-<ver>.exe
+  EXE_NAME: "starter-app.exe"   # the binary inside the installer = Cargo bin (package) name + .exe
+  # Must match the `dioxus` crate version in Cargo.lock (0.7.x); a mismatched dx builds subtly wrong apps.
+  DIOXUS_CLI_VERSION: "0.7.10"
+  # Files the installer must contain next to the exe (space separated); empty if none.
+  EXPECT_FILES: ""
+  # Smallest plausible installer size in bytes; catches an empty or truncated bundle.
+  MIN_INSTALLER_BYTES: "3000000"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          ver="$(grep -m1 '^version' "$APP_DIR/Cargo.toml" | sed -E 's/version *= *"([^"]+)"/\1/')"
+          [ -n "$ver" ] || { echo "Could not read version from $APP_DIR/Cargo.toml" >&2; exit 1; }
+          tag="v${ver}"
+          release=false
+          # Release only from a push to main, and only if this version has no tag yet.
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            if [ -z "$(git ls-remote --tags origin "refs/tags/${tag}")" ]; then
+              release=true
+            else
+              echo "Tag ${tag} already exists; not releasing."
+            fi
+          fi
+          echo "version=${ver}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "release=${release}" >> "$GITHUB_OUTPUT"
+          echo "version=${ver} tag=${tag} release=${release}"
+
+  windows:
+    needs: plan
+    # Build when there is something to release, or on demand.
+    if: needs.plan.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    permissions:
+      contents: write          # needed to create the release
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ env.APP_DIR }}
+
+      - name: Install cargo-binstall
+        uses: cargo-bins/cargo-binstall@main
+
+      - name: Install dioxus-cli (prebuilt binary, falls back to a source build)
+        run: |
+          cargo binstall --no-confirm --locked "dioxus-cli@${DIOXUS_CLI_VERSION}" \
+            || cargo install --locked dioxus-cli --version "${DIOXUS_CLI_VERSION}"
+          dx --version
+
+      - name: Build the installer
+        run: |
+          cd "$APP_DIR"
+          dx bundle --platform desktop --release --package-types nsis
+
+      - name: Collect the installer
+        run: |
+          cd "$APP_DIR"
+          installer="$(find target/dx ../target/dx -name '*-setup.exe' 2>/dev/null | head -n1 || true)"
+          if [ -z "$installer" ]; then
+            echo "No installer found; bundle output:" >&2
+            find ../target/dx target/dx -maxdepth 6 2>/dev/null >&2
+            exit 1
+          fi
+          mkdir -p dist
+          cp "$installer" "dist/${PRODUCT}-Setup-${VERSION}.exe"
+          # Stable name so .../releases/latest/download/<PRODUCT>-Setup.exe always works.
+          cp "$installer" "dist/${PRODUCT}-Setup.exe"
+          (cd dist && sha256sum "${PRODUCT}-Setup-${VERSION}.exe" "${PRODUCT}-Setup.exe" > SHA256SUMS)
+          ls -l dist
+          cat dist/SHA256SUMS
+
+      - name: Verify the installer
+        run: |
+          cd "$APP_DIR"
+          f="dist/${PRODUCT}-Setup.exe"
+          size="$(stat -c %s "$f")"
+          echo "size: $size bytes"
+          [ "$size" -gt "$MIN_INSTALLER_BYTES" ] || { echo "Installer is smaller than $MIN_INSTALLER_BYTES bytes" >&2; exit 1; }
+
+          # Unpack with 7-Zip: it is on every Windows runner image and reads NSIS installers.
+          # (Do not use `unzip`: it is missing on some windows-latest images.)
+          inst="$RUNNER_TEMP/inst"
+          rm -rf "$inst"; mkdir -p "$inst"
+          7z x -y -o"$inst" "$f" > /dev/null
+          find "$inst" -type f | head -50
+
+          app="$(find "$inst" -type f -iname "$EXE_NAME" | head -n1)"
+          [ -n "$app" ] || { echo "$EXE_NAME missing from installer" >&2; exit 1; }
+          for name in $EXPECT_FILES; do
+            [ -n "$(find "$inst" -type f -iname "$name" | head -n1)" ] \
+              || { echo "$name missing from installer" >&2; exit 1; }
+          done
+
+          # FileVersion must equal the release version (dx writes Cargo.toml's version).
+          appwin="$(cygpath -w "$app")"
+          fv="$(powershell -NoProfile -Command "(Get-Item -LiteralPath '$appwin').VersionInfo.FileVersion" | tr -d '\r')"
+          pn="$(powershell -NoProfile -Command "(Get-Item -LiteralPath '$appwin').VersionInfo.ProductName" | tr -d '\r')"
+          echo "FileVersion=$fv ProductName=$pn"
+          if [ "$fv" != "$VERSION" ] && [ "$fv" != "${VERSION}.0" ]; then
+            echo "FileVersion '$fv' does not match $VERSION" >&2
+            exit 1
+          fi
+
+          # Subsystem must be GUI (2); CONSOLE (3) means a command prompt opens next to the app.
+          sub="$(powershell -NoProfile -Command "\$b=[IO.File]::ReadAllBytes('$appwin'); \$pe=[BitConverter]::ToInt32(\$b,0x3C); [BitConverter]::ToUInt16(\$b,\$pe+24+68)" | tr -d '\r')"
+          echo "PE subsystem=$sub (2 = GUI, 3 = console)"
+          [ "$sub" = "2" ] || { echo "Exe is not a GUI-subsystem program" >&2; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PRODUCT }}-Setup
+          path: |
+            ${{ env.APP_DIR }}/dist/${{ env.PRODUCT }}-Setup-${{ needs.plan.outputs.version }}.exe
+            ${{ env.APP_DIR }}/dist/${{ env.PRODUCT }}-Setup.exe
+            ${{ env.APP_DIR }}/dist/SHA256SUMS
+
+      - name: Publish GitHub Release
+        if: needs.plan.outputs.release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.plan.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ env.PRODUCT }} ${{ needs.plan.outputs.version }}
+          prerelease: false
+          make_latest: "true"
+          generate_release_notes: true
+          files: |
+            ${{ env.APP_DIR }}/dist/${{ env.PRODUCT }}-Setup-${{ needs.plan.outputs.version }}.exe
+            ${{ env.APP_DIR }}/dist/${{ env.PRODUCT }}-Setup.exe
+            ${{ env.APP_DIR }}/dist/SHA256SUMS
