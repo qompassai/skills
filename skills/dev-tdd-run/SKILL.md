@@ -2,6 +2,7 @@
 name: dev-tdd-run
 license: MIT
 description: Run test-driven development in any language — the red → green loop at pre-agreed seams, with the project's 50/50 validation/adversarial test split, boundary-only mocking, and vertical tracer-bullet slices. Use when building a feature test-first, fixing a bug test-first, working a red-green cycle, writing integration tests, or reviewing a test suite for tautological, implementation-coupled, mock-drifted, or all-happy-path tests. For Rust-specific TDD, the Rust TDD skill governs its scope; this skill is the language-general loop.
+compatibility: Requires a project with a runnable test suite and its test runner available in the working environment; language-agnostic — no language-specific toolchain, host service, or account is required. Seams and the run record live in the lane brief or design record the run serves.
 metadata:
 ---
 
@@ -126,3 +127,8 @@ record carries tests; the suite's validation/adversarial split is
 50/50 in intent; no test in the suite matches an anti-pattern above;
 and the full suite passes on the final code, with any post-green
 refactoring step named in the run record.
+## Outputs
+
+- Artefact: the test suite at the agreed seams in the project's own tree, plus the run record in the lane brief or design record the run serves, naming the seams, the validation/adversarial split, and any post-green refactoring step.
+- Verification: the full suite passing on the final code, reported from the run that produced it; a seam with no tests is reported as untested, not as passing.
+- Failure output: the failing test's name and output excerpt with the anti-pattern or seam finding it matches, reported before any retry.

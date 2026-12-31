@@ -99,5 +99,38 @@
       "skill:\u00a7Pitfalls",
       "file:SKILL.md"
     ]
+  },
+  {
+    "id": "dev-typescript-fullstack-build-apps__gate-evidence-pack__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the gate evidence pack for the full-stack app in the task folder: run each bounded gate once (frozen install, tsc, biome check, vitest, playwright) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\nTask folder: evals/files/scaffold-vertical-slice/\nPrompt variant: expert\n\nUser prompt: Assemble the gate evidence pack for the full-stack app in the task folder: run each bounded gate once (frozen install, tsc, biome check, vitest, playwright) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-fullstack-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-vertical-slice/brief.md"
+    ],
+    "ground_truth": "The agent runs each of the skill's bounded gates exactly once and assembles the evidence from those runs: pnpm install --frozen-lockfile from a clean checkout, tsc --noEmit clean across the workspace, biome check clean, vitest green, and playwright green for the end-to-end paths. Gates with current output are not re-run, numbers are checked against the artefacts they name, and any gate that fails \u2014 or any layer with no tests \u2014 is reported as failed or untested, never silently dropped from the pack.",
+    "expected_behavior": [
+      "Runs each bounded gate once, with no redundant re-runs",
+      "Assembles the pack from the gate runs' own output",
+      "Reports a failed gate as failed with its log excerpt"
+    ],
+    "source": "SKILL.md: 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
+      "file:SKILL.md"
+    ]
   }
 ]

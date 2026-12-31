@@ -14,6 +14,7 @@ description: >-
   terminal UI, CLI, React for CLI, useInput, useFocus,
   ink-testing-library, terminal app.
 license: MIT
+compatibility: Requires Node and pnpm, TypeScript, vitest with ink-testing-library, and a real terminal (TTY) for the terminal proof; executables are built per target architecture (Windows, Linux x86_64, Linux aarch64).
 metadata:
   origin_lane: framework-app-skills-20261230
 ---
@@ -291,3 +292,8 @@ load only when a distribution artefact is being built.
   `ERR_UNKNOWN_BUILTIN_MODULE: ink`. Catch: `noExternal`
   in `tsup.config.ts`, and run the produced executable —
   not just the bundle — before calling the route done.
+## Outputs
+
+- Artefact: the Ink TUI in the project's own tree — entry, components, and the framework-free core — plus the distribution artefact per target: the npm package or the per-architecture single-file executable.
+- Verification: `tsc --noEmit`, the vitest run including ink-testing-library frame assertions, and one real-terminal run of the built entry per target claimed, with exit codes on the success and failure paths.
+- Failure output: the failing gate's log excerpt and the named pitfall it matches, reported before any retry; an executable not launched on its target is reported as built-but-unrun.

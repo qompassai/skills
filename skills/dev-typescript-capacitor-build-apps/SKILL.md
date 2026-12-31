@@ -14,6 +14,7 @@ description: >-
   wrapper, hybrid app, cap sync, native plugin, wrap web app,
   APK, AAB.
 license: MIT
+compatibility: Requires Node and pnpm, the Capacitor CLI, a JDK and the Android SDK/Gradle toolchain for Android builds, and a real Android device for the device gate; signing keys stay in the project's own keystore, never in the repo.
 metadata:
   origin_lane: framework-app-skills-20261230
 ---
@@ -219,3 +220,8 @@ dependency.
   `android/` (lost on next sync) or expecting native edits to
   regenerate. Catch: web changes in the web app, native
   changes in the Gradle project, sync in between.
+## Outputs
+
+- Artefact: the wrapped app in the web app's own tree — the Capacitor configuration, the checked-in `android/` Gradle project, any local plugins, and the signed APK/AAB from the release build, every report calling the artefact a WebView-wrapped app.
+- Verification: the web gates, `cap sync` and `assembleRelease` output, `apksigner verify` on the artefact, and the real-device run with plugin features exercised in granted and denied states.
+- Failure output: the failing gate's log excerpt and the named pitfall it matches, reported before any retry; an unrun device gate is reported as unrun, not as passing.

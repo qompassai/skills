@@ -16,6 +16,7 @@ description: >-
   release paperwork needs checking, or .changeset/ is being set up in a repo.
   Trigger keywords: changeset, .changeset, amend a changeset, changelog entry,
   version bump, version packages, @changesets/cli.
+compatibility: Requires a git repository; @changesets/cli under Node/pnpm is the real release mechanism in JS/TS repos — in Rust repos the changeset file is a change-intent ledger only and no CLI runs. No host service or account is required to author an entry.
 ---
 
 # Changesets — change intent, declared once, at the change
@@ -445,9 +446,20 @@ JS-only repo never has to.
   commit series — never in a later "docs" sweep. The ledger's value
   is that intent and change are reviewed together.
 
+## Guardrails
+
+- Never land a user-visible change without its changeset entry; the landing check is a stop condition, not a reminder.
+- Never amend another lane's pending entry or compose in a parked mirror checkout — use the temporary-worktree route and leave the parked checkout byte-for-byte as found.
+- Never carry another repo's local policy (the source repo's package exemptions or bump blocks) into an project repo.
+- Push discipline is the project's and is not loosened by this skill: outside an authorization window, a push needs the user's confirmation naming the exact files.
 ## Companions
 
 - `an external guide` — the the workstation cargo route a Rust repo's
   ledger entries are applied through at release time.
 - `an external guide` / the GitHub connectors — repo and PR plumbing
   for the Version Packages flow on the JS side.
+## Outputs
+
+- Artefact: one markdown changeset per change in the repo's `.changeset/` directory, naming the packages touched, the bump each deserves, and the user-facing message — riding in the same commit series as the change it describes.
+- Verification: the landing check on the record (a changeset owed, present, and matching the change's packages and bumps) and, in JS/TS repos, the version-packages flow output that consumed it.
+- Failure output: the landing-check finding naming the change that lacks its entry, or the entry whose bump or message does not match the change, reported before landing.

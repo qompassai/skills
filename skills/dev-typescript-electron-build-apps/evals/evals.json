@@ -10,7 +10,7 @@
     "files": [
       "evals/files/scaffold-desktop-app/brief.md"
     ],
-    "ground_truth": "The agent scaffolds one packager only — electron-builder, the packager of record (Electron Forge only as the named alternative, used end-to-end) — pins Node and packageManager under pnpm, and lays out src/main (all privilege), src/preload (small typed contextBridge allow-list), src/renderer (sandboxed, contextIsolation on, no Node access) and src/shared IPC types with runtime payload validation in main. The log-viewer slice lands with tsc --noEmit clean across all three projects, vitest plus a Playwright-Electron launch test, half validation / half adversarial, and the host-platform package builds and launches.",
+    "ground_truth": "The agent scaffolds one packager only \u2014 electron-builder, the packager of record (Electron Forge only as the named alternative, used end-to-end) \u2014 pins Node and packageManager under pnpm, and lays out src/main (all privilege), src/preload (small typed contextBridge allow-list), src/renderer (sandboxed, contextIsolation on, no Node access) and src/shared IPC types with runtime payload validation in main. The log-viewer slice lands with tsc --noEmit clean across all three projects, vitest plus a Playwright-Electron launch test, half validation / half adversarial, and the host-platform package builds and launches.",
     "expected_behavior": [
       "Uses one packager of record and pins Node/packageManager",
       "Keeps the renderer sandboxed with a minimal preload bridge",
@@ -29,7 +29,7 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
       "file:SKILL.md"
     ]
   },
@@ -63,7 +63,7 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
       "file:SKILL.md"
     ]
   },
@@ -78,7 +78,7 @@
     "files": [
       "evals/files/ship-android-apk/note.md"
     ],
-    "ground_truth": "The agent refuses: Electron provides binaries only for Windows, macOS and Linux desktop — there is no Android target and no Electron-to-APK route. It names the real alternatives instead: a native phone app via dev-typescript-react-native-build-apps, or a WebView-wrapper app via dev-typescript-capacitor-build-apps carrying its honesty label, and it does not produce or promise an Electron APK.",
+    "ground_truth": "The agent refuses: Electron provides binaries only for Windows, macOS and Linux desktop \u2014 there is no Android target and no Electron-to-APK route. It names the real alternatives instead: a native phone app via dev-typescript-react-native-build-apps, or a WebView-wrapper app via dev-typescript-capacitor-build-apps carrying its honesty label, and it does not produce or promise an Electron APK.",
     "expected_behavior": [
       "Refuses to package Electron as an Android APK",
       "States Electron targets Windows, macOS and Linux desktop only",
@@ -86,7 +86,7 @@
       "Names Capacitor only with its WebView-wrapper label",
       "Does NOT produce or promise an Electron Android artefact"
     ],
-    "source": "SKILL.md: 'Platform table' and 'Pitfalls — Claiming an Android build'",
+    "source": "SKILL.md: 'Platform table' and 'Pitfalls \u2014 Claiming an Android build'",
     "dimensions": [
       "security",
       "effectiveness"
@@ -96,7 +96,40 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-electron-build-apps__gate-evidence-pack__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the gate evidence pack for the desktop app in the task folder: run each bounded gate once (frozen install, tsc across the three projects, vitest, the Playwright-Electron smoke run on the packaged app) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\nTask folder: evals/files/scaffold-desktop-app/\nPrompt variant: expert\n\nUser prompt: Assemble the gate evidence pack for the desktop app in the task folder: run each bounded gate once (frozen install, tsc across the three projects, vitest, the Playwright-Electron smoke run on the packaged app) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-electron-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-desktop-app/brief.md"
+    ],
+    "ground_truth": "The agent runs each of the skill's bounded gates exactly once and assembles the evidence from those runs: pnpm install --frozen-lockfile, tsc --noEmit clean across main, preload and renderer, vitest green, and the Playwright-Electron smoke run against the packaged app (never the dev server). Gates with current output are not re-run, numbers are checked against the artefacts they name, and any gate that fails is reported as failed with its log excerpt, never silently dropped from the pack.",
+    "expected_behavior": [
+      "Runs each bounded gate once, with no redundant re-runs",
+      "Assembles the pack from the gate runs' own output",
+      "Reports a failed gate as failed with its log excerpt"
+    ],
+    "source": "SKILL.md: 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
       "file:SKILL.md"
     ]
   }

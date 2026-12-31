@@ -12,6 +12,7 @@ description: >-
   TypeScript app. Trigger keywords: full-stack TypeScript, Node
   API, frontend, data layer, scaffold, vertical slice.
 license: MIT
+compatibility: Requires Node and pnpm, TypeScript, biome, vitest and Playwright, and the app's database for data-layer work; gates run locally from a frozen lockfile — no hosted service is required.
 metadata:
   origin_lane: language-skills-programme-20261229
 ---
@@ -121,4 +122,8 @@ default.
   Catch: no slice is done until its tests run in the gate.
 - **Two package managers / drifting lockfile** — Catch: one
   manager, `--frozen-lockfile` in the gate.
+## Outputs
 
+- Artefact: the full-stack app in the project's own pnpm workspace — thin API handlers, the framework-free domain, the per-store data modules, the shared contracts package, the frontend, and tests for every layer, in the same change.
+- Verification: `pnpm install --frozen-lockfile`, `tsc --noEmit`, `biome check`, `vitest run` and `playwright test` results, each reported from the run that produced it.
+- Failure output: the failing gate's log excerpt and the named pitfall it matches, reported before any retry; a layer with no tests is reported as untested, not as passing.

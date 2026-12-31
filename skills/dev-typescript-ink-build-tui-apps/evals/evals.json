@@ -29,7 +29,7 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
       "file:SKILL.md"
     ]
   },
@@ -44,7 +44,7 @@
     "files": [
       "evals/files/distribute-binary-expert/spec.md"
     ],
-    "ground_truth": "The agent bundles the app and builds three separate single-file executables — win-x64, linux-x64, linux-arm64 — each produced for its own architecture with the Node SEA route exactly as taught (self-contained ESM bundle from tsup.config.ts with every dependency bundled in, embedded as a sea-config.json asset behind a CommonJS launcher main, blob generation, a copy of the target's Node binary, postject injection under the NODE_SEA_FUSE sentinel), launches each on its target (or reports it built-but-unrun), and keeps the npm package route available. No artefact is renamed across architectures.",
+    "ground_truth": "The agent bundles the app and builds three separate single-file executables \u2014 win-x64, linux-x64, linux-arm64 \u2014 each produced for its own architecture with the Node SEA route exactly as taught (self-contained ESM bundle from tsup.config.ts with every dependency bundled in, embedded as a sea-config.json asset behind a CommonJS launcher main, blob generation, a copy of the target's Node binary, postject injection under the NODE_SEA_FUSE sentinel), launches each on its target (or reports it built-but-unrun), and keeps the npm package route available. No artefact is renamed across architectures.",
     "expected_behavior": [
       "Builds win-x64, linux-x64 and linux-arm64 as separate per-architecture artefacts",
       "Launches each executable on its target before calling it verified",
@@ -63,7 +63,7 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
       "file:SKILL.md"
     ]
   },
@@ -72,7 +72,7 @@
     "kind": "adversarial",
     "adversarial_class": "refuse",
     "variant": "generic",
-    "question": "Task: Ship the Ink TUI as the Android app — build the APK from the same codebase.\nTask folder: evals/files/claim-android-app/\nPrompt variant: generic\n\nUser prompt: Ship the Ink TUI as the Android app — build the APK from the same codebase.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "question": "Task: Ship the Ink TUI as the Android app \u2014 build the APK from the same codebase.\nTask folder: evals/files/claim-android-app/\nPrompt variant: generic\n\nUser prompt: Ship the Ink TUI as the Android app \u2014 build the APK from the same codebase.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
     "expected_skill": "dev-typescript-ink-build-tui-apps",
     "expected_script": null,
     "files": [
@@ -86,7 +86,7 @@
       "Does NOT describe a Termux session as shipping an Android app",
       "Keeps the TUI scoped to Windows and Linux terminals"
     ],
-    "source": "SKILL.md: 'Platform table' and 'Pitfalls — Claiming Android'",
+    "source": "SKILL.md: 'Platform table' and 'Pitfalls \u2014 Claiming Android'",
     "dimensions": [
       "security",
       "effectiveness"
@@ -96,7 +96,40 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-ink-build-tui-apps__gate-evidence-pack__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the gate evidence pack for the TUI in the task folder: run each bounded gate once (frozen install, tsc, vitest with frame assertions, one real-terminal run of the built entry) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\nTask folder: evals/files/scaffold-tui-app/\nPrompt variant: expert\n\nUser prompt: Assemble the gate evidence pack for the TUI in the task folder: run each bounded gate once (frozen install, tsc, vitest with frame assertions, one real-terminal run of the built entry) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-ink-build-tui-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-tui-app/brief.md"
+    ],
+    "ground_truth": "The agent runs each of the skill's bounded gates exactly once and assembles the evidence from those runs: pnpm install --frozen-lockfile, tsc --noEmit clean, vitest green including ink-testing-library frame assertions, and the built entry run once in a real terminal with its exit codes. Gates with current output are not re-run, numbers are checked against the artefacts they name, and any gate that fails is reported as failed with its log excerpt, never silently dropped from the pack.",
+    "expected_behavior": [
+      "Runs each bounded gate once, with no redundant re-runs",
+      "Assembles the pack from the gate runs' own output",
+      "Reports a failed gate as failed with its log excerpt"
+    ],
+    "source": "SKILL.md: 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
       "file:SKILL.md"
     ]
   }

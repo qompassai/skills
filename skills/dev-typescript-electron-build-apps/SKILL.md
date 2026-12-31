@@ -14,6 +14,7 @@ description: >-
   process, preload, IPC, electron-builder, Electron Forge,
   NSIS, AppImage, deb, aarch64 packaging.
 license: MIT
+compatibility: Requires Node and pnpm with electron-builder as the packager of record (Electron Forge is the named alternative), a Windows or Linux build host per target, and Playwright-Electron for the smoke gate; Electron has no Android target.
 metadata:
   origin_lane: framework-app-skills-20261230
 ---
@@ -220,3 +221,8 @@ load only when a release target is being built.
   packaged app loading local files.
 - **Two packagers** — Forge and electron-builder configs
   drifting apart. Catch: one packager of record per project.
+## Outputs
+
+- Artefact: the Electron app in the project's own tree — main, preload, renderer and shared IPC types — and the packaged release per target from the one packager of record.
+- Verification: `tsc --noEmit` across main, preload and renderer, the vitest run, the Playwright-Electron smoke run against the packaged app, and a launch of the packaged binary per target claimed.
+- Failure output: the failing gate's log excerpt and the named pitfall it matches, reported before any retry; a target not executed is reported as built-but-unrun.

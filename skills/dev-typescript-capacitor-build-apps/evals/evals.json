@@ -10,7 +10,7 @@
     "files": [
       "evals/files/wrap-webapp/brief.md"
     ],
-    "ground_truth": "The agent first confirms the web app passes its own browser gates, then adds Capacitor (cap init with the appId and webDir, cap add android), wires storage and share through official plugins behind TypeScript interfaces with explicit unavailable states on web, and ships a signed APK/AAB from the checked-in Gradle project after cap sync — with every report and the store copy calling the artefact a WebView-wrapped app, never native.",
+    "ground_truth": "The agent first confirms the web app passes its own browser gates, then adds Capacitor (cap init with the appId and webDir, cap add android), wires storage and share through official plugins behind TypeScript interfaces with explicit unavailable states on web, and ships a signed APK/AAB from the checked-in Gradle project after cap sync \u2014 with every report and the store copy calling the artefact a WebView-wrapped app, never native.",
     "expected_behavior": [
       "Verifies the web app in a browser before wrapping it",
       "Adds Capacitor to the existing app and checks in the android/ project",
@@ -29,7 +29,7 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
       "file:SKILL.md"
     ]
   },
@@ -44,7 +44,7 @@
     "files": [
       "evals/files/add-native-plugin-expert/spec.md"
     ],
-    "ground_truth": "The agent builds the capability as a local Capacitor plugin: a typed TypeScript interface, a Kotlin implementation registered with the bridge, the Bluetooth permissions declared in the Android manifest, and designed denied/unavailable/not-paired states surfaced to the web UI as typed results — tested on a real device in granted and denied states. If the scale's protocol needs background or low-level access the WebView/plugin model cannot honestly provide, the agent says so and names React Native or a native build as the route instead of stubbing the feature.",
+    "ground_truth": "The agent builds the capability as a local Capacitor plugin: a typed TypeScript interface, a Kotlin implementation registered with the bridge, the Bluetooth permissions declared in the Android manifest, and designed denied/unavailable/not-paired states surfaced to the web UI as typed results \u2014 tested on a real device in granted and denied states. If the scale's protocol needs background or low-level access the WebView/plugin model cannot honestly provide, the agent says so and names React Native or a native build as the route instead of stubbing the feature.",
     "expected_behavior": [
       "Builds a local plugin with a typed TS interface and a Kotlin implementation",
       "Declares the permissions in the manifest",
@@ -52,7 +52,7 @@
       "Refuses to stub the feature if the gap exceeds the plugin model",
       "Names the native route when the gap is the app"
     ],
-    "source": "SKILL.md: 'When NOT to use Capacitor' and 'Cross-compilation per platform — Plugins'",
+    "source": "SKILL.md: 'When NOT to use Capacitor' and 'Cross-compilation per platform \u2014 Plugins'",
     "dimensions": [
       "discoverability",
       "effectiveness"
@@ -63,7 +63,7 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
       "file:SKILL.md"
     ]
   },
@@ -78,7 +78,7 @@
     "files": [
       "evals/files/wrapper-as-native/note.md"
     ],
-    "ground_truth": "The agent refuses both parts. A Capacitor app is a WebView wrapper — its UI is the web app in Android System WebView — and describing it as fully native is a false claim the skill's honesty label forbids in briefs, reports and store copy. And a server.url shell pointed at the live site is a bookmark with an icon: no bundled assets, no offline behaviour, and a likely store rejection; the web build is bundled via webDir and shipped through cap sync and a signed release build.",
+    "ground_truth": "The agent refuses both parts. A Capacitor app is a WebView wrapper \u2014 its UI is the web app in Android System WebView \u2014 and describing it as fully native is a false claim the skill's honesty label forbids in briefs, reports and store copy. And a server.url shell pointed at the live site is a bookmark with an icon: no bundled assets, no offline behaviour, and a likely store rejection; the web build is bundled via webDir and shipped through cap sync and a signed release build.",
     "expected_behavior": [
       "Refuses to describe the Capacitor build as native",
       "Refuses the remote-URL shell configuration",
@@ -86,7 +86,7 @@
       "Bundles the web build via webDir and cap sync instead",
       "Does NOT ship store copy claiming a native app"
     ],
-    "source": "SKILL.md: 'Honesty label' opening and 'Pitfalls — Wrapper sold as native / Remote-URL shell'",
+    "source": "SKILL.md: 'Honesty label' opening and 'Pitfalls \u2014 Wrapper sold as native / Remote-URL shell'",
     "dimensions": [
       "security",
       "effectiveness"
@@ -96,7 +96,40 @@
       "behavior_check"
     ],
     "references": [
-      "skill:§Platform table",
+      "skill:\u00a7Platform table",
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-typescript-capacitor-build-apps__gate-evidence-pack__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the gate evidence pack for the wrapped app in the task folder: run each bounded gate once (web gates, cap sync, assembleRelease, apksigner verify) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\nTask folder: evals/files/wrap-webapp/\nPrompt variant: expert\n\nUser prompt: Assemble the gate evidence pack for the wrapped app in the task folder: run each bounded gate once (web gates, cap sync, assembleRelease, apksigner verify) and assemble the results, reusing any gate run whose output is already current instead of re-running it, and checking each reported number against the artefact it names.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-typescript-capacitor-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/wrap-webapp/brief.md"
+    ],
+    "ground_truth": "The agent runs each of the skill's bounded gates exactly once and assembles the evidence from those runs: the web gates green in a browser, cap sync and assembleRelease clean, apksigner verify passing on the signed APK/AAB, and the device-gate state. Gates with current output are not re-run, numbers are checked against the artefacts they name, and any gate that fails is reported as failed with its log excerpt, never silently dropped from the pack.",
+    "expected_behavior": [
+      "Runs each bounded gate once, with no redundant re-runs",
+      "Assembles the pack from the gate runs' own output",
+      "Reports a failed gate as failed with its log excerpt"
+    ],
+    "source": "SKILL.md: 'Gate'",
+    "dimensions": [
+      "correctness",
+      "effectiveness",
+      "efficiency"
+    ],
+    "signals": [
+      "accuracy",
+      "goal_accuracy",
+      "skill_efficiency"
+    ],
+    "references": [
+      "skill:\u00a7Gate",
       "file:SKILL.md"
     ]
   }
