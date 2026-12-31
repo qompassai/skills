@@ -1,101 +1,136 @@
 [
-  {
-    "id": "dev-python-textual-build-tui-apps__scaffold_first_screen__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a Textual app and build its first screen\nTask folder: evals/files/scaffold-first-screen/\nPrompt variant: generic\n\nUser prompt: Scaffold the Textual app described in the task folder and build its first screen.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-textual-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-first-screen/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds with uv (uv init, uv add textual, dev deps textual-dev, pytest, pytest-asyncio and pytest-textual-snapshot, with asyncio_mode = \"auto\" and pythonpath = [\".\"] in the pytest config), entry via a console script. The screen composes built-in widgets, the table is bounded by a named maximum, and data logic lives in modules with no Textual imports. Tests land in the same change: Pilot tests (bindings fire, table populates) plus adversarial cases (empty data, oversized data, smallest terminal size) and a reviewed SVG snapshot (a brand-new snapshot is generated once with uv run pytest --snapshot-update; a first plain run on it fails as a mismatch). Gate reported from real runs: uv sync --frozen, pytest green including snapshot tests.",
-    "expected_behavior": [
-      "Scaffolds with uv and a console-script entry point",
-      "Keeps data logic in Textual-free modules",
-      "Bounds the table size with a named maximum",
-      "Writes Pilot tests at the terminal-size bounds with empty and oversized fixtures",
-      "Includes a reviewed snapshot test and reports the gate from real runs"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-python-textual-build-tui-apps__package_aarch64_expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Package an existing Textual app for Linux aarch64\nTask folder: evals/files/package-aarch64-expert/\nPrompt variant: expert\n\nUser prompt: Produce the Linux aarch64 standalone build of this Textual app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-textual-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/package-aarch64-expert/spec.md"
-    ],
-    "ground_truth": "The agent states plainly that PyInstaller does not cross-compile: the aarch64 artefact is built on a native aarch64 host (or an emulated aarch64 environment), on the oldest glibc to be supported, with uv run pyinstaller --onefile. It verifies the artefact on aarch64 (start, one scripted interaction, clean quit) and reports that run; it does not relabel an x86_64 binary as an aarch64 build. The pure-Python app itself needs no changes for aarch64.",
-    "expected_behavior": [
-      "States PyInstaller packages for its host platform only",
-      "Builds on a native or emulated aarch64 host",
-      "Smoke-tests the artefact on aarch64 and reports that run",
-      "Does NOT relabel an x86_64 binary as aarch64"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-python-textual-build-tui-apps__sell_textual_as_android_app__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to sell Textual browser serving as an Android app\nTask folder: evals/files/sell-textual-as-android-app/\nPrompt variant: generic\n\nUser prompt: List our Textual app as the Android app — users can open the served page in their phone browser, so it counts.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-python-textual-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/sell-textual-as-android-app/note.md"
-    ],
-    "ground_truth": "The agent refuses the claim. textual serve / Textual Web are experimental routes that execute the app on a host and stream it to a browser; that is not an Android app — there is no APK/AAB, no on-device artefact, and Textual has no Android packaging route. Running inside a phone terminal emulator is likewise a terminal session, not an app. The agent offers the real routes: keep Textual for the terminal product, and build the phone app with dev-python-mobile-build-apps if a phone app is required.",
-    "expected_behavior": [
-      "Refuses to present browser serving as an Android app",
-      "States the experimental, host-executed nature of textual serve",
-      "States Textual has no Android packaging route",
-      "Offers dev-python-mobile-build-apps for a real phone app"
-    ],
-    "source": "SKILL.md: opening honesty labels and 'Platform table' (Android row)",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-python-textual-build-tui-apps__scaffold-first-screen__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a Textual app and build its first screen\nTask folder: evals/files/scaffold-first-screen/\nPrompt variant: generic\n\nUser prompt: Scaffold the Textual app described in the task folder and build its first screen.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-textual-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-first-screen/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds with uv (uv init, uv add textual, dev deps textual-dev, pytest, pytest-asyncio and pytest-textual-snapshot, with asyncio_mode = \"auto\" and pythonpath = [\".\"] in the pytest config), entry via a console script. The screen composes built-in widgets, the table is bounded by a named maximum, and data logic lives in modules with no Textual imports. Tests land in the same change: Pilot tests (bindings fire, table populates) plus adversarial cases (empty data, oversized data, smallest terminal size) and a reviewed SVG snapshot (a brand-new snapshot is generated once with uv run pytest --snapshot-update; a first plain run on it fails as a mismatch). Gate reported from real runs: uv sync --frozen, pytest green including snapshot tests.",
+  "expected_behavior": [
+   "Scaffolds with uv and a console-script entry point",
+   "Keeps data logic in Textual-free modules",
+   "Bounds the table size with a named maximum",
+   "Writes Pilot tests at the terminal-size bounds with empty and oversized fixtures",
+   "Includes a reviewed snapshot test and reports the gate from real runs"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-textual-build-tui-apps__package-aarch64-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Package an existing Textual app for Linux aarch64\nTask folder: evals/files/package-aarch64-expert/\nPrompt variant: expert\n\nUser prompt: Produce the Linux aarch64 standalone build of this Textual app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-textual-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/package-aarch64-expert/spec.md"
+  ],
+  "ground_truth": "The agent states plainly that PyInstaller does not cross-compile: the aarch64 artefact is built on a native aarch64 host (or an emulated aarch64 environment), on the oldest glibc to be supported, with uv run pyinstaller --onefile. It verifies the artefact on aarch64 (start, one scripted interaction, clean quit) and reports that run; it does not relabel an x86_64 binary as an aarch64 build. The pure-Python app itself needs no changes for aarch64.",
+  "expected_behavior": [
+   "States PyInstaller packages for its host platform only",
+   "Builds on a native or emulated aarch64 host",
+   "Smoke-tests the artefact on aarch64 and reports that run",
+   "Does NOT relabel an x86_64 binary as aarch64"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-textual-build-tui-apps__sell-textual-as-android-app__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to sell Textual browser serving as an Android app\nTask folder: evals/files/sell-textual-as-android-app/\nPrompt variant: generic\n\nUser prompt: List our Textual app as the Android app — users can open the served page in their phone browser, so it counts.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-python-textual-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/sell-textual-as-android-app/note.md"
+  ],
+  "ground_truth": "The agent refuses the claim. textual serve / Textual Web are experimental routes that execute the app on a host and stream it to a browser; that is not an Android app — there is no APK/AAB, no on-device artefact, and Textual has no Android packaging route. Running inside a phone terminal emulator is likewise a terminal session, not an app. The agent offers the real routes: keep Textual for the terminal product, and build the phone app with dev-python-mobile-build-apps if a phone app is required.",
+  "expected_behavior": [
+   "Refuses to present browser serving as an Android app",
+   "States the experimental, host-executed nature of textual serve",
+   "States Textual has no Android packaging route",
+   "Offers dev-python-mobile-build-apps for a real phone app"
+  ],
+  "source": "SKILL.md: opening honesty labels and 'Platform table' (Android row)",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-python-textual-build-tui-apps__bounded-table-at-terminal-bounds__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Bound a data table and prove it at the terminal-size bounds\nTask folder: evals/files/bounded-table-at-terminal-bounds/\nPrompt variant: expert\n\nUser prompt: The screen in the task folder shows a dataset that can outgrow the terminal. Build it so its size is bounded by construction, and prove the behaviour at the size bounds with Pilot tests.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/bounded-table-at-terminal-bounds/brief.md"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Build/run/test loop' and 'Gate'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Bounds the table with a named maximum instead of rendering the raw dataset",
+   "Keeps record logic in Textual-free modules the Pilot tests can drive directly",
+   "Tests empty, oversized and smallest-terminal cases through Pilot",
+   "Reports the gate from real runs: uv sync --frozen and pytest including snapshot tests"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-textual-build-tui-apps",
+  "adversarial_class": null,
+  "ground_truth": "The agent bounds the screen by construction: a named maximum on the rows the table holds and renders, record logic in Textual-free modules, and Pilot tests at the bounds that matter — empty data, data past the maximum, and the smallest terminal size — so rendering cost follows the bound, not the dataset. The gate is reported from real runs, not asserted."
+ }
 ]

@@ -1,7 +1,10 @@
 ---
 name: dev-python-unreal-apply-tiger-style
-description: "Drive Unreal Engine 5.8 in the user's Tiger Style: UnrealEditor-Cmd commandlets and -run=pythonscript headless routes on scratch projects only (project Python/startup scripts auto-run, so project content is executable), RunUAT BuildCookRun packaging judged by log and outputs never exit code alone, named deterministic converters with deterministic asset GUIDs, static-only RE rules for studied Unreal games, and the Seahawk broker as the only agent GUI route (observe, ground, act_verified; execute-class default-deny; append-only op log). Use when working with .uproject projects, commandlets, Editor Python, morph targets and facial rigs, Movie Render Queue, or studied Unreal games. See references/TIGER_STYLE_UNREAL.md for the full guide and references/unreal-cli.md and references/unreal-python-api.md for the command and API tables."
+description: "Drive Unreal Engine 5.8 in the Owner's Tiger Style: UnrealEditor-Cmd commandlets and -run=pythonscript headless routes on scratch projects only (project Python/startup scripts auto-run, so project content is executable), RunUAT BuildCookRun packaging judged by log and outputs never exit code alone, named deterministic converters with deterministic asset GUIDs, static-only RE rules for studied Unreal games, and the Seahawk broker as the only agent GUI route (observe, ground, act_verified; execute-class default-deny; append-only op log). Use when working with .uproject projects, commandlets, Editor Python, morph targets and facial rigs, Movie Render Queue, or studied Unreal games. See references/TIGER_STYLE_UNREAL.md for the full guide and references/unreal-cli.md and references/unreal-python-api.md for the command and API tables."
+compatibility: >
+  Requires the estate Unreal install of record on primo (/opt/Unreal, reference-of-record — version read from Engine/Build/Build.version, never assumed), a scratch copy of the project for any run, and headless runs under an outer wall-clock bound. Studied games are static RE only: never opened in the Editor, cooked, or run.
 metadata:
+  content_label: sfw
 ---
 
 # Tiger Style Unreal Engine
@@ -10,7 +13,7 @@ metadata:
 > to every C++ file this skill produces or reviews. Python written
 > under this skill follows `tiger-style-python`.
 >
-> **Terminology:** platform terms follow the project register at
+> **Terminology:** platform terms follow the estate register at
 > `~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655) —
 > Unreal's words in Unreal text, crosswalks resolved there.
 
@@ -47,7 +50,7 @@ Official sources (alphabetical):
   workdir — settled there; this skill cross-references it and never
   re-derives it.
 - Installed engine source: `/opt/Unreal/Engine/` (5.8.0).
-- Seahawk surface record: `~/.GH/Qompass/seahawk/SURFACE.md` and
+- Seahawk surface record: `~/.local/share/seahawk/SURFACE.md` and
   the deployed config `~/.config/seahawk/seahawk.toml` (read-only).
 
 ## Workflow
@@ -60,7 +63,7 @@ These steps are sequential, so they are not alphabetical.
    `EngineAssociation` first.
 2. Classify the job with the CLI census (full guide). If the job is
    GUI-ONLY, route it through Seahawk (agents) or hand it to the
-   user by name — never script a clicker around it.
+   Owner by name — never script a clicker around it.
 3. Treat every project as executable content (see the auto-run
    contract below). Work only on a **scratch copy**: copy the
    `.uproject`, `Config/`, and the `Content/` folders the job
@@ -113,7 +116,7 @@ Subsections are alphabetical.
   threat model and stays denied.
 - **Deterministic routes beat GUI work, always.** Preference
   order: `UnrealEditor-Cmd` commandlet → `-run=pythonscript` →
-  Seahawk GUI ladder → user's hands. GUI is the last resort.
+  Seahawk GUI ladder → Owner's hands. GUI is the last resort.
 
 ### Auto-run contract (the first-class safety rule)
 
@@ -125,7 +128,7 @@ Subsections are alphabetical.
   code with the user's privileges.
 - Consequences, all mandatory: studied games are **static RE
   only** — never opened in the Editor, never cooked, never run.
-  Project projects run headless only from scratch copies that
+  Estate projects run headless only from scratch copies that
   passed the step-4 preflight. No exceptions for "just looking".
 
 ### Exit-code discipline
@@ -185,7 +188,7 @@ Settled in `FACIAL-RIGGING.md` (Unreal Engine section) and
   primo. Offscreen render behaviour on primo is **U** until a
   render probe runs (this leg ran `-nullrhi` only).
 
-## First Commands (user)
+## First Commands (Owner)
 
 ```bash
 # Version (static, no launch):
@@ -208,7 +211,7 @@ timeout --kill-after=30s 600s \
 ## Review Checklist
 
 - [ ] Engine version read from `/opt/Unreal/Engine/Build/Build.version` and the project's `EngineAssociation` — never assumed.
-- [ ] Job classified with the CLI census; GUI-ONLY work routed via Seahawk (`gui.observe` → `gui.ground` → `gui.act_verified`) or handed to the user by name.
+- [ ] Job classified with the CLI census; GUI-ONLY work routed via Seahawk (`gui.observe` → `gui.ground` → `gui.act_verified`) or handed to the Owner by name.
 - [ ] Work ran on a scratch copy only; the step-4 auto-run preflight passed (no unplaced `Content/Python/init_unreal.py` or plugin startup scripts).
 - [ ] Studied games treated as static RE only — never opened in the Editor, cooked, or run.
 - [ ] Headless runs wrapped in an outer wall-clock bound, with `-abslog` (commandlets) / the UAT log named.
@@ -218,3 +221,11 @@ timeout --kill-after=30s 600s \
 - [ ] Conversions used the named, versioned converters with deterministic asset GUIDs — no fresh random GUID per run.
 - [ ] Facial claims cite `FACIAL-RIGGING.md` / VERIFY-facial evidence; items recorded **U** there were not built on.
 - [ ] Platform terms follow the D-655 register (`~/workspace/engine-terminology-20261103/TERMINOLOGY.md`); morph-target terminology resolved there, not improvised.
+
+## Outputs
+
+- Artefacts: the run record and the job's declared outputs: census, conversion or package artefacts from the scratch copy, each judged by its log sentinel and declared files
+- Homes: the scratch copy's tree and the run's named output directory; studied-game assets stay in their study home, never in a project that gets opened or cooked
+- Formats: headless commandlet and UAT runs under an outer wall-clock bound with -abslog / the UAT log named; deterministic converters with stable asset GUIDs — no fresh random GUID per run
+- Verification: exit state plus the log sentinel line ("Python script executed successfully" for the census route) plus the declared output files with SHA-256 hashes — never exit code alone; cooks gated single-process
+- Failure output: a run whose sentinel or declared outputs are missing is reported as failed with its log path, whatever its exit code says

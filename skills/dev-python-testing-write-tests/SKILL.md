@@ -3,7 +3,7 @@ name: dev-python-testing-write-tests
 description: >-
   Write tests for Python code in pytest idiom: fixtures, parametrize,
   markers, tmp_path and monkeypatch, and Hypothesis property-based
-  tests, in the project split of half validation and half adversarial.
+  tests, in the estate split of half validation and half adversarial.
   Covers what a good Python test is (behaviour through a public
   interface, one behaviour per test, exception types asserted not
   message text), fixture scope discipline, mocking only at boundaries,
@@ -12,13 +12,16 @@ description: >-
   parametrize, hypothesis, property-based tests, Python test suite,
   adversarial tests, conftest.
 license: MIT
+compatibility: >
+  Requires Python managed by uv with pytest and ruff; Hypothesis is added where a contract generalises into a property test. Suites run offline — external dependencies are simulated at their boundaries, never called live from a test.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Python testing — write tests in pytest idiom
 
-One job: a Python test suite that proves behaviour, in the project
+One job: a Python test suite that proves behaviour, in the estate
 split — **half validation, half adversarial**. The validation half
 proves each contract holds for legitimate inputs; the adversarial
 half attacks it: boundary values, malformed input, hostile types,
@@ -134,3 +137,18 @@ as a floor check, never as the suite's purpose.
 - **Coverage as the target** — 100% line coverage with no
   adversarial half is a well-lit empty room. Catch: the split count
   in the gate, not the percentage, carries the claim.
+
+## Guardrails
+
+- Preconditions: a Python module, endpoint or existing suite whose contracts can be mapped: inputs and bounds, outputs, typed exceptions, external dependencies
+- Forbidden: asserting message text instead of exception types and carried data; mocking the module's internals instead of its boundaries; shared mutable fixtures; time.sleep for timing behaviour; calling a live external service from a test
+- Stop conditions: a contract cannot be mapped from the code or its brief — the gap is named and the suite is reported against the contracts that could be mapped, never padded with contract-free tests
+- Owner-escalation acts: a failing adversarial test that appears to mis-state the contract — surfaced as a deliberate contract change for a decision, never loosened to make the suite green
+
+## Outputs
+
+- Artefacts: the pytest suite in both halves — validation and adversarial — with property tests where a rule generalises, and the gate report
+- Homes: the project's tests/ tree; fixtures function-scoped with fresh state per test
+- Formats: one behaviour per test with contract-stating names; boundary sets parametrized with ids; Hypothesis strategies matched to the real input domain, shrunk failures pinned as plain regression tests
+- Verification: uv run pytest -q passes, uv run pytest --collect-only -q gives the collected count, the validation/adversarial split is counted and stated, and uv run ruff check tests/ is clean
+- Failure output: a shrinking collected count or a missing adversarial half is reported as a finding — the suite is stated as half done, not as tested

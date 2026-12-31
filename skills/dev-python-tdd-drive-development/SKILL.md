@@ -7,29 +7,32 @@ description: >-
   and refactoring happens only under a green suite. Covers the
   red-green-refactor cycle from dev-tdd-run expressed in Python
   (pytest test functions, parametrize for boundary sets, fixtures kept
-  minimal, exception types asserted with pytest.raises), the project
+  minimal, exception types asserted with pytest.raises), the estate
   half-validation / half-adversarial split, and the bounded pytest
   gate commands that prove a cycle is done. Use when implementing,
   bug-fixing, or refactoring Python and the work should be led by
   tests. Trigger keywords: TDD, red-green-refactor, failing test
   first, test-led Python, pytest TDD, regression test.
 license: MIT
+compatibility: >
+  Requires Python managed by uv with pytest (the cycle's RED and GREEN are observed through uv run pytest by node id) and ruff for the landing gate. The production code under change is Python; other languages follow their own TDD idiom skills.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
-# Python TDD — test-first development, project shape
+# Python TDD — test-first development, estate shape
 
-One job: no production Python in this project lands ahead of the
+One job: no production Python in this estate lands ahead of the
 pytest test that specifies it. This skill adapts the agnostic loop
-of `dev-tdd-run` into Python idiom — it does not rproject that skill:
+of `dev-tdd-run` into Python idiom — it does not restate that skill:
 the loop's rules (tests at pre-agreed seams, behaviour through a
 public interface, vertical tracer-bullet slices) come from there.
 What lives here is how the loop runs in Python: where the tests sit,
 how RED is observed with pytest, and which gate commands prove a
 cycle happened. Tiger Style
 (`dev-python-tiger-style-apply-tiger-style`) decides what the code
-must guarantee; the project split (half validation, half adversarial)
+must guarantee; the estate split (half validation, half adversarial)
 decides what the tests must attack; suite shape and coverage belong
 to `dev-python-testing-write-tests`.
 
@@ -84,7 +87,7 @@ to `dev-python-testing-write-tests`.
   when the third test needs the same setup; before that, setup lives
   in the test. Fixture discipline (scope, placement) follows
   `dev-python-testing-write-tests`.
-- **The project split:** for every behaviour, the validation half
+- **The estate split:** for every behaviour, the validation half
   proves the contract for legitimate inputs; the adversarial half
   attacks it — boundary values, malformed input, wrong types, and
   the failure path of every external dependency the code touches.
@@ -124,3 +127,18 @@ input space (via `dev-python-testing-write-tests`);
 - **Parametrize first** — a ten-case table written before any case
   passes hides which behaviour is missing. Catch: one named case
   RED first; the table is a refactor of the test set under green.
+
+## Guardrails
+
+- Preconditions: a behaviour to implement, a bug to fix, or a refactor to make, in a Python project whose tests run under uv run pytest
+- Forbidden: production code before its specifying test; counting a retrofitted test as a completed TDD cycle; deleting or weakening a failing test to land; speculative generality in the GREEN step; refactoring on a red suite
+- Stop conditions: a test fails for a broken-fixture reason or passes immediately — that is not a RED; stop and fix the test before any production change counts
+- Owner-escalation acts: a failing test that contradicts the intended contract — a design question surfaced to the Owner, never resolved by weakening the test
+
+## Outputs
+
+- Artefacts: the test written first (observed RED), the minimum production change (GREEN), any refactor under green, and the cycle record
+- Homes: tests in the project's tests/ tree beside the code they specify; the record in the change's own landing note
+- Formats: one test per behaviour increment, run by node id (uv run pytest -q tests/test_<area>.py::<test>); boundary cases folded into parametrize only after the first case is green
+- Verification: per cycle, the RED failure and the GREEN pass are both observed; per landing, full uv run pytest -q with the collected count and the validation/adversarial split stated, plus uv run ruff check clean
+- Failure output: a cycle whose RED was never observed is reported as unverified-by-RED, plainly — never dressed up as a completed cycle

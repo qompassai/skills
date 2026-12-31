@@ -7,8 +7,15 @@ description: >-
   moving build tool. Ships a template and a checker that installs nothing.
   Use before a PyPI release, or when a package installs but fails to import.
   Not for how the Python is written (dev-python-tiger-style-apply-tiger-style), Rust crates
-  (an external guide) or PowerShell modules.
+  (dev-rust-cargo-publish-crates) or PowerShell modules.
 license: Apache-2.0
+compatibility: >
+  Requires uv with the build tool pinned exactly (uv_build==0.13.16 in the template), python3 for scripts/check_release.py and the template test, and an empty dist folder per build. Uploads go through trusted publishing from CI where available; a token, where unavoidable, is project-scoped and never printed.
+metadata:
+  author: Qompass AI
+  category: publishing-release
+  content_label: sfw
+  phi_handling: none
 ---
 
 # Python Package Release
@@ -69,7 +76,7 @@ inside a text file.
 
 ## Provenance
 
-Clean-room adaptation, written 2026-12-17 for the assistant's instruction set 7. The
+Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7. The
 packaging skill of one collection was read for topics; uv's own build
 output was the reference for what a release contains. No source text, code
 or file was copied, and no source code was run.
@@ -78,10 +85,25 @@ or file was copied, and no source code was run.
   copyright the full-stack-skills authors, read at commit 572cb46)
 
 Each source skill was audited first with the skill-content audit: CLEAN,
-every file used was read. Pass record: `references/CENSUS.md`. Where the
-project's rules differ from the sources, the project's rules win:
+every file used was read. Lane record: `references/CENSUS.md`. Where the
+estate's rules differ from the sources, the estate's rules win:
 
 - The build tool is pinned exactly. The source uses open ranges for it.
 - The archives are inspected before upload. The source builds and uploads.
 - Uploading needs the owner each time, and trusted publishing replaces the
   stored token the source describes.
+
+## Guardrails
+
+- Preconditions: a Python library or command-line tool to release, starting from templates/tide/, with the build tool pinned exactly and the version stated in the project file
+- Forbidden: uploading without the Owner's named go-ahead for that package and version; printing or storing a long-lived upload token; building into a non-empty dist folder; shipping an archive the checker has not passed
+- Stop conditions: scripts/check_release.py refuses the build, or the clean-venv install-and-import check fails — the release stops; nothing uploads from a refused or unverified build
+- Owner-escalation acts: the upload itself — public and permanent on PyPI: the Owner names the package, the version and both files each time; a released secret is revoked at once, as an Owner act
+
+## Outputs
+
+- Artefacts: the wheel and the source archive, built into an empty folder and checked before anyone uploads them, plus the read-back record
+- Homes: the project's dist/ folder for the build; the released files on the index after upload
+- Formats: uv build output (wheel + sdist) with requires-python and an oldest version for every dependency; licence text inside both archives; no secrets, .git, caches or compiled files
+- Verification: python3 scripts/check_release.py passes, the wheel installs into a clean venv away from the repository and imports, and after upload the released version installs from the index by name with its hash matching the local file
+- Failure output: the checker's refusal list reported as the result — a bad release already uploaded is yanked and fixed with a new version, never replaced in place

@@ -13,8 +13,11 @@ description: >-
   dependency confusion, eval exec, adversarial testing, own-code
   attack.
 license: MIT
+compatibility: >
+  Requires Python managed by uv and pytest for the bounded attack harness, run only against the owner's own code in a local or otherwise authorised test environment with throwaway data. Third-party systems, other people's accounts and production data are out of scope — those need a separately authorised engagement.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Python red team — attack your own code
@@ -131,3 +134,18 @@ dependency-audit tooling when the supply-chain class is worked.
 - **Fixing mid-attack** — patching a surface while the census is
   still running invalidates the negatives around it. Catch:
   complete the pass, then fix through the TDD cycle, then re-run.
+
+## Guardrails
+
+- Preconditions: the target and its data class stated before the first attack runs: the owner's own Python code, a local or authorised test environment, throwaway data only
+- Forbidden: attacking third-party systems, other people's accounts or production data; real secrets or real data as fixtures; counting scanner output as a finding without an observed effect; fixing a surface mid-pass while the census is still running
+- Stop conditions: the target turns out not to be the owner's own code or not a test environment — the pass stops before any attack runs against it
+- Owner-escalation acts: any engagement beyond the owner's own code — a separately authorised engagement under security-engagement-govern-run with the system owner's written authorisation, named to the Owner, never assumed
+
+## Outputs
+
+- Artefacts: the surface census and the findings record: every threat-model class carries a disposition — finding, checked negative, or no-surface
+- Homes: the attack harness in the target's tests_attacks/ tree (payloads as data); the findings record in the engagement's own record home
+- Formats: each attack a bounded pytest test named by class and surface, succeeding only on an asserted observed effect; each finding records surface (file and call), exact input, observed effect, reproduction test, severity with reason, and defence direction
+- Verification: uv run pytest -q tests_attacks/ runs clean against the local target, and the census reconciles: no threat-model class silently absent
+- Failure output: a suspicion without an observed effect is reported as a suspicion, labelled as such — never promoted to a finding

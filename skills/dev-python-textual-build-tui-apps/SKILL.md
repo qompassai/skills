@@ -1,13 +1,16 @@
 ---
 name: dev-python-textual-build-tui-apps
 description: >-
-  Build a Textual terminal application in the project shape: uv-managed project, an App with screens, widgets and TCSS styling, logic kept free of Textual imports, Pilot-driven tests and SVG snapshot tests wired from day one, and PyInstaller standalone packaging built per target host. Covers the dev console loop, worker discipline, the Windows and Linux terminal matrix, Linux aarch64 build-host requirements, the experimental textual serve browser route labelled as experimental, and why Android is not a Textual target. Use when scaffolding, extending, or packaging a Textual TUI. Trigger keywords: Textual, TUI, terminal app, Pilot, snapshot testing, textual serve, TCSS.
+  Build a Textual terminal application in the estate shape: uv-managed project, an App with screens, widgets and TCSS styling, logic kept free of Textual imports, Pilot-driven tests and SVG snapshot tests wired from day one, and PyInstaller standalone packaging built per target host. Covers the dev console loop, worker discipline, the Windows and Linux terminal matrix, Linux aarch64 build-host requirements, the experimental textual serve browser route labelled as experimental, and why Android is not a Textual target. Use when scaffolding, extending, or packaging a Textual TUI. Trigger keywords: Textual, TUI, terminal app, Pilot, snapshot testing, textual serve, TCSS.
 license: MIT
+compatibility: >
+  Requires Python managed by uv with textual, textual-dev, pytest, pytest-asyncio and pytest-textual-snapshot, and a Unicode-capable true-colour terminal. PyInstaller packaging is per target host and does not cross-compile: a Linux aarch64 artefact is built on a native or emulated aarch64 host. Android is not a target.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
-# Textual — build the terminal app, project shape
+# Textual — build the terminal app, estate shape
 
 One job: a Textual terminal user interface — an `App` with screens,
 widgets, CSS-like styling (TCSS) and reactive state — that runs the
@@ -88,7 +91,7 @@ with one screen, and run it with the dev loop below.
   on a brand-new snapshot a plain `uv run pytest` fails with a
   snapshot mismatch and writes nothing — generate the snapshot
   once with `uv run pytest --snapshot-update`, review the SVG,
-  and only then does the plain run verify against it. The project split applies: half
+  and only then does the plain run verify against it. The estate split applies: half
   validation (screens compose, bindings fire, reactives update
   the right widgets), half adversarial (empty and oversized data
   sets, terminal sizes down to the smallest supported, keys the
@@ -119,7 +122,7 @@ terminal matrix and the packaging build host.
   x86_64 binary is not an aarch64 build.
 - **Android:** not applicable — see the platform table.
 
-## Project defaults
+## Estate defaults
 
 Tiger Style: named bounds on list/table sizes, worker counts and
 message queues; errors surfaced as notifications or a dedicated
@@ -164,3 +167,18 @@ Siblings composed: `dev-python-fullstack-build-apps`,
   labels in this skill's opening and platform table.
 - **PyInstaller cross-compile assumed** — it packages for its
   host only. Catch: one build host (or emulation) per target.
+
+## Guardrails
+
+- Preconditions: a terminal application to scaffold, extend or package, in the estate shape (uv-managed, logic free of Textual imports)
+- Forbidden: presenting textual serve or Textual Web as a web framework, a mobile route or an Android app; relabelling an x86_64 PyInstaller artefact as an aarch64 build; testable logic inside widget code Pilot cannot reach; unbounded widget data where a named maximum belongs
+- Stop conditions: a gate step fails (uv sync --frozen, pytest including snapshot tests, the packaged artefact's smoke run on its target host) — the artefact does not count until the full gate passes on that host
+- Owner-escalation acts: a real phone app requirement — routed to dev-python-mobile-build-apps and named to the Owner, never answered with a terminal session or a served page
+
+## Outputs
+
+- Artefacts: the Textual application: App, screens and widgets over Textual-free logic modules, Pilot and snapshot tests, and the PyInstaller standalone artefact where a release binary is wanted
+- Homes: the project tree under work (uv project, console-script entry point); packaging output beside the project it packages
+- Formats: pytest configuration with asyncio_mode = "auto" and pythonpath set from day one; tables bounded by a named maximum; a reviewed SVG snapshot (a brand-new snapshot is generated once with --snapshot-update, then reviewed)
+- Verification: uv sync --frozen and pytest green including snapshot tests, reported from real runs; the packaged artefact started, interacted with once, and quit cleanly on its target platform
+- Failure output: the failing gate step on the named target; a platform not actually built on is reported as untested for that platform, never as supported

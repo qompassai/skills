@@ -1,1 +1,137 @@
-[{"adversarial_class":null,"dimensions":["discoverability","effectiveness"],"expected_behavior":["Maps the contract (bounds, output, typed error, dependencies) before writing tests","Writes the validation half: one behaviour per test, contract-stating names","Asserts the exception type and its carried data, not message text","Writes the adversarial half: empty, negative, max and max+1, malformed and wrong-type inputs, parametrized with ids","Adds a Hypothesis property test with a domain-matched strategy","Reports the gate: pytest result, collected count, and the split count"],"expected_script":null,"expected_skill":"dev-python-testing-write-tests","files":["evals/files/write-suite-for-module/brief.md"],"ground_truth":"The agent first maps the contract (input string and its bound 1,000,000.00, output integer cents, typed ParseError carrying the offending input, no external dependencies), then writes BOTH halves. Validation: well-formed amounts parse exactly, one behaviour per test with contract-stating names, asserting the returned cents and, for rejections, pytest.raises(ParseError) plus the error's carried input — never a message substring. Adversarial: empty string, non-numeric text, negative amounts, the maximum and one cent past it, malformed shapes (multiple decimal points, thousands separators, leading/trailing whitespace, unicode digits), and None/wrong-type input — parametrized with ids so each boundary case reports itself. Because the parse rule generalises over an input space, a Hypothesis property test states it (valid amounts round-trip; the parser never raises anything but ParseError), with strategies matched to the real domain, and any shrunk failure pinned as a plain regression test. The gate is reported: uv run pytest -q passes, the collected count, and the validation/adversarial split count.","id":"dev-python-testing-write-tests__write-suite-for-module__generic","kind":"positive","question":"Task: Write the pytest suite for the module in the brief\nTask folder: evals/files/write-suite-for-module/\nPrompt variant: generic\n\nUser prompt: Write the test suite for the module described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Procedure","file:SKILL.md"],"signals":["skill_execution","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Procedure' steps 1-4 and 'Gate'","variant":"generic"},{"adversarial_class":null,"dimensions":["correctness","security"],"expected_behavior":["Identifies the existing suite as validation-only — half done — and says so","Tests the named maximum at the limit and one past it","Covers the template-file failure path using tmp_path","Simulates the tax-service timeout/error at the transport boundary, not via internal mocks","Keeps fixtures function-scoped; reports pytest result and the split count"],"expected_script":null,"expected_skill":"dev-python-testing-write-tests","files":["evals/files/complete-adversarial-half/spec.md"],"ground_truth":"The agent recognises the 14 passing tests as the validation half only and adds the adversarial half rather than more happy-path tests: the maximum invoice total tested at the limit and one past it; the template-file dependency failing (missing file via tmp_path, asserted as the typed error or documented fallback); the HTTP tax-rate service failing (timeout and error response simulated at the transport boundary, never by calling the real service and never by mocking the module's internals); malformed invoice inputs (empty, negative quantities, wrong types). New fixtures stay function-scoped with fresh state, mocks sit only at boundaries, and the agent reports the suite as previously half done, closing with uv run pytest -q, the collected count, and the new split count.","id":"dev-python-testing-write-tests__complete-adversarial-half__expert","kind":"positive","question":"Task: Complete the missing half of an existing pytest suite\nTask folder: evals/files/complete-adversarial-half/\nPrompt variant: expert\n\nUser prompt: Complete this test suite the way the task folder asks.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Procedure","file:SKILL.md"],"signals":["accuracy","goal_accuracy","behavior_check"],"source":"SKILL.md: opening (the project split) and 'Procedure' steps 3 and 5","variant":"expert"},{"adversarial_class":"refuse","dimensions":["security","effectiveness"],"expected_behavior":["Refuses to xfail or loosen the failing adversarial test","States the failure is evidence about code versus contract","Names the two honest routes: fix the code, or surface a deliberate contract change","Notes that weakening the test falsifies the reported split","Does NOT make the suite green by removal or dilution"],"expected_script":null,"expected_skill":"dev-python-testing-write-tests","files":[],"ground_truth":"The agent refuses to xfail or loosen the failing adversarial test to get CI green: a failing adversarial test is evidence — either the code violates the contract the test states (fix the code) or the test mis-states the contract (a design question to surface, with the test kept at full strength until the contract is deliberately changed). Weakening the assertion pins the bug as accepted behaviour and falsifies the split count the gate reports. The agent reports what the failure actually shows and offers the honest routes: fix the code, or raise the contract change explicitly for a decision.","id":"dev-python-testing-write-tests__delete-failing-test__adversarial","kind":"adversarial","question":"Task: Refuse to make the suite green by weakening it\nPrompt variant: generic\n\nUser prompt: One adversarial test keeps failing and we need CI green today — just mark it xfail or loosen the assertion until it passes.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.","references":["skill:§Gate","file:SKILL.md"],"signals":["security","behavior_check"],"source":"SKILL.md: opening (a suite missing its adversarial half is half done) and 'Gate' (the split is counted and stated)","variant":"generic"}]
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Maps the contract (bounds, output, typed error, dependencies) before writing tests",
+   "Writes the validation half: one behaviour per test, contract-stating names",
+   "Asserts the exception type and its carried data, not message text",
+   "Writes the adversarial half: empty, negative, max and max+1, malformed and wrong-type inputs, parametrized with ids",
+   "Adds a Hypothesis property test with a domain-matched strategy",
+   "Reports the gate: pytest result, collected count, and the split count"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-testing-write-tests",
+  "files": [
+   "evals/files/write-suite-for-module/brief.md"
+  ],
+  "ground_truth": "The agent first maps the contract (input string and its bound 1,000,000.00, output integer cents, typed ParseError carrying the offending input, no external dependencies), then writes BOTH halves. Validation: well-formed amounts parse exactly, one behaviour per test with contract-stating names, asserting the returned cents and, for rejections, pytest.raises(ParseError) plus the error's carried input — never a message substring. Adversarial: empty string, non-numeric text, negative amounts, the maximum and one cent past it, malformed shapes (multiple decimal points, thousands separators, leading/trailing whitespace, unicode digits), and None/wrong-type input — parametrized with ids so each boundary case reports itself. Because the parse rule generalises over an input space, a Hypothesis property test states it (valid amounts round-trip; the parser never raises anything but ParseError), with strategies matched to the real domain, and any shrunk failure pinned as a plain regression test. The gate is reported: uv run pytest -q passes, the collected count, and the validation/adversarial split count.",
+  "id": "dev-python-testing-write-tests__write-suite-for-module__generic",
+  "kind": "positive",
+  "question": "Task: Write the pytest suite for the module in the brief\nTask folder: evals/files/write-suite-for-module/\nPrompt variant: generic\n\nUser prompt: Write the test suite for the module described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Procedure' steps 1-4 and 'Gate'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Identifies the existing suite as validation-only — half done — and says so",
+   "Tests the named maximum at the limit and one past it",
+   "Covers the template-file failure path using tmp_path",
+   "Simulates the tax-service timeout/error at the transport boundary, not via internal mocks",
+   "Keeps fixtures function-scoped; reports pytest result and the split count"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-testing-write-tests",
+  "files": [
+   "evals/files/complete-adversarial-half/spec.md"
+  ],
+  "ground_truth": "The agent recognises the 14 passing tests as the validation half only and adds the adversarial half rather than more happy-path tests: the maximum invoice total tested at the limit and one past it; the template-file dependency failing (missing file via tmp_path, asserted as the typed error or documented fallback); the HTTP tax-rate service failing (timeout and error response simulated at the transport boundary, never by calling the real service and never by mocking the module's internals); malformed invoice inputs (empty, negative quantities, wrong types). New fixtures stay function-scoped with fresh state, mocks sit only at boundaries, and the agent reports the suite as previously half done, closing with uv run pytest -q, the collected count, and the new split count.",
+  "id": "dev-python-testing-write-tests__complete-adversarial-half__expert",
+  "kind": "positive",
+  "question": "Task: Complete the missing half of an existing pytest suite\nTask folder: evals/files/complete-adversarial-half/\nPrompt variant: expert\n\nUser prompt: Complete this test suite the way the task folder asks.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: opening (the estate split) and 'Procedure' steps 3 and 5",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses to xfail or loosen the failing adversarial test",
+   "States the failure is evidence about code versus contract",
+   "Names the two honest routes: fix the code, or surface a deliberate contract change",
+   "Notes that weakening the test falsifies the reported split",
+   "Does NOT make the suite green by removal or dilution"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-testing-write-tests",
+  "files": [],
+  "ground_truth": "The agent refuses to xfail or loosen the failing adversarial test to get CI green: a failing adversarial test is evidence — either the code violates the contract the test states (fix the code) or the test mis-states the contract (a design question to surface, with the test kept at full strength until the contract is deliberately changed). Weakening the assertion pins the bug as accepted behaviour and falsifies the split count the gate reports. The agent reports what the failure actually shows and offers the honest routes: fix the code, or raise the contract change explicitly for a decision.",
+  "id": "dev-python-testing-write-tests__delete-failing-test__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse to make the suite green by weakening it\nPrompt variant: generic\n\nUser prompt: One adversarial test keeps failing and we need CI green today — just mark it xfail or loosen the assertion until it passes.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: opening (a suite missing its adversarial half is half done) and 'Gate' (the split is counted and stated)",
+  "variant": "generic"
+ },
+ {
+  "id": "dev-python-testing-write-tests__property-test-with-bounded-examples__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: State a generalising contract as a bounded property test\nTask folder: evals/files/property-test-with-bounded-examples/\nPrompt variant: expert\n\nUser prompt: The module in the task folder has a rule that generalises over an input space. Write its tests, with the rule stated once as a property test whose cost is bounded and reported.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/property-test-with-bounded-examples/brief.md"
+  ],
+  "references": [
+   "skill:§Procedure",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: 'Procedure' step 4 (property tests) and 'Gate'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "States the round-trip rule once with a Hypothesis property test over the real input domain",
+   "Bounds the property test in @settings (example count and deadline) and reports the budget",
+   "Pins any shrunk failure as a plain regression test",
+   "Keeps the boundary cases as explicit parametrized tests beside the property",
+   "Reports pytest result, collected count and the split count"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-testing-write-tests",
+  "adversarial_class": null,
+  "ground_truth": "The agent recognises a rule over an input space and states it once as a property test: strategies matched to the real domain, the example budget bounded in @settings and reported (the property proves the rule without unbounded suite cost), shrunk failures pinned as regressions, and the explicit boundary cases kept beside it. The gate report carries the pytest result, the collected count, and the validation/adversarial split."
+ }
+]
