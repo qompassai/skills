@@ -139,3 +139,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `trip-tr
 - When ferry vehicle space is sold out, check foot-passenger travel
   with a car at the other side, a different port, or a different day.
 - Recheck a refundable rental before the trip; prices often fall.
+
+## Guardrails
+
+- Preconditions: the journey's endpoints, times, and party are settled from the trip plan and existing confirmations before options are compared, and each option's current terms are read from its own source — never from a timetable page, route planner, or old confirmation alone.
+- Forbidden: booking, paying, or cancelling without the user's approval on the exact option and its current terms — a reservation is a commitment even when nothing is charged now; collecting driver identity or payment details before the user has approved the option; cancelling the old booking before its replacement is confirmed.
+- Stop conditions: a firm quote changes the price or material terms — the difference is shown and the user chooses again before anything proceeds.
+- user-escalation: every reservation, payment, and cancellation is the user's act at the approved option and terms.
+
+## Outputs
+
+- Artefacts: the compared options for the journey (mode, times, full price, and material terms), the approved option's final review, and the reservation confirmation — plus, for a change, the confirmed replacement and the confirmed cancellation of the old booking.
+- Homes: reservations live with the provider's record; comparisons and reviews land in the reply; existing confirmations found by the message reader are referenced, not copied.
+- Formats: the provider's confirmation is the contract — price and terms are quoted from the firm quote, never from a timetable or planner estimate.
+- Verification: the firm quote is re-read before booking, and a replacement is confirmed before the old booking is cancelled.
+- Failure output: the stopped booking with the changed price or terms shown as the difference — never a reservation reported on an estimate.

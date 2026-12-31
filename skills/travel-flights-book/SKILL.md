@@ -78,3 +78,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `flight-
 - The confirmation is the airline's booking reference, the status of each ticket, and the amount charged, plus anything the approval step did not show or that changed after it. A hold or pending ticketing is not a completed booking.
 - With the confirmation, offer once to add each flight to a connected calendar, with flight number, airports, airport-local times, and the booking reference, after checking the calendar does not already cover the flight. Skip the offer when no calendar is connected, when the user declined it for this trip, or when they asked for no calendar entries.
 - If the user asked for continued price or availability checking, keep that check read-only and keep its exact identifier with the trip. Once the trip is booked for these travellers, stop that check and verify the outcome of any run already started before saying it has stopped. Leave other fare and status watches alone.
+
+## Guardrails
+
+- Preconditions: route, dates, travellers with children's ages, cabin, and the trip's currency are established before searching, and every available source is searched together and merged once before anything is presented.
+- Forbidden: booking, paying, or cancelling without the user's exact approval of the final review — itinerary, travellers, fare brand, total, and fare rules — first; combining legs or slices from different offers into a price no one sells; writing loyalty, trusted-traveller, redress, or identity numbers into task text or answers; calling a hold or pending ticketing a completed booking.
+- Stop conditions: a requote or refreshed price is worse than approved — booking stops for fresh approval; no source answers — the gap is named, not retried silently.
+- user-escalation: the charge itself, and any credit or points application the route supports, are approved by the user at the exact figures.
+
+## Outputs
+
+- Artefacts: the merged, ranked list of trips (one list across all sources, each trip carrying its sources' prices and booking routes), the final review, and the confirmation — the airline's booking reference, the status of each ticket, and the amount charged.
+- Homes: the booking lives with the selling route's record; the merged list and review land in the reply; a calendar offer, when accepted, adds each flight with flight number, airports, airport-local times, and booking reference.
+- Formats: each segment keeps its carrier and flight numbers, operating carrier for codeshares, airport-local times, and the source's own duration strings — durations are never recomputed by subtracting airport-local clocks.
+- Verification: the chosen offer is rechecked fresh before booking, and the confirmation is compared against the approved itinerary, travellers, fare brand, and total; anything the approval did not show, or that changed after it, is named.
+- Failure output: the stopped booking with its reason (requote, worse refreshed price, a source that did not answer named briefly) — never a hold or pending ticketing reported as a completed booking.

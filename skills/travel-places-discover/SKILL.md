@@ -115,3 +115,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `place-d
   the user wants.
 - Read recent reviews for noise, crowds or accessibility when they
   matter, while relying on the place itself for current hours.
+
+## Guardrails
+
+- Preconditions: the area, party, and what would make a place fit are understood before searching, and every place shown is verified from its own record — address, hours, and identifier read from that record.
+- Forbidden: inferring a place identifier or geocoding a name to build a maps link; constructing a link or turn-by-turn directions of your own; turning a routing distance into a travel time; presenting a place whose details came from anything but its verified record.
+- Stop conditions: no source returns a verifiable record for a place that fits — the search reports that plainly instead of filling the gap with unverified places.
+- user-escalation: any booking or reservation that follows from a discovery is a separate act under its own skill's approval discipline, never a side effect of a search.
+
+## Outputs
+
+- Artefacts: the presented choice of places — each with its verified address, hours, and rating or review facts from its own record — and one map view whenever a chosen place has an identifier from that same record.
+- Homes: results land in the reply; no place record is written anywhere by a discovery.
+- Formats: the place's own record is the contract — every address, hour, and link shown traces to it; a map view is built only from the record's identifier.
+- Verification: each shown place is checked against what would make it fit (area, party, occasion) and its details re-read from the record at presentation time.
+- Failure output: the plain statement that no verifiable place fits, with what was tried — never unverified places filling the gap.

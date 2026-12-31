@@ -3,6 +3,7 @@ name: web-api-generate-client
 license: MIT
 description: Turn a website's private HTTP API into a typed, runnable client from a captured HAR — capture under a named authorization, inventory and exposure-check the capture with fathom's web stand-in tools, generate the client with project tooling, verify it before it runs. Use when the user wants to call a site programmatically and it has no public API, or the public one lacks what the browser can do. Skip it when an official API or SDK already covers the task. The upstream reverse-api-engineer CLI is not adopted; this skill is the project route to the same capability.
 metadata:
+compatibility: Requires fathom's web stand-in tools (inspect_web_capture and the web_standin_* lifecycle) for HAR inventory and replay, the project browser route for capture, and a named authorization on record before any capture; the upstream reverse-api-engineer CLI is not used.
 ---
 
 # Web API — capture and generate a client (project)
@@ -121,3 +122,18 @@ unchanged twice.
 - Cost and usage are reported from the run's own accounting; an
   unknown model's cost is reported as unknown, never estimated from
   another model's prices.
+
+## Guardrails
+
+- Preconditions: a capture record is opened before any browsing, naming the target and flows in scope, the authorization, the capture mode, and the HAR's retention — and preflight confirms no official API or SDK already covers the task.
+- Forbidden: capturing any target without a named authorization and scope line on record (a requester's confidence that a site "would be fine with it" is not an authorization); bypassing captcha, 2FA, or bot defences — no stealth, fingerprint spoofing, or evasion tooling; pasting a HAR into chats, issues, or commits; hardcoding a cookie, token, or key from the capture into the generated client; installing any dependency of the generated client without the user's word; using the upstream rae CLI, its npx-launched MCP browser servers, or the agent-browser CLI as a route.
+- Stop conditions: no authorization can be named — the plan only is produced and nothing is captured; the generated client has not been read in full and run — it is reported as unverified, however plausible it reads.
+- user-escalation: adopting the upstream CLI itself is a separate third-party intake ruling for the user, not covered by this skill; where an engagement skill also applies, the stricter gate governs.
+
+## Outputs
+
+- Artefacts: the typed client generated from the held HAR, its README (the endpoints it wraps and how auth is supplied at run time), the capture record, and the hand-over report — the run's usage and cost from the run's own accounting.
+- Homes: the HAR is held and deleted per the capture record's retention line; the client and README land in the home the task names; captured credentials are never written into the client, a chat, an issue, or a commit.
+- Formats: the client is typed code in the project's target language, reading credentials from the environment or a user-controlled file at run time; fathom's inspect_web_capture inventory and exposure findings are the capture's machine contract.
+- Verification: the generated client and its README are read in full before anything executes, then the client is run and its output checked to contain real data from the site, not just a 200 status.
+- Failure output: the failed step classified per the failure taxonomy, fixed at its cause, and never retried unchanged twice; a run with no HAR is reported as having no HAR, and an unrun client as unverified.

@@ -80,3 +80,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `hotel-b
 - Suggest booking a refundable rate and rechecking the price before the cancellation deadline; offer to watch it, and rebook only with the user's approval when the price drops.
 - Use member rates, loyalty benefits, points, and free-night certificates the user holds. Count breakfast, parking, or flexibility as a benefit only when the traveller will actually use it.
 - For a long stay or a group, ask the property directly about a better rate or a room block.
+
+## Guardrails
+
+- Preconditions: destination, check-in and check-out dates with year, rooms, and who sleeps in each — including every child's exact age — are established before searching, and offers are matched on dates, occupancy, room, bed, meals, cancellation terms, and payment timing before prices are compared.
+- Forbidden: booking, rebooking, changing, or cancelling a stay without the user's explicit approval for that exact stay, rate, and terms first; searching children as adults or guessing an age; collecting guest identity or payment details before the user has chosen a rate shown with its total and terms; putting a health or accessibility need into the travel profile store.
+- Stop conditions: a rate's full-stay total or terms cannot be verified, or the chosen rate has changed since approval — the booking stops for fresh approval.
+- user-escalation: each booking, change, and cancellation is the user's act at the exact stay, rate, and terms approved.
+
+## Outputs
+
+- Artefacts: the compared full-stay offers (full-stay total including mandatory taxes and fees, location, and terms), the chosen rate's final review, and the booking, change, or cancellation confirmation.
+- Homes: the booking lives with the booking route's record; comparisons and the review land in the reply; saved preferences update the travel profile store only where the user asked.
+- Formats: refundable, prepaid, and pay-at-property rates are reported as the different offers they are; the property's or seller's confirmation is the contract for the stay's state.
+- Verification: offers are matched on dates, occupancy, room, bed, meals, cancellation terms, and payment timing before prices are compared, and the confirmation is checked against the approved stay, rate, and terms.
+- Failure output: the stopped booking with its reason (unverifiable total or terms, a rate changed since approval) — never a stay reported booked on a stale rate.

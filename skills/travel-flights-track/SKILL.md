@@ -114,3 +114,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `flight-
 - For a "needs facts" outcome, find what it names — when the traveller heard of a cancellation, the flight they were rebooked on, or the time the doors opened — in the booking mail, or ask the traveller, then check again with the added facts. A delay on a flight the traveller was moved off, before it was delayed, is not their delay; a delay on a flight they were still booked on when it was delayed is theirs, even if they then took another flight.
 - Where coverage is uncertain, such as a journey that only connects through a jurisdiction, find which flight caused the disruption and present the claim as possible rather than likely.
 - File a claim only with the user's approval, through the airline's own claim route, and keep the claim reference with the trip.
+
+## Guardrails
+
+- Preconditions: the flight leg is resolved exactly — operating carrier, flight number, local departure date, airports — from the request, memory, or an authorised confirmation before any status answer or watch; a monitoring watch is owned by an existing trip owner record, never an invented one.
+- Forbidden: treating monitoring as authorisation to change, cancel, or rebook a ticket, contact a provider, accept terms, or spend money; answering status from a flight number alone where codeshares or repeated numbers make it ambiguous; choosing a new flight (that is a booking task, not this one).
+- Stop conditions: the leg cannot be resolved unambiguously, or the sources disagree about a material change — the uncertainty is reported, not smoothed over.
+- user-escalation: filing a compensation claim and any rebooking need the user's explicit approval first; stopping or changing a watch follows the user's word.
+
+## Outputs
+
+- Artefacts: the status answer for an exact dated leg, and for a watch, the trip state kept under its owner record — schedule, gate, cancellation, and fare changes worth acting on, each with the change that triggered it.
+- Homes: watch state lives in the existing trip owner record that owns the watch and its jobs; status answers land in the reply.
+- Formats: times are the operating carrier's airport-local times from the status source of record; a change is reported as the source states it, never paraphrased into a different state.
+- Verification: a material change is confirmed on the operating airline's status page or the airport's board before the user is told, and check-in is confirmed by the airline's own response.
+- Failure output: the unresolved leg or disagreeing sources named as such — never a status answer built on an ambiguous flight number.

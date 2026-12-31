@@ -17,6 +17,7 @@ description: >-
   recording, prove it works, P-Stack, poteto.
 metadata:
   origin_lane: qompassai
+compatibility: Requires the surface under verification to be drivable in session: for CLI/MCP/conversational surfaces on hatch, a real interactive shell in tmux under script(1) for the recording route, and the target's own control surface or tool set; graded runs additionally require blinding-clean working directories and prompts.
 ---
 
 # Verify with session evidence — the project verification standard
@@ -269,3 +270,18 @@ scratch location, not committed.
 - `references/rollout-689.md` — the full-project rollout programme.
 - `references/divergences.md` — named project divergences from Tan's
   practice, with reasons.
+
+## Guardrails
+
+- Preconditions: the verification skill and the evidence wanted are named before the session starts, the route is named explicitly in the task, and the target instance passes its Doctor check before it is driven.
+- Forbidden: accepting an assertion, a build pass, or green unit tests as evidence for a behaviour claim; verifying on a proxy surface instead of the surface where the outcome shows up; internal setters, test-only endpoints, or shortcut routes in place of the real user path; deleting evidence in cleanup, or killing by process name; grading-visible wording (eval, test, judge, score, benchmark, candidate) in a graded run's working directories or prompts.
+- Stop conditions: the limiter for a performance claim cannot be named, a side ran untuned, or the error / did-it-happen checks cannot be made — the verdict is inconclusive and the gap is named; a verification skill that has never been executed end to end is a draft and nothing relies on it.
+- user-escalation: the human layer samples evidence bundles and rules PASS / FAIL visually — that sampled visual verdict is the calibration, and no agent verdict substitutes for it.
+
+## Outputs
+
+- Artefacts: one evidence bundle per verification run — the verification skill used, the raw recording and rendered video (project phone spec: H.264 / yuv420p / AAC / +faststart), poster, key screenshots, the mechanical check script and its results, and a bundle note.
+- Homes: the bundle lives at its named location for the run; evidence survives every cleanup and is checked at its named location, not assumed.
+- Formats: the bundle note carries the surface, the route, substitutions named honestly, reproduce-before / reproduce-after where applicable, and the verdict slot — assertions never substitute for any bundle element.
+- Verification: mechanical base checks run on every bundle, always; the human layer samples bundles and reads the evidence, ruling PASS / FAIL visually.
+- Failure output: the inconclusive verdict with the gap named (unnamed limiter, untuned side, unmade check) — never a pass recorded on assertion, and never a run whose proof vanished in teardown reported as verified.

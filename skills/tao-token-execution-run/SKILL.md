@@ -24,3 +24,18 @@ A small script (not an agent) sequences the stages: it checks done-conditions, l
 ## Project notes
 
 This is the shape the project's pass system already approximates (briefs, sealed records, handoffs); the draft's contribution is the discipline of card-first compilation and the no-auto-retry rule stated as law. Claimed savings in the source material (74–91% token reduction) are the vendor's numbers for their workloads — treat as a hypothesis to measure on one project task before citing.
+
+## Guardrails
+
+- Preconditions: the task is compiled into stage cards before any stage starts, and every card names file inputs, one job, file outputs, and a done-condition a fresh session can execute with nothing else read.
+- Forbidden: carrying state in the conversation instead of on disk; auto-retry in the driver — a failed stage is surfaced, never re-run by the sequencer; presenting a retried success as equivalent to a clean pass.
+- Stop conditions: a stage fails its done-condition, or a card cannot be made self-contained — the run stops there; a card that cannot stand alone means the stage boundary moves, not that the card ships with a hidden dependency.
+- user-escalation: whether a failed stage re-runs is decided by a human or a supervising agent, and that decision is recorded; claimed token savings from the source material are a hypothesis to measure on one project task before being cited.
+
+## Outputs
+
+- Artefacts: the stage cards (file inputs, one job, file outputs, done-condition per card) and the on-disk state each stage writes for the next — the disk state is the single source of truth.
+- Homes: cards and stage state live in the task's own working tree, named by the cards themselves; nothing a later stage needs lives only in a conversation.
+- Formats: the cards are the plan of record; the deterministic driver script sequences them and checks done-conditions mechanically.
+- Verification: each stage's done-condition is checked by the driver before the next stage launches, and a stage is complete only when its named output files exist and satisfy the card.
+- Failure output: the failed stage surfaced with its failure — never an auto-retry, and never a success reported for a stage whose done-condition was not met.

@@ -64,3 +64,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `experie
 - Note any pick that needs advance booking, printed confirmation, or travel to a meeting point, so the user can plan around it.
 - Record the chosen provider and slot with the trip it belongs to, so a later change or cancellation starts from the actual booking.
 - When the user is choosing between days, compare the same shortlist across those days rather than running unrelated searches.
+
+## Guardrails
+
+- Preconditions: the party, date window, and what the user wants from the experience are settled before shortlisting, and the chosen pick's availability and price are refreshed for the chosen date, time, and party before any payment.
+- Forbidden: booking or paying without the user's exact approval of the experience, date and time, party, and final price first; presenting a pick's stale price or availability as current.
+- Stop conditions: the refreshed terms are worse than those approved — booking stops and fresh approval is obtained before proceeding.
+- user-escalation: the booking and payment are the user's acts at the approved figures; anything that changes the party, date, or price after approval returns to the user.
+
+## Outputs
+
+- Artefacts: the shortlist of fitting experiences, the final review (experience, date and time, party, final price, material terms), and the booking confirmation returned once the provider confirms it.
+- Homes: the confirmation lives with the provider's record; the shortlist and review land in the reply.
+- Formats: the provider's confirmation is the contract — date, time, party, and total are quoted from it, not from the listing.
+- Verification: availability and price are refreshed for the chosen date, time, and party before paying, and the confirmation is checked against the approved review.
+- Failure output: the stopped booking with its reason — never a confirmation reported from an unrefreshed pick.

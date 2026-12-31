@@ -141,3 +141,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `trip-pl
 - Consider rail, an open-jaw route, and fewer lodging moves.
 - For an international trip, compare a travel data plan option with
   the user's carrier roaming plan, and check handset support.
+
+## Guardrails
+
+- Preconditions: what matters for the trip — dates or span, travellers, budget shape, fixed points — is established from existing trip notes and confirmations before asking, and the plan is kept as one living itinerary with ideas, choices, and bookings distinct.
+- Forbidden: treating planning as authorisation to purchase — booking, publishing an itinerary, or sending it to anyone without the user's explicit request and the booking skill's own approval step; inferring another traveller's needs or preferences; letting one trip's plan overwrite another's; calling dates a fit without the calendar evidence; searching private sources in a shared conversation.
+- Stop conditions: a fact the plan depends on (hours, prices, availability) cannot be verified — it is marked unverified in the plan, never presented as settled.
+- user-escalation: spending, booking, and sharing the itinerary are the user's acts; access to an account never authorises spending.
+
+## Outputs
+
+- Artefacts: one living itinerary per trip — days built from verified facts, with ideas, choices, and bookings kept distinct and every unverified fact marked as such — and the hand-off to the booking skills when the user asks to book.
+- Homes: the itinerary lives in the trip's own plan home; one trip's plan never overwrites another's.
+- Formats: the itinerary is the contract — booking states use the closed state words (available, held, confirmed, failed, cancelled) exactly, and savings claims carry the verified figures behind them.
+- Verification: hours, prices, and availability the plan depends on are verified before they are presented as settled, and date fit is claimed only with calendar evidence.
+- Failure output: the plan with its unverified items marked and the gap named — never a plan presented as bookable on unverified facts.

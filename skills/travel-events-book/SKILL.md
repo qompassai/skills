@@ -78,3 +78,18 @@ Re-authored 2026-12-17 by pass records/ from the platform-bundled skill `event-t
 - Compare a nearby section, another permitted date, or the official exchange when it could offer better value.
 - Resale prices can move close to the event, so weigh waiting against the risk of selling out.
 - Prefer a seller with a buyer guarantee and delivery well before the event when paying resale prices.
+
+## Guardrails
+
+- Preconditions: the event, party, and budget are established before any offer is acted on, and offers are compared by delivered total for the whole party.
+- Forbidden: buying, transferring, or listing tickets without the user's exact approval of the event, seats, recipient or listing terms, and total first; inferring accessibility needs; exceeding an established budget; opening a paid membership, season plan, or credit account just to unlock inventory; treating a seating chart or section name as proof of availability, shade, or cover.
+- Stop conditions: availability or a material term cannot be evidenced for the actual ticket group, or a refreshed price is worse than the one approved — the purchase stops for fresh approval.
+- user-escalation: the purchase, transfer, and resale listing are the user's acts, approved at the exact figures before they are taken.
+
+## Outputs
+
+- Artefacts: the shortlist compared by delivered total for the whole party, the final review (event, seats, recipient or listing terms, total), and the purchase, transfer, or resale confirmation once the seller confirms it.
+- Homes: confirmations live with the seller's own record; the shortlist and final review land in the reply.
+- Formats: the seller's confirmation is the contract — ticket state is reported in the seller's own terms, never upgraded in prose.
+- Verification: availability and price are re-read for the actual ticket group before purchase, and the confirmation is checked against the approved event, seats, and total.
+- Failure output: the stopped purchase with its reason (unevidenced availability, worse refreshed price) — never a booking reported on an unrefreshed offer.
