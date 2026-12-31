@@ -93,3 +93,18 @@ Gate detail and state-graph construction are in
   player misses it. Measure the envelope from the build.
 - **Difficulty by vibes** — numbers in data can be gated, diffed and
   regressed; impressions cannot.
+
+## Guardrails
+
+- Preconditions: the level exists as project level data and its design record states the movement envelope source and the pacing contract before any gate runs.
+- Forbidden: gating traversal on paper jump numbers from the design record (the envelope is measured from the shipped movement code); inventing a pacing contract the design record does not state; treating a gate failure as a design veto (gate output is evidence for the design conversation).
+- Stop conditions: a forward-reachable state is not backward-reachable (a soft-lock), a required traversal demand exceeds the measured envelope at the design margin, or the flag space explodes the state graph past its abstraction rule - the gate stops at that state or traversal with its numbers named.
+- user-escalation acts: none by default; changing the design contract a gate enforces is a design act, never a gate-side judgement.
+
+## Outputs
+
+- Artefacts: the three gate results for the level - the held-keys soft-lock search (forward and backward reachability), the measured-jump traversal gate (demand against measured envelope per traversal), and the pacing read (encounter sequence against the design record's contract) - plus the design-discipline record (blockout, sightlines, critical path versus optional space, difficulty as data).
+- Homes: artefacts land in the title's level record home the job names, beside the level data they were run against.
+- Formats: gate findings as data - soft-lock state with one reaching path, traversal failures by id with both numbers, pacing deviations as position, expected, actual.
+- Verification: the gates run against the title's own level data in Rust; the jump envelope is measured on the headless build's test course, never taken from the design record.
+- Failure output: the soft-locked state, over-demand traversal, or pacing deviation named with its numbers - never a level passed as traversable on an eyeballed read.

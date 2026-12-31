@@ -404,3 +404,18 @@ his disagreement with a PASS is data that extends §4.
     aperture parameter, eyeball clipped beneath, gleam
     deforming with the blink — has no foreign surface to
     convict.
+
+## Guardrails
+
+- Preconditions: crops are taken from the FINAL encoded artifact, at viewing size and at 6x or more, including expression extremes and mid-transition frames, before the gate runs.
+- Forbidden: gating a pre-encode render or a source still instead of the delivered artifact; averaging an impossibility away (one impossibility fails the artifact outright, regardless of other scores); substituting the measurement gate or the legibility gate for this gate (three gates, three questions).
+- Stop conditions: any checklist item answers impossible - singularity, layer order, positional possibility, state possibility, temporal consistency - the artifact stops at that item with the crop named.
+- user-escalation acts: the failure catalogue grows only by Owner-verdicted instances; a new failure class is proposed to the user, never self-admitted.
+
+## Outputs
+
+- Artefacts: the plausibility verdict per artifact - the five-item checklist answered per crop (singularity, layer order, positional possibility, state possibility, temporal consistency), with the failing crop and frame named where an item fails.
+- Homes: artefacts land in the delivering pass's record home the job names, beside the artifact they gate.
+- Formats: checklist verdicts per crop at both sizes (viewing size and 6x or more), extremes and mid-transition frames included; a single impossibility is a FAIL for the whole artifact.
+- Verification: the retro-validation requirement - the gate is re-run against the user-verdicted failure instances of record and must catch them.
+- Failure output: the impossible configuration named with its crop (floating lid, ghost pupil, doubled iris) - never an artifact delivered on averaged scores with an impossibility inside it.

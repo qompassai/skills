@@ -54,3 +54,18 @@ metadata:
   (NSFW titles) and the equivalent in meister/lumen (SFW) — built in
   each org's own tree under the engine-separation doctrine, never a
   cross-org shared core.
+
+## Guardrails
+
+- Preconditions: the holding's data layer (States, Skills, Items, System.json) is read as data only, with abstract labels, before any tier is counted.
+- Forbidden: executing the source game's binaries to measure the mechanism (data layer only); silently clamping a fourth application on a three-tier family (it is refused); consuming the dispel stone on a successful dispel; a rescue that proceeds before the current-curse judgment variable is set.
+- Stop conditions: a forged state (depth above the ceiling, bit-flipped body) loads instead of refusing, or the level-up remainder does not carry against the stored threshold - the build stops at that control with the case named.
+- user-escalation acts: none by default; landing the idiom into a title's tree is a title act under the engine-separation doctrine.
+
+## Outputs
+
+- Artefacts: the measured mechanism record - tier count with removeAtBattleEnd and stepsToRemove, the state-add application skill ids, the dispel-ladder rungs with the tier-gated rule, the per-zone gauge, experience, and level triples with the stored threshold pair, and the judgment-gate variable - and, where built, the project-idiom model (bounded depth integer, pure dispel function, checksummed save and load).
+- Homes: the record lands in the studying pass's record home the job names; the reference build of record is the hypnosis-depth-cleanroom tree named in this skill, and fleet landings go to each org's own tree, never a cross-org shared core.
+- Formats: measurement in abstract labels from the data layer; level-up arithmetic stated as gauge against stored threshold with the remainder carried (the measured check, 25 against 10 gives 2 level-ups and gauge 5).
+- Verification: the planted controls in the test suite - bit-flip, forged header, garbage - refuse on load, and the test split is half validation, half adversarial.
+- Failure output: the control or measured case that failed named - never a mechanism record passed on the reference build's word alone.

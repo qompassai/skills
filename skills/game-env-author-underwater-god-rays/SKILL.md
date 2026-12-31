@@ -142,3 +142,18 @@ The ocean surface seen from above is `game-env-author-ocean-water`. Authored
 shaft planes through one interior window belong to the scene's
 lighting rig (see the wood-lighting note in the scene-authoring
 notes), not this volumetric pass.
+
+## Guardrails
+
+- Preconditions: the sun direction and the water body's swell field are named first, and the march resolution (half resolution) is stated before any shaft is drawn.
+- Forbidden: painting shafts in screen space so they lock to the lens; a second light field for the caustic web or the dapple (both live inside the one march); shafts that do not parallax against swimmers when the camera moves.
+- Stop conditions: the shafts converge anywhere but on the sun, or the surface underside's sun angle disagrees with the march's sun direction - the effect stops at that term with the mismatch named.
+- user-escalation acts: none by default; finished-class verdicts on a rendered underwater scene belong to the user's eye.
+
+## Outputs
+
+- Artefacts: the underwater light record - the drifting swell field, the ray-march integration along the view ray, the caustic web carried inside the march, the rippled surface underside, and the dapple term applying the same shaft light to bodies crossing the beams.
+- Homes: artefacts land in the scene or engine tree the job names, beside the water surface they are read through.
+- Formats: one swell field sampled across the sun direction, integrated per view ray at half resolution; shafts as parallel world-space columns converging on the sun.
+- Verification: the validation note's gate when an implementation lane runs it - shaft parallax against a moving camera, caustic streaks inside the beams, dapple matching shaft position on a crossing body.
+- Failure output: the term that failed named (screen-locked shafts, mismatched sun angle) - never a scene passed on a still that hides the parallax failure.

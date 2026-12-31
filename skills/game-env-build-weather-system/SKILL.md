@@ -134,3 +134,18 @@ environments weather state record under frozen-spec determinism;
 no source code or prose was carried over. The depth-snow craft in
 the same collection (`render-depth-snow`, STUDY) folds into this
 skill's family notes (see the adaptation record).
+
+## Guardrails
+
+- Preconditions: the weather states the scene must turn (clear, rain, storm, snow) are named first, and the particle volume is anchored in the frustum before any state is tuned.
+- Forbidden: a world-sized particle box around the origin; a second particle system for storm or blizzard (a storm is the rain leaned on, a blizzard a slow envelope); reallocating buffers when the state changes; computing settled snow and falling snow as one variable.
+- Stop conditions: drops fall outside the camera's cone, an ambience loop has an audible seam, or lightning borrows the scene light instead of its own - the system stops at that state with the defect named.
+- user-escalation acts: none by default; finished-class verdicts on a weather scene belong to the user's eye and ear.
+
+## Outputs
+
+- Artefacts: the weather system - one state record with modifiers, the frustum-anchored particle volume thinned by draw range, lightning on its own light with distance-scheduled thunder, falling and settled snow as separate variables, wet-ground state, and the seamless ambience loop.
+- Homes: artefacts land in the scene or title tree the job names, consumed by the ambient-life and environments surfaces named in this skill.
+- Formats: weather as named states a viewer or timeline can turn; worst-case buffers allocated once and thinned by draw range, never reallocated per state.
+- Verification: the checks-before-done list runs per state - volume in frustum, storm as leaned rain, snow variables separate, ambience looping with no seam.
+- Failure output: the state and defect named (empty cone, seamed loop, doubled system) - never a weather set passed state by state as separate effects.

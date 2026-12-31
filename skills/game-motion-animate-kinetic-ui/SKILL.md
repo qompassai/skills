@@ -120,3 +120,11 @@ Folded in by the UI-domain pass (commission 2026-11-29 19:24 PT). The techniques
 ## Amendment 2026-12-10 — TextPro preset/parameter model (`text-effects-preset/1`)
 
 Folded in by the Gumroad run-2 adaptation commission. `references/text-effects-preset-model.md` documents the model and `references/text-effects-preset/` carries the machine files: `schema.json` (17 sections, 112 interface parameters with types/ranges/reference defaults, content + finishing + material parameter spaces), the six shipped presets as complete parameter instances, and `roundtrip_check.py`, which reconstructs every preset from the model and compares it against the extraction evidence (verdict at build: PASS, all six exact). The mechanism in one line: a TextPro preset is a Geometry Nodes text-effect stack on a carrier plane — its parameterisation is the group's 112-input interface plus content properties, font/material bindings and a 22-node material template encoded as deviations from fresh-node defaults. Clean-room boundary (source is GPL-3): parameters, values and organisation crossed; no code, no graph topology, no font or texture assets. This is the parameter model the project's title/kinetic-text work consumes when it needs TextPro-style 3D text effects; the effect graph itself is project work still to author, not part of this model.
+
+## Outputs
+
+- Artefacts: the kinetic treatment per cast line - typewriter dialogue with punctuation timing, the personality progress sequence with its one honest stall, glitch or disintegration treatments where cast - and, where the TextPro model is consumed, the preset or parameter record under text-effects-preset/1.
+- Homes: artefacts land in the title or scene tree the job names, beside the interface they animate.
+- Formats: punctuation timing as the performance score (commas 150 ms, periods 300 ms, ellipses 500 ms or more); TextPro work as preset and parameter data, never carried code or graph topology (the clean-room boundary in this skill).
+- Verification: readability watched at phone scale first - if the effect costs comprehension the effect is halved, never the text; the preset roundtrip check passes where a preset is reconstructed.
+- Failure output: the line whose treatment cost comprehension named - never a treatment passed on desktop scale or on a preset that fails its roundtrip.

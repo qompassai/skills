@@ -217,3 +217,18 @@ What can and cannot be measured today, stated plainly:
   bands have no corpus test either way. Consumer feedback
   filed in the census: EXPRESSIONS extraction should record
   brow direction in future inventories.
+
+## Guardrails
+
+- Preconditions: candidates are measured at native resolution and at the display-size small read before any selection, and the measurement method is stated per table.
+- Forbidden: presenting automated-segmentation numbers as gated measurements (the method warning stands); presenting the corpus-derived F-13 to F-18 bands as gates in the 2D scope (they are generation targets, NOT A GATE there); selecting a keeper the small-read gate has not passed; hiding an unvalidated tool's numbers inside a measured table.
+- Stop conditions: a candidate fails the wink test or pupil findability at display size, or the user's read disagrees with the numbers - measurement stops, the disagreement is diagnosed against the failure-mode table, and the user's read is recorded as data.
+- user-escalation acts: the keeper verdict is the user's eye; this skill measures and ranks, it never overrules his rejection.
+
+## Outputs
+
+- Artefacts: the candidate measurement table - per face and per eye, lid aperture, iris centroid fx/fy, crossing displacement, heart-pupil mass and solidity, pupil-visibility grade, mouth and fluid census - plus the small-read gate result, the selection record (pick, runner-up, swap condition), and for 3D artefacts the panelbar / key-travel read on the Fac_ panel.
+- Homes: artefacts land in the generation round's record home the job names, beside the candidate series they measure.
+- Formats: one row per seed in the Torogao report format - measured values, verdict, and the rejection reason naming the violated band or read; measurement method stated per table.
+- Verification: the small-read gate (wink test, pupil findability, set differentiation at display size) reported separately from full-size measurements.
+- Failure output: the candidate and the violated band or failed read named - never a selection reported without its runner-up and swap condition.

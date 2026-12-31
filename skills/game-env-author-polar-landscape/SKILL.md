@@ -119,3 +119,18 @@ MengTo/Skills (MIT, © 2026 Meng To,
 https://github.com/MengTo/Skills), re-derived for the project's
 native 3D scene authoring surface; no source code or prose was
 carried over.
+
+## Guardrails
+
+- Preconditions: the subject and the lens are named first, and the polar grid is centred under the camera before any height work begins.
+- Forbidden: a square heightfield; a tiled photographic ground texture; scattering props from any function other than the one height function the mesh samples; building on top of the grid before the below-horizon winding orbit has been run once.
+- Stop conditions: grass, stones, or fog disagree with the mesh height at the same point, or the horizon goes flat because ridge amplitude was not scaled with distance - the build stops at that layer with the mismatch named.
+- user-escalation acts: none by default; finished-class verdicts on a rendered backdrop belong to the user's eye.
+
+## Outputs
+
+- Artefacts: the landscape backdrop - the polar-grid mesh, the one analytic domain-warped height function, slope/moisture vertex colour, instanced grass ribbons, rejection-sampled stones, the six-stop sky and banded star field, and the time-of-day state interpolation.
+- Homes: artefacts land in the scene or title tree the job names, beside the subject they sit behind.
+- Formats: terrain colour computed per-vertex from slope and moisture (no ground UVs, no texture seams); time of day as interpolation between full states, never a switch.
+- Verification: the checks-before-done list runs on the backdrop - the winding orbit, the shared height function sampled by every consumer, ridge amplitude scaling with distance.
+- Failure output: the layer that failed named (floating prop, flat horizon, banded colour) - never a backdrop passed on a single still.

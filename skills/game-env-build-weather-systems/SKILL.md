@@ -275,3 +275,11 @@ proves it, in this order:
    puddles and splashes, and the bounded lightning form — go to the
    user's eye, captioned by frame class. Numeric checks support the
    pack; they do not replace the verdict.
+
+## Outputs
+
+- Artefacts: the weather state record and its mechanism set - the frustum-anchored rain volume, the storm as the same rain leaned and driven harder, lightning on its own light with distance-scheduled thunder, snow and settled ground cover, wet-ground consequence, and seamless looping ambience, all advanced by the one fixed-step update.
+- Homes: artefacts land in the scene or title tree the job names, for the ambient-life and Route E surfaces that consume the record.
+- Formats: one deterministic weather record (named states clear, rain, storm, snow) with transition rules between states; render surfaces read the record, never private state.
+- Verification: the transition-walk check - every state reached through the record's own transition rules, twin runs of the fixed-step update agreeing, no surface carrying a second weather system.
+- Failure output: the transition or surface that broke the one-record rule named - never weather delivered as separate one-off effects that share nothing.

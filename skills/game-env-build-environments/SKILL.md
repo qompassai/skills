@@ -13,6 +13,7 @@ description: >-
   project game (MoonDeep, Niflheim, lumen). Trigger keywords:
   environment route, Route E, background plate, env-lock, environment package,
   unified light, BG-UNIFY-1, parallax bands, living backdrop.
+compatibility: Requires Python 3 with Pillow for the Route E toolchain (env_intake.py, env_layers.py, env_composite.py, env_freeze.py in the environments route tool home of record), deterministic and files-only, with no account, key, or network.
 ---
 
 # Environments — Route E (env-plate/1)
@@ -185,3 +186,18 @@ factory tree is a follow-on commission.
   `bg.jpg` per scene — the delta is ROUTE-DESIGN.md §6).
 - Painterly finish at the SiNiSistar-2 bar is unproven; the Niflheim
   exemplar's gaps are the route's finish backlog.
+
+## Guardrails
+
+- Preconditions: the env-lock/1 record (palette, light, framing) is locked before any plate work begins, and plate sources pass the intake discipline.
+- Forbidden: drawing before the lock; relighting a character outside the room's one light field (BG-UNIFY-1 covers room, characters, and UI together); editing bg_plate.py in place; freezing a package whose files are not all in the sha256 manifest.
+- Stop conditions: BG-UNIFY-1 fails (the scene does not read as one volume), a band round trip is not pixel-identical, or a freeze verify finds a hash mismatch or an unfrozen extra file - the package stops at that gate with the reason named.
+- user-escalation acts: none by default; the CONSTRUCTION-class exemplars of record are never presented as finished-class, and finished-class verdicts belong to the user's eye.
+
+## Outputs
+
+- Artefacts: the environment-package/1 - five scroll-factored depth bands built from the locked palette and light, the deterministic ambient layer, and the sha256 freeze manifest, handed to a game shell under the fail-closed playback contract.
+- Homes: artefacts land in the title or route tree the job names, with the env-lock/1 record beside the package it governed.
+- Formats: env-plate/1 bands with env-lock/1 locked first; the freeze manifest carries every file's sha256.
+- Verification: the toolchain gates - intake validation, band split/compose round trip pixel-identical, freeze verify re-checking every hash and re-rendering the ambient layer byte-identical.
+- Failure output: the gate that refused named with its reason (missing band, palette cap, hash mismatch) - never a package handed off on an unrun or failed gate.

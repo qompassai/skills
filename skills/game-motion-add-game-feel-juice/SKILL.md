@@ -121,3 +121,11 @@ Concrete Bevy/Rust sketches: [references/bevy-notes.md](references/bevy-notes.md
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Outputs
+
+- Artefacts: the juice layer for the named event - 2 to 4 techniques from the inventory (anticipation, overshoot, particles, flash, shake, tumbling debris, hit-stop, warp streaks) on the timing skeleton, layered over the existing sprites with no new art.
+- Homes: artefacts land in the title or scene tree the job names, beside the event they dress.
+- Formats: timing as anticipation, fast action (80 to 150 ms), overshoot, settle; particles tuned to the scene palette and layered last.
+- Verification: a capture recorded and watched at the real target's scale (phone screen where the target is a phone) before the work is called done.
+- Failure output: the event whose juice vanished or read as noise at target scale named - never juice signed off at desktop scale for a phone target.
