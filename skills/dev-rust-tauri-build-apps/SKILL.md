@@ -5,6 +5,8 @@ description: >-
 license: MIT
 metadata:
   origin_lane: framework-app-skills-20261230
+compatibility: >-
+  Requires cargo/rustc, the Tauri CLI and create-tauri-app on Linux, the named WebKitGTK/GTK development packages for desktop builds, and the Android SDK/NDK with a keystore held outside the repository for signed Android builds.
 ---
 
 # Tauri 2 — one Rust core, system-WebView UI, desktop and phone
@@ -155,3 +157,9 @@ A cross target is claimed only when its build command above has run for that tar
 ## Dynamic tool loading
 
 Default surface: shell, editor, cargo, rustup, the Tauri CLI and the frontend's package manager. Node tooling loads only for a JS/TS frontend; the Android SDK/NDK tooling loads only for Android builds; cargo-xwin loads only for the Windows-from-Linux route.
+
+## Outputs
+
+- Artefact: the Tauri 2 app for each claimed target: desktop installers (Windows .msi/NSIS, Linux .deb/.rpm/AppImage) and, where mobile is claimed, a signed Android APK/AAB — every artefact labelled system-WebView UI over a native Rust core.
+- Verification: cargo test and cargo tauri build output per claimed target from real runs, plus APK signature verification for Android; an unsigned or debug APK is an internal artefact, never a release.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

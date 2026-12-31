@@ -13,6 +13,8 @@ description: >-
   should be led by tests rather than retrofitted with them. Trigger
   keywords: TDD, red-green-refactor, failing test first, test-led,
   regression test.
+compatibility: >-
+  Requires cargo/rustc on Linux; every cycle runs the bounded, locked gate commands (cargo build/test --locked) and the project half-validation / half-adversarial test split applies to the tests the cycle writes.
 ---
 
 # Rust TDD — test-first development, project shape
@@ -114,3 +116,9 @@ below is project-authored.
 - **Deleting or weakening a failing test to land** — never.
   A test that contradicts the intended contract is a design
   question to surface, not an obstacle to remove.
+
+## Outputs
+
+- Artefact: the production change landed test-first: the failing test that specified it, the smallest change that turned it green, and any refactor done only under a green suite, in the project tree the procedure names.
+- Verification: the recorded red run (the test failing for the right reason) and the green cargo build/test --locked output after; a change with no red run on the record was not test-driven and is reported as such.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

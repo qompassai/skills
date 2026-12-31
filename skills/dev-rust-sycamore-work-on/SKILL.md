@@ -14,6 +14,8 @@ description: >-
   or reviewing a Sycamore app, a view! tree, a signal, or an SSR
   render. Trigger keywords: sycamore, view!, create_signal,
   render_to_string, SSR, web-app, fine-grained reactivity.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins sycamore =0.9.4 with default features only, and headless tests render through the render_to_string SSR route on non-wasm targets under the project build gates.
 ---
 
 # Sycamore — the project web-app shape (core/surface, SSR-tested)
@@ -182,3 +184,9 @@ Load this body first; open references on demand.
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "sycamore" returns
   `dev-rust-sycamore-work-on`.
+
+## Outputs
+
+- Artefact: the Sycamore change in the core/surface shape, with the surface crate alone pinning sycamore =0.9.4, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless render_to_string SSR tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

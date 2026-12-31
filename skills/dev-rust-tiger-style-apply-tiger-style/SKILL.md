@@ -1,6 +1,8 @@
 ---
 name: dev-rust-tiger-style-apply-tiger-style
 description: "Write or review Rust code in the user's Tiger Style: safety-first Rust standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Rust — especially services, CLI tools, the phlow agent runtime, and Neovim helpers. See references/TIGER_STYLE_RUST.md for the full guide."
+compatibility: >-
+  Requires cargo/rustc on Linux with the project's rust-toolchain.toml pin (an exact, reviewed nightly date); the full guide in references/TIGER_STYLE_RUST.md governs where this file and the guide disagree.
 metadata:
 ---
 

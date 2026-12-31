@@ -16,6 +16,8 @@ description: >-
   a game shell for lumen, or any project title. Trigger
   keywords: slint, .slint, slint-build, game shell, game face,
   include_modules, AboutSlint, royalty-free.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins slint and slint-build at =1.19.1 and compiles its .slint window through build.rs, with the Royalty-free-2.0 licence duties observed and core tests running headlessly.
 ---
 
 # Slint — the project game face (core/surface game shell)
@@ -184,3 +186,9 @@ Load this body first; open references on demand.
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "slint" returns
   `dev-rust-slint-work-on`.
+
+## Outputs
+
+- Artefact: the Slint change in the core/surface shape, with the surface crate alone pinning slint and slint-build at =1.19.1, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless core tests; windowed runs are reported separately from headless evidence.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

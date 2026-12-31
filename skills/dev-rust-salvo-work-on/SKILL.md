@@ -16,6 +16,8 @@ description: >-
   endpoint, or a web-service template. Trigger keywords: salvo,
   Router, #[handler], StatusError, TestClient, web service, hoop,
   Depot.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins salvo =1.3.0, and headless tests exercise handlers through salvo::test::TestClient with no socket, under the project build gates.
 ---
 
 # Salvo — web services in the core/surface shape
@@ -196,3 +198,9 @@ Load this body first; open references on demand.
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "salvo" returns
   `dev-rust-salvo-work-on`.
+
+## Outputs
+
+- Artefact: the Salvo change in the core/surface shape, with the surface crate alone pinning salvo =1.3.0, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless salvo::test::TestClient tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

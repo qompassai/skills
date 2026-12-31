@@ -13,6 +13,8 @@ description: >-
   up property-based or async testing. Trigger keywords: cargo test,
   unit test, integration test, proptest, property-based, mock, async
   test, coverage, TDD, benchmark, adversarial test.
+compatibility: >-
+  Requires cargo/rustc on Linux; suites run under cargo test --locked, async tests use a real runtime, property tests use proptest where named, and every gate number is quoted with its run artefact.
 ---
 
 # Rust Testing — the project test discipline
@@ -120,3 +122,9 @@ governs.
 - Theodolite: zero error diagnostics over the changed Rust files.
 - Discoverability: `muse.skill_search` for "rust testing" returns
   `dev-rust-testing-write-tests`.
+
+## Outputs
+
+- Artefact: the test suite in the project shape — unit tests beside the code, integration tests against the public surface only, split half validation / half adversarial — landed in the crate the procedure names.
+- Verification: the cargo test --locked run output quoted with its run artefact, showing both halves of the split; a gate number quoted without its run artefact is not a gate.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

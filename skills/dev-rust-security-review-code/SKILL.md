@@ -12,6 +12,8 @@ description: >-
   OWASP review planning) and dev-rust-tiger-style-apply-tiger-style (style and contract
   discipline). Trigger keywords: rust security review, unsafe audit, FFI
   safety, panic DoS, safe/unsafe boundary.
+compatibility: >-
+  Requires cargo/rustc (edition 2024) and ripgrep on Linux for the unsafe census; the review covers project Rust crates only, reports findings with fixes, and never rewrites the code under review.
 ---
 
 # Rust security review — auditing where the guarantees stop
@@ -105,3 +107,9 @@ Trail of Bits' `rust-review` skill as listed on skills.sh (fetched
   labelled advisory.
 - Report states scope exclusions explicitly (zeroization, ASVS,
   style) rather than implying full coverage.
+
+## Outputs
+
+- Artefact: the prioritised findings report: each finding names the broken invariant, its location at the safe/unsafe, FFI, concurrency or panic boundary, and a concrete fix; the review reports, it does not rewrite.
+- Verification: the unsafe census and pass evidence behind each finding (rg census output and the reproduced or inspected code path); a finding with no named invariant or no evidence is reported as a suspicion, never as a break.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

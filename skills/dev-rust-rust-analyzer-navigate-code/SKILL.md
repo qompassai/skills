@@ -15,6 +15,8 @@ description: >-
   definition, find references, call graph, call hierarchy, trait
   implementations, symbols, navigate, rename symbol, refactor,
   theodolite.
+compatibility: >-
+  Requires cargo/rustc on Linux with the project theodolite LSP bridge (the bacon-ls route) serving rust-analyzer; a bare rust-analyzer assumption is not the route, and refactors land only behind the dry-run impact report and the build+test gate.
 ---
 
 # Rust LSP Navigation & Safe Refactoring — the theodolite route
@@ -110,3 +112,9 @@ whose blast radius is the question:
   reference sweep at zero or named.
 - Discoverability: `muse.skill_search` for "LSP navigate rust"
   returns `dev-rust-rust-analyzer-navigate-code`.
+
+## Outputs
+
+- Artefact: the LSP answer (definition, references, implementations, call hierarchy or symbol inventory) from the theodolite bridge, and for a refactor the dry-run impact report before the edit, landed in the project tree the procedure names.
+- Verification: the post-refactor cargo build --locked and cargo test --locked output; an edit landed without the impact report first, or without the gate output after, is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

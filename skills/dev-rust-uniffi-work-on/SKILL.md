@@ -15,6 +15,8 @@ description: >-
   function/object, or a generated binding. Trigger keywords: uniffi,
   setup_scaffolding, uniffi::export, uniffi-bindgen, FFI bindings,
   cdylib, bindings.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins uniffi =0.33.0, builds as a cdylib, and generates bindings through the documented uniffi-bindgen library-mode route, with Python the language of record.
 ---
 
 # UniFFI — the project bindings shape (core/surface, proc-macro route)
@@ -218,3 +220,9 @@ Load this body first; open references on demand.
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "uniffi" returns
   `dev-rust-uniffi-work-on`.
+
+## Outputs
+
+- Artefact: the UniFFI change in the core/surface shape, with the surface crate alone pinning uniffi =0.33.0, plus the generated foreign-language bindings as a checked build artefact, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless exported-API tests, and the uniffi-bindgen generation output for the bindings; a binding with no generation output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

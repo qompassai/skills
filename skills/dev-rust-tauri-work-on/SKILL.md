@@ -15,6 +15,8 @@ description: >-
   capabilities, or a Rust desktop frontend/backend. Trigger keywords: tauri,
   command, invoke, generate_handler, generate_context, capabilities,
   MockRuntime, tauri::test, desktop app, src-tauri.
+compatibility: >-
+  Requires cargo/rustc on Linux; the surface crate alone pins tauri =2.13.1 and tauri-build =2.8.1, and headless tests run through the tauri::test mock-runtime route with no window or display server.
 ---
 
 # Tauri — native/desktop apps (core/surface desktop-app)
@@ -266,3 +268,9 @@ Load this body first; open references on demand.
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "tauri" returns
   `dev-rust-tauri-work-on`.
+
+## Outputs
+
+- Artefact: the Tauri change in the core/surface shape, with the surface crate alone pinning tauri =2.13.1 and tauri-build =2.8.1, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless tauri::test mock-runtime tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

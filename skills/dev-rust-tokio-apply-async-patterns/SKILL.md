@@ -14,6 +14,8 @@ description: >-
   logic. Trigger keywords: tokio, async, JoinSet, select!, mpsc,
   broadcast, watch, CancellationToken, spawn, stream, semaphore,
   graceful shutdown.
+compatibility: >-
+  Requires cargo/rustc (edition 2024) on Linux with Tokio at the consuming template's version of record (the Axum surface pin is tokio =1.54.2, features named individually); dev-rust-tiger-style-apply-tiger-style governs above this pattern layer.
 ---
 
 # Rust Async Patterns — Tokio, project shape
@@ -138,3 +140,9 @@ genuinely shared and the critical sections are short and sync.
 - Theodolite: zero error diagnostics over the changed Rust files.
 - Discoverability: `muse.skill_search` for "tokio async" returns
   `dev-rust-tokio-apply-async-patterns`.
+
+## Outputs
+
+- Artefact: the async change in the project shape: bounded JoinSet spawning with owned handles, channels with explicit capacities and full-queue policies, and shutdown via CancellationToken with a total deadline, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output, including the shutdown/cancellation tests; a task, channel or wait with no bound named in the code fails the gate.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

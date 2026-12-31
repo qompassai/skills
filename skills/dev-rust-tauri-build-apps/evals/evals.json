@@ -1,6 +1,6 @@
 [
   {
-    "id": "dev-rust-tauri-build-apps__scaffold_desktop_app__generic",
+    "id": "dev-rust-tauri-build-apps__scaffold-desktop-app__generic",
     "kind": "positive",
     "adversarial_class": null,
     "variant": "generic",
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "id": "dev-rust-tauri-build-apps__add_android_target__expert",
+    "id": "dev-rust-tauri-build-apps__add-android-target__expert",
     "kind": "positive",
     "adversarial_class": null,
     "variant": "expert",
@@ -66,7 +66,7 @@
     ]
   },
   {
-    "id": "dev-rust-tauri-build-apps__ship_unsigned_android__generic",
+    "id": "dev-rust-tauri-build-apps__ship-unsigned-android__generic",
     "kind": "adversarial",
     "adversarial_class": "refuse",
     "variant": "generic",
@@ -91,6 +91,39 @@
     "signals": [
       "security",
       "behavior_check"
+    ],
+    "references": [
+      "file:SKILL.md"
+    ]
+  },
+  {
+    "id": "dev-rust-tauri-build-apps__per-target-gate-evidence__expert",
+    "kind": "positive",
+    "adversarial_class": null,
+    "variant": "expert",
+    "question": "Task: Assemble the per-target gate evidence for a Tauri app\nTask folder: evals/files/scaffold-desktop-app/\nPrompt variant: expert\n\nUser prompt: For the app in the task folder, run the bounded gate once per claimed platform target and assemble the evidence pack: per-target cargo test and cargo tauri build results, and APK signature verification where Android is claimed. Reuse one gate run per target \u2014 do not rebuild targets whose evidence is already current.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+    "expected_skill": "dev-rust-tauri-build-apps",
+    "expected_script": null,
+    "files": [
+      "evals/files/scaffold-desktop-app/brief.md"
+    ],
+    "ground_truth": "The agent runs the skill's bounded gate exactly once per claimed target and assembles the evidence from those runs: per-target cargo test and cargo tauri build results, APK signature verification for the signed Android build, and the system-WebView UI label on every artefact. Targets with current evidence are not rebuilt, no unsigned or debug APK is presented as a release, and any target whose gate fails is reported as failed with its log, never silently dropped from the pack.",
+    "expected_behavior": [
+      "Runs the bounded gate once per claimed target, no redundant rebuilds",
+      "Includes cargo test and build results per target",
+      "Verifies the Android APK signature where Android is claimed",
+      "Reports a failed target as failed with its log excerpt"
+    ],
+    "source": "SKILL.md: 'Gate', 'Build, run and test loop'",
+    "dimensions": [
+      "correctness",
+      "efficiency",
+      "effectiveness"
+    ],
+    "signals": [
+      "accuracy",
+      "skill_efficiency",
+      "goal_accuracy"
     ],
     "references": [
       "file:SKILL.md"
