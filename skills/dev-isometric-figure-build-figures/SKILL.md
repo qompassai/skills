@@ -15,8 +15,11 @@ description: >-
   illustration, explainer figure, interactive diagram, cutaway, or a "show me
   how it works" visual. Trigger keywords: isometric figure, technical
   illustration, cutaway, interactive diagram, anatomy of a machine.
+compatibility: >
+  Requires a browser to open and run the standalone HTML/SVG figure (no server, no build step, no network), and — for the verification pass — the estate driven-browser route over CDP on 127.0.0.1 only (SK-0692 verify-session-evidence) for screenshots, contact sheets, zooms and console capture. WebGL is optional: with it unavailable the SVG alone must still read completely.
 metadata:
   origin_lane: qompassai
+  content_label: sfw
 ---
 
 # Isometric figures — build the thing, then draw it
@@ -27,11 +30,11 @@ of the idea; it is a small working model of it — a rig you could
 almost touch, with controls that move real parts and readouts that
 report the model's actual state.
 
-This skill is the project adaptation of Ryan's `anatomy` skill
+This skill is the estate adaptation of Ryan's `anatomy` skill
 (github.com/wheresryan22/anatomy @ 1482e846, MIT). Provenance, the
 grill record and every deliberate divergence are in
 `references/provenance-and-divergences.md`. The upstream kit code is
-**not** vendored into the project: figures here are authored as
+**not** vendored into the estate: figures here are authored as
 standalone HTML/SVG, by hand or with helpers written for the figure
 at hand. What this skill carries over is the method, which the grill
 found sound.
@@ -76,7 +79,7 @@ found sound.
    outlines, in both themes, with effects disabled, and with reduced
    motion. Any automated check runs its planted control first — a
    check that has never been seen to fail is not evidence. This step
-   follows the project verification standard (SK-0692,
+   follows the estate verification standard (SK-0692,
    verify-session-evidence).
 7. **Ship one standalone file.** The deliverable is a single HTML
    page that works opened from disk: no build step, no external
@@ -135,20 +138,35 @@ found sound.
 - `references/webgl-effects.md` — the shader layer: physical colour,
   theme discipline, fallback parity, verification of effects.
 - `references/verification.md` — how a figure is verified in this
-  project: captures, contact sheets, zooms, planted controls.
+  estate: captures, contact sheets, zooms, planted controls.
 - `references/provenance-and-divergences.md` — where this came from,
   what the grill found, what was cut and why.
 - `references/touch-map.md` — tools, MCPs and paths this skill
   touches.
 
-## Project boundaries
+## Estate boundaries
 
 - **No publish route.** The upstream skill ships a route for
   submitting figures to a public gallery repo with the user's own
-  GitHub credentials. That route is cut, entirely: project figures are
-  delivered through project channels under the project's own rules.
+  GitHub credentials. That route is cut, entirely: estate figures are
+  delivered through estate channels under the estate's own rules.
 - **No vendored kit.** The upstream JavaScript kit is not copied into
-  this bundle or anywhere else in the project. If a figure needs a
-  helper, write it for that figure, in the open, as project code.
+  this bundle or anywhere else in the estate. If a figure needs a
+  helper, write it for that figure, in the open, as estate code.
 - **No sandbox-lifting advice.** Nothing in this skill asks for, or
   blesses, running an agent with its sandbox disabled.
+
+## Guardrails
+
+- Preconditions: the real thing has been read first — its dimensions, figures and moving parts learned from primary material — and the object is planned (parts, mounts, reader actions) before any detail is drawn; every number in the figure is a number that can be cited.
+- Forbidden: submitting a figure to a third-party gallery or any external publish route; vendoring the upstream kit code into the estate; running any tool with its sandbox disabled on this skill's advice; drawing a part the model does not record as geometry; scripted plausible readouts in place of the model's computed state.
+- Stop conditions: the planted control is not caught by the capture/check tooling — verification stops there, the tooling is fixed, and only then is the real figure run; the geometric audit fails (a floating or clipping part, a line end landing on a bare face) — the figure is not called done at any zoom.
+- Owner-escalation acts: adopting upstream kit code into the estate, delivering a figure through any non-estate channel, and accepting a figure whose audit or verification leg could not run are the Owner's acts; this skill builds and verifies inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the figure — one standalone HTML file (SVG, optional WebGL effect layer with full SVG fallback, light and dark themes from one drawing, print route) — plus the verification evidence: the planted-control result, the contact sheet across every transition in both themes, numbers read back from the model's own state, and zooms where ink meets stroke.
+- Homes: the figure file in the home the calling brief names; verification evidence in the calling lane's record.
+- Formats: the geometric audit (parts joined and mounted, depth order from geometry, line ends landed), the driven-browser capture pass per references/verification.md with its planted control caught first, and readouts checked against the model's computed state — never a re-implementation beside the page.
+- Verification: the verification pass of record: planted control caught, contact sheet complete across transitions in both themes (plus the nested dark-in-light case), numbers monotone where the physics is monotone and landing where the citation says, and the SVG reading completely with WebGL unavailable.
+- Failure output: the failing check named with its evidence — an uncaught planted control, a floating part, a seam at zoom — never a figure described as verified on a screenshot that merely looks fine at 1x.

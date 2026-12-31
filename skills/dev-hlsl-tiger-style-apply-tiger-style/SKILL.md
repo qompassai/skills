@@ -1,7 +1,7 @@
 ---
 name: dev-hlsl-tiger-style-apply-tiger-style
 description: >-
-  Write or review HLSL and ShaderLab for Unity URP in the user's Tiger Style:
+  Write or review HLSL and ShaderLab for Unity URP in the Owner's Tiger Style:
   safety-first shader authoring with the Properties block as the public
   contract, SRP Batcher compatibility as a compile-checked contract, bounded
   GPU work, and half/float precision discipline for toon ramps. Use when
@@ -18,6 +18,13 @@ description: >-
 license: Apache-2.0
 compatibility: >
   Requires Unity (Editor 6000.6.6f1 batchmode route per dev-csharp-unity-apply-tiger-style) for HLSL compilation, clang-format for the hlsl filetype, and Diver's native dxc linter where installed; no live HLSL LSP exists in Diver today (stated in the description), so no LSP is required.
+metadata:
+    language: hlsl
+    lsp: none live in Diver today (shader-ls config disabled in-tree as outdated)
+    formatter: clang-format
+    dap: RenderDoc
+    scip_indexer: not-configured
+    content_label: sfw
 allowed-tools: Read Edit Bash
 ---
 
@@ -33,14 +40,14 @@ allowed-tools: Read Edit Bash
 > `dev-wgsl-tiger-style-apply-tiger-style` — a shader ported between families is
 > reviewed under the target family's guide.
 >
-> **Terminology:** the project register at
-> `records/` () —
+> **Terminology:** the estate register at
+> `~/workspace/engine-terminology-20261103/TERMINOLOGY.md` (D-655) —
 > Unity text says Shader and Material assets and blend shapes;
 > crosswalks resolve there, never improvised here.
 
 ## Purpose
 
-Apply the user's Tiger Style standard to HLSL and ShaderLab authoring
+Apply the Owner's Tiger Style standard to HLSL and ShaderLab authoring
 for Unity URP. Priority order, always: **Safety > Performance >
 Developer Experience.** The full guide lives in
 [references/TIGER_STYLE_HLSL.md](references/TIGER_STYLE_HLSL.md);
@@ -52,9 +59,9 @@ Properties block is what artists and materials see, the
 `UnityPerMaterial` CBUFFER is what the SRP Batcher requires, and
 the HLSL body is what the GPU runs. The rules below keep all three
 layers explicit and in agreement. Evidence marks follow the Unity
-sibling: **R** run-verified on the workstation, **S** static read of a named
+sibling: **R** run-verified on primo, **S** static read of a named
 file, **D** official documentation, **A** attributed draft claim,
-**U** UNVERIFIED. Diver facts here were read on the workstation on
+**U** UNVERIFIED. Diver facts here were read on primo on
 2026-11-26 and are marked at the point of use; the full guide's
 register gathers every **U**.
 
@@ -66,10 +73,10 @@ register gathers every **U**.
   static reading of studied-game shaders.
 - **Out:** Editor/CLI driving (tiger-style-unity); Shader Graph
   graph authoring as a GUI act (GUI-only per the Unity census —
-  the graph is the user's surface; its *generated code* and its
+  the graph is the Owner's surface; its *generated code* and its
   custom-function HLSL are in scope here); Built-In Render
   Pipeline and surface shaders (migration debt, never new work —
-  URP-only, user ruling 2026-10-19); non-Unity targets (use the
+  URP-only, Owner ruling 2026-10-19); non-Unity targets (use the
   GLSL/Slang/WGSL siblings).
 
 ## Workflow
@@ -188,11 +195,11 @@ Subsections are alphabetical.
 - **Patterns transfer, code never does.** A studied toon ramp's
   *shape* (threshold count, band softness, specular treatment) is
   measured and re-authored; its source text is never copied into
-  a project shader, and compiled shader blobs are never
+  an estate shader, and compiled shader blobs are never
   extracted-and-shipped. Census → study → authored records; no
-  importer ().
+  importer (D-457).
 
-### Toolchain pairing (honest state, the workstation 2026-11-26)
+### Toolchain pairing (honest state, primo 2026-11-26)
 
 - **Compiler: Unity itself.** No standalone HLSL gate exists for
   Unity shaders; compilation happens in the Editor import /
@@ -220,15 +227,15 @@ Subsections are alphabetical.
   The dxc binary's presence inside a live nvim session is **U**.
 - **DAP: RenderDoc.** Diver's DAP table maps the `glsl` and
   `hlsl` filetypes to its `renderdoc` module (**S**). Frame
-  debugging is a capture discipline on the user's route;
-  RenderDoc's install state on the workstation is **U**.
+  debugging is a capture discipline on the Owner's route;
+  RenderDoc's install state on primo is **U**.
 - **Portable HLSL goes through Slang.** HLSL that must also ship
   outside Unity is written in Slang under tiger-style-slang and
   *generated* to HLSL, not hand-maintained in two dialects.
 
 ## Testing
 
-Half validation, half adversarial, per project doctrine; the full
+Half validation, half adversarial, per estate doctrine; the full
 case list is in the full guide. Validation: the shader compiles
 clean under the pinned Editor/URP; the Batcher-compatibility
 census passes; a toon fixture renders its golden frames; Shader
@@ -263,6 +270,14 @@ Alphabetical:
 - [ ] Shader Graph: generated code untouched (regeneration diff
       empty); custom-function HLSL checked in and reviewed.
 - [ ] Studied-shader claims cite census records and hashes;
-      no studied code copied into a project shader.
+      no studied code copied into an estate shader.
 - [ ] Unity compile gate run under tiger-style-unity's route
       and judged by its log; run record appended there.
+
+## Outputs
+
+- Artefacts: the reviewed or rewritten shader set — .shader / .hlsl / .cginc files carrying their Tiger Style contract headers (per-pass sample budgets stated), properties treated as the public contract they are, and the SRP Batcher layout held in UnityPerMaterial — plus the review record naming every finding against the checklist.
+- Homes: the project tree where the shaders live; the review record in the calling lane's record.
+- Formats: HLSL compiled through the Unity batchmode route named in the compatibility text, clang-format applied for the hlsl filetype, and the Review checklist worked line by line with each finding cited to file and line.
+- Verification: the skill's Testing and Review checklist legs: every non-trivial shader compiles, its header's sample budget matches the code, precision choices are stated for toon ramps, and no unbounded loop or unmarked data-dependent branch remains.
+- Failure output: the failing compile or checklist line named with its output — never a shader described as reviewed on a partial pass.

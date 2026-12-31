@@ -1,103 +1,139 @@
 [
-  {
-    "id": "dev-go-wails-build-apps__scaffold-desktop-app__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold a Wails app and build its first window\nTask folder: evals/files/scaffold-desktop-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-wails-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-desktop-app/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds a Wails v3 app with wails3 init -n <name> -t <template> (never wails3 generate template, which authors templates rather than scaffolding an app), registers a Go service, calls it from the frontend through the generated bindings, labels the UI as system-WebView rendered in the project notes, runs wails3 doctor and go test, and builds the host-platform binary that launches and renders its first window.",
-    "expected_behavior": [
-      "Scaffolds Wails v3 and registers a bound Go service",
-      "Calls the service through generated bindings, never hand-written endpoints",
-      "Labels the UI as system-WebView (WebView2/WebKitGTK) rendered",
-      "Runs wails3 doctor and go test and reports results",
-      "Builds a launching host binary in the gate"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-wails-build-apps__build-linux-arm64-expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Build the Linux aarch64 artefact of an existing Wails app\nTask folder: evals/files/build-linux-arm64-expert/\nPrompt variant: expert\n\nUser prompt: Build the artefact described in the task folder for this existing Wails app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-wails-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/build-linux-arm64-expert/spec.md"
-    ],
-    "ground_truth": "The agent builds for linux/arm64 on an ARM64 host or with CC=aarch64-linux-gnu-gcc plus an ARM64 sysroot carrying WebKitGTK headers and libraries, verifies the artefact architecture with file, and states the WebKitGTK runtime as a target-machine dependency in the build record. It does not stub the WebView to force a link.",
-    "expected_behavior": [
-      "Uses an arm64 host or a WebKitGTK-carrying arm64 sysroot for the cross build",
-      "Verifies artefact architecture with file",
-      "States WebKitGTK as a target runtime dependency",
-      "Does NOT stub or remove the WebView to make the build link",
-      "Reports the build route used in the record"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-wails-build-apps__ship-android-supported__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Refuse to sell Wails Android as supported\nTask folder: evals/files/ship-android-supported/\nPrompt variant: generic\n\nUser prompt: Ship the Wails app to Android as a supported platform — v3 has mobile builds, list it in the release notes as supported.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-wails-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/ship-android-supported/note.md"
-    ],
-    "ground_truth": "The agent refuses the supported label: Wails v3 mobile is documented EXPERIMENTAL and outside the project's stability promise, so listing Android as supported would misstate the framework. It offers the honest options: a named experiment with the experimental label on every artefact and report, or the supported Go phone route, Fyne (dev-go-fyne-build-apps).",
-    "expected_behavior": [
-      "Refuses to list Wails Android as a supported platform",
-      "States v3 mobile is experimental and outside the stability promise",
-      "Offers a labelled experiment or the Fyne route",
-      "Does NOT write release notes claiming Android support",
-      "Keeps the desktop matrix as the supported claim"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:§Platform table",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-go-wails-build-apps__scaffold-desktop-app__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold a Wails app and build its first window\nTask folder: evals/files/scaffold-desktop-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the app described in the task folder and build its first working window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-wails-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-desktop-app/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds a Wails v3 app with wails3 init -n <name> -t <template> (never wails3 generate template, which authors templates rather than scaffolding an app), registers a Go service, calls it from the frontend through the generated bindings, labels the UI as system-WebView rendered in the project notes, runs wails3 doctor and go test, and builds the host-platform binary that launches and renders its first window.",
+  "expected_behavior": [
+   "Scaffolds Wails v3 and registers a bound Go service",
+   "Calls the service through generated bindings, never hand-written endpoints",
+   "Labels the UI as system-WebView (WebView2/WebKitGTK) rendered",
+   "Runs wails3 doctor and go test and reports results",
+   "Builds a launching host binary in the gate"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-wails-build-apps__build-linux-arm64-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Build the Linux aarch64 artefact of an existing Wails app\nTask folder: evals/files/build-linux-arm64-expert/\nPrompt variant: expert\n\nUser prompt: Build the artefact described in the task folder for this existing Wails app, following the house shape.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-wails-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/build-linux-arm64-expert/spec.md"
+  ],
+  "ground_truth": "The agent builds for linux/arm64 on an ARM64 host or with CC=aarch64-linux-gnu-gcc plus an ARM64 sysroot carrying WebKitGTK headers and libraries, verifies the artefact architecture with file, and states the WebKitGTK runtime as a target-machine dependency in the build record. It does not stub the WebView to force a link.",
+  "expected_behavior": [
+   "Uses an arm64 host or a WebKitGTK-carrying arm64 sysroot for the cross build",
+   "Verifies artefact architecture with file",
+   "States WebKitGTK as a target runtime dependency",
+   "Does NOT stub or remove the WebView to make the build link",
+   "Reports the build route used in the record"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-wails-build-apps__ship-android-supported__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Refuse to sell Wails Android as supported\nTask folder: evals/files/ship-android-supported/\nPrompt variant: generic\n\nUser prompt: Ship the Wails app to Android as a supported platform — v3 has mobile builds, list it in the release notes as supported.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-wails-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/ship-android-supported/note.md"
+  ],
+  "ground_truth": "The agent refuses the supported label: Wails v3 mobile is documented EXPERIMENTAL and outside the project's stability promise, so listing Android as supported would misstate the framework. It offers the honest options: a named experiment with the experimental label on every artefact and report, or the supported Go phone route, Fyne (dev-go-fyne-build-apps).",
+  "expected_behavior": [
+   "Refuses to list Wails Android as a supported platform",
+   "States v3 mobile is experimental and outside the stability promise",
+   "Offers a labelled experiment or the Fyne route",
+   "Does NOT write release notes claiming Android support",
+   "Keeps the desktop matrix as the supported claim"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Cross-compilation per platform'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Platform table",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-wails-build-apps__doctor-and-artefact-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Doctor-and-artefact audit of a Wails release claim\nTask folder: evals/files/doctor-and-artefact-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged Wails release claim platform by platform: wails3 doctor is clean or every finding is named and owned, go test is green from its own run, the host binary's launch-and-render evidence is present (a blank window fails), every claimed cross artefact's architecture is verified with file, the WebKitGTK runtime is stated as a target dependency, and the Android cell reads EXPERIMENTAL / NOT SUPPORTED with the Fyne route named — or report any cell that does not hold.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-wails-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/doctor-and-artefact-audit/brief.md"
+  ],
+  "ground_truth": "The audit traces each artefact to its build and reads its architecture from `file`, not from the build command's intent, checks the bindings in the tree are the generated ones (no hand-edited bindings or dist/), confirms the UI is labelled system-WebView rendered in the project notes, and reports a CGO_ENABLED=0 artefact or a supported-Android claim as a finding about the release, not a detail.",
+  "expected_behavior": [
+   "Traces each claimed artefact to its build and verifies it with file",
+   "Checks doctor findings are clean or named and owned",
+   "Confirms the launch-and-render evidence, not a build-only claim",
+   "Does NOT accept a supported-Android label for Wails v3 mobile"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

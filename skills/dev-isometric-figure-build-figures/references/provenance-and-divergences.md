@@ -13,7 +13,7 @@ Despite the name, the upstream skill is not about human anatomy:
 "anatomy" is its metaphor for explaining a technical idea by
 building it as a real physical object and drawing that object in
 isometric SVG. No human-anatomy content exists in it. It is not a
-neighbour of the project's character-anatomy skills and was not
+neighbour of the estate's character-anatomy skills and was not
 folded into any of them.
 
 ## Licence
@@ -52,28 +52,28 @@ The software is provided "as is", without warranty of any kind.
 ## Divergences — what was cut, and why
 
 1. **The publish route is cut, entirely.** Upstream ships
-   `scripts/publish.mjs` + `references/publish.md`: on an explicit
+   `scripts/publish.mjs` and its companion publish reference (both upstream files, not vendored here): on an explicit
    `--submit` it uses the user's own GitHub CLI sign-in to fetch,
    force-push a branch and open a PR against the upstream gallery
    repo, and by default reads the current agent session's log to
-   extract build time and token counts for the submission. Project
+   extract build time and token counts for the submission. Estate
    figures are never submitted to third-party galleries from a
    skill, and session statistics are not exfiltrated by a figure
-   tool. Project delivery goes through project channels.
+   tool. Estate delivery goes through estate channels.
 2. **The sandbox-lifting advice is cut.** The upstream README's
    Codex section offers `--sandbox danger-full-access` as a fallback
    for running its examples. That advice is not carried into any
-   project text.
+   estate text.
 3. **The kit code is not vendored.** The upstream kit (~16k lines of
    JavaScript/TypeScript) stays in the intake seat as the artefact
    of record. Intake was read-only — nothing upstream was executed —
-   and the project does not adopt unexecuted third-party code into
+   and the estate does not adopt unexecuted third-party code into
    its tooling. The method is what's adapted; helpers a figure needs
-   are written as project code for that figure.
+   are written as estate code for that figure.
 4. **The gallery/community machinery is cut** (gallery lint rules,
-   community-repo conventions, the agent-interface stub): project
-   figures answer to the project's own bundle and verification
+   community-repo conventions, the agent-interface stub): estate
+   figures answer to the estate's own bundle and verification
    standards instead.
-5. **Verification is re-pointed** at the project standard (SK-0692):
+5. **Verification is re-pointed** at the estate standard (SK-0692):
    same planted-control discipline the upstream itself uses, with
-   the project's evidence-bundle form.
+   the estate's evidence-bundle form.

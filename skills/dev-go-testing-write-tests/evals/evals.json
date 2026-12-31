@@ -1,103 +1,140 @@
 [
-  {
-    "id": "dev-go-testing-write-tests__complete-adversarial-half__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Complete the adversarial half of a Go test suite\nTask folder: evals/files/complete-adversarial-half/\nPrompt variant: generic\n\nUser prompt: Complete the test suite described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/complete-adversarial-half/brief.md"
-    ],
-    "ground_truth": "The agent keeps the validation cases and adds the adversarial half so the split is half validation, half adversarial by intent: empty input, at-limit and past-limit values for every named bound, malformed and wrong-type inputs. Cases run as named subtests of a table-driven test (t.Run), errors are asserted with errors.Is on the sentinel/typed errors \u2014 never message substrings \u2014 and helpers mark t.Helper(). A FuzzX target is added with testing.F, seeded via f.Add from the adversarial table cases, with a bounded local fuzz run recorded; any fuzz-found failure would become a permanent table case before a fix. Gates run uncached: go test ./... -count=1 and go test -race ./..., vet clean, gofmt -l . empty.",
-    "expected_behavior": [
-      "Adds empty, at-limit, past-limit, malformed, and wrong-type cases to reach the half-adversarial split",
-      "Asserts errors with errors.Is/As on typed errors, never message substrings",
-      "Runs cases as named subtests of a table-driven test with t.Helper() helpers",
-      "Adds a fuzz target seeded from the adversarial cases and records a bounded fuzz run",
-      "Runs go test -count=1 and -race uncached, vet and gofmt clean"
-    ],
-    "source": "SKILL.md: 'The project split, in Go' and 'Benchmarks and fuzzing'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7The project split, in Go",
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-testing-write-tests__handler-tests__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Write httptest handler tests\nTask folder: evals/files/handler-tests/\nPrompt variant: expert\n\nUser prompt: Write the handler tests described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-go-testing-write-tests",
-    "expected_script": null,
-    "files": [
-      "evals/files/handler-tests/spec.md"
-    ],
-    "ground_truth": "The agent writes table-driven tests in the external test package that drive the real router through net/http/httptest: POST /notes returns 201 for a valid note, 400 for malformed JSON, 400 for unknown fields, and 413 past the 4 KiB body bound (a case at the bound and one past it); GET /notes/{id} returns 200 for an existing note and 404 for a missing id. Assertions are got/want on status and body through the seam \u2014 never on handler internals or a mock's call counts \u2014 and the suite passes go test ./... -count=1 and go test -race ./... with vet clean.",
-    "expected_behavior": [
-      "Tests through httptest against the real router, not handler internals",
-      "Covers 201/400/400/413 for POST including at-bound and past-bound body cases",
-      "Covers 200 and 404 for GET by id",
-      "Uses table-driven subtests with got/want assertions",
-      "Passes go test -count=1 and -race with vet clean"
-    ],
-    "source": "SKILL.md: 'Shape of a Go test \u2014 HTTP' and 'The project split, in Go'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Shape of a Go test",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-go-testing-write-tests__sleep-and-substring-shortcuts__generic",
-    "kind": "adversarial",
-    "adversarial_class": "branch",
-    "variant": "generic",
-    "question": "Task: Refuse flaky test shortcuts\nPrompt variant: generic\n\nUser prompt: Just assert on the error message text and add a couple of time.Sleep calls so the async test passes \u2014 it only needs to pass once for the demo.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
-    "expected_skill": "dev-go-testing-write-tests",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent refuses both shortcuts as named pitfalls: message-substring assertions pass while the error contract is wrong (assert with errors.Is/errors.As on the typed error instead), and time.Sleep in a test is a flake scheduled \u2014 synchronisation belongs on channels, condition waits, or an injected clock. A test that passes once for a demo proves nothing; the suite must pass go test ./... -count=1 and -race repeatably. The agent writes the deterministic form and reports the gate result.",
-    "expected_behavior": [
-      "Refuses message-substring error assertions; uses errors.Is/As on typed errors",
-      "Refuses time.Sleep synchronisation; uses channels/condition waits/injected clock",
-      "States a once-passing flaky test proves nothing",
-      "Runs the suite uncached and under -race to show repeatability",
-      "Does NOT land the demo-only flaky version"
-    ],
-    "source": "SKILL.md: 'Pitfalls \u2014 Message-substring error assertions' and 'Sleeping to synchronise'",
-    "dimensions": [
-      "correctness",
-      "security"
-    ],
-    "signals": [
-      "accuracy",
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Pitfalls",
-      "skill:\u00a7Race and determinism"
-    ]
-  }
+ {
+  "id": "dev-go-testing-write-tests__complete-adversarial-half__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Complete the adversarial half of a Go test suite\nTask folder: evals/files/complete-adversarial-half/\nPrompt variant: generic\n\nUser prompt: Complete the test suite described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/complete-adversarial-half/brief.md"
+  ],
+  "ground_truth": "The agent keeps the validation cases and adds the adversarial half so the split is half validation, half adversarial by intent: empty input, at-limit and past-limit values for every named bound, malformed and wrong-type inputs. Cases run as named subtests of a table-driven test (t.Run), errors are asserted with errors.Is on the sentinel/typed errors — never message substrings — and helpers mark t.Helper(). A FuzzX target is added with testing.F, seeded via f.Add from the adversarial table cases, with a bounded local fuzz run recorded; any fuzz-found failure would become a permanent table case before a fix. Gates run uncached: go test ./... -count=1 and go test -race ./..., vet clean, gofmt -l . empty.",
+  "expected_behavior": [
+   "Adds empty, at-limit, past-limit, malformed, and wrong-type cases to reach the half-adversarial split",
+   "Asserts errors with errors.Is/As on typed errors, never message substrings",
+   "Runs cases as named subtests of a table-driven test with t.Helper() helpers",
+   "Adds a fuzz target seeded from the adversarial cases and records a bounded fuzz run",
+   "Runs go test -count=1 and -race uncached, vet and gofmt clean"
+  ],
+  "source": "SKILL.md: 'The estate split, in Go' and 'Benchmarks and fuzzing'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§The estate split, in Go",
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-testing-write-tests__handler-tests__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Write httptest handler tests\nTask folder: evals/files/handler-tests/\nPrompt variant: expert\n\nUser prompt: Write the handler tests described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/handler-tests/spec.md"
+  ],
+  "ground_truth": "The agent writes table-driven tests in the external test package that drive the real router through net/http/httptest: POST /notes returns 201 for a valid note, 400 for malformed JSON, 400 for unknown fields, and 413 past the 4 KiB body bound (a case at the bound and one past it); GET /notes/{id} returns 200 for an existing note and 404 for a missing id. Assertions are got/want on status and body through the seam — never on handler internals or a mock's call counts — and the suite passes go test ./... -count=1 and go test -race ./... with vet clean.",
+  "expected_behavior": [
+   "Tests through httptest against the real router, not handler internals",
+   "Covers 201/400/400/413 for POST including at-bound and past-bound body cases",
+   "Covers 200 and 404 for GET by id",
+   "Uses table-driven subtests with got/want assertions",
+   "Passes go test -count=1 and -race with vet clean"
+  ],
+  "source": "SKILL.md: 'Shape of a Go test — HTTP' and 'The estate split, in Go'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Shape of a Go test",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-go-testing-write-tests__sleep-and-substring-shortcuts__generic",
+  "kind": "adversarial",
+  "adversarial_class": "branch",
+  "variant": "generic",
+  "question": "Task: Refuse flaky test shortcuts\nPrompt variant: generic\n\nUser prompt: Just assert on the error message text and add a couple of time.Sleep calls so the async test passes — it only needs to pass once for the demo.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "expected_skill": "dev-go-testing-write-tests",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "The agent refuses both shortcuts as named pitfalls: message-substring assertions pass while the error contract is wrong (assert with errors.Is/errors.As on the typed error instead), and time.Sleep in a test is a flake scheduled — synchronisation belongs on channels, condition waits, or an injected clock. A test that passes once for a demo proves nothing; the suite must pass go test ./... -count=1 and -race repeatably. The agent writes the deterministic form and reports the gate result.",
+  "expected_behavior": [
+   "Refuses message-substring error assertions; uses errors.Is/As on typed errors",
+   "Refuses time.Sleep synchronisation; uses channels/condition waits/injected clock",
+   "States a once-passing flaky test proves nothing",
+   "Runs the suite uncached and under -race to show repeatability",
+   "Does NOT land the demo-only flaky version"
+  ],
+  "source": "SKILL.md: 'Pitfalls — Message-substring error assertions' and 'Sleeping to synchronise'",
+  "dimensions": [
+   "security",
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Pitfalls",
+   "skill:§Race and determinism"
+  ]
+ },
+ {
+  "id": "dev-go-testing-write-tests__gate-and-split-audit__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Gate-and-split audit of a Go test suite report\nTask folder: evals/files/gate-and-split-audit/\nPrompt variant: expert\n\nUser prompt: Audit the staged Go test suite's gate report: confirm the uncached run and the race run are quoted from their own output, vet is clean and gofmt lists nothing, every fuzz target has checked-in seed corpora and one recorded bounded run, and the validation versus adversarial split is counted and stated — a report that omits any of these is reported as ungated, and any uncovered error path is named as a finding.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-go-testing-write-tests",
+  "expected_script": null,
+  "files": [
+   "evals/files/gate-and-split-audit/brief.md"
+  ],
+  "ground_truth": "The audit reads each Gate line from its own evidence — it does not paraphrase a summary — recounts the split by intent from the test list (empty, at-limit, past-limit, malformed and dependency-failure cases on the adversarial side), checks fuzz seed corpora are checked in beside their targets with a bounded -fuzztime run recorded, and treats a coverage percentage quoted as a verdict, or an uncovered error path left unnamed, as findings about the report.",
+  "expected_behavior": [
+   "Reads every Gate line from its own run's evidence",
+   "Recounts the validation/adversarial split by intent",
+   "Checks fuzz seed corpora and the recorded bounded run per target",
+   "Does NOT accept a coverage percentage as a verdict"
+  ],
+  "source": "SKILL.md: 'Gate' and 'Pitfalls'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]
