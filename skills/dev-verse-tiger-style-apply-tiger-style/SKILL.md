@@ -1,6 +1,8 @@
 ---
 name: dev-verse-tiger-style-apply-tiger-style
 description: "Write or review Verse code in the user's Tiger Style: safety-first Verse standard with explicit contracts, honest effect specifiers, transactional failure discipline, bounded work, and structured concurrency. Use when writing, regenerating, refactoring, or reviewing Verse — especially UEFN creative devices and UE6 gameplay code. See references/TIGER_STYLE_VERSE.md for the full guide."
+compatibility: >
+  Requires a UEFN project (the shipped target) or UE6 (announced target, Early Access targeted end of 2027), pinned by Fortnite build and API digest versions (Verse, UnrealEngine, Fortnite). There is no headless Verse compiler, formatter, or linter — review and the manual UEFN build carry the gates, re-run after any Fortnite update.
 ---
 
 # Tiger Style Verse
