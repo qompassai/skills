@@ -11,17 +11,18 @@ description: >-
   reduced-motion honoured, OE-1b flicker safety. Also judges supplied
   realised-motion evidence: frame-burst contact sheets against the declared
   motion (realised duration, dropped frames, drift tails, luminance swings).
-  Trigger when the user asks to review UI animation, check a Slint transition
+  Trigger when the Owner asks to review UI animation, check a Slint transition
   or easing, or gate motion in an app screen. NOT character animation — that
   is game-authoring-animate-a-character; NOT animated text — that is
   game-motion-animate-kinetic-ui.
 metadata:
   category: animation-motion
+  content_label: sfw
 ---
 # Review UI Motion
 
-The project gates character visuals hard — expected-vs-seen
-doctrine, verdict packs, the user's eye — but application-UI
+The estate gates character visuals hard — expected-vs-seen
+doctrine, verdict packs, the Owner's eye — but application-UI
 motion in Slint shipped on the builder's say-so. Menus, panels,
 sheets, toasts, and drag gestures in torogao apps, MoonDeep
 mobile, the rig editor, and the workbench had no review gate at
@@ -31,7 +32,7 @@ motion code against ten standards with exact Slint values.
 Plain-English version: this is the pre-filter that keeps
 mechanically-wrong motion — sluggish easing, 600 ms keyboard
 panels, things that scale up from nothing — from ever reaching
-The user's eye. His eye stays the final gate on *feel*, exactly
+The Owner's eye. His eye stays the final gate on *feel*, exactly
 as with verdict packs. This skill judges the mechanics a
 checklist can judge, and blocks what fails them.
 
@@ -83,7 +84,7 @@ a curve or a duration from memory.
    and missing `transform-origin` on trigger-anchored
    surfaces, S7 `animate` on `width`/`height`, S8 missing
    reduced-motion path. **S2 is fully mechanical since
-   2026-11-30** (frequency-header adoption, user ruling):
+   2026-11-30** (frequency-header adoption, Owner ruling):
    every animated component must declare its frequency in
    the comment block immediately above its declaration —
    `// frequency: high` or `// frequency: low`, free text
@@ -108,7 +109,7 @@ a curve or a duration from memory.
    declaration, and everything else the checker cannot
    decide remain with the steps below. Step 0
    never lifts the OE-1b override: a mechanical pass on a
-   dynamic-stage transition is still "referred to the user's
+   dynamic-stage transition is still "referred to the Owner's
    eye," never Approve. Verify the checker in the same
    session against its control set
    (`~/workspace/ui-domain-20261129/controls/`: `control-a.slint`
@@ -186,7 +187,7 @@ values live in `references/STANDARDS-SLINT.md`.
    drawers, sheets, and toasts are the documented exceptions
    (to 500 ms); anything else slower needs a stated
    justification or it is a finding. Per-element budgets are in
-   the standards reference. **Project exception:** dynamic-stage
+   the standards reference. **Estate exception:** dynamic-stage
    transitions are *required* to be slower — see the OE-1b
    override; the cap does not apply to them and the override's
    floor does.
@@ -239,7 +240,7 @@ values live in `references/STANDARDS-SLINT.md`.
    `MotionSettings.reduced-motion` global is honoured:
    gentler, not zero — keep short opacity fades, drop
    transform movement. (Slint exposes no OS reduced-motion
-   query; the global is the project replacement — a surface with
+   query; the global is the estate replacement — a surface with
    no reduced-motion path at all is a finding.) Hover-triggered
    motion is driven by `TouchArea.has-hover` and never carries
    state alone on touch builds, where taps fire false hovers.
@@ -387,10 +388,10 @@ Be specific and cite `file:line`. State the step-0 result
 control-pair result (step 2 of the procedure) in the verdict
 — a verdict without them is UNVERIFIED.
 
-## Project override — OE-1b seizure safety (D-785)
+## Estate override — OE-1b seizure safety (D-785)
 
 Upstream's instinct is *faster is better*. For dynamic-stage
-and full-screen transitions the project's rule is the opposite,
+and full-screen transitions the estate's rule is the opposite,
 and it outranks every standard above:
 
 - **Dynamic-stage transitions must be slower** and flicker-free
@@ -401,9 +402,9 @@ and it outranks every standard above:
   automatic Block**, in any surface, at any frequency of use.
 - **This skill cannot Approve a dynamic-stage transition.**
   Dynamic-stage and persona-batch landings are held (OE-1b)
-  until slower, flicker-free clips pass the user's eye. The
+  until slower, flicker-free clips pass the Owner's eye. The
   strongest verdict available here for one is "no mechanical
-  finding — referred to the user's eye under OE-1b."
+  finding — referred to the Owner's eye under OE-1b."
 
 ## Provenance
 
@@ -412,7 +413,7 @@ Kowalski's skills collection
 (https://github.com/emilkowalski/skills), commit
 `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c`, MIT licence —
 `skills/review-animations/SKILL.md` and its `STANDARDS.md`
-companion, read in full at that commit. Project review of
+companion, read in full at that commit. Estate review of
 record: `~/workspace/emilkowalski-skills-review-20261127/REVIEW.md`
 (shortlist item #1).
 
@@ -424,13 +425,13 @@ duration values are preserved where they transfer (see the
 transfer ledger in `references/STANDARDS-SLINT.md`); CSS/Motion/
 WAAPI-specific items that do not transfer are flagged there
 with their Slint replacements; the positive-control self-test
-and the OE-1b override are project additions with no upstream
-counterpart. Terminology follows the project register
+and the OE-1b override are estate additions with no upstream
+counterpart. Terminology follows the estate register
 (`~/workspace/engine-terminology-20261103/TERMINOLOGY.md`) where
 terms overlap — UI-motion terms here, model/rig terms there.
 
 Added 2026-11-30: procedure step 0, the `ui_motion_check`
-mechanical pre-pass, adopted by user ruling (Decision 28)
+mechanical pre-pass, adopted by Owner ruling (Decision 28)
 from the ui-domain lane's proposal
 (`~/workspace/ui-domain-20261129/REPORT.md` §(e) item 1;
 carried in `~/workspace/production-tooling-20261129/TOOLING-MAP.md`).
@@ -441,7 +442,7 @@ lane). Controls re-verified at adoption, same session:
 Control A BLOCK (4 findings), Control B APPROVE (0).
 
 Added 2026-11-30: the `// frequency:` header, adopted by
-user ruling from the same proposal (§(e) item 2), making
+Owner ruling from the same proposal (§(e) item 2), making
 Standard 2 fully file-decidable at step 0 — header grammar,
 S2-undeclared and S2-conflict findings, and the extended
 control set (controls C–F) are specified in step 0 above
@@ -457,7 +458,7 @@ gained the header line the adoption itself mandates
 keyboard/high-frequency surface; B `low`).
 
 Added 2026-12-27: the four affectUI patterns, adopted by
-user ruling (2026-12-27 06:55 PT, "Adopt all four patterns")
+Owner ruling (2026-12-27 06:55 PT, "Adopt all four patterns")
 from the item-15 rescue census
 (`~/workspace/affectui-census-20261226/CENSUS.md` §6) —
 C1 the velocity-model loop as a named class under Standard 6,
@@ -482,3 +483,18 @@ rule for rule, recorded in the reference as convergence, not
 provenance. The capture method itself lives with the audit
 skill (`design-ui-motion-audit`), whose measure mode runs the
 record→recheck loop this evidence feeds.
+
+## Guardrails
+
+- Preconditions: a .slint diff (or supplied realised-motion evidence with its capture manifest) is in hand, and the Ten Standards have been read from references/STANDARDS-SLINT.md, not recalled.
+- Forbidden: approving from memory of the standards; reviewing character animation or animated text (other skills' gates); waiving the OE-1b flicker-safety override for any reason inside a review.
+- Stop conditions: the diff touches a standard the supplied evidence cannot decide, or the capture manifest fails validation — the verdict is Block with the undecidable point named, never an Approve on partial evidence.
+- Owner-escalation acts: granting an exception to a standard, and merging the change under review, are the Owner's acts; this gate blocks or approves, it does not exempt.
+
+## Outputs
+
+- Artefacts: the gate verdict of record — Block or Approve — with per-standard findings cited to file:line, the step-0 checker result and step-2 control-pair result, and realised-evidence findings where evidence was supplied.
+- Homes: the calling lane's record, beside the diff or capture it judged.
+- Formats: the Required output format of the body; findings carry exact Slint values from the standards, never approximations.
+- Verification: the verdict states the checker and control-pair results alongside the findings; a verdict without them is not a gate result.
+- Failure output: an undecidable standard named as the Block reason with the evidence that would decide it — never smoothed into an Approve.

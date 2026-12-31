@@ -2,7 +2,7 @@
 name: design-usability-audit
 description: >-
   Structured usability + accessibility audit
-  for project interfaces (Slint apps, qompass.ai web, editor
+  for estate interfaces (Slint apps, qompass.ai web, editor
   surfaces): Nielsen's ten heuristics with severity ratings, plus a
   WCAG-anchored accessibility pass (semantics, keyboard, focus,
   contrast computed from tokens, zoom, reduced motion). Use when
@@ -10,6 +10,8 @@ description: >-
   UI, or as the validation step after generating UI. Adapted
   clean-room from Uxcel's heuristics audit and MAX-DESIGN's
   accessibility audit (design-skills review, 2026-12-09).
+metadata:
+  content_label: sfw
 ---
 
 # Usability Audit
@@ -55,7 +57,7 @@ Load the body first; open references when running an audit.
    contrast — computed from the actual token values against WCAG
    ratios, never judged by eye — then forms, zoom/narrow layouts,
    and motion/media.
-4. **Check platform conformance.** Project surfaces are
+4. **Check platform conformance.** Estate surfaces are
    Wayland-first. On Linux, run the service flows under Wayland with
    Hyprland and verify that file chooser, sharing, notifications,
    and any other OS-provided service go through
@@ -76,7 +78,7 @@ Load the body first; open references when running an audit.
    verification method. Observed failures are separated from risk
    hypotheses, in those words.
 
-## Project surfaces
+## Estate surfaces
 
 - **Slint**: focus chains and keyboard traversal are declared in
   code — audit the declarations *and* drive the running app where
@@ -84,11 +86,11 @@ Load the body first; open references when running an audit.
   elements; contrast is computed from the theme singleton's values.
 - **Web (qompass.ai)**: native semantic elements first; custom
   widgets must carry the full keyboard pattern for their role.
-- **Reduced motion** defers to the project's motion gates
+- **Reduced motion** defers to the estate's motion gates
   (`design-ui-motion-review`, OE-1b): this audit checks that the
   reduced path exists and preserves the task, not new motion rules.
 - **Phone readability**: narrow-layout findings are checked at the
-  sizes the user actually reads — a layout that only works wide is
+  sizes the Owner actually reads — a layout that only works wide is
   a finding, not a preference.
 - **Platform services**: portal conformance is an audit dimension,
   not a deployment afterthought. Linux/Wayland findings name the
@@ -104,3 +106,18 @@ Load the body first; open references when running an audit.
   surfaces, with cross-platform adapter divergence named where an
   Android/Windows build is intended.
 - Core-task barriers lead the report; preferences are labelled.
+
+## Guardrails
+
+- Preconditions: the screen or flow under audit is named and reachable in the form being judged (running surface, source, or supplied evidence), and the heuristics and accessibility references have been opened.
+- Forbidden: a finding without a named basis (heuristic or WCAG criterion), severity, and concrete fix; a contrast claim without the computed ratio and the token pair behind it; presenting an unrun verification layer as run.
+- Stop conditions: the surface cannot be exercised in a layer the audit claims (keyboard, semantics, zoom) — that layer is reported not-run with the reason, and the audit does not close over it.
+- Owner-escalation acts: shipping the audited surface, and accepting a core-task barrier as a known limitation, are the Owner's acts; this audit reports and ranks, it does not waive.
+
+## Outputs
+
+- Artefacts: the audit report of record — findings led by core-task barriers, each with named basis, severity, concrete fix and evidence kind; contrast claims with computed ratios and token pairs; verification layers stated run or not-run.
+- Homes: the calling lane's record, with the surface and form audited named in it.
+- Formats: the workflow's report shape; preferences labelled as preferences, barriers as barriers, per the body's discipline.
+- Verification: every finding traces to its basis and evidence kind, and the run/not-run layer statement is present — a report missing it is not complete.
+- Failure output: the layer or surface part that could not be audited named as not-run with its reason — never a clean bill on unexercised layers.

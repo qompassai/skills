@@ -1,7 +1,10 @@
 ---
 name: dev-agentscript-agentforce-author-agents
 description: >-
-  Author and test Salesforce Agentforce agents written in AgentScript (.agent files) from the terminal and the user's Neovim: structure an agent as topics, actions, and variables; keep the script in an SFDX project's aiAuthoringBundles; preview conversations with `sf agent preview`; deploy and iterate against a Trailhead Playground or Agentforce dev org. Use when the user asks to "write an agent", "edit this .agent file", "add a topic/action to the agent", "test the agent", or is working Agentforce/Agentblazer modules that involve AgentScript. Companion to an external guide (org/deploy plumbing) and dev-apex-tiger-style-apply-tiger-style (Apex actions).
+  Author and test Salesforce Agentforce agents written in AgentScript (.agent files) from the terminal and the Owner's Neovim: structure an agent as topics, actions, and variables; keep the script in an SFDX project's aiAuthoringBundles; preview conversations with `sf agent preview`; deploy and iterate against a Trailhead Playground or Agentforce dev org. Use when the user asks to "write an agent", "edit this .agent file", "add a topic/action to the agent", "test the agent", or is working Agentforce/Agentblazer modules that involve AgentScript. Companion to salesforce-org-run-workflows (org/deploy plumbing) and dev-apex-tiger-style-apply-tiger-style (Apex actions).
+compatibility: Requires the Salesforce CLI (`sf`) with the agent plugin surface, an SFDX project holding the agent under aiAuthoringBundles, and a Trailhead Playground or Agentforce dev org for preview and deploy; org-side acts run only against the org the Owner names.
+metadata:
+  content_label: sfw
 ---
 # AgentScript development
 
@@ -13,7 +16,7 @@ turns. The file lives in source control and deploys like other metadata —
 which is what makes it an editor-and-CLI workflow instead of a clicking
 workflow.
 
-Honesty note: on the workstation, the `sf agent` command surface is verified
+Honesty note: on primo, the `sf agent` command surface is verified
 present; org-side preview/run was *not* exercised in the prior program
 because the available DE org had no agent provisioned (see Edge cases).
 Commands below follow Salesforce's Agentforce DX documentation for this
@@ -53,8 +56,8 @@ bugs are description bugs, not model bugs.
 1. **Edit** the `.agent` file in Neovim. Keep one topic per file
    section, actions named for what they do (`get_order_status`, not
    `action1`).
-2. **Validate, then publish the bundle** — the verified route 
-   for this CLI generation (sf 2.159.7, verified live on the workstation
+2. **Validate, then publish the bundle** — the verified route of record
+   for this CLI generation (sf 2.159.7, verified live on primo
    2026-12-01; see `create-an-agent-using-pro-code-tools.md` in the
    Trailblazer module notes):
    `sf agent validate authoring-bundle -o trailheadPlayground -n <AgentName>`
@@ -64,8 +67,8 @@ bugs are description bugs, not model bugs.
    publishes the bundle to the org as a new agent or a new version of an
    existing one. (The generic metadata route —
    `sf project deploy start -o trailheadPlayground -m AiAuthoringBundle:<AgentName>`,
-   see `an external guide` — also exists, but validate/publish is the
-   emphasised pro-code route and the one practice  uses.)
+   see `salesforce-org-run-workflows` — also exists, but validate/publish is the
+   emphasised pro-code route and the one practice of record uses.)
 3. **Preview the conversation.** Two targets, two different flags
    (sf 2.159.7 `sf agent preview --help`; there is **no**
    `--agent-api-name` flag — an earlier version of this skill named one
@@ -87,7 +90,7 @@ bugs are description bugs, not model bugs.
    reason over what an action declares.
 6. **Record and park** (Trailhead context): update the module status
    file with what was deployed/previewed; agent *activation* and any
-   graded steps remain the user's, as with every module.
+   graded steps remain the Owner's, as with every module.
 
 ## Judgment calls worth teaching
 
@@ -106,7 +109,7 @@ bugs are description bugs, not model bugs.
 - **No agent in the org:** preview/run fail or find nothing. This is an
   org-provisioning state, not a script bug — it blocked the Prompt
   Builder and Models API units in the Agentblazer Legend run. The fix
-  (provision an agent, or spin up an Agentforce Playground) is the user's
+  (provision an agent, or spin up an Agentforce Playground) is the Owner's
   decision; record it in the status file and move on.
 - **Deploy succeeds, behavior stale:** confirm the deployed version is
   the active one in the org; preview targets the org's agent, not the
@@ -120,3 +123,18 @@ bugs are description bugs, not model bugs.
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Guardrails
+
+- Preconditions: the agent's bundle and SFDX project are in hand, and `sf agent --help` has been re-checked on the machine before any flag is relied on.
+- Forbidden: deploying or previewing against an unnamed or default org; presenting an unexercised org-side run as verified — the prior programme's unprovisioned-org gap is stated, not papered over; editing generated bundle metadata by hand where the CLI owns it.
+- Stop conditions: `sf agent` is absent or its surface differs from the documentation this skill follows, or no provisioned org is available — the work stops at authoring and names the missing leg instead of simulating a run.
+- Owner-escalation acts: provisioning an org, granting agent access, and deploying to any org the Owner has not named are the Owner's acts; this skill authors and tests inside the named sandbox only.
+
+## Outputs
+
+- Artefacts: the AgentScript artefacts of record — the .agent source and its bundle metadata in the SFDX project, plus the preview/deploy evidence for any org-side run actually exercised.
+- Homes: the agent's aiAuthoringBundles/<AgentName>/ bundle in the SFDX project; run evidence in the calling lane's record.
+- Formats: AgentScript source per the file layout in the body; preview output quoted as returned by `sf agent preview`, never paraphrased into a pass.
+- Verification: the bundle parses and previews where an org is provisioned; where no org-side run was exercised, the record says so explicitly (the honesty note's standard).
+- Failure output: the leg that could not run named with its cause — an unauthored agent, a failed preview, or an unprovisioned org reported as such, never as a tested agent.
