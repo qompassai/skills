@@ -1,7 +1,7 @@
 ---
 name: dev-rust-leptos-work-on
 description: >-
-  Work on Leptos 0.8 sites in the project's shape — above all
+  Work on Leptos 0.8 sites in the estate's shape — above all
   qompass.ai: a cargo-leptos SSG prerendered to a static dist/ by an
   axum build-time binary. Covers the islands-first shape decision,
   the checked page-add procedure (page file, mod.rs registration,
@@ -14,22 +14,27 @@ description: >-
   upgrading Leptos, or chasing a WASM-size or CSP regression.
   Trigger keywords: leptos, qompass.ai, islands, hydrate,
   prerender, cargo-leptos, CSP hash, wasm bundle.
+compatibility: >-
+  Requires cargo/rustc, cargo-leptos and the wasm32 target; the site builds on primo and prerenders to a static dist/ served as plain files. Page work needs the qompass.ai tree (or the wannier cell scaffold) checked out.
+metadata:
+  origin_lane: qompassai
+  content_label: sfw
 ---
 
-# Leptos — the project SSG contract (qompass.ai + the wannier cell)
+# Leptos — the estate SSG contract (qompass.ai + the wannier cell)
 
-One job: Leptos work in this project follows one shape — a mostly
+One job: Leptos work in this estate follows one shape — a mostly
 static site, prerendered to files, hydrating only its interactivity
 — and the procedures that keep that shape true are written down
 here, so a page-add, a Leptos upgrade, or a size regression is a
 checked drill instead of rediscovered knowledge.
 
 Authored 2026-12-09 as the companion to the Rust × Leptos SSG
-wannier cell (branch `main` in the workstation
+wannier cell (branch `pax/wannier-fw-leptos-20261209` in the primo
 wannier mirror). Sources of record: the Leptos review
-(`leptos-review/REVIEW.md` — measured baseline,
+(`~/workspace/leptos-review-20261209/REVIEW.md` — measured baseline,
 findings F1–F6, candidates C1/C2) and the live site tree
-(`qompass-ai-site-src/`). Where the cell's pattern and
+(`~/workspace/qompass-ai-site-src/`). Where the cell's pattern and
 this skill ever disagree, the review plus live site evidence
 govern, and the disagreement is named, not silently resolved.
 
@@ -43,10 +48,10 @@ Load this body first; open references on demand.
   changes about navigation and bundle growth.
 - `references/binary-size.md` — the book's WASM binary-size
   checklist (profile split, compressed serving, nightly
-  build-std, code splitting) with the project's measured numbers
+  build-std, code splitting) with the estate's measured numbers
   and the measurement protocol.
 - `references/hydration-bugs.md` — the hydration-bug catalogue:
-  the book's cases, the project's marker-node case behind the
+  the book's cases, the estate's marker-node case behind the
   hydration-complete contract, and the checks that were run and
   came back clean.
 - `references/docs-digest.md` — the version-pinned (0.8.23)
@@ -156,7 +161,7 @@ in order, every time:
 Close-out checks, all of them:
 
 - `cargo leptos build --release` clean under the crate's lint
-  block (the strict-clippy policy in `Cargo.toml` is project
+  block (the strict-clippy policy in `Cargo.toml` is estate
   standard, not decoration).
 - `scripts/prerender.sh` completes and `dist/<route>/index.html`
   exists for the new route.
@@ -221,7 +226,7 @@ need on every deploy.
 - New Leptos SSG work (the wannier cell) carries the split from
   the start.
 - On the live site the split is improvement item S3, gated on a
-  workstation build-time measurement (DECISION-OWED
+  primo build-time measurement (DECISION-OWED
   `leptos-profile-split`). Do not claim the site has the split
   until S3 lands and is measured, and do not retire the
   `recursion_limit` workarounds until a build without them
@@ -234,7 +239,7 @@ need on every deploy.
   gzip 0.368×, brotli 0.263× of raw — report the raw number;
   a compressed figure without its raw base is not a measurement.
 - **Budgets**: the cell's demo gate is **≤ 250 KB raw** for its
-  one-island page (user-ruled hard gate: the cell either proves
+  one-island page (Owner-ruled hard gate: the cell either proves
   the islands shape at scaffold scale or it does not land). The
   live site's islands-adoption gate is **≤ 800 KB raw** with the
   e2e suite green (S2). Full-hydration contrast: 3,829,997 B.
@@ -247,7 +252,7 @@ need on every deploy.
   *Deployment*). Live state 2026-12-09: HTML/CSS/JS are gzipped
   at the edge, the WASM is not — 4,380,676 B on the wire where
   ≈1.15–1.61 MB would do. That fix is S1, a vongola config act
-  and user-gated (DECISION-OWED `leptos-wasm-edge-compression`):
+  and Owner-gated (DECISION-OWED `leptos-wasm-edge-compression`):
   a lane surfaces the measurement; it does not unilaterally
   change serving config.
 - **build-std + `panic=immediate-abort`**: the preconditions are
@@ -328,7 +333,7 @@ Rules:
 
 ## 10. Checked against the book — not findings
 
-Project practice already matches the book on these; do not
+Estate practice already matches the book on these; do not
 "fix" them (REVIEW F6):
 
 - Static lists render with `.map().collect_view()`; keyed
@@ -348,7 +353,7 @@ Project practice already matches the book on these; do not
 ## 11. The framework template set (W2 lane, 2026-12-12)
 
 Added by the Rust framework templates programme, wave W2 (record:
-`rust-framework-templates/W2-Leptos-RECORD.md`).
+`~/workspace/rust-framework-templates-20261212/W2-Leptos-RECORD.md`).
 Census of record: CENSUS.md row 9 — Leptos, crate `leptos`,
 version of record **0.8.23** (`"max_stable_version": "0.8.23"`,
 crates.io API), licence `"license": "MIT"`. This skill predates
@@ -369,7 +374,7 @@ governs the generic core/surface web-app template.
   (`RenderHtml::to_html` under `Owner::new().with(...)`) with
   assertions on the rendered HTML, including an escaping test for
   markup-bearing core data. Edition 2024, `license =
-  "Apache-2.0"` in every project package, toolchain pin
+  "Apache-2.0"` in every estate package, toolchain pin
   nightly-2026-09-25. Full digest: `references/docs-digest.md`.
 - **Artefacts:** ardor scaffold `ardor/scaffolds/leptos-web-app/`;
   wannier cell `cells/rust/templates/leptos/web-app`; boudoir
@@ -390,9 +395,23 @@ governs the generic core/surface web-app template.
 
 ## Intake addendum 2026-12-24 — Web shader backgrounds (evaluation technique)
 
-Clean-room technique note; evidence: Paper Shaders (Apache-2.0), link intake 2026-12-24. No shader code is vendored under this intake; adopting the package itself is a separate user-gated dependency act. Record: link intake 2026-12-24.
+Clean-room technique note; evidence: Paper Shaders (Apache-2.0), link intake 2026-12-24. No shader code is vendored under this intake; adopting the package itself is a separate Owner-gated dependency act. Record: hatch `~/workspace/link-intake-20261224/RECORD.md`.
 
 1. Effect taxonomy for site use: atmosphere (mesh gradient, grain, noise fields, god rays), image treatment (dithering, halftone, fluted glass, lens distortion), logo treatment (liquid metal, heatmap). Pick the class first; spectacle for its own sake fails the justified-motion standard.
 2. Cost contract: zero-dependency single-canvas WebGL only; pause off-screen; static poster frame as the reduced-motion and no-WebGL fallback; never a shader under body text at contrast risk.
 3. SSG mount discipline: a shader subtree is a plain-JS subtree under this skill's hydration-complete contract (§8) — mount only after the hydration signal; CSP unchanged (no 'unsafe-inline' shortcuts; external script hashes pinned like any other script).
 4. Version caution: the 0.0.x line — pin exact versions, re-measure WASM/JS weight against the skill's size budgets before adoption.
+
+## Outputs
+
+- Artefact: the Leptos site change: page, registration, route, nav and data module, prerendered into dist/, landed in the project tree the procedure names.
+- Verification: the prerender output (scripts/prerender.sh in the project) and the dist/<route>/index.html presence check; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.
+
+## Guardrails
+
+- Preconditions: the site tree is checked out and builds before the change; the page-add procedure's registrations (mod.rs, app.rs route, nav, data module) are all in scope for the change.
+- Forbidden: shipping a page the prerender cannot reach, editing generated dist/ output by hand, or weakening the CSP-hash discipline to make hydration pass.
+- Stop conditions: prerender failure, a WASM-size budget breach, or a hydration-complete contract break stops the change; report the failing artefact, do not patch around it.
+- Owner-escalation: Leptos version upgrades, scaffold-shape changes and any public-site deploy decision are the Owner's acts.
+

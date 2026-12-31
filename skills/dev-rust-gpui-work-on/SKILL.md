@@ -1,7 +1,7 @@
 ---
 name: dev-rust-gpui-work-on
 description: >-
-  Work on GPUI 0.3.0 desktop apps in the project dual-surface
+  Work on GPUI 0.3.0 desktop apps in the estate dual-surface
   shape: a framework-free core crate holding the domain logic,
   and TWO surface crates over it — a GPUI surface that alone pins
   gpui/gpui_platform at =0.3.0 and owns the root view, and a
@@ -11,19 +11,24 @@ description: >-
   and held to a parity battery. Covers the entity/context model,
   the gpui_platform bootstrap, the div builder and listener
   discipline, the feature graph, and checked procedures for
-  creating a dual-surface app from the the engine scaffold / wannier
+  creating a dual-surface app from the ardor scaffold / wannier
   cell, adding a surface unit to both surfaces, and upgrading
   the pinned version. Use when writing or reviewing a GPUI app,
   a root view, an Entity, a Render impl, or a dual-surface
   template. Trigger keywords: gpui, gpui_platform, Entity,
   TestAppContext, VisualTestContext, Render, dual-surface,
   dual-app, parity.
+compatibility: >-
+  Requires cargo/rustc with gpui/gpui_platform pinned at =0.3.0 in the GPUI surface crate and ratatui for the TUI surface, on Linux or Windows; both surfaces are exercised headlessly (TestAppContext, TestBackend).
+metadata:
+  origin_lane: gpui-template-verifier-20261215
+  content_label: sfw
 license: Apache-2.0
 ---
 
-# GPUI — the project dual-surface shape (core + GPUI + TUI, parity-gated)
+# GPUI — the estate dual-surface shape (core + GPUI + TUI, parity-gated)
 
-One job: every GPUI surface in this project keeps the same shape —
+One job: every GPUI surface in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names GPUI,
 and framework contact in surface crates pinned to the census
 version: a GPUI desktop surface (root view, listeners, platform
@@ -33,24 +38,24 @@ tests anywhere, both surfaces test headlessly, the parity battery
 proves they are one application in two presentations, and a GPUI
 upgrade is one pinned-version event, never a treasure hunt.
 
-Authored 2026-12-15 by the GPUI template + verifier pass (record:
-`records/`). Census
-: GPUI, version  **0.3.0** (crates.io API:
+Authored 2026-12-15 by the GPUI template + verifier lane (record:
+`~/workspace/gpui-template-verifier-20261215/RECORD.md`). Census
+of record: GPUI, version of record **0.3.0** (crates.io API:
 `"max_stable_version": "0.3.0"`, published 2026-12-09), licence
 **Apache-2.0** (crates.io version object; repo `LICENSE-APACHE`).
 Source: `zed-industries/gpui` (https://github.com/zed-industries/gpui)
 — GPUI split out of the Zed monorepo into that repo on
 2026-12-09. Attribution: GPUI is a project of Zed Industries.
-Adaptation basis: **project-original** — the template, this skill,
-and the digest are project-authored; GPUI itself is consumed only
+Adaptation basis: **estate-original** — the template, this skill,
+and the digest are estate-authored; GPUI itself is consumed only
 as a pinned dependency, no GPUI code is copied. Docs digested
 from official sources only (https://gpui.rs/docs/ and its concept
-pages, https://docs.rs/gpui/latest/gpui/ at 0.3.0, the gpui repo) into
+pages, https://docs.rs/gpui at 0.3.0, the gpui repo) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/gpui/dual-app` (wannier repo)
+`cells/rust/templates/gpui/dual-app` (wannier repo), boudoir
 link-record id `fw-gpui` (the `fw-gpui.json` file in the
-the tool catalogue's templates directory) scaffold
-`gpui-dual-app` (in the the engine repo's scaffolds directory). Sibling skills:
+boudoir catalogue's templates directory), ardor scaffold
+`gpui-dual-app` (in the ardor repo's scaffolds directory). Sibling skills:
 `dev-rust-ratatui-work-on` (the TUI surface's own discipline), `dev-rust-egui-work-on`
 and `dev-rust-slint-work-on` (single-surface framework shapes this one
 generalises).
@@ -69,7 +74,7 @@ Load this body first; open references on demand.
   (no media element; Android third-party) — every claim cited
   to its official page.
 
-## The shape 
+## The shape of record
 
 - **Pins:** `gpui = "=0.3.0"` and `gpui_platform = "=0.3.0"`
   (features `wayland` + `x11` on Linux) in the GPUI surface crate
@@ -77,11 +82,11 @@ Load this body first; open references on demand.
   comments, and the README. The pair moves together — mixing
   copies yields duplicate `App` types. The TUI surface pins
   `ratatui = "=0.30.2"` (CENSUS.md row 20, MIT). Edition 2024 in
-  every crate; `license = "Apache-2.0"` in every project package;
-  toolchain pin `rust-toolchain.toml` = project pin
+  every crate; `license = "Apache-2.0"` in every estate package;
+  toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25. A git-rev pin is NOT the route: GitHub's
   upload-pack refuses the direct-SHA fetch for the v0.3.0
-  release commit (reproduced in the task record), so exactness
+  release commit (reproduced in the lane record), so exactness
   is carried by the `=` pins plus the committed, proven
   `Cargo.lock` under `--locked`, and checked by the template's
   `scripts/check-gpui-pin.sh` gate.
@@ -113,7 +118,7 @@ Load this body first; open references on demand.
   scripted sequence, identical assertions, driving the whole
   behaviour set through that surface — plus the mechanical
   coverage check `scripts/check-parity.sh`, which enumerates
-  the operations  (`scripts/parity-ops.txt`) and fails
+  the operations of record (`scripts/parity-ops.txt`) and fails
   **by name** when either surface's battery or definitions lack
   one. A surface that cannot perform a core operation is a
   failed template, not a smaller surface.
@@ -136,7 +141,7 @@ Load this body first; open references on demand.
 
 ### Create a dual-surface app from the scaffold
 
-1. Copy the `gpui-dual-app` scaffold from the the engine repo (or render the wannier
+1. Copy the `gpui-dual-app` scaffold from the ardor repo (or render the wannier
    cell `cells/rust/templates/gpui/dual-app` with
    `wannier copy --defaults`) to the new project's home; rename
    the crates if the project needs its own names, keeping the
@@ -152,7 +157,7 @@ Load this body first; open references on demand.
 4. Write both surfaces' `parity.rs` batteries from the one scripted
    sequence; run `bash scripts/check-parity.sh`.
 5. Run the full gate: `cargo build --locked` + `cargo test
-   --locked` for all three crates (on the workstation: under the heavy
+   --locked` for all three crates (on primo: under the heavy
    broker, cargo/test class, declared peak 12 GiB), plus
    `bash scripts/check-gpui-pin.sh`.
 
@@ -252,22 +257,22 @@ Load this body first; open references on demand.
 ## Validation
 
 This artefact is validated by the template's own gates, run in
-the task  and re-runnable from the scaffold: `cargo
+the lane of record and re-runnable from the scaffold: `cargo
 build --locked` + `cargo test --locked` over the three crates
 (core unit + adversarial tests; both surfaces' headless
 batteries; both parity batteries), `bash
 scripts/check-parity.sh` (parity coverage), `bash
 scripts/check-gpui-pin.sh` (pin exactness), theodolite zero
 error diagnostics over the template Rust with a planted-error
-control, and the ~/app enrolment gates for the
-companion artefacts. Gate numbers live in the task record
-(`records/`); this
+control, and the wannier/boudoir enrolment gates for the
+companion artefacts. Gate numbers live in the lane record
+(`~/workspace/gpui-template-verifier-20261215/RECORD.md`); this
 note states that the gates exist and how to run them.
 
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked`
-  (all three crates) under the the workstation heavy broker, declared
+  (all three crates) under the primo heavy broker, declared
   peak 12 GiB; verdicts from in-log output. The test count
   includes both surfaces' headless tests and both parity
   batteries.
@@ -286,9 +291,15 @@ note states that the gates exist and how to run them.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail
   control TRIPPED.
-- the tool: enrolment of `fw-gpui` validates under its own
+- Boudoir: enrolment of `fw-gpui` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
-- Adapt-check: this skill, the wannier cell, and the the tool
+- Adapt-check: this skill, the wannier cell, and the boudoir
   record each return ADAPTED under adapt-check/1 (AC-01…AC-10).
 - Discoverability: `muse.skill_search` for "gpui" returns
   `dev-rust-gpui-work-on`.
+
+## Outputs
+
+- Artefact: the GPUI change factored once in the core crate and surfaced in both the GPUI and ratatui surfaces, landed in the project tree the procedure names.
+- Verification: the parity battery output (scripts/check-parity.sh in the project) and both surfaces' headless test results; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

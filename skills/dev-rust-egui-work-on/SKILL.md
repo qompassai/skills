@@ -1,7 +1,7 @@
 ---
 name: dev-rust-egui-work-on
 description: >-
-  Work on egui 0.38.0 native/desktop apps in the project shape: a
+  Work on egui 0.38.0 native/desktop apps in the estate shape: a
   framework-free core crate holding the domain store, and a surface
   crate that alone pins egui at =0.38.0 (arriving through
   eframe =0.38.0), owns the eframe::App implementation and the
@@ -11,16 +11,21 @@ description: >-
   model, the eframe App shape (required method ui, not update),
   the feature graph (egui defaults off; eframe enables
   default_fonts), and checked procedures for creating a desktop
-  app from the the engine scaffold / wannier cell, adding a surface
+  app from the ardor scaffold / wannier cell, adding a surface
   unit, and upgrading the pinned version. Use when writing or
   reviewing an egui app, an eframe App, a Context frame, or a
   Ui widget tree. Trigger keywords: egui, eframe, Context,
   run_ui, run_pass, CentralPanel, immediate mode, desktop-app.
+compatibility: >-
+  Requires cargo/rustc with egui/eframe pinned at =0.38.0 in the surface crate only, on Linux or Windows; headless tests run without a GPU or display. Estate work runs on primo under the heavy broker for build gates.
+metadata:
+  origin_lane: rust-framework-templates-w3-egui-20261213
+  content_label: sfw
 ---
 
-# egui — the project desktop-app shape (core/surface, headless-tested)
+# egui — the estate desktop-app shape (core/surface, headless-tested)
 
-One job: every egui surface in this project keeps the same shape —
+One job: every egui surface in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names egui,
 and all egui contact (the `eframe::App` impl, panels, widgets,
 widget-local state) in one surface crate pinned to the census
@@ -29,17 +34,18 @@ through `Context::run_ui` in plain `cargo test`, and an egui
 upgrade is one pinned-version event, never a treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W3 (the egui pass; record:
-`records/`).
-Census : `records/`
-row 14 — egui, version  **0.38.0**
+W3 (the egui lane; record:
+`~/workspace/rust-framework-templates-20261212/W3-egui-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 14 — egui, version of record **0.38.0**
 (`"max_stable_version": "0.38.0"`, crates.io API), licence
 `"MIT OR Apache-2.0"`. Docs digested from official sources only
-(https://docs.rs/egui/latest/egui/ at 0.38.0, https://docs.rs/eframe/latest/eframe/ at 0.38.0,
+(https://docs.rs/egui at 0.38.0, https://docs.rs/eframe at 0.38.0,
 https://github.com/emilk/egui) into `references/docs-digest.md`.
 Companion artefacts: wannier cell
-`cells/rust/templates/egui/desktop-app` (wannier repo)
-link-record id `fw-egui` (`catalogue/templates/fw-egui.json`) scaffold `~/app`.
+`cells/rust/templates/egui/desktop-app` (wannier repo), boudoir
+link-record id `fw-egui` (`catalogue/templates/fw-egui.json`),
+ardor scaffold `ardor/scaffolds/egui-desktop-app/`.
 
 ## References index
 
@@ -54,7 +60,7 @@ Load this body first; open references on demand.
   pitfalls — every claim cited to its official page (URL +
   section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `egui = "=0.38.0"` in the surface crate only, with the
   census citation in the crate doc and README; egui arrives through
@@ -63,8 +69,8 @@ Load this body first; open references on demand.
   eframe enables egui's `default_fonts`, which a text-laying-out
   app needs. No egui feature is selected directly (egui 0.38.0 has
   15 flags, 0 on by default). Edition 2024 in every crate;
-  `license = "Apache-2.0"` in every project package; toolchain pin
-  `rust-toolchain.toml` = project pin nightly-2026-09-25.
+  `license = "Apache-2.0"` in every estate package; toolchain pin
+  `rust-toolchain.toml` = estate pin nightly-2026-09-25.
 - **Workspace shape:** `egui-desktop-app/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: a validated, bounded
   in-memory item store with typed errors, unit + adversarial
@@ -94,7 +100,7 @@ Load this body first; open references on demand.
 
 ### Create a desktop app from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/egui-desktop-app/` (or render the wannier
    cell `cells/rust/templates/egui/desktop-app` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if the project needs its own names, keeping the `-core` /
@@ -110,7 +116,7 @@ Load this body first; open references on demand.
    and calls `eframe::run_native` with a `CreationContext` closure
    returning the app; propagate the `eframe::Result`.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new shown value or interaction)
@@ -170,7 +176,7 @@ Load this body first; open references on demand.
   `FullOutput` is dropped with unapplied texture deltas ("Dropped
   TexturesDelta with 1 unapplied deltas"); a headless test paints
   nothing, so it must call `output.textures_delta.clear()` before
-  the drop. Proven by this task's build-gate run 1 (all 3 headless
+  the drop. Proven by this lane's build-gate run 1 (all 3 headless
   tests panicked at the drop, none at an assertion). Catch: the
   frame helper clears the delta as its last act.
 - **Simulated-click tests** — interaction is decided from the
@@ -193,7 +199,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output. The test count includes the surface
   headless tests driving the app through `Context::run_ui`.
 - Core purity: grep of the core crate's `Cargo.toml`
@@ -207,7 +213,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-egui` validates under its own
+- Boudoir: enrolment of `fw-egui` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "egui" returns
   `dev-rust-egui-work-on`.
+
+## Outputs
+
+- Artefact: the egui change in the core+surface shape, with the surface crate alone pinning egui =0.38.0, landed in the project tree the procedure names.
+- Verification: cargo build --locked and cargo test --locked output for both crates, including the headless Context::run_ui tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

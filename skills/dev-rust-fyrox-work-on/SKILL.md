@@ -1,7 +1,7 @@
 ---
 name: dev-rust-fyrox-work-on
 description: >-
-  Work on Fyrox 1.0.1 game scenes in the project shape: a
+  Work on Fyrox 1.0.1 game scenes in the estate shape: a
   framework-free core crate holding the domain store, and a surface
   crate that alone pins fyrox at =1.0.1, owns a Fyrox Scene whose
   node graph mirrors the core store, and carries a plugin-shaped
@@ -11,16 +11,21 @@ description: >-
   the Scene/Graph model, the Plugin trait shape and its derive
   bounds, the Executor bootstrap, the feature graph (default
   fyrox-impl route; dylib not used), and checked procedures for
-  creating a game scene from the the engine scaffold / wannier cell,
+  creating a game scene from the ardor scaffold / wannier cell,
   adding a surface unit, and upgrading the pinned version. Use
   when writing or reviewing a Fyrox scene, a Graph, a Plugin, or
   a scene node builder. Trigger keywords: fyrox, Scene, Graph,
   Plugin, PivotBuilder, BaseBuilder, game-scene, Executor.
+compatibility: >-
+  Requires cargo/rustc with fyrox pinned at =1.0.1 in the surface crate only, on Linux or Windows; headless scene-graph tests need no engine window or GPU. Estate build gates run on primo under the heavy broker.
+metadata:
+  origin_lane: rust-framework-templates-w4-fyrox-20261213
+  content_label: sfw
 ---
 
-# Fyrox — the project game-scene shape (core/surface, headless-tested)
+# Fyrox — the estate game-scene shape (core/surface, headless-tested)
 
-One job: every Fyrox surface in this project keeps the same shape —
+One job: every Fyrox surface in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names
 Fyrox, and all Fyrox contact (the `Scene`, its `Graph`, node
 builders, node handles, the `Plugin` impl) in one surface crate
@@ -30,16 +35,17 @@ with no engine window, and a Fyrox upgrade is one pinned-version
 event, never a treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W4 (the Fyrox pass; record:
-`records/`).
-Census : `records/`
-row 23 — fyrox, version  **1.0.1**
+W4 (the Fyrox lane; record:
+`~/workspace/rust-framework-templates-20261212/W4-Fyrox-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 23 — fyrox, version of record **1.0.1**
 (`"max_stable_version": "1.0.1"`, crates.io API), licence
 `"MIT"`. Docs digested from official sources only
-(https://docs.rs/fyrox/latest/fyrox/ at 1.0.1, https://fyrox.rs) into
+(https://docs.rs/fyrox at 1.0.1, https://fyrox.rs) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/fyrox/game-scene` (wannier repo)
-link-record id `fw-fyrox` (`catalogue/templates/fw-fyrox.json`) scaffold `~/app`.
+`cells/rust/templates/fyrox/game-scene` (wannier repo), boudoir
+link-record id `fw-fyrox` (`catalogue/templates/fw-fyrox.json`),
+ardor scaffold `ardor/scaffolds/fyrox-game-scene/`.
 
 ## References index
 
@@ -55,15 +61,15 @@ Load this body first; open references on demand.
   notes, and digest-level pitfalls — every claim cited to its
   official page (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `fyrox = "=1.0.1"` in the surface crate only, with the
   census citation in the crate doc and README; default features
   only (the `fyrox-impl` static route — fyrox 1.0.1 has 4 flags:
   default/fyrox-impl on, `dylib` and `mesh_analysis` off and
   deliberately unused). Edition 2024 in every crate;
-  `license = "Apache-2.0"` in every project package; toolchain pin
-  `rust-toolchain.toml` = project pin nightly-2026-09-25.
+  `license = "Apache-2.0"` in every estate package; toolchain pin
+  `rust-toolchain.toml` = estate pin nightly-2026-09-25.
 - **Workspace shape:** `fyrox-game-scene/` — a Cargo workspace
   with `crates/<name>-core` (framework-free: a validated, bounded
   in-memory item store with typed errors, unit + adversarial
@@ -97,7 +103,7 @@ Load this body first; open references on demand.
 
 ### Create a game scene from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/fyrox-game-scene/` (or render the wannier
    cell `cells/rust/templates/fyrox/game-scene` with
    `wannier copy --defaults`) to the new project's home; rename
    the crates if needed, keeping the `-core` / `-surface` split.
@@ -111,7 +117,7 @@ Load this body first; open references on demand.
    `add_plugin` with the controller, and runs it — the documented
    bootstrap; tests never call it.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new shown value or interaction)
@@ -185,12 +191,12 @@ Load this body first; open references on demand.
 - **System libraries** — the full engine build links graphics /
   audio system libraries on Linux; a missing one is an
   environmental finding with the exact boundary named, never
-  cured by a system install in a template pass.
+  cured by a system install in a template lane.
 
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output. The test count includes the surface
   headless tests driving the scene through the graph-level route.
 - Core purity: grep of the core crate's `Cargo.toml`
@@ -204,7 +210,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-fyrox` validates under its own
+- Boudoir: enrolment of `fw-fyrox` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "fyrox" returns
   `dev-rust-fyrox-work-on`.
+
+## Outputs
+
+- Artefact: the Fyrox scene change in the core+surface shape, with the surface crate alone pinning fyrox =1.0.1, landed in the project tree the procedure names.
+- Verification: cargo build/test output for both crates, including the headless scene-graph tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

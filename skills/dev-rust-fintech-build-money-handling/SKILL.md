@@ -1,7 +1,7 @@
 ---
 name: dev-rust-fintech-build-money-handling
 description: >-
-  Build money-handling Rust in the project shape: monetary values are
+  Build money-handling Rust in the estate shape: monetary values are
   never floating point — a currency-tagged newtype over an exact
   decimal (rust_decimal) with an explicit, named rounding policy at
   every operation that can round; transactions are immutable,
@@ -14,11 +14,16 @@ description: >-
   moves, prices, ledgers, or settles money. Trigger keywords:
   fintech, money, amount, currency, decimal, rust_decimal, ledger,
   double entry, rounding, audit trail, transaction.
+compatibility: >-
+  Requires cargo/rustc and rust_decimal for monetary values; no floating-point money anywhere in the route. Runs on any estate Rust host (Linux first); ledger and audit artefacts are plain files in the project tree.
+metadata:
+  origin_lane: skills-sh-rust-100-batch5-20261218
+  content_label: sfw
 ---
 
-# Rust FinTech — money, ledgers, and audit (project shape)
+# Rust FinTech — money, ledgers, and audit (estate shape)
 
-One job: money code in this project cannot lose, invent, or silently
+One job: money code in this estate cannot lose, invent, or silently
 round value. Three rules carry the whole skill, and each is enforced
 by a type or a gate, never by convention alone:
 
@@ -27,7 +32,7 @@ by a type or a gate, never by convention alone:
    defect, not a style choice. Monetary values are a newtype over an
    exact decimal type (`rust_decimal::Decimal` is the crate of
    record for this shape; census its current stable version and pin
-   it with the project exact-requirement discipline before first
+   it with the estate exact-requirement discipline before first
    use — never copy a version number from an example).
 2. **Rounding is a named policy, applied once, at a named place.**
    Every operation that can produce more precision than the currency
@@ -45,10 +50,10 @@ by a type or a gate, never by convention alone:
    transactions that reference the original's id (an append-only,
    event-style ledger), so the audit trail is the data itself.
 
-## The shape 
+## The shape of record
 
 - **Money type:** `struct Money { amount: Decimal, currency: Currency }`
-  in the framework-free core crate (the project core/surface split:
+  in the framework-free core crate (the estate core/surface split:
   no web/CLI framework types in the core). `Currency` is a closed
   enum of the currencies the system actually settles, not a free
   string. Arithmetic between different currencies is not implemented
@@ -91,7 +96,7 @@ by a type or a gate, never by convention alone:
    balancing constructor — no side doors that write postings
    directly.
 5. Run the core gate: `cargo build --locked` + `cargo test --locked`
-   for the core crate (on the workstation: under the heavy broker, cargo/test
+   for the core crate (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ## Pitfalls / failure catalogue
@@ -120,3 +125,9 @@ by a type or a gate, never by convention alone:
 - Grep gate: no `f32`/`f64` in the core money module.
 - Discoverability: `muse.skill_search` for "fintech" or "rust_decimal"
   returns `dev-rust-fintech-build-money-handling`.
+
+## Outputs
+
+- Artefact: the money operation added to the core crate, its balanced-transaction record and its audit entry, landed in the project tree the procedure names.
+- Verification: the balance-to-zero gate output and the audit-entry check for the operation's trace id; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

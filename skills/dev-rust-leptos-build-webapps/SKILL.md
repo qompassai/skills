@@ -3,8 +3,11 @@ name: dev-rust-leptos-build-webapps
 description: >-
   Build a Leptos web application in Rust with Axum: server-side rendering with WASM hydration, server functions, and a single native server binary plus static WASM assets deployed on Windows, Linux x86_64 and Linux aarch64 servers. Covers cargo-leptos scaffold from the start-axum template, the ssr/hydrate feature split, cross-compiling the server binary, and the bounded gate. Android is not a Leptos target. Use when scaffolding, extending or deploying a Leptos SSR webapp. Trigger keywords: Leptos, cargo-leptos, leptos_axum, SSR, hydration, server functions, Rust webapp.
 license: MIT
+compatibility: >-
+  Requires cargo/rustc, cargo-leptos and the wasm32 target for hydration assets, on a Linux or Windows server host (x86_64 or aarch64). Android is not a target of this route. Deploys are a native server binary plus static WASM assets.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # Leptos + Axum — an SSR webapp with WASM hydration
@@ -35,7 +38,7 @@ cd my-webapp
 rustup target add wasm32-unknown-unknown
 ```
 
-Two edits right after scaffolding: (1) **edition** — the start-axum template ships `edition = "2021"` in `[package]`; change that one line to `edition = "2024"` (the project default; the edited template still builds — the fix leg verified both halves with `cargo check`). (2) **delete the `site-pkg-dir = "pkg"` line** from `[package.metadata.leptos]` — cargo-leptos 0.3.13+ deprecates the key and `"pkg"` is the default (0.3.13 adds `site-pkg-root`/`site-pkg-url` for Leptos 0.9+; on this 0.8 template the key simply goes).
+Two edits right after scaffolding: (1) **edition** — the start-axum template ships `edition = "2021"` in `[package]`; change that one line to `edition = "2024"` (the estate default; the edited template still builds — the fix leg verified both halves with `cargo check`). (2) **delete the `site-pkg-dir = "pkg"` line** from `[package.metadata.leptos]` — cargo-leptos 0.3.13+ deprecates the key and `"pkg"` is the default (0.3.13 adds `site-pkg-root`/`site-pkg-url` for Leptos 0.9+; on this 0.8 template the key simply goes).
 
 Layout of record:
 
@@ -103,14 +106,14 @@ Never run a host `cargo leptos build` as a step of a cross route: it rebuilds th
 
 State which route produced a given binary; a cross-compiled server binary still needs its matching site directory from the same build. Traps: building only one half (a stale WASM bundle hydrating new HTML, or the reverse) — always ship binary and site from one `cargo leptos build`; `ssr`-only dependencies leaking into the WASM half and failing the wasm32 build; a linker missing for the aarch64 target (the `.cargo/config.toml` block and the `gcc-aarch64-linux-gnu` install above; `cargo check` does not link and will not catch it); server functions trusted because their inputs are typed — they are HTTP endpoints and are attacked as such. No Android signing exists in this skill because no Android artefact exists.
 
-## Project defaults
+## Estate defaults
 
-- Code standard: `dev-rust-tiger-style-apply-tiger-style` (Tiger Style: safety first, explicit contracts, named `*_MAX` bounds on loops, queues, retries and payloads, no hidden behaviour). This skill composes it; it does not rproject it.
+- Code standard: `dev-rust-tiger-style-apply-tiger-style` (Tiger Style: safety first, explicit contracts, named `*_MAX` bounds on loops, queues, retries and payloads, no hidden behaviour). This skill composes it; it does not restate it.
 - Minimal change (ponytail, SK-0664): the smallest scaffold and the fewest dependencies that build the named app. No speculative abstraction, no plugin or crate added for a feature the brief does not name.
 - Compose the sibling family, do not duplicate it: `dev-rust-fullstack-build-apps` for the general Rust app shape, `dev-rust-testing-write-tests` for the test idiom, and the framework's own `dev-rust-*-work-on` skill for day-to-day framework work.
 - Toolchain: Rust edition 2024 in every generated `Cargo.toml` (`edition = "2024"`, workspace values inherited via `*.workspace = true` where a workspace exists). Pin the toolchain in `rust-toolchain.toml` when the brief needs reproducibility; add targets with `rustup target add`, never by hand-editing sysroots.
 - Python interop, only when the brief names it: `uv` for Python environments and `maturin` for Rust-to-Python bindings. Neither is a default dependency of a pure Rust app.
-- Nix: where the project pins a toolchain or a system library (WebKitGTK, OpenSSL, Android SDK/NDK), a Nix flake in the *app* repo — never inside this skill — is the pinning route; the skill names the packages, the flake is the app's own file.
+- Nix: where the estate pins a toolchain or a system library (WebKitGTK, OpenSSL, Android SDK/NDK), a Nix flake in the *app* repo — never inside this skill — is the pinning route; the skill names the packages, the flake is the app's own file.
 - Tests from day one, half validation and half adversarial, wired into the gate below. A platform with no test run is reported untested, not passing.
 
 ## Gate
@@ -137,3 +140,9 @@ A server target is claimed only when its binary was built by the named route; An
 ## Dynamic tool loading
 
 Default surface: shell, editor, cargo, rustup, cargo-leptos. Browser end-to-end tooling loads only for end-to-end work; cargo-xwin loads only for the Windows server binary route.
+
+## Outputs
+
+- Artefact: the Leptos SSR webapp: the native server binary and the static WASM hydration assets, landed in the project tree the procedure names.
+- Verification: the cargo-leptos build output and the per-target run of the server binary answering its routes; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

@@ -1,7 +1,7 @@
 ---
 name: dev-rust-javascript-port-code
 description: >-
-  Port JavaScript/TypeScript to Tiger Style Rust, project shape: fathom
+  Port JavaScript/TypeScript to Tiger Style Rust, estate shape: fathom
   census first (analyze_javascript_application/source trees;
   census_js_bundle/build output; census_combined_app/JS frontend +
   Python backend); framework semantics from frameworks tracker (incl.
@@ -18,6 +18,11 @@ description: >-
   (app/frontend/server/Electron) to Rust. Trigger keywords: javascript
   to rust, typescript to rust, port js, port ts, react rust, node
   rust, census_js_bundle, oracle differential, wannier cell port.
+compatibility: >-
+  Requires cargo/rustc, the fathom census tools for the source tree, and the phlow planner/coder/reviewer loop for per-module ports. The original JS/TS tree is read-only oracle material; runs on primo.
+metadata:
+  origin_lane: porting-skills-20261215
+  content_label: sfw
 license: Apache-2.0
 ---
 
@@ -27,30 +32,30 @@ One job: move a JavaScript or TypeScript application into Rust
 without losing what the application *does* — including the parts
 that exist only in its build output, its bundler configuration,
 and its runtime's implicit coercions. The port is a
-re-implementation of measured behaviour in the project shape —
+re-implementation of measured behaviour in the estate shape —
 a framework-free core crate holding the domain logic and its
 typed errors, and one surface crate that alone touches the UI
 framework, the HTTP framework, the runtime, and the outside
 world — proven against the original by an oracle differential,
 module by module.
 
-Source: project-original. This skill is project-authored method,
+Source: estate-original. This skill is estate-authored method,
 not an adaptation of any external text; no external code or
-prose is copied. Adaptation basis: project-original. Inputs of
+prose is copied. Adaptation basis: estate-original. Inputs of
 record: the fathom Python/JS RE census record
-(`records/` — its capability
+(`~/workspace/fathom-pyjs-re-20261215/RECORD.md` — its capability
 findings scope the census stage below, in particular the split
 between source-tree census and build-output census), the JS
 frameworks tracker
-(`records/` —
+(`~/workspace/js-frameworks-wannier-20261215/TRACKER.md` —
 source-framework semantics and the Python-combination
-classification), and the project target shapes carried by the
+classification), and the estate target shapes carried by the
 sibling skills `dev-rust-axum-work-on`, `dev-rust-dioxus-work-on`, `dev-rust-leptos-work-on`,
-`dev-rust-yew-work-on`, `dev-rust-gpui-work-on`, and `dev-rust-egui-work-on`. Pass record of
-record: `records/`.
+`dev-rust-yew-work-on`, `dev-rust-gpui-work-on`, and `dev-rust-egui-work-on`. Lane record of
+record: `~/workspace/porting-skills-20261215/RECORD.md`.
 
-Attribution: project-original work by the porting-skills pass;
-fathom, phlow, and wannier are project tools named as the
+Attribution: estate-original work by the porting-skills lane;
+fathom, phlow, and wannier are estate tools named as the
 pipeline's instruments, not external sources.
 
 ## References index
@@ -84,12 +89,12 @@ Load this body first; open references on demand.
   + TUI, or web + desktop) follows the `dev-rust-gpui-work-on`
   dual-surface discipline: same core, same factored operations,
   a parity battery.
-- **Wannier cell.** The port starts from a wannier cell / the engine
+- **Wannier cell.** The port starts from a wannier cell / ardor
   scaffold of the matching kind (web service, web app, desktop
   dual-surface, CLI), never from a blank layout; the cell's
   decision tree decides the surface framework before any module
   is ported. Frontend ports decide the rendering target
-  explicitly: native desktop (GPUI / egui), web via the project
+  explicitly: native desktop (GPUI / egui), web via the estate
   web surfaces (Dioxus / Leptos / Yew), or server-rendered from
   an Axum-class surface — the original's rendering model
   (SPA / SSR / SSG / template enhancement, per the tracker) is
@@ -132,7 +137,7 @@ it silently is how originals get lost.
    source's path with `sourceRoot` applied, embedded-content
    presence, byte and line counts, SHA-256). Files **with**
    maps: recover content with `recover_source_map_sources` —
-   that recovered source is the porting source.
+   that recovered source is the porting source of record.
    Files **without** maps: the census gives a structural census
    (shape, minified heuristic) and a bounded string-literal
    census (URL-like strings aggregated) plus one explicit
@@ -230,7 +235,7 @@ in the module, never carried as "known limitations".
    adversarial inputs (empty, oversized, unicode-edge,
    ordering, rapid/duplicate events). For a frontend, the
    oracle artefact is: rendered output (HTML / DOM state /
-   screenshots classed as fixture vs finished per project
+   screenshots classed as fixture vs finished per estate
    discipline), network requests emitted, storage state, and
    console output, hashed per case. For a server, request /
    response as in the Python skill's differential.
@@ -332,11 +337,11 @@ dispositions). The original tree is untouched throughout.
 
 ## Validation
 
-This skill is validated by the project adapt validation:
+This skill is validated by the estate adapt validation:
 gunsmith `adapt-verify` (adapt-check/1, AC-01…AC-10) run on
-the workstation against this skill's directory, with the verdict and the
-per-check lines filed in the task record
-(`records/`).
+primo against this skill's directory, with the verdict and the
+per-check lines filed in the lane record
+(`~/workspace/porting-skills-20261215/RECORD.md`).
 Discoverability is checked with `muse.skill_search` for
 "javascript to rust porting". The skill's own method is
 exercised by its Stage 4 differential requirement on every
@@ -358,3 +363,9 @@ used this skill, whatever it claims.
   for every class the port touches.
 - Close: full build + test + clippy clean; parity battery
   green where dual-surface; port record complete.
+
+## Outputs
+
+- Artefact: the ported Rust module in the core+surface shape, with the oracle differential against the original JS/TS, landed in the project tree the procedure names.
+- Verification: the differential test output against the original and the Tiger Style contract checklist result per module; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

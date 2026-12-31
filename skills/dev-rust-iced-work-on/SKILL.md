@@ -1,7 +1,7 @@
 ---
 name: dev-rust-iced-work-on
 description: >-
-  Work on Iced 0.14.0 desktop applications in the project shape: a
+  Work on Iced 0.14.0 desktop applications in the estate shape: a
   framework-free core crate holding the domain store, and a surface
   crate that alone pins iced at =0.14.0, owns the Elm-style
   new/update/view triplet wired through the documented
@@ -10,17 +10,22 @@ description: >-
   Covers the core types and entry points, the Task/Subscription
   model, the iced::Error startup-error model, the full feature
   graph (default features only), and checked procedures for
-  creating a desktop app from the the engine scaffold / wannier cell,
+  creating a desktop app from the ardor scaffold / wannier cell,
   adding a surface unit, and upgrading the pinned version. Use when
   writing or reviewing an Iced app, a Message enum, an update/view
   pair, or a headless GUI test. Trigger keywords: iced, Element,
   Message, Task, Subscription, iced_test, Simulator, desktop-app,
   Elm architecture.
+compatibility: >-
+  Requires cargo/rustc with iced pinned at =0.14.0 in the surface crate only, on Linux or Windows; headless tests drive update directly and through the iced_test Simulator — no display or GPU required.
+metadata:
+  origin_lane: rust-framework-templates-w3-iced-20261213
+  content_label: sfw
 ---
 
-# Iced — the project desktop-app shape (core/surface, headless-tested)
+# Iced — the estate desktop-app shape (core/surface, headless-tested)
 
-One job: every Iced surface in this project keeps the same shape
+One job: every Iced surface in this estate keeps the same shape
 — domain logic in a framework-free core crate that never names
 Iced, and all Iced contact (the state struct, the `Message` enum,
 `update`/`view`, the `iced::application` builder) in one surface
@@ -30,16 +35,17 @@ the app logic is exercised headlessly by driving `update` and the
 is one pinned-version event, never a treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W3 (the Iced pass; record:
-`records/`).
-Census : `records/`
-row 15 — Iced, version  **0.14.0**
+W3 (the Iced lane; record:
+`~/workspace/rust-framework-templates-20261212/W3-Iced-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 15 — Iced, version of record **0.14.0**
 (`"max_stable_version": "0.14.0"`, crates.io API), licence `"MIT"`.
 Docs digested from official sources only (https://iced.rs,
-https://docs.rs/iced/latest/iced/ at 0.14.0, https://docs.iced.rs/iced_test)
+https://docs.rs/iced at 0.14.0, https://docs.iced.rs/iced_test)
 into `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/iced/desktop-app` (wannier repo)
-link-record id `fw-iced` (`catalogue/templates/fw-iced.json`) scaffold `~/app`.
+`cells/rust/templates/iced/desktop-app` (wannier repo), boudoir
+link-record id `fw-iced` (`catalogue/templates/fw-iced.json`),
+ardor scaffold `ardor/scaffolds/iced-desktop-app/`.
 
 ## References index
 
@@ -54,7 +60,7 @@ Load this body first; open references on demand.
   notes, and digest-level pitfalls — every claim cited to its
   official page (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pin:** `iced = "=0.14.0"` in the surface crate only, with
   **default features only** (the default set is `crisp`,
@@ -63,8 +69,8 @@ Load this body first; open references on demand.
   gates any API this shape uses). The headless test companion is
   pinned as a dev-dependency: `iced_test = "=0.14.0"` (MIT,
   crates.io record quoted in the digest). Edition 2024 in every
-  crate; `license = "Apache-2.0"` in every project package;
-  toolchain pin `rust-toolchain.toml` = project pin
+  crate; `license = "Apache-2.0"` in every estate package;
+  toolchain pin `rust-toolchain.toml` = estate pin
   nightly-2026-09-25.
 - **Workspace shape:** `iced-desktop-app/` — a Cargo workspace with
   `crates/<name>-core` (framework-free: a validated, bounded
@@ -93,7 +99,7 @@ Load this body first; open references on demand.
 
 ### Create a desktop app from the scaffold
 
-1. Copy `~/app` (or render the wannier
+1. Copy `ardor/scaffolds/iced-desktop-app/` (or render the wannier
    cell `cells/rust/templates/iced/desktop-app` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if the project needs its own names, keeping the `-core` /
@@ -108,7 +114,7 @@ Load this body first; open references on demand.
 4. Wire the entry point: `main.rs` calls
    `iced::application(App::new, App::update, App::view).run()`.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a surface unit (a new shown value or action)
@@ -176,7 +182,7 @@ Load this body first; open references on demand.
 - **`Simulator::find` with a substring** — the `&str` selector
   matches a widget by its exact text content, not a substring:
   `find("anvil")` fails against a row rendering `"#1 anvil"`
-  (proven in this task's build run 1, TEST_RC=101, 4/5 surface
+  (proven in this lane's build run 1, TEST_RC=101, 4/5 surface
   tests passing). Catch: select by the widget's full rendered
   text, or keep the value in its own `text` widget.
 - **`#![forbid(unsafe_code)]` kept in both crates** — Iced's
@@ -189,7 +195,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output. The test count includes the surface
   headless tests (direct `update` driving + `iced_test`
   `Simulator` assertions).
@@ -204,7 +210,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-iced` validates under its own
+- Boudoir: enrolment of `fw-iced` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "iced" returns
   `dev-rust-iced-work-on`.
+
+## Outputs
+
+- Artefact: the Iced change in the core+surface shape, with the surface crate alone pinning iced =0.14.0, landed in the project tree the procedure names.
+- Verification: cargo build/test output for both crates, including the update-driven and iced_test Simulator tests; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

@@ -1,9 +1,9 @@
 ---
 name: dev-rust-fullstack-build-apps
 description: >-
-  Build a full-stack Rust application end to end in the project shape:
+  Build a full-stack Rust application end to end in the estate shape:
   choose the framework surface, then wire API, frontend, data layer,
-  and tests as one route from day one. Composes the project framework
+  and tests as one route from day one. Composes the estate framework
   work-on skills (axum, actix, rocket, poem, salvo, warp; leptos,
   dioxus, yew, sycamore; iced, egui, gpui, relm4, slint, tauri; loco)
   with dev-rust-frameworks-choose, dev-rust-testing-write-tests, and
@@ -13,18 +13,21 @@ description: >-
   Rust app, Rust web service, API plus frontend, axum app, tauri app,
   loco app, scaffold Rust project.
 license: MIT
+compatibility: >-
+  Requires cargo/rustc and the estate framework work-on skills for the chosen surface (server, frontend, data layer). Runs on Linux first; scaffold and test gates run under the primo heavy broker where named.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Rust full-stack — one route from API to frontend
 
 One job: deliver a Rust application whose layers agree — the API
 contract, the frontend that calls it, the data layer under it, and
-the tests that prove all three — built in the project idiom, not as
+the tests that prove all three — built in the estate idiom, not as
 four separate projects glued together at the end.
 
-This is a capstone. It does not rproject framework detail: each
+This is a capstone. It does not restate framework detail: each
 framework's own work-on skill owns its idiom, versions, and
 headless test route. This skill owns the route between them.
 
@@ -77,7 +80,7 @@ headless test route. This skill owns the route between them.
    framework choice and its criteria are recorded, and any layer
    not built is named as a residual rather than implied done.
 
-## Project idiom
+## Estate idiom
 
 - Tiger Style throughout (`dev-rust-tiger-style-apply-tiger-style`):
   explicit contracts, bounded work (every list, queue, payload,
@@ -127,3 +130,9 @@ A gate that was not run is reported as not run, never as passed.
   copies drift silently. Catch: one shared contract crate.
 - **Unbounded anything at the boundary** — request bodies, result
   sets, retries. Catch: a named limit and a test at it and past it.
+
+## Outputs
+
+- Artefact: the full-stack app change wired across API, frontend, data layer and tests in the estate shape, landed in the project tree the procedure names.
+- Verification: the per-layer build/test output and the end-to-end route check named in the procedure; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

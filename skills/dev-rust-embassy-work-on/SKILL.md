@@ -1,7 +1,7 @@
 ---
 name: dev-rust-embassy-work-on
 description: >-
-  Work on Embassy embedded-task apps, project shape: framework-free
+  Work on Embassy embedded-task apps, estate shape: framework-free
   core crate (domain store) + surface crate alone pinning
   embassy-executor =0.10.0 (host route: platform-std +
   executor-thread), owning Executor bootstrap and #[task]
@@ -11,17 +11,22 @@ description: >-
   asserting on consumer's report over mpsc bridge. Covers
   executor/platform model (exactly one platform; no arch-std feature
   in 0.10.0), task/Spawner model, feature graph, checked procedures
-  for creating an embedded-task app from the engine scaffold / wannier
+  for creating an embedded-task app from ardor scaffold / wannier
   cell, adding a task, upgrading pinned crate set. Use:
   writing/reviewing an Embassy app, embassy-executor Executor, #[task]
   function, or embassy-sync / embassy-time surface. Trigger keywords:
   embassy, embassy-executor, embassy-sync, embassy-time, Executor,
   Spawner, task macro, platform-std, embedded, embedded-task.
+compatibility: >-
+  Requires cargo/rustc with embassy-executor =0.10.0, embassy-sync =0.9.0 and embassy-time =0.5.2 as pinned; host route is platform-std on Linux. No embedded hardware is required — the executor runs on a std thread in tests.
+metadata:
+  origin_lane: rust-framework-templates-w4-embassy-20261213
+  content_label: sfw
 ---
 
-# Embassy — the project embedded-task shape (core/surface, host-tested)
+# Embassy — the estate embedded-task shape (core/surface, host-tested)
 
-One job: every Embassy surface in this project keeps the same shape —
+One job: every Embassy surface in this estate keeps the same shape —
 domain logic in a framework-free core crate that never names Embassy,
 and all Embassy contact (the `Executor` bootstrap, the `#[task]`
 functions, the `embassy-sync` statics, the `embassy-time` pacing) in
@@ -31,18 +36,19 @@ executor's std platform in plain `cargo test`, and an Embassy upgrade
 is one pinned-set event, never a treasure hunt.
 
 Authored 2026-12-13 by the Rust framework templates programme, wave
-W4 (the Embassy pass; record:
-`records/`).
-Census : `records/`
-row 24 — Embassy, crate  `embassy-executor`, version of
+W4 (the Embassy lane; record:
+`~/workspace/rust-framework-templates-20261212/W4-Embassy-RECORD.md`).
+Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
+row 24 — Embassy, crate of record `embassy-executor`, version of
 record **0.10.0** (`"max_stable_version": "0.10.0"`, crates.io API),
 licence `"MIT OR Apache-2.0"`. Docs digested from official sources
-only (https://docs.embassy.dev/embassy-executor/0.10.0/cortex-m/index.html,
-https://docs.rs/embassy-executor/latest/embassy_executor/ at 0.10.0, https://docs.rs/embassy-sync/latest/embassy_sync/
-at 0.9.0, https://docs.rs/embassy-time/latest/embassy_time/ at 0.5.2) into
+only (https://docs.embassy.dev/embassy-executor,
+https://docs.rs/embassy-executor at 0.10.0, https://docs.rs/embassy-sync
+at 0.9.0, https://docs.rs/embassy-time at 0.5.2) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
-`cells/rust/templates/embassy/embedded-task` (wannier repo)
-link-record id `fw-embassy` (`catalogue/templates/fw-embassy.json`) scaffold `~/app`.
+`cells/rust/templates/embassy/embedded-task` (wannier repo), boudoir
+link-record id `fw-embassy` (`catalogue/templates/fw-embassy.json`),
+ardor scaffold `ardor/scaffolds/embassy-embedded-task/`.
 
 ## References index
 
@@ -58,7 +64,7 @@ Load this body first; open references on demand.
   digest-level pitfalls — every claim cited to its official page
   (URL + section).
 
-## The shape 
+## The shape of record
 
 - **Pins (surface crate only):** `embassy-executor = "=0.10.0"` with
   features `["platform-std", "executor-thread"]` (the documented
@@ -67,7 +73,7 @@ Load this body first; open references on demand.
   and `embassy-time = "=0.5.2"` with feature `std` (the std time
   driver) — each cited to its crates.io record in the crate doc and
   README. Edition 2024 in every crate; `license = "Apache-2.0"` in
-  every project package; toolchain pin `rust-toolchain.toml` = project
+  every estate package; toolchain pin `rust-toolchain.toml` = estate
   pin nightly-2026-09-25.
 - **Workspace shape:** `embassy-embedded-task/` — a Cargo workspace
   with `crates/<name>-core` (framework-free: a validated, bounded
@@ -98,7 +104,7 @@ Load this body first; open references on demand.
 
 ### Create an embedded-task app from the scaffold
 
-1. Copy `~/app` (or render the
+1. Copy `ardor/scaffolds/embassy-embedded-task/` (or render the
    wannier cell `cells/rust/templates/embassy/embedded-task` with
    `wannier copy --defaults`) to the new project's home; rename the
    crates if the project needs its own names, keeping the `-core` /
@@ -115,7 +121,7 @@ Load this body first; open references on demand.
    calls `executor.run(..)`; a target deployment replaces the
    `platform-std` feature with its HAL platform and keeps the tasks.
 5. Run the full gate: `cargo build --locked` + `cargo test --locked`
-   for both crates (on the workstation: under the heavy broker, cargo/test
+   for both crates (on primo: under the heavy broker, cargo/test
    class, declared peak 12 GiB).
 
 ### Add a task (a new surface unit)
@@ -194,7 +200,7 @@ Load this body first; open references on demand.
 ## Gate list
 
 - Scaffold: `cargo build --locked` + `cargo test --locked` (both
-  crates) under the the workstation heavy broker, declared peak 12 GiB;
+  crates) under the primo heavy broker, declared peak 12 GiB;
   verdicts from in-log output. The test count includes the surface
   host test running the real executor via `platform-std`.
 - Core purity: grep of the core crate's `Cargo.toml`
@@ -208,7 +214,13 @@ Load this body first; open references on demand.
   full `cargo test`, `wannier verify <rendered-dst> --json` on a
   fresh `wannier copy --defaults` render; freeze must-fail control
   TRIPPED.
-- the tool: enrolment of `fw-embassy` validates under its own
+- Boudoir: enrolment of `fw-embassy` validates under boudoir's own
   catalogue law; wrong-hash refusal control on a scratch copy.
 - Discoverability: `muse.skill_search` for "embassy" returns
   `dev-rust-embassy-work-on`.
+
+## Outputs
+
+- Artefact: the Embassy change in the core+surface shape, with the surface crate alone pinning the embassy crates, landed in the project tree the procedure names.
+- Verification: cargo build/test output for both crates, including the headless executor run asserting on the consumer report; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

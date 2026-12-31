@@ -3,8 +3,11 @@ name: dev-rust-egui-build-apps
 description: >-
   Build an egui application in Rust with eframe: an immediate-mode native GUI compiled for Windows, Linux x86_64 and Linux aarch64, plus an Android build through eframe's android-activity backends and cargo-ndk packaging, with the route's experimental edges stated. Covers cargo scaffold from the eframe model, the App ui loop, persistence, cross-compilation, Android APK building with cargo-apk and signing, and the bounded gate. Use when scaffolding, extending, packaging or cross-compiling an egui app. Trigger keywords: egui, eframe, immediate mode GUI, cargo-ndk, android-activity, Rust native GUI.
 license: MIT
+compatibility: >-
+  Requires cargo/rustc (edition 2024) on Linux or Windows; Android route additionally requires the Android SDK/NDK, cargo-apk and apksigner. Builds run under the primo heavy broker where the estate gate names it.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # egui + eframe — a native immediate-mode GUI, desktop and phone
@@ -84,7 +87,7 @@ fn main() -> eframe::Result<()> {
 }
 ```
 
-Rules: `ui()` draws and dispatches only; rules live in `logic.rs` with no `egui` imports so `cargo test` covers them without a display. Repaint is requested explicitly (`ctx.request_repaint()` / `request_repaint_after`) — an app that repaints unconditionally burns CPU and fails the project's bounded-work standard. All sizes, counts and retry budgets are named `*_MAX` constants.
+Rules: `ui()` draws and dispatches only; rules live in `logic.rs` with no `egui` imports so `cargo test` covers them without a display. Repaint is requested explicitly (`ctx.request_repaint()` / `request_repaint_after`) — an app that repaints unconditionally burns CPU and fails the estate's bounded-work standard. All sizes, counts and retry budgets are named `*_MAX` constants.
 
 ## Build, run and test loop
 
@@ -162,16 +165,16 @@ cargo install --locked cargo-apk
 cargo apk build --lib --release   # APK under target/release/apk/
 ```
 
-Release signing is configured under `[package.metadata.android.signing.release]` in `Cargo.toml`; its passwords come from the `CARGO_APK_RELEASE_KEYSTORE_PASSWORD` / `CARGO_APK_RELEASE_KEY_PASSWORD` environment variables (project password store at build time), never from committed files, and the produced APK is verified with `apksigner verify`. The named alternative for a hand-rolled Gradle project: `cargo ndk -t arm64-v8a -t armeabi-v7a build --release --lib` (cargo-ndk) builds the same cdylib into the project's `jniLibs`, and the project's own Gradle step assembles and signs the APK. Traps: enabling an android-activity feature in the desktop build (gate it by target, as above); `main` vs the Android entry symbol mismatch (there is no `main` on Android — `android_main` is the entry); soft-keyboard and inset handling absent by default — build them or scope them out, in writing.
+Release signing is configured under `[package.metadata.android.signing.release]` in `Cargo.toml`; its passwords come from the `CARGO_APK_RELEASE_KEYSTORE_PASSWORD` / `CARGO_APK_RELEASE_KEY_PASSWORD` environment variables (estate password store at build time), never from committed files, and the produced APK is verified with `apksigner verify`. The named alternative for a hand-rolled Gradle project: `cargo ndk -t arm64-v8a -t armeabi-v7a build --release --lib` (cargo-ndk) builds the same cdylib into the project's `jniLibs`, and the project's own Gradle step assembles and signs the APK. Traps: enabling an android-activity feature in the desktop build (gate it by target, as above); `main` vs the Android entry symbol mismatch (there is no `main` on Android — `android_main` is the entry); soft-keyboard and inset handling absent by default — build them or scope them out, in writing.
 
-## Project defaults
+## Estate defaults
 
-- Code standard: `dev-rust-tiger-style-apply-tiger-style` (Tiger Style: safety first, explicit contracts, named `*_MAX` bounds on loops, queues, retries and payloads, no hidden behaviour). This skill composes it; it does not rproject it.
+- Code standard: `dev-rust-tiger-style-apply-tiger-style` (Tiger Style: safety first, explicit contracts, named `*_MAX` bounds on loops, queues, retries and payloads, no hidden behaviour). This skill composes it; it does not restate it.
 - Minimal change (ponytail, SK-0664): the smallest scaffold and the fewest dependencies that build the named app. No speculative abstraction, no plugin or crate added for a feature the brief does not name.
 - Compose the sibling family, do not duplicate it: `dev-rust-fullstack-build-apps` for the general Rust app shape, `dev-rust-testing-write-tests` for the test idiom, and the framework's own `dev-rust-*-work-on` skill for day-to-day framework work.
 - Toolchain: Rust edition 2024 in every generated `Cargo.toml` (`edition = "2024"`, workspace values inherited via `*.workspace = true` where a workspace exists). Pin the toolchain in `rust-toolchain.toml` when the brief needs reproducibility; add targets with `rustup target add`, never by hand-editing sysroots.
 - Python interop, only when the brief names it: `uv` for Python environments and `maturin` for Rust-to-Python bindings. Neither is a default dependency of a pure Rust app.
-- Nix: where the project pins a toolchain or a system library (WebKitGTK, OpenSSL, Android SDK/NDK), a Nix flake in the *app* repo — never inside this skill — is the pinning route; the skill names the packages, the flake is the app's own file.
+- Nix: where the estate pins a toolchain or a system library (WebKitGTK, OpenSSL, Android SDK/NDK), a Nix flake in the *app* repo — never inside this skill — is the pinning route; the skill names the packages, the flake is the app's own file.
 - Tests from day one, half validation and half adversarial, wired into the gate below. A platform with no test run is reported untested, not passing.
 
 ## Gate
@@ -198,3 +201,9 @@ The Android claim requires the packaged, signed APK — a compiled `.so` alone i
 ## Dynamic tool loading
 
 Default surface: shell, editor, cargo, rustup. cargo-xwin loads only for the Windows-from-Linux route; cargo-apk (or cargo-ndk for the Gradle route) and the Android SDK/NDK load only for Android builds.
+
+## Outputs
+
+- Artefact: the egui app scaffold, its platform builds and the signed Android APK, landed in the project tree the procedure names.
+- Verification: cargo build/test output per target and, for Android, the apksigner verification of the packaged APK; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.

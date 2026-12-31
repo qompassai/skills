@@ -1,8 +1,8 @@
 ---
 name: dev-rust-frameworks-choose
 description: >-
-  Choose the project framework surface for a new Rust build and start it in
-  the project shape: a decision table over the 25 code-frameworks skills
+  Choose the estate framework surface for a new Rust build and start it in
+  the estate shape: a decision table over the 25 code-frameworks skills
   (axum, actix, loco, rocket, poem, warp, salvo; leptos, dioxus, yew,
   sycamore; slint, egui, iced, tauri, relm4, gpui; ratatui; bevy, fyrox,
   macroquad; clap; uniffi; embassy, rtic), selection criteria in stated
@@ -13,13 +13,19 @@ description: >-
   "what should this be written in", "make a tool that…" — or when two
   framework skills both seem to fit and the choice needs criteria, not
   taste.
+compatibility: >-
+  Requires only the estate skill set (the 25 code-frameworks skills) and cargo/rustc for the scaffold gate that follows a choice. No framework is installed by the choice itself; runs on any estate host.
+metadata:
+  origin_lane: skills-pilot-b-20261216
+  content_label: sfw
+  category: code-frameworks
 ---
 
 # Framework Chooser — which surface for this job
 
 ## 1. Plain-English version
 
-The project has one skill per framework surface, all written in the same
+The estate has one skill per framework surface, all written in the same
 core+surface shape. That is a strength once the right one is picked and a
 trap before: twenty-five parallel descriptions, most of them containing
 the words "web service" or "desktop app", cannot select among themselves.
@@ -27,7 +33,7 @@ This skill is the selection. You state the job, walk the decision table
 in §3 in the stated order, land on exactly one member skill, and start
 the build through that member's own checked procedure. "Done" means the
 choice is recorded with the criteria that made it, the scaffold exists in
-the project shape, and the member's headless test route runs green.
+the estate shape, and the member's headless test route runs green.
 
 If the user or the existing code already names the framework, do not use
 this chooser — go straight to the member skill. The chooser exists for
@@ -36,15 +42,15 @@ the moment before a framework is named.
 ## 2. Parameters
 
 Set these from the request before opening the table; each has the
-example the project last used.
+example the estate last used.
 
 | parameter | what it is | example |
 |---|---|---|
 | JOB | the artefact being started, in the user's words | "a small service that grades submissions" |
 | TARGET | where it runs: server process / browser / desktop window / terminal / game loop / microcontroller / inside another language's process | server process |
-| STACK_NEIGHBOURS | the project surfaces this one must agree with (same site, same collection, same repo family) | qompass.ai → leptos gravity |
+| STACK_NEIGHBOURS | the estate surfaces this one must agree with (same site, same fleet, same repo family) | qompass.ai → leptos gravity |
 | WEIGHT | full-stack (DB + auth + jobs in scope) vs the lightest surface that covers the job | lightest |
-| HOST_RULE | any host ruling or engine doctrine that constrains the pick (Fyrox host titles, ~/app native-tooling doctrine) | none |
+| HOST_RULE | any host ruling or engine doctrine that constrains the pick (Fyrox host titles, torogao/lumen native-tooling doctrine) | none |
 
 ## 3. Decision table
 
@@ -55,7 +61,7 @@ decides.
    never by preference: server process → web services; browser → web
    frontends; desktop window → native UI; terminal → TUI; game loop →
    games; microcontroller → embedded; another language's process → FFI.
-2. **Incumbent gravity.** If STACK_NEIGHBOURS names a surface the project
+2. **Incumbent gravity.** If STACK_NEIGHBOURS names a surface the estate
    already runs (qompass.ai is leptos; the MCP-era services are axum /
    actix), match it unless a named constraint forbids it. A second
    framework for the same job is a defect, not variety.
@@ -92,7 +98,7 @@ decides.
 
 | job shape | choose | pin |
 |---|---|---|
-| the project game face; declarative .slint UI | `dev-rust-slint-work-on` | slint =1.19.1 |
+| the estate game face; declarative .slint UI | `dev-rust-slint-work-on` | slint =1.19.1 |
 | immediate-mode tool UI; fastest surface to stand up | `dev-rust-egui-work-on` | egui =0.38.0 (via eframe) |
 | Elm-architecture desktop app (new/update/view) | `dev-rust-iced-work-on` | iced =0.14.0 |
 | web frontend shipped in a desktop window (webview) | `dev-rust-tauri-work-on` | tauri =2.13.1 |
@@ -124,9 +130,9 @@ the member skill, named, never dropped.
    the version in §3 / the member skill. A different version is an
    upgrade act under the member skill's own procedure, not a scaffold
    choice.
-3. **Project shape.** Framework-free core crate (domain logic, typed
+3. **Estate shape.** Framework-free core crate (domain logic, typed
    errors, no framework names); the surface crate alone depends on the
-   framework. Scaffold from the the engine scaffold / wannier cell per the
+   framework. Scaffold from the ardor scaffold / wannier cell per the
    member skill's checked creation procedure.
 4. **Headless test route green.** The member skill's documented
    headless route (oneshot / SSR render / Context::run_ui / counted
@@ -161,16 +167,16 @@ only to *compare* at gate 1, and say so.
   real-time).
 
 Neighbouring families this chooser does **not** route: MCP servers
-(`an external guide`, ops), game production process (the engine and
-the studio skills, game-production), and engine work in ~/app
+(`ai-mcp-mcp-skill-async-run-lifecycle`, fleet-ops), game production process (ardor and
+the studio skills, game-production), and engine work in torogao/lumen
 themselves — those are not framework surfaces and are never chosen here.
 
 ## 6. Exit conditions
 
 The task ends when: the selection is recorded with its deciding
-criterion; the scaffold exists in the project shape at the member's
+criterion; the scaffold exists in the estate shape at the member's
 pinned version; and the member's headless test route passes. The
-record that seals it is the build's own pass record, which cites this
+record that seals it is the build's own lane record, which cites this
 chooser and the gate-1 line.
 
 Non-exits: a compiling scaffold with no test route run; a pick made by
@@ -186,3 +192,9 @@ member's pin (the member skill governs; report the drift), and
 full-stack weight chosen for a lightest-shape job. This section is the
 pointer; per-framework failure modes live in the member skills
 themselves and are not duplicated here.
+
+## Outputs
+
+- Artefact: the framework choice record: the surface chosen, the criteria applied in order, and the sibling skill that takes the work next, landed in the project tree the procedure names.
+- Verification: the decision-table row exercised and the scaffold gate result for the chosen surface; a change without that output on the record is not done.
+- Failure output: the failing gate's log excerpt and the named pitfall or failure-catalogue entry it matches, reported before any retry.
