@@ -3,8 +3,10 @@ name: dev-cpp-drogon-build-webapps
 description: >-
   Build a web application or HTTP/WebSocket API server in C++ with the Drogon framework: drogon_ctl project scaffolding, controllers and filters, a models layer with parameterised data access, config.json discipline, drogon_test cases under CTest, and an ASan/UBSan gate build with a live curl health check. Covers Linux x86_64 native deployment, Linux aarch64 cross-compilation with a CMake toolchain file and sysroot-built dependencies, Windows via MSVC and Conan, and states that Android is not a Drogon target, naming the Qt and NDK client skills instead. Use when scaffolding, extending, testing or cross-compiling a Drogon service. Trigger keywords: Drogon, drogon_ctl, C++ web framework, HTTP controller, filter, drogon_test, Conan Windows, aarch64 toolchain.
 license: MIT
+compatibility: Requires a C++ toolchain and CMake, Drogon built from source at the pinned tag (v1.8.7, submodules on) with only the named database backend ON, drogon_ctl, and a real test database of the same engine as production for the database layer's tests.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # Drogon in C++ — web application and API servers
@@ -119,7 +121,7 @@ the app serves HTML; an API-only app has none and says so.
   injection-shaped strings into every parameter, wrong-method
   and unknown-path requests).
 
-## Project defaults
+## Estate defaults
 
 - **Tiger Style, C/C++ profiles.** Follow `dev-cpp-tiger-style-apply-tiger-style`
   for the code standard: bounded loops and buffers with named
@@ -135,8 +137,8 @@ the app serves HTML; an API-only app has none and says so.
   feature lands with its tests in the same change, wired through
   CTest (`ctest --output-on-failure`) or the framework's test runner
   named below. Compose `dev-cpp-testing-write-tests` and
-  `dev-cpp-fullstack-build-apps`; this skill does not rproject them.
-- **Toolchains pinned.** Where the project pins a toolchain, pin it in
+  `dev-cpp-fullstack-build-apps`; this skill does not restate them.
+- **Toolchains pinned.** Where the estate pins a toolchain, pin it in
   the project (Nix flake at the project root, a Meson native/cross
   file, or a CMake toolchain file in the repo) — never rely on
   whatever compiler happens to be on `PATH`. No Docker, no paid
@@ -149,9 +151,9 @@ the sanitizer gate earns its keep. Release builds are a
 separate directory with the sanitizers off, built only after
 the gate passes.
 
-Note the project divergence from Drogon's own docs: the
+Note the estate divergence from Drogon's own docs: the
 upstream Docker route is not used here (no Docker in the
-project). Build Drogon and its dependencies natively or with
+estate). Build Drogon and its dependencies natively or with
 Conan, per platform below.
 
 ## Cross-compilation and deployment per platform
@@ -225,3 +227,17 @@ Report each result from the run.
   binary is not an Android artefact. Catch: the platform
   table; ship a client skill's app against this API.
 
+## Guardrails
+
+- Preconditions: Drogon's Dependencies section has been read before scaffolding, and exactly the one backend the project's db parameter names is turned ON — the other three stay OFF so no unused cascade enters the build.
+- Forbidden: handlers building SQL strings (database access lives behind the models layer or an explicit repository module); cross-cutting checks copied into handlers instead of filters; secrets committed in config.json; presenting a server binary as an Android app.
+- Stop conditions: the pinned Drogon build fails, the database layer can only be tested against a mock that cannot fail the way SQL fails, or a gate test reports — that leg stops and is reported untested or failing, never passed.
+- Owner-escalation acts: choosing the production database engine, provisioning production credentials, and any deployment are the Owner's acts; this skill builds and tests the service inside the pinned route.
+
+## Outputs
+
+- Artefacts: the Drogon service: the built binary with its config.json, controllers, filters, models and views per the scaffold layout, plus the test evidence.
+- Homes: the drogon_ctl project tree (main.cc, config.json, controllers/, filters/, models/, views/, plugins/, tests/); gate evidence in the calling lane's record.
+- Formats: CMake build against the source-built Drogon's DrogonConfig.cmake; drogon_test cases registered with CTest plus plain CTest unit tests for handler logic.
+- Verification: the build compiles, the drogon_test/CTest suite passes with the half-validation / half-adversarial split exercised, and the running binary answers the exercised endpoints as reported from the run.
+- Failure output: the leg that could not run named with its cause — an untested database layer reported as untested, a failing endpoint named — never a service described as verified on compilation alone.

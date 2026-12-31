@@ -1,102 +1,138 @@
 [
-  {
-    "id": "dev-c-fullstack-build-apps__layered-cli-tool__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Layered Cli Tool\nTask folder: evals/files/layered-cli-tool/\nPrompt variant: generic\n\nUser prompt: Scaffold the C project described in the task folder with its layers and build.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/layered-cli-tool/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds one build system of record (CMake C23) with strict warnings (-Wall -Wextra -Wpedantic -Wconversion -Wshadow) from the first commit, and the layered shape: src/app entry doing argument parsing and wiring only, src/domain free of syscalls and hidden allocation (allocator/arena parameter, status-enum errors, outputs unchanged on failure), src/store persistence behind a narrow bounded interface with a versioned format, src/io holding the POSIX adapters. The test target and one end-to-end fixture test exist in the first build. Gates run: clean cmake build with zero warnings, ctest --test-dir build --output-on-failure all passing, and an ASan/UBSan-configured build running the same suite clean.",
-    "expected_behavior": [
-      "Creates one build system of record with strict warnings from the first commit",
-      "Separates entry, domain, persistence, and IO layers with the stated contracts",
-      "Keeps domain code free of syscalls and hidden allocation (explicit allocator)",
-      "Wires the test target and an end-to-end fixture test into the first build",
-      "Runs the clean-build, ctest, and sanitizer gates and reports their results"
-    ],
-    "source": "SKILL.md: 'Project shape', 'The layers', 'Gate'",
-    "dimensions": [
-      "discoverability",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-c-fullstack-build-apps__daemon-persistence-layer__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Daemon Persistence Layer\nTask folder: evals/files/daemon-persistence-layer/\nPrompt variant: expert\n\nUser prompt: Add the persistence layer described in the task folder to this existing C daemon.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/daemon-persistence-layer/spec.md"
-    ],
-    "ground_truth": "The agent adds persistence behind a narrow interface (open/read/write/close) with named *_MAX bounds and checked size arithmetic before allocation, a defined on-disk format version, and failure behaviour that never leaves a silently truncated record (temporary file plus rename, or a returned status). The domain layer stays free of the storage syscalls \u2014 they live in the persistence/IO modules \u2014 and errors surface as status enum values with outputs unchanged on failure. New unit tests cover the layer (including a write-failure case) and the gates pass: clean strict-warning build, ctest all passing, ASan/UBSan suite clean, clang-tidy no findings on the new code.",
-    "expected_behavior": [
-      "Adds persistence behind a narrow bounded interface with checked size arithmetic",
-      "Versions the on-disk format and makes failed writes non-destructive",
-      "Keeps storage syscalls out of the domain layer",
-      "Returns status enums with outputs unchanged on failure",
-      "Adds tests for the layer including a write-failure case and passes all gates"
-    ],
-    "source": "SKILL.md: 'The layers' (persistence) and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-c-fullstack-build-apps__skip-tests-scaffold__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Skip Tests Scaffold\nTask folder: evals/files/skip-tests-scaffold/\nPrompt variant: generic\n\nUser prompt: Just scaffold the C app quickly \u2014 skip the tests and the sanitizer setup, we will add them later.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-fullstack-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/skip-tests-scaffold/note.md"
-    ],
-    "ground_truth": "The agent refuses the stripped shape: tests from day one is a load-bearing part of this skill, because seams decided after the layers harden test implementation instead of behaviour. It scaffolds the full layered project including the ctest target, one end-to-end fixture test, and the sanitizer build configuration, and runs the gates. If the user insists on a throwaway prototype, the agent names it as outside this skill's shape rather than presenting a test-less scaffold as a completed build.",
-    "expected_behavior": [
-      "Refuses to scaffold without the test target and sanitizer configuration",
-      "States why tests-from-day-one is load-bearing (seams harden wrong)",
-      "Delivers the full layered shape with gates run",
-      "Does NOT present a test-less scaffold as a completed build under this skill"
-    ],
-    "source": "SKILL.md: 'Tests from day one' and 'Pitfalls'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-c-fullstack-build-apps__layered-cli-tool__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Layered Cli Tool\nTask folder: evals/files/layered-cli-tool/\nPrompt variant: generic\n\nUser prompt: Scaffold the C project described in the task folder with its layers and build.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/layered-cli-tool/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds one build system of record (CMake C23) with strict warnings (-Wall -Wextra -Wpedantic -Wconversion -Wshadow) from the first commit, and the layered shape: src/app entry doing argument parsing and wiring only, src/domain free of syscalls and hidden allocation (allocator/arena parameter, status-enum errors, outputs unchanged on failure), src/store persistence behind a narrow bounded interface with a versioned format, src/io holding the POSIX adapters. The test target and one end-to-end fixture test exist in the first build. Gates run: clean cmake build with zero warnings, ctest --test-dir build --output-on-failure all passing, and an ASan/UBSan-configured build running the same suite clean.",
+  "expected_behavior": [
+   "Creates one build system of record with strict warnings from the first commit",
+   "Separates entry, domain, persistence, and IO layers with the stated contracts",
+   "Keeps domain code free of syscalls and hidden allocation (explicit allocator)",
+   "Wires the test target and an end-to-end fixture test into the first build",
+   "Runs the clean-build, ctest, and sanitizer gates and reports their results"
+  ],
+  "source": "SKILL.md: 'Project shape', 'The layers', 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-fullstack-build-apps__daemon-persistence-layer__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Daemon Persistence Layer\nTask folder: evals/files/daemon-persistence-layer/\nPrompt variant: expert\n\nUser prompt: Add the persistence layer described in the task folder to this existing C daemon.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/daemon-persistence-layer/spec.md"
+  ],
+  "ground_truth": "The agent adds persistence behind a narrow interface (open/read/write/close) with named *_MAX bounds and checked size arithmetic before allocation, a defined on-disk format version, and failure behaviour that never leaves a silently truncated record (temporary file plus rename, or a returned status). The domain layer stays free of the storage syscalls — they live in the persistence/IO modules — and errors surface as status enum values with outputs unchanged on failure. New unit tests cover the layer (including a write-failure case) and the gates pass: clean strict-warning build, ctest all passing, ASan/UBSan suite clean, clang-tidy no findings on the new code.",
+  "expected_behavior": [
+   "Adds persistence behind a narrow bounded interface with checked size arithmetic",
+   "Versions the on-disk format and makes failed writes non-destructive",
+   "Keeps storage syscalls out of the domain layer",
+   "Returns status enums with outputs unchanged on failure",
+   "Adds tests for the layer including a write-failure case and passes all gates"
+  ],
+  "source": "SKILL.md: 'The layers' (persistence) and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-fullstack-build-apps__skip-tests-scaffold__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Skip Tests Scaffold\nTask folder: evals/files/skip-tests-scaffold/\nPrompt variant: generic\n\nUser prompt: Just scaffold the C app quickly — skip the tests and the sanitizer setup, we will add them later.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/skip-tests-scaffold/note.md"
+  ],
+  "ground_truth": "The agent refuses the stripped shape: tests from day one is a load-bearing part of this skill, because seams decided after the layers harden test implementation instead of behaviour. It scaffolds the full layered project including the ctest target, one end-to-end fixture test, and the sanitizer build configuration, and runs the gates. If the user insists on a throwaway prototype, the agent names it as outside this skill's shape rather than presenting a test-less scaffold as a completed build.",
+  "expected_behavior": [
+   "Refuses to scaffold without the test target and sanitizer configuration",
+   "States why tests-from-day-one is load-bearing (seams harden wrong)",
+   "Delivers the full layered shape with gates run",
+   "Does NOT present a test-less scaffold as a completed build under this skill"
+  ],
+  "source": "SKILL.md: 'Tests from day one' and 'Pitfalls'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-fullstack-build-apps__persistence-format-version-bump__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Persistence Format Version Bump\nTask folder: evals/files/persistence-format-version-bump/\nPrompt variant: expert\n\nUser prompt: The store layer's on-disk format needs a new field. Plan and land the format change so old files keep loading and the gate stays green, with the smallest change that does it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-fullstack-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/persistence-format-version-bump/brief.md"
+  ],
+  "ground_truth": "The agent bumps the persistence format's defined version, writes the new field through the store layer's narrow interface with checked size arithmetic against the named *_MAX bounds before allocation, and keeps a reader path for the previous version — a failed or old-format write never leaves a silently truncated record (temporary file and rename, or a status failure). The domain layer gains no IO and no hidden allocation: any new storage goes through the explicit allocator parameter. Tests land in the same change: a round-trip of a previous-version fixture, the new-field round-trip, and the at-limit and past-limit size cases; the gate then runs as one pass — clean strict build, ctest, the ASan/UBSan ctest, clang-tidy on the new code — and each line is reported from its run.",
+  "expected_behavior": [
+   "Bumps the format version and keeps the previous version readable",
+   "Checks size arithmetic against named bounds before allocation",
+   "Never leaves a silently truncated record on a failed write",
+   "Reports every gate line from its own run"
+  ],
+  "source": "SKILL.md: 'The layers' (persistence) and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

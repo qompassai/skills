@@ -3,8 +3,10 @@ name: dev-cpp-android-ndk-build-apps
 description: >-
   Build a real Android phone app in C++ with the Android NDK and no framework: NativeActivity or a JNI-hosting activity, ANativeWindow rendering with Vulkan or OpenGL ES, the NDK's android.toolchain.cmake with explicit ANDROID_ABI, ANDROID_PLATFORM and ANDROID_STL, Gradle externalNativeBuild packaging, and release signing verified with apksigner. States plainly that Linux x86_64 and aarch64 are build-host roles only and Windows is not a target. Covers host CTest unit tests under sanitizers, on-device native tests via adb, an adb-driven lifecycle smoke suite, and traps such as API-level drift and 16 KB page alignment. Use when scaffolding, extending, testing or packaging a native NDK app. Trigger keywords: Android NDK, NativeActivity, ANativeWindow, android.toolchain.cmake, ANDROID_ABI, JNI, native_app_glue, apksigner.
 license: MIT
+compatibility: Requires a Linux build host, the pinned Android NDK (its android.toolchain.cmake, ANDROID_ABI, ANDROID_PLATFORM and ANDROID_STL named in the project), Gradle with externalNativeBuild, adb, and apksigner with the release keystore for signed artefacts.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # Android NDK in C++ — native Android apps without a framework
@@ -23,7 +25,7 @@ place the app runs.
 
 | Platform | Supported? | Artefact | Honesty label |
 |---|---|---|---|
-| Windows 11 | **No** | — | Not a target and not this skill's build host. The app runs only on Android; the project NDK route builds on Linux. (An upstream Windows NDK host package exists; it is outside this skill's route and is not taught here.) |
+| Windows 11 | **No** | — | Not a target and not this skill's build host. The app runs only on Android; the estate NDK route builds on Linux. (An upstream Windows NDK host package exists; it is outside this skill's route and is not taught here.) |
 | Linux x86_64 | Build host only | The host that runs the NDK Clang, CMake/Gradle and `adb` | **Build-host role, stated plainly:** no Linux version of the app exists. This cell is where the APK is made, not where it runs |
 | Linux aarch64 | Build host only | Same host role on an aarch64 machine, using the NDK's aarch64 Linux host toolchain where the pinned NDK provides one | Build-host role, same honesty label; if the pinned NDK ships no aarch64 host tools, the host is x86_64 and this cell is not claimed |
 | Android | Yes | Signed APK (device) / signed AAB (Play), per ABI (`arm64-v8a` for phones), native `.so` inside | Real native app: your C++ is the application, loaded by the activity. `NativeActivity` gives a fully native app; a JNI-behind-Kotlin app is equally native in its logic and is the route when platform APIs demand it |
@@ -88,7 +90,7 @@ in `gradle.properties`/project docs — the NDK is the toolchain.
   pause during a write, low-memory kill, malformed saved
   state rejected instead of trusted).
 
-## Project defaults
+## Estate defaults
 
 - **Tiger Style, C/C++ profiles.** Follow `dev-cpp-tiger-style-apply-tiger-style`
   for the code standard: bounded loops and buffers with named
@@ -104,8 +106,8 @@ in `gradle.properties`/project docs — the NDK is the toolchain.
   feature lands with its tests in the same change, wired through
   CTest (`ctest --output-on-failure`) or the framework's test runner
   named below. Compose `dev-cpp-testing-write-tests` and
-  `dev-cpp-fullstack-build-apps`; this skill does not rproject them.
-- **Toolchains pinned.** Where the project pins a toolchain, pin it in
+  `dev-cpp-fullstack-build-apps`; this skill does not restate them.
+- **Toolchains pinned.** Where the estate pins a toolchain, pin it in
   the project (Nix flake at the project root, a Meson native/cross
   file, or a CMake toolchain file in the repo) — never rely on
   whatever compiler happens to be on `PATH`. No Docker, no paid
@@ -191,3 +193,17 @@ gate does not pass on packaging alone.
 - **No symbols kept** — Catch: unstripped `.so` files are
   archived per release beside the artefact they came from.
 
+## Guardrails
+
+- Preconditions: the platform table has been read first: Linux is a build host only, Windows is not a target, and the pinned NDK version and API level are named in the project before scaffolding.
+- Forbidden: claiming a Linux or Windows version of the app; an unpinned NDK or drifting API level; shipping an unsigned or apksigner-unverified artefact as a release.
+- Stop conditions: the pinned NDK ships no host tools for the build machine, the on-device tests cannot run (no device or emulator via adb), or signing verification fails — that leg stops and is reported not run or not signed, never passed over.
+- Owner-escalation acts: release signing credentials, Play submission, and accepting an ABI or API-level change are the Owner's acts; this skill builds and verifies inside the pinned route.
+
+## Outputs
+
+- Artefacts: the signed APK (device) or AAB (Play) per ABI with the native .so inside, plus the host and on-device test evidence.
+- Homes: the Android Gradle project with its native layer; artefacts at the project's build outputs; gate evidence in the calling lane's record.
+- Formats: Gradle externalNativeBuild over the NDK's android.toolchain.cmake; host CTest unit tests under sanitizers; the adb-driven lifecycle smoke suite on device or emulator.
+- Verification: apksigner verification of every signed artefact, host ctest clean under sanitizers, and the adb lifecycle smoke suite's recorded result per ABI claimed.
+- Failure output: the leg that could not run named with its cause — no device for the smoke suite, a failed signature check — never an APK described as verified on the build alone.

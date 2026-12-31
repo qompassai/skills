@@ -1,10 +1,12 @@
 ---
 name: dev-c-cross-build-apps
 description: >-
-  Cross-compile C applications with the two mechanisms that cover every project target: Meson cross files and CMake toolchain files. Gives the checked-in toolchain scaffold layout, the load-bearing sections of each file type, per-target setup for x86_64-w64-mingw32 Windows, aarch64-linux-gnu with sysroot and pkg-config discipline, and the Android NDK Clang route (API-levelled compiler names, android.toolchain.cmake, ANDROID_ABI and STL selection), plus artefact verification with file and readelf and the rule that cross tests need an executor or are reported not run. Use when adding a target, writing or fixing a cross or toolchain file, or diagnosing a cross build that linked host libraries. Trigger keywords: cross file, toolchain file, mingw-w64, aarch64-linux-gnu, sysroot, NDK clang, CMAKE_TOOLCHAIN_FILE.
+  Cross-compile C applications with the two mechanisms that cover every estate target: Meson cross files and CMake toolchain files. Gives the checked-in toolchain scaffold layout, the load-bearing sections of each file type, per-target setup for x86_64-w64-mingw32 Windows, aarch64-linux-gnu with sysroot and pkg-config discipline, and the Android NDK Clang route (API-levelled compiler names, android.toolchain.cmake, ANDROID_ABI and STL selection), plus artefact verification with file and readelf and the rule that cross tests need an executor or are reported not run. Use when adding a target, writing or fixing a cross or toolchain file, or diagnosing a cross build that linked host libraries. Trigger keywords: cross file, toolchain file, mingw-w64, aarch64-linux-gnu, sysroot, NDK clang, CMAKE_TOOLCHAIN_FILE.
 license: MIT
+compatibility: Requires Meson and/or CMake, the cross toolchains for every target claimed (x86_64-w64-mingw32 for Windows, aarch64-linux-gnu GCC/Clang with a target sysroot for Linux aarch64, the pinned Android NDK for Android), and an executor (qemu-aarch64, Wine where the project accepts it, or adb on a device) for any cross test reported as run.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # C cross-compilation — Meson cross files and CMake toolchain files
@@ -21,7 +23,7 @@ this skill is the source of truth for the mechanism.
 
 | Platform | Supported? | Artefact | Honesty label |
 |---|---|---|---|
-| Windows 11 | Yes | `.exe` plus its runtime DLLs as one bundle/installer | Cross from Linux with MinGW-w64, or native MSYS2/MinGW on Windows. Code signing for distribution is user-side |
+| Windows 11 | Yes | `.exe` plus its runtime DLLs as one bundle/installer | Cross from Linux with MinGW-w64, or native MSYS2/MinGW on Windows. Code signing for distribution is Owner-side |
 | Linux x86_64 | Yes | Native binary plus bundle (package/AppImage/tarball per project) | The usual build host; also a target in its own right |
 | Linux aarch64 | Yes | Same forms, built for aarch64 | Cross with `aarch64-linux-gnu` GCC/Clang and a target sysroot; cross binaries do not run on the host |
 | Android | Yes | Native library (`.so`) or executable for an ABI, packaged into a signed APK/AAB by the app's packaging step | The cross build produces the native code; an APK needs the Android packaging layer (Gradle/manifest/keystore) — see `dev-cpp-android-ndk-build-apps`. The compiler is the NDK's Clang, never the host GCC |
@@ -93,7 +95,7 @@ from the target.
   half adversarial); this skill's own test is the artefact
   verification in the gate.
 
-## Project defaults
+## Estate defaults
 
 - **Tiger Style, C/C++ profiles.** Follow `dev-c-tiger-style-apply-tiger-style`
   for the code standard: bounded loops and buffers with named
@@ -109,15 +111,15 @@ from the target.
   feature lands with its tests in the same change, wired through
   CTest (`ctest --output-on-failure`) or the framework's test runner
   named below. Compose `dev-c-testing-write-tests` and
-  `dev-c-fullstack-build-apps`; this skill does not rproject them.
-- **Toolchains pinned.** Where the project pins a toolchain, pin it in
+  `dev-c-fullstack-build-apps`; this skill does not restate them.
+- **Toolchains pinned.** Where the estate pins a toolchain, pin it in
   the project (Nix flake at the project root, a Meson native/cross
   file, or a CMake toolchain file in the repo) — never rely on
   whatever compiler happens to be on `PATH`. No Docker, no paid
   services, free and open tooling only.
 
 For cross work specifically: sanitizer builds are native-only
-(ASan runtimes do not cross to MinGW or the NDK in this project's
+(ASan runtimes do not cross to MinGW or the NDK in this estate's
 routes) — the native ASan/UBSan run is what stands in for the
 cross targets' memory safety, which is one more reason the
 native gate is never skipped.
@@ -199,3 +201,17 @@ as built.
   layer of an APK. Catch: hand off to the packaging route;
   no artefact is called an app until it is a signed APK/AAB.
 
+## Guardrails
+
+- Preconditions: the project builds natively first, and every target's cross/toolchain file is checked into the project — never generated ad hoc at release time.
+- Forbidden: reconfiguring one build directory for a second target; resolving any target dependency from the host's /usr; reporting a cross test as passed when no executor ran it.
+- Stop conditions: a target's toolchain, sysroot, or executor is absent, or the configure log shows a host library resolved for a target — the target stops there and is reported unverified, not built.
+- Owner-escalation acts: code signing for distribution, and accepting a release whose targets are unverified, are the Owner's acts; this skill produces verified artefacts and names the rest.
+
+## Outputs
+
+- Artefacts: checked-in cross/toolchain files per target, one build directory per target, and the artefacts for each target actually claimed.
+- Homes: cross/meson/ and cross/cmake/ in the consuming project; build-<target>/ directories beside them; run evidence in the calling lane's record.
+- Formats: Meson cross files with [binaries]/[host_machine]/[properties]; CMake toolchain files with CMAKE_SYSTEM_NAME/PROCESSOR, compiler, sysroot and find-root modes.
+- Verification: the Gate: per target, configure + compile exit 0 and `file` (plus `readelf -h` where ambiguous) names the claimed architecture and OS for every artefact.
+- Failure output: the target that could not be configured, built, or verified named with its cause — never an artefact list presented as complete on partial targets.

@@ -3,8 +3,10 @@ name: dev-c-ncurses-build-tui-apps
 description: >-
   Build a terminal UI application in C with the curses API: a curses-free core layer under a thin ncurses UI layer, CMake with find_package(Curses), CTest unit tests plus a pseudo-terminal keystroke harness, and an ASan/UBSan gate build. Covers Linux x86_64 native ncursesw, Linux aarch64 cross-compilation with a sysroot toolchain file, Windows as the curses API via PDCursesMod or the MinGW ncurses port with the common-subset rule, and states that Android is a terminal session, not an app target. Use when scaffolding, extending, porting or cross-compiling an ncurses or curses TUI in C. Trigger keywords: ncurses, curses, TUI, PDCurses, initscr, WINDOW, terminfo, pty test.
 license: MIT
+compatibility: Requires CMake (or Meson with dependency('ncursesw')), a curses development library per target — libncursesw on Linux, PDCursesMod or the MinGW ncurses port on Windows, the target sysroot's ncurses for aarch64 — and python3 for the pseudo-terminal keystroke harness.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # ncurses in C — terminal UI apps
@@ -67,7 +69,7 @@ on Windows, and registers the tests with `enable_testing()`.
   floods past the named input bound, zero-size terminal,
   missing terminfo entry failing with a message, not a crash).
 
-## Project defaults
+## Estate defaults
 
 - **Tiger Style, C/C++ profiles.** Follow `dev-c-tiger-style-apply-tiger-style`
   for the code standard: bounded loops and buffers with named
@@ -83,8 +85,8 @@ on Windows, and registers the tests with `enable_testing()`.
   feature lands with its tests in the same change, wired through
   CTest (`ctest --output-on-failure`) or the framework's test runner
   named below. Compose `dev-c-testing-write-tests` and
-  `dev-c-fullstack-build-apps`; this skill does not rproject them.
-- **Toolchains pinned.** Where the project pins a toolchain, pin it in
+  `dev-c-fullstack-build-apps`; this skill does not restate them.
+- **Toolchains pinned.** Where the estate pins a toolchain, pin it in
   the project (Nix flake at the project root, a Meson native/cross
   file, or a CMake toolchain file in the repo) — never rely on
   whatever compiler happens to be on `PATH`. No Docker, no paid
@@ -123,7 +125,7 @@ the curses-specific parts follow.
   to the common subset (`<curses.h>`, no `ncursesw`-only calls)
   and test in Windows Terminal and in a plain console host —
   their key and colour behaviour differ. Code signing for
-  distribution is user-side, noted, not automated.
+  distribution is Owner-side, noted, not automated.
 - **Linux aarch64:** toolchain file with
   `CMAKE_SYSTEM_PROCESSOR=aarch64`,
   `CMAKE_C_COMPILER=aarch64-linux-gnu-gcc`, and
@@ -134,8 +136,8 @@ the curses-specific parts follow.
   install into the prefix the toolchain names):
 
   ```sh
-  curl -O https://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz
-  tar xf ncurses-6.5.tar.gz && cd ncurses-6.5
+  curl -O https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz
+  tar xf ncurses-6.6.tar.gz && cd ncurses-6.6
   ./configure --host=aarch64-linux-gnu --prefix=/usr \
     --with-shared --enable-widec \
     --with-build-cc=gcc --with-build-cflags='-O2' \
@@ -203,3 +205,17 @@ architecture.
   bounds and clamped geometry in the core, adversarially
   tested.
 
+## Guardrails
+
+- Preconditions: the curses-free core / thin UI split is in place before features land: src/app.* includes no <curses.h> anywhere, and src/ui.* is the only file set that touches curses.
+- Forbidden: ncurses-only extensions in code that must port to PDCursesMod; application logic inside drawing code; a screen called done that has only run in the developer's own terminal at one size and one TERM.
+- Stop conditions: the ASan/UBSan ctest run or the pty smoke harness fails, or the terminal mode is not restored on an error exit — the build stops at that gate line.
+- Owner-escalation acts: accepting a terminal-capability degradation (colour or mouse off) as the shipped behaviour, and code signing for distribution, are the Owner's acts.
+
+## Outputs
+
+- Artefacts: the console executable per target claimed — Linux binary or tarball, Windows console .exe plus the curses DLL it links — with the core/UI source split intact.
+- Homes: the CMake project (src/main.c, src/app.*, src/ui.*, tests/); gate evidence in the calling lane's record.
+- Formats: CMake with find_package(Curses) on Linux and an explicit PDCursesMod target on Windows; CTest unit tests plus the python3 pty harness.
+- Verification: the Gate: the ASan/UBSan build's ctest all-pass, the pty smoke run passing, the release build compiling, and `file` naming the target architecture on cross artefacts.
+- Failure output: the failing gate step named with its output — a failing ctest case, a pty assertion, a broken terminal restore — never a TUI described as done on the dev loop alone.

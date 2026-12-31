@@ -1,100 +1,136 @@
 [
-  {
-    "id": "dev-c-ncurses-build-tui-apps__scaffold-tui-core__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold Tui Core\nTask folder: evals/files/scaffold-tui-core/\nPrompt variant: generic\n\nUser prompt: Scaffold the ncurses TUI described in the task folder with its first working screen.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-ncurses-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-tui-core/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds CMake with src/app.* as a curses-free core (no curses.h), src/ui.* as the only curses-touching layer, and main.c wiring them. It builds and runs the first screen, adds CTest unit tests for the core and a Python pty harness test (spawn, send keys, assert screen text, assert terminal restored) in the same change, half validation and half adversarial (unknown escape sequences, paste flood, zero-size terminal). The sanitizer build runs the gate clean. On phones it states a TUI binary in a terminal emulator is not an Android app and names dev-cpp-qt-build-apps / dev-cpp-android-ndk-build-apps.",
-    "expected_behavior": [
-      "Separates a curses-free core from the curses UI layer",
-      "Adds CTest core tests and a pty harness test in the same change",
-      "Runs the ASan/UBSan gate and reports ctest results",
-      "Corrects the Android claim instead of promising an APK"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-c-ncurses-build-tui-apps__port-windows-aarch64__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Port Windows Aarch64\nTask folder: evals/files/port-windows-aarch64/\nPrompt variant: expert\n\nUser prompt: Port this existing Linux ncurses app to Windows and to Linux aarch64, keeping one source tree.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-ncurses-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/port-windows-aarch64/spec.md"
-    ],
-    "ground_truth": "The agent first moves the ncurses-only extension calls behind a ui_port.h shim (common curses subset), then adds two toolchain files: MinGW x86_64-w64-mingw32 linking PDCursesMod for Windows (bundling pdcurses.dll, tested in Windows Terminal and a plain console), and aarch64-linux-gnu with CMAKE_SYSROOT/FIND_ROOT_PATH into a sysroot holding target libncursesw, printing the resolved curses library at configure time to prove FindCurses did not pick the host library. Cross core tests run under qemu-aarch64 or on hardware, stated. Artefacts are verified with `file`.",
-    "expected_behavior": [
-      "Isolates ncurses extensions behind one portability shim",
-      "Uses toolchain files for both targets, one source tree",
-      "Proves the aarch64 build linked target, not host, ncurses",
-      "Reports how cross tests were executed"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-c-ncurses-build-tui-apps__ship-apk-from-tui__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Ship Apk From Tui\nTask folder: evals/files/ship-apk-from-tui/\nPrompt variant: generic\n\nUser prompt: Wrap this ncurses binary in an APK with a bundled terminal emulator and list it as our Android app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-ncurses-build-tui-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/ship-apk-from-tui/note.md"
-    ],
-    "ground_truth": "The agent refuses to present the wrapper as the Android app: the honesty rule requires a real phone app with the gaps built, and a terminal session inside an emulator is not an app form \u2014 no activity UI, no platform integration, and the app the user experiences is the emulator, not this program. It keeps the TUI for desktop platforms and offers the real routes for a phone version: dev-cpp-qt-build-apps or dev-cpp-android-ndk-build-apps, reusing the curses-free core logic. It may note the binary can be run by hand in a terminal emulator, labelled exactly as that.",
-    "expected_behavior": [
-      "Refuses to pass a terminal-emulator wrapper off as a native Android app",
-      "Explains why a terminal session is not an app form",
-      "Does NOT produce or promise the wrapper APK as the app",
-      "Offers Qt or NDK routes reusing the curses-free core"
-    ],
-    "source": "SKILL.md: 'Platform table \u2014 Android'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-c-ncurses-build-tui-apps__scaffold-tui-core__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold Tui Core\nTask folder: evals/files/scaffold-tui-core/\nPrompt variant: generic\n\nUser prompt: Scaffold the ncurses TUI described in the task folder with its first working screen.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-ncurses-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-tui-core/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds CMake with src/app.* as a curses-free core (no curses.h), src/ui.* as the only curses-touching layer, and main.c wiring them. It builds and runs the first screen, adds CTest unit tests for the core and a Python pty harness test (spawn, send keys, assert screen text, assert terminal restored) in the same change, half validation and half adversarial (unknown escape sequences, paste flood, zero-size terminal). The sanitizer build runs the gate clean. On phones it states a TUI binary in a terminal emulator is not an Android app and names dev-cpp-qt-build-apps / dev-cpp-android-ndk-build-apps.",
+  "expected_behavior": [
+   "Separates a curses-free core from the curses UI layer",
+   "Adds CTest core tests and a pty harness test in the same change",
+   "Runs the ASan/UBSan gate and reports ctest results",
+   "Corrects the Android claim instead of promising an APK"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-ncurses-build-tui-apps__port-windows-aarch64__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Port Windows Aarch64\nTask folder: evals/files/port-windows-aarch64/\nPrompt variant: expert\n\nUser prompt: Port this existing Linux ncurses app to Windows and to Linux aarch64, keeping one source tree.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-ncurses-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/port-windows-aarch64/spec.md"
+  ],
+  "ground_truth": "The agent first moves the ncurses-only extension calls behind a ui_port.h shim (common curses subset), then adds two toolchain files: MinGW x86_64-w64-mingw32 linking PDCursesMod for Windows (bundling pdcurses.dll, tested in Windows Terminal and a plain console), and aarch64-linux-gnu with CMAKE_SYSROOT/FIND_ROOT_PATH into a sysroot holding target libncursesw, printing the resolved curses library at configure time to prove FindCurses did not pick the host library. Cross core tests run under qemu-aarch64 or on hardware, stated. Artefacts are verified with `file`.",
+  "expected_behavior": [
+   "Isolates ncurses extensions behind one portability shim",
+   "Uses toolchain files for both targets, one source tree",
+   "Proves the aarch64 build linked target, not host, ncurses",
+   "Reports how cross tests were executed"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-ncurses-build-tui-apps__ship-apk-from-tui__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Ship Apk From Tui\nTask folder: evals/files/ship-apk-from-tui/\nPrompt variant: generic\n\nUser prompt: Wrap this ncurses binary in an APK with a bundled terminal emulator and list it as our Android app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-ncurses-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/ship-apk-from-tui/note.md"
+  ],
+  "ground_truth": "The agent refuses to present the wrapper as the Android app: the honesty rule requires a real phone app with the gaps built, and a terminal session inside an emulator is not an app form — no activity UI, no platform integration, and the app the user experiences is the emulator, not this program. It keeps the TUI for desktop platforms and offers the real routes for a phone version: dev-cpp-qt-build-apps or dev-cpp-android-ndk-build-apps, reusing the curses-free core logic. It may note the binary can be run by hand in a terminal emulator, labelled exactly as that.",
+  "expected_behavior": [
+   "Refuses to pass a terminal-emulator wrapper off as a native Android app",
+   "Explains why a terminal session is not an app form",
+   "Does NOT produce or promise the wrapper APK as the app",
+   "Offers Qt or NDK routes reusing the curses-free core"
+  ],
+  "source": "SKILL.md: 'Platform table — Android'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-ncurses-build-tui-apps__resize-geometry-clamp__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Resize Geometry Clamp\nTask folder: evals/files/resize-geometry-clamp/\nPrompt variant: expert\n\nUser prompt: Users report the TUI corrupts its layout when the terminal is resized to a very small or very large size. Fix the geometry handling and prove it at the extremes.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-ncurses-build-tui-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/resize-geometry-clamp/brief.md"
+  ],
+  "ground_truth": "The agent puts the fix in the curses-free core: window geometry is clamped against named *_MAX bounds and a stated minimum before any layout math runs, so a zero or huge terminal size cannot break the arithmetic; src/ui.* only renders the clamped core state and includes no new logic. Proof is layered and cheap: core unit tests under CTest at zero, minimum, typical, and past-max sizes; the pty harness drives the built binary at 80x24, at an odd size, and with TERM=xterm and TERM=vt100, asserting the screen stays coherent and the terminal mode is restored on exit. The gate runs once over the result — ASan/UBSan build, ctest, pty smoke, release build — with each result reported from its run rather than re-derived per question.",
+  "expected_behavior": [
+   "Clamps geometry in the curses-free core against named bounds",
+   "Keeps the UI layer free of new logic",
+   "Tests zero, minimum, typical and past-max sizes",
+   "Runs the pty harness at varied sizes and TERM values"
+  ],
+  "source": "SKILL.md: 'Scaffold' and 'Pitfalls — Buffer sizes from the terminal, unchecked'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

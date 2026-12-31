@@ -1,7 +1,7 @@
 ---
 name: dev-c-testing-write-tests
 description: >-
-  Write C test suites in the project shape: ctest as the runner
+  Write C test suites in the estate shape: ctest as the runner
   of record, one unit framework in the Unity/CMocka class,
   sanitizer runs (ASan/UBSan, plus valgrind where supported) as
   gate evidence, an NDEBUG pass, and the half-validation /
@@ -11,8 +11,10 @@ description: >-
   keywords: C tests, ctest, Unity, CMocka, sanitizer testing,
   adversarial tests.
 license: MIT
+compatibility: Requires the project's C toolchain and build, ctest as the runner of record, one unit framework in the Unity/CMocka class, ASan/UBSan builds, a -DNDEBUG build, and valgrind where the platform supports it.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C testing — ctest, a unit framework, and sanitizer evidence
@@ -20,7 +22,7 @@ metadata:
 One job: write C test suites that prove behaviour and attack it —
 ctest as the runner of record, one unit framework in the
 Unity/CMocka class for the assertions and fixtures, sanitizer
-runs as part of the suite's evidence, and the project split: half
+runs as part of the suite's evidence, and the estate split: half
 validation, half adversarial. Code under test follows
 `dev-c-tiger-style-apply-tiger-style`; test-first sequencing is
 `dev-c-tdd-drive-development`'s cell — this skill is the suite
@@ -42,7 +44,7 @@ itself, however the code arrived.
   the contract (`rejects_record_over_max`, `write_failure_leaves_
   previous_file_intact`).
 
-## The project split
+## The estate split
 
 - **Validation half:** the contract holds for legitimate inputs —
   representative cases per input class, round-trips through
@@ -97,3 +99,17 @@ itself, however the code arrived.
   A failing test is evidence about code or contract; surface
   which, fix that.
 
+## Guardrails
+
+- Preconditions: the suite exercises the module through its public header only, and every test is registered with add_test and a timeout so one ctest command is the whole gate.
+- Forbidden: testing internals through included .c files; an all-happy-path suite; deleting or loosening a failing test to go green; treating the sanitizer run as optional.
+- Stop conditions: any of the three gate builds (normal, ASan/UBSan, NDEBUG) fails or reports — the suite stops at that line and the failure is surfaced as evidence about code or contract, not edited away.
+- Owner-escalation acts: deciding whether a failing test indicts the code or the contract, where the two genuinely conflict, is the Owner's call; this skill names which it believes and why.
+
+## Outputs
+
+- Artefacts: the C test suite: unit tests per module, end-to-end fixture runs where the module has them, with the validation/adversarial split countable from test names or tags.
+- Homes: tests/ mirroring the module tree, one test file per module; gate evidence in the calling lane's record.
+- Formats: ctest-registered test programs in the project's one unit framework; adversarial tests named/tagged so the split is countable.
+- Verification: the Gate: ctest all-pass in the normal build, the ASan/UBSan build with zero sanitizer reports, and the -DNDEBUG build; the split count shown.
+- Failure output: the failing build or test named with its output — never a suite described as passing on one of its three gate builds alone.

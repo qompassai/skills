@@ -11,8 +11,10 @@ description: >-
   be led by tests. Trigger keywords: C TDD, red-green-refactor,
   failing test first, test-led C, regression test.
 license: MIT
+compatibility: Requires the project's C toolchain and build, ctest, one unit framework in the Unity/CMocka class, an ASan/UBSan build, and clang-tidy with the Tiger Style check set for the landing gate.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C TDD — dev-tdd-run's loop in C idiom
@@ -21,7 +23,7 @@ One job: no production C lands ahead of the unit test that
 specifies it. This skill adapts the agnostic loop of
 `dev-tdd-run` — failing test first, observed RED, minimum GREEN,
 refactor under green — into C idiom; `dev-tdd-run` remains the
-method of record and this skill does not rproject it wholesale.
+method of record and this skill does not restate it wholesale.
 The code standard is `dev-c-tiger-style-apply-tiger-style`; the
 suite discipline (ctest, framework, sanitizer evidence, the
 half-validation / half-adversarial split) is
@@ -70,7 +72,7 @@ tests that already satisfy it.
   strings. Memory discipline is asserted too: failure-path
   tests run under the sanitizer build so a leak or overflow in
   the new path fails the cycle, not just the campaign.
-- **The project split, per cycle:** the validation case proves
+- **The estate split, per cycle:** the validation case proves
   the contract for a legitimate input; the adversarial case
   attacks it — empty, max, max+1, malformed, allocation failure
   via a failing allocator stub where the path allocates. A
@@ -105,3 +107,17 @@ tests that already satisfy it.
   A test contradicting the intended contract is a design
   question to surface, not an obstacle to remove.
 
+## Guardrails
+
+- Preconditions: one behaviour is in flight per cycle, specified by a single test through the public header, and its RED failure is observed before any production change.
+- Forbidden: production code ahead of its test; hard-coding a return to pass a weak test instead of strengthening the test; refactoring on a red suite; deleting or weakening a failing test to land.
+- Stop conditions: a test passes immediately (not a RED), fails for a harness reason, or the suite goes red during refactor — the cycle stops and the step is reverted or the test fixed first, never pushed through.
+- Owner-escalation acts: changing the intended contract when a test contradicts it is a design question for the Owner; this skill surfaces it, it does not silently re-decide the contract.
+
+## Outputs
+
+- Artefacts: the production change and the tests that specify it, landed one cycle at a time, with the RED/GREEN evidence per cycle.
+- Homes: the project's production tree and tests/ suite, registered with ctest; cycle evidence in the calling lane's record.
+- Formats: Unity/CMocka-class unit tests through the public header; per-cycle record of the RED command and failure kind, then the same test passing.
+- Verification: the Gate: per cycle the observed RED then GREEN; per landing the full ctest suite green in the normal and ASan/UBSan builds and clang-tidy clean on changed code.
+- Failure output: the cycle or gate line that failed named with its output — never a landing described as test-led without the observed RED.

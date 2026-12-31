@@ -3,7 +3,7 @@ name: dev-c-fullstack-build-apps
 description: >-
   Build a complete application in C: entry point, domain,
   persistence, and IO layers, a disciplined CMake or Makefile
-  build, and tests wired in from day one, in the project's Tiger
+  build, and tests wired in from day one, in the estate's Tiger
   Style C idiom. Covers layered project shape, validated input at
   the entry boundary, explicit allocator ownership in the domain
   layer, bounded persistence with versioned formats, isolated
@@ -13,15 +13,17 @@ description: >-
   C application, full-stack C, CMake project layout, layered C,
   build a C program.
 license: MIT
+compatibility: Requires a C compiler with C23 support, one build system of record (CMake, or a plain Makefile where the platform demands it), ctest, clang-tidy with the pinned Tiger Style check set, and a sanitizer-capable build (ASan/UBSan) on the development host.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # C full-stack build — systems and application programs in C
 
 One job: build a complete C application — entry point, domain,
 persistence, and IO layers, with a disciplined build system and
-tests wired in from day one — in the project's C idiom. Code
+tests wired in from day one — in the estate's C idiom. Code
 standard comes from `dev-c-tiger-style-apply-tiger-style` (safety >
 performance > developer experience, explicit contracts, bounded
 work, disciplined manual ownership); this skill carries the
@@ -107,3 +109,17 @@ layer follows `dev-c-tdd-drive-development`.
   Catch: one build system of record; the other, if present for a
   platform, generates from it or is removed.
 
+## Guardrails
+
+- Preconditions: the build system of record is chosen and the strict warning set (-Wall -Wextra -Wpedantic -Wconversion -Wshadow, warnings as errors) is on from the first commit; the test target exists in the first build.
+- Forbidden: domain logic in main() or in an IO adapter; hidden allocation in the domain layer; unbounded reads from files or sockets; two build systems driving the same artefacts.
+- Stop conditions: the clean build warns, ctest fails, the sanitizer run reports, or clang-tidy finds on new code — the landing stops at that gate line instead of being described as passing.
+- Owner-escalation acts: accepting a known gate failure as a limitation, and choosing the second build system for a platform, are the Owner's acts; this skill builds inside the gates and names failures.
+
+## Outputs
+
+- Artefacts: the complete application — entry, domain, persistence and IO layers — with its build files and test suite.
+- Homes: src/app/, src/domain/, src/store/, src/io/, include/ and tests/ in the project, per the Project shape; gate evidence in the calling lane's record.
+- Formats: CMake (C23) with one CMakeLists.txt per layer, or the single Makefile of record; on-disk persistence formats carry a defined version.
+- Verification: the Gate: clean strict build with zero warnings, ctest all-pass, the ASan/UBSan build's ctest clean, and clang-tidy reporting no findings on new code.
+- Failure output: the failing gate line named with its output — a warning, a failing test, a sanitizer report — never a build described as clean on a partial gate.

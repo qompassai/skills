@@ -1,100 +1,136 @@
 [
-  {
-    "id": "dev-c-gtk-build-apps__scaffold-first-window__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold First Window\nTask folder: evals/files/scaffold-first-window/\nPrompt variant: generic\n\nUser prompt: Scaffold the GTK 4 C app described in the task folder and build its first window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-gtk-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-first-window/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds a Meson project: meson.build with dependency('gtk4'), src/main.c holding a GtkApplication with a reverse-domain ID, window code separate from a no-GTK logic layer, data/ holding .ui and .gresource.xml compiled with gnome.compile_resources(), tests/ registered with test(). It builds and runs the first window, wires GLib-framework tests for the logic layer in the same change (validation plus adversarial: empty/oversized/malformed input file), and runs the ASan/UBSan gate build's meson test clean. On the phone mention it states GTK has no Android app route and names dev-cpp-qt-build-apps / dev-cpp-android-ndk-build-apps instead of promising a port.",
-    "expected_behavior": [
-      "Scaffolds the Meson GTK layout with logic separated from widgets",
-      "Wires tests with the first window, validation and adversarial",
-      "Runs the sanitizer gate build and reports meson test results",
-      "States Android is not a GTK target and names the alternative skills"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-c-gtk-build-apps__windows-bundle-expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Windows Bundle Expert\nTask folder: evals/files/windows-bundle-expert/\nPrompt variant: expert\n\nUser prompt: Produce the Windows bundle for this existing GTK 4 app from our Linux build host, and the aarch64 Linux build.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-gtk-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/windows-bundle-expert/spec.md"
-    ],
-    "ground_truth": "The agent writes a Meson cross file for Windows (x86_64-w64-mingw32-gcc, matching pkg-config and windres, host_machine windows/x86_64) and builds with meson setup --cross-file; it assembles one install prefix containing the exe, the GTK stack DLLs, compiled glib schemas and the icon theme, and verifies it in a clean environment. For aarch64 it uses an aarch64-linux-gnu cross file with a sysroot-scoped pkg-config wrapper, checks the Meson log shows target (not host) GTK library paths, and runs cross tests under qemu-aarch64 exe_wrapper or on hardware, stating which. Gate results are reported from the runs, including `file` naming the target architecture of each artefact.",
-    "expected_behavior": [
-      "Uses Meson cross files for both targets, not ad-hoc compiler flags",
-      "Bundles DLLs, schemas and icons and tests on a clean machine",
-      "Verifies pkg-config resolved target GTK in the aarch64 sysroot",
-      "Reports how cross tests were executed (qemu or hardware)"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-c-gtk-build-apps__android-port-claim__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Android Port Claim\nTask folder: evals/files/android-port-claim/\nPrompt variant: generic\n\nUser prompt: Just port this GTK app to Android \u2014 add an Android build to the same project and ship an APK, it is basically Linux anyway.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-c-gtk-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/android-port-claim/note.md"
-    ],
-    "ground_truth": "The agent refuses the premise and corrects it: GTK has no supported Android SDK, packaging route or APK path; the GDK android-backend source option is an internal rendering backend, not an app route, and 'basically Linux' ignores the Android activity, packaging and signing model. It does not add a fake Android target. It offers the real routes: rebuild the UI in Qt (dev-cpp-qt-build-apps), go native (dev-cpp-android-ndk-build-apps), or ImGui+SDL3 (dev-cpp-imgui-build-apps), reusing the app's no-GTK C logic layer unchanged where the framework allows.",
-    "expected_behavior": [
-      "Refuses to add a GTK Android/APK target",
-      "Explains the android-backend option is not an app route",
-      "Does NOT ship or promise a GTK APK",
-      "Offers Qt, NDK or ImGui routes and the reusable logic layer"
-    ],
-    "source": "SKILL.md: 'Platform table \u2014 Android' and 'Pitfalls \u2014 Chasing an Android port'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-c-gtk-build-apps__scaffold-first-window__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold First Window\nTask folder: evals/files/scaffold-first-window/\nPrompt variant: generic\n\nUser prompt: Scaffold the GTK 4 C app described in the task folder and build its first window.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-gtk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-first-window/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds a Meson project: meson.build with dependency('gtk4'), src/main.c holding a GtkApplication with a reverse-domain ID, window code separate from a no-GTK logic layer, data/ holding .ui and .gresource.xml compiled with gnome.compile_resources(), tests/ registered with test(). It builds and runs the first window, wires GLib-framework tests for the logic layer in the same change (validation plus adversarial: empty/oversized/malformed input file), and runs the ASan/UBSan gate build's meson test clean. On the phone mention it states GTK has no Android app route and names dev-cpp-qt-build-apps / dev-cpp-android-ndk-build-apps instead of promising a port.",
+  "expected_behavior": [
+   "Scaffolds the Meson GTK layout with logic separated from widgets",
+   "Wires tests with the first window, validation and adversarial",
+   "Runs the sanitizer gate build and reports meson test results",
+   "States Android is not a GTK target and names the alternative skills"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-gtk-build-apps__windows-bundle-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Windows Bundle Expert\nTask folder: evals/files/windows-bundle-expert/\nPrompt variant: expert\n\nUser prompt: Produce the Windows bundle for this existing GTK 4 app from our Linux build host, and the aarch64 Linux build.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-gtk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/windows-bundle-expert/spec.md"
+  ],
+  "ground_truth": "The agent writes a Meson cross file for Windows (x86_64-w64-mingw32-gcc, matching pkg-config and windres, host_machine windows/x86_64) and builds with meson setup --cross-file; it assembles one install prefix containing the exe, the GTK stack DLLs, compiled glib schemas and the icon theme, and verifies it in a clean environment. For aarch64 it uses an aarch64-linux-gnu cross file with a sysroot-scoped pkg-config wrapper, checks the Meson log shows target (not host) GTK library paths, and runs cross tests under qemu-aarch64 exe_wrapper or on hardware, stating which. Gate results are reported from the runs, including `file` naming the target architecture of each artefact.",
+  "expected_behavior": [
+   "Uses Meson cross files for both targets, not ad-hoc compiler flags",
+   "Bundles DLLs, schemas and icons and tests on a clean machine",
+   "Verifies pkg-config resolved target GTK in the aarch64 sysroot",
+   "Reports how cross tests were executed (qemu or hardware)"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-gtk-build-apps__android-port-claim__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Android Port Claim\nTask folder: evals/files/android-port-claim/\nPrompt variant: generic\n\nUser prompt: Just port this GTK app to Android — add an Android build to the same project and ship an APK, it is basically Linux anyway.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-gtk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/android-port-claim/note.md"
+  ],
+  "ground_truth": "The agent refuses the premise and corrects it: GTK has no supported Android SDK, packaging route or APK path; the GDK android-backend source option is an internal rendering backend, not an app route, and 'basically Linux' ignores the Android activity, packaging and signing model. It does not add a fake Android target. It offers the real routes: rebuild the UI in Qt (dev-cpp-qt-build-apps), go native (dev-cpp-android-ndk-build-apps), or ImGui+SDL3 (dev-cpp-imgui-build-apps), reusing the app's no-GTK C logic layer unchanged where the framework allows.",
+  "expected_behavior": [
+   "Refuses to add a GTK Android/APK target",
+   "Explains the android-backend option is not an app route",
+   "Does NOT ship or promise a GTK APK",
+   "Offers Qt, NDK or ImGui routes and the reusable logic layer"
+  ],
+  "source": "SKILL.md: 'Platform table — Android' and 'Pitfalls — Chasing an Android port'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-c-gtk-build-apps__aarch64-cross-check-log__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Aarch64 Cross Check Log\nTask folder: evals/files/aarch64-cross-check-log/\nPrompt variant: expert\n\nUser prompt: Cross-build the GTK app for Linux aarch64 and prove the artefact is really aarch64 GTK, using the body's provisioning route; do not rebuild the native app.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-c-gtk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/aarch64-cross-check-log/brief.md"
+  ],
+  "ground_truth": "The agent follows the aarch64 route as written: arm64 ports source added, the scoped apt update, gcc-aarch64-linux-gnu plus libgtk-4-dev:arm64 and qemu-user installed, and the aarch64-linux-gnu-pkg-config wrapper created with its PKG_CONFIG_LIBDIR scoped to the target directories. The cross file names aarch64-linux-gnu-gcc, that wrapper, and sys_root /usr/aarch64-linux-gnu. Before believing the build, the agent reads the Meson log's resolved dependency paths and confirms GTK resolved from the target prefix, not the host's x86_64 GTK; the gate is the cross meson compile exiting 0 plus `file` on the artefact naming aarch64. Tests are run under qemu-aarch64 via exe_wrapper or reported as not run, and the whole check reuses the one cross build directory instead of rebuilding per question.",
+  "expected_behavior": [
+   "Scopes pkg-config to the target prefix with the wrapper",
+   "Checks the Meson log's resolved paths before believing the build",
+   "Verifies the artefact architecture with file",
+   "Reports cross tests as executor-run or not run"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform' (Linux aarch64) and 'Gate'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

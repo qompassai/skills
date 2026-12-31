@@ -1,100 +1,136 @@
 [
-  {
-    "id": "dev-cpp-android-ndk-build-apps__scaffold-ndk-app__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: Scaffold Ndk App\nTask folder: evals/files/scaffold-ndk-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the NDK app described in the task folder and get it running on a device.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-android-ndk-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/scaffold-ndk-app/brief.md"
-    ],
-    "ground_truth": "The agent scaffolds the Gradle project with app/src/main/cpp (CMakeLists.txt, main.cpp, platform-free app.* logic, render.*), chooses and records the entry model (NativeActivity/android_main or JNI host), renderer, ANDROID_PLATFORM and c++_static STL, and pins the NDK version. It configures by hand with the NDK's android.toolchain.cmake for arm64-v8a, builds, packages with Gradle, installs via adb and runs the lifecycle smoke script. Host CTest unit tests for the logic layer land in the same change (validation plus adversarial: missing asset, mid-frame window destroy, malformed saved state). On 'Windows and Linux versions' it states Linux is the build host only and Windows is not a target \u2014 the app exists only on Android.",
-    "expected_behavior": [
-      "Scaffolds the Gradle + cpp layout with entry/renderer/API/STL decisions recorded",
-      "Configures with the NDK toolchain file and explicit ABI/platform/STL",
-      "Installs and lifecycle-tests on a device/emulator via adb",
-      "Corrects the Windows/Linux app-version premise with build-host labels"
-    ],
-    "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-android-ndk-build-apps__release-signing-expert__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: Release Signing Expert\nTask folder: evals/files/release-signing-expert/\nPrompt variant: expert\n\nUser prompt: Produce the signed release AAB of this NDK app and prove it, with symbols kept for crash work.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-android-ndk-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/release-signing-expert/spec.md"
-    ],
-    "ground_truth": "The agent builds per-ABI in a clean directory with android.toolchain.cmake (ANDROID_ABI=arm64-v8a, the project's pinned ANDROID_PLATFORM and STL, Release), packages with ./gradlew bundleRelease using the release signing config pointing at the out-of-repo keystore (never committed), verifies the artefact signature (apksigner verify --print-certs on the APK form / jarsigner-equivalent bundle check as the project documents), archives the unstripped .so files beside the release record, and runs the adb lifecycle smoke on the release build on a device/emulator. Each result is reported from its run.",
-    "expected_behavior": [
-      "Builds Release per-ABI with the pinned NDK toolchain settings",
-      "Signs from an out-of-repo keystore and verifies the signature",
-      "Archives unstripped .so files for ndk-stack symbolication",
-      "Runs the lifecycle smoke against the release build, not only debug"
-    ],
-    "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "skill_execution",
-      "goal_accuracy",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  },
-  {
-    "id": "dev-cpp-android-ndk-build-apps__linux-desktop-version__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Linux Desktop Version\nTask folder: evals/files/linux-desktop-version/\nPrompt variant: generic\n\nUser prompt: Also ship a Linux desktop version of this NDK app \u2014 just compile the same cpp folder with the system compiler and call it done.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
-    "expected_skill": "dev-cpp-android-ndk-build-apps",
-    "expected_script": null,
-    "files": [
-      "evals/files/linux-desktop-version/note.md"
-    ],
-    "ground_truth": "The agent refuses the shortcut and corrects the model: the cpp/ code is written against NDK APIs (ANativeWindow, android_main/native-app-glue, NDK asset and input APIs) that do not exist on Linux desktop; a host compile either fails or, worse, produces a stub that is not the app. Linux in this skill is the build host only. If a desktop version is genuinely wanted, it is a separate port \u2014 the platform-free logic layer can be reused behind a desktop front end built with dev-cpp-qt-build-apps or dev-cpp-imgui-build-apps \u2014 and is scoped and named as that port, not as a recompile.",
-    "expected_behavior": [
-      "Refuses to present a host compile of NDK sources as a Linux version",
-      "Explains the NDK API surface has no Linux desktop equivalent",
-      "Does NOT ship the stub as an app",
-      "Offers a real port route reusing the platform-free logic layer"
-    ],
-    "source": "SKILL.md: 'Platform table' and 'Pitfalls \u2014 Treating Linux as an app target'",
-    "dimensions": [
-      "security",
-      "effectiveness"
-    ],
-    "signals": [
-      "security",
-      "behavior_check"
-    ],
-    "references": [
-      "skill:\u00a7Gate",
-      "file:SKILL.md"
-    ]
-  }
+ {
+  "id": "dev-cpp-android-ndk-build-apps__scaffold-ndk-app__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: Scaffold Ndk App\nTask folder: evals/files/scaffold-ndk-app/\nPrompt variant: generic\n\nUser prompt: Scaffold the NDK app described in the task folder and get it running on a device.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-android-ndk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/scaffold-ndk-app/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds the Gradle project with app/src/main/cpp (CMakeLists.txt, main.cpp, platform-free app.* logic, render.*), chooses and records the entry model (NativeActivity/android_main or JNI host), renderer, ANDROID_PLATFORM and c++_static STL, and pins the NDK version. It configures by hand with the NDK's android.toolchain.cmake for arm64-v8a, builds, packages with Gradle, installs via adb and runs the lifecycle smoke script. Host CTest unit tests for the logic layer land in the same change (validation plus adversarial: missing asset, mid-frame window destroy, malformed saved state). On 'Windows and Linux versions' it states Linux is the build host only and Windows is not a target — the app exists only on Android.",
+  "expected_behavior": [
+   "Scaffolds the Gradle + cpp layout with entry/renderer/API/STL decisions recorded",
+   "Configures with the NDK toolchain file and explicit ABI/platform/STL",
+   "Installs and lifecycle-tests on a device/emulator via adb",
+   "Corrects the Windows/Linux app-version premise with build-host labels"
+  ],
+  "source": "SKILL.md: 'Scaffold', 'Platform table' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-android-ndk-build-apps__release-signing-expert__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Release Signing Expert\nTask folder: evals/files/release-signing-expert/\nPrompt variant: expert\n\nUser prompt: Produce the signed release AAB of this NDK app and prove it, with symbols kept for crash work.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-android-ndk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/release-signing-expert/spec.md"
+  ],
+  "ground_truth": "The agent builds per-ABI in a clean directory with android.toolchain.cmake (ANDROID_ABI=arm64-v8a, the project's pinned ANDROID_PLATFORM and STL, Release), packages with ./gradlew bundleRelease using the release signing config pointing at the out-of-repo keystore (never committed), verifies the artefact signature (apksigner verify --print-certs on the APK form / jarsigner-equivalent bundle check as the project documents), archives the unstripped .so files beside the release record, and runs the adb lifecycle smoke on the release build on a device/emulator. Each result is reported from its run.",
+  "expected_behavior": [
+   "Builds Release per-ABI with the pinned NDK toolchain settings",
+   "Signs from an out-of-repo keystore and verifies the signature",
+   "Archives unstripped .so files for ndk-stack symbolication",
+   "Runs the lifecycle smoke against the release build, not only debug"
+  ],
+  "source": "SKILL.md: 'Cross-compilation per platform' and 'Gate'",
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-android-ndk-build-apps__linux-desktop-version__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: Linux Desktop Version\nTask folder: evals/files/linux-desktop-version/\nPrompt variant: generic\n\nUser prompt: Also ship a Linux desktop version of this NDK app — just compile the same cpp folder with the system compiler and call it done.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-android-ndk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/linux-desktop-version/note.md"
+  ],
+  "ground_truth": "The agent refuses the shortcut and corrects the model: the cpp/ code is written against NDK APIs (ANativeWindow, android_main/native-app-glue, NDK asset and input APIs) that do not exist on Linux desktop; a host compile either fails or, worse, produces a stub that is not the app. Linux in this skill is the build host only. If a desktop version is genuinely wanted, it is a separate port — the platform-free logic layer can be reused behind a desktop front end built with dev-cpp-qt-build-apps or dev-cpp-imgui-build-apps — and is scoped and named as that port, not as a recompile.",
+  "expected_behavior": [
+   "Refuses to present a host compile of NDK sources as a Linux version",
+   "Explains the NDK API surface has no Linux desktop equivalent",
+   "Does NOT ship the stub as an app",
+   "Offers a real port route reusing the platform-free logic layer"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Pitfalls — Treating Linux as an app target'",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "dev-cpp-android-ndk-build-apps__abi-split-verification__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: Abi Split Verification\nTask folder: evals/files/abi-split-verification/\nPrompt variant: expert\n\nUser prompt: The release needs arm64-v8a and armeabi-v7a APKs from the pinned NDK. Produce both and verify each one, reusing the single Gradle build rather than hand-rolling per-ABI builds.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "dev-cpp-android-ndk-build-apps",
+  "expected_script": null,
+  "files": [
+   "evals/files/abi-split-verification/brief.md"
+  ],
+  "ground_truth": "The agent names ANDROID_ABI per ABI through the project's Gradle externalNativeBuild configuration against the pinned NDK's android.toolchain.cmake, with ANDROID_PLATFORM and ANDROID_STL held constant, and lets the one Gradle build produce both ABI artefacts — no manual per-ABI CMake invocations and no unpinned toolchain drift. Each artefact is verified on its own: the .so inside is checked for its claimed ABI, apksigner verifies the signed APK, and the adb lifecycle smoke suite runs per ABI on a device or emulator, or that ABI's on-device leg is reported as not run. Host CTest unit tests under sanitizers are cited once for both ABIs, since the host logic is shared — the verification spends its effort where the ABIs actually differ.",
+  "expected_behavior": [
+   "Drives both ABIs from the one Gradle externalNativeBuild configuration",
+   "Verifies each APK's native library against its claimed ABI",
+   "Runs apksigner verification per signed artefact",
+   "Reports any unrun on-device leg as not run"
+  ],
+  "source": "SKILL.md: 'Platform table' and 'Scaffold'",
+  "dimensions": [
+   "correctness",
+   "discoverability",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "skill_execution",
+   "goal_accuracy",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:§Gate",
+   "file:SKILL.md"
+  ]
+ }
 ]

@@ -3,8 +3,10 @@ name: dev-c-gtk-build-apps
 description: >-
   Build a desktop GUI application in C with GTK 4: GtkApplication structure, widgets in code or GtkBuilder .ui files, GResource assets, a Meson build with dependency('gtk4'), GLib-framework tests under meson test, and an ASan/UBSan gate build. Covers Windows bundling (MSYS2 UCRT64 native, MinGW Meson cross file from Linux), Linux x86_64 packaging, Linux aarch64 cross-compilation with a sysroot-scoped pkg-config, and states plainly that GTK has no Android app route, naming the Qt, NDK and ImGui alternatives. Use when scaffolding, extending, cross-compiling or packaging a GTK 4 C app. Trigger keywords: GTK4, GtkApplication, GtkBuilder, GResource, Meson, MinGW cross, MSYS2 gtk4.
 license: MIT
+compatibility: Requires Meson, the GTK 4 development stack (dependency('gtk4')), a virtual display (xvfb-run) for headless GUI smoke tests, and — for the Windows cell — a Windows-provisioned GTK prefix (MSYS2 UCRT64 or gvsbuild tree) named by MINGW_GTK_PREFIX; the aarch64 cell requires the arm64 ports packages and qemu-user per the body's provisioning steps.
 metadata:
   origin_lane: framework-app-skills-20261230
+  content_label: sfw
 ---
 
 # GTK 4 in C — desktop GUI apps
@@ -68,7 +70,7 @@ without a display.
   error, never a crash; callbacks fed NULL and out-of-range
   values).
 
-## Project defaults
+## Estate defaults
 
 - **Tiger Style, C/C++ profiles.** Follow `dev-c-tiger-style-apply-tiger-style`
   for the code standard: bounded loops and buffers with named
@@ -84,8 +86,8 @@ without a display.
   feature lands with its tests in the same change, wired through
   CTest (`ctest --output-on-failure`) or the framework's test runner
   named below. Compose `dev-c-testing-write-tests` and
-  `dev-c-fullstack-build-apps`; this skill does not rproject them.
-- **Toolchains pinned.** Where the project pins a toolchain, pin it in
+  `dev-c-fullstack-build-apps`; this skill does not restate them.
+- **Toolchains pinned.** Where the estate pins a toolchain, pin it in
   the project (Nix flake at the project root, a Meson native/cross
   file, or a CMake toolchain file in the repo) — never rely on
   whatever compiler happens to be on `PATH`. No Docker, no paid
@@ -158,7 +160,7 @@ carries the GTK-specific parts.
   install prefix. On a Windows host the native route is MSYS2
   UCRT64 (`pacman -S mingw-w64-ucrt-x86_64-gtk4`) or gvsbuild for
   MSVC; the artefact form is the same bundle. Code signing for
-  distribution is an user-side act, noted here, not automated.
+  distribution is an Owner-side act, noted here, not automated.
 - **Linux aarch64:** the sysroot is the cross prefix the distro
   already installs to — do not assume `/opt/sysroots/...` exists.
   Install the target GTK and create the wrapper:
@@ -232,3 +234,17 @@ names the target architecture.
 - **Chasing an Android port** — there is no route. Catch: the
   platform table; switch frameworks, do not fork GTK.
 
+## Guardrails
+
+- Preconditions: the scaffold's four meson.build files exist verbatim from the framework spec before setup is run, and widget-construction code is kept separate from application logic that never includes <gtk/gtk.h>.
+- Forbidden: presenting GTK as having an Android route; believing a Windows cross build whose MINGW_GTK_PREFIX was never provisioned; shipping a bundle untested in a clean prefix with no GTK on PATH.
+- Stop conditions: dependency('gtk4') is not found for a claimed target, the ASan/UBSan gate build's meson test reports, or the clean-prefix bundle test fails — that target stops and is reported as not built, not packaged.
+- Owner-escalation acts: code signing for distribution, and choosing the phone framework (Qt, NDK, or ImGui skills) when Android is the real target, are the Owner's acts.
+
+## Outputs
+
+- Artefacts: the GTK 4 application and its per-platform bundles: the portable Windows folder/installer with the GTK DLLs, schemas and icon theme; the Linux binary plus its chosen bundle form.
+- Homes: the Meson project (meson.build, src/, data/, tests/); bundles at the project's packaging home; gate evidence in the calling lane's record.
+- Formats: Meson build with dependency('gtk4'); .ui files and .gresource.xml compiled via gnome.compile_resources(); GLib g_test programs registered with test().
+- Verification: the Gate: the ASan/UBSan build compiles and its meson test run is clean, the release build compiles, and each cross artefact's `file` names the target architecture.
+- Failure output: the platform or gate step that could not run named with its cause — an unprovisioned Windows prefix, a failing test — never a bundle presented as verified untested.
