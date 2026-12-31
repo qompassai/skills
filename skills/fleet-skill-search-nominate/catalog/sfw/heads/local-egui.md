@@ -39,7 +39,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 14 — egui, version of record **0.38.0**
 (`"max_stable_version": "0.38.0"`, crates.io API), licence
 `"MIT OR Apache-2.0"`. Docs digested from official sources only
-(https://docs.rs/egui at 0.38.0, https://docs.rs/eframe at 0.38.0,
+(https://docs.rs/egui/latest/egui/ at 0.38.0, https://docs.rs/eframe/latest/eframe/ at 0.38.0,
 https://github.com/emilk/egui) into `references/docs-digest.md`.
 Companion artefacts: wannier cell
 `cells/rust/templates/egui/desktop-app` (wannier repo), boudoir

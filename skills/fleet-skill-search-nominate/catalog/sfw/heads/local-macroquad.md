@@ -43,7 +43,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 22 — macroquad, version of record **0.4.16**
 (`"max_stable_version": "0.4.16"`, crates.io API), licence
 `"MIT OR Apache-2.0"`. Docs digested from official sources only
-(https://docs.rs/macroquad at 0.4.16, incl. the crate page's
+(https://docs.rs/macroquad/latest/macroquad/ at 0.4.16, incl. the crate page's
 feature list) into `references/docs-digest.md`. Companion
 artefacts: wannier cell `cells/rust/templates/macroquad/game-loop`
 (wannier repo), boudoir link-record id `fw-macroquad`

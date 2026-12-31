@@ -40,7 +40,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 10 — Dioxus, crate `dioxus`, version of record **0.7.10**
 (`"max_stable_version": "0.7.10"`, crates.io API), licence
 `"license": "MIT OR Apache-2.0"`. Docs digested from official sources
-only (https://docs.rs/dioxus at 0.7.10, https://docs.rs/dioxus-ssr at
+only (https://docs.rs/dioxus/latest/dioxus/ at 0.7.10, https://docs.rs/dioxus-ssr/latest/dioxus_ssr/ at
 0.7.10, https://dioxuslabs.com/learn/0.7/) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/dioxus/web-app` (wannier repo), boudoir

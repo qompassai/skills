@@ -353,7 +353,7 @@ References reviewed 2026-10-17; match docs to your pinned version.
 - **[T1]** [Just Programmer's Manual](https://just.systems/man/en/) — settings, attributes, functions, modules, compatibility promise.
 - **[T2]** [just repository/changelog](https://github.com/casey/just) — release line, feature floors.
 - **[T3]** [just-lsp](https://github.com/terror/just-lsp) — server Diver's `lsp/just_ls.lua` launches (also linked from its header).
-- **[T4]** [`--fmt` documentation](https://just.systems/man/en/formatting.html) — Diver's `just --fmt --unstable --justfile -`.
+- **[T4]** [`--fmt` documentation](https://just.systems/man/en/formatting-and-dumping-justfiles.html) — Diver's `just --fmt --unstable --justfile -`.
 
 Numeric limits, naming, thresholds, and the example are this guide's
 policy, not manual mandates. Toolchain validation: Lang-25 report.

@@ -98,7 +98,7 @@ az functionapp config appsettings list -n APP -g RG \
 
 > **Tip:** For the Azure Storage provider, a task hub uses multiple tables, queues, and
 > blobs. See the [storage
-> providers docs](https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-storage-providers#azure-storage)
+> providers docs](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-storage-providers#azure-storage)
 > for the full schema before assuming an artifact is missing.
 
 ## Purging Old Instance History

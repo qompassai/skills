@@ -49,7 +49,7 @@ Adaptation basis: **project-original** — the template, this skill,
 and the digest are project-authored; GPUI itself is consumed only
 as a pinned dependency, no GPUI code is copied. Docs digested
 from official sources only (https://gpui.rs/docs/ and its concept
-pages, https://docs.rs/gpui at 0.3.0, the gpui repo) into
+pages, https://docs.rs/gpui/latest/gpui/ at 0.3.0, the gpui repo) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/gpui/dual-app` (wannier repo), boudoir
 link-record id `fw-gpui` (the `fw-gpui.json` file in the

@@ -15,9 +15,9 @@ Language/tool references (reviewed 2026-10-14; use documentation matching
 your pinned version):
 
 - **[Y1]** [YAML 1.2.2 specification](https://yaml.org/spec/1.2.2/) — §3.2.1.1 (mapping keys are unique), §7.1 (alias nodes), §10.3 (core schema resolution)
-- **[Y2]** [GitHub Docs: Security hardening for GitHub Actions](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions)
+- **[Y2]** [GitHub Docs: Security hardening for GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use)
 - **[Y3]** [GitHub Security Lab: Untrusted input in GitHub Actions](https://securitylab.github.com/research/github-actions-untrusted-input/)
-- **[Y4]** [GitHub Changelog: Actions YAML anchors (2025-09-18)](https://github.blog/changelog/2025-09-18-actions-yaml-anchors-and-non-public-workflow-templates/)
+- **[Y4]** [GitHub Changelog: Actions YAML anchors (2025-09-18)](https://blog.github.com/changelog/2025-09-18-actions-yaml-anchors-and-non-public-workflow-templates/)
 - **[Y5]** [PyYAML: yaml.load deprecation and loader safety](https://github.com/yaml/pyyaml/wiki/PyYAML-yaml.load(input)-Deprecation)
 - **[Y6]** [yamllint changelog (1.38.0)](https://github.com/adrienverge/yamllint/blob/master/CHANGELOG.rst)
 - **[Y7]** [yaml-language-server (Red Hat), 1.25.0](https://github.com/redhat-developer/yaml-language-server)

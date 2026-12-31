@@ -6,7 +6,7 @@ Census : `records/`
 row 11 — crate `yew`, `"max_stable_version": "0.23.0"`,
 `"license": "MIT OR Apache-2.0"` (crates.io API, quoted). Every claim
 below cites the official page it was digested from (URL + section).
-Sources are official only: https://yew.rs and https://docs.rs/yew/0.23.0.
+Sources are official only: https://yew.rs and https://docs.rs/yew/0.23.0/yew.
 
 ## 1. What Yew is
 
@@ -93,7 +93,7 @@ Sources are official only: https://yew.rs and https://docs.rs/yew/0.23.0.
   (and `use_effect_with`) will function normally until a component
   successfully renders into `Html` for the first time", and "Web APIs
   such as `web_sys` are not available when your component is rendering
-  on the server side" — https://yew.rs/docs/0.21/advanced-topics/
+  on the server side" — https://yew.rs/docs/category/advanced-topics
   server-side-rendering, "Component Lifecycle".
 - Suspense during SSR: "When the application is rendered on the server
   side, Yew waits until a component is no longer suspended before

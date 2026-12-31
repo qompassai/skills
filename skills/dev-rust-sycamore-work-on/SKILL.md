@@ -33,7 +33,7 @@ Census : `records/`
 row 12 — Sycamore, version  **0.9.4**
 (`"max_stable_version": "0.9.4"`, crates.io API), licence `"MIT"`.
 Docs digested from official sources only (https://sycamore.dev,
-https://docs.rs/sycamore at 0.9.4) into `references/docs-digest.md`.
+https://docs.rs/sycamore/latest/sycamore/ at 0.9.4) into `references/docs-digest.md`.
 Companion artefacts: wannier cell
 `cells/rust/templates/sycamore/web-app` (wannier repo)
 link-record id `fw-sycamore` (`catalogue/templates/fw-sycamore.json`) scaffold `~/app`.

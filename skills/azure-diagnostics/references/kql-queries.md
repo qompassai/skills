@@ -61,5 +61,5 @@ AppDependencies
 
 ## More Resources
 
-- [KQL Quick Reference](https://learn.microsoft.com/azure/data-explorer/kql-quick-reference)
-- [Application Insights Queries](https://learn.microsoft.com/azure/azure-monitor/logs/queries)
+- [KQL Quick Reference](https://learn.microsoft.com/en-us/azure/data-explorer/kql-quick-reference)
+- [Application Insights Queries](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/queries)

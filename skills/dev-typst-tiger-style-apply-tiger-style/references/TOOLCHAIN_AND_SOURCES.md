@@ -38,9 +38,9 @@ Language/tool references (reviewed 2026-10-17; use documentation
 matching your pinned version):
 
 - **[Y1]** [Typst documentation](https://typst.app/docs/) — language reference (modes, types, `assert`/`panic`, `set`/`show`, `context`), scripting, and the stdlib.
-- **[Y2]** [Typst CLI reference](https://typst.app/docs/reference/cli/) — `compile`, `eval` (and the deprecated `query`), `--root`, `--input`, `--timings` (present in 0.15.1, marked experimental).
-- **[Y3]** [Typst packages](https://typst.app/docs/packages/) — the `@preview`/`@local` namespaces, version pinning in import strings, and the local package cache layout.
-- **[Y4]** [typstyle](https://github.com/Enter-tainer/typstyle) — the formatter Diver catalogues with `--column 100` (`formatters/typstyle.lua`); `--check`/`--diff` semantics verified against 0.15.2 `--help`.
+- **[Y2]** [Typst CLI reference](https://typst.app/docs/reference/) — `compile`, `eval` (and the deprecated `query`), `--root`, `--input`, `--timings` (present in 0.15.1, marked experimental).
+- **[Y3]** [Typst packages](https://typst.app/universe/) — the `@preview`/`@local` namespaces, version pinning in import strings, and the local package cache layout.
+- **[Y4]** [typstyle](https://github.com/typstyle-rs/typstyle) — the formatter Diver catalogues with `--column 100` (`formatters/typstyle.lua`); `--check`/`--diff` semantics verified against 0.15.2 `--help`.
 - **[Y5]** [typstfmt](https://github.com/astrale-sharp/typstfmt) — the alternate formatter Diver catalogues (`formatters/typstfmt.lua`, 0.2.9 on the reference machine).
 - **[Y6]** [tinymist](https://github.com/Myriad-Dreamin/tinymist) — the language server Diver configures in `lsp/tinymist_ls.lua`.
 - **[Y7]** Diver catalogues, this project: `lsp/tinymist_ls.lua`, `lua/formatters/typstyle.lua`, `lua/formatters/typstfmt.lua`.

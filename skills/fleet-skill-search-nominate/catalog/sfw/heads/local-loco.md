@@ -38,7 +38,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 8 — Loco, crate of record `loco-rs`, version of record **1.4.0**
 (`"max_stable_version": "1.4.0"`, crates.io API), licence
 `"Apache-2.0"`. Docs digested from official sources only
-(https://loco.rs/, https://docs.rs/loco-rs) into
+(https://loco.rs/, https://docs.rs/loco-rs/latest/loco_rs/) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/loco/web-service` (wannier repo), boudoir
 link-record id `fw-loco` (`catalogue/templates/loco.json`), ardor

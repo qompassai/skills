@@ -569,7 +569,7 @@
     {
      "id": "WSTG-INJT-01",
      "title": "Reflected Cross Site Scripting",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/01-Reflected_Cross_Site_Scripting",
+     "reference": "https://wstg.owasp.org/latest/15-Client-side/01.1-Reflected_Cross_Site_Scripting/",
      "citation": "WSTG-v50d-INJT-01",
      "v42_id": "WSTG-INPV-01",
      "v42_citation": "WSTG-v42-INPV-01",
@@ -578,7 +578,7 @@
     {
      "id": "WSTG-INJT-02",
      "title": "Stored Cross Site Scripting",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/02-Stored_Cross_Site_Scripting",
+     "reference": "https://wstg.owasp.org/latest/15-Client-side/01.2-Stored_Cross_Site_Scripting/",
      "citation": "WSTG-v50d-INJT-02",
      "v42_id": "WSTG-INPV-02",
      "v42_citation": "WSTG-v42-INPV-02",
@@ -587,7 +587,7 @@
     {
      "id": "WSTG-INJT-03",
      "title": "HTTP Parameter Pollution",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/03-HTTP_Parameter_Pollution",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/18-HTTP_Parameter_Pollution/",
      "citation": "WSTG-v50d-INJT-03",
      "v42_id": "WSTG-INPV-04",
      "v42_citation": "WSTG-v42-INPV-04",
@@ -596,7 +596,7 @@
     {
      "id": "WSTG-INJT-04",
      "title": "SQL Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/04-SQL_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/01-SQL_Injection/",
      "citation": "WSTG-v50d-INJT-04",
      "v42_id": "WSTG-INPV-05",
      "v42_citation": "WSTG-v42-INPV-05",
@@ -605,7 +605,7 @@
     {
      "id": "WSTG-INJT-05",
      "title": "LDAP Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/05-LDAP_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/03-LDAP_Injection/",
      "citation": "WSTG-v50d-INJT-05",
      "v42_id": "WSTG-INPV-06",
      "v42_citation": "WSTG-v42-INPV-06",
@@ -614,7 +614,7 @@
     {
      "id": "WSTG-INJT-06",
      "title": "XML Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/06-XML_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/10-XML_Injection/",
      "citation": "WSTG-v50d-INJT-06",
      "v42_id": "WSTG-INPV-07",
      "v42_citation": "WSTG-v42-INPV-07",
@@ -623,7 +623,7 @@
     {
      "id": "WSTG-INJT-07",
      "title": "SSI Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/07-SSI_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/08-SSI_Injection/",
      "citation": "WSTG-v50d-INJT-07",
      "v42_id": "WSTG-INPV-08",
      "v42_citation": "WSTG-v42-INPV-08",
@@ -632,7 +632,7 @@
     {
      "id": "WSTG-INJT-08",
      "title": "XPath Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/08-XPath_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/04-XPath_Injection/",
      "citation": "WSTG-v50d-INJT-08",
      "v42_id": "WSTG-INPV-09",
      "v42_citation": "WSTG-v42-INPV-09",
@@ -641,7 +641,7 @@
     {
      "id": "WSTG-INJT-09",
      "title": "IMAP SMTP Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/09-IMAP_SMTP_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/22-IMAP_SMTP_Injection/",
      "citation": "WSTG-v50d-INJT-09",
      "v42_id": "WSTG-INPV-10",
      "v42_citation": "WSTG-v42-INPV-10",
@@ -650,7 +650,7 @@
     {
      "id": "WSTG-INJT-10",
      "title": "Code Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/10-Code_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/05-Code_Injection/",
      "citation": "WSTG-v50d-INJT-10",
      "v42_id": "WSTG-INPV-11",
      "v42_citation": "WSTG-v42-INPV-11",
@@ -659,7 +659,7 @@
     {
      "id": "WSTG-INJT-11",
      "title": "Command Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/11-Command_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/06-Command_Injection/",
      "citation": "WSTG-v50d-INJT-11",
      "v42_id": "WSTG-INPV-12",
      "v42_citation": "WSTG-v42-INPV-12",
@@ -668,7 +668,7 @@
     {
      "id": "WSTG-INJT-12",
      "title": "Format String Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/12-Format_String_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/09-Format_String_Injection/",
      "citation": "WSTG-v50d-INJT-12",
      "v42_id": "WSTG-INPV-13",
      "v42_citation": "WSTG-v42-INPV-13",
@@ -677,7 +677,7 @@
     {
      "id": "WSTG-INJT-13",
      "title": "Incubated Vulnerability",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/13-Incubated_Vulnerability",
+     "reference": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/14-Testing_for_Incubated_Vulnerability/",
      "citation": "WSTG-v50d-INJT-13",
      "v42_id": "WSTG-INPV-14",
      "v42_citation": "WSTG-v42-INPV-14",
@@ -686,7 +686,7 @@
     {
      "id": "WSTG-INJT-14",
      "title": "HTTP Response Splitting",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/14-HTTP_Response_Splitting",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/19-HTTP_Response_Splitting/",
      "citation": "WSTG-v50d-INJT-14",
      "v42_id": null,
      "v42_citation": null,
@@ -695,7 +695,7 @@
     {
      "id": "WSTG-INJT-15",
      "title": "HTTP Request Smuggling",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/15-HTTP_Request_Smuggling",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/20-HTTP_Request_Smuggling/",
      "citation": "WSTG-v50d-INJT-15",
      "v42_id": null,
      "v42_citation": null,
@@ -704,7 +704,7 @@
     {
      "id": "WSTG-INJT-16",
      "title": "Host Header Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/16-Host_Header_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/21-Host_Header_Injection/",
      "citation": "WSTG-v50d-INJT-16",
      "v42_id": "WSTG-INPV-17",
      "v42_citation": "WSTG-v42-INPV-17",
@@ -713,7 +713,7 @@
     {
      "id": "WSTG-INJT-17",
      "title": "Server-side Template Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/17-Server-side_Template_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/07-Server-side_Template_Injection/",
      "citation": "WSTG-v50d-INJT-17",
      "v42_id": "WSTG-INPV-18",
      "v42_citation": "WSTG-v42-INPV-18",
@@ -722,7 +722,7 @@
     {
      "id": "WSTG-INJT-18",
      "title": "Server-Side Request Forgery",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/18-Server-Side_Request_Forgery",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/23-Server-Side_Request_Forgery/",
      "citation": "WSTG-v50d-INJT-18",
      "v42_id": "WSTG-INPV-19",
      "v42_citation": "WSTG-v42-INPV-19",
@@ -731,7 +731,7 @@
     {
      "id": "WSTG-INJT-19",
      "title": "Mass Assignment",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/19-Mass_Assignment",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/16-Mass_Assignment/",
      "citation": "WSTG-v50d-INJT-19",
      "v42_id": null,
      "v42_citation": null,
@@ -740,7 +740,7 @@
     {
      "id": "WSTG-INJT-20",
      "title": "CSV Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/20-CSV_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/12-CSV_Injection/",
      "citation": "WSTG-v50d-INJT-20",
      "v42_id": null,
      "v42_citation": null,
@@ -749,7 +749,7 @@
     {
      "id": "WSTG-INJT-21",
      "title": "Prototype Pollution",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/21-Prototype_Pollution",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/15-Prototype_Pollution/",
      "citation": "WSTG-v50d-INJT-21",
      "v42_id": null,
      "v42_citation": null,
@@ -758,7 +758,7 @@
     {
      "id": "WSTG-INJT-22",
      "title": "Insecure Deserialization",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/22-Insecure_Deserialization",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/13-Insecure_Deserialization/",
      "citation": "WSTG-v50d-INJT-22",
      "v42_id": null,
      "v42_citation": null,
@@ -767,7 +767,7 @@
     {
      "id": "WSTG-INJT-23",
      "title": "Server-side URL Redirect",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/23-Server-side_URL_Redirect",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/24-Server-side_URL_Redirect/",
      "citation": "WSTG-v50d-INJT-23",
      "v42_id": null,
      "v42_citation": null,
@@ -776,7 +776,7 @@
     {
      "id": "WSTG-INJT-24",
      "title": "Unicode Normalization and Case Mapping",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/24-Unicode_Normalization_and_Case_Mapping",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/17-Unicode_Normalization_and_Case_Mapping/",
      "citation": "WSTG-v50d-INJT-24",
      "v42_id": null,
      "v42_citation": null,
@@ -785,7 +785,7 @@
     {
      "id": "WSTG-INJT-25",
      "title": "JSON Parser Differentials",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/25-JSON_Parser_Differentials",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/11-JSON_Parser_Differentials/",
      "citation": "WSTG-v50d-INJT-25",
      "v42_id": null,
      "v42_citation": null,
@@ -794,7 +794,7 @@
     {
      "id": "WSTG-INJT-26",
      "title": "Server-side Document Rendering Injection",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/26-Server-side_Document_Rendering_Injection",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/14-Server-side_Document_Rendering_Injection/",
      "citation": "WSTG-v50d-INJT-26",
      "v42_id": null,
      "v42_citation": null,
@@ -803,7 +803,7 @@
     {
      "id": "WSTG-INJT-27",
      "title": "Regular Expression Denial of Service",
-     "reference": "https://wstg.owasp.org/latest/11-Injection/27-Regular_Expression_Denial_of_Service",
+     "reference": "https://wstg.owasp.org/latest/11-Injection/25-Regular_Expression_Denial_of_Service/",
      "citation": "WSTG-v50d-INJT-27",
      "v42_id": null,
      "v42_citation": null,
@@ -980,7 +980,7 @@
     {
      "id": "WSTG-CLNT-01",
      "title": "DOM-Based Cross Site Scripting",
-     "reference": "https://wstg.owasp.org/latest/15-Client-side/01-DOM-based_Cross_Site_Scripting",
+     "reference": "https://wstg.owasp.org/latest/15-Client-side/01.3-DOM-based_Cross_Site_Scripting/",
      "citation": "WSTG-v50d-CLNT-01",
      "v42_id": "WSTG-CLNT-01",
      "v42_citation": "WSTG-v42-CLNT-01",
@@ -1166,7 +1166,7 @@
     {
      "id": "WSTG-APIT-01",
      "title": "API Reconnaissance",
-     "reference": "https://wstg.owasp.org/latest/16-API_Testing/01-API_Reconnaissance",
+     "reference": "https://wstg.owasp.org/latest/16-API_Testing/01-Reconnaissance/",
      "citation": "WSTG-v50d-APIT-01",
      "v42_id": null,
      "v42_citation": null,
@@ -1175,7 +1175,7 @@
     {
      "id": "WSTG-APIT-02",
      "title": "API Broken Object Level Authorization",
-     "reference": "https://wstg.owasp.org/latest/16-API_Testing/02-API_Broken_Object_Level_Authorization",
+     "reference": "https://wstg.owasp.org/latest/16-API_Testing/02-Broken_Object_Level_Authorization/",
      "citation": "WSTG-v50d-APIT-02",
      "v42_id": null,
      "v42_citation": null,
@@ -1193,7 +1193,7 @@
     {
      "id": "WSTG-APIT-04",
      "title": "API Broken Function Level Authorization",
-     "reference": "https://wstg.owasp.org/latest/16-API_Testing/04-API_Broken_Function_Level_Authorization",
+     "reference": "https://wstg.owasp.org/latest/16-API_Testing/04-Broken_Function_Level_Authorization/",
      "citation": "WSTG-v50d-APIT-04",
      "v42_id": null,
      "v42_citation": null,
@@ -1202,7 +1202,7 @@
     {
      "id": "WSTG-APIT-05",
      "title": "Testing API Authentication Mechanisms",
-     "reference": "https://wstg.owasp.org/latest/16-API_Testing/05-Testing_API_Authentication_Mechanisms",
+     "reference": "https://wstg.owasp.org/latest/16-API_Testing/05-Authentication_Mechanisms/",
      "citation": "WSTG-v50d-APIT-05",
      "v42_id": null,
      "v42_citation": null,
@@ -1211,7 +1211,7 @@
     {
      "id": "WSTG-APIT-06",
      "title": "API Rate Limiting and Resource Consumption",
-     "reference": "https://wstg.owasp.org/latest/16-API_Testing/06-API_Rate_Limiting_and_Resource_Consumption",
+     "reference": "https://wstg.owasp.org/latest/16-API_Testing/06-Rate_Limiting_and_Resource_Consumption/",
      "citation": "WSTG-v50d-APIT-06",
      "v42_id": null,
      "v42_citation": null,
@@ -1220,7 +1220,7 @@
     {
      "id": "WSTG-APIT-07",
      "title": "API Mass Assignment",
-     "reference": "https://wstg.owasp.org/latest/16-API_Testing/07-API_Mass_Assignment",
+     "reference": "https://wstg.owasp.org/latest/16-API_Testing/07-Mass_Assignment/",
      "citation": "WSTG-v50d-APIT-07",
      "v42_id": null,
      "v42_citation": null,
@@ -1247,7 +1247,7 @@
     {
      "id": "WSTG-APIT-99",
      "title": "GraphQL",
-     "reference": "https://wstg.owasp.org/latest/16-API_Testing/99-GraphQL",
+     "reference": "https://wstg.owasp.org/latest/16-API_Testing/08-GraphQL/",
      "citation": "WSTG-v50d-APIT-99",
      "v42_id": "WSTG-APIT-01",
      "v42_citation": "WSTG-v42-APIT-01",

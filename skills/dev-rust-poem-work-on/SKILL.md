@@ -38,7 +38,7 @@ row 5 — Poem, version  **3.1.12**
 dated 2025-07-28, and the project repo (github.com/poem-web/poem,
 read 2026-12-12) is active and preparing a Poem 4 family — a watch,
 not a skip (digest §0). Docs digested from official sources only
-(https://docs.rs/poem/ + the project repo) into
+(https://docs.rs/poem/latest/poem/ + the project repo) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/poem/web-service` (wannier repo)
 link-record id `fw-poem` (`catalogue/templates/poem.json`)

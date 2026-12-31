@@ -40,7 +40,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 20 — ratatui, version of record **0.30.2**
 (`"max_stable_version": "0.30.2"`, crates.io API), licence
 `"MIT"`. Docs digested from official sources only
-(https://docs.rs/ratatui at 0.30.2, https://ratatui.rs) into
+(https://docs.rs/ratatui/latest/ratatui/ at 0.30.2, https://ratatui.rs) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/ratatui/tui-app` (wannier repo), boudoir
 link-record id `fw-ratatui` (`catalogue/templates/fw-ratatui.json`),

@@ -98,7 +98,7 @@ your pinned version):
   The workstation census R: `Rscript (R) version 4.6.1 (2026-06-24)` (§27).
 - **[S2]** [Air documentation](https://posit-dev.github.io/air/) — the
   formatter and language server, `air.toml`, `air format --check`.
-- **[S3]** [CVE-2024-27322](https://nvd.nist.gov/vuln/detail/CVE-2024-27322)
+- **[S3]** [CVE-2024-27322](https://nvd.nist.gov/vuln/detail/cve-2024-27322)
   — deserialisation of untrusted data in R via promise evaluation,
   fixed in R 4.4.0; the basis of §2's version floor and §18's rule.
 - **[S4]** Diver catalogs in this workspace: LANG_TODO (R entry: air),

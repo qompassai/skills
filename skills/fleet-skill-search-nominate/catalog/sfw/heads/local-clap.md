@@ -41,7 +41,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 19 — clap, version of record **4.6.10**
 (`"max_stable_version": "4.6.10"`, crates.io API), licence
 `"MIT OR Apache-2.0"`; the project relies on the Apache-2.0 option.
-Docs digested from official sources only (https://docs.rs/clap at
+Docs digested from official sources only (https://docs.rs/clap/latest/clap/ at
 4.6.10) into `references/docs-digest.md`. Companion artefacts:
 wannier cell `cells/rust/templates/clap/cli-tool` (wannier repo),
 boudoir link-record id `fw-clap` (`catalogue/templates/fw-clap.json`),

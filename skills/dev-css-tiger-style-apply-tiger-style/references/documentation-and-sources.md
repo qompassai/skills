@@ -105,13 +105,13 @@ volume's language adaptation). Primary conceptual source:
 Language and platform references (feature status verified against MDN
 on 2026-10-15; re-verify at adoption time):
 
-- **[C1]** [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) — layer mechanics, unlayered precedence, `!important` reversal.
+- **[C1]** [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer) — layer mechanics, unlayered precedence, `!important` reversal.
 - **[C2]** [CSS Cascading and Inheritance Level 5](https://www.w3.org/TR/css-cascade-5/) — the normative cascade order.
-- **[C3]** [MDN: Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries) and [`@container`](https://developer.mozilla.org/en-US/docs/Web/CSS/@container) — size, style, and scroll-state queries and their availability tiers.
-- **[C4]** [MDN: `:has()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:has) — relational selection, specificity of the argument, and invalidation guidance.
-- **[C5]** [MDN: CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting) — nesting syntax and availability.
-- **[C6]** [MDN: CSS logical properties and values](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) — the flow-relative vocabulary.
-- **[C7]** [MDN: `@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/@scope) — the scoping at-rule.
+- **[C3]** [MDN: Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) and [`@container`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container) — size, style, and scroll-state queries and their availability tiers.
+- **[C4]** [MDN: `:has()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has) — relational selection, specificity of the argument, and invalidation guidance.
+- **[C5]** [MDN: CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting) — nesting syntax and availability.
+- **[C6]** [MDN: CSS logical properties and values](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values) — the flow-relative vocabulary.
+- **[C7]** [MDN: `@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) — the scoping at-rule.
 - **[C8]** [Can I use](https://caniuse.com) — the standing per-version verification route; this guide cites Baseline tiers rather than reproducing version matrices.
 - **[C9]** [stylelint](https://stylelint.io/) and its user guide — the lint engine and configuration model.
 - **[C10]** The project's own configuration: diver `lsp/css_ls.lua`

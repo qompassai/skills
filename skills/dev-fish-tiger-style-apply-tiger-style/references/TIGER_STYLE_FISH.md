@@ -872,7 +872,7 @@ pinned version):
   [`fish_indent`](https://fishshell.com/docs/current/cmds/fish_indent.html),
   [`fish`](https://fishshell.com/docs/current/cmds/fish.html) — flag and
   scope semantics used across §7, §8, §13, §23.
-- **[F3]** [fish 4.0 release notes](https://fishshell.com/blog/2025/02/27/fish-4.0/)
+- **[F3]** [fish 4.0 release notes](https://fishshell.com/blog/new-in-40/)
   — the Rust rewrite and 4.x behaviour changes behind §2.
 - **[F4]** [fish-lsp (ndonfris)](https://github.com/ndonfris/fish-lsp) —
   the LSP Diver wires in `lsp/fish_ls.lua`.

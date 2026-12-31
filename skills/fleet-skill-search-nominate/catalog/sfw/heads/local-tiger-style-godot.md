@@ -45,7 +45,7 @@ core. When it and the full guide disagree, the full guide wins.
 
 Official sources (alphabetical):
 - Class reference: <https://docs.godotengine.org/en/stable/classes/>
-- Command-line reference: <https://docs.godotengine.org/en/stable/tutorials/editor/command_line_reference.html>
+- Command-line reference: <https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html>
 - Exporting: <https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html>
 - GDScript reference: <https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html>
 

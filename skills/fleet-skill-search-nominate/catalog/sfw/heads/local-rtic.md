@@ -42,7 +42,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 25 — RTIC, version of record **2.4.0**
 (`"max_stable_version": "2.4.0"`, crates.io API), licence
 `"MIT OR Apache-2.0"`. Docs digested from official sources only
-(https://rtic.rs — the RTIC book, https://docs.rs/rtic at 2.4.0)
+(https://rtic.rs — the RTIC book, https://docs.rs/rtic/latest/rtic/ at 2.4.0)
 into `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/rtic/embedded-task` (wannier repo), boudoir
 link-record id `fw-rtic` (`catalogue/templates/fw-rtic.json`),

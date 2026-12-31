@@ -43,7 +43,7 @@ The verified tables are in `references/aseprite-cli.md` and
 When it and the full guide disagree, the full guide wins.
 
 Official sources (alphabetical):
-- API changes (version guards): <https://aseprite.com/api/Changes>
+- API changes (version guards): <https://aseprite.org/api/Changes>
 - API index: <https://www.aseprite.org/api/>
 - CLI: <https://www.aseprite.org/docs/cli/>
 - LibreSprite releases: <https://github.com/LibreSprite/LibreSprite/releases/tag/v1.3>

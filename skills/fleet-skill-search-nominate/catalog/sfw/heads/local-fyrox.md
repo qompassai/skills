@@ -40,7 +40,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 23 — fyrox, version of record **1.0.1**
 (`"max_stable_version": "1.0.1"`, crates.io API), licence
 `"MIT"`. Docs digested from official sources only
-(https://docs.rs/fyrox at 1.0.1, https://fyrox.rs) into
+(https://docs.rs/fyrox/latest/fyrox/ at 1.0.1, https://fyrox.rs) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/fyrox/game-scene` (wannier repo), boudoir
 link-record id `fw-fyrox` (`catalogue/templates/fw-fyrox.json`),

@@ -33,7 +33,7 @@ W1 (the Warp pass; record:
 Census : `records/`
 row 7 — Warp, crate `warp`, version  **0.4.4**
 (`"max_stable_version": "0.4.4"`, crates.io API), licence `"MIT"`.
-Docs digested from official sources only (https://docs.rs/warp, the
+Docs digested from official sources only (https://docs.rs/warp/latest/warp/, the
 warp project repo https://github.com/seanmonstar/warp) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/warp/web-service` (wannier repo)

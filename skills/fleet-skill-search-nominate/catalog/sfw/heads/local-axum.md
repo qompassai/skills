@@ -40,7 +40,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 2 — Axum, crate `axum`, version of record **0.8.9**
 (`"max_stable_version": "0.8.9"`, crates.io API), licence
 `"license": "MIT"`. Docs digested from official sources only
-(https://docs.rs/axum at 0.8.9 — the crate root guide and the
+(https://docs.rs/axum/latest/axum/ at 0.8.9 — the crate root guide and the
 `error_handling` module) into `references/docs-digest.md`. Companion
 artefacts: wannier cell `cells/rust/templates/axum/web-service`
 (wannier repo), boudoir link-record id `fw-axum`

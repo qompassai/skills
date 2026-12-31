@@ -1,8 +1,8 @@
 # Docs digest — Sycamore 0.9.4 (version-pinned)
 
 Digested 2026-12-12 from official sources only: the Sycamore Book
-(https://sycamore.dev/book/) and the API docs at
-https://docs.rs/sycamore/0.9.4 and https://docs.rs/sycamore-web/0.9.4.
+(https://sycamore.dev/book/introduction) and the API docs at
+https://docs.rs/sycamore/0.9.4/sycamore/ and https://docs.rs/sycamore-web/0.9.4/sycamore_web.
 Every claim cites its page (URL + section). Census :
 `records/` row 12 —
 `sycamore` 0.9.4 (`"max_stable_version": "0.9.4"`, crates.io API),

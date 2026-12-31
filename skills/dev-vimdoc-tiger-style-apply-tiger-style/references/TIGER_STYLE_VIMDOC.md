@@ -644,7 +644,7 @@ Format/tool references (reviewed 2026-10-17):
 - **[D1]** Vim 9.2's shipped `helphelp.txt` ("How to write help files", in `/usr/share/vim/vim92/doc/` on the reference machine): the modeline instruction, the 78-column rule quoted in §23, column headings. The §3 census (153 of 157 files using the `tw=78` footer modeline) is this project's count over the same corpus.
 - **[D2]** [Neovim developer documentation](https://neo.vimhelp.org/dev.txt) — the strict vimdoc subset for generated docs: list markers, block separation, code-block markers, `{param}` notation, and the "just say it" editorial rule.
 - **[D3]** [tree-sitter-vimdoc](https://github.com/neovim/tree-sitter-vimdoc) — the parser whose understanding defines the [D2] subset.
-- **[D4]** [vimdoc-language-server](https://github.com/barrettruth/vimdoc-language-server) — the LSP Diver catalogues; binary absent on the reference machine at verification time (§2), so no behaviour is claimed for it here beyond existing as the catalogue entry.
+- **[D4]** [vimdoc-language-server](https://github.com/barrettruth/vimdoc-language-server) — the LSP Diver catalogues; binary absent on the reference machine at verification time (§2), so no behaviour is claimed for it here beyond existing as the catalogue entry. Upstream repo verified 404 on two routes 2026-12-30 (skills audit refs-Q pass); the entry is retained as Diver's catalogue record, no successor source exists.
 - **[D5]** Diver catalogues, this project: `lsp/vimdoc_ls.lua` (filetype `help`, root markers `doc`/`.git`) and the `vimdoc` row of `lua/config/lang/LANG_TODO.md`.
 
 Probed behaviour the guide relies on: duplicate tags make

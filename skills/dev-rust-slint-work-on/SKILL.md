@@ -37,7 +37,7 @@ crates.io API), licence `"GPL-3.0-only OR
 LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"`;
 coordinator ruling : the project relies on
 **LicenseRef-Slint-Royalty-free-2.0**. Docs digested from official
-sources only (https://slint.dev/docs, https://docs.slint.dev/latest/docs/rust/slint/,
+sources only (https://docs.slint.dev/latest/docs/slint/, https://docs.slint.dev/latest/docs/rust/slint/,
 docs.rs) into `references/docs-digest.md`. Companion artefacts: wannier
 cell `cells/rust/templates/slint/game-shell` (wannier repo)
 link-record id `fw-slint` (`catalogue/templates/slint.json`)

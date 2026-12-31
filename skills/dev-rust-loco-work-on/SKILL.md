@@ -34,7 +34,7 @@ Census : `records/`
 row 8 — Loco, crate  `loco-rs`, version  **1.4.0**
 (`"max_stable_version": "1.4.0"`, crates.io API), licence
 `"Apache-2.0"`. Docs digested from official sources only
-(https://loco.rs/, https://docs.rs/loco-rs) into
+(https://loco.rs/, https://docs.rs/loco-rs/latest/loco_rs/) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/loco/web-service` (wannier repo)
 link-record id `fw-loco` (`catalogue/templates/loco.json`)

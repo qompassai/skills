@@ -2,7 +2,7 @@
 
 Version-pinned digest of the official UniFFI documentation, fetched as text
 2026-12-13. Sources: the UniFFI user guide (https://mozilla.github.io/uniffi-rs)
-and docs.rs (https://docs.rs/uniffi at 0.33.0). Every claim cites its page
+and docs.rs (https://docs.rs/uniffi/latest/uniffi/ at 0.33.0). Every claim cites its page
 (URL + section). Census : `records/`
 row 18 — crate `uniffi`, version 0.33.0, licence MPL-2.0 (project posture:
 dependency-only; no UniFFI source is copied or vendored).

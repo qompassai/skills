@@ -36,7 +36,7 @@ Census : `records/`
 row 13 — Tauri, crate `tauri`, version  **2.13.1**
 (`"max_stable_version": "2.13.1"`, crates.io API), licence
 `"license": "Apache-2.0 OR MIT"`. Docs digested from official
-sources only (https://docs.rs/tauri at 2.13.1, https://tauri.app/)
+sources only (https://docs.rs/tauri/latest/tauri/ at 2.13.1, https://tauri.app/)
 into `references/docs-digest.md`. Companion artefacts: wannier
 cell `cells/rust/templates/tauri/desktop-app` (wannier repo) link-record id `fw-tauri`
 (`catalogue/templates/fw-tauri.json`) scaffold

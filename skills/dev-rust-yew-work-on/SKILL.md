@@ -28,7 +28,7 @@ pass. Census : CENSUS.md row 11
 (`records/`) — crate
 `yew`, version 0.23.0, licence MIT OR Apache-2.0 (crates.io API,
 quoted). Docs sources digested: https://yew.rs (getting-started and
-server-side-rendering guides) and https://docs.rs/yew/0.23.0 (crate
+server-side-rendering guides) and https://docs.rs/yew/0.23.0/yew/ (crate
 root, `functional` module, `LocalServerRenderer`). Companion artefacts:
 wannier cell `cells/rust/templates/yew/web-app` link-record
 id `fw-yew` scaffold `~/app`.

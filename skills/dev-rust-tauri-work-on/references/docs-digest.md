@@ -9,7 +9,7 @@ row 13 — Tauri, crate `tauri`, version  **2.13.1**
 (`"max_stable_version": "2.13.1"`, crates.io API), licence
 `"license": "Apache-2.0 OR MIT"`. Every claim below cites the
 official page it was digested from (URL + section). Official sources
-only: https://docs.rs/tauri at 2.13.1, https://tauri.app/, and the
+only: https://docs.rs/tauri/latest/tauri/ at 2.13.1, https://tauri.app/, and the
 crates.io API records of the companion crates.
 
 ## 1. What Tauri is

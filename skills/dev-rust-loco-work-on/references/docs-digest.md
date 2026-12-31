@@ -20,13 +20,13 @@ stable release dated 2026-11-30.
   `sea-orm-cli` when a DB is needed), `loco new` generates an app
   (SaaS / lightweight choices, DB provider, worker type), and the app
   is run with `cargo loco start` (listens on port 5150 in the tour).
-  (https://loco.rs/docs/getting-started/tour/ — "A Quick Tour".)
+  (https://loco.rs/docs/tutorials/the-tour/ — "A Quick Tour".)
 - The generated app is a single crate with `src/app.rs` (the `Hooks`
   impl), `src/controllers/`, `src/models/`, `config/<env>.yaml`, and
   `tests/` (`tests/requests/`, `tests/models/`); generators
   (`cargo loco generate controller|scaffold|model …`) write files and
   inject route registrations into `src/app.rs`.
-  (https://loco.rs/docs/getting-started/tour/ — "Adding a CRUD API";
+  (https://loco.rs/docs/tutorials/the-tour/ — "Adding a CRUD API";
   https://loco.rs/docs/how-to/add-controller/ — "Add a controller".)
 
 ## 2. Core types and entry points
@@ -54,7 +54,7 @@ stable release dated 2026-11-30.
 - The binary entry point of a generated app is the Loco CLI:
   `loco_rs::cli::main::<App>()` (the `cli` feature), driven through
   `cargo loco …` in development.
-  (https://loco.rs/docs/getting-started/tour/ — running via
+  (https://loco.rs/docs/tutorials/the-tour/ — running via
   `cargo loco start`; feature list at
   https://docs.rs/crate/loco-rs/1.4.0/features — `cli` is a default
   feature.)

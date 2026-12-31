@@ -3,7 +3,7 @@
 Version-pinned digest of the official ratatui documentation,
 authored 2026-12-13 by the W4 ratatui pass. Every claim cites the
 official page it was digested from (URL + section). Sources:
-docs.rs at the census version (https://docs.rs/ratatui/0.30.2) and
+docs.rs at the census version (https://docs.rs/ratatui/0.30.2/ratatui/) and
 the official site (https://ratatui.rs). Census :
 `records/` row 20 —
 ratatui `"max_stable_version": "0.30.2"`, `"license": "MIT"`,

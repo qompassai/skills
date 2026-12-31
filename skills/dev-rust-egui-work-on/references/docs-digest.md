@@ -1,7 +1,7 @@
 # Docs digest — egui 0.38.0 (version-pinned)
 
 Digested 2026-12-13 from official sources only: the API docs at
-https://docs.rs/egui/0.38.0 and https://docs.rs/eframe/0.38.0, and the
+https://docs.rs/egui/0.38.0/egui/ and https://docs.rs/eframe/0.38.0/eframe/, and the
 project repo https://github.com/emilk/egui (named as the project's own
 home in the census). Every claim cites its page (URL + section).
 Census :

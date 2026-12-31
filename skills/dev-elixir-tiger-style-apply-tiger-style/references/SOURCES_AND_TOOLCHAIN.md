@@ -72,12 +72,12 @@ pinned version):
   — semantics used across §2, §9, §26. The version pairing itself
   (Elixir 1.20.4 on Erlang/OTP 29) is a machine fact, verified with
   `elixir --version` on the reference machine on 2026-10-17.
-- **[E2]** [Elixir `Enum`, `GenServer`, `Task`, `Supervisor` module docs](https://hexdocs.pm/elixir/)
+- **[E2]** [Elixir `Enum`, `GenServer`, `Task`, `Supervisor` module docs](https://elixir.hexdocs.pm/)
   — process and collection semantics behind §10, §21, §31.
 - **[E3]** [Erlang/OTP documentation — design principles](https://www.erlang.org/doc/system/design_principles.html)
   — the supervision contract of §31 in its original form; if the
   deep link has moved, start from the OTP docs index at
-  [erlang.org/docs](https://www.erlang.org/docs).
+  [erlang.org/docs](https://www.erlang.org/docs.html).
 - **[E4]** [ElixirLS](https://github.com/elixir-lsp/elixir-ls) — the LSP
   and debug adapter Diver wires (`lsp/elixir_ls.lua`,
   `lua/dap/elixir.lua`); WhatsApp EDB, the documented alternative

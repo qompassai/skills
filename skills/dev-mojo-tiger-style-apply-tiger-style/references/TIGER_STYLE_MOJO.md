@@ -76,7 +76,7 @@ precision, element type, or a boundary conversion needs clarifying. `var` is run
 ## 4. Functions and ownership
 
 Functions use `def`, explicit public return types, `raises` when errors escape; the old
-"`fn` required for strict code" rule is dead. See [functions](https://mojolang.org/docs/manual/functions/).
+"`fn` required for strict code" rule is dead. See [functions](https://mojolang.org/docs/reference/function-declarations/).
 
 Conventions: `value: T`/`imm` immutable reference, `mut` mutable reference, `var` callee owns,
 `out` callee initializes, `ref` parametric mutability, `deinit self` destructive access —
@@ -85,7 +85,7 @@ full table with review questions in Detail Files.
 `read` was removed in 1.1 (hard error); use `imm`. Transfer `value^` only when giving up
 ownership is intended; an immutable argument is not a deep-copy promise; `mut` obeys
 exclusivity; constructors commonly use `out self`. See
-[ownership and argument conventions](https://mojolang.org/docs/manual/values/ownership/).
+[ownership and argument conventions](https://mojolang.org/docs/manual/values/).
 
 Prefer immutable inspection at boundaries. Mutation shows in the signature, with which state
 may change before an error documented; ownership-taking states consume/retain/transform/return.

@@ -36,7 +36,7 @@ Census : `records/`
 row 6 — Salvo, version  **1.3.0**
 (`"max_stable_version": "1.3.0"`, crates.io API), licence
 `"Apache-2.0"`. Docs digested from official sources only
-(https://salvo.rs, https://docs.rs/salvo) into
+(https://salvo.rs, https://docs.rs/salvo/latest/salvo/) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/salvo/web-service` (wannier repo)
 link-record id `fw-salvo` (`catalogue/templates/salvo.json`)

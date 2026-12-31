@@ -16,7 +16,7 @@ page still carries the README (feature table, counter example,
 licence) and the book at relm4.org/book/stable is the readable
 API-shape source for this digest. Recorded as a
 docs-source fact, not filled in from memory.
-— https://docs.rs/relm4/0.11.0/relm4/ (crate page, header)
+— https://docs.rs/crate/relm4/0.11.0 (crate page, header)
 
 ## What Relm4 is
 
@@ -24,9 +24,9 @@ docs-source fact, not filled in from memory.
   "a new version of relm that's built from scratch and is compatible
   with GTK4 and libadwaita". Relm4 depends on GTK4 (system library;
   install route via gtk-rs.org).
-  — https://docs.rs/relm4/0.11.0/relm4/ (§ Dependencies, intro)
+  — https://docs.rs/crate/relm4/0.11.0 (§ Dependencies, intro)
 - Minimum Rust version 1.93 (crate-page badge).
-  — https://docs.rs/relm4/0.11.0/relm4/ (badges)
+  — https://docs.rs/crate/relm4/0.11.0 (badges)
 - The book: "Relm4 uses the term model as a data type that
   represents the application state, the memory of your application.
   Components are the fundamental building blocks of Relm4."
@@ -67,7 +67,7 @@ docs-source fact, not filled in from memory.
   `app.run::<App>(init)` — the app id is the GTK application id and
   the generic parameter is the root component, whose `Init` value is
   passed to `run`.
-  — https://docs.rs/relm4/0.11.0/relm4/ (§ "A simple counter app");
+  — https://docs.rs/crate/relm4/0.11.0 (§ "A simple counter app");
   https://relm4.org/book/stable/first_app.html (§ "run the app")
 - `ComponentParts { model, widgets }` is what `init` returns;
   `ComponentSender<Self>` is how widgets and the component itself
@@ -83,7 +83,7 @@ docs-source fact, not filled in from memory.
 - Ecosystem crates (optional companions, NOT used by this template):
   `relm4-macros` (the declarative UI macros), `relm4-components`
   (reusable components), `relm4-icons` (icons).
-  — https://docs.rs/relm4/0.11.0/relm4/ (§ Ecosystem)
+  — https://docs.rs/crate/relm4/0.11.0 (§ Ecosystem)
 
 ## Idiomatic bootstrap / app shape
 
@@ -176,7 +176,7 @@ The `relm4` crate's feature flags (crate page, § Features):
 | `gnome_42` | version flags of all dependencies matching the GNOME 42 SDK | ✅ (default) |
 | `gnome_43` … `gnome_50` | same, for GNOME 43–50 SDKs | — |
 
-— https://docs.rs/relm4/0.11.0/relm4/ (§ Features table)
+— https://docs.rs/crate/relm4/0.11.0 (§ Features table)
 
 Feature-gated API surface: the macro API (`#[relm4::component]`,
 `view!`, `view_output!`) exists only under `macros`; the libadwaita
@@ -203,7 +203,7 @@ deliberate, recorded step when a surface adopts Adwaita widgets.
   and `main` (`RelmApp::new(...).run::<ItemsApp>(...)`).
 - System prerequisite: GTK4 must be installed for the surface to
   build at all (pkg-config `gtk4`); the core builds anywhere.
-  — https://docs.rs/relm4/0.11.0/relm4/ (§ Dependencies)
+  — https://docs.rs/crate/relm4/0.11.0 (§ Dependencies)
 
 ## Digest-level pitfalls
 

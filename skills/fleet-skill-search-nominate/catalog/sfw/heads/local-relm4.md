@@ -42,7 +42,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 17 — Relm4, version of record **0.11.0**
 (`"max_stable_version": "0.11.0"`, crates.io API), licence
 `"Apache-2.0 OR MIT"`. Docs digested from official sources only
-(https://relm4.org book/stable, https://docs.rs/relm4 at 0.11.0)
+(https://relm4.org book/stable, https://docs.rs/crate/relm4/latest at 0.11.0)
 into `references/docs-digest.md`. Companion artefacts: wannier
 cell `cells/rust/templates/relm4/desktop-app` (wannier repo),
 boudoir link-record id `fw-relm4`

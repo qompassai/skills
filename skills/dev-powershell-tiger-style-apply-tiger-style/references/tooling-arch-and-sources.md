@@ -90,7 +90,7 @@ matching your pinned version):
 - **[S6]** [PowerShell Editor Services v4.7.0 release](https://github.com/PowerShell/PowerShellEditorServices/releases/tag/v4.7.0)
 - **[S8]** [AUR: powershell-editor-services 4.7.0](https://aur.archlinux.org/packages/powershell-editor-services)
 - **[S9]** [PowerShell support lifecycle — 7.6 LTS released 2026-03-18, supported until 2028-11-14; 7.5 and 7.4 (LTS) end of support 2026-11-10; Windows PowerShell 5.1 support runs through Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle)
-- **[S10]** [Differences between Windows PowerShell 5.1 and PowerShell 7.x — removed cmdlets and modules, encoding changes, the `pwsh.exe` rename, Windows PowerShell compatibility](https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell)
+- **[S10]** [Differences between Windows PowerShell 5.1 and PowerShell 7.x — removed cmdlets and modules, encoding changes, the `pwsh.exe` rename, Windows PowerShell compatibility](https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell?view=powershell-7.6?view=powershell-7.6)
 - **[S11]** [PowerShell releases — 7.6.7, 7.5.12, and 7.4.21 current on their lines; 7.7.0-preview.5 in preview](https://github.com/PowerShell/PowerShell/releases)
 
 Release currency was verified against the publishers' own pages on

@@ -31,7 +31,7 @@ chosen on the card at initiation.
 ## Attribution
 
 This skill adapts the method of **micro.P3.express / P3.express**
-by OMIMO (https://p3.express, https://omimo.org), used and
+by OMIMO (https://omimo.org/en/modules/p3.express/, https://omimo.org), used and
 distributed under the Creative Commons Attribution 4.0 International
 licence (CC BY 4.0). The method's concepts — the production-unit
 shape, the four hats, the cycle rhythm of initiation → management →

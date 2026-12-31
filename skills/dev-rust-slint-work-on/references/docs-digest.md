@@ -14,7 +14,7 @@ official only: slint.dev/docs, docs.slint.dev, docs.rs. Census :
   tree of elements, can be named and re-used as an element, and the
   outermost element is reachable as `root`, the current as `self`, the
   parent as `parent`. Identifiers may contain letters, digits, `_` and
-  `-`. (https://slint.dev/docs — The .slint language reference, sections
+  `-`. (https://docs.slint.dev/latest/docs/slint/ — The .slint language reference, sections
   ".slint files" and "Identifiers"; the reference text is also carried at
   https://docs.rs/crate/slint/0.3.3/source/docs/langref.md — same sections.
   The modern declaration form is `export component Name inherits Window { … }`;
@@ -27,7 +27,7 @@ official only: slint.dev/docs, docs.slint.dev, docs.rs. Census :
   default and an access qualifier: `private` (component-internal, the
   default for declared properties inside a component body per the guide),
   `in`, `out`, `in-out`. Two-way bindings use `<=>`.
-  (https://slint.dev/docs — language reference, "Properties" and
+  (https://docs.slint.dev/latest/docs/slint/ — language reference, "Properties" and
   "Bindings" / "Two-way Bindings"; https://docs.slint.dev/latest/docs/slint/guide/development/custom-controls/
   — "Custom Controls", the counter example: `in-out property <int> counter: 0;`,
   bindings re-computed when `counter` changes.)
@@ -42,7 +42,7 @@ official only: slint.dev/docs, docs.slint.dev, docs.rs. Census :
   into named states with conditions; animations can be declared on
   properties and states; data structures and models defined in `.slint`
   are accessible from programming languages.
-  (https://slint.dev/docs — language reference, overview list.)
+  (https://docs.slint.dev/latest/docs/slint/ — language reference, overview list.)
 
 ## 2. The Rust API surface
 

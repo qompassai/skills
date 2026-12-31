@@ -40,7 +40,7 @@ Census of record: `~/workspace/rust-framework-templates-20261212/CENSUS.md`
 row 6 — Salvo, version of record **1.3.0**
 (`"max_stable_version": "1.3.0"`, crates.io API), licence
 `"Apache-2.0"`. Docs digested from official sources only
-(https://salvo.rs, https://docs.rs/salvo) into
+(https://salvo.rs, https://docs.rs/salvo/latest/salvo/) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/salvo/web-service` (wannier repo), boudoir
 link-record id `fw-salvo` (`catalogue/templates/salvo.json`), ardor

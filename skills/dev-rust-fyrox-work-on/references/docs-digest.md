@@ -1,7 +1,7 @@
 # Docs digest — Fyrox 1.0.1 (version-pinned)
 
 Digested 2026-12-13 from official sources only: the API docs at
-https://docs.rs/fyrox/1.0.1 and the project site https://fyrox.rs.
+https://docs.rs/fyrox/1.0.1/fyrox/ and the project site https://fyrox.rs.
 Every claim cites its page (URL + section). Census :
 `records/` row 23 —
 `fyrox` 1.0.1 (`"max_stable_version": "1.0.1"`, crates.io API),

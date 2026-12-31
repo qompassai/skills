@@ -38,7 +38,7 @@ row 18 — UniFFI, crate `uniffi`, version  **0.33.0**
 the scaffold depends on the published crate, no UniFFI source is
 copied or vendored into any project tree. Docs digested from official
 sources only (https://mozilla.github.io/uniffi-rs,
-https://docs.rs/uniffi at 0.33.0) into `references/docs-digest.md`.
+https://docs.rs/uniffi/latest/uniffi/ at 0.33.0) into `references/docs-digest.md`.
 Companion artefacts: wannier cell
 `cells/rust/templates/uniffi/bindings` (wannier repo)
 link-record id `fw-uniffi` (`catalogue/templates/fw-uniffi.json`) scaffold `~/app`.

@@ -36,7 +36,7 @@ Census : `records/`
 row 15 — Iced, version  **0.14.0**
 (`"max_stable_version": "0.14.0"`, crates.io API), licence `"MIT"`.
 Docs digested from official sources only (https://iced.rs,
-https://docs.rs/iced at 0.14.0, https://docs.iced.rs/iced_test)
+https://docs.rs/iced/latest/iced/ at 0.14.0, https://docs.iced.rs/iced_test)
 into `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/iced/desktop-app` (wannier repo)
 link-record id `fw-iced` (`catalogue/templates/fw-iced.json`) scaffold `~/app`.

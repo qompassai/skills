@@ -37,9 +37,9 @@ Census : `records/`
 row 24 — Embassy, crate  `embassy-executor`, version of
 record **0.10.0** (`"max_stable_version": "0.10.0"`, crates.io API),
 licence `"MIT OR Apache-2.0"`. Docs digested from official sources
-only (https://docs.embassy.dev/embassy-executor,
-https://docs.rs/embassy-executor at 0.10.0, https://docs.rs/embassy-sync
-at 0.9.0, https://docs.rs/embassy-time at 0.5.2) into
+only (https://docs.embassy.dev/embassy-executor/0.10.0/cortex-m/index.html,
+https://docs.rs/embassy-executor/latest/embassy_executor/ at 0.10.0, https://docs.rs/embassy-sync/latest/embassy_sync/
+at 0.9.0, https://docs.rs/embassy-time/latest/embassy_time/ at 0.5.2) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/embassy/embedded-task` (wannier repo)
 link-record id `fw-embassy` (`catalogue/templates/fw-embassy.json`) scaffold `~/app`.

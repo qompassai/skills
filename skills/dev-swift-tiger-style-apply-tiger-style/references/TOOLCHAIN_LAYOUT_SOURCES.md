@@ -78,7 +78,7 @@ matching your pinned version):
 - **[W1]** [Swift 6.2 Released](https://www.swift.org/blog/swift-6.2-released/) —
   Swift.org, September 15, 2025: approachable concurrency, InlineArray,
   Span, and the 6.2 release contents.
-- **[W2]** [The Swift Programming Language (TSPL)](https://docs.swift.org/swift-book/documentation/the-swift-programming-language) —
+- **[W2]** [The Swift Programming Language (TSPL)](https://docs.swift.org/latest/documentation/the-swift-programming-language/) —
   the language guide: typed throws, concurrency, error handling, ARC.
 - **[W3]** [Swift API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/) —
   the naming law the main guide enforces.

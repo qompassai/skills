@@ -36,7 +36,7 @@ Census : `records/`
 row 23 — fyrox, version  **1.0.1**
 (`"max_stable_version": "1.0.1"`, crates.io API), licence
 `"MIT"`. Docs digested from official sources only
-(https://docs.rs/fyrox at 1.0.1, https://fyrox.rs) into
+(https://docs.rs/fyrox/latest/fyrox/ at 1.0.1, https://fyrox.rs) into
 `references/docs-digest.md`. Companion artefacts: wannier cell
 `cells/rust/templates/fyrox/game-scene` (wannier repo)
 link-record id `fw-fyrox` (`catalogue/templates/fw-fyrox.json`) scaffold `~/app`.

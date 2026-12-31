@@ -113,7 +113,7 @@ apps, and Play blocks updates without 16 KB support from Feb 1, 2027.
 3. Open the MR against `fdroid/fdroiddata:master`, fill the MR template.
 4. Respond to reviewer questions. After merge, expect **24–48h** before the app
    appears (signing needs human keystore access). Build logs for failures:
-   https://monitor.f-droid.org.
+   https://monitor.f-droid.org/builds.
 
 ## Output Contract
 

@@ -14,7 +14,7 @@ The language server is `mojo-lsp-server`, the Mojo language server
 (LSP) shipped upstream with the full `mojo` package - the smaller
 `mojo-compiler` package omits the LSP and debugger tools - so do not
 substitute a third-party server and still call the pairing upstream.
-See the [Mojo FAQ, SDK contents](https://mojolang.org/docs/faq/).
+See the [Mojo FAQ, SDK contents](https://mojolang.org/project/faq/).
 Keep one owner for format-on-save. Run expensive compilation and benchmarks through explicit,
 cancellable commands instead of blocking editor callbacks.
 

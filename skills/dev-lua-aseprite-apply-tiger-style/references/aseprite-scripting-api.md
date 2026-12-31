@@ -8,7 +8,7 @@ legend (**B** / **S** / **D** / **U**) as defined in `aseprite-cli.md`.
 All members verified against <https://www.aseprite.org/api/> on 2026-09-27
 (**D**). Source pages: `app`, `cel`, `dialog`, `image`, `pixelcolor`,
 `sprite`, `tag`, plus the API changes log at
-<https://aseprite.com/api/Changes>. **Exercised members (run-verified
+<https://aseprite.org/api/Changes>. **Exercised members (run-verified
 2026-11-02):** the golden suite and probe scripts ran against the
 installed binary and exercised, alphabetically: `app.apiVersion` (printed
 41), `app.command.FlattenLayers`, `app.command.GotoFrame`,
@@ -326,7 +326,7 @@ Aseprite's scripting surface ships **no upstream static analyzer**: no
 linter, checker, or analysis command for Lua scripts appears in the
 official API reference, the API changes log, the scripting overview, or
 the CLI reference. This was verified against the Aseprite documentation
-surface at <https://www.aseprite.org/api/>, <https://aseprite.com/api/Changes>,
+surface at <https://www.aseprite.org/api/>, <https://aseprite.org/api/Changes>,
 <https://www.aseprite.org/docs/scripting/>, and
 <https://www.aseprite.org/docs/cli/> on 2026-10-15, as far as those
 sources go; earlier audit passes found no such source either, because
@@ -402,7 +402,7 @@ Alphabetical:
 
 ## Version-guard table (`app.apiVersion`)
 
-From <https://aseprite.com/api/Changes>. Guard every feature at or below
+From <https://aseprite.org/api/Changes>. Guard every feature at or below
 your minimum supported Aseprite. Rows stay in **version order**, not
 alphabetical: the table is read as "everything at or below my guard
 level", so chronology is the meaning.
