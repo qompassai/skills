@@ -4,6 +4,7 @@ description: >-
   Direct 2D character performance so a sprite reads as a living actor instead of a sliding cutout: three motion layers running at once — primary (what the body is doing), secondary (what drags behind: antennae, hair, held items), and ambient (breathing, blinking, weight shifts) — from timing and layered transform math over existing sprites, with no new art.
 metadata:
   category: animation-motion
+  content_label: sfw
 ---
 
 
@@ -67,7 +68,7 @@ Concrete Bevy/Rust sketches: [references/bevy-notes.md](references/bevy-notes.md
 Adopted 2026-11-08 (per D-1088) from Night School Plan 34's gated
 comparison (4 poses × 2 orders on a conformed rig; PASS3-REBUILD
 numbers in the plan record). Their order's spine, for STATIC pose
-work, with the project retentions:
+work, with the estate retentions:
 
 1. **Support-chain first.** The chain that carries the weight is
    posed first; feet are finished as their own late pass. Standing
@@ -76,11 +77,11 @@ work, with the project retentions:
 2. **Mid-build distance read before hands (T8).** A Workbench
    preview (front + side) is a scheduled phase in scripted posing,
    not a final verify. It caught the seated pose's support defect
-   while correction was still cheap; the project order's late read
+   while correction was still cheap; the estate order's late read
    cost a post-build pelvis move under finished hands.
 3. **Contact terminal (T10), prop-to-body.** Hands and contacts
    are finished last, against the final body — the comparison's
-   best hand registration (pose 4, −2.0 cm vs the project run).
+   best hand registration (pose 4, −2.0 cm vs the estate run).
 4. **Chain-scoped partial capture.** Poses are saved as full +
    chain-scoped partials during the session and verified by
    re-application to a reset figure (library practice, Pass 1
@@ -111,3 +112,12 @@ not content: the same grammar applies unchanged to SFW pose work.
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Outputs
+
+- Artefacts: the acting direction for the moment — the primary track first, then the named secondary trailers with their lag, and the ambient layer (breathing, blinks, weight shifts) — as technique guidance and transform sketches over the existing sprites.
+- Homes: the direction lands in the conversation or the job's record; per the Operating Rules, nothing is written to a game repo by this skill — integration is a separate authorized task.
+- Formats: timing and layered transform math (tracks, lags in milliseconds, holds) stated against the sprite's own layers and pivots; where the source does not separate a part, the whole-sprite fallback is named as such.
+- Verification: the silhouette reads with secondary and ambient disabled (primary-first check); volume is conserved under squash and stretch (x·y approximately 1); trailer lag sits inside the 100–250 ms band.
+- Failure output: the layer that does not read named with its cause — never new art invented to cover a timing problem.
+

@@ -1,31 +1,36 @@
 ---
 name: game-3d-drive-blender-authoring-loop
-description: "Drive one character artefact through the project's Blender pipeline end to end: intake census of the mesh, the producing pass's correction applied by hash, measured joints and deterministic capsule-field weights, a rotation-from-rest battery on a trustworthy harness, studio QA renders (Cycles CPU / F3D routes), export census, and a bounded iteration loop that STOPS at the identity/eye gate — the loop never self-approves. Use when taking a TRELLIS or sculpted character mesh to a gated, rigged candidate in Blender, or when running the Prima-proven authoring loop on a new character artefact."
+description: "Drive one character artefact through the estate's Blender pipeline end to end: intake census of the mesh, the producing lane's correction applied by hash, measured joints and deterministic capsule-field weights, a rotation-from-rest battery on a trustworthy harness, studio QA renders (Cycles CPU / F3D routes), export census, and a bounded iteration loop that STOPS at the identity/eye gate — the loop never self-approves. Use when taking a TRELLIS or sculpted character mesh to a gated, rigged candidate in Blender, or when running the Prima-proven authoring loop on a new character artefact."
+compatibility: >
+  Requires the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) run headlessly and bounded; heavy stages run brokered and detached on primo, and QA frames come from the F3D or Cycles-CPU routes, never a GPU by habit.
+metadata:
+  category: scene-3d
+  content_label: sfw
 ---
 
 # Blender Authoring Loop — one agent-driven flow from mesh to gated candidate
 
-Wire the project's separately-commissioned stages — TRELLIS mesh, the
-head-pose correction , the scripted-rig discipline
+Wire the estate's separately-commissioned stages — TRELLIS mesh, the
+head-pose correction of record, the scripted-rig discipline
 (`game-3d-rigify-blender`), the face-plausibility gate — into ONE loop that
 drives Blender headlessly end to end, iterates against its own renders
 under deterministic gates, and **stops at the identity/eye gate**. The
-loop never self-approves; the user's eye is the final verdict.
+loop never self-approves; the Owner's eye is the final verdict.
 
-Proven by the Prima bust proof run, 2026-12-16 (pass : the authoring machine
-`records/`, RECORD + RUNBOOK there;
+Proven by the Prima bust proof run, 2026-12-16 (lane of record: hatch
+`~/workspace/blender-authoring-loop-20261216/`, RECORD + RUNBOOK there;
 driver scripts in its `driver/`).
 
 ## The loop
 
 1. **Intake census decides scope.** Hash-verify the input GLB against its
-   producing pass's record; census counts/layout; test what the artefact
+   producing lane's record; census counts/layout; test what the artefact
    actually is (the proof artefact was a bust on a base slab — no limbs —
    so the skeleton was the axial chain, not a humanoid). Never rig anatomy
    the artefact doesn't have.
-2. **Correction by the record, gated by hash.** Apply the producing pass's
+2. **Correction by the record, gated by hash.** Apply the producing lane's
    correction transform verbatim (script copied, hash-checked); the
-   derived position + index sha256 must equal the task's record exactly.
+   derived position + index sha256 must equal the lane's record exactly.
 3. **Measured joints, deterministic weights.** Bone positions from
    per-band mesh centroids anchored to the correction's landmarks.
    Weights: segment-proximity capsule field (inverse-square), an absolute
@@ -33,9 +38,9 @@ driver scripts in its `driver/`).
    leaves on wide bases), 1%-of-max relative cutoff, top-4, renormalised.
    Census gate: zero zero-weight verts, mass on every bone.
 4. **Reproduce the gate instrument before trusting it.** Any face/pose
-   gate borrowed from another pass must first reproduce that pass's
+   gate borrowed from another lane must first reproduce that lane's
    recorded value on the UNMODIFIED artefact (the ray-grid face gate:
-   12.93° vs 13.1° ) — spatial windows are not material-tracked
+   12.93° vs 13.1° of record) — spatial windows are not material-tracked
    under weighted transforms, so an unvalidated instrument convicts the
    wrong thing.
 5. **Build in Blender from the arrays, not the importer.** The glTF
@@ -54,22 +59,22 @@ driver scripts in its `driver/`).
    convictions. When a battery number looks wrong, best-fit the actual
    rotation from the evaluated sample before believing either side
    (diag_pose pattern).
-7. **Render and read.** QA frames in the studio  (clay,
+7. **Render and read.** QA frames in the studio of record (clay,
    Cycles CPU); face-plausibility checklist on crops at viewing size and
    ≥6× (untextured artefact: the clay pass is the only pass — say so);
    export census on the skinned GLB (joint names, row sums == 1, zero
    zero-weight rows — the neutral_bone trap).
 8. **VRM is a measured attempt, not a promise.** Two stacked gaps, both
    named in the proof record: the VRM add-on 4.2.2 manifest caps Blender
-   ≤ 5.2.0 (project Blender is 5.3.0; a seat-local copy with the cap
+   ≤ 5.2.0 (estate Blender is 5.3.0; a seat-local copy with the cap
    relaxed enables and registers — proven), and VRM 1.0 requires 15
    humanoid bones including arms and legs, which a bust does not have
-   (the project writer the engine-vrm enforces the same completeness and
+   (the estate writer torogao-vrm enforces the same completeness and
    additionally needs a governed permission profile). Never fake limb
    bones into empty space to satisfy an exporter.
 9. **Bounded iteration, kept evidence.** ≤ 3 rounds; a round runs only on
    a named conviction with a named knob. Every round's frames, battery,
-   rolls, weights stay in the task home; superseded measurements are
+   rolls, weights stay in the lane home; superseded measurements are
    struck through in the record with their corrections.
 
 ## Retopology sub-loop — plan, region build, independent critic (QuadLoom fold-in)
@@ -86,7 +91,7 @@ rounds, independent review, stop at a human verdict) is this loop's own.
 (github.com/AidenZhao/QuadLoom, MIT, © 2026 QuadLoom contributors; seat
 read 2026-12-16, LICENSE verified MIT from the seat's own file). Method
 only: no upstream tooling, CLI, or role text is carried, and its
-no-auto-remesher law is restated below as a project rule for this
+no-auto-remesher law is restated below as an estate rule for this
 sub-loop, not imported as a dependency.
 
 1. **Plan before building.** From renders of the source mesh, write the
@@ -124,7 +129,7 @@ sub-loop, not imported as a dependency.
    against the plan, and a metric gate checked in code decides alongside
    it — a round is accepted only when **both** pass, and the gate cannot
    be argued away. Gate thresholds (upstream calibration, re-proven on
-   first project use): coverage ≥ 0.97, quad ratio ≥ 0.97, pole ratio
+   first estate use): coverage ≥ 0.97, quad ratio ≥ 0.97, pole ratio
    ≤ 0.10, maximum relative surface deviation ≤ 0.015, zero non-manifold
    edges, open chains no worse than the source's own. Once coverage
    passes, the two-way shape match also gates: relative Chamfer
@@ -158,23 +163,39 @@ sub-loop, not imported as a dependency.
 
 ## Hard rules
 
-- Official Blender build only (`/opt/Blender/bin/blender` on the workstation) —
+- Official Blender build only (`/opt/Blender/bin/blender` on primo) —
   the IK rule. Headless, bounded, output captured; a traceback fails the
   run even if a file was written.
 - Render routing (2026-12-16 GPU wedges): QA/verdict frames come from
   the default routes — F3D (`media-f3d-render-verdicts`) or Cycles on
   CPU, as step 7 does — never from a GPU by habit. Blender GPU
   rendering (Eevee, Cycles CUDA/OptiX) is a named exception in the
-  pass brief ([BLOCK: GPU-RENDER-ROUTING]): brokered on the matching
+  lane brief ([BLOCK: GPU-RENDER-ROUTING]): brokered on the matching
   GPU class, one job per card, device pinned in-job per
   `media-capture-frame-exact`'s pinning section, and never on GPU0
   (the desktop 4070). Before any Blender job while a wedge is live,
   check the broker's wedged markers — Blender initialises its Vulkan
   backend at start-up, and on 2026-12-16 a Cycles-CPU job hung at
-  start-up on the wedged driver. Evidence: the authoring machine
-  `records/`.
-- Heavy stages run brokered and detached on the workstation; scripts move
-  the authoring machine↔the workstation as base64 over the ssh wrapper, sha256-verified both sides.
+  start-up on the wedged driver. Evidence: hatch
+  `~/workspace/gpu-wedge-cure-20261216/RECORD.md`.
+- Heavy stages run brokered and detached on primo; scripts move
+  hatch↔primo as base64 over the ssh wrapper, sha256-verified both sides.
 - Identity lock (Step 0) is checked by comparison against the keeper
   portrait with named observations — and the loop STOPS there. Presenting
-  the candidate is the deliverable; approving it is the user's.
+  the candidate is the deliverable; approving it is the Owner's.
+
+## Guardrails
+
+- Preconditions: the artefact's identity is locked at intake (Step 0, checked against the keeper portrait) and each producing stage's correction is applied by hash before the loop builds on it.
+- Forbidden: building from the importer instead of the measured arrays; using any Blender build but the official estate build; GPU rendering by habit for QA frames; presenting the loop's own gate pass as approval — the loop never self-approves, and the identity/eye gate is the Owner's.
+- Stop conditions: a stage's traceback (a written file does not rescue a failed run), a wedge marker live on primo before a Blender job, or the identity/eye gate — the loop stops and presents, in every exit.
+- Owner-escalation acts: approving the candidate at the identity/eye gate is the Owner's act; the loop's deliverable is the presented candidate and its evidence, never the approval.
+
+## Outputs
+
+- Artefacts: the gated, rigged candidate — intake census, measured joints and deterministic capsule-field weights, the rotation-from-rest battery result, studio QA renders, the export census, and the iteration record (rounds used, gate verdicts per round).
+- Homes: run artefacts land in the loop's run home on primo with the proof record; scripts move hatch to primo sha256-verified both sides, never by an unverified route.
+- Formats: joints and weights as measured arrays the build consumes directly; QA frames from the F3D or Cycles-CPU routes; the export censused in its delivered form.
+- Verification: the rotation-from-rest battery on the trustworthy harness, the export census, and the identity lock re-checked against the keeper portrait before presentation.
+- Failure output: the stage and measure that stopped the loop named, with a gate-only not-passed verdict where a round cannot proceed — never a candidate presented on a partial battery.
+

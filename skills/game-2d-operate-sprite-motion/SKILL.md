@@ -1,25 +1,31 @@
 ---
 name: game-2d-operate-sprite-motion
 description: >-
-  Operate the project's sprite-motion family — the clean-room Rust build of
-  the OpenSprite motion system: Human19 / Animal23 FK rigs posed as dense
+  Operate the estate's sprite-motion family — the clean-room Rust build of the
+  OpenSprite motion system: Human19 / Animal23 FK rigs posed as dense
   per-frame pose vectors, frozen losslessly into sprite-motion/1, in the
   sprite-motion core/intake/cli/mcp crates and host adapters. Covers the
   intake contract (live-capture discipline, file-video timing constants),
   motion-guide validation, the freeze/thaw/register workflow, the
   independent-reference differential check, and the meister registration
   spine. Use when tracking, freezing, sampling, guide-checking, exporting or
-  registering clips, wiring sprite-motion into lumen, or when a task names
-  OpenSprite, Human19, Animal23 or sprite-motion/1. Trigger keywords:
-  sprite-motion, OpenSprite, sprite-motion/1, Human19, Animal23, freeze-spec,
-  thaw-spec, guide-eval, guide-check, dump-preset, register, optical flow
-  intake. Not PartRig: named parts on a UV-cell sheet with sparse keys are an
-  external guide (sprite-part/1); the clip families are not interchangeable.
+  registering clips, wiring sprite-motion into lumen or torogao, or when a
+  task names OpenSprite, Human19, Animal23 or sprite-motion/1. Trigger
+  keywords: sprite-motion, OpenSprite, sprite-motion/1, Human19, Animal23,
+  freeze-spec, thaw-spec, dump-preset, register, optical flow intake. Not
+  PartRig: named parts on a UV-cell sheet with sparse keys are
+  game-2d-build-partrig (sprite-part/1); the clip families are not
+  interchangeable.
+compatibility: >
+  Requires the estate sprite-motion workspace on primo (fleet home ~/.GH/Qompass/sprite-motion; core/intake/cli/mcp crates, Rust edition 2024) and its `sprite-motion` CLI binary; host adapters build in each engine's own tree, never across the separation line.
+metadata:
+  content_label: sfw
+  category: game-2d
 ---
 
 # Sprite-motion — operate the OpenSprite family
 
-The sprite-motion family is the project's clean-room Rust
+The sprite-motion family is the estate's clean-room Rust
 build of the OpenSprite motion system (upstream
 selimagirel/OpenSprite, MIT, pinned `cd86f71a…`, package
 `opensprite@1.5.2`): a character is an FK skeleton —
@@ -27,17 +33,17 @@ selimagirel/OpenSprite, MIT, pinned `cd86f71a…`, package
 per-frame pose vectors (21–24 channels), sampled fractionally
 with Fritsch–Butland Hermite interpolation, and frozen into
 the canonical format **`sprite-motion/1`** under the frozen-
-spec discipline of : canonical form, a SHA-256 freeze
+spec discipline of D-1397: canonical form, a SHA-256 freeze
 block, refusal by name, byte-identical twin runs. This skill
 is the operating procedure for that family; before it, the
 procedures lived only in the programme records (gap register
-, the authoring machine `records/`).
+G-08, hatch `~/workspace/re-gap-audit-20261220/REGISTER.md`).
 
 **Content label:** `sfw` — this is a format and mechanism
 skill; the mechanism is content-neutral. The shared core
 lives in the Qompass (SFW) mirror, the lumen adapter admits
-SFW-labelled assets only, and the the engine adapter lives in
-its own tree under the engine separation doctrine and
+SFW-labelled assets only, and the torogao adapter lives in
+torogao's own tree under the engine separation doctrine and
 admits NSFW-labelled assets only (§5). The family serves
 both engines; per-title content determinations stay in the
 title's own record. This matches the sibling PartRig skill's
@@ -45,19 +51,19 @@ labelling for the same reason.
 
 ## Provenance and homes
 
-- RE : the authoring machine
-  `records/`
+- RE of record: hatch
+  `~/workspace/full-re-animation-20261219/OPENSPRITE-RE.md`
   (RE-2 — every constant in §§2–3 below verified against the
   upstream source there) and
-  `records/` (SPEC-RE,
+  `~/workspace/opensprite-adaptation-20261218/` (SPEC-RE,
   SPEC-EXPORT, census ADAPT 31 / REFERENCE 6 / REJECT 6).
-- Build : the authoring machine
-  `records/`
-  (Leg 4, 2026-12-19); closure census :
-  `records/`
+- Build of record: hatch
+  `~/workspace/full-re-animation-20261219/BUILD-OPENSPRITE.md`
+  (Leg 4, 2026-12-19); closure census of record:
+  `~/workspace/full-re-animation-20261219/OPENSPRITE-CLOSURE.md`
   incl. Addendum A.
-- Collection home: the workstation mirror `~/sprite-motion`
-  , workspace version 0.1.0, edition 2024,
+- Fleet home: primo mirror `~/.GH/Qompass/sprite-motion`
+  (machine: primo), workspace version 0.1.0, edition 2024,
   dependency-free, `clippy::all` deny. Crates:
 
 | Crate | Role |
@@ -71,7 +77,7 @@ labelling for the same reason.
 Dual usability is the acceptance shape: every operation is
 reachable surgically through code (core API / MCP tools) and
 by hand (CLI verbs). A capability that exists only in code
-is incomplete — that was the L4 remainder finding .
+is incomplete — that was the L4 remainder finding of record.
 
 ## 1. The model in one paragraph
 
@@ -82,7 +88,7 @@ phase, channel 23 (when present) the **stepped cel id** —
 the only channel that never interpolates (`mix` steps it;
 every other channel Hermite-samples). Sampling is
 Fritsch–**Butland** (harmonic-mean tangents — not
-Fritsch–Carlson; the correction is  in RE-2 §1.2):
+Fritsch–Carlson; the correction is of record in RE-2 §1.2):
 `between` for open/loop windows, `cycle` for cyclic clips,
 `frame` for the loop blend, `mix` for linear resampling.
 Playback smoothness is a *sampling* property (fractional
@@ -199,7 +205,7 @@ usage text, read from the crate 2026-12-20; detail in
    silently clamps); a refusal is cured at the source data
    or named in the record. (`freeze` / `thaw` are the
    older clip-level pair; `freeze-spec` / `thaw-spec` are
-   the spec-level pair .)
+   the spec-level pair of record.)
 3. **Thaw and re-validate**: `thaw-spec <frozen-spec.json>`
    re-parses and re-validates the frozen form and
    reproduces its hash; a tampered document refuses. The
@@ -240,37 +246,37 @@ on mismatch).
   canonical document before recording it, and refuses a
   duplicate spec hash. NSFW-labelled registrations are
   refused here by name (`check_label_for_lumen`).
-- **the engine (NSFW)**: the adapter and its core live in
-  its own tree (the workstation `~/app`,
-  `~/app` +
-  `~/app`) — the shared
-  workspace's the engine adapter was **removed 2026-12-19**
+- **torogao (NSFW)**: the adapter and its core live in
+  torogao's own tree (primo `~/.GH/NTRanch/torogao`,
+  `crates/torogao-sprite-motion` +
+  `crates/torogao-sprite-motion-core`) — the shared
+  workspace's torogao adapter was **removed 2026-12-19**
   under the engine separation doctrine: each engine
   carries its own in-tree implementation in its own org's
   tree, no cross-org shared-core dependency. The mirror
   image refusal holds: an SFW label arriving at the
-  the engine side refuses.
+  torogao side refuses.
 - **meister** registers and stores; it never evaluates.
   The registry-store integration is landed (core
   `registration` + CLI `register` + meister's `sprites`
   record family, `meister_sprite_register` /
   `meister_sprite_get`), and the rebuild-from-manifest
-  proof is  (frozen clips rebuild byte-exact;
+  proof is of record (frozen clips rebuild byte-exact;
   tampered or missing pool artefacts refuse by hash).
-- **the engine** carries its own in-tree core copy plus four
+- **ardor** carries its own in-tree core copy plus four
   panel tools (`sprite_preset_dump`, `sprite_clip_sample`,
   `sprite_guide_eval`, `sprite_clip_inspect`) and the
-  the engine-tui sprite-motion workflow group — the hand-usable
+  ardor-tui sprite-motion workflow group — the hand-usable
   editor surface over the command stack.
 
 ## 6. Boundary: sprite-motion ≠ PartRig
 
-Two sprite families exist in the project and must not be
+Two sprite families exist in the estate and must not be
 conflated. This family (OpenSprite line, `sprite-motion/1`)
 poses an FK skeleton — Human19 / Animal23 — as dense
 per-frame pose vectors, with bind-offset retargeting across
 characters on the rig. PartRig (`sprite-part/1`, skill
-`an external guide`) is the Maji_Iki-derived part-rig
+`game-2d-build-partrig`) is the Maji_Iki-derived part-rig
 family: **no skeleton at all** — named parts on a uniform
 UV-cell sheet, posed by sparse phase keyframes carrying
 ease, local TRS and integer UV cells, with numbered still
@@ -287,7 +293,7 @@ Choice rule, short form: skeletal motion, tracked or
 authored joint motion, retargeting across a cast → this
 skill. A part system — cell-swapping sprites, per-part TRS,
 numbered stills, a title whose own data classes carry the
-poses → `an external guide`.
+poses → `game-2d-build-partrig`.
 
 ## 7. The differential check — the proof step
 
@@ -298,15 +304,15 @@ landed: sample the implementation **through its real CLI**
 and compare value-by-value against an **independent
 implementation of only the verified formulas** (RE-2
 §§1–2), reporting agreement as max |diff| over N values.
-Numbers  (2026-12-19, the workstation, Leg 4 §10 discharge):
+Numbers of record (2026-12-19, primo, Leg 4 §10 discharge):
 the upstream-authored Run preset clip sampled at 7 progress
 points × every frame — **2,254 channel values, max |diff|
 = 0.0**; the recorded guide `Ruby.guide.json` evaluated at
 41 points per channel — **779 points, max |diff| = 5.7e-14**
 (JSON decimal printing precision). The same check through
-lumen's own folded copy and through the live the engine panel
+lumen's own folded copy and through the live ardor panel
 also MATCHED. Procedure and reporting shape:
-`references/differential-check.md`. The pattern's project
+`references/differential-check.md`. The pattern's estate
 home is the game-pipeline skill's verification discipline
 (`ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline`);
 this skill cites the pattern and applies it to
@@ -319,27 +325,27 @@ From OPENSPRITE-CLOSURE Addendum A §A.2, still open at
 this skill's authoring (2026-12-20):
 
 1. **L8 keeper stress test — NOT RUN.** No in-engine
-   ~/app playback of the folded build and no
-   user eye verdict on it exists. §10's tool-form
+   (lumen/torogao) playback of the folded build and no
+   Owner eye verdict on it exists. §10's tool-form
    discharge (§7) expressly did not cover this; it is a
-   separate, user-present gate. This skill's procedures
+   separate, Owner-present gate. This skill's procedures
    attach there: when the stress test is commissioned,
    it runs the §4 workflow end-to-end inside the engine
    host and records its evidence against this residual.
 2. **Lumen host wiring — follow-on.** Lumen's live
    workflows do not yet call the folded crates; the fold
    landed the crates as workspace members, not the host
-   wiring (register entry ). Until it lands, the
-   lumen-side path  is the adapter API + CLI,
+   wiring (register entry G-38). Until it lands, the
+   lumen-side path of record is the adapter API + CLI,
    not a lumen workflow entry point.
 3. **Meister golden-manifest fixture — specified, not
-   implemented** (): a shared fixture checked into
+   implemented** (G-38): a shared fixture checked into
    both the sprite-motion and meister repos so a
    `Registration::to_value` field drift fails at commit
    time, not at rebuild time.
 4. **Unpushed folds**: the lumen fold branch and the
-   the engine panel branch stood unpushed/unmerged at the
-   Addendum A verification, awaiting the user's per-push
+   ardor panel branch stood unpushed/unmerged at the
+   Addendum A verification, awaiting the Owner's per-push
    word. Verify live branch state before quoting it.
 5. **Video-studio interactive surface (R-2)** stands as
    census REFERENCE by design — the extraction semantics
@@ -376,3 +382,19 @@ this skill's authoring (2026-12-20):
   "complete" while §8's L8 stress test / eye verdict
   stands open, or quoting §10's tool-form discharge as
   covering it.
+
+## Guardrails
+
+- Preconditions: the clip's family is established (sprite-motion/1 FK rigs — never PartRig data), the intake contract for the source is satisfied, and the motion guide validates before any freeze.
+- Forbidden: intaking the licence-BLOCKED AI weights or starter media; treating channel 23 as continuous (it steps); repairing an invalid guide into range instead of taking the named refusal; registering an asset under the other engine's label or registry home; calling a landing proven on its own test battery without the differential check.
+- Stop conditions: a guide fails validation, or the differential check disagrees with the independent reference — the workflow stops at that step with the disagreement named.
+- Owner-escalation acts: none by default; programme-completeness claims stand down while a named residual (the L8 stress test, an eye verdict) is open — residuals are reported, never laundered.
+
+## Outputs
+
+- Artefacts: frozen sprite-motion/1 clips (freeze), thawed working copies, registered clips on the meister spine, exported presets, and the differential-check result against the independent reference.
+- Homes: clips land in the fleet home on primo (~/.GH/Qompass/sprite-motion) and register in the consuming engine's own tree (lumen or torogao, never across the separation line).
+- Formats: dense per-frame pose vectors (21–24 channels) frozen losslessly in canonical form with the SHA-256 freeze block; channel 23 steps discretely.
+- Verification: the differential check against an independent reference implementation, plus byte-identical twin freezes — a clip's own battery alone never carries a landing.
+- Failure output: the failure class (FC-1 to FC-7) named with the clip and step — never a thawed or clamped repair presented as the frozen original.
+

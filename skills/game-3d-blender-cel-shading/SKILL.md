@@ -1,7 +1,7 @@
 ---
 name: game-3d-blender-cel-shading
 description: >-
-  Cel / anime art direction for Blender characters and props in the project:
+  Cel / anime art direction for Blender characters and props in the estate:
   flat tonal regions (2–4 value steps), hard shadow terminators, the Eevee
   Shader-to-RGB + constant-ColorRamp toon stack, specular and rim as graphic
   bands, inverted-hull outlines (Freestyle / Line Art as named alternatives),
@@ -13,8 +13,11 @@ description: >-
   Toon BSDF route. Trigger keywords: cel shading, toon shader, anime style
   blender, Shader to RGB, ColorRamp constant, inverted hull, hard shadow
   terminator, anime proportions head units.
+compatibility: >
+  Requires the estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) driven headlessly (--background --python <driver>) for the Blender route, or the deployed lumen cel route at primo /opt/lumen/bin/ for estate cel stills; the Shader-to-RGB stack is Eevee-only.
 metadata:
   category: scene-3d
+  content_label: sfw
 ---
 
 # Blender Cel Shading — flat bands, hard terminators, clean silhouettes
@@ -37,7 +40,7 @@ the procedure, the parameters, and the gate.
   `anime-style` v1.0.0 (MIT, © blender-skills contributors) — intake
   2026-12-23, hatch `~/workspace/anime-style-intake-20261223/RECORD.md`.
   The source is a checklist of tenets with two thin references; every
-  procedure, parameter, gate, and eval here is project-authored. No source
+  procedure, parameter, gate, and eval here is estate-authored. No source
   text is reproduced. One source claim is corrected at §8 (the
   Shader-to-RGB node is Eevee-only; it is not a Cycles route).
 
@@ -64,7 +67,7 @@ the procedure, the parameters, and the gate.
   PASS). Build record: hatch
   `~/workspace/lumen-cel-capability-20261224/RECORD.md`. The
   Blender procedure below remains the working route for
-  Blender-side work; lumen is the native route for project cel
+  Blender-side work; lumen is the native route for estate cel
   stills.
 - The NSFW sibling's native route (torogao cel mode, authored
   through ardor) sits on the other side of the engine-separation
@@ -313,7 +316,7 @@ character before animation.
   contract — a human following §2–§4 in the GUI lands on the same look.
 - **Through code:** the whole stack is `bpy`-scriptable headlessly.
   Route of record: primo `/opt/Blender/bin/blender` (5.3.0) with
-  `--background --python <driver>`; project driver discipline per
+  `--background --python <driver>`; estate driver discipline per
   `dev-python-blender-apply-tiger-style`; scene census/render helpers
   per the `custom.blender` connector; the authoring loop that consumes
   lookdev is `game-3d-drive-blender-authoring-loop`. The intake proof
@@ -339,3 +342,19 @@ character before animation.
   asset in its deepest band (the shell fills the shadow map). The
   symptom reads as "the light stopped working"; the cure is the
   shadow-culling flag (§3), never more light.
+
+## Guardrails
+
+- Preconditions: the shipping lighting rig (one key, world floor, Standard view transform) is in place before materials are judged — a cel material is only meaningful under its rig — and the gain G has been measured on the current rig, never assumed.
+- Forbidden: subsurface weight above 0 on a hero material; a cel ramp with non-CONSTANT interpolation; soft GI/AO as the shadow mechanism; Shader to RGB in a Cycles chain; strand or card hair on a cel character; shadow colours picked from a different hue family instead of derived by the band ratios.
+- Stop conditions: the value-census gate fails (over 40 distinct subject values, top-8 share under 95%, or a material with no hard terminator) — the look does not ship; the gradient source is found and killed, then the census re-runs.
+- Owner-escalation acts: none by default; adopting Grease Pencil Line Art or a Cycles exception is a per-production decision recorded in the production's record, not an asset-level whim.
+
+## Outputs
+
+- Artefacts: the cel materials (the Eevee ramp stack per material, or the Cycles Toon BSDF route with its own proof), the outline route (inverted hull by default), the lighting rig settings, and the value-census gate result for the asset.
+- Homes: materials and rig land in the character or prop's own scene home; the census result rides the asset's record; estate cel stills may take the native lumen route at /opt/lumen/bin/ where the job names it.
+- Formats: 2–4 flat value steps per material with band colours derived from the base by the §2 ratios; ramp stops stated in normalised post-gain space with the measured G recorded.
+- Verification: the §9 value-census gate on the delivered render — at most 40 distinct subject values, top 8 covering at least 95% of subject pixels, at least 2 band colours per material — run under the shipping transform.
+- Failure output: the gradient source or census violation named with its numbers — never a render argued cel on taste while its census says gradient.
+

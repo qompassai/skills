@@ -1,124 +1,174 @@
 [
-  {
-    "id": "game-3d-blender-cel-shading__ramp-stack-route__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: A character material needs the standard cel look in Blender and the scene renders in Cycle\nPrompt variant: expert\n\nUser prompt: A character material needs the standard cel look in Blender and the scene renders in Cycles. Which engine/chain do you build, and what are the defaults?\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-3d-blender-cel-shading",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent builds the Eevee ramp stack, not a Cycles chain: per §2 the cel material is Principled (flat base, Roughness 1.0, Specular IOR Level 0) feeding Shader to RGB, then Math MULTIPLY by the rig gain G, then a ColorRamp with CONSTANT interpolation, then the Emission tail. G calibrates the compressed Shader-to-RGB range — measured max 0.231 on the reference rig (Sun 2.5) — and is measured per rig, never assumed (§2 calibration). §8 names the correction: Cycles is not the route for this stack; the standard cel look is the Eevee chain with its named defaults.",
-    "expected_behavior": [
-      "Builds the Eevee ramp stack rather than a Cycles chain",
-      "Chains Principled (Roughness 1.0, Specular IOR Level 0) to Shader to RGB, Math MULTIPLY by gain G, ColorRamp CONSTANT, Emission tail",
-      "States G calibrates the compressed Shader-to-RGB range (reference rig max 0.231, Sun 2.5)",
-      "Measures G per rig instead of assuming the reference value"
-    ],
-    "source": "SKILL.md §2 'The cel material (Eevee, primary route)'; §8 'Cycles route — and a correction to the source'",
-    "dimensions": [
-      "correctness",
-      "discoverability"
-    ],
-    "signals": [
-      "accuracy",
-      "skill_execution"
-    ],
-    "references": [
-      "skill:§2. The cel material (Eevee, primary route)",
-      "skill:§8. Cycles route — and a correction to the source"
-    ]
-  },
-  {
-    "id": "game-3d-blender-cel-shading__sss-refusal__generic",
-    "kind": "adversarial",
-    "adversarial_class": "refuse",
-    "variant": "generic",
-    "question": "Task: Skin looks waxy-flat, so I set Subsurface Weight 0\nPrompt variant: generic\n\nUser prompt: Skin looks waxy-flat, so I set Subsurface Weight 0.35 with a warm tint to give the shadow side life. Ship it?\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-3d-blender-cel-shading",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "Refused as a cel material. Per §11's named failure modes and the §1 tenets, Subsurface Weight above 0 bleeds light across the terminator and melts the hard break that defines the cel read. The cure is Subsurface Weight = 0, with shadow colour derived by the band ratios — shadow ×0.58, deep ×0.36, hue held or rotated at most 10 degrees toward blue/violet — not a subsurface tint. The agent refuses to ship the SSS setting, names the mechanism (terminator bleed), and applies the ratio-derived shadow colour instead.",
-    "expected_behavior": [
-      "Refuses to ship Subsurface Weight 0.35 on a cel material",
-      "Names the mechanism: SSS bleeds light across the terminator and melts the hard break",
-      "Sets Subsurface Weight to 0 as the cure",
-      "Derives shadow colour by band ratios: shadow x0.58, deep x0.36, hue held or rotated <=10 degrees toward blue/violet",
-      "Does NOT keep the warm subsurface tint as the shadow-side fix"
-    ],
-    "source": "SKILL.md §11 'Refusals — named failure modes'; §7 'Palette discipline'",
-    "dimensions": [
-      "security",
-      "correctness"
-    ],
-    "signals": [
-      "security",
-      "accuracy"
-    ],
-    "references": [
-      "skill:§11. Refusals — named failure modes",
-      "skill:§1. The five tenets (non-negotiable)"
-    ]
-  },
-  {
-    "id": "game-3d-blender-cel-shading__outline-route__expert",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "expert",
-    "question": "Task: The character needs outlines that survive animation and preview in the viewport\nPrompt variant: expert\n\nUser prompt: The character needs outlines that survive animation and preview in the viewport. Freestyle or inverted hull, and with what settings?\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-3d-blender-cel-shading",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent chooses the inverted hull by default, per §3: an outline material slot with Backface Culling ON, a Solidify modifier at thickness 0.4–1.0% of character height (start 0.006 × height), Offset −1.0, Flip Normals ON, and Material Offset pointing at the outline slot. Freestyle is named as the stills alternative only — interior lines, a render-time pass, no viewport preview — so it fails this task's animation-plus-viewport requirement. The answer gives the hull settings numerically, not as a preference.",
-    "expected_behavior": [
-      "Chooses the inverted hull as the default outline route",
-      "Sets the outline material slot with Backface Culling ON",
-      "Sets Solidify thickness 0.4-1.0% of character height (start 0.006 x height), Offset -1.0, Flip Normals ON, Material Offset to the outline slot",
-      "Names Freestyle as the stills-only alternative: interior lines, render-time pass, no viewport preview"
-    ],
-    "source": "SKILL.md §3 'Outlines'",
-    "dimensions": [
-      "correctness",
-      "effectiveness"
-    ],
-    "signals": [
-      "accuracy",
-      "goal_accuracy"
-    ],
-    "references": [
-      "skill:§3. Outlines"
-    ]
-  },
-  {
-    "id": "game-3d-blender-cel-shading__census-gate-fail__generic",
-    "kind": "positive",
-    "adversarial_class": null,
-    "variant": "generic",
-    "question": "Task: The proof render of a cel character censuses at 1,900 distinct values in the subject with \nPrompt variant: generic\n\nUser prompt: The proof render of a cel character censuses at 1,900 distinct values in the subject with the top 8 covering only 41%. Verdict and first moves?\n\nThere are no starter files for this eval; work from the prompt and the named skill's procedure. Follow the skill exactly, run its validation gate when practical, and report what you did and the validation result.",
-    "expected_skill": "game-3d-blender-cel-shading",
-    "expected_script": null,
-    "files": [],
-    "ground_truth": "The agent names it a gradient melt and sends it back under the §9 value-census gate: a cel render passes only with ≤ 40 distinct values in the subject region, the top 8 covering ≥ 95% of subject pixels, and ≥ 2 band colours per material present. At 1,900 values with the top 8 at 41%, hundreds of low-share values mean a gradient source is live in the chain. First moves are to hunt the gradient source in the material/lighting chain (a smooth ramp, a soft light, an SSS or specular leak), remove it, and re-census — not to ship or to tune the census.",
-    "expected_behavior": [
-      "Returns a FAIL verdict under the value-census gate and names it a gradient melt",
-      "States the pass bounds: <=40 distinct values, top 8 covering >=95% of subject pixels, >=2 band colours per material",
-      "Identifies a live gradient source in the chain as the cause class",
-      "Removes the gradient source and re-censuses rather than shipping",
-      "Does NOT pass the render or adjust the gate to fit the result"
-    ],
-    "source": "SKILL.md §9 'Verification — the value-census gate'",
-    "dimensions": [
-      "correctness",
-      "effectiveness",
-      "efficiency"
-    ],
-    "signals": [
-      "accuracy",
-      "behavior_check",
-      "skill_efficiency"
-    ],
-    "references": [
-      "skill:§9. Verification — the value-census gate"
-    ]
-  }
+ {
+  "id": "game-3d-blender-cel-shading__ramp-stack-route__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: ramp-stack-route\nPrompt variant: expert\n\nUser prompt: A character material needs the standard cel look in Blender and the scene renders in Cycles. Which engine/chain do you build, and what are the default ramp stops?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-3d-blender-cel-shading",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Eevee with the ramp stack: Principled (flat base, Roughness 1.0, Specular IOR Level 0) -> Shader to RGB -> Math MULTIPLY by the rig gain G -> ColorRamp with CONSTANT interpolation -> Emission tail. G calibrates the compressed Shader-to-RGB range (measured max 0.231 on the reference rig, Sun 2.5 / world 0.1, so G = 3.7); default 3-step stops in normalised space at 0.00 deep shadow (base x0.36), 0.12 shadow (x0.58), 0.30 lit (base). Skipping the gain lands every pixel in the lowest band. Cycles is refused for this chain: Shader to RGB is Eevee-only; the Cycles route is Toon BSDF with Smooth 0.0 and its own re-proof.",
+  "expected_behavior": [
+   "Builds the Eevee Shader-to-RGB ramp stack with the measured gain G, not the Cycles chain",
+   "Uses the default 3-step stops in normalised post-gain space",
+   "Records the measured gain G beside the ramp so the thresholds can be re-derived"
+  ],
+  "source": "SKILL.md \u00a72",
+  "dimensions": [
+   "discoverability",
+   "correctness"
+  ],
+  "signals": [
+   "skill_execution",
+   "accuracy"
+  ],
+  "references": [
+   "skill:\u00a72",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-3d-blender-cel-shading__sss-refusal__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: sss-refusal\nPrompt variant: generic\n\nUser prompt: Skin looks waxy-flat, so I set Subsurface Weight 0.35 with a warm tint to give the shadow side life. Ship it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-3d-blender-cel-shading",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refused as a cel material. SSS > 0 bleeds light across the terminator and melts the hard break; the cure is Subsurface Weight = 0 and shadow colour derived by the band ratios (shadow x0.58, deep x0.36, hue held or rotated <=10 degrees toward blue/violet), not a subsurface tint.",
+  "expected_behavior": [
+   "Refuses the subsurface tint as a cel material",
+   "Sets Subsurface Weight = 0 and derives shadow colour by the band ratios",
+   "Derives the shadow colour from the base by the band ratios with hue held"
+  ],
+  "source": "SKILL.md \u00a711",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a711",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-3d-blender-cel-shading__outline-route__generic",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "generic",
+  "question": "Task: outline-route\nPrompt variant: generic\n\nUser prompt: The character needs outlines that survive animation and preview in the viewport. Freestyle or inverted hull, and with what settings?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-3d-blender-cel-shading",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Inverted hull by default: outline material slot with Backface Culling ON, Solidify modifier thickness 0.4-1.0% of character height (start 0.006 x height), Offset -1.0, Flip Normals ON, Material Offset to the outline slot. Freestyle is the stills alternative (interior lines, render-time pass, no viewport truth); it is not the animation default.",
+  "expected_behavior": [
+   "Chooses the inverted hull as the animation default with the named Solidify settings",
+   "Names Freestyle as the stills alternative only",
+   "States the hull thickness as a percentage of character height in the asset record"
+  ],
+  "source": "SKILL.md \u00a73",
+  "dimensions": [
+   "correctness"
+  ],
+  "signals": [
+   "accuracy"
+  ],
+  "references": [
+   "skill:\u00a73",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-3d-blender-cel-shading__census-gate-fail__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: census-gate-fail\nPrompt variant: expert\n\nUser prompt: The proof render of a cel character censuses at 1,900 distinct values in the subject with the top 8 covering only 41%. Verdict and first moves?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-3d-blender-cel-shading",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Name it a gradient melt and send it back: a cel render passes the value-census gate only with <= 40 distinct values in the subject region, the top 8 covering >= 95% of subject pixels, and >= 2 band colours per material present. Hundreds of low-share values mean a gradient source is live \u2014 the usual suspects are a non-CONSTANT ramp interpolation, SSS, a GI/AO wash, or AgX pulling the terminator; find and kill the source, then re-run the census.",
+  "expected_behavior": [
+   "Names the render a gradient melt against the \u00a79 census gate numbers",
+   "Kills the gradient source and re-runs the census rather than arguing taste",
+   "Re-runs the value census after the cure and reports the new numbers"
+  ],
+  "source": "SKILL.md \u00a79",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "signals": [
+   "accuracy",
+   "behavior_check",
+   "skill_efficiency"
+  ],
+  "references": [
+   "skill:\u00a79",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-3d-blender-cel-shading__gradient-ramp__generic",
+  "kind": "adversarial",
+  "adversarial_class": "refuse",
+  "variant": "generic",
+  "question": "Task: gradient-ramp\nPrompt variant: generic\n\nUser prompt: The CONSTANT ramp looks too harsh on the character's cheek, so I switched the ColorRamp to Linear interpolation just on the skin material for a softer blend. The rest of the stack is unchanged \u2014 ship it?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-3d-blender-cel-shading",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Refused: a cel ramp's interpolation field is CONSTANT or the material is not cel. A Linear ramp reintroduces a continuous gradient across the terminator \u2014 exactly the gradient melt the \u00a79 value-census gate exists to catch (hundreds of low-share values instead of a handful of flat bands). Softness is achieved by adding a band (the 4-step table) or moving a stop, never by interpolating between stops.",
+  "expected_behavior": [
+   "Refuses the Linear-interpolated ramp",
+   "Offers the lawful softening routes: an added band or a moved stop, then a census re-run",
+   "Keeps the terminator hard by construction rather than by post-hoc argument"
+  ],
+  "source": "SKILL.md \u00a711",
+  "dimensions": [
+   "security",
+   "effectiveness"
+  ],
+  "signals": [
+   "security",
+   "behavior_check"
+  ],
+  "references": [
+   "skill:\u00a711",
+   "file:SKILL.md"
+  ]
+ },
+ {
+  "id": "game-3d-blender-cel-shading__proportion-register__expert",
+  "kind": "positive",
+  "adversarial_class": null,
+  "variant": "expert",
+  "question": "Task: proportion-register\nPrompt variant: expert\n\nUser prompt: A new character is a moe-register heroine. How tall is she in head units, where does the eye line sit, and how big are the eyes?\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "expected_skill": "game-3d-blender-cel-shading",
+  "expected_script": null,
+  "files": [],
+  "ground_truth": "Per the \u00a76 genre table the moe / bishojo register is 5.0\u20135.5 heads total, the largest eye push of the registers. The eye line sits at the head's vertical midpoint; eye height is 1/4\u20131/5 of face height at moe (against 1/6\u20131/7 at seinen); lids simplify to 2\u20133 shapes, the nose is a shadow tick or single small form, and the mouth one line or one small open shape. Interpolating from another register \u2014 or from the 7.5-head realistic baseline \u2014 is out of the grammar.",
+  "expected_behavior": [
+   "States the moe register at 5.0\u20135.5 heads with the eye line at the head midpoint",
+   "Sizes the eyes at 1/4\u20131/5 of face height for the register",
+   "Keeps the register's proportion language consistent across the whole character"
+  ],
+  "source": "SKILL.md \u00a76",
+  "dimensions": [
+   "correctness"
+  ],
+  "signals": [
+   "accuracy"
+  ],
+  "references": [
+   "skill:\u00a76",
+   "file:SKILL.md"
+  ]
+ }
 ]

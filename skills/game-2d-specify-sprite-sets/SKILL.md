@@ -284,3 +284,19 @@ worded to pre-empt that verdict.
   (`game-2d-enforce-palette-budgets` §2: hero ≤8, overworld ≤4).
 Both applications are the same spec schema; only the canvas table
 and budget ceilings differ, and each set's spec names its consumer.
+
+## Guardrails
+
+- Preconditions: the reference bar is read first (the census of record), and the set's consumer and content label are named before any canvas or count is chosen.
+- Forbidden: drawing pixels before the spec is frozen; choosing set sizes or frame counts in prose instead of the spec document; wording any spec field to pre-empt the Owner's keeper verdict; mixing content labels inside one set.
+- Stop conditions: a size or count is being decided that the spec does not carry — specification stops until the field exists in the document and the document is re-frozen.
+- Owner-escalation acts: none by default; whether the rendered set is good is the Owner's eye at the keeper gate — a conforming spec is a floor, never that verdict.
+
+## Outputs
+
+- Artefacts: the frozen pixel-sprite-spec/1 document — canvas size per role, state and loop inventory with frame counts, the palette-budget pointer, tileset geometry, the pixel-font block, and optional per-frame attach data (mount points, collision footprints — in spec or absent).
+- Homes: the spec lands at the home the job names and is the single source every downstream skill (palette budget, assembly, timing, keeper gate) reads — never a conversation.
+- Formats: canonical JSON, sorted keys, SHA-256 over the canonical bytes; a change is a new frozen version, not an edit in place.
+- Verification: re-rendering the canonical form reproduces the same hash byte-identically; downstream skills cite the spec's hash, not its prose summary.
+- Failure output: the field the spec cannot yet state named as the residual — never a set started on an unfrozen or partial spec.
+

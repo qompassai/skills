@@ -2,16 +2,18 @@
 name: game-2d-specify-pixel-post-chain
 description: >-
   Specify a 2D/pixel post-processing chain as event-driven data for the
-  project's 2D render surfaces: shockwave ripples with a ripple history
+  estate's 2D render surfaces: shockwave ripples with a ripple history
   buffer, lens bends, chromatic aberration with event kicks, bloom from a
   bright pass plus an emissive layer, a light map for pixel art, heat haze,
   wet-floor shimmer, dithered fog and effect alpha, and a closing
   grade/vignette/grain/flash/fade stage — every effect kicked by named
   events and decayed in a fixed-step deterministic loop. Trigger when the
-  user asks for post processing on a 2D or pixel-art surface, a ripple or
+  Owner asks for post processing on a 2D or pixel-art surface, a ripple or
   distortion on hit or selection, bloom or a light map for pixel art, heat
   haze, wet-floor shimmer, dithered fog, or wants a scene's post effects
   written down as a record instead of tuned live in a renderer.
+metadata:
+  content_label: sfw
 ---
 
 # Pixel Post Chain
@@ -24,7 +26,7 @@ does not bend the air above it. This skill specifies the screen-space
 pass that supplies that aftermath — not as renderer code, and not as a
 bag of shader tricks, but as one **ordered chain record**: data that
 names the input layers, the stages in order, the per-area settings, and
-the events that disturb the chain, in a form any project 2D render
+the events that disturb the chain, in a form any estate 2D render
 surface can consume and replay exactly.
 
 Plain-English version: the game decides *what happened*; the chain
@@ -36,7 +38,7 @@ be recomputed from the record alone.
 
 Two disciplines run through everything below:
 
-- **Frozen-spec determinism ().** Chain state at frame N is a
+- **Frozen-spec determinism (D-1397).** Chain state at frame N is a
   pure function of (chain record + event list + N). No wall-clock time,
   no unseeded randomness, no per-rendered-frame decay anywhere in the
   chain. Grain, shake offsets, and flicker are derived from the frame
@@ -66,7 +68,7 @@ Two disciplines run through everything below:
   chain is what makes that light bloom, bend fog, and grade as one
   picture.
 - **Clip export consumes the frozen record.** When the chain feeds a
-  clip, the clip route (see `an external guide`) steps this same
+  clip, the clip route (see `game-video-clip-export`) steps this same
   fixed-step function frame by frame — there is no separate "video
   version" of the chain with different behaviour.
 
@@ -106,7 +108,7 @@ hashed, and replayed.
 | `version` | Record schema version; a renderer refuses a version it does not implement |
 | `art_grid` | The pixel-art resolution (e.g. 480×270) and the integer scale to output; dither and fog quantise to this grid, never to screen pixels |
 | `output_size` | Output width × height; chosen so the fractional layer sizes below come out whole |
-| `fixed_step` | The step duration (1/60 s is the project default); all decay is per step |
+| `fixed_step` | The step duration (1/60 s is the estate default); all decay is per step |
 | `seed` | Record seed from which grain patterns, flicker phases, and any per-step offsets are derived as functions of frame index |
 
 ### Input layers
@@ -216,10 +218,10 @@ than vertically).
 ## Operating rules
 
 1. **OE-1b fence — the flash stage and every luminance kick are
-   bounded and slow, never strobing ().** OE-1b SAFETY HOLD (the
-   user, 2026-11-03, ): dynamic-stage transitions must be slower
+   bounded and slow, never strobing (D-785).** OE-1b SAFETY HOLD (the
+   Owner, 2026-11-03, D-785): dynamic-stage transitions must be slower
    (epilepsy/seizure risk); `design-ui-motion-review`'s OE-1b override —
-   the gate  — makes any rapid luminance flashing or strobing
+   the gate of record — makes any rapid luminance flashing or strobing
    pattern an automatic Block in any surface. Applied here, as an
    operating rule of this chain and not an optional flag:
    - the flash stage's magnitude is capped per event kind (table
@@ -301,15 +303,15 @@ recording, and two exports of the same record + event list are the
 same clip. No parameter may depend on display refresh rate, device
 pixel ratio, or real elapsed time, because none of those survive the
 trip to a phone; parameters stated in screen heights, art pixels, and
-steps do. The exported file follows the project's clip discipline
-(phone-playable MP4, per `an external guide`), and the chain is judged
+steps do. The exported file follows the estate's clip discipline
+(phone-playable MP4, per `game-video-clip-export`), and the chain is judged
 at phone scale before it is called done: a ripple or fringe that only
 reads on a desktop monitor is tuned up in the record or dropped.
 
 ## Validation note (future proof — not yet run)
 
 This skill is a specification; nothing in it is claimed proven until a
-future pass runs, and reports, the following:
+future lane runs, and reports, the following:
 
 1. **Scripted drive.** Pick a named 2D scene with fire, a wet floor,
    and a selectable element, freeze its chain record, and drive it with
@@ -320,18 +322,18 @@ future pass runs, and reports, the following:
    + event list; serialise and hash the full chain state (rings,
    lenses, scalars) at every step. The two runs' state hashes must be
    byte-identical at every step — that, not a visual resemblance, is
-   the  proof for this chain.
+   the D-1397 proof for this chain.
 3. **Bypass and per-stage diffs.** For the same driven frames, render
    bypass (chain off) and single-stage-off variants; the diffs must
    show each subtle stage acting only where its rule says it may
    (haze only over warm glow, wet only below the floor line, fog only
    inside light).
-4. **user's-eye pack.** Stills at several steps into a ring's travel
+4. **Owner's-eye pack.** Stills at several steps into a ring's travel
    (early frames hide behind their own source; mid-travel is where a
    ring reads), close crops of the busiest area at viewing size, and a
    short frame-exact, phone-playable clip of the full event list —
    captioned with their class (fixture / construction / finished) per
-   the project's hero-review rules. The user's eye, not the hash,
+   the estate's hero-review rules. The Owner's eye, not the hash,
    carries the quality verdict; the hash carries the determinism one.
 
 ## Provenance
@@ -343,13 +345,13 @@ future pass runs, and reports, the following:
   effect alpha, and a closing grade/vignette/grain/flash/fade stage),
   in the MengTo/Skills collection.
 - **Subject path (read text-only, nothing executed):**
-  `records/`
-- **Licence:** MIT, © 2026 Meng To. This project skill is a clean-room
+  `~/workspace/mengto-census-lane-20261215/subject/agent-skills/game-development/pixel-game-shaders/`
+- **Licence:** MIT, © 2026 Meng To. This estate skill is a clean-room
   adaptation regardless: the mechanism is re-derived here as an
-  event-driven chain *record* for the project's native 2D render
+  event-driven chain *record* for the estate's native 2D render
   surfaces; no source prose, code, or JavaScript is carried over, and
   the subject's drop-in module shape is explicitly not adopted.
-- **Census reference:** `records/`
+- **Census reference:** `~/workspace/mengto-census-lane-20261215/CENSUS.md`
   — row `pixel-game-shaders` (game-development, ADAPT-CANDIDATE) and
   detail entry #11: "the post chain as event-driven data, not the JS
   drop-in."
@@ -368,3 +370,12 @@ future pass runs, and reports, the following:
 
 Use `muse.connector_search` to find the current connector docs before following
 recovered instructions.
+
+## Outputs
+
+- Artefacts: the chain record — one ordered record naming the input layers, the stages in order, the per-area settings, and the named events that kick each stage with their decay rules.
+- Homes: the record lands at the home the job names, beside the scene or surface it specifies; renderer constants stay in the renderer, never in the record.
+- Formats: event-driven data in the record's field catalogue shape — every effect is data a render surface consumes and replays exactly, not renderer code and not a bag of shader settings.
+- Verification: replaying the record recomputes the picture at any frame from the record alone (fixed-step decay, overlapping events blending by the stated rule); a record that needs a live tuning session to reproduce its look fails.
+- Failure output: the stage or event whose behaviour the record cannot state named plainly — never a chain shipped as prose a machine consumer must guess from.
+
