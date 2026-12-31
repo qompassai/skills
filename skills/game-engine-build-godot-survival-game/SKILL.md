@@ -85,3 +85,18 @@ the tool when a title adopts it.
 - [ ] Tool tiers change yield and time in the data table.
 - [ ] Crafting transactional; discovery rule stated per recipe.
 - [ ] Safe-zone radius enforced at spawn selection, retries bounded.
+
+## Guardrails
+
+- Preconditions: the survival loop's long goal and needs set are named before systems are scaffolded, and balance values live in data tables, not scripts.
+- Forbidden: a single constant drain rate for all activities; instant death when a need reaches zero; a world clock computed inside a UI script; crafting that removes ingredients before verifying all of them.
+- Stop conditions: a recipe, tier, or spawn rule cannot be stated in its data table, or a safe-zone check needs an unbounded retry - the scaffold stops at that system with the gap named.
+- user-escalation acts: none by default; registering the template as a boudoir catalogue pattern when a title adopts it is a programme act.
+
+## Outputs
+
+- Artefacts: the survival scaffold - activity-scaled needs and decay tables, tiered tool yield tables, item and recipe data records, safe-zone spawn rules, and the world-state holder carrying the clock.
+- Homes: artefacts land in the title's own tree (ardor or boudoir) at the home the job names; balance tables land as data files tunable without code changes.
+- Formats: item definitions as data records (id, stack limit, weight, consumption effects); recipes discovered by their stated unlock rule and crafted as checked transactions.
+- Verification: the review checklist runs on the scaffold - decay tabulated per activity, zero-need state gradual and warned, tool tiers changing yield and time in the table, safe-zone radius enforced at spawn selection.
+- Failure output: the checklist item that failed named - never a survival scaffold passed on a balance constant buried in a script.

@@ -119,3 +119,18 @@ https://github.com/MengTo/Skills), re-derived as environments
 Route E data under frozen-spec determinism (); no source
 code or prose was carried over. Parameter values are starting
 numbers, to be re-measured per plate.
+
+## Guardrails
+
+- Preconditions: the plate exists and its alive table is written from the plate itself (regions, anchors, light sources, rain and light surfaces, in plate pixels) before any effect is written.
+- Forbidden: animating the plate as a whole; guessing an anchor coordinate instead of taking it from the painting; rotating a sprite to swing it (sprites translate along the arc, links stay upright); a pour or leak with nothing painted above it.
+- Stop conditions: the anchor-check pass refuses an effect (nothing painted above its anchor) - that effect stops with the anchor named and is re-anchored from the plate or dropped.
+- user-escalation acts: none by default; finished-class verdicts on a living plate belong to the user's eye.
+
+## Outputs
+
+- Artefacts: the plate's ambient-layer parameter record - depth bands with parallax factors, the breathing camera, the shared wind signal, rain in depths, sway-from-anchor strips, breathing light and flicker sources, and the light post pass.
+- Homes: the record lands with the Route E environment's plate and band data at the home the job names, for the plate compositor to consume.
+- Formats: one parameter record per plate, consumed under the fixed-step deterministic update; anchors in plate pixels, never screen coordinates.
+- Verification: the anchor-check pass at build time, and the validation leg in this skill - every effect tied to something in the picture at its stated depth.
+- Failure output: the unanchored or depth-misplaced effect named - never a plate passed with an effect floating as a sticker on the glass.

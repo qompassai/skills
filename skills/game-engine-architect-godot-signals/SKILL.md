@@ -94,3 +94,11 @@ what a decompiled project's event census should produce.
 - [ ] Every dynamic connection names its disconnection point.
 - [ ] No direct signal cycles; mediators named.
 - [ ] No per-frame event streams.
+
+## Outputs
+
+- Artefacts: the event schema or census record for the flow under study - per event, its name in past tense, payload types, emitter and listener roles, connection kind, bus scope, and mediator where the flow is not parent-child.
+- Homes: artefacts land in the studied project's census record or the project title's design record at the home the job names.
+- Formats: the G5 schema-note form stated in this skill; observed keys from decompiled code are recorded as census evidence, never presented as a schema.
+- Verification: the review checklist runs on the record - every flow classified event-up or command-down, payloads typed or observed, bus scope and connection kind named per event, dynamic connections naming their disconnection point.
+- Failure output: the unclassified flow, untyped payload, or ghost connection named - never a schema passed with a cycle or a per-frame event stream inside it.

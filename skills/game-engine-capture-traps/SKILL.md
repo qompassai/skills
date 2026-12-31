@@ -13,6 +13,7 @@ description: >-
   slice, sprite sheet slice, loop frame, find loop point, loop audio,
   seamless loop, crossfade loop.
 license: MIT
+compatibility: Requires Python 3 with numpy and Pillow for the bundled scripts in scripts/ (grid_slice.py, find_loop_frame.py, loop_audio.py - the audio script itself is standard-library WAV only), and a Godot or Bevy project of record for the capture and trap checklists; everything runs local and files-only, with no account, key, or network.
 ---
 
 # Engine capture + silent-trap checklists (Godot, Bevy) and loop/slice scripts
@@ -98,3 +99,18 @@ Checklists and script behaviours are adapted from the godogen project
 (MIT) — full licence, source commit, and the list of material that was
 deliberately not carried over are in `ATTRIBUTION.md`. Only the local,
 files-only material was adopted; everything in this skill runs offline.
+
+## Guardrails
+
+- Preconditions: the target is named first (Godot capture, Bevy capture, or one of the three media scripts), and the matching reference checklist is loaded before debugging or capturing begins.
+- Forbidden: gating a headless Godot run on its exit code instead of its log; recording a live session instead of the deterministic capture recipe; capturing a windowed Bevy binary on a headless box; playing, uploading, or sending media the scripts operate on - they are files-only.
+- Stop conditions: a SCRIPT ERROR appears in a gated run, a pack's node count differs before and after instantiation, or a script reports its JSON error (names mismatch, input too short) - the capture or cut stops at that gate with the error named.
+- user-escalation acts: none by default; finished-class verdicts on captured media belong to the user's eye.
+
+## Outputs
+
+- Artefacts: the deterministic capture (movie or offscreen render), the trap-check result for the build under study, or the script output - one PNG per grid cell, the loop-frame report, or the seamless loop WAV.
+- Homes: artefacts land at the output path the invocation names (the script's -o target or the capture job's record home).
+- Formats: the scripts print one JSON object to stdout and fail with a JSON error; captures follow the reference checklists' deterministic recipes (write-movie with fixed fps for Godot, an offscreen render target for Bevy).
+- Verification: the Godot log gate (no SCRIPT ERROR) and the pack node-count proof for captures; the script's own JSON result for media cuts.
+- Failure output: the gate or JSON error named - never a capture or loop point reported on a failed or unrun gate.

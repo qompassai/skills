@@ -91,3 +91,18 @@ score limit ends the tournament.
 - [ ] Control standard identical across minigames and stated per game.
 - [ ] 1v3 compensation mechanical and playtest-noted.
 - [ ] Instruction screens: one sentence plus a looping demo.
+
+## Guardrails
+
+- Preconditions: the collection's player-count range, team shapes, and tournament shape are named before any minigame is scaffolded, and the minigame is defined as a data record first.
+- Forbidden: hardcoding a device index or a per-player action set into the input map; storing tournament state inside a minigame scene; an instruction screen longer than one sentence plus its looping demo.
+- Stop conditions: a minigame cannot return its results as a record, or a menu is unreachable by gamepad focus - the scaffold stops at that minigame with the defect named.
+- user-escalation acts: none by default; registering the template as a boudoir catalogue pattern when a title adopts it is a programme act.
+
+## Outputs
+
+- Artefacts: the party-game scaffold - the minigame definition table, the session-level tournament holder, the dynamic input router, and the standard control set stated per minigame.
+- Homes: artefacts land in the title's own tree (ardor or boudoir) at the home the job names.
+- Formats: minigames as data definition records (title, scene reference, one-sentence instruction, player-count range, team shape, thumbnail); results returned as records.
+- Verification: the review checklist runs on the scaffold - manager untouched by additions, join and dropout handled as events, 1v3 compensation mechanical and playtest-noted.
+- Failure output: the checklist item that failed named - never a collection passed with state hidden inside a minigame.

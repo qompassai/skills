@@ -101,3 +101,18 @@ a studied project is being judged.
 - [ ] One cure at a time; before/after numbers banked.
 - [ ] Hot path free of construction, path lookups, and logging.
 - [ ] Expensive queries staggered; off-screen entities idle.
+
+## Guardrails
+
+- Preconditions: a numeric budget is stated first (frame time at the target rate, memory ceiling, load-hitch tolerance) and the real workload that drops frames is available to profile.
+- Forbidden: optimising before profiling, or naming a bottleneck without its profiler evidence; applying a cure from the wrong class; claiming an improvement without banked before and after numbers.
+- Stop conditions: the profiler cannot attribute the dominant class, or a cure does not move its class's number on re-profile - the work stops at that bottleneck with the number named and the cure reverted or re-chosen.
+- user-escalation acts: none by default; raising a title's budget is a title act, never a lane judgement inside an optimisation pass.
+
+## Outputs
+
+- Artefacts: the bottleneck finding (class, evidence, profiler capture) and the applied cure, with the before and after numbers banked in the task record.
+- Homes: the finding and numbers land in the task record for the title under work; the cure lands in that title's own tree.
+- Formats: one named bottleneck and one matching cure per pass, re-profiled before the next pass begins.
+- Verification: re-profiling the same real workload after the cure and comparing against the stated budget.
+- Failure output: the class whose number did not move named - never an optimisation claim carried on a single measurement.

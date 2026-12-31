@@ -99,3 +99,11 @@ that semantics, for RE reading first and project authoring second.
 - [ ] No live-node reference treated as data; IDs resolved as IDs.
 - [ ] Absent fields read as declared defaults.
 - [ ] Cycles and untyped collections reported, not normalised away.
+
+## Outputs
+
+- Artefacts: the resource reading or lowering record - per resource, whether it is a shared definition, a per-instance copy, or runtime-only state, with local-to-scene flags, nesting, and typed collections preserved.
+- Homes: artefacts land in the studied project's census record or the project title's data record at the home the job names.
+- Formats: the project-scene-spec/1 lowering form where a lowering is produced; identifiers resolved as string IDs or paths, never as live objects.
+- Verification: the review checklist runs on the record - sharing semantics stated per reference, external resources joined by ID as separate records, typed collections carried as part of the data's meaning.
+- Failure output: the reference whose sharing kind could not be decided named - never a lowering passed with shared and per-instance state conflated.

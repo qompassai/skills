@@ -90,3 +90,18 @@ rebuilt on project surfaces and recognised in RE reading.
 - [ ] Vertex-stage placement justified for every displacement.
 - [ ] No macro toggles, no exact float equality, no raw clock reads.
 - [ ] Depth reconstruction names its depth convention.
+
+## Guardrails
+
+- Preconditions: the effect is named first (dissolve, hit-flash, triplanar, wind sway, or a screen-space effect) and the target project surface (WGSL or GLSL) is stated before any recipe is applied.
+- Forbidden: copying source shader code from a studied project (mechanisms only, re-expressed for project surfaces); a blended dissolve where a cut is required; duplicating a material per entity to vary a flash; a compile-time macro toggle or a raw clock read.
+- Stop conditions: a recipe cannot be stated with its cost rule (vertex-versus-fragment placement, depth convention, colour space) - the effect stops at that recipe with the missing term named.
+- user-escalation acts: none by default; finished-class verdicts on a rendered effect belong to the user's eye.
+
+## Outputs
+
+- Artefacts: the effect recipe in project WGSL/GLSL form - its mechanism, per-instance or uniform carriers, stage placement, and the cost rules it was checked against.
+- Homes: artefacts land in the title or engine tree the job names, beside the shader surface they target.
+- Formats: shader source for the named project surface, with time, colour, and interaction values carried as declared uniforms.
+- Verification: the review checklist runs on the recipe - dissolves cut not blended, per-entity variation per-instance, no macro toggles, no exact float equality, depth convention named for screen-space work.
+- Failure output: the checklist item that failed named - never an effect passed on a visual impression alone.

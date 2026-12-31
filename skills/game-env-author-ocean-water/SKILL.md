@@ -197,3 +197,11 @@ source family and are not covered here. Water as a *skill effect*
 (ray-marched orbs, lash splashes, crystal) belongs to the elemental
 VFX family, not this surface. Weather that drives sea state lives in
 `game-env-build-weather-systems`; this skill consumes a sea-state scalar.
+
+## Outputs
+
+- Artefacts: the water declaration for the scene - an ocean-spec/1 record (spectrum, steepness cap, body colours, foam, optional wake, haze) or its sheltered-water harbour variant, with the sea-state scalar it consumes.
+- Homes: artefacts land in the scene's own tree (torogao or lumen) at the home the job names, beside the sky declaration whose haze function it shares.
+- Formats: ocean-spec/1 as frozen data; time enters through the scene clock only, and one spectrum serves the renderer and the buoyancy query alike.
+- Verification: the validation note's gate when an implementation lane runs it - twin-render determinism and the source verify list as verdict-pack items, including the harbour variant's waterline and wake checks.
+- Failure output: the gate item that failed named (spectrum sum at or over 1, a clamped reflection, a mismatched haze) - never a sea passed on a still that hides the failing class.

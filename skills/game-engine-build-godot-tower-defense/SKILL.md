@@ -93,3 +93,18 @@ position, including temporarily during build animations.
 - [ ] Acquisition staggered; projectiles and enemies pooled.
 - [ ] Mazing placements path-validated before commit.
 - [ ] Interest and early-call present, or their absence ruled explicitly.
+
+## Guardrails
+
+- Preconditions: the path shape (fixed path or mazing) and the tower roster's niches are named before waves are authored, and waves are written as data records first.
+- Forbidden: wave compositions in manager code; targeting priorities as string comparisons in a loop; scanning all enemies every frame for acquisition; a mazing placement that seals the exit, even temporarily during build animations.
+- Stop conditions: a placement cannot be path-validated before it commits, or the live-enemy count can fire wave-cleared early - the scaffold stops at that rule with the defect named.
+- user-escalation acts: none by default; omitting interest or the early-call bonus is ruled explicitly in the title's record, never silently.
+
+## Outputs
+
+- Artefacts: the tower-defense scaffold - wave data records, tower state machines with named niches and enumerated targeting priorities, the pooled projectile and enemy sets, and the economy rules (kill pay, interest, early-call bonus).
+- Homes: artefacts land in the title's own tree (ardor or boudoir) at the home the job names.
+- Formats: waves as records of (enemy type, count, interval, delay) groups; grid logic in integer cell coordinates, converted to world coordinates only at the boundary.
+- Verification: the review checklist runs on the scaffold - waves fully data-driven, acquisition staggered, shots leading the target, mazing placements path-validated before commit.
+- Failure output: the checklist item that failed named - never a TD scaffold passed with a composition hidden in code.

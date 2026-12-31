@@ -87,3 +87,11 @@ not logic buried in a class hierarchy.
 - [ ] Pure data held as records, not components.
 - [ ] Hardware read in exactly one component per entity.
 - [ ] New features added as components, not subclasses.
+
+## Outputs
+
+- Artefacts: the entity design - its orchestrator root, the single-responsibility component set with each component's typed public surface, the injected dependencies assigned by the root, and any state-as-children machine.
+- Homes: artefacts land in the title or engine tree the job names, beside the scene spec they belong to.
+- Formats: composition as inspectable wiring data at the root; pure data held as data records, never as components.
+- Verification: the review checklist runs on the design - components owner-agnostic, dependencies injected not found by tree position, input components storing intent only, lifecycle owned by each component.
+- Failure output: the god-object residue, tree-position lookup, or owner-aware component named - never an entity passed with domain logic hidden in its root.

@@ -22,6 +22,7 @@ description: >-
   frame_zero_source_time, TG-CLIP, loss report.
 metadata:
   origin_lane: modapp-codify-anim-20261217
+compatibility: Requires Python 3 (standard library only) for the bundled tools in tools/, and torogao-format's motion-clip-check binary built from the torogao mirror (a seat copy, never in the mirror) for validation and freezing; conversion runs on a Godot title's extracted animation tree.
 ---
 
 # Godot animation conversion — census, convert, verify, report the loss
@@ -249,3 +250,18 @@ carry a short source-identity hash suffix for uniqueness.
   does not close until the cause is found and both agree.
 - FC-6 stray write: any write outside the lane seat and
   the title's animations root → stop immediately.
+
+## Guardrails
+
+- Preconditions: the Godot title's animation tree is extracted and the two-route census routes (structural parser and independent text counts) are both runnable before any conversion number is quoted.
+- Forbidden: quoting a census count before the two routes reconcile to zero unexplained difference; skipping a parse failure silently; sharing code between the converter and its independent verifier; converting a clip a refusal class names instead of preserving it as refused.
+- Stop conditions: the sentinel pair misbehaves (the bad case converts or a good case refuses), a census class does not reconcile, or motion-clip-check rejects a freeze - the run stops at that gate with the class or file named.
+- user-escalation acts: none by default; accepting a measured-loss class into a title's shipped set is recorded in the title's record, never decided inside a conversion run.
+
+## Outputs
+
+- Artefacts: the frozen torogao-motion-clip/2 documents, the reconciled two-route census, the independent verifier result, and the per-class measured-loss report.
+- Homes: artefacts land in the output root the converter invocation names, with the census and loss report beside the frozen clips' work record.
+- Formats: motion-clip/2 documents frozen through torogao-format's own motion-clip-check pipeline; census and loss results as the tools' structured output.
+- Verification: the sentinel pair before the full run, freeze validation by motion-clip-check, and the independent key-level verifier that shares no code with the converter.
+- Failure output: the unreconciled class, refused clip class, or verifier mismatch named with its count - never a conversion reported on the converter's own word alone.
