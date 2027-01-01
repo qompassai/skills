@@ -4,7 +4,7 @@ description: >-
   Drive fathom, the estate's reverse-engineering MCP server, from
   its /opt install: profile-based tool surfaces (core 17 tools by
   default; apple/art/games/ghidra/js/managed/media/observe/web
-  packs; full = 352 tools), the folded-in model-intake gates
+  packs; full = 353 tools), the folded-in model-intake gates
   (scan_gguf_artifact, scan_model_artifact), and the handshake
   discipline for its modern-era-only rmcp face. Use when a lane
   needs fathom's census, extraction, disassembly, or intake-scan
@@ -34,7 +34,11 @@ metadata:
   is fathom 0.13.0, sha256 `d0034580…`, 352 tools full
   profile, per the 2026-12-25 pin-cure section at the end
   of this file; re-probed firsthand against /opt for that
-  cure.]
+  cure. Census refresh 2026-12-31: superseded again — the
+  live binary is fathom 0.13.0, sha256 `47035133…`, 353
+  tools full profile, per the 2026-12-31 census-refresh
+  section at the end of this file; re-probed firsthand
+  against /opt for this refresh.]
   ai.qompass/fathom), built from main `4d03fbaa`
   (the serve-verdict composition landing, refreshed
   2026-12-10; prior install was main `fe3712b`,
@@ -424,6 +428,44 @@ record their landings stand as dated records.
 `schema_mismatch` in the same index are
 refusal/outcome codes, never tools.) Record: hatch
 `~/workspace/gap-commissions-20261225/fathom-pin-cure.md`.
+
+## Surface — refreshed 2026-12-31, census refresh (supersedes the counts above)
+
+Re-probed firsthand from the /opt binary for this census
+refresh (the skills-audit census-refresh queue found the
+2026-12-25 pin stale against primo): binary sha256
+`47035133…` (full:
+`470351330c245fbd3efc70dc972ffb677d22edce536b7bf05f9d30e804459703`),
+server version **0.13.0**, source revision
+`f818bf087d00e07c152e1d47999aa53e9fa807a4-dirty`
+(`session_info`), full-profile catalog digest
+`762d90b7…`. **Full profile: 353 tools** (352 → 353
+since the 2026-12-25 pin). Counts measured per explicit
+`--profile` via `session_info`: core 17, apple 19,
+art 22, games 160, ghidra 141, js 24, managed 20,
+media 28, observe 52, web 23, full 353. Against the
+2026-12-25 pin's per-profile figures: games 159 → 160,
+full 352 → 353; core, apple, art, ghidra, js, managed,
+media, observe, web unchanged. The /opt specs card of
+record was regenerated 2026-12-27
+(`/opt/fathom/specs/agent-card.json`, sha256
+`525ad790…`, generator gunsmith 0.16.0, sourceCommit
+`f818bf0`, version 0.13.0).
+
+**Tool-name verification:** every tool name this
+body's operative sections rely on was checked against
+the live 353 and is present — `scan_gguf_artifact`,
+`scan_model_artifact`, `census_addressables`,
+`extract_unity_payloads`, `decode_unity_textures`,
+`convert_unreal_cooked_spec`,
+`decrypt_xor_unityfs_set`, `census_animator_states`,
+`census_il2cpp_metadata`, `decode_fsb5`,
+`session_info`. The three names recorded as no longer
+served at the 2026-12-25 pin remain absent:
+`parse_sprite`, `serialize_usmap`, `unreal_pe_schema`.
+Record: hatch
+`~/workspace/skills-audit-20261230/STATUS.md`
+(census-refresh, drive-fathom).
 
 ## Guardrails
 
