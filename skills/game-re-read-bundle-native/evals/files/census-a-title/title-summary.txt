@@ -1,1 +1,0 @@
-Title: synthetic Unity title, Unity 2021.3, SerializedFile v22. Layout: <Title>_Data/ top-level files plus a bundle directory of UnityFS v8 bundles, some containing CABs. Loose files also present.

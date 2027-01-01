@@ -1,7 +1,0 @@
-Fixture filename-level census of an unknown bulk dir (~45 GB):
-StandaloneGameA/ (exe + _Data present)
-_Data/ (loose, no parent build)
-UnityPlayer.dll (loose)
-renpy/ (runtime tree)
-source1.zip, source2.zip (opaque names)
-asset-pack-sfx/ (wav library)

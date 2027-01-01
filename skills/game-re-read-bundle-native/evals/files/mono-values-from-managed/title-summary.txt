@@ -1,1 +1,0 @@
-Title: synthetic Mono title. Managed/ ships the game's DLLs including a netstandard facade assembly. SerializedFiles carry no embedded type trees.
