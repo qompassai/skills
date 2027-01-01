@@ -9,9 +9,10 @@ compatibility: >
   by any coding agent that can read the guide and the crate source.
   Host code is Rust under Tiger Style Rust, edition 2024.
 metadata:
-  content_label: sfw
   engine: lumen
   family: zzz-capability-gap
+  domain: game-development
+  language: rust
 allowed-tools: Read Edit Bash
 ---
 
