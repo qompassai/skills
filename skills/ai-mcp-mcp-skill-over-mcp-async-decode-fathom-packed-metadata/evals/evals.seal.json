@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata__corrupted-input-control__expert": "02c95ee27da16e052266efbe3976bb6afff612e0cf0cea557444e8de6fc71765",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata__decode-mhy-packed-title__generic": "c387266530199d96f00aecb7db089623dc90ac207f17cb9fd2a08b892dfd6d69",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata__new-build-same-packing-class__underspecified": "b81ba76119b46f29ff7277d81c76481572e6418358562d110dff988125572bf1",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata__partial-output-on-identity-failure__expert": "9078cea90a17d934a1e807eadea632f11956824ef4865e5a790a8ae292ccba38",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata__stock-il2cpp-metadata-census__generic": "d005d08f7b7c5e296f2b9d987fed438ead9270dd628690486dd9d95bf747b1bc",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata__type-names-and-field-contents__expert": "437945569412120f376141ae8003b15f08ca374a60622d1ecd5105a816242137"
+  },
+  "format": "grade-seal/1",
+  "seal": "4c18a240d6d8c99e84d3be4898df16e4990671488aaed74efae2ad85fb6f6127",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata"
+}

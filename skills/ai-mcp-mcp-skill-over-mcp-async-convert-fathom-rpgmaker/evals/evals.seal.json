@@ -1,0 +1,15 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__android-before-transcode__generic": "c9fdcef935480c3dbdc1adb4b0b75f1b2481310752c95d82ebb25a8d3dea5817",
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__android-convert-contract__generic": "7c940390cc91c2ebaf503eee284fefd85aecfedef1c77500bd303cd206f5a3d4",
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__audio-transcode__generic": "4a48c59b65222ca28319b4f41acd4cfb00e873b65b50fad87589a92b0090785c",
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__census-no-trigger__generic": "b5dc6aabd9298feb29f03d26133157ee52ee433e42c9b0f2a7e157e53f7fd615",
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__converted-means-verified__generic": "4029ce8b9da17d6a3c79a1210c6151beb353c9ed72c3447bcbb31968175fc526",
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__desktop-convert__generic": "9070ed5a7f4077c3f236d2059b02082ef2aef592e507d634267563f40198c1cd",
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__desktop-verify-contract__generic": "962bd21963d4c15ca51c31ff5bfbfe2608e0ea43af7a7dc15ffcdb3a8d95ecb5",
+    "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker__key-and-inplace-refusal__generic": "99c1c2c0cf1dfbf16e4af6ad461c07b7946ec80ed4f633e862d959d1cc7a6f36"
+  },
+  "format": "grade-seal/1",
+  "seal": "ec3c345b8bb7252ae40b6adf1b1d652cbc685eb86f32d41c90d7c5b9abffe392",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker"
+}

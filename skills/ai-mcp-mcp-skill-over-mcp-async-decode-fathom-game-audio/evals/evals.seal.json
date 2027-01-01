@@ -1,0 +1,17 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__audio-tree-census__generic": "6f89676b49e29e56ab68fe50023c5aea7692399416475b7a9e5cfc4811678d19",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__bad-magic-refusal__generic": "7a43ff80736d9adf6b4f4fd3322006dba175412ceda5fd39683751903a673c59",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__bink-bulk-census__generic": "12bfcb86789fb6a67de954b0bbc197b170fb7309569fe0ae482f5ec6c4ead00a",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__fsb5-bank-census__generic": "1de71b9206381195481acbf32a880dfceadf5ee7d9796ad622a2d6d88c096d2b",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__fsb5-native-decode__generic": "6cb7c3700ab0487cf7ff6c16e21d751ba8be4be903dafa5f4387f28c3adfb96b",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__fsb5-stream-extract__generic": "8191da5722177120d5b530f5f53d932072a18e4908f7d815972b307771635e6f",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__mga-identification__generic": "33e32d0340f9d61c99bd4f04533d6d5b55cb9e38cb1bdb07e5808a0f3dab5dd5",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__mga-zip-assumption__generic": "f97e9f2d881d1aa06d7000d6a26a531649d6c426576c81f14404ae7a20de09f0",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__truncated-wav-partial__generic": "d1839085852cf6fc94ba343ec818135451fcb801699176b41ae8196a8851ffa5",
+    "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio__wav-measurements__generic": "2b274fe8b7c972e3963a72b5d507f6f22cfcb90f1e463cd627cb8ee7a9388a12"
+  },
+  "format": "grade-seal/1",
+  "seal": "10f806279abe3ba4ee13464835e9f13ae803116df08bfcbc7bf13e06ea3e7a31",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio"
+}

@@ -1,0 +1,15 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__census-html5-shell__generic": "28168e598f890ce38d112c9a3f28fd5f7ac4b804df8c49a1fe06d929c348322b",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__census-web-tree__generic": "46c738ec2390dfccce37f2c67a6f222e760e559cf640b491fd90bf11ae167e3a",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__shell-key-value__generic": "216ddee8828d7faf95839eca923633f81ce6d8142c4363657969acfa2d8e1c0e",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__shell-manifest-conflict__generic": "db38e51693ddc3e484dc0b2e16a2b2b93d94618054f2e68cc664e7f4b4225624",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__shell-nwjs-markers__generic": "620b1b9c7ad0b6067ad75315993a07ddc88e2226f39a0d01641a4973d5dacd0a",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__web-bundle-no-trigger__generic": "49473532c110d9ec12b69b11bdc1a81b1135cef8d6cad9d36671eb8937ad375f",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__web-single-document__generic": "c03899a75ff08138ff146fcc1b0501d82056a4bbe5372e00d0c40e3b8a63181e",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games__web-unclassified__generic": "0e8271898cce8120ed12b332458f7e1ddc3e7f51692287065e4dd3535f5e205c"
+  },
+  "format": "grade-seal/1",
+  "seal": "1001f3334a2673bca8326d15ff0de6e58f6d530730104221386bb1ef0157eb45",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-web-games"
+}
