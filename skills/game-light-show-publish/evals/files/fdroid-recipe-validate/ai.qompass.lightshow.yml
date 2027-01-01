@@ -1,0 +1,12 @@
+Categories:
+  - Games
+License: Apache-2.0
+SourceCode: https://github.com/qompassai/light-show
+AutoName: Light Show
+Builds:
+  - versionName: 0.1.0
+    versionCode: 16777472
+    commit: 4e1711da1a3eb87f84f708f39a8319a5f28f90f9
+    output: target/release/apk/light_show.apk
+CurrentVersion: 0.1.0
+CurrentVersionCode: 16777472
