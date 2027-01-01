@@ -1,6 +1,8 @@
 ---
 name: diver-acp-maintain
 description: ACP in Diver — Agent Context Protocol structure. Use when resuming or extending a project that carries an agent/ context tree in diver, when working on diver's lua/ai/acp/ implementation, or when the Agent Context Protocol (prmichaelsen) must be kept distinct from the Agent Client Protocol.
+compatibility: >
+  Requires Diver (the Owner's Neovim config) on primo with its lua/ai/ modules and a project carrying an agent/ context tree; the structure of record is prmichaelsen/agent-context-protocol v7.2.1. Diver implements the project-local slice only — the protocol's global ~/.acp/ tree is not implemented in diver and no such tree exists on primo or hatch.
 ---
 
 # ACP in Diver — Agent Context Protocol structure
@@ -32,8 +34,13 @@ it from the repo. Source  for the study:
   `milestones`, `tasks`, `patterns`, plus `agent/index`.
 - **`progress.yaml` is authoritative** for project state — when
   prose and progress.yaml disagree, progress.yaml wins.
-- Global tree: `~/.acp/` holds `AGENT.md` and a merged `agent/`
-  (commands merged across projects); per-project trees override.
+- Global tree (protocol spec, not implemented in diver): the
+  prmichaelsen layout puts a global tree at `~/.acp/` holding
+  `AGENT.md` and a merged `agent/` (commands merged across
+  projects), with per-project trees overriding. Diver carries
+  the project-local slice only — no `~/.acp/` tree exists on
+  primo or hatch and no diver code resolves one, so never
+  treat the global tree as available state.
 - Status surfaces render from the tree (e.g. `acp.status.md`).
 
 ## Diver implementation map (the workstation `~/Diver`)
