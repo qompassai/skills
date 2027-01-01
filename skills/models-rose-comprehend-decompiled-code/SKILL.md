@@ -16,6 +16,9 @@ description: >-
   blocker. Trigger keywords: comprehend decompiled, rose coder pass,
   qwen2.5-coder-14b, FUN_ naming pass.
 compatibility: Requires rose serving the project coder model locally on primo over loopback and decompiled material supplied by the fathom read skills or ilspycmd; with rose not serving, the pass is skipped and no other host or hosted model substitutes.
+metadata:
+  domain: reverse-engineering
+  aspect: static-analysis
 ---
 
 # Rose Coder-14B comprehension pass — project skill

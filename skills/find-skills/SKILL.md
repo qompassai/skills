@@ -4,7 +4,8 @@ description: Helps users discover and install agent skills. Use when the user as
 compatibility: >
   Requires Node.js with npx and network access to skills.sh and the skills' source repositories; installs are user-level (-g) only with the user's go-ahead.
 metadata:
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 # Find Skills

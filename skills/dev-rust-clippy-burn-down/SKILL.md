@@ -4,7 +4,8 @@ description: "Drive a Rust workspace to strict clippy green (`-D warnings`, all 
 compatibility: >
   Requires a Rust workspace whose clippy gate can be run whole (cargo clippy, all targets, all features) and python3 for scripts/clippy_tracker.py. Fixes land one lint per commit in the workspace's own tree; Wasm targets follow the skill's Wasm rule.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 

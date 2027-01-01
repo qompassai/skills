@@ -3,7 +3,7 @@ name: game-3d-sculpt-first
 description: "Sculpt-first hero character pipeline in Blender (the estate's local route for the industry ZBrush-class workflow): blockout -> high-res sculpt (primary/secondary/tertiary) -> manual retopology with authored loop clusters -> authored UV seams -> high-to-low bake (normal/AO/albedo) -> texture -> rig/skin -> estate gates. Use when a hero character needs sculpted form the parametric factory cannot author, when distilling a sculpt's lessons into factory spec (generative-first), or when diagnosing sculpt/bake/retopo failures. Proven end-to-end on Wrenna (industry-methods programme Lane 3, 2026-12-04); every rule below names the build moment and gate that proved it."
 compatibility: Requires the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) run headlessly; the PATH/Arch build segfaults on IK and is barred for this pipeline.
 metadata:
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Sculpt-First Hero Pipeline (Blender, local route)

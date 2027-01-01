@@ -19,6 +19,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: project
+  domain: game-development
 ---
 
 <!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (511 total lines (488 body) at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (user ruling 2026-12-12, conventions audit §11). -->

@@ -8,7 +8,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   category: animation-motion
-  content_label: sfw
+  domain: software-development
 ---
 
 # Spring / Gesture Physics

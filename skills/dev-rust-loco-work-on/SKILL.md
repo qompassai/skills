@@ -19,7 +19,8 @@ compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins loco-rs =1.4.0 with default features off, config/<env>.yaml per environment, and headless request tests via loco_rs::testing::request run under the estate build gates.
 metadata:
   origin_lane: rust-framework-templates-w1-loco-20261212
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Loco — Rails-shaped web services (core/surface web-service)

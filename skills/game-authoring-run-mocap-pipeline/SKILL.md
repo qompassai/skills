@@ -17,7 +17,7 @@ description: >-
 compatibility: Requires the estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) run headlessly for clean-up, retarget and the secondary-motion bake (the upstream Blender 4.2 pin is superseded by the estate 5.3 build), and FBX mocap source clips in the Mixamo shape.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Mocap Pipeline — concept to contract-gated, mocap-animated GLB

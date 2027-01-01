@@ -1,6 +1,8 @@
 ---
 name: learning-owner-teach
 description: "Teach the user a topic across multiple sessions with no course behind it, driven by a mission file, numbered learning records, and leak-proof quizzes. Use when the user says teach me X, I want to learn X, start a study topic, quiz me on what I have been studying, or resumes a self-directed learning track."
+metadata:
+  domain: teaching-and-learning
 ---
 
 # Teach (Self-Directed Mastery)

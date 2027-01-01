@@ -13,7 +13,8 @@ compatibility: >
   Requires Nix flakes at the estate's one pinned nixpkgs revision, the kind set as data (references/kinds.json), and either door: by hand, or over MCP through the foundry. Locks are generated with nix flake lock, never hand-written; a scaffold whose lock names a non-pin revision has failed its own verify procedure.
 metadata:
   origin_lane: flake-foundry-20261218
-  content_label: sfw
+  domain: software-development
+  language: nix
 ---
 
 # Flake Foundry — scaffold and verify estate Nix flakes

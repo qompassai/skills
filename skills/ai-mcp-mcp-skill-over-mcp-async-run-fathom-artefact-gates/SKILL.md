@@ -5,7 +5,7 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: research-and-evaluation
   covers_tools:
     - scan_gguf_artifact
     - scan_model_artifact

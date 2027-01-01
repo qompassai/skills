@@ -2,6 +2,8 @@
 name: media-openverse-source
 description: "Source openly licensed media (images and audio) through Openverse with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and an item becomes usable only when openverse_verify.py confirms the licence on the work's own page at the source provider and writes a per-item terms ledger entry. Use when the user wants reference photos, textures, trailer stills, or affirmatively licensed SFX/music discovered beside the tool. Openverse does NOT verify licensing itself — never ship, download into a title tree, or catalogue anything on an Openverse claim alone. No video exists in Openverse; audio is thin (Wikimedia Commons, Jamendo, Freesound only)."
 compatibility: Requires python3 (standard library only) with network access to the Openverse API and to each item's source-provider page — the verification gate fetches the work's own page, so an offline run can search but can never verify, and unverified items stay leads.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Openverse Sourcing — search-plus-verification for openly licensed media

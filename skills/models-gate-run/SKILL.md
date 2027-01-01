@@ -13,6 +13,8 @@ description: >-
   quarantine, control battery.
 metadata:
   origin_lane: qompassai
+  domain: research-and-evaluation
+  content_label: privileged-ops
 compatibility: Requires the project install of record on primo — python3 with /opt/model-gate/bin/model_gate.py v1.8.1 (stdlib-only) and its specs tree at /opt/model-gate/specs/; GGUF artefacts additionally require gguf-radar, and a host without the /opt install cannot run the gate.
 ---
 

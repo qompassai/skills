@@ -11,6 +11,7 @@ description: >
 metadata:
   origin_lane: platform-skills-adaptation-20261217
   adapted_from: "platform-bundled skill 'spoken-audio', method-only, 2026-12-17"
+  domain: art-and-media
 ---
 
 # Spoken Audio

@@ -18,6 +18,8 @@ description: >-
 compatibility: Requires maglia-mcp 0.1.0 (registry identity ai.qompass/maglia-mcp) fronting maglia-coord on primo; enrolment additionally requires the device pinned in the git-held policy.
 metadata:
   origin_lane: qompass
+  domain: infrastructure
+  content_label: cryptography, privileged-ops
 ---
 
 # Maglia — read the mesh as served, enrol only behind the user's artefact

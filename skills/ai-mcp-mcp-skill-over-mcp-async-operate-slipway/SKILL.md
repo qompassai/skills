@@ -19,7 +19,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
-  content_label: sfw
+  domain: publishing
+  content_label: cryptography, privileged-ops
 ---
 
 # Slipway — release build/install/sign/bundle/certify

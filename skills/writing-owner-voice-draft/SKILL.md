@@ -8,6 +8,8 @@ description: >-
   is writing style on the page — word choice, cadence, register —
   and no audio is recorded, spoken, or synthesized.
 metadata:
+  domain: writing
+  content_label: sensitive-data
 compatibility: Requires python3 (standard library only) for scripts/check_voice.py and scripts/stylometry.py, and the skill's own references/ corpus files (voice-profile.md, corpus-manifest.md, fingerprint.json) present beside SKILL.md.
 ---
 

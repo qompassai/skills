@@ -13,7 +13,8 @@ compatibility: >
 metadata:
   author: Qompass AI
   category: nix-flakes
-  content_label: sfw
+  domain: software-development
+  language: nix
   phi_handling: none
 ---
 

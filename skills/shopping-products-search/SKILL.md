@@ -6,6 +6,9 @@ description: >
   deal hunting, shopping from a link or photo, gift planning and wishlists,
   marketplace listings, cashback comparison, virtual try-on, and checkout.
   Excludes groceries and prepared meals.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Shopping

@@ -24,8 +24,8 @@ compatibility: >
   dev-glsl-tiger-style-apply-tiger-style (glslangValidator, glslc, spirv-val,
   glsl_analyzer). No corpus code is executed by this skill.
 metadata:
+    domain: art-and-media
     language: glsl
-    content_label: sfw
     corpus: gokayfem/glsl-studies (MIT)
 allowed-tools: Read Edit Bash
 ---

@@ -2,7 +2,7 @@
 name: dev-gdscript-godot-apply-tiger-style
 description: "Drive Godot from the CLI and GDScript in the Owner's Tiger Style: headless imports, exports and tool scripts with explicit contracts, exact exit-code discipline (runtime errors can hang, not fail), named deterministic converters, blend-shape/skeleton discipline measured against FACIAL-RIGGING.md, static-only RE rules for studied Godot games, and version guards. Use when working with Godot projects, project.godot, .tscn/.tres files, GDScript tool scripts, .pck packs, studied-game Godot assets, or the diver Godot LSP/DAP wiring. See references/TIGER_STYLE_GODOT.md for the full guide and references/godot-cli.md and references/godot-gdscript-api.md for the flag and API tables."
 metadata:
-  content_label: sfw
+  domain: godot
 license: Apache-2.0
 compatibility: >
   Requires Godot 4 (reference build 4.7.2) driven headless from the CLI and GDScript tool scripts; usable by any coding agent that can invoke the godot binary and honour the exit-code discipline in this skill.

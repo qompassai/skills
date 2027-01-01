@@ -15,6 +15,8 @@ description: >-
   loopback, ROSE_HOST, ROSE_MODELS.
 metadata:
   origin_lane: qompassai
+  domain: infrastructure
+  content_label: cryptography, privileged-ops
 compatibility: Requires primo — the /opt rose install of record, the systemd user unit, the local model store under the XDG data home, and an NVIDIA GPU pin for serving; rose state is read and changed only on primo, and no other host's rose is this skill's subject.
 ---
 

@@ -21,7 +21,8 @@ compatibility: >-
   Requires cargo/rustc with embassy-executor =0.10.0, embassy-sync =0.9.0 and embassy-time =0.5.2 as pinned; host route is platform-std on Linux. No embedded hardware is required — the executor runs on a std thread in tests.
 metadata:
   origin_lane: rust-framework-templates-w4-embassy-20261213
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Embassy — the estate embedded-task shape (core/surface, host-tested)

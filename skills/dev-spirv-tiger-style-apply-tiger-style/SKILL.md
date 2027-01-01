@@ -19,6 +19,7 @@ license: Apache-2.0
 compatibility: >
   Requires the Khronos SPIR-V toolchain (glslang, shaderc, SPIRV-Tools, SPIRV-Cross). Verified on primo 2026-12-22: Vulkan SDK 1.4.370.0 packages (glslang 16.7.0, shaderc 2026.5, SPIRV-Tools v2026.5, SPIRV-Cross 1.4.370.0) on PATH at /usr/bin. spirv-reflect is NOT installed on primo; reflection runs through SPIRV-Cross until that changes. Usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: spirv
     lsp: none (binary interchange format; authoring languages carry their own)
     formatter: none (never hand-format a binary; spirv-dis output is read-only)

@@ -16,6 +16,8 @@ description: >-
   probes are measurement only — no removal-class artefact is built. Explicitly
   NOT an MCP tool: no state, no enforcement, no daemon.
 compatibility: Requires a Rust toolchain (cargo) at the pinned nightly-2026-10-30 of rust-toolchain.toml and a locally served GGUF via llama-server for capture; GPU pinning follows the caller's own device pin (on primo the broker pin names the A6000); no network, daemon, or MCP server is involved.
+metadata:
+  domain: software-development
 ---
 
 # Constructed Adapter Toolbench

@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires a JDK 21+ toolchain (JDK 25 LTS is the primary target) with jdtls (Eclipse JDT LS) for LSP, google-java-format for formatting, and the java-debug plugin for DAP support. Built for Neovim with the user's diver config (lsp/jdt_ls, formatters/google_java_format, lua/dap/java, lua/scip/indexers/java); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: java
     lsp: jdtls
     formatter: google-java-format

@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires Astro 7 (reference: 7.4.0) on Node.js 22 LTS with the Astro language server for LSP support; astro check additionally requires the @astrojs/check and typescript project dependencies. Built for Neovim with the user's diver config (lsp/astro_ls.lua, astro mapped to prettierd/prettier in the formatter map); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: astro
 ---
 
 # Tiger Style Astro

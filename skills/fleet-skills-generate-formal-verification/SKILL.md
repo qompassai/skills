@@ -3,7 +3,7 @@ name: fleet-skills-generate-formal-verification
 description: "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use when asked to model-check a race, prove an invariant, formally verify a state machine, parser, retry/concurrency logic, or unsafe code, or when tests cannot reach the case that breaks a promise the code makes."
 license: Apache-2.0
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Create a Formal Verification Skill

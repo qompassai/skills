@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires read access to the target repo and its documented run route; no Docker or Podman.
 allowed-tools: Read Grep Glob Bash Write Edit
 metadata:
-  content_label: sfw
+  domain: software-development
   phi_handling: none
 ---
 

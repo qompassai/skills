@@ -17,7 +17,9 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-packed-decoder-20261217
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protection-analysis
+  content_label: cryptography
 ---
 
 # Packed IL2CPP metadata — the fathom decoder

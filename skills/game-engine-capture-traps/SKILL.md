@@ -14,6 +14,8 @@ description: >-
   seamless loop, crossfade loop.
 license: MIT
 compatibility: Requires Python 3 with numpy and Pillow for the bundled scripts in scripts/ (grid_slice.py, find_loop_frame.py, loop_audio.py - the audio script itself is standard-library WAV only), and a Godot or Bevy project of record for the capture and trap checklists; everything runs local and files-only, with no account, key, or network.
+metadata:
+  domain: game-development
 ---
 
 # Engine capture + silent-trap checklists (Godot, Bevy) and loop/slice scripts

@@ -7,7 +7,8 @@ description: >
   financial scenarios without giving regulated investment or tax advice.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data
   adapted_from: "platform-bundled skill 'financial-planning', method-only, 2026-12-17"
 ---
 

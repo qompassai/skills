@@ -11,7 +11,7 @@ description: >-
   from cosmefae's screen-contract and chudarin's flow/state planning
   (design-skills review, 2026-12-09).
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Screen Contract

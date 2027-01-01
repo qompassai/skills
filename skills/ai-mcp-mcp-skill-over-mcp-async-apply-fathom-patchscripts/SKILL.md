@@ -21,7 +21,9 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires a fathom seat session over the named target (the seat comes first, §'The seat comes first') and the calling lane's named-gap authorization for the target.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: memory-analysis
+  content_label: privileged-ops
 ---
 
 # ai-mcp-mcp-skill-over-mcp-async-apply-fathom-patchscripts — scripted patching over the seat

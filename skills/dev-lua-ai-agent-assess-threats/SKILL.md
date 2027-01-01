@@ -10,7 +10,9 @@ description: >-
   agent, LLM-generated code, mlua, embedded LuaJIT, codegen implant.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: research-and-evaluation
+  language: lua
+  content_label: offensive-security
 ---
 
 # AI malware agents — the Luai pattern, studied as architecture

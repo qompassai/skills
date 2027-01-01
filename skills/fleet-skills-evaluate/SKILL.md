@@ -2,7 +2,7 @@
 name: fleet-skills-evaluate
 description: Evaluate an estate agent skill before it lands or after it changes — validate its structure, benchmark agent performance with and without it on the same tasks, and gate on the delta. Use for the estate's custom-skills tree (400+ skills) whenever a skill is proposed, materially revised, or suspected of hurting performance.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `skillevaluator` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored; no vendor tooling is installed by this draft. -->

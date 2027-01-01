@@ -5,6 +5,9 @@ description: >
   that fit a place, dates, and party. Use for things to do in a destination,
   experience search across providers, shortlisting by rating, price, length,
   and cancellation terms, and booking a chosen experience.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Experience Booking

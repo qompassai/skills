@@ -4,7 +4,8 @@ description: Adopt CUDA graphs in a PyTorch workload only with evidence — capt
 compatibility: >
   Requires PyTorch with CUDA on a GPU whose workload has static input shapes and static buffer addresses across replays, warm-up on a side stream, and capture on a non-default stream. On primo, torch enumerates the A6000 as cuda:0 under default order — select devices by name or UUID, never by nvidia-smi index.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
+  language: python
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-mbridge-perf-cuda-graphs` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored framework-agnostically. -->

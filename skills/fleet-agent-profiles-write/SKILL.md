@@ -15,7 +15,7 @@ description: >-
   table, skill manifest, portable slug.
 metadata:
   category: fleet-ops
-  content_label: sfw
+  domain: infrastructure
 ---
 
 # Profile machinery — schema-validated writing, one host table, tested installs

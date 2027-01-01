@@ -17,6 +17,9 @@ description: >-
   MockRuntime, tauri::test, desktop app, src-tauri.
 compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins tauri =2.13.1 and tauri-build =2.8.1, and headless tests run through the tauri::test mock-runtime route with no window or display server.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Tauri — native/desktop apps (core/surface desktop-app)

@@ -3,6 +3,7 @@ name: game-physics-tune-rigid
 license: Apache-2.0
 description: Tune rigid-body physics in project titles on the fixed-step simulation — solver step rate, collision margins, friction and restitution, continuous collision for fast movers — verified by two probes re-implemented in Rust against the project sim, namely a tunnelling test and a step-rate probe. Use when bodies tunnel through geometry, jitter, stack badly, or feel wrong in ways that trace to solver parameters. Rigid bodies only — bone, spring and auxiliary-chain dynamics are a disjoint system (project_bone_dynamics and the R-6 spring work) and are never tuned here.
 metadata:
+  domain: game-development
 ---
 
 # Physics tuning — rigid bodies (project)

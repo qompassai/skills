@@ -2,6 +2,8 @@
 name: game-music-generate-midi
 description: "Generate MIDI files as chart-source music for the project's games: compose melodies, chord progressions, and rhythm patterns with proper music theory using the vendored, audited MIDI Generation bundle (MIT, tubone24 via mcprush). Use when creating or prototyping music for light-show (chart extraction), Strobe's D6 music layer (beat charts), or as design input to atelier S3 (Aria) — notation work, not rendered audio. Do NOT use for trailer-music selection (tabled) or for generating finished audio (that is ACE-Step/Aria's pass)."
 compatibility: Requires Python run through uv with the vendored bundle's pinned requirements (midiutil 1.2.1) for the MIDI scripts, and, only for the optional WAV preview, a system fluidsynth and an A320U.sf2 SoundFont, neither of which is vendored.
+metadata:
+  domain: art-and-media
 ---
 
 # MIDI Generation (project adaptation)

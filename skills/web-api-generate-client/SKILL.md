@@ -3,6 +3,9 @@ name: web-api-generate-client
 license: MIT
 description: Turn a website's private HTTP API into a typed, runnable client from a captured HAR — capture under a named authorization, inventory and exposure-check the capture with fathom's web stand-in tools, generate the client with project tooling, verify it before it runs. Use when the user wants to call a site programmatically and it has no public API, or the public one lacks what the browser can do. Skip it when an official API or SDK already covers the task. The upstream reverse-api-engineer CLI is not adopted; this skill is the project route to the same capability.
 metadata:
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
+  content_label: sensitive-data, privileged-ops
 compatibility: Requires fathom's web stand-in tools (inspect_web_capture and the web_standin_* lifecycle) for HAR inventory and replay, the project browser route for capture, and a named authorization on record before any capture; the upstream reverse-api-engineer CLI is not used.
 ---
 

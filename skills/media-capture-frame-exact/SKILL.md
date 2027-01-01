@@ -3,6 +3,8 @@ name: media-capture-frame-exact
 description: "Use when capturing a web surface — a page, web view, or browser-rendered scene — as an exact frame sequence: frame-exact capture at a fixed rate (60 fps recording by construction, not by wall clock), driven by a virtual clock injected before page scripts run. Applies to verdict pack frames, clip export from web-adjacent surfaces, parity checks of browser-rendered material, and any capture whose frames must be gated against a frozen spec. Replaces wall-clock screen recording, which drops and duplicates frames silently."
 license: MIT
 compatibility: Requires Node 22 or newer (global WebSocket, zero npm dependencies), a headless Chromium on the target machine (primo /usr/bin/chromium, driven headless by the tool; another binary can be named with --chrome), and python3 with Pillow for scripts/compare_sheet.py.
+metadata:
+  domain: art-and-media
 ---
 
 # Frame-Exact Capture (virtual clock)

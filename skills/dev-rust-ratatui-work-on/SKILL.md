@@ -20,7 +20,8 @@ compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins ratatui =0.30.2 (crossterm 0.29 backend by default), and headless tests draw into the TestBackend buffer with no terminal or display required.
 metadata:
   origin_lane: rust-framework-templates-w4-ratatui-20261213
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # ratatui — the estate tui-app shape (core/surface, headless-tested)

@@ -11,6 +11,9 @@ description: >-
   runtime-only state. Trigger keywords: Resource, RefCounted, .tres,
   local_to_scene, duplicate, flyweight, nested resource, item database.
 license: Apache-2.0
+metadata:
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 ---
 
 # Godot Resource Data Patterns — project reading and lowering guide

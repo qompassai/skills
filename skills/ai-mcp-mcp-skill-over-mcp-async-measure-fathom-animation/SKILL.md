@@ -18,7 +18,7 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: research-and-evaluation
   covers_tools:
     - build_animation_original_brief
     - build_animation_rebuild_brief

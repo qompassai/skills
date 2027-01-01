@@ -8,7 +8,8 @@ description: >
 compatibility: Requires a connected messaging account binding that sends as the user, or a paired sending endpoint for the user's own number; a contacts source resolves names where several people share one.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
   adapted_from: "platform-bundled skill 'messaging', method-only, 2026-12-17"
 ---
 

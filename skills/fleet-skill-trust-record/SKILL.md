@@ -12,7 +12,7 @@ license: Apache-2.0
 compatibility: >
   Requires the estate skill-trust tool at ~/workspace/bin/skill-trust.py and the registry/outcome stores in this skill directory (registry.json, outcomes.jsonl); rated weight counts only reviewer/independent records with a cited artefact.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
   evidence:
     strength: reviewer
     supporting-families: 1

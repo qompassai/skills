@@ -12,6 +12,9 @@ description: >-
   pre-go-live EMR reviews and point-in-time reviews of
   client-data applications. Companion to bacchetta curriculum
   Module 04.
+metadata:
+  domain: research-and-evaluation
+  content_label: offensive-security, cryptography, sensitive-data
 ---
 
 # Application Security Reviews (OWASP ASVS) — Module 04

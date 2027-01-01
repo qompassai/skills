@@ -21,6 +21,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
+  domain: publishing
 ---
 
 # itchpack — package to the seam, never past it

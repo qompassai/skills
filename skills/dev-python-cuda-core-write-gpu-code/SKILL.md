@@ -4,7 +4,8 @@ description: Write Python GPU code the cuda.core way (Program, launch, Device, S
 compatibility: >
   Requires Python with cuda-core, cuda-bindings and cuda-pathfinder on the CUDA 13 line (primo toolkit; CUDARC_CUDA_VERSION=13040), a CUDA-capable GPU, and PyTorch or CuPy only where interop is used. Package installs go through the estate package-intake gate, never from inside a debugging session.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: python
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `cuda-python` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43), licence Apache-2.0. Re-authored in estate form: the source skill's bare pip/conda install lines are replaced by the estate package-intake gate, and its clone-the-repo suggestion is dropped. -->

@@ -22,6 +22,7 @@ metadata:
     maturity: unrated
   origin_lane: animation-gap-g8-20261211
   category: animation-motion
+  domain: art-and-media
 compatibility: Requires the torogao repo's gated clip-export tool (crates/torogao-format, clip-export gate bin) on the branch of record — check the branch state before relying on it, as it was merge-ready and not on main at distillation; the Unity Humanoid target is a contract document only, as no Unity Editor exists in-estate.
 ---
 

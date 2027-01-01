@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires Salesforce CLI (sf) with the Code Analyzer plugin, a JDK for the Apex Language Server jar (apex-jorje-lsp), and apexfmt for formatting. Built for Neovim with the user's diver config (lsp/apex_ls, lua/dap/apex); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: apex
 ---
 
 # Tiger Style Apex

@@ -18,7 +18,8 @@ compatibility: >-
   Requires cargo/rustc, cargo-leptos and the wasm32 target; the site builds on primo and prerenders to a static dist/ served as plain files. Page work needs the qompass.ai tree (or the wannier cell scaffold) checked out.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Leptos — the estate SSG contract (qompass.ai + the wannier cell)

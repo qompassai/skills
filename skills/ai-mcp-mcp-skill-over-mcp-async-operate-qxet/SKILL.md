@@ -3,7 +3,8 @@ name: ai-mcp-mcp-skill-over-mcp-async-operate-qxet
 description: "Qxet — the fleet's content-addressed store for large binary artifacts (model weights, datasets, checkpoints): FastCDC chunking, SHA-256-addressed deduplicated chunks, canonical-JSON manifests, hash-verified fail-closed reads. Faces: the qxet CLI (qxet-cli) and qxet-serve (MCP modern era 2026-07-28 + A2A on 127.0.0.1:8735 + CLI verbs over one shared dispatch). Use when storing, fetching, listing, verifying, or garbage-collecting large artifacts with content IDs, or wiring qxet into a pipeline."
 compatibility: Requires the qxet CLI (qxet-cli) or qxet-serve (MCP modern era only, or A2A on loopback) and a store directory holding config.toml or discoverable from the working directory.
 metadata:
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 # Qxet

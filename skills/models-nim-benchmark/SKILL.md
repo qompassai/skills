@@ -2,6 +2,8 @@
 name: models-nim-benchmark
 description: Plan and run a benchmark of a project-served model (Clef, rose, llama-class servers) under an approval-gated plan, reporting results as ranges with uncertainty — never point numbers. Use before any serving performance claim, comparison, or capacity decision.
 compatibility: Requires an project-served model on primo (Clef, rose, or a llama-class server) and a written, approved benchmark plan before anything runs; the card under test and the device-order rule in force are named in the plan and in every result file.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nim-benchmark` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored for project serving stacks; NIM itself is not adopted. -->

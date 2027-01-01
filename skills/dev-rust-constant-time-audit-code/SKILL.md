@@ -17,7 +17,9 @@ compatibility: >
   Requires Rust cryptographic code that can be built so its emitted assembly can be inspected, plus the subtle-class constant-time replacements available to the crate. The audit is static — assembly and control flow, never stopwatch timing; non-cryptographic code is out of scope.
 metadata:
   origin_lane: skills-sh-rust-100-batch3-20261218
-  content_label: sfw
+  domain: research-and-evaluation
+  language: rust
+  content_label: cryptography
   source: >-
     Clean-room adaptation of the constant-time-analysis skill in
     trailofbits/skills (plugins/constant-time-analysis/skills/

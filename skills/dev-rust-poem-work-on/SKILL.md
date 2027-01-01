@@ -20,7 +20,8 @@ compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins poem =3.1.12 with the test feature for poem::test::TestClient headless route tests, under the estate build gates on primo.
 metadata:
   origin_lane: rust-framework-templates-w1-poem-20261212
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Poem — web services in the core/surface shape

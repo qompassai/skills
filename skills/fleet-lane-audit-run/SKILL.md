@@ -5,7 +5,7 @@ compatibility: >
   Requires python3 (standard library only) to run the reference implementation at references/audit_check.py over a corpus of lane action logs in the schema of references/action-log-schema.md.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Lane Action Audit — the behavioural check at harvest

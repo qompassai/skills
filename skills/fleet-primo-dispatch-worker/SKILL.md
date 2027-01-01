@@ -2,6 +2,8 @@
 name: fleet-primo-dispatch-worker
 description: Dispatch primo workers at maximum useful parallelism inside one consolidated worktree per task in persistent mode, with shared-target staging and an aggregate disk budget, plus preflight uptake, phase signalling, drift checks, checkpoint handover, and authorization carriage naming the whole content set a lane will read so execution-risk stops are discharged once instead of re-asked per lane or per file. Use when seating lanes, widening a fan-out, replacing a stopped worker, choosing clone versus worktree seats, sharing a cargo target, retiring seats, or dispatching under a standing authorization window.
 metadata:
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 # Primo Worker Dispatch

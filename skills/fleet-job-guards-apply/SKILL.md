@@ -18,7 +18,8 @@ license: Apache-2.0
 compatibility: >
   Requires primo and the local-model runners the guards supervise (rose/phlow/gauntlet-style), with the reference guard scripts in references/ (guard.sh, job-wrapper-template.sh, run-queue.sh) copied into the job's own workdir before dispatch.
 metadata:
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 # Job Guards — the guard layer for local-model jobs and queues

@@ -2,6 +2,8 @@
 name: tao-finetune-run-model
 description: Fine-tune a Hugging Face model with project discipline — research the model's current recommended route before writing code, pass a 1-step smoke gate before any real run, recover from errors with minimal changes, and emit a rerun script that reproduces the run exactly. Use for project fine-tuning work (LoRA/SFT) on primo.
 metadata:
+  domain: software-development
+  content_label: privileged-ops
 compatibility: Requires primo for project fine-tuning runs — a brokered GPU under the heavy-compute rules, the model's current Hugging Face documentation and library route read at run time, and the project model-intake gate passed before any model load; checkpoints stay local unless a publish act is separately authorised.
 ---
 

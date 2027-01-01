@@ -22,7 +22,8 @@ compatibility: >-
   Requires cargo/rustc, the fathom census tools for the source tree, and the phlow planner/coder/reviewer loop for per-module ports. The original JS/TS tree is read-only oracle material; runs on primo.
 metadata:
   origin_lane: porting-skills-20261215
-  content_label: sfw
+  domain: software-development
+  language: javascript, rust
 license: Apache-2.0
 ---
 

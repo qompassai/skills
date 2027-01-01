@@ -14,7 +14,9 @@ compatibility: >-
 metadata:
   author: Qompass AI
   category: security-crypto
-  content_label: sfw
+  domain: software-development
+  language: rust
+  content_label: sensitive-data
   phi_handling: none
 ---
 

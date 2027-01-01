@@ -14,7 +14,7 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: reverse-engineering
 ---
 
 # Fathom — the RE MCP server (install of record)

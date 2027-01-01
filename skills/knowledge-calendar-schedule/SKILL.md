@@ -5,6 +5,9 @@ description: >
   holds, send invitations, share booking links, or book appointments the user
   asked for. Use for scheduling, rescheduling, availability, reminders tied
   to a calendar, and medical appointment booking.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Scheduling

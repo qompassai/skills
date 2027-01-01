@@ -2,7 +2,8 @@
 name: fleet-memory-curate
 description: "Maintain Pax's own stored records of estate work: decide what earns long-term storage, promote validated findings from daily notes and inbox files into the curated record, propagate corrections so superseded claims stop being cited, and keep provenance on every promoted fact. The files changed are the agent's memory files — decisions, findings, and rulings about estate work. Use when a work session produced decisions or findings worth keeping, when a correction lands, when daily notes are reviewed for promotion, or when a stored claim is challenged. Do NOT use to store secrets, transient status, or anything the user has asked to forget."
 metadata:
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data
 ---
 
 # Memory Curation

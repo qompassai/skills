@@ -21,7 +21,7 @@ description: >-
   contact sheet, keyed reseeding, boil.
 metadata:
   origin_lane: modapp-skills-mcp-20261217
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Animation authoring — one discipline, six media

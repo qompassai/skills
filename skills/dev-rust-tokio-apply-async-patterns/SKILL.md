@@ -16,6 +16,9 @@ description: >-
   graceful shutdown.
 compatibility: >-
   Requires cargo/rustc (edition 2024) on Linux with Tokio at the consuming template's version of record (the Axum surface pin is tokio =1.54.2, features named individually); dev-rust-tiger-style-apply-tiger-style governs above this pattern layer.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Rust Async Patterns — Tokio, project shape

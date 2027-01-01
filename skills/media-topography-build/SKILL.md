@@ -12,6 +12,8 @@ description: >-
   briefing surfaces in 3D scene authoring, or any scene that shows
   terrain as data. Trigger keywords: topography, contours, isolines,
   relief map, height field, seismic wave, dressed data surface.
+metadata:
+  domain: art-and-media
 ---
 
 # Interactive Topography — draw the land once, use it three ways

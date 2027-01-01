@@ -4,6 +4,7 @@ license: Apache-2.0
 description: Design a game's HUD and menu flow for project titles — anchor-and-container layout, one recorded scaling policy, safe-area insetting, full gamepad focus discipline, screens as a stack, and event-driven HUD state, on the project Slint + deterministic-core idiom. Use when building or fixing a HUD, menu, inventory or overlay screen; when UI breaks at other resolutions, ignores safe areas, strands a gamepad user, or polls game state every frame. Mechanical layout gates live here; whether a HUD reads well in play is the user's eye verdict, not this skill's.
 compatibility: Requires an project title tree with a framework-free deterministic Rust core (layout, focus and stack state as core state) and its Slint surface crate, built separately in the torogao and lumen trees; reference resolution and scaling policy are recorded per project, never inherited.
 metadata:
+  domain: game-development
 ---
 
 # Game UI / HUD design (project)

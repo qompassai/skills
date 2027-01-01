@@ -21,6 +21,7 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires a fleet MCP server with the skills-serving build (gunsmith of record installed at primo /opt/gunsmith) for live serving probes.
 metadata:
   origin_lane: qompassai
+  domain: software-development
 ---
 
 # Skills over MCP — the project serving discipline (SEP-2640)

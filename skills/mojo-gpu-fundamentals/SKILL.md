@@ -2,6 +2,8 @@
 name: mojo-gpu-fundamentals
 description: The basics of how to program GPUs using Mojo. Use this skill in addition to mojo-syntax when writing Mojo code that targets GPUs or other accelerators. Use targeting code to NVIDIA, AMD, Apple silicon GPUs, or others. Use this skill to overcome misconceptions about how Mojo GPU code is written.
 metadata:
+  domain: software-development
+  language: mojo
 compatibility: Requires a current Mojo toolchain with GPU targets for the vendor named in the task (NVIDIA, AMD, or Apple silicon) when code is compiled or run; the reference content itself reads anywhere, but no GPU claim is verified without the target device present.
 ---
 

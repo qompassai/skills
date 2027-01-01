@@ -2,6 +2,8 @@
 name: game-env-animate-living-plates
 description: >-
   Make a painted or pixel background plate live as environments Route E data: an alive table written from the plate before any effect, depth bands with parallax and a breathing camera, rain in three depths, sway-from-anchor strips lifted out of the painting, breathing light shafts, flicker sources, and a light post pass — all consumed by the plate compositor under a fixed-step deterministic update. Trigger when a Route E environment plate needs to feel alive instead of static.
+metadata:
+  domain: art-and-media
 ---
 
 # Living Plates (Route E ambient layer)

@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires Elixir 1.20 on Erlang/OTP 29 (reference build) with ElixirLS for LSP and DAP support. Built for Neovim with the user's diver config (lsp/elixir_ls.lua, formatters/mix_format.lua, linters/credo.lua, lua/dap/elixir.lua); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: elixir
 ---
 
 # Tiger Style Elixir

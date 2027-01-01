@@ -22,7 +22,8 @@ compatibility: >-
   Requires cargo/rustc on Linux with GTK4 development libraries for the surface crate, which alone pins relm4 =0.11.0; core-crate tests run headlessly with no display under the estate build gates.
 metadata:
   origin_lane: rust-framework-templates-w3-relm4-20261213
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Relm4 — the estate desktop-app shape (core/surface, logic-tested headlessly)

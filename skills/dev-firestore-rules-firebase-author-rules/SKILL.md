@@ -7,7 +7,7 @@ compatibility: >
 metadata:
   author: Google LLC
   category: security-compliance
-  content_label: sfw
+  domain: software-development
 ---
 
 <!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (642 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (Owner ruling 2026-12-12, conventions audit §11). -->

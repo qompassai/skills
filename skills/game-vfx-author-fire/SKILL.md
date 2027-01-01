@@ -2,6 +2,8 @@
 name: game-vfx-author-fire
 description: >-
   Fire and smoke as one visual language for 3D skill effects: ray-marched flame volumes whose turbulence rises with buoyancy instead of scrolling, a temperature field that drives colour, occlusion and soot, smoke lit only by the fire that made it, embers cooling on a curl field, and a world-space heat map the ground remembers. Trigger when authoring fireballs, flame walls, fire whirls, burning ground, wildfire fronts, smoke columns or smouldering aftermath for a project title.
+metadata:
+  domain: art-and-media
 ---
 
 # VFX — Fire Language

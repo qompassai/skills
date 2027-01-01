@@ -7,7 +7,8 @@ description: >-
 allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires primo — the DNS-auth key of record and registry credentials live in primo's shell / pass store only, and publishing surfaces are reached from primo.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: sensitive-data, privileged-ops
 ---
 # MCP Publish Surface Verification
 

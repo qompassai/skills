@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires an AWK implementation (gawk 5.4 reference; portable subset checked under mawk) and awk-language-server for LSP support. Built for Neovim with the user's diver config (lsp/awk_ls.lua, linters/gawk.lua); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: awk
 ---
 
 # Tiger Style AWK

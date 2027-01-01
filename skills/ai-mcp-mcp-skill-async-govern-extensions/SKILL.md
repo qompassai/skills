@@ -19,7 +19,8 @@ description: >-
 allowed-tools: Read Grep Glob Bash Write Edit
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: governance
+  content_label: cryptography, sensitive-data
 ---
 
 # MCP Extensions — the umbrella discipline for the smaller domains

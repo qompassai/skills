@@ -4,6 +4,9 @@ description: >
   Get around on a trip: compare and book rental cars, trains, ferries,
   buses, bikes, rides, and airport transfers, with the local rules that
   decide whether a choice works. Use for trip transport and ground travel.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Trip Transport

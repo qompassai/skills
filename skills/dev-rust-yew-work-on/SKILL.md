@@ -15,6 +15,9 @@ description: >-
   SSR, hydration, wasm frontend.
 compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins yew =0.23.0 with the ssr feature, and headless tests render through the ServerRenderer SSR route on non-wasm targets under the project build gates.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Yew — the project web-app contract

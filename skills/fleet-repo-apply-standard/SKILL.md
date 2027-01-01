@@ -18,6 +18,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
+  domain: governance
 ---
 
 # Repo Standard — tiered conformance for project repos

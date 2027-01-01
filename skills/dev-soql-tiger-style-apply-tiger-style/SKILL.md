@@ -18,6 +18,10 @@ license: Apache-2.0
 compatibility: >
   Requires a Salesforce org (declare its API version; version-sensitive rules name their floor) and the sf CLI for execution from the terminal. SOQL tooling is embedded, not standalone: completion lives inside apex_ls in the user's diver config, there is no standalone SOQL language server, formatter, or debugger in the project, and Apex-side execution follows the Apex guide's toolchain. Usable by any coding agent that can read the guide and run sf.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: soql
+  content_label: sensitive-data
 ---
 
 # Tiger Style SOQL

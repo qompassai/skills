@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires pwsh 7.x (7.6 LTS is the house target) with PowerShell Editor Services, PSScriptAnalyzer, and Pester for full LSP, lint, formatting, DAP, and test support. Windows PowerShell 5.1 appears only as the guide's named legacy-compatibility pass (§2 of the full guide), never as a target or a silent assumption. Built for Neovim with the user's diver config (lua/dap/powershell for the debug adapter); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: powershell
 ---
 
 # Tiger Style PowerShell

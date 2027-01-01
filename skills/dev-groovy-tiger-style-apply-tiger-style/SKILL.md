@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires a JDK and Groovy (guide target: Apache Groovy 6.0, 5.0 supported) with the groovy language server jar for LSP support. Built for Neovim with the user's diver config (lsp/groovy_ls.lua; linters/npm_groovy_lint.lua); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: groovy
 ---
 
 # Tiger Style Groovy

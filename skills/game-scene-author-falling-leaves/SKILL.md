@@ -2,6 +2,8 @@
 name: game-scene-author-falling-leaves
 description: >-
   Falling leaves, petals, blossom or ash that read as leaves rather than confetti: each leaf tumbles on its own axis (face, edge, face again) and its sideways slip is driven by that same tumble, ninety degrees out of phase; both faces are baked and differ; density is set by band area, not count; recycling is ahead of the camera in 3D and across the viewport in 2D. Trigger when an ambient-life scene needs drifting foliage, petals or snowfall shapes with a recognisable silhouette.
+metadata:
+  domain: art-and-media
 ---
 
 # Falling Leaves (tumble→slip coupling)

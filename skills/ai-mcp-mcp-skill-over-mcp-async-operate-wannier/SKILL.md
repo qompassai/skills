@@ -14,7 +14,7 @@ description: >-
 compatibility: Requires wannier 0.4.0 installed at /opt/wannier on primo with its Qompass template catalogue resolvable.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: software-development
 ---
 
 # Wannier — Qompass scaffolder + MCP (installed, verified 2026-12-19)

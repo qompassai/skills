@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires taplo 0.10+ for LSP, formatting, and lint gates (verified: taplo 0.10.0 on the reference machine, 2026-10-17). Built for Neovim with the user's diver config (lsp/taplo_ls, formatters/taplo, config/lang/toml module); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: toml
 ---
 
 # Tiger Style TOML

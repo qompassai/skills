@@ -13,7 +13,8 @@ description: >-
 compatibility: Requires an Azure tenant with read access to the services verified, or supplied evidence for evidence-only verification; BAA scope is read from the Microsoft Service Trust Portal at verification time.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: sensitive-data
   phi_handling: phi-adjacent
 ---
 

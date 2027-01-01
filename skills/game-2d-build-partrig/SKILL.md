@@ -18,6 +18,7 @@ description: >-
   keyframes.
 metadata:
   category: game-2d
+  domain: game-development
 ---
 
 # PartRig — build sprite animation from named parts and sparse keys

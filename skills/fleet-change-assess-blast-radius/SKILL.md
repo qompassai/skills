@@ -3,7 +3,7 @@ name: fleet-change-assess-blast-radius
 description: "Find what a change could break somewhere else before it lands, then prove the one fact its safety rests on by running real code. Use when asked what a change could break, when reviewing a small diff that feels too easy, or before changing something other repos, generated files, or installed binaries consume: a card, schema, wire format, generator, shared crate, or file path baked in elsewhere."
 license: MIT
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
   phi_handling: none
 ---
 

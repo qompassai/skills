@@ -5,7 +5,7 @@ compatibility: >
   Requires access to the machines the dead lane touched (hatch and primo, named with every path), its seats/worktrees under ~/.local/share/pax/ on primo, and git for branch and worktree census; census tooling is read-only until state is reported.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: infrastructure
 ---
 
 # Lane Recovery — census before claims

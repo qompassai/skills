@@ -12,6 +12,8 @@ description: >-
   express, or translating GSAP-described references. Trigger keywords: timeline semantics,
   position parameter, stagger, nested timeline, labels, ease catalogue, fromTo, distribution,
   timeline compiler vocabulary. Judgement lives in game-motion-apply-design; this is its grammar.
+metadata:
+  domain: art-and-media
 ---
 
 # Timeline Semantics — the authoring grammar of a clip

@@ -4,7 +4,8 @@ description: Regenerate Neovim LSP configs in qompassai/diver with code-action s
 compatibility: >
   Requires the diver repo clone at ~/workspace/repos/diver, Neovim nightly at ~/workspace/tools/neovim-nightly/bin/nvim, luac and luacheck, and the theodolite LSP bridge; stylua and lua-language-server are Owner-run and are named as absent in the handoff when unavailable.
 metadata:
-  content_label: sfw
+  domain: neovim
+  language: lua
 ---
 
 # Diver LSP Config Regeneration

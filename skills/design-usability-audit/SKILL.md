@@ -11,7 +11,7 @@ description: >-
   clean-room from Uxcel's heuristics audit and MAX-DESIGN's
   accessibility audit (design-skills review, 2026-12-09).
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Usability Audit

@@ -6,6 +6,9 @@ description: >
   Covers an area or a named property, member and points rates, packages,
   rentals, regional booking sites, and looking up, changing, or cancelling
   an existing booking. Use for hotel, lodging, stay, and rental booking.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Hotel Booking

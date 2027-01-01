@@ -19,6 +19,8 @@ description: >
   pose, step channel, discrete ticks, expression vector,
   whole-model swap, runtime spring census, seco_position,
   measure_response, motion-grammar/1.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Motion-Grammar Census — the typed grammar over motion evidence

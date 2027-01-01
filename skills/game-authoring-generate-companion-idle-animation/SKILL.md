@@ -12,7 +12,7 @@ description: >-
   character-art-production skill.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 

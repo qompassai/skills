@@ -4,7 +4,9 @@ description: "Provision and verify a SELECT-only PostgreSQL role for agent read 
 license: Apache-2.0
 compatibility: Requires a PostgreSQL server the operator administers and the estate pass store on primo for the credential hand-off; the verification probes run as the role itself.
 metadata:
-  content_label: sfw
+  domain: infrastructure
+  language: sql
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Read-Only DB Role

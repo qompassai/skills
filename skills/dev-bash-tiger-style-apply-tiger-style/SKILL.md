@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires Bash 4.4+ (5.3 preferred) with bash-language-server (LSP), shfmt (formatting), shellcheck (linting), bashdb (DAP), and bats (testing). Built for Neovim with the user's diver config (lsp/bash_ls, formatters/shfmt, linters/shellcheck, lua/dap/bash); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: bash
     lsp: bash-language-server
     formatter: shfmt

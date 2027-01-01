@@ -2,6 +2,8 @@
 name: game-scene-author-paper-cinder-transition
 description: >-
   A burn transition class for the dream-transitions catalogue: one composite pass over a frozen old frame and a live new scene, where a ragged ember front — bright beading thread, luminous ember gradient, torn porous charcoal — sweeps the frame on the timeline clock and the new scene is revealed live behind it. Trigger when a scene or chapter change should be eaten by a line of fire rather than faded, slid or dissolved.
+metadata:
+  domain: art-and-media
 ---
 
 # Paper Cinder Transition

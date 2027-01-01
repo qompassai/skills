@@ -4,6 +4,8 @@ description: >
   Run broad parallel research across many independent inputs with one
   shared output schema and one normalized result set. Use for wide
   research, parallel research, high-volume lookup, and screening tasks.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Wide Research

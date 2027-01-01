@@ -13,7 +13,8 @@ compatibility: >
 
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: security-operations
+  content_label: offensive-security, privileged-ops
 ---
 
 # ARTEX operations — autonomous pentesting, evidence-bound

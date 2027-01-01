@@ -1,6 +1,8 @@
 ---
 name: security-agent-guard-commands
 description: "Deterministic pre-execution guard for catastrophic shell commands, built from one ERE denylist of project incident patterns covering destructive git, recursive deletes of root or home, disk and device writes, credential store reads and exfiltration shapes, self-matching process kills, and fork bombs. The guard fails closed when its patterns file is missing or invalid. Use when asked to guard this command, when asked whether a command is safe to run, when writing worker briefs that include destructive or destructive-adjacent steps, and alongside git-wip-guard as its deterministic complement."
+metadata:
+  domain: governance
 ---
 
 # Agent Guardrails — deterministic catastrophic-command guard

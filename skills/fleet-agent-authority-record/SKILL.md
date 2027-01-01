@@ -15,7 +15,7 @@ compatibility: >
 metadata:
   author: Qompass AI
   category: agent-ops
-  content_label: sfw
+  domain: governance
   phi_handling: none
 ---
 

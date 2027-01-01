@@ -19,7 +19,7 @@ description: >-
 compatibility: Requires an estate MCP server under authoring or review, with the SEP-2663 specification and schema of record (Stable 2026-07-28) available as the primary source.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: software-development
 ---
 
 # MCP Tasks — the estate authoring discipline (SEP-2663)

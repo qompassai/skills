@@ -5,12 +5,12 @@ license: Apache-2.0
 compatibility: >
   Requires Aseprite 1.3.18.6 (reference build, /usr/bin/aseprite) driven headless in batch mode (-b) from the CLI and Lua scripts; usable by any coding agent that can invoke the CLI and run Lua under the batch contract in this skill.
 metadata:
-    language: lua (Aseprite scripting)
+    domain: aseprite
+    language: lua
     lsp: none catalogued for Aseprite Lua in this skill
     formatter: none catalogued
     dap: none catalogued
     scip_indexer: not-configured
-    content_label: sfw
 allowed-tools: Read Edit Bash
 ---
 

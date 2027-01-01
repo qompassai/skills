@@ -2,6 +2,8 @@
 name: game-motion-animate-kinetic-ui
 description: >-
   Give interface text a pulse: typewriter dialogue with punctuation timing, RPG dialogue panels, installer-style progress bars with personality, glitch text, and text-to-particle disintegration. Trigger when the user wants UI copy — dialogue, loading screens, announcements, subtitles — to feel like part of the animation, not pasted on top.
+metadata:
+  domain: art-and-media
 ---
 
 # Kinetic UI

@@ -11,7 +11,7 @@ description: >-
   the ai-ux-skill-library's RUBRIC eval method (design-skills review,
   2026-12-09).
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # AI Surface UX Eval

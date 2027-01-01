@@ -11,7 +11,7 @@ description: >-
   ad-design-engine gate pipeline and MAX-DESIGN token-layer method
   (design-skills review, 2026-12-09).
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Design Lock

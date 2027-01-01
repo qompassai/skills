@@ -19,6 +19,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
+  domain: governance
+  content_label: cryptography, privileged-ops
 ---
 
 # Bloch — fleet memory under lane law

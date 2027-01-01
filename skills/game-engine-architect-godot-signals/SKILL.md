@@ -11,6 +11,8 @@ description: >-
   signal, event bus, CONNECT_ONE_SHOT, CONNECT_DEFERRED, ghost
   connection, Callable bind unbind.
 license: Apache-2.0
+metadata:
+  domain: game-development
 ---
 
 # Godot Signal Architecture — typed events, project form

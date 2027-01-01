@@ -14,7 +14,7 @@ description: >-
   session, lane, or run went the way it did.
 license: MIT
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Diagnosing Sessions

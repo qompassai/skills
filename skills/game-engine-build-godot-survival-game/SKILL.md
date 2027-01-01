@@ -11,6 +11,8 @@ description: >-
   decay rate, crafting, recipe discovery, tool tier, safe zone,
   stack limit, weight capacity.
 license: Apache-2.0
+metadata:
+  domain: game-development
 ---
 
 # Genre Template — Survival

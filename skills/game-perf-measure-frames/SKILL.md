@@ -3,6 +3,7 @@ name: game-perf-measure-frames
 license: Apache-2.0
 description: Performance work for project titles as a measured loop — profile before touching code, triage by frame-time share, fix at the cause, re-measure, and report frame-time distributions (median and p95) against the title's own recorded baselines, with the p95 CI-gate shape kept. Use when a title misses its frame budget, when a regression is suspected, or when someone proposes an optimisation. Budgets come from project measurements or are labelled unmeasured; no typical-value tables are inherited. Distinct from game-engine-optimize-godot-performance, which is engine-specific Godot tuning.
 metadata:
+  domain: game-development
 ---
 
 # Performance — the measured loop (project)

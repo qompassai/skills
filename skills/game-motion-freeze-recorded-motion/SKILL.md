@@ -16,6 +16,8 @@ description: >-
   only, not inferred poses). Trigger keywords: recorded motion, motion-freeze,
   recorded-motion/1, video loop freeze, Spine freeze, frame track.
 compatibility: Requires the project motion-freeze tool (0.1.1, Rust, source in the motion-freeze crate tree on hatch) and ffmpeg/ffprobe on PATH for the video form only, plus a hash-anchored recorded specimen (video file or Spine skeleton JSON) to freeze.
+metadata:
+  domain: motion-freeze
 ---
 
 # Recorded-motion freeze harvest

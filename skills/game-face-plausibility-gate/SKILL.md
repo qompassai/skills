@@ -16,6 +16,7 @@ description: >-
   superimposed, ghost eye, doubled pupil, lid above the eye, detached lid,
   face gate, pre-delivery.
 metadata:
+  domain: research-and-evaluation
 ---
 
 # Face Plausibility Gate — could this face exist at all?

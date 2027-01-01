@@ -15,6 +15,9 @@ description: >-
   Trigger keywords: sam3rs, SAM 3, seat, selfcheck, IoU,
   segment-text, CUDA_DEVICE_ORDER, revival.
 compatibility: Requires the revived sam3rs seat on primo under the XDG data home (~/.local/share/sam3rs) with the SAM 3 weights in its model store and a primo GPU under the skill's device law; segmentation is run only from that seat, never from a laptop-side copy.
+metadata:
+  domain: art-and-media
+  content_label: privileged-ops
 ---
 
 # sam3rs — SAM 3 seat (REVIVED 2026-12-18; XDG home the workstation ~/.local/share/sam3rs)

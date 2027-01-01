@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires an MDX 3 toolchain (Node 16+; Node 22 on the workstation at census) for compile checks, and prettier (3.8.1 on the workstation) for the format gate. Built for Neovim with the user's diver config (formatters prettierd/prettier for the mdx filetype; linters markdownlint-cli2 and rumdl for markdown.mdx; alex with --mdx mode); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: mdx
 ---
 
 # Tiger Style MDX

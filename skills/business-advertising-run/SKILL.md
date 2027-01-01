@@ -8,7 +8,8 @@ description: >
 compatibility: Requires a connected ad platform account binding for account work and the channel's current policy source for claims and regulated categories; drafting and analysis need no account binding.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: privileged-ops
   adapted_from: "platform-bundled skill 'advertising-campaigns', method-only, 2026-12-17"
 ---
 

@@ -2,6 +2,8 @@
 name: game-vfx-author-ice
 description: >-
   Ice and frost as one visual language for 3D skill effects: frost grown as a real dendritic tree from a seed and baked into a distance field the shader reveals by arrival time, faceted ice spikes ray-traced against their own half-space planes, shattering into convex pieces that tumble and rest, freezing mist marched in banks, and diamond dust. Trigger when authoring frost novas, ice spikes or walls, glacial eruptions, shattering ice, blizzards or frozen ground for a project title.
+metadata:
+  domain: art-and-media
 ---
 
 # VFX — Ice Language

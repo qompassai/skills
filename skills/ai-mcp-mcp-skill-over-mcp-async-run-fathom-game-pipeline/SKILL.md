@@ -17,7 +17,7 @@ compatibility: Requires the fathom MCP server (live seat session or installed bu
 metadata:
   origin_lane: fathom-skill-layer
   skill_kind: composition
-  content_label: sfw
+  domain: reverse-engineering
 ---
 
 # Fathom game RE pipeline — census → extract → decode → bundle

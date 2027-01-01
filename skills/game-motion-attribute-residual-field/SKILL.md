@@ -9,6 +9,8 @@ description: >-
   adjustment is proposed from a photographic track; or a validity verdict
   rests on analyst elimination and should be a measurement instead.
 compatibility: Requires Python 3 with the mocap validity toolchain (dimfit.py and scenespec.py in the mocap-transposition-test phase2 tree on hatch, mirrored on primo) and a photographic or solver track to fit, with the worked record in the same tree.
+metadata:
+  domain: research-and-evaluation
 ---
 # Dimensional Attribution — attribute a residual to its cause, then (only then) adjust the rig
 

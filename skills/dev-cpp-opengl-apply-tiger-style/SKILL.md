@@ -25,6 +25,8 @@ compatibility: >
   session, so X/Wayland GL facts are unverified. Usable by any coding agent that can read the
   guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
 ---
 
 # Tiger Style OpenGL

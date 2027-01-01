@@ -3,6 +3,8 @@ name: salesforce-code-analyzer-scan
 description: >-
   Scan and fix Salesforce code with Salesforce Code Analyzer (v5) and the lightning-flow-scanner through the `sf` CLI: run scans over Apex, flows, and metadata from the terminal or from the user's Neovim (which wires the analyzer as a linter), read the results, triage violations by severity, and drive the fix-verify loop until the scan is clean or the remainder is consciously accepted. Use when the user asks to "run code analyzer", "scan this apex", "check this flow", "fix the analyzer violations", or mentions PMD, ESLint-for-LWC, RetireJS, DFA, or flow-scanner findings. Companion to dev-apex-tiger-style-apply-tiger-style, which owns the edit/test/deploy loop this feeds.
 compatibility: Requires the sf CLI with Salesforce Code Analyzer v5 (and the lightning-flow-scanner rules) over an SFDX project, and the user's Neovim with the analyzer wired as a linter for the in-editor route; scan claims are made only from a report the installed plugin version actually produced.
+metadata:
+  domain: research-and-evaluation
 ---
 # Salesforce Code Analyzer
 

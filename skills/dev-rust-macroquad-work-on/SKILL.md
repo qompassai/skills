@@ -22,7 +22,8 @@ compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins macroquad =0.4.16, window creation needs a display (the named headless limit), and headless tests drive the factored step_frame method under the estate build gates.
 metadata:
   origin_lane: rust-framework-templates-w4-macroquad-20261213
-  content_label: sfw
+  domain: game-development
+  language: rust
 ---
 
 # macroquad — the estate game-loop shape (core/surface, step-tested)

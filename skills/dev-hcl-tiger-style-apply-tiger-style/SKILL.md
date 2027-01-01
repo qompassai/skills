@@ -19,6 +19,10 @@ license: Apache-2.0
 compatibility: >
   Requires OpenTofu (guide target: 1.13) or Terraform (1.15+) for fmt/validate gates; Diver's LSP pairing depends on the filetype (nomad-lsp for nomad, terraform-ls for terraform). Built for Neovim with the user's diver config (lsp/nomad_ls.lua, lsp/terraform_ls.lua; formatters/init.lua maps hcl to hclfmt and terraform to terraform_fmt/tofu_fmt; linters/tflint.lua); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: infrastructure
+  language: hcl
+  content_label: sensitive-data
 ---
 
 # Tiger Style HCL

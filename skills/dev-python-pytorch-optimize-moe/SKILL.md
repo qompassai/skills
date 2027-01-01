@@ -4,7 +4,8 @@ description: The general tuning workflow for PyTorch performance work (MoE or ot
 compatibility: >
   Requires a PyTorch workload (MoE or otherwise) with a freezable contract — fixed data, batch and sequence — a correctness check that must keep passing, and a step-time or throughput metric measured over at least 50 representative steps. GPU work follows primo device selection by name or UUID, never by nvidia-smi index.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
+  language: python
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-mbridge-perf-moe-optimization-workflow` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. The workflow skeleton is generalised from the source's MoE-specific procedure; MoE checks retained as the worked example. -->

@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires a C++ toolchain (C++23-capable) with clangd and clang-format for full LSP and formatting support, plus lldb-dap for DAP debugging. Built for Neovim with the user's diver config (lsp/clangd_ls, formatters/clang_format, lua/dap/lldb-dap); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: cpp
     lsp: clangd
     formatter: clang-format

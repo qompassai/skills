@@ -1,6 +1,8 @@
 ---
 name: phlow-patterns-consult
 description: "Consult the project's phlow pattern catalogue: a registry (cookbook-shaped YAML grammar, project-authored) of phlow workflow, gate, and MCP tool-use patterns — bounded planner/coder/reviewer, operator-approved checks, phlowgard decide() fold, narrowing-only passports, era guard, single-sourced tool specs — each entry tagged, with a pattern statement, applicability, and its worked project instance. Includes the design-patterns annex (wannier-shape cells: circuit breaker, saga, CQRS, adapter, bulkhead, and more, each with project instance and counter-instance) and the rebuild-candidates annex (build-your-own-x categories filtered to project correspondence, as clean-room brief seeds). Use when designing a phlow workflow, choosing a gate shape, declaring an MCP tool surface, or checking whether a pattern already has a project instance before inventing one."
+metadata:
+  domain: phlow
 ---
 
 # Phlow Patterns — the project pattern catalogue

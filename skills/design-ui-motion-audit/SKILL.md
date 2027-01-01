@@ -18,7 +18,7 @@ description: >-
 compatibility: Requires a Slint surface to audit — its source tree for audit/find/remove modes, and a running instance of the app for measure mode's realised-motion capture.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 # Improve UI Motion
 

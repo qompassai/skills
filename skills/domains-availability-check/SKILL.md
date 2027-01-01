@@ -4,7 +4,7 @@ description: "Check whether domain names are registered, in batches, using keyle
 compatibility: >
   Requires python3 (standard library only, no packages to install) and network access to the IANA RDAP bootstrap and registry RDAP endpoints; no accounts or API keys.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Domain Checker

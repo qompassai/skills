@@ -8,7 +8,8 @@ description: >
 compatibility: Requires a connected mailbox service binding for the user's own accounts; the assistant's own mailbox is a separate binding and never the user's account.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
   adapted_from: "platform-bundled skill 'email-management', method-only, 2026-12-17"
 ---
 

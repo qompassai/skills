@@ -7,6 +7,8 @@ description: >-
   provider chosen per shot instead of by habit.
 metadata:
   category: animation-motion
+  domain: art-and-media
+  content_label: sensitive-data
 compatibility: Requires primo for the local lane — the img2video-smoke venv python, an NVIDIA GPU of the named class (RTX 4070 8 GiB for the designated LTX-2.5 lane, with CUDA_DEVICE_ORDER=PCI_BUS_ID pinned), and the LTX-2.5 weight set restored into the models home from its HF survival copy before a local run; paid routes need their provider keys in the project secret store.
 ---
 

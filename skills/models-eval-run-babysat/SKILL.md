@@ -1,6 +1,8 @@
 ---
 name: models-eval-run-babysat
 description: Run a long evaluation as a babysat job — launched under a record, watched on a cadence with explicit health checks, and harvested into a complete results record — rather than fired and forgotten. Use for project evals expected to run longer than ~15 minutes.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-gym-run-and-babysit-eval` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored for local project execution. Deliberately NOT carried over from the source: its Slurm submission machinery, its `curl … | sh` uv bootstrap, and its credential forwarding via environment passthrough — credentials on the workstation live in the pass store and are never forwarded into job environments by default. -->

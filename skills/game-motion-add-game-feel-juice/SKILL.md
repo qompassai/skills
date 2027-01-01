@@ -4,6 +4,7 @@ description: >-
   Add game-feel juice that makes 2D animation feel detailed and alive: the eight cheap techniques — anticipation, overshoot, particles, flash, shake, tumbling debris, hit-stop, warp streaks — layered over existing sprites in the 200 milliseconds around an event. None of them needs new art; they are motion, timing, and particles.
 metadata:
   category: animation-motion
+  domain: art-and-media
 ---
 
 

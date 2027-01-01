@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires nginx (1.30.5 on the workstation at census) for the nginx -t gate; nginxfmt is catalogued in Diver and its own availability is probed per machine (§2 of the guide records the the workstation result). Built for Neovim with the user's diver config (formatters/nginxfmt; LSP per LANG_TODO); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: nginx
 ---
 
 # Tiger Style Nginx

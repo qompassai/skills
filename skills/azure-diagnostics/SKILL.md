@@ -4,7 +4,8 @@ description: "Debug Azure production issues using AppLens, Azure Monitor, resour
 license: MIT
 compatibility: Requires an Azure subscription context for live work, or supplied evidence (logs, metrics, a timeline) for evidence-only diagnosis; the bundled scripts need bash or PowerShell on the host that runs them.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: privileged-ops
   author: Microsoft
   version: "1.2.16"
 ---

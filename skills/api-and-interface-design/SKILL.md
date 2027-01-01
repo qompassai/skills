@@ -3,7 +3,7 @@ name: api-and-interface-design
 description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
 compatibility: Requires the codebase or module under design to be available for reading — boundaries are designed against the real callers and contracts, not in the abstract.
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # API and Interface Design

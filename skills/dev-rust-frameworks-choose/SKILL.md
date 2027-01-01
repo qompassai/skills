@@ -17,7 +17,8 @@ compatibility: >-
   Requires only the estate skill set (the 25 code-frameworks skills) and cargo/rustc for the scaffold gate that follows a choice. No framework is installed by the choice itself; runs on any estate host.
 metadata:
   origin_lane: skills-pilot-b-20261216
-  content_label: sfw
+  domain: software-development
+  language: rust
   category: code-frameworks
 ---
 

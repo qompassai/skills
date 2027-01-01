@@ -18,7 +18,7 @@ description: >-
 license: Apache-2.0
 allowed-tools: Read Grep Glob Bash Write Edit
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # MCP Server Instructions — the authoring pattern

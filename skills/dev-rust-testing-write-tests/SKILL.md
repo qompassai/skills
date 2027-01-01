@@ -15,6 +15,9 @@ description: >-
   test, coverage, TDD, benchmark, adversarial test.
 compatibility: >-
   Requires cargo/rustc on Linux; suites run under cargo test --locked, async tests use a real runtime, property tests use proptest where named, and every gate number is quoted with its run artefact.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Rust Testing — the project test discipline

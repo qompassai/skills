@@ -2,6 +2,8 @@
 name: "github-personal"
 description: "Call the GitHub REST API on the user's personal account: read and write repos, files, PRs, and issues."
 metadata:
+  domain: github
+  content_label: sensitive-data, privileged-ops
 compatibility: Requires python3 and the stored custom.github-personal credential, attached only through the dynamic-credential surrogate helper at /opt/hatch/skills/skill-creator/bin/dynamic_credentials.py; authenticated requests go only to api.github.com. No raw key is collected, set, or passed by this skill.
 ---
 

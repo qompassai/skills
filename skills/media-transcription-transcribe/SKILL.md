@@ -16,6 +16,7 @@ description: >
   transcribe long video, whisper chunked, large-v3-turbo,
   transcript lane, 3600 second cap.
 metadata:
+  domain: business-ops
 compatibility: Requires primo — Route A uses OpenChatCut's bundled whisper-cli (whisper.cpp, linux-x64) with the large-v3-turbo model, Route B uses the GPU torch route with whisper large-v3 on the A6000 (CUDA_VISIBLE_DEVICES=0 per the project device-order rule); ffmpeg/ffprobe for chunking and probing.
 ---
 

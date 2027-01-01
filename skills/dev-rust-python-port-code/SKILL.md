@@ -21,7 +21,8 @@ compatibility: >-
   Requires cargo/rustc (edition 2024) and python3 on Linux, fathom census tools for the Python app census, and the phlow planner/coder/reviewer loop; the original Python app stays runnable as the oracle for differential runs.
 metadata:
   origin_lane: porting-skills-20261215
-  content_label: sfw
+  domain: software-development
+  language: python, rust
 license: Apache-2.0
 ---
 

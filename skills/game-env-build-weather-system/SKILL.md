@@ -2,6 +2,8 @@
 name: game-env-build-weather-system
 description: >-
   Weather as a state system for ambient-life and environments, not a pile of effects: rain anchored inside the frustum, a storm that is the same rain leaned on rather than a second system, lightning on its own light with thunder scheduled by distance, a blizzard as a slow envelope, falling snow and settled snow as two separate variables, wet ground, and ambience that loops with no seam. Trigger when a scene needs clear/rain/storm/snow as states a viewer or timeline can turn.
+metadata:
+  domain: art-and-media
 ---
 
 # Weather System

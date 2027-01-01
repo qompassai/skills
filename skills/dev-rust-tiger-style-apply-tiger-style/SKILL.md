@@ -4,6 +4,8 @@ description: "Write or review Rust code in the user's Tiger Style: safety-first 
 compatibility: >-
   Requires cargo/rustc on Linux with the project's rust-toolchain.toml pin (an exact, reviewed nightly date); the full guide in references/TIGER_STYLE_RUST.md governs where this file and the guide disagree.
 metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Tiger Style Rust

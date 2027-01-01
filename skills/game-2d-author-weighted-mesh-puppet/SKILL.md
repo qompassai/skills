@@ -24,7 +24,7 @@ metadata:
 
   origin_lane: ntranch-study
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Weighted-Mesh Puppet — one skeleton, part-set faces, a shared body cycle

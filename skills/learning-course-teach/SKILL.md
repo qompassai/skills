@@ -3,6 +3,7 @@ name: learning-course-teach
 license: MIT
 description: Teach the user a topic as a multi-session course of study, project style — hardest problem first, a plain-language opening followed by full mechanism depth with no depth rationed, lessons grounded in primary sources actually opened, and progress held in the project goals system. Use when the user asks to learn a topic as a course of study, not a one-off question. The deliverable is taught lessons over sessions; no card decks or study apps are operated. Named learning-course-teach to sit distinctly beside learning-codebase-teach, which teaches a single codebase.
 metadata:
+  domain: teaching-and-learning
 ---
 
 # Teach — a course of study (project)

@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires protoc (36.1 on the workstation at census) for the compile gate and buf 1.73+ for formatting, lint, and breaking-change checks. Built for Neovim with the user's diver config (LSP per LANG_TODO; formatters/buf_format, formatters/clang_format; linters/buf_lint, linters/protolint); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: proto
 ---
 
 # Tiger Style Proto

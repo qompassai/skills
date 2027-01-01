@@ -10,6 +10,8 @@ description: >-
   extending character art for any game: new character art, design
   convergence, expression/face sets, idle strips, or 'make the art
   consistent'.
+metadata:
+  domain: art-and-media
 ---
 
 

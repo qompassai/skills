@@ -3,7 +3,8 @@ name: dev-cuda-compute-sanitizer-diagnose-bugs
 description: Diagnose CUDA correctness bugs on primo with compute-sanitizer — route a symptom to memcheck, racecheck, initcheck, or synccheck, run it bounded, and read the report. Use for illegal accesses, races, uninitialised device memory, and synchronisation errors in candle-kernels, torogao, whisper.cpp CUDA, and PyTorch extension work.
 compatibility: Requires compute-sanitizer from the CUDA toolkit on primo, a target binary built for one of the estate cards (sm_86 A6000, sm_89 RTX 4070 Laptop), and the smallest reproducing input — sanitizer runs are 10–50x slower, so the workload is bounded before launching. Plain CUDA binaries pin the device with CUDA_DEVICE_ORDER=PCI_BUS_ID.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: cuda
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `compute-sanitizer-diagnose-cuda-bugs` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43), licences CC-BY-4.0 + Apache-2.0. Re-authored in estate form. -->

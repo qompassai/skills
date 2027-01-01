@@ -8,7 +8,8 @@ description: >
 compatibility: Requires a customer records system binding holding contacts, consent and suppression state; sending additionally requires the mailbox or campaign platform binding for the approved channel.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
   adapted_from: "platform-bundled skill 'customer-outreach', method-only, 2026-12-17"
 ---
 

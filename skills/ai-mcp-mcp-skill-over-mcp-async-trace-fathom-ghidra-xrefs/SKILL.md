@@ -5,7 +5,8 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: static-analysis
   covers_tools:
     - add_memory_reference
     - get_xrefs_from

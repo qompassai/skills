@@ -3,7 +3,8 @@ name: dev-cuda-cccl-use-libraries
 description: Use before hand-writing a CUDA C++ kernel for reductions, scans, sorting, top-k, histograms, segmented operations, or iterator transforms — check CCCL (Thrust/CUB/libcu++) first, and know the silent-wrong-result traps when you do use it. For candle-kernels and torogao GPU work on primo.
 compatibility: Requires the CUDA 13 toolkit as installed on primo (CCCL 3.x headers read locally — never a fresh clone of the CCCL repo), architectures pinned explicitly per build (sm_86 + sm_89 on primo), and compute-sanitizer for the pre-landing memcheck run. Detached/systemd builds scrub inherited NVCC_PREPEND_FLAGS and CUDAFLAGS first.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: cuda
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `cccl` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43), licence CC-BY-4.0. Re-authored in estate form; the source skill's instruction to clone the CCCL repo into a temp dir is NOT carried over — read the locally installed CUDA 13 headers instead. -->

@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires the .NET 10 SDK (LTS) with the Roslyn language server (Microsoft.CodeAnalysis.LanguageServer), CSharpier pinned as a dotnet tool, and netcoredbg for full LSP, formatting, and DAP support. Built for Neovim with the user's diver config (lsp/roslyn_ls, formatters/csharpier, lua/dap/csharp); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: csharp
     lsp: roslyn_ls
     formatter: csharpier

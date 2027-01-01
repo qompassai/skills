@@ -2,6 +2,8 @@
 name: media-scan-reveal-topology
 description: >-
   Reveal geometry with a scan sampled from the mesh's actual topology: dots and wireframe travel across the surface, driven by one signed distance field, before the solid resolves — for city survey pulses, staged construction reveals and character handoffs. Trigger when a scene, district or character should be disclosed by a scan rather than a fade or a screen-space effect.
+metadata:
+  domain: art-and-media
 ---
 
 # Topology Scan Reveal

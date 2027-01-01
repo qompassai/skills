@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires a Scala toolchain (sbt or scala-cli) with Metals for LSP and DAP debugging, plus scalafmt for formatting. Built for Neovim with the user's diver config (lsp/metals_ls, formatters/scalafmt, lua/dap/scala); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: scala
 ---
 
 # Tiger Style Scala

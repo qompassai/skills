@@ -17,6 +17,9 @@ description: >-
   theodolite.
 compatibility: >-
   Requires cargo/rustc on Linux with the project theodolite LSP bridge (the bacon-ls route) serving rust-analyzer; a bare rust-analyzer assumption is not the route, and refactors land only behind the dry-run impact report and the build+test gate.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Rust LSP Navigation & Safe Refactoring — the theodolite route

@@ -4,7 +4,8 @@ description: "Write or review Mojo code in the Owner's Tiger Style: safety-first
 compatibility: >
   Requires a Mojo tree (numerical kernels, GPU/accelerator code, or Python-interop orchestration) on the pinned Mojo toolchain, and the full guide at references/TIGER_STYLE_MOJO.md, which wins wherever this operational core and the guide disagree. A successful compilation alone proves none of the contract.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: mojo
 ---
 
 # Tiger Style Mojo

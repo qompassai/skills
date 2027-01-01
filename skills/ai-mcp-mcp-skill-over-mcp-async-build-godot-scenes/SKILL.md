@@ -14,6 +14,7 @@ license: Apache-2.0
 compatibility: Requires an project scene runner for the project-scene-spec/1 loader (torogao) to build and run the scene to verify; Godot is an oracle/interop endpoint only, never the authoring engine.
 metadata:
   origin_lane: skills-adaptation-20261216/tranche2-godot
+  domain: game-development
 ---
 
 # Scene Builder — plan, build from spec, run to verify

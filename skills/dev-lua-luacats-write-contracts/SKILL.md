@@ -12,7 +12,8 @@ compatibility: >
   Requires LuaLS (lua-language-server) pinned for the gate — 3.19.x was current at authoring and diagnostics change between minors — a .luarc.json configured per runtime (plain Lua, LuaJIT, Neovim, or LÖVE), and headless lua-language-server --check as the pass/fail gate.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: software-development
+  language: lua
 ---
 
 # LuaCATS contracts — annotations and LuaLS as the gate

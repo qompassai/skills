@@ -16,7 +16,7 @@ description: >-
   .mavatar, expression variants, lip sync avatar, live avatar.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Mesh Avatar — one illustration to a layered, live-driven 2D avatar

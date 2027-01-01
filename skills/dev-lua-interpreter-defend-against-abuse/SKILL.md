@@ -10,7 +10,7 @@ description: >-
   LuaJIT detection, LOLBin, interpreter abuse, EDR telemetry, FFI.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: infrastructure
 ---
 
 # Defence — Lua interpreter abuse

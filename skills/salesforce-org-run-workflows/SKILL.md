@@ -3,6 +3,9 @@ name: salesforce-org-run-workflows
 description: >-
   Run Salesforce hands-on work from the terminal with the `sf` CLI against the user's orgs — inventory and target the right org, deploy/retrieve metadata in an SFDX project, run Apex tests, query with SOQL, and move data — the loop used to complete Trailhead hands-on challenges in a Trailhead Playground up to (never past) the graded Check Challenge click. Use when the user asks to "do the hands-on part", "deploy this to the playground", "run the module challenge in the org", "query the org", or is working a Trailhead module with an org-based unit. Companion to dev-apex-tiger-style-apply-tiger-style (the in-editor Apex loop). (An earlier version of this description also named a `salesforce-trailblazer` companion for the module queue; no such skill exists in the project — Trailhead module work is this skill's own scope.)
 compatibility: Requires the sf CLI with at least one connected throwaway org (trailheadPlayground or another dev/playground org); re-authentication is a browser login and an user act, and the sealed production org map-dev is never a deploy or write target.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 # sf org workflows
 

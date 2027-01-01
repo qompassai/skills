@@ -2,6 +2,9 @@
 name: tao-launch-run-workflow
 description: Launch a long-running job (training, batch processing, benchmark campaign) only after a written pre-launch gate passes and the launch record exists — record first, launch second, and classify every failure as infrastructure or program before any retry. Use for any project job expected to run longer than a few minutes or consume scarce GPU.
 compatibility: Requires the target host's job record home and, for primo heavy compute, the primo broker with its resource-claim and headroom rules satisfied before launch; a job expected to consume scarce GPU is launched only through that broker route, never as a session child.
+metadata:
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-launch-workflow` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored for project tasks and the the workstation broker. -->

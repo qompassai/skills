@@ -15,7 +15,7 @@ description: >-
   equivalent and does not cover that scope.
 license: MIT
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Brainstorming

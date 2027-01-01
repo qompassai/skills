@@ -4,7 +4,8 @@ description: Browser automation CLI for AI agents. Use when the user needs to in
 allowed-tools: Bash(agent-browser:*)
 compatibility: Requires the agent-browser CLI (`npm i -g agent-browser`) and Chrome/Chromium; the CLI serves the usage content this stub points at.
 metadata:
-  content_label: sfw
+  domain: agent-browser
+  content_label: sensitive-data, privileged-ops
   hidden: "true"
 ---
 

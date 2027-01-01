@@ -13,7 +13,8 @@ compatibility: >
   Requires LuaRocks with the estate layout (working home qompassai/Diver under luarocks/, publishing source of record qompassai/luarocks), busted through luarocks test, and the four-gate validation stack: luarocks lint, LuaLS, StyLua, and a clean-tree install. Publishing itself is the companion upload skill's route, not this one.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: software-development
+  language: lua
 ---
 
 # LuaRocks lifecycle — make, update, test, validate

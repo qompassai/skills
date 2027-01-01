@@ -8,7 +8,8 @@ metadata:
   author: Google LLC
   category: vendor-platforms
   version: "1.0.0"
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 > **Estate note — provenance (not upstream content).** Reference skill vendored

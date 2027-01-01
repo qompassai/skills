@@ -3,6 +3,8 @@ name: media-pose-grids-build
 description: "Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body, measures each frame's head position by normalised cross-correlation template matching, picks grid columns by measured head position rather than time, blends the selected frames onto one median plate with a feathered mask, and emits a debug contact sheet with a sidecar annotation JSON. Use when building a pose grid, a cursor rig, or a 2D companion rig or portrait rig whose keyframe grid must be spaced by measured head position, or when keyframes for a pose grid need body registration before compositing."
 license: MIT
 compatibility: Requires python3 with numpy and Pillow for scripts/pose_grid.py (FFT phase correlation and template matching are numpy work, plate blending is Pillow work) and the keyframe PNGs on one shared canvas size; the re-runnable gate additionally needs fixtures/make_fixture.py from this skill.
+metadata:
+  domain: art-and-media
 ---
 
 # Pose Grid Builder

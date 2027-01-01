@@ -19,7 +19,9 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protection-analysis
+  content_label: cryptography
   covers_tools:
     - decode_mhy1_container
     - decode_mhy1_payload

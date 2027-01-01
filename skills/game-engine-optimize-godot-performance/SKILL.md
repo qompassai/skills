@@ -12,6 +12,8 @@ description: >-
   keywords: profiling, bottleneck, frame budget, object pooling,
   culling, draw calls, instancing, staggered updates, MultiMesh.
 license: Apache-2.0
+metadata:
+  domain: game-development
 ---
 
 # Performance — profiler first, cure by bottleneck class

@@ -5,6 +5,9 @@ description: >
   events, and confirm each change reached the requested state. Use for
   lights, heating, plugs, scenes, household routines, arrival and
   departure automation, and questions about what a home camera recorded.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Home Control

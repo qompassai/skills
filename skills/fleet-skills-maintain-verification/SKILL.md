@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires a target verification skill with a feature map and a live drive route for the app.
 allowed-tools: Read Grep Glob Bash Write Edit
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
   phi_handling: none
 ---
 

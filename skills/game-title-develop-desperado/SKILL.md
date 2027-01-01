@@ -13,6 +13,8 @@ description: >-
   Trigger keywords: desperado, La Forma, selftest.gd, smoke.gd,
   Game Off 2026, San Aurelia, grade_plates, flash_gate.
 compatibility: Requires the NTRanch/desperado repo on Godot 4.7 (GDScript, GL Compatibility) with its headless gates, the tools/*.py generation toolchain, and ComfyUI on :8191 for the gen_art/gen_music routes; the single Linux export preset is the only export route.
+metadata:
+  domain: game-development
 ---
 
 # Desperado — Godot jam title

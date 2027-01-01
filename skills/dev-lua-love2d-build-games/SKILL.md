@@ -11,7 +11,8 @@ compatibility: >
   Requires LÖVE 11.5 (the shipped stable taught here; 12.0 APIs are not taught) running Lua 5.1 via LuaJIT, a project folder or .love archive with main.lua and conf.lua at its root, and the Tiger Style Lua guide for style gates. Behaviour is proven under the LÖVE runtime itself, not a substitute runtime.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: game-development
+  language: lua
 ---
 
 # LÖVE Lua — 11.5, callback-driven, Tiger Style

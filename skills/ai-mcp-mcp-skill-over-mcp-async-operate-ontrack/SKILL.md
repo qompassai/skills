@@ -21,7 +21,7 @@ description: >-
 compatibility: Requires the ontrack MCP server 0.2.0 (registry identity ai.qompass/ontrack) over ontrack-core, modern era only.
 metadata:
   origin_lane: qompass
-  content_label: sfw
+  domain: business-ops
 ---
 
 # OnTrack — stops in, an optimised route out

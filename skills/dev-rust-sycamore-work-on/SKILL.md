@@ -16,6 +16,9 @@ description: >-
   render_to_string, SSR, web-app, fine-grained reactivity.
 compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins sycamore =0.9.4 with default features only, and headless tests render through the render_to_string SSR route on non-wasm targets under the project build gates.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Sycamore — the project web-app shape (core/surface, SSR-tested)

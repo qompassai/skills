@@ -4,7 +4,7 @@ description: "Validate an MCP server's tool surface as a contract: probe the liv
 allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the target estate MCP server installed and running (primo /opt/<server>) so its live surface can be probed; third-party servers are probed only when the Owner names them for evaluation.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # MCP Contract Testing

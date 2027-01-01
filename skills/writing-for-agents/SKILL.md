@@ -3,7 +3,7 @@ name: writing-for-agents
 description: Reference for writing and editing agent-consumed documents well — skills, AGENTS.md / CLAUDE.md, and documents reached by a pointer — the vocabulary and principles that make a document predictable.
 disable-model-invocation: true
 metadata:
-  content_label: sfw
+  domain: writing
 ---
 
 A document an agent consumes exists to wrangle determinism out of a stochastic system. **Predictability** — the agent taking the same _process_ every run, not producing the same output — is the root virtue; every lever below serves it. The scope is any agent-consumed document: a skill, an `AGENTS.md` / `CLAUDE.md`, a lane brief, a doc reached by a pointer. The packaging differs; the writing does not — the same levers make each one predictable. Skill-specific mechanics (invocation, descriptions, splitting by invocation) are stated as the skill case of the general rule.

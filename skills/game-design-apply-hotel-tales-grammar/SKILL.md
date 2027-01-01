@@ -14,6 +14,8 @@ description: >-
   Trigger keywords: Hotel Tales grammar, duality chromatic law,
   parchment register, minimal bar register, dollhouse cross-section,
   MoonDeep art bible, warm amber burgundy teal-glow palette.
+metadata:
+  domain: art-and-media
 ---
 
 # Hotel Tales Grammar — MoonDeep's art direction

@@ -17,7 +17,7 @@ description: >-
   game-motion-animate-kinetic-ui.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 # Review UI Motion
 

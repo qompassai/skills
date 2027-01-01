@@ -1,6 +1,8 @@
 ---
 name: game-production-studio-gate-check
 description: Run one named gate from the studio gate registry against an artifact, story, or phase transition. Always runs the deterministic layer first (existence, parsing, required sections, registry integrity, tests, evidence, domain grant, build) and only then the judgment layer, where a seated reviewer role reads the gate definition in its own context and returns a verdict in the fixed vocabulary. Use whenever any studio skill or the user calls for a gate by id ("run the pillars gate", "gate-check the phase transition", "is this story ready"), or at a phase transition under the project's process weight. Do NOT use to invent ad-hoc reviews — a review that matters becomes a registry gate first.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Studio Gate Check — run a named gate

@@ -11,6 +11,9 @@ description: >-
   planning segmentation or VPN changes, or running the monthly
   firmware window. Companion to bacchetta curriculum Module 08.
 compatibility: Requires UniFi Dream Machine Pro or Pro Max gateways running UniFi Network 9.x on gateway firmware 4.1 or later (zone-based firewall), plus Azure for the per-site IPsec tunnels; other UniFi hardware or pre-zone firmware cannot implement the zone policy as written.
+metadata:
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 # Site Networking — UniFi (Five Sites) — Module 08

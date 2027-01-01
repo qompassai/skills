@@ -1,6 +1,8 @@
 ---
 name: models-eval-profile-rewards
 description: Profile per-task rewards/scores across an eval or RL task suite to choose what to train on — find saturated, impossible, noisy, and informative tasks before spending training compute. Use when selecting or pruning tasks for fine-tuning, RL, or a benchmark suite.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-gym-reward-profiling` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored tool-agnostically. -->

@@ -15,7 +15,7 @@ compatibility: Requires the official source pages for each candidate regime, ope
 metadata:
   author: Qompass AI
   category: security-crypto
-  content_label: sfw
+  domain: research-and-evaluation
   phi_handling: phi-adjacent
 ---
 

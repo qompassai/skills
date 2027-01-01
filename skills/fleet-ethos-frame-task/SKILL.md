@@ -2,7 +2,7 @@
 name: fleet-ethos-frame-task
 description: Frame an agent task with a confirmed intent record — purpose, boundaries, success criteria — where every field is either confirmed by the requester or honestly marked unknown. Use when commissioning a lane, a subagent, or any multi-step task whose framing will be shared between author, worker, and reviewer.
 metadata:
-  content_label: sfw
+  domain: governance
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `ethos-orchestrate` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. The ETHOS file format is not adopted; the confirmed-intent standard is, fitted to the estate lane-brief system. -->

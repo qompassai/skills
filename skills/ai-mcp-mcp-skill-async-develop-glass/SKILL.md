@@ -4,7 +4,8 @@ description: "Glass — the secure remote portal's fleet faces (install of recor
 allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the primo mirror of qompassai/glass and the Rust toolchain; the face tools are observation-only and need the server binaries only for live status probes.
 metadata:
-  content_label: sfw
+  domain: infrastructure
+  language: rust
 ---
 
 # Glass — fleet faces

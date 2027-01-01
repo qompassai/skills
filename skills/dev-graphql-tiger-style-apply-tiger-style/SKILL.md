@@ -20,6 +20,9 @@ license: Apache-2.0
 compatibility: >
   Requires graphql-lsp (the graphql-language-service-server package, invoked as `graphql-lsp server -m stream` in Diver's lsp/graphql_ls.lua) for LSP and prettier or prettierd for formatting. Built for Neovim with the user's diver config (lsp/graphql_ls.lua; formatters/init.lua maps the graphql filetype to prettierd then prettier); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: graphql
 ---
 
 # Tiger Style GraphQL

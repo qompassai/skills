@@ -6,6 +6,8 @@ description: >-
   cleanup, blank-image detection, and table updates. Trigger when README
   companion art looks wrong, has blank images, or needs new GIFs.
 compatibility: Requires python3 with Pillow (PIL) and a checkout of the light-show tree — the generation code reads the sprite sheets under game/assets/sprites and writes the companion set under assets/art/companions, so it runs in that tree, never against a bare sheet copy.
+metadata:
+  domain: art-and-media
 ---
 
 

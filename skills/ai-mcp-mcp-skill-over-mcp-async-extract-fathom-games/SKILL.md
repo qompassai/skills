@@ -13,7 +13,8 @@ description: >
   fingerprint.
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 ---
 
 # Fathom Game Extract

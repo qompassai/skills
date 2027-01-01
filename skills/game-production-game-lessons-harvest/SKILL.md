@@ -2,6 +2,7 @@
 name: game-production-game-lessons-harvest
 description: "Harvest a game in active production into the project's existing MCPs: census the game's codified tools and lessons ledger, decompose each item into game-specific config vs universal mechanism, census the MCP fleet's real tool-naming conventions from quoted tool names, then produce a mapping — per item: generalized form, Bloch content label, target existing MCP, proposed tool names in that host's convention, effort, dependencies — with genuine host/label forks walked to the user one at a time and a sequenced implementation plan (verification lane first). Use when a game's lanes have accumulated one-off tools and hard-won lessons that should serve future titles, when asked to 'fold this game's lessons into the MCPs', 'make this reusable for other games', or at a production milestone (portrait lock, slice complete, ship) where the harvest is ripe."
 metadata:
+  domain: research-and-evaluation
 ---
 
 # Game Lessons Harvest — one game's lessons into the fleet's MCPs

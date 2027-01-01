@@ -15,7 +15,8 @@ compatibility: >-
 metadata:
   author: Qompass AI
   category: publishing-release
-  content_label: sfw
+  domain: research-and-evaluation
+  language: rust
   phi_handling: none
 ---
 

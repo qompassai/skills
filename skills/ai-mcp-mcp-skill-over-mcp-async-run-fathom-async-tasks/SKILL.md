@@ -20,7 +20,8 @@ compatibility: Requires one persistent fathom serve --http instance that both th
 metadata:
   origin_lane: fathom-skill-layer
   skill_kind: composition
-  content_label: sfw
+  domain: reverse-engineering
+  content_label: privileged-ops
 ---
 
 # Fathom async tasks — submit in one session, collect in another

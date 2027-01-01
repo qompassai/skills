@@ -20,7 +20,8 @@ compatibility: >
   Requires a Rust workspace in the estate core/surface shape with axum pinned at =0.8.9 and tokio at =1.54.2 in the surface crate alone, tested headlessly through the tower oneshot route. Scaffolds derive from the ardor scaffold / wannier cell; other versions follow the skill's upgrade procedure, never a silent bump.
 metadata:
   origin_lane: rust-framework-templates-w1-axum-20261212
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Axum — backend web services (core/surface web-service)

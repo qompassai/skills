@@ -3,7 +3,7 @@ name: comms-plain-repitch-run
 description: "Stop. That last message did not land: re-pitch it. User-invoked only — fires when the human says the last message did not land ('wait, what?', 'I don't follow', 'say that again plainly'), never on the model's own judgement. The re-pitch adds the missing context, speaks plainly with every term defined in the same breath, and changes the presentation only — never the facts, the numbers, or the decision being pitched. Simplification is the doorway, not the ceiling: the mechanism-level depth follows the plain opening."
 disable-model-invocation: true
 metadata:
-  content_label: sfw
+  domain: writing
 ---
 
 # Plain Re-Pitch

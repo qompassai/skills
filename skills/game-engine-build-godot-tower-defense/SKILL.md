@@ -12,6 +12,8 @@ description: >-
   keywords: tower defense, wave manager, targeting priority, path
   progress, mazing, lead prediction, early call, interest economy.
 license: Apache-2.0
+metadata:
+  domain: game-development
 ---
 
 # Genre Template — Tower Defense

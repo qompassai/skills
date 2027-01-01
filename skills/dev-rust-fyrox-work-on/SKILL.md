@@ -20,7 +20,8 @@ compatibility: >-
   Requires cargo/rustc with fyrox pinned at =1.0.1 in the surface crate only, on Linux or Windows; headless scene-graph tests need no engine window or GPU. Estate build gates run on primo under the heavy broker.
 metadata:
   origin_lane: rust-framework-templates-w4-fyrox-20261213
-  content_label: sfw
+  domain: game-development
+  language: rust
 ---
 
 # Fyrox — the estate game-scene shape (core/surface, headless-tested)

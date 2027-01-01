@@ -3,7 +3,7 @@ name: fleet-skills-maintain-formal-verification
 description: "Bring a formal check back in line with code that changed without it: find the commits that touched verified code, update the model, harness, or properties from the code, rerun, prove the updated check can still fail, and say whether each failure is drift in the verification or a bug in the code. Use after merges or refactors that touched verified code, when a verify skill's sync commit is behind HEAD, or when asked whether a model is still true to the code."
 license: MIT
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
   phi_handling: none
 ---
 

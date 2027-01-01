@@ -18,7 +18,7 @@ description: >-
 compatibility: Requires the estate routes this skill selects between — the torogao-motion-clip/2 compiler for code-authored clips, and the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) for the model workflow's bench and A10 gates; a route whose tooling is absent is reported, never simulated.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Animate a Character

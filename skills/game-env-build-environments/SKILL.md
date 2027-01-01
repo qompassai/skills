@@ -14,6 +14,8 @@ description: >-
   environment route, Route E, background plate, env-lock, environment package,
   unified light, BG-UNIFY-1, parallax bands, living backdrop.
 compatibility: Requires Python 3 with Pillow for the Route E toolchain (env_intake.py, env_layers.py, env_composite.py, env_freeze.py in the environments route tool home of record), deterministic and files-only, with no account, key, or network.
+metadata:
+  domain: art-and-media
 ---
 
 # Environments — Route E (env-plate/1)

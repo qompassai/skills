@@ -26,7 +26,8 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: vanish-r1-bank-at-designation-20261216
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 # Verified move + bank-at-designation — moving and keeping trees without losing them

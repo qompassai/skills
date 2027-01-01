@@ -13,7 +13,7 @@ description: >-
 compatibility: >
   Requires the skill environment provisioned by the flake in this directory (flake.nix, generated from references/touch-map.md) plus live access to the checkouts, remotes and machines a claim names; a claim whose live source cannot be reached is reported unverified, never carried on a stale record.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Verify Current State Before Deciding

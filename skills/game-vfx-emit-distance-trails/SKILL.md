@@ -2,6 +2,8 @@
 name: game-vfx-emit-distance-trails
 description: >-
   The general form of every project trail: emit motes per unit of distance travelled rather than on a timer, so spacing along the path is constant at any driver speed — a flick draws the same continuous ribbon as a crawl. Covers sub-segment placement, the ring-buffer ordering trap, emitter lag, coasting, scatter expressed against the hanging plane's extent, camera-anchored 3D trails, and the rare idle breath. Trigger when authoring cursor wisps, pointer sparks, embers, magic trails, comet tails or any mote trail whose density must not follow the clock.
+metadata:
+  domain: art-and-media
 ---
 
 # Distance Trail Emitter

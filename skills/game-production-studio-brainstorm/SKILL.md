@@ -1,6 +1,8 @@
 ---
 name: game-production-studio-brainstorm
 description: Develop a game concept and its design pillars for the studio pipeline's concept phase. Works one decision at a time — premise, player fantasy, core loop, pillars — each with options, costs, and a recommendation, and requires every pillar to be a testable statement a reviewer can check against a running build. Ends with a short concept doc and a numbered pillar list ready for the pillars gate. Use when starting a new game or slate title, when the user says "brainstorm", "new game idea", or "work on the concept", or when pillars are missing or disputed mid-project. Do NOT use for designing individual systems (that is game-production-studio-design-system) or for reskinning an existing, pillared concept.
+metadata:
+  domain: game-development
 ---
 
 # Studio Brainstorm — concept and pillars

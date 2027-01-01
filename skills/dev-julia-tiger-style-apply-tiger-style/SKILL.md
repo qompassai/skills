@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires Julia (guide target: 1.13; LTS 1.10 is the compatibility floor) with LanguageServer.jl available to the editor and jlfmt (JuliaFormatter.jl's CLI) for formatting. Built for Neovim with the user's diver config (lsp/julia_ls.lua; formatters/julia_formatter.lua); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: julia
 ---
 
 # Tiger Style Julia

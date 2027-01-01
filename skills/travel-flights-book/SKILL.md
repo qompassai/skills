@@ -6,6 +6,9 @@ description: >
   travel time, then book through the route each offer carries. Use for flight
   search, fare comparison, airline booking, loyalty and credits, and booking
   confirmation.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Flight Booking

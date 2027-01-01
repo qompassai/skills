@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires vscode-css-language-server, stylelint, and prettier for full LSP, lint, and formatting support. No CSS DAP adapter is configured in the project; interactive debugging is browser DevTools against the same contracts. Built for Neovim with the user's diver config (lsp/css_ls, linters/stylelint, formatters/prettier, lua/config/lang/css); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: css
 ---
 
 # Tiger Style CSS

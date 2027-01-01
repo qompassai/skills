@@ -5,7 +5,7 @@ compatibility: >
   Requires the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) run headlessly and bounded; heavy stages run brokered and detached on primo, and QA frames come from the F3D or Cycles-CPU routes, never a GPU by habit.
 metadata:
   category: scene-3d
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Blender Authoring Loop — one agent-driven flow from mesh to gated candidate

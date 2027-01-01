@@ -16,6 +16,9 @@ description: >-
   inscription repair, strand-proof, selftest, stage1-gates,
   gate2.sh, jitrunner, Spellwright.
 compatibility: Requires primo — the NTRanch/versemend repo, a Rust toolchain (Bevy 0.20 host, mlua vendored Lua 5.5.1, jitrunner), the nine root gate scripts run from the repo root against the re-host tree, and Android device drives targeting emulator-5560.
+metadata:
+  domain: game-development
+  language: lua
 ---
 
 # Versemend — curriculum authoring and determinism proof

@@ -1,6 +1,8 @@
 ---
 name: tao-recipe-validate-transfer
 description: Validate that a training recipe, config, or tuned setup transferred from one model, dataset, or machine still means what it meant at the source — reproduce the source checkpoint's behaviour first, check split leakage by perceptual hash, and report the domain gap before training anything. Use whenever a recipe is ported across models, datasets, or hardware in project training work.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-validate-recipe-transfer` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored; no TAO code or containers. -->

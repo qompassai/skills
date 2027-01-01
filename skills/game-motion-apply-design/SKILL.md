@@ -15,6 +15,8 @@ description: >-
   anticipation, follow-through, stagger budget, motion personality, emotion to
   motion, choreography, quality checklist. Companion to the animation-grammar
   atlas (measurement): its judgement layer.
+metadata:
+  domain: art-and-media
 ---
 
 # Motion Design — timing, easing, principles, choreography, gates

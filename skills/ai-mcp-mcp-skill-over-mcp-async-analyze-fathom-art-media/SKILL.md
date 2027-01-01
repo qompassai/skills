@@ -19,7 +19,8 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the art pack tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: static-analysis
   covers_tools:
     - analyze_art_style
     - apply_style_via_lumen

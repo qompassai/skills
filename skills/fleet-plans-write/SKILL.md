@@ -13,7 +13,7 @@ description: >-
   task needs a plan or lane brief in this estate.
 license: MIT
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Writing Plans

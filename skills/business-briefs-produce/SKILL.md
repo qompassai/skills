@@ -8,7 +8,7 @@ description: >
 compatibility: Requires a connected business account source for the one exact business briefed; recurring runs additionally require the scheduler binding and the recorded schedule choices.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: research-and-evaluation
   adapted_from: "platform-bundled skill 'business-brief', method-only, 2026-12-17"
 ---
 

@@ -18,6 +18,9 @@ description: >-
   Depot.
 compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins salvo =1.3.0, and headless tests exercise handlers through salvo::test::TestClient with no socket, under the project build gates.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Salvo — web services in the core/surface shape

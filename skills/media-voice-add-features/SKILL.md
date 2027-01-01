@@ -19,6 +19,7 @@ description: >-
   read aloud, TTS, voice mode, narration, voice route.
 metadata:
   category: audio-voice
+  domain: art-and-media
 compatibility: Requires the project voice routes on primo — the whisper transcription lane, Kokoro-82M (ONNX, CPU) for utility read-aloud, and torori/Qwen3-TTS for locked character voices; the Grok realtime leg stays designed-unverified until the user provisions a console.x.ai key, and no paid voice signup substitutes for a named gap.
 ---
 

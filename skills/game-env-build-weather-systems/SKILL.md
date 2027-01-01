@@ -9,6 +9,8 @@ description: >-
   ambience. Trigger when a scene needs clear, rain, storm, or snow as
   a named state a viewer or a title can turn — or when weather is being
   added as separate one-off effects that share nothing.
+metadata:
+  domain: art-and-media
 ---
 
 # Weather Systems

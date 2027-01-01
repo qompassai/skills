@@ -4,7 +4,8 @@ description: "Write or review Odin code in the Owner's Tiger Style: safety-first
 compatibility: >
   Requires an Odin tree (native services, workers, or cross-platform code) on a pinned Odin compiler release whose target list and help output have been inspected before any deployment target is claimed, and the full guide at references/TIGER_STYLE_ODIN.md, which wins wherever this operational core and the guide disagree.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: odin
 ---
 
 # Tiger Style Odin

@@ -1,6 +1,8 @@
 ---
 name: tao-dataset-validate-format
 description: Treat a dataset's validator as the specification of its format — write the validator first, version it with the dataset, and let no producer claim conformance it hasn't passed. Use when creating, converting, or accepting a dataset for project training or evaluation.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-validate-dataset-format` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. The source skill's one flagged line — `pip install nvidia-tao-daft` — is not carried over; the validator is project-written. -->

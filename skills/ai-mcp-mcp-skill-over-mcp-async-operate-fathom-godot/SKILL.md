@@ -18,7 +18,8 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
   covers_tools:
     - census_godot_project
     - decode_godot_save

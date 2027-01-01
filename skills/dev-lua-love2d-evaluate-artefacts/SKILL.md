@@ -14,7 +14,8 @@ compatibility: >
   Requires a LÖVE 11.x artefact (project folder or .love archive whose conf.lua pins its target version) and the matching LÖVE runtime to run finite deterministic probes. LÖVE is an oracle, study, and interop endpoint only; starting an estate title in LÖVE requires the Owner's host ruling for that title and mechanism.
 metadata:
   origin_lane: skills-sh-intake-20261218
-  content_label: sfw
+  domain: research-and-evaluation
+  language: lua
   source: >-
     Clean-room estate adaptation of concepts evaluated from
     gamedev-skills/awesome-gamedev-agent-skills love2d-core,

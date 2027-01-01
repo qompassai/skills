@@ -1,6 +1,8 @@
 ---
 name: models-nim-tune
 description: Tune a project serving configuration (Clef, rose, inference servers) as a disciplined campaign — one variable at a time, with proof the change actually engaged, measured against a frozen baseline. Use when a serving knob (batching, cache, precision, scheduling) is being adjusted for performance.
+metadata:
+  domain: infrastructure
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nim-tune` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored for project serving stacks. -->

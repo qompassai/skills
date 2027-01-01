@@ -19,7 +19,9 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the js pack tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: static-analysis
+  language: javascript
   covers_tools:
     - analyze_javascript_application
     - census_js_bundle

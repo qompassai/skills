@@ -4,7 +4,8 @@ description: 'Work on phlow, the Owner''s agent runtime (Rust workspace only; th
 allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the primo mirror of qompassai/phlow and the Rust toolchain; the legacy Python tree is gone and is not a reference.
 metadata:
-  content_label: sfw
+  domain: systems-programming
+  language: rust
 ---
 
 # flow (phlow)

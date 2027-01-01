@@ -5,6 +5,9 @@ description: >
   attractions — with verified locations, hours and a map view. Use when the
   user asks what is near somewhere, where to find something, or for a
   recommendation among places.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data
 ---
 
 # Place Discovery

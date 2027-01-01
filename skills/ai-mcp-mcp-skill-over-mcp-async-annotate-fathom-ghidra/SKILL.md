@@ -20,7 +20,8 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the fathom MCP server (live seat session or installed build) with a Ghidra program open in the seat.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: static-analysis
   covers_tools:
     - batch_create_labels
     - batch_delete_labels

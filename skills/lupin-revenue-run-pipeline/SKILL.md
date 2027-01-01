@@ -20,6 +20,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
+  domain: business-ops
 compatibility: Requires primo with the installs of record — lupin 0.1.1 at /opt/lupin/bin/lupin and phaedrus 0.4.0 at /opt/phaedrus/bin/phaedrus, both MCP over stdio accepting protocol era 2026-07-28 only; the launch data root (REVENUE_ROOT / RESEARCH_ROOT) and lane scope are verified before any result is trusted.
 ---
 

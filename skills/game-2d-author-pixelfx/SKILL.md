@@ -17,7 +17,7 @@ description: >-
   contact sheet, sprite sheet export.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # PixelFX — code-authored pixel effects with acted timing

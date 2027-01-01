@@ -15,6 +15,9 @@ description: >-
   regression test.
 compatibility: >-
   Requires cargo/rustc on Linux; every cycle runs the bounded, locked gate commands (cargo build/test --locked) and the project half-validation / half-adversarial test split applies to the tests the cycle writes.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Rust TDD — test-first development, project shape

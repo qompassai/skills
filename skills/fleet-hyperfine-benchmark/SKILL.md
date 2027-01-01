@@ -4,7 +4,7 @@ description: "The estate bench convention: any timing or peak-memory number cite
 compatibility: >
   Requires hyperfine 2.0.0 exactly, from the pinned Nix-flake primo seat named in the body (no deviation), and the bundled wrapper at scripts/hf-bench.sh; numbers are cited only from runs on that seat.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Hyperfine Bench — the convention for cited timings

@@ -2,6 +2,8 @@
 name: game-vfx-author-lightning
 description: >-
   Lightning and energy as one visual language for 3D skill effects, and the family head for the project elemental VFX languages: channel trees (trunk, forks of forks, hair branchlets) that reach out as stepped leaders, flare on connect, hold, and fade through afterglow; a plasma orb with internal arcs; ground strikes crawling along the floor's own cracks; and the shared discipline — one effect clock, one composite, one distortion buffer, ink impact frames with hit-stop and a capped flash rate. Trigger when authoring lightning skills, energy orbs, chain lightning, ground strikes or air bursts for a project title.
+metadata:
+  domain: art-and-media
 ---
 
 # VFX — Lightning Language (family head)

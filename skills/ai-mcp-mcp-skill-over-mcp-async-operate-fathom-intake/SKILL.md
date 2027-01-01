@@ -12,6 +12,8 @@ metadata:
     - intake_verify_declaration
     - intake_cue_translation
   generated_from: live tools/list (fathom 0.9.9) + operator enrichment, 2026-12-19; census refresh 2026-12-21 — deployed surface is the 2026-12-21 build (337 tools, version string 0.9.15), see references/ground-truth.md
+  domain: research-and-evaluation
+  content_label: privileged-ops
 ---
 
 # Fathom intake — the corpus gate flow

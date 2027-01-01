@@ -13,6 +13,8 @@ description: >-
   examination interactions, or any surface that should shed and regrow
   material. Trigger keywords: particle dissolve, surface sampling,
   erosion function, grains, specimen inspect, brush dissolve.
+metadata:
+  domain: art-and-media
 ---
 
 # Particle Dissolve — one erosion function, two passes

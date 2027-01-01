@@ -6,6 +6,8 @@ description: >-
   beams, rotating rune rings, and day/night lighting grades. Trigger when
   the user says a scene feels dead, static, or empty — or wants that dense,
   lived-in 'Claude Dreaming' look.
+metadata:
+  domain: art-and-media
 ---
 
 

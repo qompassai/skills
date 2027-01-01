@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: software-development
 ---
 
 # Engineering workflows — Pocock's method, estate idiom

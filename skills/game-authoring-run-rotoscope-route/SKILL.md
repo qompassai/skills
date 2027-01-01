@@ -14,6 +14,7 @@ compatibility: Requires the torogao tree on workstation with the torogao-rotosco
 metadata:
   origin_lane: ntranch/torogao-engine
   category: animation-motion
+  domain: art-and-media
 ---
 
 # Rotoscope Route — drawn-over-3D as a production route

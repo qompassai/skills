@@ -12,6 +12,8 @@ description: >-
   dynamic input router, player join, dropout, 1v3, tournament scoring,
   split-screen.
 license: Apache-2.0
+metadata:
+  domain: game-development
 ---
 
 # Genre Template — Party / Minigame Collection

@@ -4,7 +4,8 @@ description: 'Work on the Owner''s rose.nvim plugin: local in-Neovim AI chat and
 compatibility: >
   Requires Neovim 0.13 nightly (rose.nvim's primary target; native mode needs no Plenary, plugin manager, or build step), the rose tree being edited named before editing (in-diver lua/ai/rose/, the Rust serving tree, or the standalone clone), and Flow over MCP stdio for the rose-to-flow link.
 metadata:
-  content_label: sfw
+  domain: neovim
+  language: lua
 ---
 
 # rose.nvim

@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires Nix with nil or nixd for LSP, nixfmt for formatting, and nix-debug-adapter for DAP debugging. Built for Neovim with the user's diver config (lsp/nil_ls, lsp/nixd_ls, formatters/nixfmt, lua/dap/nix); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: nix
     lsp: nil,nixd
     formatter: nixfmt

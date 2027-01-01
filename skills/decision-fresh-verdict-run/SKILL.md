@@ -4,7 +4,7 @@ description: "Get one independent verdict on one decision from a fresh, isolated
 disable-model-invocation: true
 compatibility: Requires a host that can start a genuinely fresh, isolated agent session — no fork, continuation, or handoff carrying the current conversation.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Fresh Verdict

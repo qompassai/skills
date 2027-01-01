@@ -20,6 +20,8 @@ description: >-
   ribbon, scan mode, clay diorama, section-tour,
   ranch-section-tour, scroll-scrubbed tour.
 compatibility: Requires the wannier threejs cell environment — the templates of record live as wannier cells (fleet-section-tour in qompassai/wannier, ranch-section-tour in NTRanch/boudoir) and both pin three 0.187.0; a tour built outside the cell shape or on another three version is not the grammar of record.
+metadata:
+  domain: art-and-media
 ---
 
 # Section-tour animation — the project grammar

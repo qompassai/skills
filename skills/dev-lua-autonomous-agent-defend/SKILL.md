@@ -11,7 +11,7 @@ description: >-
   governance, finding verification, retest.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: infrastructure
 ---
 
 # Defence — autonomous offensive agents on your network

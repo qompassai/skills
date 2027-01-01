@@ -4,6 +4,7 @@ description: "Transfer a dance/performance from a reference video onto an projec
 compatibility: Requires the project Python script set in scripts/ (BlazePose extraction, the RTMW/DWPose donor, rig extension, bake and finishing scripts, each parameterised by a per-character config) and the project Blender build for the F_b-law bake on workstation.
 metadata:
   category: animation-motion
+  domain: art-and-media
 ---
 
 # Video-Reference Performance Transfer

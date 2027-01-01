@@ -6,6 +6,9 @@ description: >
   locating a photo — and whenever a photo could ground or personalise a
   response. Uploaded-library lookups are cheap, so probe opportunistically
   and move on if nothing fits.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data
 ---
 
 # Media Library

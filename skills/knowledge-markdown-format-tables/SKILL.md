@@ -2,6 +2,8 @@
 name: knowledge-markdown-format-tables
 description: "Align GitHub-flavoured markdown tables by display width in plain-text contexts: find table blocks, validate them, recompute column widths by display width (markup stripped, code-span contents kept, East-Asian wide characters counted double), and re-pad cells honouring the separator row's alignment. Stdlib-only Python, no state. Use when records or reports need aligned markdown tables, or a table renders ragged in a monospace context. Explicitly NOT an MCP tool: no state, no enforcement, no daemon."
 compatibility: Requires python3 (standard library only) to run scripts/md_table_format.py; no network, no state, and no third-party packages.
+metadata:
+  domain: software-development
 ---
 
 # Markdown Table Format
