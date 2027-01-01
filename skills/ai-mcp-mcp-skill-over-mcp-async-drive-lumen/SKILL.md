@@ -38,6 +38,18 @@ metadata:
   the pre-T4 backup's hash (`2d25b6c8…`); it now pins
   lumen's own live build (`ae73b5d1…`), verified
   firsthand on primo the same day.
+- Refreshed 2026-12-31 (supersedes the version and pin
+  above): live probe (bare `lumen`, modern-era
+  `server/discover` + `tools/list`) reports server
+  version **0.6.0** and **41 tools** on the full
+  profile (**11 tools** on the default core profile);
+  binary sha256 is now `d0da39ce…`. The installed pair
+  still disagrees internally: server.json's top-level
+  version is 0.6.0 while its package entry says 0.4.0,
+  and the agent card (0.6.0, catalog 41 tools) was
+  generated 2026-12-27 by gunsmith 0.16.0 from
+  sourceCommit `3af0217` — cite the live probe for the
+  surface.
 - Also in /opt: `/opt/lumen/tools/lumen-factory`,
   `/opt/lumen/bin/geofunc_probe` (sha256 `ae73b5d1…`),
   `/opt/lumen/tools/lumen-gl-oracle`.
