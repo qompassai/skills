@@ -1,0 +1,17 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__addressables-missing-catalog__generic": "0bc46c31d98a9c894b365095e5d1df57ef0b773f412105e91fa7fcbf3d00db36",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__ambiguous-path-id__generic": "8da2ee323c5ffcefa77a08d2c96f24ca3f40dd9b991fad55b1afa0f05c6314c1",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__clips-census__generic": "3c372b33f847e3da6209f598801a5e999a0d00d20253c8bd0550857f4b8780cd",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__expand-monobehaviours__generic": "ca8145b6cef6ffd5e1e335f3ca3581585fc36e71c1577d51dcb1d9e4e2e5efef",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__fabricate-catalog__generic": "bb180e34a19d8341ca3c87cb422470247866825154bf70cfee3e5652bcc69acd",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__file-for-directory-census__generic": "e8fb977f1a5f4a3d655757ef807a21d0f98f7652f0dbb1ad600e9df67b8e0259",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__il2cpp-directory-refusal__generic": "cd368fe9ac771f4861f6d5573a0e0996902672eb0d45866d2d0a9c30f6072e00",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__media-extract-no-trigger__generic": "c0c55f1e00bc3b9d9aaae0fe5a405196ac4bb48909ba8b6d1d1b7cb46c47bd2e",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__missing-target-refusal__generic": "86459fc0b997b4d5d0555df8978c4c24fa7f92c368f63725b3cc0ee0f49b36aa",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity__monobehaviours-census__generic": "45baeaa8346b5778fb9d6323766b94180054dbee036d03043a2efc20e67a0dc1"
+  },
+  "format": "grade-seal/1",
+  "seal": "e30bb2e9220752ca1b187306983ba008a561ed52801051a32fce3b8b58ff4f19",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity"
+}
