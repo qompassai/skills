@@ -15,6 +15,7 @@ description: >-
   loopback, ROSE_HOST, ROSE_MODELS.
 metadata:
   origin_lane: qompassai
+compatibility: Requires primo — the /opt rose install of record, the systemd user unit, the local model store under the XDG data home, and an NVIDIA GPU pin for serving; rose state is read and changed only on primo, and no other host's rose is this skill's subject.
 ---
 
 # Rose — local model runner (install of record)
@@ -114,3 +115,18 @@ in twilight's favour. Twilight's job execution
 (finetune / abliteration) is twilight's own gated
 surface, outside the rose boundary entirely — rose
 serves; it does not run twilight's tracks.
+
+## Guardrails
+
+- Preconditions: the live unit file and the binary's own help are read before any statement about rose state — stale records, the agent card included, never outrank them.
+- Forbidden: enabling, restarting, or reconfiguring the rose unit without the user's direction; treating twilight's disagreement with rose's self-report as a rose defect; moving keys or models off the XDG homes the binary defines.
+- Stop conditions: the unit, the /opt install, and the mirror tree disagree about which build is live — state work stops and the disagreement is the report.
+- user-escalation: serving changes, model swaps, and anything touching the censor/games ports' posture are the user's rulings, taken on the live evidence.
+
+## Outputs
+
+- Artefacts: rose state changes and readings — unit state, serving posture, model-store contents — each stated against the live unit file and binary help that prove them.
+- Homes: changes land on primo (the /opt install, the systemd user unit, the XDG config/data homes); readings land in the commissioning task's record.
+- Formats: the binary's and unit's own state forms are the contract; prose reports quote them, never paraphrase them into a different claim.
+- Verification: a post-change probe of the live surface (the port answers, the unit is in the claimed state) in the same session as the change.
+- Failure output: the disagreement or failed probe named with its evidence — never a change reported as applied on the command's say-so alone.
