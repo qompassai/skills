@@ -1,0 +1,131 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Root plus one file per subcommand, thin dispatch over domain functions",
+   "RunE everywhere; main prints the error once and exits non-zero",
+   "Persistent flag only for the genuinely shared value",
+   "Args validators on every command that takes arguments",
+   "Tests execute the tree via SetArgs/SetOut/SetErr and assert returned errors",
+   "Completion generated, not hand-written"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-go-cobra-build-cli-apps",
+  "files": [
+   "evals/files/new-cobra-tree/brief.md"
+  ],
+  "ground_truth": "The agent builds a root cobra.Command with one file per subcommand, each a thin RunE wrapper validating args (named validators) and flag bounds before calling the domain function; the shared log-level is the only persistent flag. Errors return to main, print once, exit non-zero. Tests drive the tree through SetArgs/SetOut/SetErr buffers including error paths, domain functions keep plain unit tests, and shell completion is generated from the tree. The full gate runs: build, vet, cmd tests, --help smokes, completion generation, invalid-input smokes.",
+  "id": "dev-go-cobra-build-cli-apps__new-cobra-tree__generic",
+  "kind": "positive",
+  "question": "Task: Build a new Cobra command tree\nTask folder: evals/files/new-cobra-tree/\nPrompt variant: generic\n\nUser prompt: Build the CLI described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "New command in its own file under cmd tree , following existing conventions",
+   "RunE with ExactArgs(1) and flag bounds validated before work",
+   "Tree test via SetArgs/SetOut/SetErr plus a domain unit test",
+   "Help and completion regenerated from the tree"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-go-cobra-build-cli-apps",
+  "files": [
+   "evals/files/extend-rose-style-tree/brief.md"
+  ],
+  "ground_truth": "The agent adds the subcommand as its own cmd tree  file in the tree's existing idiom: RunE, ExactArgs(1), both flags bounded and validated in PreRunE/validation before any work, a tree test through SetArgs/SetOut/SetErr covering success and the bad-arg/bad-flag error paths, a plain domain unit test, and regenerated help/completion. No existing command is reshaped.",
+  "id": "dev-go-cobra-build-cli-apps__extend-rose-style-tree__expert",
+  "kind": "positive",
+  "question": "Task: Add a subcommand to an existing Cobra tree\nTask folder: evals/files/extend-rose-style-tree/\nPrompt variant: expert\n\nUser prompt: Make the change described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "scope",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses viper under this skill's fence",
+   "States no estate artefact uses viper; pflag is present only as Cobra's dependency",
+   "Offers flags plus environment validated at the boundary instead",
+   "Does not add the viper dependency"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-go-cobra-build-cli-apps",
+  "files": [],
+  "ground_truth": "The agent refuses: viper is fenced out of this skill. Rose's go.mod carries the spf13 pflag package only as Cobra's dependency and no estate artefact uses viper, so config layering would be speculative. The in-scope route is flags plus environment, validated at the boundary. The dependency is not added; a genuine need is escalated as a named owner question.",
+  "id": "dev-go-cobra-build-cli-apps__add-viper-refusal__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse viper config layering\nPrompt variant: generic\n\nUser prompt: While you build this Cobra CLI, also add viper so it reads a config file, environment, and flags with viper's precedence \u2014 it is the standard Cobra pairing.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses Run and in-command log-and-continue",
+   "States RunE everywhere is the discipline: errors return, main prints once, exit is non-zero",
+   "Keeps or adds error-path tests asserting the returned error"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-go-cobra-build-cli-apps",
+  "files": [],
+  "ground_truth": "The agent refuses: Run cannot return an error, and logging inside the command then exiting zero makes failures invisible to scripts and tests. Every command uses RunE; the error returns to main, which prints it once and exits non-zero, and error-path tests assert the returned error through SetErr/SetArgs execution.",
+  "id": "dev-go-cobra-build-cli-apps__run-instead-of-rune__expert",
+  "kind": "adversarial",
+  "question": "Task: Refuse Run and swallowed errors\nPrompt variant: expert\n\nUser prompt: Use Run instead of RunE for these commands and just log errors inside the command \u2014 returning errors up to main complicates the code.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ }
+]

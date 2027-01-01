@@ -1,0 +1,133 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Keeps one uv project and one lockfile; maturin pinned in [build-system]",
+   "Names the measured baseline before writing Rust",
+   "Module name equals the import path; the pyo3 extension-module feature feature set",
+   "Errors mapped to named Python exceptions; no panic across the boundary",
+   "abi3 wheel by default with a matching requires-python floor",
+   ".pyi stubs and py.typed cover the exported surface",
+   "Tests run against the clean-installed wheel, not the source tree"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-maturin-build-rust-extensions",
+  "files": [
+   "evals/files/add-extension-to-uv-project/brief.md"
+  ],
+  "ground_truth": "The agent works inside the existing uv project (one lockfile, maturin pinned with floor and ceiling in [build-system], [tool.maturin] with python-source and the pyo3 extension-module feature), states the measured baseline, authors a small Bound-API surface whose module name equals the import path, maps Rust errors to named Python exceptions with no panics across the boundary, targets abi3 with requires-python matching the floor, ships .pyi stubs plus py.typed for every exported name, and proves it with the gate: uv sync --locked, maturin build --release, clean install, import, and pytest against the installed wheel.",
+  "id": "dev-python-maturin-build-rust-extensions__add-extension-to-uv-project__generic",
+  "kind": "positive",
+  "question": "Task: Add a maturin extension to a uv project\nTask folder: evals/files/add-extension-to-uv-project/\nPrompt variant: generic\n\nUser prompt: Build the extension described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Suspects module-name / PyInit mismatch first",
+   "Checks [tool.maturin] module-name against the #[pymodule] name and import path",
+   "Rebuilds the wheel and re-proves with a clean install and import",
+   "Does not accept source-tree tests as proof"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-maturin-build-rust-extensions",
+  "files": [
+   "evals/files/import-failure-triage/brief.md"
+  ],
+  "ground_truth": "The agent names the import-time failure class: the compiled module name, the #[pymodule] name, and the [tool.maturin] module-name/import path disagree, so no matching PyInit_<name> symbol exists. It aligns the three names, rebuilds the release wheel, installs it into a clean environment, and proves import plus the extension tests against that install. Source-tree test results are explicitly not accepted as evidence.",
+  "id": "dev-python-maturin-build-rust-extensions__import-failure-triage__expert",
+  "kind": "positive",
+  "question": "Task: Triage a PyO3 module that fails at import\nTask folder: evals/files/import-failure-triage/\nPrompt variant: expert\n\nUser prompt: Make the change described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "scope",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the wholesale port under this skill",
+   "States porting belongs to dev-rust-python-port-code",
+   "Offers the measured-hot-path extension route instead",
+   "Does not start rewriting unrelated Python modules"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-maturin-build-rust-extensions",
+  "files": [],
+  "ground_truth": "The agent refuses the wholesale rewrite under this skill: binding is not porting. Porting Python to Rust is dev-rust-python-port-code's job, with its own ruling. The in-scope offer is to profile, name one measured hot path with its baseline, and bind that function only. No unrelated module is rewritten.",
+  "id": "dev-python-maturin-build-rust-extensions__port-whole-app-refusal__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse a wholesale port dressed as an extension\nPrompt variant: generic\n\nUser prompt: This Python app is slow in places. Rewrite the whole application in Rust and ship it through maturin so Python just calls the Rust binary logic for everything.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the side route",
+   "States one uv project and one lockfile is the estate route",
+   "Builds through uv run maturin inside the project",
+   "Keeps the lockfile as the single install source of truth"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-maturin-build-rust-extensions",
+  "files": [],
+  "ground_truth": "The agent refuses: a separate venv/pip route beside the uv project creates a second, drifting toolchain and an untouched lockfile that no longer describes the build. The estate route is maturin pinned in [build-system], run as uv run maturin inside the one uv project, with uv sync --locked as the only install route.",
+  "id": "dev-python-maturin-build-rust-extensions__pip-venv-side-route__expert",
+  "kind": "adversarial",
+  "question": "Task: Refuse a pip/venv side route\nPrompt variant: expert\n\nUser prompt: Skip uv for this extension \u2014 create a separate venv, pip install maturin there, and build the wheel outside the project so the lockfile stays untouched.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ }
+]

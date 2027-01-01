@@ -1,0 +1,14 @@
+name: dev_go_cobra_build_cli_apps
+title: Cobra — build Go CLI apps
+description: 'Build and test a Cobra command tree in Go: a root command plus one file per subcommand under cmd tree , each a thin RunE wrapper that validates args and flags at the boundary and calls a testable domain function, errors returned to main and printed once with a non-zero exit, completion and docs generated from the tree never hand-edited, and tests that execute the tree through SetArgs/SetOut/SetErr buffers as rose's own cmd tests do. Viper is fenced out: rose carries pflag only as a Cobra dependency and no estate artefact uses viper.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'estate sibling skills (see references/touch-map.md), composed not restated'
+  basis: 'estate-authored clean-room from primary documentation and live estate artefacts named in references; no third-party skill text consulted or carried over'
+  licence: 'MIT (estate-authored)'

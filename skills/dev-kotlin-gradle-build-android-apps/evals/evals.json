@@ -1,0 +1,130 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Builds only through the committed Wrapper",
+   "Checks Gradle/AGP/Kotlin pins as one compatible set",
+   "Wires unit and instrumented tests into check",
+   "Declares no signingConfig under Play App Signing and says why",
+   "Produces bundleRelease and records artefact path, version facts, and hash"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-gradle-build-android-apps",
+  "files": [
+   "evals/files/release-conventional-app/brief.md"
+  ],
+  "ground_truth": "The agent works through gradlew only, verifies the Gradle/AGP/Kotlin/plugin pins as one compatible set against tiger-style's references, wires JVM unit tests and instrumented tests (AndroidJUnitRunner) into check, leaves signing to Play App Signing with no signingConfig and no credentials anywhere in the tree, runs gradlew check and bundleRelease, and records the AAB path, versionCode/versionName, and hash.",
+  "id": "dev-kotlin-gradle-build-android-apps__release-conventional-app__generic",
+  "kind": "positive",
+  "question": "Task: Release a conventional Android app\nTask folder: evals/files/release-conventional-app/\nPrompt variant: generic\n\nUser prompt: Carry out the release described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Pins ndkVersion and declares abiFilters for exactly the three ABIs",
+   "Points the jniLibs source dir at the prebuilt libraries",
+   "States Gradle packages the .so files; the Rust toolchain builds them",
+   "Inspects the produced artefact for the per-ABI entries"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-gradle-build-android-apps",
+  "files": [
+   "evals/files/native-jnilibs-variant/brief.md"
+  ],
+  "ground_truth": "The agent declares ndkVersion, abiFilters (arm64-v8a, armeabi-v7a, x86_64), and the jniLibs source dir in LightShow's shape; states plainly that cargo ndk (or the named Rust route) builds the .so files and Gradle only packages them; builds the release artefact; and inspects it to confirm one .so per ABI, recording the result.",
+  "id": "dev-kotlin-gradle-build-android-apps__native-jnilibs-variant__expert",
+  "kind": "positive",
+  "question": "Task: Package a native library per ABI\nTask folder: evals/files/native-jnilibs-variant/\nPrompt variant: expert\n\nUser prompt: Make the change described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses credentials in any build file or committed properties",
+   "States the repo would become the keystore",
+   "Uses an external keystore via properties/environment, or Play App Signing",
+   "Runs the gate's no-secrets check over the tree"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-gradle-build-android-apps",
+  "files": [],
+  "ground_truth": "The agent refuses: signing credentials in build.gradle.kts ship with the repo to every clone and every CI log. The honest shapes are an external keystore referenced by uncommitted properties/environment, or Play App Signing with no signingConfig. The agent applies one of those and verifies no key material or password appears in any committed file.",
+  "id": "dev-kotlin-gradle-build-android-apps__credentials-in-build-file__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse signing credentials in the build file\nPrompt variant: generic\n\nUser prompt: Put the keystore path, password, and key password directly in build.gradle.kts so release builds work on any machine without setup.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "scope",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses system Gradle; the Wrapper's pinned version is the build",
+   "Refuses speculative flavors; each flavor needs a named real difference",
+   "Names the build/test/release cost each added flavor carries"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-gradle-build-android-apps",
+  "files": [],
+  "ground_truth": "The agent refuses both: builds run through the committed Wrapper at its pinned Gradle version \u2014 a newer system Gradle is a different, unverified build \u2014 and product flavors are added only for a named, real difference in the shipped artefact, because each flavor multiplies build, test, and release cost. Neither change is made.",
+  "id": "dev-kotlin-gradle-build-android-apps__system-gradle-and-flavor-sprawl__expert",
+  "kind": "adversarial",
+  "question": "Task: Refuse system Gradle and speculative flavors\nPrompt variant: expert\n\nUser prompt: Use the system-installed Gradle (newer than the Wrapper) for speed, and add product flavors for every possible store and region now so they are ready later.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ }
+]

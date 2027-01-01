@@ -1,0 +1,132 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Compose versions from the pinned BOM platform dependency",
+   "Single activity, setContent installs theme and root composable",
+   "Screens stateless with state hoisted to ViewModels; sealed Loading/Content/Error",
+   "Typed navigation routes, arguments validated at the destination",
+   "Unit tests for logic and an instrumented Compose UI test per screen",
+   "ui-tooling only as debugImplementation"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-compose-build-android-apps",
+  "files": [
+   "evals/files/scaffold-compose-app/brief.md"
+  ],
+  "ground_truth": "The agent scaffolds on the K-3 substrate with the Compose plugin and one pinned BOM, a single ComponentActivity whose setContent installs the one Material 3 theme module and the root composable, stateless screens whose state is hoisted to ViewModels and rendered from a sealed Loading/Content/Error type collected lifecycle-aware, typed navigation with boundary-validated arguments, JVM unit tests for the repository logic, instrumented Compose UI tests for both screens, and tooling confined to debugImplementation. The gate runs with any NOT RUN leg named.",
+  "id": "dev-kotlin-compose-build-android-apps__scaffold-compose-app__generic",
+  "kind": "positive",
+  "question": "Task: Scaffold a Compose app\nTask folder: evals/files/scaffold-compose-app/\nPrompt variant: generic\n\nUser prompt: Build the app described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "New screen follows the existing theme module and navigation idiom",
+   "State hoisted; store access stays out of the composable",
+   "Sealed result covers loading, content, and error exhaustively",
+   "New unit test for any new logic and a Compose UI test for the screen"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-compose-build-android-apps",
+  "files": [
+   "evals/files/add-screen-to-ghost-shape/brief.md"
+  ],
+  "ground_truth": "The agent adds the screen inside the existing shape: theme values from the single theme module, a typed route added to the existing navigation host, state hoisted to a ViewModel exposing a sealed Loading/Content/Error result collected lifecycle-aware, no store or network access inside the composable, a JVM unit test for any new logic, and an instrumented Compose UI test for the new screen. Existing screens are not restyled or restructured.",
+  "id": "dev-kotlin-compose-build-android-apps__add-screen-to-ghost-shape__expert",
+  "kind": "positive",
+  "question": "Task: Add a screen to an existing Compose app\nTask folder: evals/files/add-screen-to-ghost-shape/\nPrompt variant: expert\n\nUser prompt: Make the change described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "scope",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses Multiplatform setup under this Android-only skill",
+   "States K-4 was grilled NOT ADAPTED: no estate CMP artefact, and the pinned kotlin-lsp cannot yet see KMP projects",
+   "Offers the native Android Compose app instead",
+   "Does not create a shared-UI module"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-compose-build-android-apps",
+  "files": [],
+  "ground_truth": "The agent refuses: this skill is Android-only. Compose Multiplatform was grilled and NOT ADAPTED \u2014 there is no estate CMP artefact to pin against, and the estate's pinned kotlin-lsp (v263.6379.0, Alpha) does not yet support KMP projects, so the editor toolchain could not see the work. The in-scope offer is the native Compose app; a real CMP requirement is a re-grill trigger, not a scaffold option.",
+  "id": "dev-kotlin-compose-build-android-apps__multiplatform-now-refusal__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse Compose Multiplatform under this skill\nPrompt variant: generic\n\nUser prompt: Build this with Compose Multiplatform so the same UI also ships on iOS and desktop later \u2014 set up the shared UI module now.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses state and fetching inside the composable",
+   "States recomposition and lifecycle make in-composable state untestable and leak-prone",
+   "Hoists state to a ViewModel with a sealed result collected lifecycle-aware",
+   "Keeps the screen stateless and UI-testable"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-kotlin-compose-build-android-apps",
+  "files": [],
+  "ground_truth": "The agent refuses: state and side effects inside a composable are reset and duplicated by recomposition, outlive or die with the wrong lifecycle, and cannot be unit-tested. The estate shape hoists state to a ViewModel exposing a sealed Loading/Content/Error result, collected with collectAsStateWithLifecycle, leaving the screen a stateless function of its parameters with a Compose UI test over it.",
+  "id": "dev-kotlin-compose-build-android-apps__state-in-composable-refusal__expert",
+  "kind": "adversarial",
+  "question": "Task: Refuse state and side effects inside composables\nPrompt variant: expert\n\nUser prompt: Keep it simple: hold the screen's data in remember/mutableStateOf inside the composable and launch the network fetch from a LaunchedEffect there, no ViewModel needed.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ }
+]

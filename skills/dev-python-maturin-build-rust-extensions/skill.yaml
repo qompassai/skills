@@ -1,0 +1,14 @@
+name: dev_python_maturin_build_rust_extensions
+title: Maturin — build Rust extensions for Python
+description: 'Build a Rust extension module for Python with maturin and PyO3 inside the existing uv project: measured-need entry, maturin layout pinned in pyproject.toml, Bound-API authoring with Rust errors mapped to named Python exceptions and no panics across the boundary, abi3-first wheel targeting, .pyi stubs plus py.typed for the compiled surface, and a gate that builds the wheel, installs it clean, imports it, and tests the installed artefact rather than the source tree. Estate shapes of record are the Qonfig and Qxet hf_xet pyproject.toml files on primo.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'estate sibling skills (see references/touch-map.md), composed not restated'
+  basis: 'estate-authored clean-room from primary documentation and live estate artefacts named in references; no third-party skill text consulted or carried over'
+  licence: 'MIT (estate-authored)'

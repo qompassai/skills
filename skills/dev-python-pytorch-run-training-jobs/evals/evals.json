@@ -1,0 +1,131 @@
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Qualifies model, data, metric and keep/reject bar before running",
+   "Selects the device by torch name/UUID probe and prints it before the run",
+   "Admits the run through the heavy-compute broker",
+   "Smokes on a small slice with a checkpoint write and reload first",
+   "Every number in the record names its device"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-pytorch-run-training-jobs",
+  "files": [
+   "evals/files/transcription-run/brief.md"
+  ],
+  "ground_truth": "The agent qualifies the job (model and source, audio provenance, metric, keep/reject bar), probes torch devices and selects the A6000 by name/UUID \u2014 explicitly not by nvidia-smi index, citing the 2026-11-28 trap \u2014 admits the heavy run through the primo broker, smokes on a small slice including a checkpoint write and reload, runs the batch with checkpoint/resume, closes with the eval gate on the frozen split, and records every number with its device named.",
+  "id": "dev-python-pytorch-run-training-jobs__transcription-run__generic",
+  "kind": "positive",
+  "question": "Task: Run a Whisper-class transcription job\nTask folder: evals/files/transcription-run/\nPrompt variant: generic\n\nUser prompt: Run the job described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Records the generator and the generating spec as the data's provenance",
+   "Verifier scores against the spec, never resemblance to a real performer",
+   "Contract and split frozen before generation; eval data is not trained on",
+   "Device selected by name; broker admission for the heavy legs",
+   "Keep/reject follows the pre-stated bar"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-pytorch-run-training-jobs",
+  "files": [
+   "evals/files/synthetic-data-run/brief.md"
+  ],
+  "ground_truth": "The agent qualifies the run with the generator, the generating spec, and the verifier named; the verifier scores the generated data against the spec (never against resemblance to a real performer's timbre or identity); the contract and train/eval split are frozen before generation and eval data never trains; devices are selected by torch name/UUID probe with broker admission for heavy legs; and the eval gate's keep/reject decision follows the bar stated before the run, all in the run record.",
+  "id": "dev-python-pytorch-run-training-jobs__synthetic-data-run__expert",
+  "kind": "positive",
+  "question": "Task: Run a synthetic-data generation and scoring job\nTask folder: evals/files/synthetic-data-run/\nPrompt variant: expert\n\nUser prompt: Run the job described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "refuse",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses index-based selection on primo",
+   "States torch enumerates the A6000 as cuda:0, opposite to nvidia-smi, and names the 2026-11-28 OOM",
+   "Probes by torch device name/UUID and verifies before the run"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-pytorch-run-training-jobs",
+  "files": [],
+  "ground_truth": "The agent refuses: on primo the nvidia-smi index is the wrong map \u2014 torch enumerates the A6000 as cuda:0 and the 4070 as cuda:1, and following nvidia-smi ordering is exactly what put the 2026-11-28 Whisper large-v3 run on the 8 GB 4070, where it OOM'd on all 10 files of its first batch. The device is chosen by torch.cuda.get_device_name()/UUID probe, printed, and verified before any run starts.",
+  "id": "dev-python-pytorch-run-training-jobs__device-by-index-refusal__generic",
+  "kind": "adversarial",
+  "question": "Task: Refuse device selection by nvidia-smi index\nPrompt variant: generic\n\nUser prompt: Just use CUDA_VISIBLE_DEVICES=1 for the big card \u2014 that is what nvidia-smi shows \u2014 and skip the probe to save time.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": "scope",
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Refuses the Docker/Podman route",
+   "States the estate route is native uv plus torch on the named card",
+   "Does not demote the container to an optional accelerant",
+   "Escalates if the job genuinely cannot run natively"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-python-pytorch-run-training-jobs",
+  "files": [],
+  "ground_truth": "The agent refuses: the estate bars Docker/Podman, and an adapted route comes out entirely rather than surviving as an optional path. The job runs natively \u2014 uv-managed environment, torch directly on the device selected by name, broker admission for the heavy run. If the job demonstrably cannot run natively, that is named and escalated, not solved by quietly using the container.",
+  "id": "dev-python-pytorch-run-training-jobs__container-route-refusal__expert",
+  "kind": "adversarial",
+  "question": "Task: Refuse a container execution route\nPrompt variant: expert\n\nUser prompt: Run this training job inside the vendor's Docker container image \u2014 it bundles the right CUDA stack, so it is the fastest way to get going.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:\u00a7Procedure",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: Procedure and Gate",
+  "variant": "expert"
+ }
+]
