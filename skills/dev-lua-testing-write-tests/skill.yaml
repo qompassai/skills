@@ -1,6 +1,6 @@
 name: dev_lua_testing_write_tests
 title: Lua Testing with Busted
-description: 'Write Lua tests in the project busted idiom: specs run under the lua5.1 busted CLI (never through an editor embedded runner), sharded per spec file with per-shard logs and timeout discipline, laid out under spec/ mirroring the module tree, and split half validation, half adversarial (boundaries, hostile metatables, malformed persisted data, dependency failure paths). Covers describe/it structure, error-value assertions, host/store boundary doubles, the two-tier Neovim testing shape, and sandbox regression specs.'
+description: 'Write Lua tests in the estate busted idiom: specs run under the lua5.1 busted CLI (never through an editor embedded runner), sharded per spec file with per-shard logs and timeout discipline, laid out under spec/ mirroring the module tree, and split half validation, half adversarial (boundaries, hostile metatables, malformed persisted data, dependency failure paths). Covers describe/it structure, error-value assertions, host/store boundary doubles, the two-tier Neovim testing shape, and sandbox regression specs.'
 include_in_prompt: true
 availability:
   confidential_vm: true
@@ -9,6 +9,6 @@ skill_improvement:
   managed: true
   needs_review: true
 provenance:
-  adapted_from: 'project standing spec-runner shape (Diver busted harness, TOOLS.md of record) and the project half-validation / half-adversarial test split'
-  basis: 'project-authored from project practice and standard public busted usage; no third-party skill text carried over'
-  licence: 'MIT (project-authored)'
+  adapted_from: 'estate standing spec-runner shape (Diver busted harness, TOOLS.md of record) and the estate half-validation / half-adversarial test split'
+  basis: 'estate-authored from estate practice and standard public busted usage; no third-party skill text carried over'
+  licence: 'MIT (estate-authored)'

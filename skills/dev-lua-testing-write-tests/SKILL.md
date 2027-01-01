@@ -1,7 +1,7 @@
 ---
 name: dev-lua-testing-write-tests
 description: >-
-  Write Lua tests in the project busted idiom: specs run under the
+  Write Lua tests in the estate busted idiom: specs run under the
   lua5.1 busted CLI (never through an editor's embedded runner),
   sharded per spec file with per-shard logs, and split half
   validation, half adversarial. Covers spec layout mirroring the
@@ -12,16 +12,19 @@ description: >-
   plugins, or libraries. Trigger keywords: busted, Lua tests, spec
   files, describe it, lua5.1 busted CLI, test shard, adversarial
   tests.
+compatibility: >
+  Requires the lua5.1 busted CLI (~/.luarocks/bin/busted) with a .busted config at the project root, specs under a spec directory mirroring the module tree, and the per-file sharded harness shape (per-shard logs and summary, silence kill, per-shard cap). Busted is never run through an editor's embedded Lua runner.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Lua testing — the busted idiom
 
 One job: Lua test suites that actually run, prove the contract,
-and attack it — in that order. The project's runner shape is fixed
+and attack it — in that order. The estate's runner shape is fixed
 and was earned the hard way: specs run under the **lua5.1
-`busted` CLI** (`~/.luarocks/bin/busted`, `.busted` at the
+`busted` CLI** (~/.luarocks/bin/busted, `.busted` at the
 project root). Never run busted through Neovim's embedded Lua
 (`nvim --headless -c "lua require('busted.runner')"`): busted is
 not an editor module, the require fails, and a headless editor
@@ -34,8 +37,10 @@ spec can never take the suite's verdict with it.
 
 ## Layout and structure
 
-- Specs live under `spec/`, mirroring the module tree:
-  `lua/<app>/store.lua` is specified by `spec/store_spec.lua`.
+- Specs live in the spec directory, mirroring the module tree:
+  each module file in the project's lua tree is specified by
+  the spec file named for it in that directory (the store
+  module by the store spec file).
   The `_spec.lua` suffix is what busted discovers; a test file
   without it is a test that never runs.
 - `.busted` at the root names the default task: the spec root,
@@ -56,7 +61,7 @@ spec can never take the suite's verdict with it.
   the code or kind field of a typed error table — not by matching
   prose substrings that a wording change would break.
 
-## The project split: half validation, half adversarial
+## The estate split: half validation, half adversarial
 
 Every behaviour's spec set is built in two halves, and a suite
 that is all validation is half done:
@@ -137,3 +142,18 @@ is explicitly in scope.
   is a deleted test with extra steps. Catch: pending needs a
   named reason and an owner; a failing behaviour is fixed or
   the contract question is surfaced, never parked silently.
+
+## Guardrails
+
+- Preconditions: a Lua module or tree to specify, and the lua5.1 busted CLI with the sharded harness available
+- Forbidden: running busted through an editor's embedded runner; signing off an all-validation suite as complete; asserting error prose substrings instead of error values; leaving a hung spec unsharded so it takes the suite's verdict with it
+- Stop conditions: the suite cannot be run under the CLI, or a shard hits its silence kill — report the shard and its log, never a suite verdict the run did not produce
+- Owner-escalation acts: changing the estate runner shape itself (CLI, sharding, caps) — that is a harness decision for the Owner
+
+## Outputs
+
+- Artefacts: the spec files and the suite's run report
+- Homes: specs in the spec directory mirroring the module tree, with the _spec.lua suffix busted discovers
+- Formats: describe/it specs split half validation, half adversarial, with before_each/after_each managing fixtures and temp files
+- Verification: the suite run under the lua5.1 busted CLI, reported with per-file counts; the validation-vs-adversarial ratio stated
+- Failure output: the per-shard logs and the failing spec names; a suite that never ran is reported as never run, not as slow
