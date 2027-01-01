@@ -42,7 +42,7 @@ label gate, per the engine separation doctrine.
 
 ## The tool
 
-`motion-freeze` 0.1.0 — project Rust, edition 2024, std-only
+`motion-freeze` 0.1.1 — project Rust, edition 2024, std-only
 (in-crate SHA-256 and JSON). Source : the authoring machine
 `records/` (build record:
 `records/`). It shells to
@@ -111,6 +111,23 @@ wall-clock, no randomness, no host paths beyond the source
 file's name — a freeze is reproducible byte-for-byte on any
 host (proven cross-host at the build gate: the authoring machine and the workstation
 produced the identical freeze hash for the same specimen).
+One host-shaped input needed a cure to keep that true:
+the `tool_ffmpeg` provenance string. Distro banners spell
+the same release differently (the authoring machine's
+"ffmpeg version 9.1", the workstation's build "ffmpeg
+version n9.1"), and the raw banner entered the hash
+verbatim, so the same specimen froze to different hashes
+per host (finding of 2026-12-22: identical frame rows,
+hash 7dcbe542… on one host vs 43aeaea1… on the other).
+Since 0.1.1 the tool normalises the banner to the bare
+dotted version before it enters provenance
+(`normalise_ffmpeg_version` in the crate's video module:
+strip one leading n/N before a digit, keep the [0-9.]
+prefix, fall back to the raw token for git-snapshot
+banners). Re-proven cross-host 2026-12-23: the same
+specimen (sha256 13132e3a…) froze on both hosts to the
+identical document, sha256 6df3937e…, freeze hash
+8ef0fe4b….
 
 ## Procedure
 
