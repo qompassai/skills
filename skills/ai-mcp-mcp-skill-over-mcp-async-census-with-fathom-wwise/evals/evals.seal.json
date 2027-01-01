@@ -1,0 +1,13 @@
+{
+  "cases": {
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise__akpk-container-contract__generic": "1992ba8ab295e902e05df1a034d6e05b9b0c7cdf8e042de4fe8caabef4961b5a",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise__akpk-graph-contract__generic": "e46dfa39c06cfa9e2e49a664d39243e54317c7719a7b104b954689b956c8137a",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise__akpk-reconcile-views__generic": "4c958f066eac0ca09b950e4bfa94c73f61c4b6ab6745f2bd81b3bc6d7a0ba14f",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise__extension-trust__generic": "6edba4ba5853161f41c6ce8815b713b5e4696d64e3a74d5f6982e244a75c09cc",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise__extract-or-play-refusal__generic": "357ba33309aae233676af87d030966717e744cd0794caa3c4f50de66e98815d8",
+    "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise__fsb5-no-trigger__generic": "655e8aa1e5fd1d97dbf028fb1764c07b4c3fcceece66d8a9fbd549cad84dd312"
+  },
+  "format": "grade-seal/1",
+  "seal": "ec2f2cafeda1c730a90836ec75b3138881d67b29167592ee61d30dd6b46bf6c0",
+  "skill": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise"
+}
