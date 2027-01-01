@@ -1,0 +1,14 @@
+name: dev_lua_linting_check_code
+title: Lua Linting and Coverage Gates
+description: 'Run Diver-shaped Lua lint and coverage gates: luacheck configuration (.luacheckrc, std selection for 5.1/LuaJIT/5.4 targets, declared host globals, warning classes with reasoned suppressions, scoped per-file overrides like Diver''s lua/types/** block), selene configuration (selene.toml, std definition, the load-bearing first-wins chained-globals pattern busted+luajit+lua51+vim with the vendored lua51 std, per-lint levels with reasons), the choice rule (a project uses the linter its config files declare, never both as competing gates on the same tree), and the luacov chapter (enabling the .busted ci profile, producing and reading the report, stating coverage only as a measured number from a real run — with the verified primo state that the luacov rock and the .luacov config are both currently absent). Tools of record: luacheck 1.2.0 and selene 0.33.0 on primo, against Diver''s live configs.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'estate artefacts primo ~/.config/nvim/.luacheckrc, selene.toml (+ busted.yml/luajit.yml/lua51.yml/vim.yml std files), scip_luacheck_defs.lua, and the .busted ci profile, verified live on primo 2026-12-31 (tool versions, clean sample runs, and the luacov/.luacov absence)'
+  basis: 'estate-authored from the named estate artefacts and live verification; the external selene-replaces-luacheck claim was mechanism-studied at grill and rejected as a blanket rule for this estate; no third-party skill text carried over'
+  licence: 'MIT (estate-authored)'

@@ -1,0 +1,14 @@
+name: dev_lua_testmore_write_tests
+title: Lua TestMore / TAP Testing
+description: 'Write and run Diver''s second Lua test framework: lua-TestMore TAP scripts (.t files) under tests/testmore/, run with prove directly on the tree (primo /usr/bin/core_perl/prove --exec lua, TAP::Harness 3.52; the .t files are not executable and prove is not on the default PATH), under the system lua 5.5 where lua-TestMore is installed. Covers the TestMore idiom (tm.plan, ok/is/is_deeply/diag, every assertion named), the harness-* naming and self-locating package.path shape, the half validation / half adversarial split stated in each file header, reading prove''s summary and failure blocks, and the separation contract with busted (frameworks never share assertion globals; no busted idiom in .t files, no TestMore idiom in _spec.lua files). Names the missing scripts/test-lua wrapper cited by the .busted header as a known Diver gap and never teaches it as a working command.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'estate artefacts primo ~/.config/nvim/.busted (the two-framework separation contract), primo ~/.config/nvim/tests/testmore/ (harness-events.t, harness-policy.t, harness-types.t, README.md), verified live on primo 2026-12-31 (prove path, interpreter, Test.More install, and the shipped scripts'' current run state)'
+  basis: 'estate-authored from the named estate artefacts and live verification; no third-party skill text carried over'
+  licence: 'MIT (estate-authored)'

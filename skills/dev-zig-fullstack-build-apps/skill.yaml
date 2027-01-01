@@ -1,0 +1,14 @@
+name: dev_zig_fullstack_build_apps
+title: Zig Full-Stack Project Building
+description: 'Build Zig projects end-to-end on the estate pinned toolchain (zig 0.17.1 + zls on primo): project layout and module boundaries, authoring build.zig (steps, executables, modules, custom options, target/optimize selection, cross-target builds), authoring build.zig.zon (fingerprint, minimum version, paths, hashed URL dependencies), wiring and running tests through the build system (inline blocks and a separate test/ tree, the tiger-style section-28 matrix as an authoring workflow, the 50/50 validation/adversarial split, fuzz as a supplement, a test-first section), examples as buildable artefacts, and the bounded CUDA-binding chapter worked on qudaz (CUDA-path discovery, -DCUDA_PATH, translate-c migration of @cImport sites, the honest no-device gate). Style and contracts stay with dev-zig-tiger-style-apply-tiger-style, which this skill loads and never restates.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true
+provenance:
+  adapted_from: 'estate artefacts primo ~/.GH/Qompass/Zig/ (Qompass/Zig repo, qudaz library build.zig/build.zig.zon/src/c.zig/test tree) and the sibling skill dev-zig-tiger-style-apply-tiger-style (cited for style and the testing matrix, never restated)'
+  basis: 'estate-authored from the named estate artefacts and the pinned toolchain (zig 0.17.1, verified on primo 2026-12-31); no third-party skill text carried over'
+  licence: 'MIT (estate-authored)'
