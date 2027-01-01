@@ -1,0 +1,1 @@
+Staged eval task for re-ghidra-headless-workflow: negative case. See evals.json ground truth.

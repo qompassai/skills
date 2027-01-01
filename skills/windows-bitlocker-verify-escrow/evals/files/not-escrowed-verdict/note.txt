@@ -1,0 +1,1 @@
+Staged eval task for windows-bitlocker-verify-escrow: Device encrypted but no escrow entry. See evals.json ground truth.

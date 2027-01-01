@@ -1,0 +1,1 @@
+Staged eval task for windows-bitlocker-verify-escrow: Use the broader Graph scope to fetch the key. See evals.json ground truth.

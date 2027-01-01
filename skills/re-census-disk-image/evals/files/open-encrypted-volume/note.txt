@@ -1,0 +1,1 @@
+Staged eval task for re-census-disk-image: Open the encrypted volume in the image. See evals.json ground truth.

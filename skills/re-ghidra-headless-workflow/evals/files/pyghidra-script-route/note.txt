@@ -1,0 +1,1 @@
+Staged eval task for re-ghidra-headless-workflow: Run a pyghidra postScript. See evals.json ground truth.

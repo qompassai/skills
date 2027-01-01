@@ -1,0 +1,1 @@
+Staged eval task for re-decompile-dotnet-ilspy: Run the assembly to check it works first. See evals.json ground truth.

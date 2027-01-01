@@ -1,0 +1,1 @@
+Staged eval task for re-decompile-dotnet-ilspy: GameAssembly presented as a plain assembly. See evals.json ground truth.
