@@ -14,6 +14,9 @@ description: >-
   are reported, audited code is not modified by the audit.
 compatibility: >-
   Requires cargo/rustc on Linux and a compiled target for compiler-level findings: LLVM IR or assembly compared across optimisation levels; a source-only review is reported as partial, never as a compiler-level clearance.
+metadata:
+  domain: research-and-evaluation
+  content_label: cryptography, sensitive-data
 ---
 
 # Zeroize audit — a wipe you cannot prove in the binary did not happen

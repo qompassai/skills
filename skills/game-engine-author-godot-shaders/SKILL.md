@@ -13,6 +13,8 @@ description: >-
   instance uniform, triplanar, alpha scissor, alpha hash, wind sway,
   screen-space effect, depth reconstruction.
 license: Apache-2.0
+metadata:
+  domain: game-development
 ---
 
 # Shader Effect Recipes — project WGSL/GLSL form

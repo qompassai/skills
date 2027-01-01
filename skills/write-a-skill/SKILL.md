@@ -4,7 +4,7 @@ description: Create a new agent skill with proper structure, progressive disclos
 disable-model-invocation: true
 compatibility: Requires the estate skill tree on hatch and the fleet-skills-write spec gate at ~/workspace/custom-skills/fleet-skills-write/scripts/check_skill_spec.py, run before a drafted skill counts as done; drafting itself needs only the conversation and the target skill directory.
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Writing Skills

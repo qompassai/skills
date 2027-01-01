@@ -15,7 +15,8 @@ description: >-
 compatibility: Requires read access to the inherited environment's systems of record and a named human contact for each vendor and official the programme verifies.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: sensitive-data
   phi_handling: phi-adjacent
 ---
 

@@ -10,6 +10,7 @@ compatibility: >
   per-version delta files under references/deltas/. Built for Neovim with the user's diver
   config (lsp/z_ls, zig_fmt, dap/zig); usable by any coding agent that can invoke the toolchain.
 metadata:
+    domain: software-development
     language: zig
     lsp: zls
     formatter: zig fmt

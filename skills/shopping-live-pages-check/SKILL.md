@@ -6,6 +6,8 @@ description: >
   live interactive web session only when that read fails, is blocked, or
   does not settle the answer. Use for one-time price and stock checks and
   for setting up or running a restock or price watch.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Live Page Checks

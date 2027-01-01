@@ -8,7 +8,7 @@ metadata:
   author: Google LLC
   category: vendor-platforms
   version: 1.0.1
-  content_label: sfw
+  domain: software-development
 ---
 
 > **Estate note — provenance (not upstream content).** Reference skill vendored

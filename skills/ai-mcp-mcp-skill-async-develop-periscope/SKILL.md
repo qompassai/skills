@@ -14,7 +14,8 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the primo mirror of qompassai/periscope, the Rust toolchain, and Neovim with the user's diver config for brokered probes.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: neovim
+  language: rust, lua
 ---
 
 # Periscope — the Neovim broker MCP

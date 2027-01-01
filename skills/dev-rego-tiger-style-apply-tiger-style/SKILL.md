@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires OPA 1.x (1.21.2 on the workstation at census) for check, format, and test gates; Regal is catalogued in Diver but was not installed on the workstation at census, so its lint gate is recorded as unavailable there until installed. Built for Neovim with the user's diver config (formatters/opa_fmt; linters/regal, linters/opa_checks); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: rego
 ---
 
 # Tiger Style Rego

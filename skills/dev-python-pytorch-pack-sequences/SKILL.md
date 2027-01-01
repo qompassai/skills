@@ -4,7 +4,8 @@ description: Pack multiple short sequences into single training examples to remo
 compatibility: >
   Requires a PyTorch LLM/VLM fine-tuning stack whose attention path supports correct packing separation (position-id reset and block-diagonal attention, or the FlashAttention varlen path), plus a fixed comparison batch. Correctness is verified in fp32 against the unpacked baseline before any performance claim.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: python
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-mbridge-perf-sequence-packing` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored framework-agnostically. -->

@@ -15,7 +15,7 @@ compatibility: >
   Requires a pinned ctx7 CLI installed by an Owner-ruled act (never @latest) and network access to the Context7 hosted index; most docs commands run unauthenticated, and CONTEXT7_API_KEY comes from primo pass only.
 metadata:
   origin_lane: context7-intake-20261220
-  content_label: sfw
+  domain: context7
   phi_handling: none
   source: upstash/context7 @ c06841ef69327d3007203e249266ce7597d96f79, skills/context7-cli/ (MIT)
 ---

@@ -6,6 +6,9 @@ description: >
   explicit request. Use when a live read is impossible, when checking sync
   coverage or freshness, or when the user asks to remove locally stored
   contacts or calendar data.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Local Device Data

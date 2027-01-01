@@ -24,7 +24,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
-  content_label: sfw
+  domain: reverse-engineering
 ---
 
 # Fathom Dynamic Census — the core-first gdb lane

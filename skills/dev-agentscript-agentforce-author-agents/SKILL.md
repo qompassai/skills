@@ -4,7 +4,9 @@ description: >-
   Author and test Salesforce Agentforce agents written in AgentScript (.agent files) from the terminal and the Owner's Neovim: structure an agent as topics, actions, and variables; keep the script in an SFDX project's aiAuthoringBundles; preview conversations with `sf agent preview`; deploy and iterate against a Trailhead Playground or Agentforce dev org. Use when the user asks to "write an agent", "edit this .agent file", "add a topic/action to the agent", "test the agent", or is working Agentforce/Agentblazer modules that involve AgentScript. Companion to salesforce-org-run-workflows (org/deploy plumbing) and dev-apex-tiger-style-apply-tiger-style (Apex actions).
 compatibility: Requires the Salesforce CLI (`sf`) with the agent plugin surface, an SFDX project holding the agent under aiAuthoringBundles, and a Trailhead Playground or Agentforce dev org for preview and deploy; org-side acts run only against the org the Owner names.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: agentscript
+  content_label: privileged-ops
 ---
 # AgentScript development
 

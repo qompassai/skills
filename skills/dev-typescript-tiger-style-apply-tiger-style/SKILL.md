@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires Node.js (or Deno) with typescript-language-server (ts_ls against the 6.x API, or TypeScript 7's bundled native language server; deno_ls for Deno), biome, and a Node DAP adapter for full LSP, formatting, and debugging. Built for Neovim with the user's diver config (lsp/ts_ls, formatters/biome, lua/dap/node); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: typescript
     lsp: ts_ls
     formatter: biome

@@ -5,6 +5,9 @@ description: >
   against the user's goals, using comparable data from their devices and apps.
   Use for fitness trends, sleep and recovery patterns, workout history, weight
   and body composition, and explaining changes between periods.
+metadata:
+  domain: research-and-evaluation
+  content_label: sensitive-data
 ---
 
 # Fitness Tracking

@@ -18,7 +18,9 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the primo mirror or a fresh clone of qompassai/bacchetta and the Rust toolchain; device actions run only through the server's operator-approval gate.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: infrastructure
+  language: rust
+  content_label: sensitive-data, privileged-ops
   phi_handling: phi-adjacent
 ---
 

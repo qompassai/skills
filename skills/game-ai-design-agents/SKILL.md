@@ -3,7 +3,7 @@ name: game-ai-design-agents
 license: Apache-2.0
 description: Design and build simulated enemy/NPC agents for estate titles — pick FSM, hierarchical FSM, behaviour tree, utility scoring or GOAP by fit; one perception pass writing blackboard facts; A* or flow fields on the coarsest graph that works; priority-truncated steering — all re-implemented in Rust on the estate seeded fixed-step core. Use when choosing a decision model, building or debugging agent perception, steering or pathfinding, or diagnosing agents that get stuck, oscillate, or see through walls. Simulated agents only — timeline actor direction under the frozen-spec discipline (D-1397) is a different system.
 metadata:
-  content_label: sfw
+  domain: game-development
 ---
 
 # Game AI — simulated agents (estate)

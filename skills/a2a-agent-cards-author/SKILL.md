@@ -13,7 +13,7 @@ description: >-
 license: Apache-2.0
 allowed-tools: Read Grep Glob Bash Write Edit
 metadata:
-  content_label: sfw
+  domain: infrastructure
 ---
 
 # Agent Cards — authoring the fleet's capability manifests

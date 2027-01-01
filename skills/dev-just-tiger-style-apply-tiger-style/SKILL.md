@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires just (guide target: 1.58) and just-lsp for LSP support. Built for Neovim with the user's diver config (lsp/just_ls.lua; formatters/just_fmt.lua runs `just --fmt --unstable --justfile -` over stdin); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: just
 ---
 
 # Tiger Style Just

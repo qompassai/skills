@@ -2,6 +2,8 @@
 name: nanolize-freeze-run
 description: "Run a nano-freeze/1 rewrite: a repository rewritten from scratch into a compact implementation whose selected behavior is proven against checks frozen on the original, under a deterministic verifier neither the author nor the test designer can move. Covers the capability census and user feature selection, check strengthening with the per-capability knock-out census, the hash-bound freeze, blind author / blind test-designer roles, sentinel-pair verification with the paper's three-status delivery, and the refusal gates R-1 to R-7. Use when asked to nanolize a repo, shrink or rewrite a codebase while preserving behavior, freeze behavior checks before a rewrite, run a knock-out census on a test suite, or design a verified-compact rewrite of a project tree."
 compatibility: Requires python3 (standard library only) for the scripts in scripts/ and a git checkout of the repository under rewrite with its checks runnable; a repo whose checks cannot run on the original cannot be frozen and the run refuses at the census.
+metadata:
+  domain: software-development
 ---
 
 # Nanolize Run — verified-compact rewrites under nano-freeze/1

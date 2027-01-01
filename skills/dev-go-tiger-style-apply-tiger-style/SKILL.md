@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires the Go toolchain with gopls, gofmt/goimports, and delve (dlv) for full LSP, formatting, and DAP support. Built for Neovim with the user's diver config (lsp/gopls, formatters/gofmt, lua/dap/go); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: go
     lsp: gopls
     formatter: gofmt

@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: >
   Requires Python 3 with ruff (LSP), ruff-format, and debugpy for full LSP, formatting, and DAP support. Built for Neovim with the user's diver config (lsp/ruff, formatters/ruff, lua/dap/python); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: python
     lsp: ruff
     formatter: ruff

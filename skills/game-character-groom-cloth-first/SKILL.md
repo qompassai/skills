@@ -2,6 +2,8 @@
 name: game-character-groom-cloth-first
 description: Groom discipline (scalp→guides→clumps→baked hair cards) and cloth-first costume construction (2D pattern→sew→simulate→skin) for project characters, Blender local route. Proven end-to-end on Sadie in industry-methods pass 9 (2026-12-04). Use when building hair as a groom, baking hair cards, or drafting/sewing/simulating a garment instead of modelling it.
 compatibility: Requires the official project Blender build on workstation (5.3.0) run through workstation-ssh, with the bundled Blender Python scripts (groom_build.py, cloth_build.py, census_render.py, verify_controls.py) beside this file; the PATH/Arch build is never used.
+metadata:
+  domain: art-and-media
 ---
 
 # Groom + Cloth-First (project adaptation of the industry methods)

@@ -20,7 +20,8 @@ compatibility: >-
   Requires cargo/rustc with iced pinned at =0.14.0 in the surface crate only, on Linux or Windows; headless tests drive update directly and through the iced_test Simulator — no display or GPU required.
 metadata:
   origin_lane: rust-framework-templates-w3-iced-20261213
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Iced — the estate desktop-app shape (core/surface, headless-tested)

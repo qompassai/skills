@@ -5,6 +5,9 @@ description: >
   items and the recap, email or tasks the user wants. Use when the user asks
   for a meeting recap, follow-up, summary, action items or decisions from a
   named meeting.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data
 ---
 
 # Meeting Follow-Up

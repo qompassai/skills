@@ -11,6 +11,9 @@ description: >-
   version and control hashes. Trigger keywords: gguf-radar, GGUF
   scan, intake gate, quarantine, sanitize, scan --no-color.
 compatibility: Requires the project install of record on primo — /opt/gguf-radar/bin/gguf-radar v0.1.4 with its specs tree at /opt/gguf-radar/specs/; a host without the /opt install has no scanner of record, and GGUF intake there fails closed.
+metadata:
+  domain: research-and-evaluation
+  content_label: privileged-ops
 ---
 
 # gguf-radar — GGUF intake scanner (installed)

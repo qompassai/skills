@@ -14,7 +14,7 @@ description: >-
   skill in `checker/` (see below).
 compatibility: Requires the bundled checker crate in checker/ (zero-dependency Rust, edition 2024) built with a Rust toolchain, and the surface's design lock as its baseline input.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Design Drift Check

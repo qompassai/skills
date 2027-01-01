@@ -4,7 +4,8 @@ description: Use CPU offloading (optimizer state, parameters, activations) to fi
 compatibility: >
   Requires PyTorch with CUDA and host RAM for the offloaded state (pinned host memory for async copies). Written for primo's two GPUs — the 46 GiB A6000 (torch cuda:0 under default order) and the 8 GB 4070 — select devices by name or UUID, never by nvidia-smi index. Validation runs over at least 50 steps.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: python
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-mbridge-perf-cpu-offloading` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored framework-agnostically (the source is Megatron-Bridge-specific). -->

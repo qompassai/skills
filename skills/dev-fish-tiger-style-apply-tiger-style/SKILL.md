@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires fish 4 (reference: 4.9.3) with fish_indent, and fish-lsp for LSP support. Built for Neovim with the user's diver config (lsp/fish_ls.lua, formatters/fish_indent.lua, linters/fish.lua); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: fish
 ---
 
 # Tiger Style Fish

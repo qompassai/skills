@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires ron-lsp (cargo install ron-lsp) for LSP support and a Rust toolchain with the ron crate (0.12) and serde for loader work. Built for Neovim with the user's diver config (lsp/ron_ls); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: ron
 ---
 
 # Tiger Style RON

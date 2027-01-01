@@ -8,6 +8,8 @@ description: >-
   look for a scene, beat, or render.
 license: MIT
 compatibility: Requires python3 (standard library only) for the bundled lookup tool scripts/style_recipes.py; no network, paid service, or third-party package is used by the find, show, code, extract, sample, or validate routes.
+metadata:
+  domain: art-and-media
 ---
 
 # Style Recipes — the project look library

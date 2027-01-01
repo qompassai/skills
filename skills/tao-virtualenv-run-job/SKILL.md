@@ -2,6 +2,10 @@
 name: tao-virtualenv-run-job
 description: Run a Python job locally in a plain virtualenv — no Docker — with durable on-disk job state and a cancellation that is guaranteed to kill the right process. Use for project Python jobs (training scripts, batch transforms, eval runs) that need supervision, status, and a safe stop.
 compatibility: Requires a POSIX host with python3 and a plain virtualenv for the job, pidfd support for the cancellation discipline where available, and — for primo GPU jobs — the primo broker's resource-claim and headroom rules satisfied before launch; no container runtime is required or used.
+metadata:
+  domain: infrastructure
+  language: python
+  content_label: privileged-ops
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-run-on-virtualenv` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored; the pattern fits the workstation, where the project runs jobs directly rather than in containers. -->

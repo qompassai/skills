@@ -2,6 +2,8 @@
 name: mojo-python-interop
 description: Aids in writing Mojo code that interoperates with Python using current syntax and conventions. Use this skill in addition to mojo-syntax when writing Mojo code that interacts with Python, calls Python libraries from Mojo, or exposes Mojo types/functions to Python. Also use when the user wants to build Python extension modules in Mojo, wrap Mojo structs for Python consumption, or convert between Python and Mojo types.
 metadata:
+  domain: software-development
+  language: mojo, python
 compatibility: Requires a current Mojo toolchain and a Python interpreter with the libraries the interop code calls; extension-module work additionally needs the Python development headers of the target interpreter, and untested interop code is a draft, never a verified claim.
 ---
 

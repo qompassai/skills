@@ -2,6 +2,8 @@
 name: game-source-fetch-kenney-kits
 description: "Source Kenney game-asset kits (kenney.nl — 2D sprites, 3D kits, UI, audio) with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and a kit becomes usable only when kenney_fetch.py confirms the CC0 assertion on that kit's OWN page, downloads that one kit through the site's own free-download flow, cross-checks the zip's bundled licence file, and writes a per-item terms ledger entry with the SHA-256. Use when the user wants coherent shippable kits for build-ahead trial titles ~/app or meister example content. Kenney also hosts/sells non-CC0 content (the paid All-in-1 bundle, the Kenney logo) — never ship, download into a title tree, or catalogue a kit on the site-wide CC0 position alone."
 compatibility: Requires python3 (stdlib only) and network access to kenney.nl for the search and fetch scripts in scripts/; downloads run one kit at a time through the site's own free-download flow — the paid All-in-1 bundle and kenney.itch.io are out of scope.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Kenney Sourcing — search-plus-verification for CC0 game kits

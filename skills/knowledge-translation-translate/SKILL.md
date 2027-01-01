@@ -4,6 +4,9 @@ description: >
   Translate text, documents, and transcripts for the intended reader
   while preserving meaning, terminology, and usable formatting. Use for
   translation, localization wording, glossaries, and regional variants.
+metadata:
+  domain: writing
+  content_label: sensitive-data
 ---
 
 # Translation

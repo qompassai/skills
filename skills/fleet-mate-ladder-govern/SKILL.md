@@ -21,6 +21,7 @@ compatibility: >
 metadata:
     project: mate
     surface: primo-focus-registry
+  domain: governance
 allowed-tools: Read Edit Bash
 ---
 

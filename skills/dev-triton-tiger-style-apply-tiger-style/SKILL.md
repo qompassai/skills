@@ -18,6 +18,9 @@ license: Apache-2.0
 compatibility: >
   Requires PyTorch with a bundled Triton (on the workstation: torch 2.15.0 + triton 3.9.0, verified 2026-11-26) and an NVIDIA GPU. Triton and torch versions move together — a torch upgrade is a Triton upgrade and reruns the parity suite. Editing follows the Python guide's pairing (ruff, ruff-format, debugpy) in the user's diver config; kernel code has no LSP/DAP pairing and is gated by tests, not by the editor. Usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: triton
 ---
 
 # Tiger Style Triton

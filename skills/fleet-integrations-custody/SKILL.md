@@ -14,6 +14,8 @@ description: >-
 metadata:
   origin_lane: qompassai
   phi_handling: phi-adjacent
+  domain: infrastructure
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Integration API Custody — Module 07

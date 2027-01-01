@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires PHP 8.4+ with intelephense (LSP), php-cs-fixer or Laravel Pint (formatting), Xdebug + php-debug adapter (DAP), and PHPStan 2.3 (level: max) or Psalm 6.19 (errorLevel 1) (static analysis; one analyser per project). Current stable line is PHP 8.5. Built for Neovim with the user's diver config (lsp/intelephense_ls, formatters/phpcsfixer, lua/dap/php); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: php
 ---
 
 # Tiger Style PHP

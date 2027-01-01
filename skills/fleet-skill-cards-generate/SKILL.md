@@ -2,7 +2,7 @@
 name: fleet-skill-cards-generate
 description: Generate or refresh the governance card for an estate skill from its actual source files — what it does, owner, licence, dependencies, limitations, risks — through a discover, render, validate pipeline. Use when a skill directory exists and its card is missing or stale.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `skill-card-generator` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Pipeline re-authored to estate card formats (see local_agent_cards / local_boundary_card / local_pattern_cards). -->

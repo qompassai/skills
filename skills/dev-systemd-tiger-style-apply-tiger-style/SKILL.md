@@ -6,6 +6,8 @@ license: Apache-2.0
 compatibility: >
   Requires a systemd-managed Linux host. The target's own version and man pages are the authority for directive availability: upstream current is 262, deployed versions vary widely by distribution, so verify with systemctl --version and man systemd.exec on the target before relying on a directive. Gates use systemd-analyze (verify + security). Built for Neovim with the user's diver config (lsp/systemd_ls); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: infrastructure
 ---
 
 # Tiger Style systemd

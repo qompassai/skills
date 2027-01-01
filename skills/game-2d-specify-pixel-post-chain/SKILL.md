@@ -13,7 +13,7 @@ description: >-
   haze, wet-floor shimmer, dithered fog, or wants a scene's post effects
   written down as a record instead of tuned live in a renderer.
 metadata:
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Pixel Post Chain

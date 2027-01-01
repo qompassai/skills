@@ -17,6 +17,8 @@ description: >-
   spine skeleton, SPN-READ, selftest, census 249/253, spina mcp,
   tools-list, skeleton-tree.
 compatibility: Requires primo — the /opt/spina install of record (the current spina binary, not the stale spine-transcode name beside it) built from qompassai/spina; transcode, census, and verify claims are made only from that install's live surface (tools-list and card) on primo.
+metadata:
+  domain: spina
 ---
 
 # Spina — Spine transcoder (installed)

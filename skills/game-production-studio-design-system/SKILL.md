@@ -1,6 +1,8 @@
 ---
 name: game-production-studio-design-system
 description: Author or revise a Game Design Document (GDD) for one game system in the studio pipeline's systems-design phase. Builds the systems map first (every system, its dependencies, the pillar it serves), then writes the per-system GDD in required sections and checks alignment against the pillars. Use when the user asks to design a system, write or extend a GDD, map the game's systems, or propagate a design change across systems. Do NOT use for the concept or pillars themselves (game-production-studio-brainstorm) or for breaking an approved GDD into work (game-production-studio-create-epics).
+metadata:
+  domain: game-development
 ---
 
 # Studio Design System — GDD authoring

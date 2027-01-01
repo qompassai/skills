@@ -18,7 +18,7 @@ description: >-
 license: Apache-2.0
 compatibility: Requires an estate MCP server under audit or authoring, with each tool's handler source available — a profile is derived from the handler, never from the tool's name or description alone.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # MCP Tool Annotations — the profiling method

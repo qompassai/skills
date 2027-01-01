@@ -20,6 +20,7 @@ metadata:
     maturity: unrated
   origin_lane: animation-gap-g6-20261211
   category: animation-motion
+  domain: art-and-media
 ---
 
 # Springs Authoring — the aux-chain runtime discipline

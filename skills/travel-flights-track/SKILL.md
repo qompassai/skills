@@ -5,6 +5,9 @@ description: >
   cancellation, and fare changes worth acting on. Use for flight status,
   delay and connection risk, gate changes, pre-flight notices, online check-in,
   disruption compensation checks, and stopping a trip watch.
+metadata:
+  domain: research-and-evaluation
+  content_label: sensitive-data
 ---
 
 # Flight Tracking

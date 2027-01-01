@@ -19,6 +19,7 @@ license: Apache-2.0
 compatibility: >
   Requires Godot 4 (reference build 4.7.2) with its editor language server for LSP and DAP support; gdformat/gdlint from the godot-gdscript-toolkit are the catalogued formatter and linter where installed. Built for Neovim with the user's diver config (lsp/gdscript_ls.lua, formatters/gdformat.lua, linters/gdlint.lua, lua/dap/godot.lua); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
+    domain: software-development
     language: gdscript
     lsp: gdscript
     formatter: gdformat

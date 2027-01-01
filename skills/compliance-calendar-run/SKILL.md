@@ -12,7 +12,8 @@ description: >-
 compatibility: Requires the organisation's obligation sources (law, contracts, funder terms, policy) and the bacchetta MCP calendar instance for the tool-read leg at quarterly review.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data
   phi_handling: phi-adjacent
 ---
 

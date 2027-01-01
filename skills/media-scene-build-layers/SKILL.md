@@ -16,6 +16,8 @@ description: >-
   camera move, or relighting. Trigger keywords: depth-mapped layers,
   image-to-scene, 2.5D projection, registered passes, disocclusion,
   camera projection, relight layers.
+metadata:
+  domain: art-and-media
 ---
 
 # Depth-Mapped Layers — a still, registered, becomes a scene

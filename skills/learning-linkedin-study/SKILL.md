@@ -12,6 +12,7 @@ description: >-
   or wants to resume a LinkedIn Learning track. Pairs with goal and
   certification workflows (e.g. Salesforce cert prep).
 metadata:
+  domain: teaching-and-learning
 ---
 
 

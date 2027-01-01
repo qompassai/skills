@@ -11,7 +11,9 @@ description: >-
 compatibility: Requires Cheat Engine 7.6+ with ce_mcp_bridge.lua loaded, and the Python MCP server (mcp_cheatengine.py, FastMCP) — the Windows named pipe \\.\pipe\CE_MCP_Bridge_v99 needs pywin32 on Windows; from another host the TCP relay (ce_tcp_relay.py) carries the bridge instead.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: memory-analysis
+  content_label: privileged-ops
 ---
 
 # Cheat Engine MCP bridge — agent-driven memory analysis

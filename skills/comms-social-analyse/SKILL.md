@@ -9,7 +9,7 @@ description: >
 compatibility: Requires a social analytics service binding for performance questions on accounts the user owns or manages; writing help (captions, hashtags) needs no analytics binding.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: research-and-evaluation
   adapted_from: "platform-bundled skill 'social-content-performance', method-only, 2026-12-17"
 ---
 

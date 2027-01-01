@@ -18,7 +18,9 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
+  content_label: cryptography
   covers_tools:
     - convert_unreal_cooked_spec
     - extract_iostore_chunks

@@ -3,7 +3,7 @@ name: game-3d-voxel-apply-tiger-style
 description: "Write or review voxel data and tooling in the Owner's Tiger Style: safety-first voxel standard with explicit asset contracts, palette discipline, deterministic meshing, and bounded chunk work. Use when writing, regenerating, refactoring, or reviewing voxel work — especially MagicaVoxel .vox interchange, Goxel authoring, chunk storage and meshing (naive, face-culled, greedy), SVO/octree structures, and Bevy voxel pipelines for games and lumen. Toolchain pairing: Goxel 0.15.1 (verified installed on primo) as the open authoring tool, MagicaVoxel as the format's reference editor (freeware, Windows/macOS; not installed on primo), meshing and runtime code in Rust per dev-rust-tiger-style-apply-tiger-style; no voxel LSP, formatter, or DAP is catalogued in diver. See references/TIGER_STYLE_VOXEL.md for the full guide."
 compatibility: Requires Goxel 0.15.1 (installed on primo) as the open authoring tool for .vox work; MagicaVoxel is the format's reference editor only (Windows/macOS, not installed on primo — the Wine route is unverified and not relied on); meshing and runtime code is Rust.
 metadata:
-  content_label: sfw
+  domain: game-development
 ---
 
 # Tiger Style Voxel

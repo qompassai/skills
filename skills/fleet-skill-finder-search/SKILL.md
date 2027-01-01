@@ -11,6 +11,7 @@ description: >-
   area and a skill might already cover it, or when asked "is there a
   skill for X" in an NVIDIA domain.
 metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nvidia-skill-finder` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43), licences CC-BY-4.0 AND Apache-2.0. Re-authored in project form with a defining inversion: the source skill searches NVIDIA's live catalog and installs matches (approval-gated `npx skills add`); this project version searches LOCAL corpora only and RECOMMENDS ONLY — no install path, no `npx` invocation, no live-catalog fetch, no automatic adaptation. user-directed adaptation (ruling 2026-12-17 15:27 PT); the review's original verdict on the vendor skill was SKIP (installer front-end), recorded in LANDING.md. -->

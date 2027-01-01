@@ -17,6 +17,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
+  domain: infrastructure
 ---
 
 # Vongola — gateway operator instrumentation

@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires Typst 0.15+ (verified against Typst 0.15.1, typstyle 0.15.2, and typstfmt 0.2.9 on the reference machine, 2026-10-17) with tinymist available for full LSP support. Built for Neovim with the user's diver config (lsp/tinymist_ls, formatters/typstyle with --column 100, formatters/typstfmt); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: typst
 ---
 
 # Tiger Style Typst

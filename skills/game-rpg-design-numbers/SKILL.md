@@ -4,6 +4,7 @@ license: Apache-2.0
 description: RPG systems design for project titles — stats and derived values, XP and level curves, damage formulas, economy sources and sinks, loot tables — expressed as data shapes bound to project content formats and checked by a balance check implemented in Rust. Use when designing or auditing RPG numbers, when a curve or formula needs a stated shape, or when play balance is argued from impressions. Every default number is labelled an unmeasured starting point until project play data replaces it.
 compatibility: Requires a Rust toolchain for the balance check and the title's shipped content data in project content formats; design records and data shapes live in the title's own tree.
 metadata:
+  domain: game-development
 ---
 
 # RPG design — numbers as data (project)

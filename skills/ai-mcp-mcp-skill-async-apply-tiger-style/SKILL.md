@@ -3,7 +3,7 @@ name: ai-mcp-mcp-skill-async-apply-tiger-style
 description: "Write or review MCP servers and tools in the Owner's Tiger Style: safety-first MCP standard with bounded tool surfaces, complete schemas, annotations from birth, and explicit error, timeout, and security contracts. Use when writing, regenerating, refactoring, or reviewing MCP servers — tool counts, tool schemas, annotations, error contracts — for any estate MCP (ardor, atelier, bloch, broadside, eigenstyle, fathom, lovense, lumen, lupin, neemu, periscope, phaedrus, phlow, seahawk, slipway, theodolite, torogao, torori). Trigger keywords: MCP, Model Context Protocol, tools/list, inputSchema, outputSchema, tool annotations, readOnlyHint, MCP Inspector, trigger-scoped loading, default profile, token budget, metadata diet, EFLO. See references/TIGER_STYLE_MCP.md for the full guide."
 allowed-tools: Read Grep Glob Bash Write Edit
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Tiger Style MCP

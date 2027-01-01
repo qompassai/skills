@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires an SFDX project (sfdx-project.json) with the Salesforce CLI (sf) and Salesforce Code Analyzer for scanning, deploying, and running org-side tests; there is no local Visualforce runtime - execution, limits, and tests are all org-side. Editor support via the user's diver config (lsp/visualforce_ls, filetype visualforce, embedded CSS/JavaScript enabled) with the server supplied by the Salesforce editor tooling; usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: visualforce
 ---
 
 # Tiger Style Visualforce

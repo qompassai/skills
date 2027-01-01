@@ -1,6 +1,9 @@
 ---
 name: dev-wgsl-tiger-style-apply-tiger-style
 description: "Write or review WGSL shaders in the user's Tiger Style: safety-first shader standard with explicit contracts, backend portability (Vulkan/Metal/D3D12/GLES3), uniform alignment discipline, and Bevy integration. Use when writing, regenerating, refactoring, or reviewing WGSL — especially Bevy custom materials, visual effects, and shader portability work. See references/TIGER_STYLE_WGSL.md for the full guide."
+metadata:
+  domain: software-development
+  language: wgsl
 ---
 
 # Tiger Style WGSL

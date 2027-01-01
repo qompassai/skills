@@ -24,6 +24,9 @@ compatibility: >
   and Neovim with the user's diver config (lsp/glslana_ls.lua); usable by
   any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: glsl
 ---
 
 # Tiger Style GLSL

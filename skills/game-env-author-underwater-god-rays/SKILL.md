@@ -11,6 +11,8 @@ description: >-
   schools of fish, or any scene where light must come down through
   water. Trigger keywords: underwater god rays, light shafts, caustics,
   sun through water, volumetric beams, dapple.
+metadata:
+  domain: art-and-media
 ---
 
 # Underwater God Rays — one swell field, marched along the ray

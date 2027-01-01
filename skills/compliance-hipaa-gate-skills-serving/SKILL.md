@@ -15,7 +15,8 @@ description: >
 compatibility: Requires the gunsmith serving tree, the HIPAA determination of record, and the vendor's current eligibility documentation re-derived at gate time.
 metadata:
   origin_lane: gunsmith-hipaa-20261220
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: sensitive-data
   phi_handling: phi-adjacent
   determination: hatch ~/workspace/gunsmith-hipaa-20261220/DETERMINATION.md (§§4-6); risk register hatch ~/workspace/gunsmith-hipaa-20261220/RISK-REGISTER.md
 ---

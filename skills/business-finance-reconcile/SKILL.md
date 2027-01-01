@@ -8,7 +8,8 @@ description: >
 compatibility: Requires an accounting ledger binding for book work on one named company; the payment processor and bank bindings are optional corroborating sources.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
   adapted_from: "platform-bundled skill 'business-finance', method-only, 2026-12-17"
 ---
 

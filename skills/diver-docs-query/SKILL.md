@@ -1,6 +1,8 @@
 ---
 name: diver-docs-query
 description: Query versioned language-reference metadata instead of curling docs. Use before fetching any language documentation, stdlib reference, or syntax guide — the local store is version-accurate and costs no network.
+metadata:
+  domain: diver-docs
 ---
 
 # diver-docs

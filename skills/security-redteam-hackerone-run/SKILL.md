@@ -13,6 +13,9 @@ description: >-
   disclosed reports, programme scope, duplicate check, bounty
   programme report draft.
 compatibility: Requires buccaneer's hackerone-mcp on primo (the project MCP server of record for HackerOne) and, for the keyed surface, the HackerOne API pair held in primo's password store; with the GPG agent locked the keyed surface is unavailable and only the keyless surface runs.
+metadata:
+  domain: research-and-evaluation
+  content_label: sensitive-data
 ---
 
 # HackerOne redteam workflow — scope, dedup, draft

@@ -4,7 +4,8 @@ description: "Upload and manage LuaRocks packages on luarocks.org using the Owne
 compatibility: >
   Requires the custom.luarocks connector with the Owner's stored API key (never a raw key in chat, an env var, or a file), LuaRocks on primo for the pre-upload gate and luarocks pack, authenticated requests to luarocks.org only, and bin/upload.py for the moonrocks two-step upload.
 metadata:
-  content_label: sfw
+  domain: publishing
+  content_label: sensitive-data, privileged-ops
 ---
 
 # LuaRocks

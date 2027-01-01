@@ -7,7 +7,8 @@ description: >
 compatibility: Requires a storefront system binding for the one named store; the payment processor, print-on-demand and digital storefront bindings are optional per operation.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
   adapted_from: "platform-bundled skill 'store-operations', method-only, 2026-12-17"
 ---
 

@@ -7,6 +7,8 @@ description: >
   reference photos with provenance intact. Use for image search, stock
   photo lookup, and reference photo requests. Never for identifying a
   person from a supplied photograph.
+metadata:
+  domain: business-ops
 ---
 
 # Image Search

@@ -17,6 +17,9 @@ description: >-
   cdylib, bindings.
 compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins uniffi =0.33.0, builds as a cdylib, and generates bindings through the documented uniffi-bindgen library-mode route, with Python the language of record.
+metadata:
+  domain: software-development
+  language: rust, python
 ---
 
 # UniFFI — the project bindings shape (core/surface, proc-macro route)

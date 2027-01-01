@@ -4,7 +4,7 @@ description: >-
   Direct 2D character performance so a sprite reads as a living actor instead of a sliding cutout: three motion layers running at once — primary (what the body is doing), secondary (what drags behind: antennae, hair, held items), and ambient (breathing, blinking, weight shifts) — from timing and layered transform math over existing sprites, with no new art.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 

@@ -23,12 +23,12 @@ compatibility: >
   release digest; slangc -v prints 2026.18.3 (no --version flag in this build). Not on PATH
   — invoke by full path. Built for Neovim with the Owner's diver config (lsp/slangd_ls).
 metadata:
+    domain: software-development
     language: slang
     lsp: slangd
     formatter: clang-format
     dap: not-configured
     scip_indexer: not-configured
-    content_label: sfw
 allowed-tools: Read Edit Bash
 ---
 

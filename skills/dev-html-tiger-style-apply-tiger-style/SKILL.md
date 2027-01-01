@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires the Nu Html Checker (vnu.jar, Java 17+, or the prebuilt vnu binary) for the validation gate, superhtml for strict checking and formatting, and vscode-html-language-server for full LSP support. Built for Neovim with the user's diver config (lsp/html_ls, lsp/superhtml_ls, lsp/htmlhint_ls, formatters/superhtml, lua/dap/firefox); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: html
 ---
 
 # Tiger Style HTML

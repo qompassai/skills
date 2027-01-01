@@ -21,6 +21,8 @@ description: >-
 compatibility: Requires the broadside MCP server (version 0.2.0, registry identity ai.qompass/broadside) and the qompass.ai dist tree it builds; deploys additionally require the per-call user confirmation of record.
 metadata:
   origin_lane: qompass
+  domain: infrastructure
+  content_label: cryptography, privileged-ops
 ---
 
 # Broadside — build, verify, deploy qompass.ai, on receipts

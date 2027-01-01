@@ -20,6 +20,8 @@ description: >-
 compatibility: Requires ghostd 0.1.0 (registry identity ai.qompass/ghost) on the Ghost mail host, MCP over stdio, modern era only.
 metadata:
   origin_lane: qompass
+  domain: infrastructure
+  content_label: cryptography, sensitive-data, privileged-ops
 ---
 
 # Ghost — observe freely, act under the guard

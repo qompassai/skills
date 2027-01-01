@@ -14,7 +14,8 @@ compatibility: >
   Requires Neovim on the 0.14-dev line (the estate runs v0.14.0-dev; the documented surface taught is the cumulative 0.11-0.13 line), Lua 5.1 via LuaJIT, a config home with init.lua at stdpath('config') and modules under lua/, and headless nvim (-l / --headless) for testing. LuaLS annotations follow the LuaCATS companion skill.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: neovim
+  language: lua
 ---
 
 # Neovim Lua — the 0.14-dev surface, taught honestly

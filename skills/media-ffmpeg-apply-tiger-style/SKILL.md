@@ -24,6 +24,8 @@ compatibility: >
   22-26 and references/scripts/ adapt disciplines from kajisho5/ffmpeg-skill (MIT; see
   references/UPSTREAM.md).
 allowed-tools: Read Edit Bash
+metadata:
+  domain: ffmpeg
 ---
 
 # Tiger Style FFmpeg

@@ -2,6 +2,7 @@
 name: media-manga-produce-pages
 description: Produce manga/doujin pages with the project's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai on primo; identity anchored on the admitted keeper — img2img from keeper crops for close-ups, identity-prompt + fixed seeds for wides) and a PIL composition engine (RTL/LTR layout, focal cover-crops, procedural screentone, balloons + lettering) that renders a finished page with no hand steps and byte-identical re-runs. Trigger when the user asks for a manga page, doujin page, comic page, or a paginated sequence for an project character.
 metadata:
+  domain: art-and-media
 compatibility: Requires primo for panel-art generation (wai txt2img as the origination route, with the admitted keeper present for img2img close-ups) and python3 with Pillow for the composition engine; the page spec is the artefact of record and renders byte-identically wherever the engine runs.
 ---
 

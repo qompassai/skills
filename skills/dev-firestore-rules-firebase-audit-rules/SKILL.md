@@ -5,7 +5,8 @@ description: >-
 metadata:
   author: Google LLC
   category: security-compliance
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: offensive-security
 ---
 
 > **Estate note — provenance (not upstream content).** Reference skill vendored

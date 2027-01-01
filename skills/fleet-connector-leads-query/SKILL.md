@@ -4,7 +4,7 @@ description: "Amendment to the custom_connector_setup skill: when sourcing a ser
 compatibility: >
   Requires python3 and network access to fetch db/resources.json live from the marcelscruz/public-apis repository on every run; the index is never ingested or vendored.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Public-APIs lead source — amendment to Custom Connectors and MCPs

@@ -1,6 +1,8 @@
 ---
 name: research-signal-diff
 description: "Diff the user's own corpus on a topic against a named expert's public work on the same topic: exact verbatim expert quotes with source links, the user's corresponding practice quoted from their own files, and at least one concrete named gap presented as an adopt, adapt, or reject decision item. Use when the user asks to compare their thinking, decisions, code, writing, or gate reports against an expert's published position, or says 'signal from expert', 'diff me against', or 'what would X say about my approach'. A run that finds no gap is a failed run, never a compliment."
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Signal from Expert

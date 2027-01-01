@@ -2,6 +2,8 @@
 name: game-scene-build-dream-transitions
 description: >-
   Move between scenes like a dream: particle-bloom opens, cross-dissolves through light or particle wash, iris wipes, match-cuts on motion peaks, and 2D-to-3D (or art-shift) dream transitions. Trigger when the user wants scene changes — level transitions, dream sequences, menu-to-game — that feel crafted instead of a hard cut.
+metadata:
+  domain: art-and-media
 ---
 
 # Dream Transitions

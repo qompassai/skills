@@ -22,7 +22,8 @@ compatibility: >-
   Requires cargo/rustc with gpui/gpui_platform pinned at =0.3.0 in the GPUI surface crate and ratatui for the TUI surface, on Linux or Windows; both surfaces are exercised headlessly (TestAppContext, TestBackend).
 metadata:
   origin_lane: gpui-template-verifier-20261215
-  content_label: sfw
+  domain: software-development
+  language: rust
 license: Apache-2.0
 ---
 

@@ -4,7 +4,8 @@ description: 'Debug any Lua work with Moonwalk (the Owner''s Lua DAP debugger) i
 compatibility: >
   Requires Moonwalk (the Owner's Lua DAP debugger): its adapter binary at ~/workspace/repos/moonwalk/publish/bin/moonwalk, the harness tree at ~/workspace/moonwalk-live/, a refreshed diver clone, and a Neovim nightly binary resolved before the session — the former tools/neovim-nightly install under the workspace is gone from hatch, so a session stops until a nightly is named. Standalone lua/luac is syntax only.
 metadata:
-  content_label: sfw
+  domain: moonwalk
+  language: lua
 ---
 
 # Moonwalk Debug

@@ -5,7 +5,9 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protection-analysis
+  content_label: cryptography
   covers_tools:
     - census_il2cpp_crypto
     - decrypt_blob_set

@@ -3,7 +3,7 @@ name: grill-me
 description: A relentless interview to sharpen a plan or design.
 disable-model-invocation: true
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 Call the Skill tool with "grilling".

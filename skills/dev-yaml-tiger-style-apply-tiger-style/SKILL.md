@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires YAML 1.2 tooling: yaml-language-server for LSP, a pinned formatter (yamlfmt, or prettier where that is the project's stack), and yamllint for linting. No DAP applies: YAML is data, and debugging happens in the program that consumes the document. Built for Neovim with the user's diver config (lsp/yaml_ls, formatters/yamlfmt, linters/yamllint); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: yaml
 ---
 
 # Tiger Style YAML

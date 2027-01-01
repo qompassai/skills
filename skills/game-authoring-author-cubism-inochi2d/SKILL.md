@@ -22,6 +22,7 @@ metadata:
     maturity: unrated
 
   origin_lane: extraction-creation-skills
+  domain: art-and-media
 ---
 
 # Cubism / Inochi2D Authoring — parts, deformers, parameters, physics

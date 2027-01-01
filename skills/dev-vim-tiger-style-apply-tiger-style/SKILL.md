@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires Vim 9.2 for the Vim9 dialect (verified: Vim 9.2, patches 1-1178, and vint 0.3.21 on the reference machine, 2026-10-17) and vim-language-server for LSP support where installed. Neovim (0.13 on the reference machine) loads the legacy dialect only. Built for Neovim with the user's diver config (lsp/vim_ls, linters/vint with --enable-neovim); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: vim
 ---
 
 # Tiger Style Vim

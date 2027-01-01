@@ -21,7 +21,8 @@ compatibility: >
   Requires a Rust workspace in the estate core/surface shape with clap pinned at =4.6.10 with the derive feature in the surface crate alone, exercised headlessly in-process through CommandFactory debug_assert() and Parser::try_parse_from. Scaffolds derive from the ardor scaffold / wannier cell.
 metadata:
   origin_lane: rust-framework-templates-w4-clap-20261213
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # clap — the estate CLI shape (core/surface cli-tool)

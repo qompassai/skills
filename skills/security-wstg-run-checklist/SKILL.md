@@ -2,6 +2,9 @@
 name: security-wstg-run-checklist
 description: "Run an application-security testing pass over the project's own network-facing surfaces (phlow's MCP/A2A faces, rose's gRPC face, the MCP server collection), scoped from a pinned OWASP WSTG ID index: project applicability map, project-authored RPC/tool-call procedure deltas for APIT + ATHZ, and versioned WSTG citations as finding labels (incl. the buccaneer/HackerOne reporting taxonomy). Use when scoping or running a WSTG-anchored pass, labelling an application-security finding, or checking whether a WSTG category applies to a project surface. Upstream WSTG prose is CC BY-SA 4.0 and is never vendored here -- IDs, titles, and citations only; procedure text is project-authored or linked."
 compatibility: Requires python3 (standard library only) for scripts/build_index.py and scripts/prose_scan.py, the pinned OWASP WSTG catalogues re-obtained from the upstream repository at the recorded pins for gate (a), and live access to the project faces under test; a pass is scoped only to the surfaces actually reachable in the session.
+metadata:
+  domain: research-and-evaluation
+  content_label: offensive-security, privileged-ops
 ---
 
 # WSTG Checklist -- application-security testing for project faces

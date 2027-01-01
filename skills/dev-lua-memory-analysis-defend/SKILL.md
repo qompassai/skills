@@ -12,7 +12,7 @@ compatibility: >
   Applies to software the reader ships or systems they oversee, on platforms where process-handle, injection, debug-register, and memory-protection telemetry is observable (EDR-class tooling). The surfaces named are Cheat Engine-class specific (including DBVM/DBK); other memory-tooling classes need their own surfaces derived.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: infrastructure
 ---
 
 # Defence — memory-analysis tooling (Cheat Engine class)

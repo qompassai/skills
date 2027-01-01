@@ -20,7 +20,8 @@ compatibility: >-
   Requires cargo/rustc with egui/eframe pinned at =0.38.0 in the surface crate only, on Linux or Windows; headless tests run without a GPU or display. Estate work runs on primo under the heavy broker for build gates.
 metadata:
   origin_lane: rust-framework-templates-w3-egui-20261213
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # egui — the estate desktop-app shape (core/surface, headless-tested)

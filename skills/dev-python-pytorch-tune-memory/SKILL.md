@@ -4,7 +4,8 @@ description: Diagnose and cure PyTorch GPU memory problems in order — allocato
 compatibility: >
   Requires PyTorch with CUDA on a named GPU, measured on the real job with the profiler or torch.cuda.memory_summary(). Written for primo: state the card for every number (the 46 GiB A6000 or the 8 GB 4070), select devices by name or UUID, and check nvidia-smi attribution before tuning — the other tenant's footprint is not yours to cure.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: python
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-mbridge-perf-memory-tuning` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored framework-agnostically. -->

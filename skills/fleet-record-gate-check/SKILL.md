@@ -4,7 +4,7 @@ description: "The record gate: a lane is complete only when its record exists at
 compatibility: >
   Requires the pinned Rust toolchain in rust-toolchain.toml to build the bundled zero-dependency checker (cargo build --release, offline); the checker itself is a local binary run against record paths, with no daemon or service.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Lane Record Gate

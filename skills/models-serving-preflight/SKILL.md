@@ -3,6 +3,8 @@ name: models-serving-preflight
 description: "Baseline validity for engine/model/serving comparisons: before any comparison battery runs, the baseline arm's binary identity, GPU residency on the named device, backend log evidence, and throughput floor are proven in the same run, and the run writes a terminal VALID/INVALID verdict artefact (serve-verdict/1). Ships serve_gate, a zero-dependency Rust checker that adjudicates a run's verdict artefact against its brief's declared floors (serve-gate/1 manifest). Use when commissioning, running, or reporting any brokered GPU engine/model comparison smoke or battery (llama.cpp vs SGLang, GGUF quant comparisons, serving-stack evaluations), when a smoke's numbers are about to be reported, or when a previous run's validity is in question. Explicitly NOT an MCP tool: no state, no enforcement daemon."
 license: Apache-2.0
 compatibility: Requires the skill's own serve_gate Rust checker (cargo at the rust-toolchain.toml pin) and, for the runs it adjudicates, a brokered primo GPU seat with the baseline engine binary and its backend log present; verdicts from any other host are not this skill's artefacts.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Serve Preflight — baseline validity for serving comparisons

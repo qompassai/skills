@@ -13,6 +13,8 @@ description: >-
   a horizon, a harbour, boats that float, or water that stays sharp from
   2 m above the waves to the horizon. Trigger keywords: ocean, Gerstner,
   sea state, foam, wake, buoyancy, harbour water, planar reflection.
+metadata:
+  domain: art-and-media
 ---
 
 # Ocean Water — one spectrum, shaded per pixel, queried by hulls

@@ -23,7 +23,7 @@ description: >-
 compatibility: Requires qudit-mcp 0.1.0 (registry identity ai.qompass/qudit) launched with its 13-file TOML catalog resolvable via --catalog or XDG config.
 metadata:
   origin_lane: qompass
-  content_label: sfw
+  domain: business-ops
 ---
 
 # Qudit — the PC/laptop builder, catalog-first

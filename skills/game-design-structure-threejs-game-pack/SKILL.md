@@ -14,6 +14,8 @@ description: >-
   checkable evidence. Trigger keywords: skill pack structure, director
   skill, specialist routing, evidence manifest, canvas inspection,
   VFX choreography, five-beat effect.
+metadata:
+  domain: game-development
 ---
 
 # Game skill packs — director, specialists, declared evidence

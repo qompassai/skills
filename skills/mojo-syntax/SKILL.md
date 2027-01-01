@@ -2,6 +2,8 @@
 name: mojo-syntax
 description: Help to write Mojo code using current syntax and conventions. Always use this skill when writing any Mojo code, including when other Mojo-specific skills (e.g., mojo-gpu-fundamentals) also apply. Use when writing or reviewing Mojo code, translating projects to Mojo, or otherwise generating Mojo. Use this skill to overcome misconceptions with how Mojo is written.
 metadata:
+  domain: software-development
+  language: mojo
 compatibility: Requires a current Mojo toolchain (mojo run) to test generated code as this skill directs; syntax guidance written without a toolchain at hand is unverified against the current release and is reported as such, never as tested.
 ---
 

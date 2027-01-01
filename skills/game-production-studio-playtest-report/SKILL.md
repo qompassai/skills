@@ -1,6 +1,8 @@
 ---
 name: game-production-studio-playtest-report
 description: "Turn a playtest session into a structured findings report for a studio game project. Normalizes raw session notes into findings — each an observation with reproduction steps, frequency, evidence, affected system, and an observed-impact severity — and keeps verdicts out of the findings: impressions go in a marked annex, and readiness judgments belong to gates and the user. Use after any playtest session, when the user says \"write up the playtest\", \"playtest report\", or during the polish phase when a build needs structured findings to feed the phase gate. Do NOT use for automated test results (those are checks, reported by the skills that run them) or for a ship/no-ship recommendation."
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Studio Playtest Report — observations, not verdicts

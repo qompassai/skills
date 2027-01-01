@@ -8,7 +8,8 @@ description: >
   explicitly, then execute exactly the confirmed plan.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
   adapted_from: "platform-bundled skill 'forget', method-only, 2026-12-17"
 ---
 

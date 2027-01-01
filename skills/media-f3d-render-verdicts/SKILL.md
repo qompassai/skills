@@ -2,6 +2,7 @@
 name: media-f3d-render-verdicts
 description: "Render cheap, deterministic verdict-pack stills of a mesh with F3D (BSD-3-Clause, upstream binary, hash-pinned via the seat flake): named content-free camera presets (front, three-quarter, profiles, back, top), an 8-frame turntable set, and debug views (edges, normals-as-colour, normal glyphs, depth, armature) — headlessly, with every output PNG pixel-verified before it counts, because raw f3d can exit 0 having written nothing. Use when a torogao/lumen/meister mesh or rig needs a look-check, a verdict pack needs stills, or the user wants a fast by-hand viewer for a GLB/glTF/FBX/OBJ/STL/USD asset. This is the cheap first-look rung only: it does NOT replace Blender or the A10.1/A10.2 gates, does no rig/weight/bend analysis, and edits or exports nothing."
 metadata:
+  domain: art-and-media
 compatibility: Requires primo with f3d 4.0.1 available (the version of record; /usr/bin/f3d, headless EGL rendering verified) and a project mesh to render; the wrapper scripts/f3d-verdict.sh honours the F3D_BIN and F3D_RES overrides.
 ---
 

@@ -5,6 +5,9 @@ description: >
   and useful questions for a clinician visit. Use for lab results, health
   record review, medication and condition summaries, visit preparation,
   and tracking down a missing or conflicting result.
+metadata:
+  domain: research-and-evaluation
+  content_label: sensitive-data
 ---
 
 # Health Review and Visit Preparation

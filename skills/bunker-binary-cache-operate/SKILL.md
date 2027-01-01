@@ -20,6 +20,8 @@ description: >-
 compatibility: Requires primo access to the bunker install at /opt/bunker/bin with its file-based key custody, and the bunker-mcp server for the MCP face; stock-Nix consumers need the classical_public_key rule applied.
 metadata:
   origin_lane: qompassai
+  domain: bunker
+  content_label: cryptography, sensitive-data, privileged-ops
 ---
 
 # Bunker — PQ-signed Nix cache (GQ-05 refresh, 2026-12-19)

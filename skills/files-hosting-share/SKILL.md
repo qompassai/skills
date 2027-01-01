@@ -7,7 +7,8 @@ description: >
   shared link actually opens for its recipients.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data
   adapted_from: "platform-bundled skill 'file-hosting', method-only, 2026-12-17"
 ---
 

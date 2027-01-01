@@ -7,6 +7,8 @@ description: >
   account, a marketplace listing, or the seller's own website. Not for
   selfies or photos whose subject is a person, a pet or another animal,
   unless a person is wearing or holding an item to sell.
+metadata:
+  domain: art-and-media
 ---
 
 # Product Shots

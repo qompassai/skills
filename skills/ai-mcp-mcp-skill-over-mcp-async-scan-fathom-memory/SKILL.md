@@ -16,7 +16,8 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: memory-analysis
 ---
 
 # ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory — memory scanning over the seat

@@ -1,6 +1,8 @@
 ---
 name: models-benchmark-gate-accuracy
 description: Gate a model or serving change on accuracy with a statistical no-regression rule — a change passes only if the measured drop is within two standard errors of the baseline on a frozen eval set. Use when quantising, swapping, or re-serving a model whose quality must not silently regress.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `edge-llm-benchmark-accuracy` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored for project eval sets. -->

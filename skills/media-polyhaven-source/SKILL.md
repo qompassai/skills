@@ -2,6 +2,8 @@
 name: media-polyhaven-source
 description: "Source CC0 HDRIs, PBR textures, and 3D models from Poly Haven by per-asset ingest through the official API: search the catalogue for a named need (results are UNVERIFIED-CLAIM leads), then fetch ONE selected asset through a fail-closed gate that confirms the CC0 assertion on the asset's own page, downloads via dl.polyhaven.org, checks MD5 against the API and records SHA-256 in a per-item terms ledger. Use when the user or a task needs environment lighting, ground/surface textures, or prop models for ~/app environments or trial titles. NEVER bulk-download or mirror the catalogue — Poly Haven's site terms bar scraping/data-mining even though the assets are CC0; per-asset ingest is the only shape this skill offers."
 compatibility: Requires python3 (standard library only) with network access to the Poly Haven API, the asset's own page, and dl.polyhaven.org — the fail-closed gate confirms the CC0 assertion on the asset page and checks MD5 against the API before anything is downloaded into place.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Poly Haven Sourcing — per-asset CC0 ingest with a verification gate

@@ -16,7 +16,8 @@ compatibility: >
   Requires a Rust crate with cargo-fuzz available and a target entry point reachable from a fuzz_target! harness. The skill designs and improves harnesses only; running campaigns, corpus management and crash triage at scale belong to dev-rust-cargo-fuzz-fuzz-crates.
 metadata:
   origin_lane: skills-sh-rust-100-batch3-20261218
-  content_label: sfw
+  domain: software-development
+  language: rust
   source: >-
     Clean-room adaptation of the harness-writing skill in
     trailofbits/skills (plugins/testing-handbook-skills/skills/

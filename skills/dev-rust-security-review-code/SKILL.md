@@ -14,6 +14,9 @@ description: >-
   safety, panic DoS, safe/unsafe boundary.
 compatibility: >-
   Requires cargo/rustc (edition 2024) and ripgrep on Linux for the unsafe census; the review covers project Rust crates only, reports findings with fixes, and never rewrites the code under review.
+metadata:
+  domain: research-and-evaluation
+  language: rust
 ---
 
 # Rust security review — auditing where the guarantees stop

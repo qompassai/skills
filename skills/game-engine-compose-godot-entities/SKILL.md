@@ -12,6 +12,8 @@ description: >-
   has-a, component, health component, velocity component, signal up
   method down, dependency injection.
 license: Apache-2.0
+metadata:
+  domain: game-development
 ---
 
 # Composition — orchestrator root, selfish components

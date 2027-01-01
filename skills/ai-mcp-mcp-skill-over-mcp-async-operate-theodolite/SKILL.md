@@ -24,7 +24,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
-  content_label: sfw
+  domain: software-development
 ---
 
 # Theodolite — headless LSP bridge

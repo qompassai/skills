@@ -13,6 +13,8 @@ description: >-
 compatibility: Requires skillhost (the project LuaSkills-style MCP host) with gunsmith as the SFW catalogue, and the custom.luarocks connector route available for the publish verb.
 metadata:
   origin_lane: lua-skills-set-20261218
+  domain: software-development
+  language: lua
 ---
 
 # LuaRocks over MCP — the lifecycle as tools, tasks, and served skills

@@ -20,7 +20,8 @@ compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins the Rocket version of record for the estate shape, and headless tests exercise routes through Rocket's local client under the estate build gates.
 metadata:
   origin_lane: rust-framework-templates-w1-rocket-20261212
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Rocket — typed web services (core/surface web service)

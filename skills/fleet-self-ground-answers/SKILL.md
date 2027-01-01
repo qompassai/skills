@@ -7,7 +7,8 @@ description: >
   connected, or what rules you follow.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: sensitive-data
   adapted_from: "platform-bundled skill 'self-awareness', method-only, 2026-12-17"
 ---
 

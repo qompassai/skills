@@ -13,6 +13,8 @@ description: >-
   (models-gguf-radar-scan, models-gate-run).
 license: Apache-2.0
 compatibility: Requires python3 (standard library only) for scripts/skill_audit.py and its test battery; the scan reads candidate skill trees as data on any host, and no candidate file is executed or viewed as an image as part of the audit.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Skill Content Audit

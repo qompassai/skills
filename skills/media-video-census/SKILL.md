@@ -16,6 +16,8 @@ description: >-
   needs the reference's cut density / cadence / geometry / loudness, or when
   asked to census, characterise, or take the measure of a video file.
 compatibility: Requires ffmpeg and ffprobe on PATH and python3 (standard library only) for scripts/video_census.py; fully local — nothing is played aloud and no network or API key is used — and a host without ffmpeg/ffprobe cannot take the census at all.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Video Census

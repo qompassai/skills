@@ -1,6 +1,8 @@
 ---
 name: game-production-studio-create-stories
 description: Break one epic into stories sized for a single bounded work session, each with explicit artifacts-in, artifacts-out, acceptance criteria, the role seat that will do the work, its domain grant, and its gate references. Use when an epic has passed epic-readiness and the user asks to "write the stories", plan the next sprint, or prepare work for game-production-studio-execute-story. Do NOT use to break down an epic that has not passed epic-readiness, and do not execute the stories here — execution is game-production-studio-execute-story.
+metadata:
+  domain: game-development
 ---
 
 # Studio Create Stories — epic to stories

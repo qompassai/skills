@@ -6,7 +6,8 @@ license: Apache-2.0
 compatibility: >
   Requires git and access to the Owner's own repositories (~/workspace/repos/* or the primo mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>); the snapshot step needs a writable snapshot home outside the tree being discarded.
 metadata:
-    content_label: sfw
+    domain: governance
+    content_label: privileged-ops
 allowed-tools: Read Edit Bash
 ---
 

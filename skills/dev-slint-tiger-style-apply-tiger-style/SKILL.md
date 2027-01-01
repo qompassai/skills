@@ -23,6 +23,9 @@ compatibility: >
   workbench); usable by any coding agent that can read the guide and
   invoke cargo.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: slint
 ---
 
 # Tiger Style Slint

@@ -15,6 +15,7 @@ description: >-
   QA, check or validate a media file's levels, silence, captions, sync or
   format.
 metadata:
+  domain: research-and-evaluation
 compatibility: Requires ffmpeg and ffprobe on PATH and python3 (standard library only) for scripts/media_qa.py; fully local — no network, no API keys, no GPU — and a host without ffmpeg/ffprobe cannot run the gate at all.
 ---
 

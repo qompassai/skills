@@ -5,6 +5,8 @@ description: >
   deduplicate listings across portals, compare full monthly cost and travel
   time, and plan open-house visits or request private tours. Use for home
   search, rental search, listing comparison, open house, and tour planning.
+metadata:
+  domain: business-ops
 ---
 
 # Home Search

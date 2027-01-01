@@ -20,7 +20,8 @@ compatibility: >
   Requires a Rust workspace in the estate core/surface shape with dioxus and dioxus-ssr pinned at =0.7.10 in the surface crate alone, tested headlessly through VirtualDom + dioxus_ssr::render. Scaffolds derive from the ardor scaffold / wannier cell; other versions follow the upgrade procedure.
 metadata:
   origin_lane: rust-framework-templates-w2-dioxus-20261212
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Dioxus — web frontend apps (core/surface web-app)

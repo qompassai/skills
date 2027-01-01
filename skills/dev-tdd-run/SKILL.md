@@ -4,6 +4,7 @@ license: MIT
 description: Run test-driven development in any language — the red → green loop at pre-agreed seams, with the project's 50/50 validation/adversarial test split, boundary-only mocking, and vertical tracer-bullet slices. Use when building a feature test-first, fixing a bug test-first, working a red-green cycle, writing integration tests, or reviewing a test suite for tautological, implementation-coupled, mock-drifted, or all-happy-path tests. For Rust-specific TDD, the Rust TDD skill governs its scope; this skill is the language-general loop.
 compatibility: Requires a project with a runnable test suite and its test runner available in the working environment; language-agnostic — no language-specific toolchain, host service, or account is required. Seams and the run record live in the lane brief or design record the run serves.
 metadata:
+  domain: software-development
 ---
 
 # Test-Driven Development (project)

@@ -2,6 +2,8 @@
 name: game-vfx-author-water-crystal
 description: >-
   Water and crystal as one visual language for 3D skill effects: a ray-marched water orb that refracts the frame with an inverted horizon, beaded stream ropes, a whipping lash ending in a torn splash crown, crystals traced against their own half-space planes with dispersion and a climbing resonance band, shattering into Voronoi shards that fall and rest on a heightfield, caustics, and moon-glitter on tidal flats. Trigger when authoring water skills, crystal skills, splash/lash effects or shattering crystals for a project title.
+metadata:
+  domain: art-and-media
 ---
 
 # VFX — Water & Crystal Language

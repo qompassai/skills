@@ -3,6 +3,7 @@ name: media-art-direction-run-loop
 description: >-
   Iteratively art-direct AI-generated artwork to a keeper: establish style-authority references, chain focused edits from the last accepted version (primo-local Qwen edit route by default; media.generate_image snapshot resumption when the hosted route is used), keep a recorded keeper chain (path + snapshot ID + SHA-256), and present every version phone-readable with its provenance. Trigger when the user asks to create, refine, or iterate on title art, key art, or any generated image, including a portrait or restyle "in the style of" a named work, game, or artist.
 metadata:
+  domain: art-and-media
 compatibility: Requires primo for the routes of record — the local Qwen instruction-edit route (~/.local/share/primo-local-edit-route/edit-local.py, its weights verified present before a job is planned on it) and wai txt2img for origination; a hosted edit route is a recorded fallback only, never the default.
 ---
 

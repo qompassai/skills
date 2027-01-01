@@ -3,7 +3,7 @@ name: "dev-cpp-vulkan-apply-tiger-style"
 description: "Write or review Vulkan code in the Owner's Tiger Style: safety-first Vulkan standard (1.2/1.3 floor contract; 1.4 contract where the device contract names it) with explicit contracts, mandatory validation layers in dev, named synchronization, bounded submissions, and deterministic offscreen rendering — including the estate's landed 2026-12-01 Vulkan work: Vulkan Video H.264 decode and ray-query contact AO / AO bake in torogao-render3d. Use when writing, regenerating, refactoring, or reviewing Vulkan — especially Rust ash or C rendering code for torogao-render3d, lumen, Bevy/wgpu debugging where raw Vulkan surfaces, reproducible offline frame rendering, in-engine video decode, or ray-query effects/bakes. Toolchain pairing: host code follows the Rust (ash) or C Tiger Style guides (rust-analyzer/clangd via theodolite); Vulkan-side gates are vulkaninfo, VK_LAYER_KHRONOS_validation, glslangValidator and spirv-val. See references/TIGER_STYLE_VULKAN.md for the full guide."
 compatibility: Requires a Vulkan SDK at the estate pin (SDK 1.4.370) with vulkaninfo, the Khronos validation layer (VK_LAYER_KHRONOS_validation, synchronization validation included), glslangValidator and spirv-val, and a host toolchain per the Rust (ash) or C Tiger Style guide the code follows; a device contract names Vulkan 1.4 or the 1.2/1.3 floor contract.
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Tiger Style Vulkan

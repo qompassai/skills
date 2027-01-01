@@ -20,7 +20,8 @@ description: >-
 compatibility: Requires the gantry MCP tools and fathom's decode_godot_textures under a seat config, with the title's re-home census available before any pipeline step runs.
 metadata:
   origin_lane: modapp-skills-mcp-20261217
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 ---
 
 # Godot pipeline — census, transcode, skeleton, inventory

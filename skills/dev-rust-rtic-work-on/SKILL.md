@@ -20,7 +20,8 @@ compatibility: >-
   Requires cargo/rustc on Linux with the embedded target, memory.x and .cargo/config.toml of the worked-on project; the surface crate alone pins RTIC, and host-side tests run under the estate build gates.
 metadata:
   origin_lane: rust-framework-templates-w4-rtic-20261213
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # RTIC — the estate embedded-task shape (core/surface, target-gated)

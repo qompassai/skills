@@ -12,7 +12,7 @@ description: >-
 compatibility: Requires the lumen install of record under /opt/lumen (the lumen MCP face, lumen-factory, and the GeoFunc geometry host with its registry at /opt/lumen/specs/geofunc), probed live on primo.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: game-development
 ---
 
 # Lumen — engine (install of record)

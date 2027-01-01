@@ -1,6 +1,8 @@
 ---
 name: models-eval-analyse-results
 description: Analyse a completed model/agent evaluation run into decisions — per-task and per-slice breakdowns, failure clustering, and comparisons against the baseline run — instead of reporting a single aggregate score. Use after any project eval (phlow workflows, Clef, trial bars) produces results.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-gym-analyzing-results` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored tool-agnostically. -->

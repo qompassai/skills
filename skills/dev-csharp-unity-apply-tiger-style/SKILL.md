@@ -4,7 +4,7 @@ description: "Drive Unity from the CLI and Editor batchmode in the Owner's Tiger
 compatibility: >
   Requires the unity CLI 1.0.0-beta.13 and Unity Editor 6000.6.6f1 as the build target on primo (Editor 7000.0.0a10 is installed but is a 7.0 alpha and never a build target), the desktop session variables (DISPLAY, XDG_RUNTIME_DIR) set explicitly in every batchmode invocation, and the sibling C# Tiger Style skill applied first to every C# file produced or reviewed. Static-only RE rules govern studied Unity games.
 metadata:
-  content_label: sfw
+  domain: unity
 ---
 
 # Tiger Style Unity

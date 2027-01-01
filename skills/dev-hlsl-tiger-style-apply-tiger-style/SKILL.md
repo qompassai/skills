@@ -19,12 +19,12 @@ license: Apache-2.0
 compatibility: >
   Requires Unity (Editor 6000.6.6f1 batchmode route per dev-csharp-unity-apply-tiger-style) for HLSL compilation, clang-format for the hlsl filetype, and Diver's native dxc linter where installed; no live HLSL LSP exists in Diver today (stated in the description), so no LSP is required.
 metadata:
+    domain: software-development
     language: hlsl
     lsp: none live in Diver today (shader-ls config disabled in-tree as outdated)
     formatter: clang-format
     dap: RenderDoc
     scip_indexer: not-configured
-    content_label: sfw
 allowed-tools: Read Edit Bash
 ---
 

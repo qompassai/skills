@@ -13,6 +13,8 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the server's primo mirror (or a fresh clone) and the Rust toolchain; install and publication surfaces live on primo (/opt/<server>, the MCP Registry route).
 metadata:
   category: fleet-ops
+  domain: publishing
+  content_label: privileged-ops
 ---
 
 # MCP Server Lifecycle

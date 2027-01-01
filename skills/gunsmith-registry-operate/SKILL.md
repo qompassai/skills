@@ -17,6 +17,8 @@ description: >-
   regenerate, skill-verify, skills-list.
 metadata:
   origin_lane: modapp-gunsmith-cure-20261217
+  domain: gunsmith
+  content_label: privileged-ops
 compatibility: Requires the gunsmith checkout of record on primo (mirror ~/.GH/Qompass/gunsmith, main is the source of record) with its CLI and registry store, and the bespoke twin kept in lockstep; census-export and card routes run against that live registry, never a stale copy.
 ---
 

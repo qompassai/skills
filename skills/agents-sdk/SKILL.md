@@ -4,7 +4,7 @@ description: Build, debug, or review Cloudflare Agents SDK applications using th
 allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires Node.js with the `agents` package and Wrangler, and a Cloudflare account for deploys.
 metadata:
-  content_label: sfw
+  domain: software-development
 ---
 
 # Cloudflare Agents SDK

@@ -19,7 +19,8 @@ compatibility: >
   Requires cargo-fuzz with the libFuzzer backend on the pinned Rust nightly; AddressSanitizer runs require a target and toolchain that support it, and campaigns run bounded on estate machines. CUDA device code is out of scope — it routes to dev-cuda-compute-sanitizer-diagnose-bugs.
 metadata:
   origin_lane: skills-sh-rust-100-batch4-20261218
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Rust fuzzing — cargo-fuzz first, ASan on, crashes triaged

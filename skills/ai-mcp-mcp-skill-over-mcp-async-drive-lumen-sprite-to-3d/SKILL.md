@@ -11,7 +11,7 @@ description: >-
   springs, or export a built character to an engine.
 compatibility: Requires lumen's parametric character factory (the build_character.py D-654 builder route) in the lumen tree, the foundry spec for the character, and the factory's scripts in this skill's scripts/ (validate_anatomy_contract.py, shapekey_review.py).
 metadata:
-  content_label: sfw
+  domain: art-and-media
 ---
 
 

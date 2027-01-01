@@ -19,7 +19,8 @@ compatibility: >
   Requires luamake on primo through the prefix install of record (bare luamake via primo ~/.local/bin/luamake, exec'ing ~/.local/lib/luamake/luamake) with Ninja as its generator, and a project whose build is driven by make.lua. If bare luamake does not resolve on primo, stop: the retired primo ~/.GH/luamake checkout is not a substitute.
 metadata:
   origin_lane: luamake-skill-intake-20261220
-  content_label: sfw
+  domain: luamake
+  language: lua
   phi_handling: none
   source: actboy168/luamake @ f999945cfba46a2aa0a5cc90e1198b3796c5b49d, skills/SKILL.md (uncommitted English translation, sha256 b28b5ee7499bdf5e5aa98aa8143142d60dac7879fe4e426a802c0c8eb5bda3da; Chinese original at HEAD sha256 14168f8ddb552306b02e0c8e336649ffa17f58800ea034edda56bc7b8d7d0a95)
 ---

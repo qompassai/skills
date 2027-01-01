@@ -9,7 +9,8 @@ description: >
 compatibility: Requires a host that supplies the form builder binding in the Host contract (a form service or an interactive document the host can build in); the response store binding is optional.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: sensitive-data
   adapted_from: "platform-bundled skill 'form-design', method-only, 2026-12-17"
 ---
 

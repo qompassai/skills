@@ -3,7 +3,8 @@ name: "ai-mcp-mcp-skill-over-mcp-async-operate-qonfig"
 description: "Use qonfig, the estate's dotfile manager (Rust port): parse, validate, plan, and apply link/clean/create/shell configs in YAML, JSON, or JSONC via its CLI, MCP server (modern era only), or A2A face; view a config as a 3D scene in its TUI. Use when working with qonfig configs, previewing or applying dotfile changes, or wiring qonfig into fleet tooling."
 compatibility: Requires the qonfig Rust port 0.2.0 (CLI, MCP server, or A2A face) and a config in YAML, JSON, or JSONC form.
 metadata:
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 # Qonfig — Fleet Skill

@@ -6,7 +6,8 @@ compatibility: This skill is best used with the Firebase CLI, but does not requi
 metadata:
   author: Google LLC
   category: vendor-platforms
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 > **Estate note — provenance (not upstream content).** Reference skill vendored

@@ -5,7 +5,8 @@ compatibility: >
   Requires the Kotlin toolchain with the pinned set named in the skill: Kotlin LSP (kotlin-lsp, JetBrains, Alpha; pin v263.6379.0), ktlint (pin 2.0.0) as the single formatter with a committed .editorconfig, and detekt (pin 1.23.8), with the compiler's warnings-as-errors as the load-bearing gate. Targets are named as OS + CPU + runtime/ABI + SDK; the compiler, not the Alpha LSP, is the authority.
 
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: kotlin
 ---
 
 # Tiger Style Kotlin

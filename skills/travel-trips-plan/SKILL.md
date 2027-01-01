@@ -5,6 +5,9 @@ description: >
   stays, transport, dining, and activities while keeping ideas, choices,
   and bookings distinct. Use for trip planning, itinerary building and
   revision, route and date choices, and narrow transit or entry questions.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data
 ---
 
 # Trip Planning

@@ -10,7 +10,8 @@ description: >
 compatibility: Requires a connected social account service binding for each network worked on; drafting needs no binding, publishing and scheduling do.
 metadata:
   origin_lane: platform-skills-adaptation-20261217
-  content_label: sfw
+  domain: business-ops
+  content_label: privileged-ops
   adapted_from: "platform-bundled skill 'social-publishing', method-only, 2026-12-17"
 ---
 

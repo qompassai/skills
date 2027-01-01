@@ -17,6 +17,9 @@ description: >-
   warp, Filter, rejection, warp::test, web service, hyper.
 compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins warp =0.4.4 with the server and test features, and headless tests exercise filters through warp::test with no server started, under the project build gates.
+metadata:
+  domain: software-development
+  language: rust
 ---
 
 # Warp — composable web services (core/surface web-service)

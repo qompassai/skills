@@ -17,6 +17,9 @@ description: >
   tutorial corpus acquisition, archive.org census, cross-platform
   dedupe, creator catalogue census, video RE corpus.
 compatibility: Requires network access to archive.org (metadata and file endpoints) and to the creator's live platform catalogue for the census leg, and primo for the acquisition driver and its ledger home; an offline run can plan tiers but can neither census nor acquire.
+metadata:
+  domain: business-ops
+  content_label: adult
 ---
 
 # Video Corpus Acquisition — census, dedupe, verified download

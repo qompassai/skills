@@ -20,6 +20,9 @@ license: Apache-2.0
 compatibility: >
   Requires jsonls (vscode-json-language-server, from the vscode-langservers-extracted package) for LSP and schema association, and jq 1.8+ for terminal validation, canonicalization, and filter work. Built for Neovim with the user's diver config (jsonls with committed schema associations; jq in the terminal); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: json
 ---
 
 # Tiger Style JSON

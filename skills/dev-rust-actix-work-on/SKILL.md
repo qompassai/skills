@@ -19,7 +19,8 @@ compatibility: >
   Requires a Rust workspace in the estate core/surface shape with actix-web pinned at =4.23.0 in the surface crate alone, tested headlessly through actix_web::test. Scaffolds derive from the ardor scaffold / wannier cell; other Actix versions follow the skill's upgrade procedure, never a silent bump.
 metadata:
   origin_lane: rust-framework-templates-w1-actix-20261212
-  content_label: sfw
+  domain: software-development
+  language: rust
 ---
 
 # Actix — the estate web-service shape (core/surface)

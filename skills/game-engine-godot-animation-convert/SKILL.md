@@ -22,6 +22,8 @@ description: >-
   frame_zero_source_time, TG-CLIP, loss report.
 metadata:
   origin_lane: modapp-codify-anim-20261217
+  domain: reverse-engineering
+  aspect: protocol-and-format-recovery
 compatibility: Requires Python 3 (standard library only) for the bundled tools in tools/, and torogao-format's motion-clip-check binary built from the torogao mirror (a seat copy, never in the mirror) for validation and freezing; conversion runs on a Godot title's extracted animation tree.
 ---
 

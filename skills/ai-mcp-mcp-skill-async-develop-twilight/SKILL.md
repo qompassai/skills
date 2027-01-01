@@ -20,7 +20,8 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires twilight installed on primo at /opt/twilight (estate MCP server, ai.qompass/twilight) and the Rust toolchain for source work.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: infrastructure
+  language: rust
 ---
 
 # Twilight — local-engines front desk

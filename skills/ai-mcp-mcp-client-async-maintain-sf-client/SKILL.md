@@ -4,7 +4,9 @@ description: 'Work on sf-mcp, the Neovim client module for Salesforce''s Hosted 
 allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires Neovim with the sf-mcp module installed and a Salesforce org with the External Client App setup done; credentials come from `pass`, never from files in the repo.
 metadata:
-  content_label: sfw
+  domain: neovim
+  language: lua
+  content_label: sensitive-data, privileged-ops
 ---
 
 # sf-mcp — Salesforce Hosted MCP client for Neovim

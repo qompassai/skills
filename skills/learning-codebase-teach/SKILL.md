@@ -3,6 +3,7 @@ name: learning-codebase-teach
 license: MIT
 description: Explain a body of work — a subsystem, a change, a codebase — so the user actually understands what it is, how it works, and why it is built that way, in one plain account. Use for teach me this, help me really understand X, or explain this change or subsystem to me. The how and the why are investigated directly in the work itself; the answer opens with the smallest complete statement, then gives the mechanism layer in the same reply.
 metadata:
+  domain: teaching-and-learning
 ---
 
 # Teach — understanding a body of work (project)

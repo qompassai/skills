@@ -11,7 +11,8 @@ description: >-
 compatibility: Requires Decepticon (BitterSecurity, Apache-2.0) with its two-network Kali sandbox, and a written Rules of Engagement approved by the operator naming the target set.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: security-operations
+  content_label: offensive-security, privileged-ops
 ---
 
 # Decepticon operations — governed autonomous red teaming

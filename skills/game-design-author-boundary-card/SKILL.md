@@ -3,6 +3,7 @@ name: game-design-author-boundary-card
 description: "Author and revise a Vase Test boundary card for an ardor/torogao persona: the eight fields of DESIGN.md §2.2, vase selection per §2.1, the boundary-sentence rule, the over-breadth review, the in-character voice check, the card_check form gate, and the DRAFT-to-user-ruled canon flow. The card is the artefact the character pipeline's boundary gate (after identity + expression gates, before keeper promotion or deployment) tests. Use when a persona needs a boundary card, a card is revised after a gate run, or a persona prompt/card/serving-model change triggers a boundary-gate re-run."
 compatibility: Requires the card_check checker of record (zero-dependency Rust; binary at ~/workspace/bin/card_check, source in the vase-test design tree) for the form gate; a card that has not passed card_check is not gated, whatever its prose claims.
 metadata:
+  domain: game-development
 ---
 
 # Boundary Card

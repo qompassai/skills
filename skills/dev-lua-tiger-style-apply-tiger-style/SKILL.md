@@ -4,7 +4,8 @@ description: "Write or review Lua code in the Owner's Tiger Style: safety-first 
 compatibility: >
   Requires a Lua tree (Neovim config, plugin, or library) and the full guide at references/TIGER_STYLE_LUA.md, which wins wherever this operational core and the guide disagree. Style gates are the tree's own: LuaLS diagnostics, StyLua --check, and the busted suite where one exists.
 metadata:
-  content_label: sfw
+  domain: software-development
+  language: lua
 ---
 
 # Tiger Style Lua

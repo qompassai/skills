@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires CMake 3.25 or newer (this guide's floor; current release 4.4) with neocmakelsp for LSP, cmake-format (cmakelang) for formatting, and CMake 3.27+ for the built-in DAP debugger. Built for Neovim with the user's diver config (lsp/neocmake_ls, formatters/cmake_format; DAP via the built-in cmake --debugger pipe adapter); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: cmake
 ---
 
 # Tiger Style CMake

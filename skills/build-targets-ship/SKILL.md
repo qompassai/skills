@@ -16,7 +16,7 @@ description: >-
 compatibility: Requires rustup with the std components for every target the battery names, and a host able to run the Linux, Windows and Android cross-compile checks the body proves.
 metadata:
   origin_lane: modapp-skills-mcp-20261217
-  content_label: sfw
+  domain: software-development
 ---
 
 # Cross-target build — Android / Linux / Windows

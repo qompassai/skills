@@ -19,7 +19,7 @@ description: >-
 compatibility: >
   Requires the estate sprite-motion workspace on primo (fleet home ~/.GH/Qompass/sprite-motion; core/intake/cli/mcp crates, Rust edition 2024) and its `sprite-motion` CLI binary; host adapters build in each engine's own tree, never across the separation line.
 metadata:
-  content_label: sfw
+  domain: art-and-media
   category: game-2d
 ---
 

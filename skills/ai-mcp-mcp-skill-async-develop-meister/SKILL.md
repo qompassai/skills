@@ -15,7 +15,8 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: Requires the primo mirror of qompassai/meister and the Rust toolchain; canonical writes pass the server's decide()-class gate.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: game-development
+  language: rust
 ---
 
 # Meister — the game-maker MCP

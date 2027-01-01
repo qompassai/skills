@@ -10,6 +10,10 @@ compatibility: >
   support is declared, not assumed present. Built for Neovim with the user's diver config;
   usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: infrastructure
+  language: terraform
+  content_label: sensitive-data
 ---
 
 # Tiger Style Terraform

@@ -1,6 +1,8 @@
 ---
 name: game-production-studio-start
 description: Detect where a game project stands in the studio pipeline and onboard it if it is not set up yet. Reads the project's pipeline catalog, resolved project config, gate registry, and state file, verifies the artifacts on disk against the catalog, and reports the current phase, what exists, what is missing, and the next step. Use when starting or resuming studio work on a game ("where are we on Strobe", "start the studio workflow", "resume the game project"), after a context reset or compaction, or before running any other studio skill on an unfamiliar project. Do NOT use for day-to-day story work on a project whose stage was detected this session.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Studio Start — stage detection and onboarding

@@ -18,7 +18,7 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: qompass
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Eigenstyle — the fingerprint server

@@ -2,7 +2,7 @@
 name: fleet-p3-run-unit
 description: "Run an estate production unit — a goal, tracked item, lane, or adoption — with the micro.P3.express discipline adapted to estate machinery: name the decider and the hats before work starts, state explicit done-criteria on a unit card BEFORE execution, work in a short cycle with a peer-reviewed go/no-go at each cycle start, close deliverables only against their stated criteria with gate records as evidence, and finish with an explicit closure act that says what shipped, what was culled, and what was banked. Use when starting, scoping, reviewing, or closing any production unit for NTRanch/Qompass titles or estate tooling: opening a lane, running a decision walk item, closing a tranche, or writing up a completed unit. Names and tightens the existing goal/tracked-item/gate machinery; replaces nothing and adds no bookkeeping beyond the unit card."
 metadata:
-  content_label: sfw
+  domain: business-ops
 ---
 
 # Estate Micro-Production — the unit discipline

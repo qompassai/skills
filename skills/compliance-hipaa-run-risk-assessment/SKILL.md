@@ -12,7 +12,8 @@ description: >-
 compatibility: Requires the systems of record for the asset inventory (system exports and the finance vendor list as independent sources) and leadership sign-off on the charter before analysis begins.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: sensitive-data
   phi_handling: phi-adjacent
 ---
 

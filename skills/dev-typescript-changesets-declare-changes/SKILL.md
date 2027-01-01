@@ -17,6 +17,8 @@ description: >-
   Trigger keywords: changeset, .changeset, amend a changeset, changelog entry,
   version bump, version packages, @changesets/cli.
 compatibility: Requires a git repository; @changesets/cli under Node/pnpm is the real release mechanism in JS/TS repos — in Rust repos the changeset file is a change-intent ledger only and no CLI runs. No host service or account is required to author an entry.
+metadata:
+  domain: publishing
 ---
 
 # Changesets — change intent, declared once, at the change

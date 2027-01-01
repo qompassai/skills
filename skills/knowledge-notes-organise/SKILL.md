@@ -5,6 +5,9 @@ description: >
   across note apps, document stores, and local files, keeping the structure
   the user already uses. Use for note lookup, note capture, notebook
   organisation, tagging, indexing, and collection reorganisation requests.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data
 ---
 
 # Knowledge Organisation

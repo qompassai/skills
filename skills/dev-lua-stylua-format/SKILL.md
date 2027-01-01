@@ -13,7 +13,8 @@ compatibility: >
   Requires StyLua at the version the tree pins (the pin is part of the format), a committed stylua.toml or .stylua.toml at the tree root carrying the Tiger Style Lua guide's values, and a Lua tree to format. A tree with no config at its root silently inherits an ancestor's config, so the gate is run from the tree root, never a parent.
 metadata:
   origin_lane: lua-skills-set-20261218
-  content_label: sfw
+  domain: stylua
+  language: lua
 ---
 
 # StyLua — formatting as a pinned, gated discipline

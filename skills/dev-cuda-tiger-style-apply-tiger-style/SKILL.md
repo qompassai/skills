@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires the CUDA toolkit (nvcc, compute-sanitizer, cuda-gdb) and an NVIDIA GPU. On the workstation the toolkit lives at /opt/cuda (CUDA 13.5) and is NOT on the PATH of plain non-interactive SSH shells — build tasks set PATH, CUDA_HOME=/opt/cuda, and CUDARC_CUDA_VERSION explicitly. Host-side editing follows the C++ guide's pairing (clangd, clang-format, clang-tidy) in the user's diver config. Usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: cuda
 ---
 
 # Tiger Style CUDA

@@ -13,7 +13,8 @@ compatibility: Requires a PostgreSQL install of the version under operation for 
 metadata:
   author: Qompass AI
   category: systems-admin
-  content_label: sfw
+  domain: infrastructure
+  content_label: privileged-ops
   phi_handling: none
 ---
 

@@ -7,6 +7,9 @@ description: >-
   release readiness for ONTrack / ontrack. Companion to light-show-publish;
   generic F-Droid mechanics live in fdroid-publish.
 compatibility: Requires the ONTrack repo (primo mirror of qompassai/ontrack), the Android gradle build, a Google Play Console account for the app, and an fdroiddata checkout for the F-Droid recipe; the upload keystore is user-created and absent by design until the user makes it.
+metadata:
+  domain: publishing
+  content_label: privileged-ops
 ---
 
 

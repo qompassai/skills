@@ -14,7 +14,9 @@ compatibility: >
 metadata:
   author: Qompass AI
   category: publishing-release
-  content_label: sfw
+  domain: publishing
+  language: python
+  content_label: privileged-ops
   phi_handling: none
 ---
 

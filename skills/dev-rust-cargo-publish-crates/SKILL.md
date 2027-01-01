@@ -22,7 +22,9 @@ metadata:
     supporting-families: 0
     maturity: unrated
   origin_lane: ntranch
-  content_label: sfw
+  domain: publishing
+  language: rust
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Crates Publish — the primo cargo route

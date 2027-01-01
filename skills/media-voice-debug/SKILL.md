@@ -18,6 +18,7 @@ description: >-
   logs, NDJSON, voice session, dictation broken, read-aloud broken.
 metadata:
   category: audio-voice
+  domain: software-development
 ---
 
 # Voice Debug — the log is the ears

@@ -4,7 +4,8 @@ description: "Drive Unreal Engine 5.8 in the Owner's Tiger Style: UnrealEditor-C
 compatibility: >
   Requires the estate Unreal install of record on primo (/opt/Unreal, reference-of-record — version read from Engine/Build/Build.version, never assumed), a scratch copy of the project for any run, and headless runs under an outer wall-clock bound. Studied games are static RE only: never opened in the Editor, cooked, or run.
 metadata:
-  content_label: sfw
+  domain: unreal-engine
+  language: python
 ---
 
 # Tiger Style Unreal Engine

@@ -14,7 +14,7 @@ description: >-
   palette, delta E verify, colour fidelity gate, tokens from reference.
 metadata:
   category: code-craft
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Design DNA — a measured design profile with a numeric verify gate

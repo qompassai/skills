@@ -2,6 +2,8 @@
 name: security-source-first-audit-run
 description: Run a source-first security review of a repository or a change, where a finding must name a real trust-boundary violation with source evidence, a safe reproduction, a priority, and the smallest fix. Four modes (guidance, diff review, unit review, full audit) with read-only delegated reviewers, a coverage ledger, and approval-gated egress. Use when asked to security-audit or security-review a codebase, a diff or PR, or a subsystem, or to threat-model a target before review.
 metadata:
+  domain: research-and-evaluation
+  content_label: offensive-security, sensitive-data
 ---
 
 # Source-First Security Audit

@@ -5,6 +5,9 @@ license: Apache-2.0
 compatibility: >
   Requires the D toolchain with LDC (ldc2) as the project reference compiler and dub for builds; serve-d (LSP), dfmt (formatting), D-Scanner (linting), and lldb-dap (DAP) where installed - a missing tool is reported, never silently skipped (see the guide). DRAFT status as stated in the description.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: d
 ---
 
 # Tiger Style D (DRAFT)

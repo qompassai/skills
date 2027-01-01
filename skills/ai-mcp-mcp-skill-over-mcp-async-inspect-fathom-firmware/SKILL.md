@@ -5,7 +5,8 @@ description: >-
 compatibility: Requires the fathom MCP server (live seat session or installed build) serving the tools this skill covers.
 metadata:
   origin_lane: fathom-skill-layer
-  content_label: sfw
+  domain: reverse-engineering
+  aspect: firmware-and-embedded
   covers_tools:
     - extract_firmware_regions
     - inspect_evm_bytecode

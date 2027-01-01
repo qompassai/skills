@@ -4,7 +4,7 @@ description: "Search the derived skill catalog and NOMINATE candidate skills for
 compatibility: >
   Requires the bundled zero-dependency Rust tool (skill-catalog, built once with cargo build --release; hatch shells need $HOME/.cargo/bin on PATH and RUSTC_WRAPPER=) and the generated catalog/ shards in this skill directory.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Skill Search — the catalog nominates, you decide

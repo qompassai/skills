@@ -19,6 +19,10 @@ license: Apache-2.0
 compatibility: >
   Requires a BuildKit builder (Docker Engine 29 with buildx, or Podman 6 / Buildah) with the pinned Dockerfile frontend, docker-language-server for LSP support, and hadolint for the lint gate. Built for Neovim with the user's diver config (docker-language-server wired as the Dockerfile LSP); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: infrastructure
+  language: dockerfile
+  content_label: sensitive-data
 ---
 
 # Tiger Style Dockerfile

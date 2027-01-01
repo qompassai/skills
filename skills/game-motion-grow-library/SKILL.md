@@ -2,6 +2,8 @@
 name: game-motion-grow-library
 description: "Grow a project library of measured motion moves from studied reference films and clips, then recombine them into original work: the move-library data model (a move is a name, a technique family, measured parameters, job tags, and full source provenance), the study → measure → recombine workflow that feeds the animation-grammar atlas and the reference-frame intake pattern, the 45-family / 10-principle / 8-operator taxonomy, and the zero-dependency Rust checker that validates a library file against the model — a move with missing provenance, no real measurement, or an unknown family is refused by name. Use when breaking down a reference film or clip into reusable moves, growing or auditing a move library, or picking measured moves for a beat before authoring. Explicitly NOT an MCP tool."
 compatibility: Requires the bundled zero-dependency checker binary at scripts/move-library-check for the library gate, and, for checker maintenance only, the Rust toolchain pinned by rust-toolchain.toml (nightly-2026-10-30) with cargo on PATH.
+metadata:
+  domain: art-and-media
 ---
 
 # Motion Library — measured moves, studied then recombined

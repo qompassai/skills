@@ -3,6 +3,9 @@ name: diver-acp-maintain
 description: ACP in Diver — Agent Context Protocol structure. Use when resuming or extending a project that carries an agent/ context tree in diver, when working on diver's lua/ai/acp/ implementation, or when the Agent Context Protocol (prmichaelsen) must be kept distinct from the Agent Client Protocol.
 compatibility: >
   Requires Diver (the Owner's Neovim config) on primo with its lua/ai/ modules and a project carrying an agent/ context tree; the structure of record is prmichaelsen/agent-context-protocol v7.2.1. Diver implements the project-local slice only — the protocol's global ~/.acp/ tree is not implemented in diver and no such tree exists on primo or hatch.
+metadata:
+  domain: neovim
+  language: lua
 ---
 
 # ACP in Diver — Agent Context Protocol structure

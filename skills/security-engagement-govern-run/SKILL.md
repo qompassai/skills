@@ -3,6 +3,8 @@ name: security-engagement-govern-run
 license: MIT
 description: Run an authorized security engagement against the user's own systems or a named engagement target — recon, vulnerability analysis, exploitation validation, privilege escalation, persistence and exfiltration testing, reporting — under a hard authorization gate. Use when the user commissions a penetration test, red-team exercise, or security assessment of a named target. Without written authorization or proof of ownership for the target, this skill produces a plan only and tests nothing.
 metadata:
+  domain: security-operations
+  content_label: offensive-security, sensitive-data, privileged-ops
 ---
 
 # Security engagement — govern and run (project)

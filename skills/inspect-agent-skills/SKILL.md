@@ -3,6 +3,7 @@ name: inspect-agent-skills
 license: Apache-2.0
 description: Review AI agent skills before installation using the project's two-state SkillSpector step and source-aware semantic review. Use when asked whether a skill or downloaded skill folder is safe, trustworthy, installable, over-permissioned, or malicious, or when an intake review must state the Tier-1 scanner status honestly. The verdict vocabulary is the project's ADAPT / ADOPT-VERBATIM / REFERENCE / REJECT.
 metadata:
+  domain: research-and-evaluation
 ---
 
 # Inspect Agent Skills (project)

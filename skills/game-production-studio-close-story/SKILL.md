@@ -1,6 +1,8 @@
 ---
 name: game-production-studio-close-story
 description: Close a completed studio story. Runs the closure checks (artifacts-out exist and parse, tests and build results on record, evidence present for visual stories, writes stayed inside the domain grant), collects any outstanding gate verdicts, stamps the story record with its evidence, updates the state file, and writes the decision log entries. Use when a dev-story run hands off for closure, or when the user says "close story <id>" or "is this story done". Do NOT use to close a story whose work is incomplete or whose deterministic checks fail — those return to game-production-studio-execute-story, and this skill will say so.
+metadata:
+  domain: research-and-evaluation
 ---
 
 # Studio Story Done — closure with evidence

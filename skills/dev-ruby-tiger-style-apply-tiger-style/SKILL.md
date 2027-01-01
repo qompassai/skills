@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires Ruby 3.4 (the house toolchain: ruby 3.4.10 with the Prism parser) with ruby-lsp and RuboCop for full LSP and lint support, and rdbg for DAP. Built for Neovim with the user's diver config (lsp/ruby_ls, formatters/rubocop, linters/rubocop, lua/dap/ruby); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: ruby
 ---
 
 # Tiger Style Ruby

@@ -4,7 +4,7 @@ description: "Reconcile a file count against an independent NUL-delimited enumer
 compatibility: >
   Requires the bundled zero-dependency Rust binary at scripts/census-reconcile; rebuilding it needs cargo (on hatch at ~/.cargo/bin, builds run with RUSTC_WRAPPER= to bypass the sccache Redis backend) and the pinned rust-toolchain.toml.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
 ---
 
 # Census Reconcile

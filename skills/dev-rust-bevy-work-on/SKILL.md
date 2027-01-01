@@ -19,7 +19,8 @@ compatibility: >
   Requires a Rust workspace in the estate core/surface shape with bevy pinned at =0.20.1 in the surface crate alone, default-features off with the minimal headless feature set, exercised through MinimalPlugins and counted App::update() calls. Rendering feature sets are out of scope for the headless route.
 metadata:
   origin_lane: rust-framework-templates-w4-bevy-20261213
-  content_label: sfw
+  domain: game-development
+  language: rust
 ---
 
 # Bevy — the estate game-scene shape (core/surface, headless-tested)

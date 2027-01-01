@@ -16,6 +16,7 @@ description: >-
   aperture, iris centroid, heart mass, small read, 480px, wink test, candidate
   selection, face gate, panelbar, key travel, Fac_ panel, 3D face measurement.
 metadata:
+  domain: research-and-evaluation
 ---
 
 # Face-State Measurement — the deterministic gate for generated faces

@@ -5,6 +5,9 @@ description: >
   delivered total for the whole party, and buy, transfer, or resell tickets
   within the event's rules. Use for event tickets, seat selection, presales,
   official exchanges, resale listings, and ticket transfers.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Event Tickets

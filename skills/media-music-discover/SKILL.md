@@ -5,6 +5,9 @@ description: >
   start playback on the listening endpoint the user wants. Use when the user
   asks for a song, an artist, recommendations, a playlist, or to play
   something.
+metadata:
+  domain: business-ops
+  content_label: privileged-ops
 ---
 
 # Music Discovery and Playback

@@ -6,6 +6,9 @@ description: >
   a market, safe buying checks, safe selling practice, scam signals, and
   completing the handover. Use for used-item buying, selling, valuation,
   and marketplace listing requests.
+metadata:
+  domain: business-ops
+  content_label: sensitive-data, privileged-ops
 ---
 
 # Marketplaces

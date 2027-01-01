@@ -4,6 +4,8 @@ description: >
   Capture, organize, update, and review a person's tasks in their own
   task store. Use for task management, capturing commitments, due dates,
   priorities, assignments, recurring work, and workload reviews.
+metadata:
+  domain: business-ops
 ---
 
 # Task Management

@@ -2,6 +2,7 @@
 name: repo-gated-intake-plan-run
 description: "Scan a repository README-first and return the smallest trustworthy plan for working with it — structure summary, documented-command inventory classified inference / evaluation / training / other with an anti-bypass training gate, and the project's intake gates applied (licence/terms recorded, hash manifest, model-artefact gate, lane-brief-shaped output). Use at the start of repo intake or reproduction work, when a fast honest map must exist before anything is run. Scan and plan only — it never installs, downloads assets, executes the target's commands, or decides high-risk patching."
 metadata:
+  domain: research-and-evaluation
 ---
 
 # Gated Repo Intake and Plan

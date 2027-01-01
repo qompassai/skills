@@ -2,6 +2,8 @@
 name: game-env-author-polar-landscape
 description: >-
   Environment craft for 3D scene authoring: a landscape that stays quiet behind a subject — a noise heightfield on a polar grid so resolution follows the lens, ground coloured by slope and moisture rather than texture, instanced grass whose wind costs nothing on the CPU, scattered stones from the same height function, a six-stop sky, a star field confined to the reachable band, and time of day as interpolation between full states. Trigger when a scene needs terrain that makes a subject look like it is somewhere.
+metadata:
+  domain: art-and-media
 ---
 
 # Polar Landscape

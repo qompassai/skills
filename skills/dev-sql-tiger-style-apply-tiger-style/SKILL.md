@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires PostgreSQL 18 (17 supported) with postgres-language-server and sqruff for full LSP, lint, and formatting support; psql ships with PostgreSQL. Built for Neovim with the user's diver config (lsp/postgres_ls, lsp/sqruff_ls, formatters/sqruff, lua/dap/postgres); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: sql
 ---
 
 # Tiger Style SQL

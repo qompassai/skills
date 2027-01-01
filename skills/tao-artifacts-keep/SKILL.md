@@ -1,6 +1,8 @@
 ---
 name: tao-artifacts-keep
 description: Keep a job's spec and its run record as typed artifacts with fixed schemas — a spec bundle that fully describes the intended work, and a job record with a closed status vocabulary — so any later reader (human or agent) can reconstruct what was asked, what ran, and how it ended without reading chat. Use for training, batch, benchmark, and pass jobs.
+metadata:
+  domain: infrastructure
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-artifacts` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Schema discipline re-authored to project record conventions. -->

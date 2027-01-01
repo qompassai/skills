@@ -18,7 +18,8 @@ compatibility: >
   Requires Neovim in a real terminal front-end — kitty 0.51.1 or ghostty 1.4.0 for the kitty-graphics surface route, foot for the sixel class; non-terminal front-ends (Neovide, nested passthrough) abstain by design.
 metadata:
   origin_lane: terminal-sprite-gaps-20261219/cure-protocol-skill
-  content_label: sfw
+  domain: neovim
+  language: lua
 ---
 
 # diver-terminal-render-sprites — terminal-graphics protocol of record

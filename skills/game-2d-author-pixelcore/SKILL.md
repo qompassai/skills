@@ -17,7 +17,7 @@ description: >-
   motion operators, no sprite sheets, look rounds, palette snap.
 metadata:
   category: animation-motion
-  content_label: sfw
+  domain: art-and-media
 ---
 
 # Pixelcore Animation — frames composed, lit, and moved by operators

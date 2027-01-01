@@ -7,6 +7,7 @@ description: >-
   anchor sets, weight transfer, canonical morph carry-over, and the gate
   battery (identity, Chamfer, bend battery, export census, twin-run).
 metadata:
+  domain: art-and-media
 ---
 
 # Image/Video to Mesh Pipeline

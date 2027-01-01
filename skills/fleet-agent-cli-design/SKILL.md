@@ -3,7 +3,7 @@ name: fleet-agent-cli-design
 description: "Design or review a command-line tool so an agent can run it without getting stuck: flags before prompts, layered --help with real examples, errors that show the correct command, safe retries, a dry run before destructive acts, and machine-readable results. Use when building an estate CLI or adding a subcommand, when writing --help text, or when a tool hangs, prompts, or mis-parses --help under an agent."
 license: MIT
 metadata:
-  content_label: sfw
+  domain: software-development
   phi_handling: none
 ---
 

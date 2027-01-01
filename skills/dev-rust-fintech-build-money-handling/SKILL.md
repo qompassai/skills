@@ -18,7 +18,9 @@ compatibility: >-
   Requires cargo/rustc and rust_decimal for monetary values; no floating-point money anywhere in the route. Runs on any estate Rust host (Linux first); ledger and audit artefacts are plain files in the project tree.
 metadata:
   origin_lane: skills-sh-rust-100-batch5-20261218
-  content_label: sfw
+  domain: software-development
+  language: rust
+  content_label: sensitive-data
 ---
 
 # Rust FinTech — money, ledgers, and audit (estate shape)

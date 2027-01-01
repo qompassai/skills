@@ -14,7 +14,8 @@ description: >-
 compatibility: Requires an Entra ID tenant with administrative read access and its actual licence SKUs verified first — Conditional Access needs Entra ID P1, risk policies and PIM need P2.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: infrastructure
+  content_label: sensitive-data, privileged-ops
   phi_handling: phi-adjacent
 ---
 

@@ -1,6 +1,8 @@
 ---
 name: models-rl-run-research-loop
 description: Run an autonomous research loop (hypothesis, experiment, measure, keep-or-revert) under hard bounds — fixed budget, frozen evaluation, one change per iteration, and a complete iteration ledger. Use for self-directed tuning or architecture exploration in project training/eval work.
+metadata:
+  domain: research-and-evaluation
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `nemo-rl-auto-research` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Loop discipline re-authored with project bounds. -->

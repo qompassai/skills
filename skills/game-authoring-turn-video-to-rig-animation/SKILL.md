@@ -17,6 +17,8 @@ description: >-
   reference video animation, video to rig, motion spec, pose
   estimation lane, two-bone IK driver, seco_position match.
 compatibility: Requires workstation - the project Blender build for the rig and FK verification, a workstation broker seat for the IK driver round, and the Python measurement environment (opencv-python-headless plus MediaPipe) for the pose and tracking legs.
+metadata:
+  domain: art-and-media
 ---
 
 # Video → rig animation — measure, freeze, drive, score

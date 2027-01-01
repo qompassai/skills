@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires buildifier for formatting and linting and, for evaluation smoke tests, a Starlark implementation (house: buildifier 10.1.0 and starlark-rust 0.13.0 on the workstation; bazelisk 1.29.0 fetches Bazel where a full build is the gate). Built for Neovim with the user's diver config (lsp/bzl_ls and lsp/starlark_ls); usable by any coding agent that can read the guide and invoke the tools.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: starlark
 ---
 
 # Tiger Style Starlark

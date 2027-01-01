@@ -9,7 +9,7 @@ description: >-
   behaviour with and without it.
 license: MIT
 metadata:
-  content_label: sfw
+  domain: software-development
   version: "1.2.0"
 ---
 

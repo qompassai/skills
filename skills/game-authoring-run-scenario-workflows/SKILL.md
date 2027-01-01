@@ -16,6 +16,8 @@ description: >-
   Trigger keywords: blocking splining pillars, sprite sheet grid spec, seam
   closure, video to motion, mocap cleanup, parallax card shot.
 compatibility: Requires the project Blender bench (Blender 5.3 build of record) for the Blender families; version deltas are probed on the bench before stated Blender behaviour is trusted, and authoring stays in the project engines and the Blender bench.
+metadata:
+  domain: art-and-media
 ---
 
 # Scenario Animation Workflows — expert families, clean-room

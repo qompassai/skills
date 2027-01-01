@@ -24,6 +24,9 @@ compatibility: >
   diver config (lsp/sourcekit-lsp); usable by any coding agent that can read the guide and
   invoke the toolchain where one exists.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: swift
 ---
 
 # Tiger Style Swift

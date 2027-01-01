@@ -3,7 +3,7 @@ name: game-3d-rigify-blender
 description: "Rig Blender characters in the Owner's Tiger Style. The production route is parametric: the D-654 builder (build_character.py) authors skeleton and weights by construction from a foundry spec, verified by the A10.1 rotation-from-rest battery and the A10.2 export census. Rigify is a named legacy/special-case route in this skill — meta-rig placement, the bone-roll gate, weight painting, IK/FK conventions — for characters the parametric route does not cover. Use when building or verifying a parametric fleet rig, running the A10 gates, diagnosing a weight-transfer failure, or rigging a special case with Rigify in Blender. Distilled in part from Noggi's beginner Rigify tutorial (YouTube KgAdfoa32IA), with the Blender manual as primary source where the two differ."
 compatibility: Requires the official estate Blender build on primo at /opt/Blender/bin/blender (5.3.0) — the PATH/Arch build segfaults on IK-carrying files and is never used for rig work; GPU runs are pinned with the NVIDIA Vulkan ICD.
 metadata:
-  content_label: sfw
+  domain: art-and-media
 ---
 
 <!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (639 body lines at the 2026-12-12 census). At the next material edit, split the overflow into references/ rather than growing the body (Owner ruling 2026-12-12, conventions audit §11). -->

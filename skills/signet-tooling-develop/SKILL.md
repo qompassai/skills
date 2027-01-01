@@ -13,6 +13,10 @@ description: >-
   signetcert, signetatt, ML-KEM, suite W1, -promoter cert,
   sharks threshold.
 compatibility: Requires primo — the /opt/signet install of record, the qompassai/signet mirror under the primo GH home, and the Rust toolchain with the workspace Cargo.lock pins; signetd state is read and changed only on primo, and an unconfigured signetd invocation starts the daemon, so probes use the recorded routes only.
+metadata:
+  domain: systems-programming
+  language: rust
+  content_label: cryptography, sensitive-data
 ---
 
 # Signet — clean-room PQ crypto tooling

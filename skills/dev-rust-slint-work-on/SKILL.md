@@ -18,6 +18,9 @@ description: >-
   include_modules, AboutSlint, royalty-free.
 compatibility: >-
   Requires cargo/rustc on Linux; the surface crate alone pins slint and slint-build at =1.19.1 and compiles its .slint window through build.rs, with the Royalty-free-2.0 licence duties observed and core tests running headlessly.
+metadata:
+  domain: game-development
+  language: rust
 ---
 
 # Slint — the project game face (core/surface game shell)

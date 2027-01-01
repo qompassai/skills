@@ -5,6 +5,8 @@ description: >
   with findings tied to their source and an editable source kept for later
   changes. Use for creating or editing a file, reviewing one or several
   files, extracting evidence, checking numbers, and exporting a finished file.
+metadata:
+  domain: writing
 ---
 
 # Documents

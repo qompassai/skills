@@ -6,6 +6,9 @@ license: Apache-2.0
 compatibility: >
   Requires R (4.6.1 on the workstation at census) and air (0.8.0 on the workstation) for the format gate. The vscDebugger R package and styler package are catalogued in Diver but were not installed on the workstation at census, so DAP and the styler formatter are recorded as unavailable there until installed. Built for Neovim with the user's diver config (formatters/air, dap/r); usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: r
 ---
 
 # Tiger Style R

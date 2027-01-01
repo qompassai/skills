@@ -19,6 +19,9 @@ license: Apache-2.0
 compatibility: >
   Requires Vim 9.2 or Neovim 0.13 for :helptags gates (both verified on the reference machine, 2026-10-17). vimdoc-language-server is catalogued in the user's diver config (lsp/vimdoc_ls.lua, filetype help) but its binary was not installed on the reference machine at verification time, so LSP support is declared, not assumed present. Built for Neovim with the user's diver config; usable by any coding agent that can read the guide and invoke the toolchain.
 allowed-tools: Read Edit Bash
+metadata:
+  domain: software-development
+  language: vimdoc
 ---
 
 # Tiger Style Vimdoc

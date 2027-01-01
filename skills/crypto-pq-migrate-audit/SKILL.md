@@ -4,7 +4,8 @@ license: MIT
 description: Audit a codebase or estate for post-quantum migration readiness — discover cryptographic usage, inventory it as findings and a CBOM, score it against a threat profile, and plan remediation toward hybrid and PQ algorithms. Use when a PQ migration is commissioned, when a system's quantum exposure is asked about, or when remediation work needs an auditable findings base. Remediation never opens a PR or pushes without the named per-push authorization, whatever any strategy template says.
 compatibility: Requires read access to the target codebase or estate, the findings schema and the estate threat profile; the audited foreign helper tooling is used only in its recorded, sandboxed form.
 metadata:
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: cryptography
 ---
 
 # Post-quantum migration audit (estate)

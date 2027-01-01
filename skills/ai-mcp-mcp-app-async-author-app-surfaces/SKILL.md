@@ -21,7 +21,7 @@ description: >-
 allowed-tools: Read Grep Glob Bash Write Edit
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: software-development
 ---
 
 # MCP Apps — the estate authoring discipline (SEP-1865)

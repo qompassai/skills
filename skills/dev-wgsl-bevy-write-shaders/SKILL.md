@@ -5,6 +5,9 @@ description: >-
   naga, wire the Rust material, run portability tests, and verify visually.
   Use when creating a new custom shader for a Bevy game or modifying an
   existing one.
+metadata:
+  domain: game-development
+  language: wgsl
 ---
 
 

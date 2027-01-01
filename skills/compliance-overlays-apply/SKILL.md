@@ -14,7 +14,8 @@ description: >-
 compatibility: Requires the organisation's grant awards and funder terms, the CoC policies where HMIS may apply, and counsel for the legal determinations this skill frames but does not make.
 metadata:
   origin_lane: qompassai
-  content_label: sfw
+  domain: research-and-evaluation
+  content_label: sensitive-data
   phi_handling: phi-adjacent
 ---
 

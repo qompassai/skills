@@ -1,6 +1,9 @@
 ---
 name: tao-token-execution-run
 description: Run a long multi-stage agent task cheaply without losing the thread — compile the task into stage cards, run stages in fresh small sessions, keep all state on disk, drive stages with a deterministic script, and never auto-retry. Use for long pass work, batch processing, and any task whose context would otherwise grow unbounded.
+metadata:
+  domain: infrastructure
+  content_label: privileged-ops
 ---
 
 <!-- Provenance: adapted from NVIDIA skill `tao-token-efficient-execution` (github.com/NVIDIA/skills @ 1c25de31e8c7b7beadace9a26f6d733c0cb90b43); per-skill licence not visible in the portion reviewed — repo-level Apache-2.0 (code) / CC-BY-4.0 (docs) applies. Method re-authored for project pass work. The source skill's bundled install.sh is not carried over. -->
