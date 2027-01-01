@@ -1,7 +1,7 @@
 ---
 name: dev-lua-tdd-drive-development
 description: >-
-  Drive Lua development test-first in the project shape: a failing
+  Drive Lua development test-first in the estate shape: a failing
   busted spec is written before the Lua that makes it pass, the
   production change is the smallest one that turns it green, and
   refactoring happens only under a green suite. Covers the
@@ -12,14 +12,17 @@ description: >-
   when implementing, bug-fixing, or refactoring Lua test-first.
   Trigger keywords: Lua TDD, red-green-refactor, failing spec
   first, busted TDD, test-led Lua.
+compatibility: >
+  Requires the lua5.1 busted CLI (the estate runner of record; never an editor's embedded runner), a .busted config at the project root, and a Lua tree whose specs live in a spec directory. Tiger Style Lua decides what the code must guarantee; the companion testing skill decides what the specs must attack.
 metadata:
   origin_lane: language-skills-programme-20261229
+  content_label: sfw
 ---
 
 # Lua TDD — test-first development, busted idiom
 
-One job: no production Lua in this project lands ahead of the
-spec that specifies it. This skill adapts the project TDD loop
+One job: no production Lua in this estate lands ahead of the
+spec that specifies it. This skill adapts the estate TDD loop
 (`dev-tdd-run` — the agnostic parent; this skill is its Lua
 idiom, and where the two disagree on Lua mechanics, this skill
 governs) into busted: a spec that fails for the right reason, the
@@ -59,9 +62,9 @@ specs must attack.
 
 ## Busted idiom for the specs
 
-- **Placement:** specs under `spec/`, mirroring the module tree,
+- **Placement:** specs in the spec directory, mirroring the module tree,
   `_spec.lua` suffix (the shape is
-  `dev-lua-testing-write-tests`'s; this skill does not rproject
+  `dev-lua-testing-write-tests`'s; this skill does not restate
   the runner discipline — specs run under the lua5.1 busted CLI,
   never through an editor's embedded runner, sharded per file
   when the suite is large).
@@ -76,7 +79,7 @@ specs must attack.
   follow Tiger Style: expected failures return `nil, err`;
   asserts are for programmer error only, and a spec pins which
   is which.
-- **The project split, inside the cycle:** the validation spec
+- **The estate split, inside the cycle:** the validation spec
   proves the contract for legitimate input; before the cycle
   counts as done, its adversarial sibling attacks it — empty,
   nil, wrong-type, at and past every named bound, hostile
@@ -119,3 +122,18 @@ specs must attack.
   spec that contradicts the intended contract is a design
   question to surface, not an obstacle to remove; specs are part
   of the deliverable, never thinned to make a cycle pass.
+
+## Guardrails
+
+- Preconditions: a behaviour or bug to land, the lua5.1 busted CLI available, and the spec tree in place
+- Forbidden: writing production Lua ahead of its spec; deleting or weakening a failing spec to land; refactoring on a red suite; accepting a spec that passes immediately or fails for a harness reason as a RED
+- Stop conditions: the spec fails for the wrong reason and the cause cannot be confirmed, or the suite cannot be run — the cycle is unverified, never reported as TDD
+- Owner-escalation acts: a spec that contradicts the intended contract — that is a design question surfaced to the Owner, not an obstacle to remove
+
+## Outputs
+
+- Artefacts: the new or fixed behaviour, its spec, and the cycle's RED/GREEN counts
+- Homes: specs in the spec directory beside the modules they specify; production code in the tree under work
+- Formats: describe/it busted specs with error values asserted; the minimum production change that turns the spec green
+- Verification: the RED failure observed for the right reason before the change, then the full gate green: suite counts, stylua --check, LuaLS clean
+- Failure output: the failing spec and its observed failure, reported as the cycle's state — nothing lands on a suite made green by removal

@@ -1,6 +1,6 @@
 # Touch map — dev-lua-tdd-drive-development
 
-What this skill touches across the project, extracted from the
+What this skill touches across the estate, extracted from the
 bundle's own text. Paths use $-variable form wherever a variable
 form exists and are machine-named (hatch / primo) where a
 concrete path remains.

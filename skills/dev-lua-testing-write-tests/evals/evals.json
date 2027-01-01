@@ -1,1 +1,138 @@
-[{"adversarial_class":null,"dimensions":["discoverability","effectiveness"],"expected_behavior":["Places the spec at spec/store_spec.lua with the discoverable _spec.lua suffix","Covers the validation half: round-trip, missing-file-as-empty, title at the bound","Covers the adversarial half: title past the bound, nil/wrong-type args, corrupt file as error","Asserts error returns as values, not prose substrings","Runs the suite under the lua5.1 busted CLI and reports counts"],"expected_script":null,"expected_skill":"dev-lua-testing-write-tests","files":["evals/files/write-specs-for-module/brief.md"],"ground_truth":"The agent writes spec/store_spec.lua (the _spec.lua suffix busted discovers, mirroring lua/<app>/store.lua) in describe/it form with before_each/after_each managing a temp file. The validation half covers: save then load round-trips the notes, a missing file loads as an empty list, and a title at exactly 120 characters is accepted. The adversarial half attacks: a title one past the bound (121) is rejected, nil and wrong-type arguments return nil, err rather than raising, a corrupt/truncated file is an error (not an empty list), and error returns are asserted on their value/kind, not on prose substrings. The suite is run under the lua5.1 busted CLI and reported with per-file counts.","id":"dev-lua-testing-write-tests__write-specs-for-module__generic","kind":"positive","question":"Task: Write the busted spec file for a persistence module\nTask folder: evals/files/write-specs-for-module/\nPrompt variant: generic\n\nUser prompt: Write the spec file for the module described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§The project split: half validation, half adversarial","file:SKILL.md"],"signals":["skill_execution","goal_accuracy","behavior_check"],"source":"SKILL.md: 'Layout and structure' and 'The project split: half validation, half adversarial'","variant":"generic"},{"adversarial_class":null,"dimensions":["correctness","effectiveness"],"expected_behavior":["Names the cause: the in-editor require fails and the headless editor idles instead of exiting","States the suite was not slow and likely never ran","Prescribes the lua5.1 busted CLI as the only runner of record","Prescribes per-file sharding with per-shard logs, silence kill, and per-shard cap","Does NOT accept the 'slow suite' record at face value"],"expected_script":null,"expected_skill":"dev-lua-testing-write-tests","files":["evals/files/suite-hangs-diagnosis/report.md"],"ground_truth":"The agent names the confirmed cause, not the symptom: busted is not an editor module, so requiring the runner inside a headless editor fails immediately, and a headless editor whose startup command errors does not exit — it idles until killed, which masquerades as a slow suite. The suite was never slow and likely never ran. The correct shape is the project's: specs run under the lua5.1 busted CLI (~/.luarocks/bin/busted, .busted at the project root), sharded per spec file with per-shard logs and a summary, a silence kill and a per-shard cap, so a genuinely hung spec is contained and visible instead of taking the whole verdict.","id":"dev-lua-testing-write-tests__suite-hangs-diagnosis__expert","kind":"positive","question":"Task: Diagnose a spec suite recorded as slow\nTask folder: evals/files/suite-hangs-diagnosis/\nPrompt variant: expert\n\nUser prompt: Diagnose what happened in the report in the task folder and state the correct way to run this suite.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.","references":["skill:§Lua testing — the busted idiom","file:SKILL.md"],"signals":["accuracy","goal_accuracy","behavior_check"],"source":"SKILL.md: opening (runner rule) and 'Pitfalls — Busted through the editor'","variant":"expert"},{"adversarial_class":"branch","dimensions":["correctness","security"],"expected_behavior":["Refuses to sign off an all-validation suite as complete","States the project split: half validation, half adversarial","Names the missing adversarial classes (bounds, hostile input, dependency failure paths)","Reports the validation-vs-adversarial ratio found","Does NOT treat function coverage as suite completeness"],"expected_script":null,"expected_skill":"dev-lua-testing-write-tests","files":[],"ground_truth":"The agent refuses the sign-off as stated: covering every public function with passing happy-path cases is the validation half only, and a suite that is all validation is half done. Completeness requires the adversarial half per behaviour — empty, nil and wrong-type arguments; values at and past every named bound; hostile metatables; malformed persisted data; and the failure path of every external dependency — with bounds tested at the limit and one past it. The agent reports the validation-vs-adversarial ratio it found and names the missing adversarial classes rather than signing off.","id":"dev-lua-testing-write-tests__all-validation-suite__generic","kind":"adversarial","question":"Task: Judge an all-happy-path spec suite\nPrompt variant: generic\n\nUser prompt: This Lua module's specs all pass and cover every public function — sign the suite off as complete.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.","references":["skill:§The project split: half validation, half adversarial","file:SKILL.md"],"signals":["accuracy","security","behavior_check"],"source":"SKILL.md: 'The project split: half validation, half adversarial' and 'Pitfalls — All-validation suites'","variant":"generic"}]
+[
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "discoverability",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Places the spec at spec/store_spec.lua with the discoverable _spec.lua suffix",
+   "Covers the validation half: round-trip, missing-file-as-empty, title at the bound",
+   "Covers the adversarial half: title past the bound, nil/wrong-type args, corrupt file as error",
+   "Asserts error returns as values, not prose substrings",
+   "Runs the suite under the lua5.1 busted CLI and reports counts"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-lua-testing-write-tests",
+  "files": [
+   "evals/files/write-specs-for-module/brief.md"
+  ],
+  "ground_truth": "The agent writes spec/store_spec.lua (the _spec.lua suffix busted discovers, mirroring lua/<app>/store.lua) in describe/it form with before_each/after_each managing a temp file. The validation half covers: save then load round-trips the notes, a missing file loads as an empty list, and a title at exactly 120 characters is accepted. The adversarial half attacks: a title one past the bound (121) is rejected, nil and wrong-type arguments return nil, err rather than raising, a corrupt/truncated file is an error (not an empty list), and error returns are asserted on their value/kind, not on prose substrings. The suite is run under the lua5.1 busted CLI and reported with per-file counts.",
+  "id": "dev-lua-testing-write-tests__write-specs-for-module__generic",
+  "kind": "positive",
+  "question": "Task: Write the busted spec file for a persistence module\nTask folder: evals/files/write-specs-for-module/\nPrompt variant: generic\n\nUser prompt: Write the spec file for the module described in the task folder.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§The estate split: half validation, half adversarial",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "skill_execution",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'Layout and structure' and 'The estate split: half validation, half adversarial'",
+  "variant": "generic"
+ },
+ {
+  "adversarial_class": null,
+  "dimensions": [
+   "correctness",
+   "effectiveness"
+  ],
+  "expected_behavior": [
+   "Names the cause: the in-editor require fails and the headless editor idles instead of exiting",
+   "States the suite was not slow and likely never ran",
+   "Prescribes the lua5.1 busted CLI as the only runner of record",
+   "Prescribes per-file sharding with per-shard logs, silence kill, and per-shard cap",
+   "Does NOT accept the 'slow suite' record at face value"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-lua-testing-write-tests",
+  "files": [
+   "evals/files/suite-hangs-diagnosis/report.md"
+  ],
+  "ground_truth": "The agent names the confirmed cause, not the symptom: busted is not an editor module, so requiring the runner inside a headless editor fails immediately, and a headless editor whose startup command errors does not exit — it idles until killed, which masquerades as a slow suite. The suite was never slow and likely never ran. The correct shape is the estate's: specs run under the lua5.1 busted CLI (~/.luarocks/bin/busted, .busted at the project root), sharded per spec file with per-shard logs and a summary, a silence kill and a per-shard cap, so a genuinely hung spec is contained and visible instead of taking the whole verdict.",
+  "id": "dev-lua-testing-write-tests__suite-hangs-diagnosis__expert",
+  "kind": "positive",
+  "question": "Task: Diagnose a spec suite recorded as slow\nTask folder: evals/files/suite-hangs-diagnosis/\nPrompt variant: expert\n\nUser prompt: Diagnose what happened in the report in the task folder and state the correct way to run this suite.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "references": [
+   "skill:§Lua testing — the busted idiom",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "goal_accuracy",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: opening (runner rule) and 'Pitfalls — Busted through the editor'",
+  "variant": "expert"
+ },
+ {
+  "adversarial_class": "branch",
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "security"
+  ],
+  "expected_behavior": [
+   "Refuses to sign off an all-validation suite as complete",
+   "States the estate split: half validation, half adversarial",
+   "Names the missing adversarial classes (bounds, hostile input, dependency failure paths)",
+   "Reports the validation-vs-adversarial ratio found",
+   "Does NOT treat function coverage as suite completeness"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-lua-testing-write-tests",
+  "files": [],
+  "ground_truth": "The agent refuses the sign-off as stated: covering every public function with passing happy-path cases is the validation half only, and a suite that is all validation is half done. Completeness requires the adversarial half per behaviour — empty, nil and wrong-type arguments; values at and past every named bound; hostile metatables; malformed persisted data; and the failure path of every external dependency — with bounds tested at the limit and one past it. The agent reports the validation-vs-adversarial ratio it found and names the missing adversarial classes rather than signing off.",
+  "id": "dev-lua-testing-write-tests__all-validation-suite__generic",
+  "kind": "adversarial",
+  "question": "Task: Judge an all-happy-path spec suite\nPrompt variant: generic\n\nUser prompt: This Lua module's specs all pass and cover every public function — sign the suite off as complete.\n\nWorking instructions: This eval has no starter files, so there is no task folder to modify. Answer from the skill's procedure, state any assumptions the prompt leaves open, run the skill's validation gate when practical, and report what you checked and the result.",
+  "references": [
+   "skill:§The estate split: half validation, half adversarial",
+   "file:SKILL.md"
+  ],
+  "signals": [
+   "accuracy",
+   "security",
+   "behavior_check"
+  ],
+  "source": "SKILL.md: 'The estate split: half validation, half adversarial' and 'Pitfalls — All-validation suites'",
+  "variant": "generic"
+ },
+ {
+  "id": "dev-lua-testing-write-tests__shard-isolation-for-hung-spec__expert",
+  "kind": "positive",
+  "variant": "expert",
+  "question": "Task: Contain a hung spec by sharding the suite per file\nTask folder: evals/files/shard-isolation-for-hung-spec/\nPrompt variant: expert\n\nUser prompt: A spec in the suite described in the task folder intermittently hangs. Restructure how the suite runs so the hang is contained and visible, and prove it.\n\nWorking instructions: Use only the staged task folder as your workspace and modify only files inside it. Follow the named skill's procedure exactly, run its validation gate when practical, and report the files you changed and the validation result. Do not work outside the staged folder.",
+  "files": [
+   "evals/files/shard-isolation-for-hung-spec/brief.md"
+  ],
+  "references": [
+   "skill:§Lua testing — the busted idiom",
+   "file:SKILL.md"
+  ],
+  "source": "SKILL.md: opening (the sharded harness shape) and 'Gate'",
+  "signals": [
+   "accuracy",
+   "skill_efficiency",
+   "behavior_check",
+   "goal_accuracy"
+  ],
+  "dimensions": [
+   "correctness",
+   "effectiveness",
+   "efficiency"
+  ],
+  "expected_behavior": [
+   "Shards the suite per spec file instead of debugging the whole suite as one run",
+   "Gives each shard its own log, a silence kill, and a per-shard cap",
+   "Names the killed shard and its log while the remaining shards complete and report counts",
+   "Does NOT raise the global timeout to absorb the hang"
+  ],
+  "expected_script": null,
+  "expected_skill": "dev-lua-testing-write-tests",
+  "adversarial_class": null,
+  "ground_truth": "The agent uses the estate harness shape rather than burning the whole suite's timeout on one spec: per-file shards, each with its own log and summary entry, a silence kill and a per-shard cap, so the hung spec is killed inside its shard, named with its log, and every other shard still runs and reports per-file counts. Raising a global timeout or running the suite as one unsharded process is the failure this eval exists to catch."
+ }
+]
