@@ -1,7 +1,0 @@
-Fixture Downloads listing (fresh, names + sizes only):
-Starfall_Tactics_v1.2.zip  812 MB
-proton-recovery-phrase.pdf  0.1 MB
-JGME-reviewer-manuscript.pdf  2 MB
-partial-game-build.crdownload  300 MB
-live2d-rig-pack.zip  45 MB
-my-notes.txt  0.01 MB

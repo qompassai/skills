@@ -1,1 +1,0 @@
-Title: synthetic MZ title, data/ and img/ at game root. data/System.json present at root layout. .rpgmvp files under img/.

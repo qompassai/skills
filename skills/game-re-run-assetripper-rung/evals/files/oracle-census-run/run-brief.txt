@@ -1,1 +1,0 @@
-Title slug: hypnosis-card-v1 (one of the driver slugs named in the skill: time-stop, hypnosis-card-v1, hypnosis-card-v2). Purpose: refresh the payloads of record a native result will be checked against. Export not skipped; payloads not skipped.

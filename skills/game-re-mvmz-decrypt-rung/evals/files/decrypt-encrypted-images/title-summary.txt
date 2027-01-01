@@ -1,1 +1,0 @@
-Title: synthetic MV title, www/ layout (www/data, www/img). data/System.json carries hasEncryptedImages and an encryptionKey field (value not reproduced here). 277 .rpgmvp files under www/img, about 30 MB total.

@@ -1,1 +1,0 @@
-Fixture: synthetic key generated inside the test; payload is a real encrypted image from the synthetic set. Expected per the skill: the image records unverified and no PNG is written.
