@@ -25,20 +25,24 @@ metadata:
 # Tackle — live game-editor broker (Unity first)
 
 Source of record: primo `~/.GH/Qompass/tackle`; install of
-record primo `/opt/tackle/bin/tackle`, version **0.5.0**
-(`/opt/tackle/specs/server.json` and the tree `Cargo.toml`
-agree; live stdio probe 2026-12-19, `server/discover` era
-2026-07-28 → 18 tools). The /opt specs were generated
-2026-12-15 (gunsmith 0.7.0) from `3e3a5c6` — the mirror's
-checkout sits on branch `pax/tackle-capability-doc-20261211`
-at that commit, while origin/main is ahead of it (port
-configuration, the port cure, the XDG config file). Name the
-branch or surface for every tree claim; the checkout is not
-main. Census: SERVERS.md §tackle was stale at last check
+record primo `/opt/tackle/bin/tackle`, version **0.5.1**
+(live stdio probe 2026-12-31, `server/discover` serverInfo;
+era 2026-07-28; `tools/list` → 18 tools, unchanged and
+identical name-for-name with the agent card and U1/U2 list).
+The /opt specs were regenerated 2026-12-24 by gunsmith
+0.16.0 from sourceCommit `961e9b4`; `server.json` top-level
+version and agent-card version are 0.5.1. Version scatter:
+`server.json` packages[0] (`tackle-mcp`) still reads 0.5.0,
+as does the mirror's tree `Cargo.toml`. The mirror's checkout
+sits on branch `pax/unitylive-dualpath-20261220` at `3e3a5c6`;
+origin/main was ahead at the superseded 2026-12-19 census
+(port configuration, the port cure, the XDG config file).
+Name the branch or surface for every tree claim; the checkout
+is not main. Census: SERVERS.md §tackle was stale at last check
 (pre-standardization, seed-only) — trust the tree and the
 /opt specs, and flag the census entry for correction, never
 edit the census mid-run (contract-testing discipline).
-Full census: `references/live-census-20261219.md`.
+Full census: `references/live-census-20261231.md`.
 
 ## Shape
 
@@ -102,7 +106,7 @@ Full census: `references/live-census-20261219.md`.
   determination yet names a default between them; a lane
   that must choose records its choice and reason.
 - Standardization state: era posture verified live
-  2026-12-19 — the installed binary's `server/discover`
+  2026-12-31 — the installed binary's `server/discover`
   answers `supportedVersions: ["2026-07-28"]` and declares
   the MCP Apps extension (`io.modelcontextprotocol/ui`).
   The 1.0 programme sequence (G-K1…G-K5) is history, not
